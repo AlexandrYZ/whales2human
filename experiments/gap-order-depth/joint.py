@@ -6,7 +6,6 @@ from itertools import combinations
 from pathlib import Path
 
 import numpy as np
-from scipy import optimize, sparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check
@@ -157,25 +156,19 @@ def lower(base, ids, delta):
     assert len(bounds) == 792 and max(bounds) < -1e-6
 
 
-def witness(base, ids, delta):
-    # Use the solver only to find a candidate. Its status proves neither bound.
-    n = len(ids)
-    membership = sparse.csr_matrix((np.ones(n), (ids, np.arange(n))), shape=(357, n))
-    matrix = sparse.vstack([membership, -1000 * delta.T])
-    limits = np.r_[np.ones(357), 1000 * base - 1e-4]
-    fit = optimize.milp(
-        np.ones(n),
-        integrality=1,
-        constraints=optimize.LinearConstraint(matrix, -np.inf, limits),
-    )
-    if fit.x is None:
-        raise RuntimeError(fit.message)
-    chosen = np.flatnonzero(fit.x > 0.5)
-    assert len(chosen) == len(set(ids[chosen])) == 44
-    return chosen
+# Nonzero columns of the frozen integer solution. No tag times or depths.
+# Replaying these coefficients avoids solver-dependent choices among optima.
+CHOSEN = [
+    247, 899, 1545, 2124, 2419, 2466, 2789, 2841,
+    3013, 3059, 3160, 3239, 3345, 3512, 3631, 3882,
+    4075, 4768, 5009, 5121, 5331, 5525, 5695, 6056,
+    6284, 6388, 6451, 6840, 6924, 6976, 8064, 8420,
+    9030, 9263, 9732, 9747, 11183, 12048, 12187, 12480,
+    12628, 12716, 12861, 13255,
+]
 
 
-def replay(path, folder, marks, keys, reference):
+def replay(path, folder, marks, keys):
     # Drop each physical mark at its unshifted tag time. Rebuild all scored
     # inputs from scratch, including the cyclic control in the primary run.
     drops = set()
@@ -196,7 +189,7 @@ def replay(path, folder, marks, keys, reference):
             }
 
         orig, new = cases(marks), cases(edited)
-        assert orig.keys() <= new.keys()
+        assert orig.keys() == new.keys()
         day, side, _ = map(np.array, zip(*orig))
         train, _, h, y = map(np.array, zip(*orig.values()))
         x, s, h2, y2 = map(np.array, zip(*(new[k] for k in orig)))
@@ -210,13 +203,11 @@ def replay(path, folder, marks, keys, reference):
         err = y - f
         step = (err - s / 2) ** 2
         gain = err**2 - step
-        if reference:
-            assert orig.keys() == new.keys()
-            refitted = check.predict(day, x, h, y)
-            ref_error = y - refitted
-            ref_step = (ref_error - s / 2) ** 2
-            ref_gain = ref_error**2 - ref_step
-            print("refit gain", w @ ref_gain)
+        refitted = check.predict(day, x, h, y)
+        ref_error = y - refitted
+        ref_step = (ref_error - s / 2) ** 2
+        ref_gain = ref_error**2 - ref_step
+        print("refit gain", w @ ref_gain)
         if not shift and not strict:
             roll = s.copy()
             for cell in range(10):
@@ -225,16 +216,15 @@ def replay(path, folder, marks, keys, reference):
             rotation = w @ ((err - roll / 2) ** 2 - step)
             print("rotation margin", rotation)
             assert rotation > 0
-            if reference:
-                print("refit history and step", w @ ref_error**2, w @ ref_step)
-                print(
-                    "refit primary margins",
-                    w @ (0.99 * (y - h) ** 2 - ref_step),
-                    w @ (0.99 * ref_error**2 - ref_step),
-                    w @ ((ref_error + s / 2) ** 2 - ref_step),
-                    w @ ((ref_error - roll / 2) ** 2 - ref_step),
-                    *[4 * w @ (ref_gain * (group == g)) for g in range(1, 5)],
-                )
+            print("refit history and step", w @ ref_error**2, w @ ref_step)
+            print(
+                "refit primary margins",
+                w @ (0.99 * (y - h) ** 2 - ref_step),
+                w @ (0.99 * ref_error**2 - ref_step),
+                w @ ((ref_error + s / 2) ** 2 - ref_step),
+                w @ ((ref_error - roll / 2) ** 2 - ref_step),
+                *[4 * w @ (ref_gain * (group == g)) for g in range(1, 5)],
+            )
             result.extend(
                 [
                     w @ (0.99 * (y - h) ** 2 - step),
@@ -255,14 +245,12 @@ if __name__ == "__main__":
     marks = check.read_marks(path, check.PAIRS)
     b, ids, delta, keys = matrix(data, tags, marks)
     lower(b, ids, delta)
-    chosen = witness(b, ids, delta)
+    chosen = np.array(CHOSEN)
+    assert len(chosen) == len(set(ids[chosen])) == 44
     fingerprint = hashlib.sha256(",".join(map(str, chosen)).encode()).hexdigest()
     print("candidate fingerprint", fingerprint)
-    if fingerprint != REFERENCE:
-        print("Different candidate: skipping the refit of the published example.")
-    actual = replay(
-        path, folder, marks, [keys[i] for i in chosen], fingerprint == REFERENCE
-    )
+    assert fingerprint == REFERENCE
+    actual = replay(path, folder, marks, [keys[i] for i in chosen])
     print("joint margins for 44", actual)
     np.testing.assert_allclose(actual, b + delta[chosen].sum(0), atol=1e-10, rtol=0)
     assert min(actual) > 0
