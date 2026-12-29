@@ -65680,4 +65680,4 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 ## Codas as text on a 31 ms grid
 
-[T-4426](text-grid/README.md) · [plan](text-grid/plan.md). `python3 -I experiments/text-grid/text_grid.py DominicaCodas.csv` with the table of S01, about 4 minutes. Expect .991, .963, .988 and .989.
+[T-4426](text-grid/README.md) · [plan](text-grid/plan.md). `python3 -I experiments/text-grid/text_grid.py DominicaCodas.csv` with the table of S01, about 4 minutes. Expect .991, .963, .988 and .989. With `tools/coda-pairs.csv` as second argument one row for each coda: .992, .961, .991 and .991. [forest.py](text-grid/forest.py) replays the planned score and the sinking control, about 10 minutes.

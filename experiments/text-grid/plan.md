@@ -1,6 +1,6 @@
 # Plan: codas as text on a 31 ms grid
 
-The part of our plan of 28 December 2026 that concerns this question, copied unchanged. It was locked by checksum on our own computer before the score. `text_grid.py` was written later, in review. The programs named here need our own folders and are not included.
+The part of our plan of 28 December 2026 that concerns this question, copied unchanged. It was locked by checksum on our own computer before the score. `text_grid.py` was written later, in review. After review `grid.py` is included as it was locked, and `forest.py` runs it on public files.
 
 ## Idea 9. Codas as text on a 31 ms grid
 **Done before?** Not this. #3399: Pacific gaps measured in steps of 12.5 ms change no verdict that could be tested, but make calls look equal. #962, #972: rounding makes false repeats. New: how well type, and sinking, can still be told.

@@ -1,5 +1,6 @@
 """Codas written as text on a time grid: how often is the call type still told? Standard library only, written in review.
-Usage: python3 -I text_grid.py DominicaCodas.csv
+Usage: python3 -I text_grid.py DominicaCodas.csv [coda-pairs.csv]
+With tools/coda-pairs.csv, the second row of a call that two tags recorded is left out, after the types were chosen.
 A call gets the commonest type among the 5 nearest calls of OTHER days with the same number of clicks seen (sum of gap differences).
 Score: share told rightly, mean over types. 'Text' = one sign per cell, so two clicks in one cell become one. 'Gaps' = each gap rounded alone, no click lost."""
 import csv, random, sys
@@ -10,16 +11,19 @@ def day(s):
         try: return datetime.strptime(s.strip(), f).date()
         except ValueError: pass
     raise ValueError(s)
-R = []
-for r in csv.DictReader(open(sys.argv[1], encoding='utf-8-sig')):
+R, lines = [], []
+for line, r in enumerate(csv.DictReader(open(sys.argv[1], encoding='utf-8-sig')), 2):
     n = int(float(r['nClicks']))
     if 'NOISE' in r['CodaType'] or not 3 <= n <= 10: continue
     g = [1000 * float(r[f'ICI{i}']) for i in range(1, n)]
-    R.append((r['CodaType'], day(r['Date']), g))
-size, days = Counter(t for t, _, _ in R), defaultdict(set)
+    R.append((r['CodaType'], day(r['Date']), g)); lines.append(line)
+size, days, second = Counter(t for t, _, _ in R), defaultdict(set), set()
 for t, d, _ in R: days[t].add(d)
-R = [r for r in R if size[r[0]] >= 50 and len(days[r[0]]) >= 5 and min(r[2]) > 0]
-types = sorted({t for t, _, _ in R}); print(len(R), 'calls,', len(types), 'types,', len({d for _, d, _ in R}), 'days')
+if len(sys.argv) > 2:
+    P = [r for r in csv.DictReader(open(sys.argv[2], encoding='utf-8')) if r['table'] == 'DominicaCodas']
+    for r in P: second.add(int(r['line']) if r['click_twice'] == r['line'] else int(r['other_line']))
+R = [r for r, k in zip(R, lines) if size[r[0]] >= 50 and len(days[r[0]]) >= 5 and min(r[2]) > 0 and k not in second]
+types = sorted({t for t, _, _ in R}); print(len(R), 'rows,', len(types), 'types,', len({d for _, d, _ in R}), 'days')
 rng = random.Random(9)
 def text(g, step):
     x = rng.random() * step; c = [0]

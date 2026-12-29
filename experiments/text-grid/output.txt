@@ -1,4 +1,4 @@
-7945 calls, 19 types, 97 days
+7945 rows, 19 types, 97 days
 exact gaps               0.991
 text, 31.25 ms           0.963
 text, 10 ms              0.988
