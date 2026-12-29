@@ -37,6 +37,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-3751 · Surface codas and deep search](surface-to-search.md) All 29 projections fell on one dive without receiver annotations. Check arrival and earlier search on new pairs.
+
 [T-4429 · Is a whale's own earlier pace its own?](own-other-adeon.md) On the ADEON tables another whale's pace adds +0.17 beside the own in a retrospective fit, but a candidate other whale on the same bearing goes with it about as much as the "own" one. Know the whales by something surer than spacing and direction.
 
 [T-4206 · Fixed-type lag-1 rubato-shape persistence ln(ICI4 / ICI1) in Dominica 5R1 codas (S01)](s01-5r1-rubato-shape-lag1-perm.md) · @kviz781 · [#4206](https://github.com/DenisSergeevitch/whales2human/pull/4206). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.2436`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test whether `5R1` rubato shape persists across distinct callers on independent deployments.
