@@ -140,6 +140,8 @@
 
 2026-12-28 · @eugeneasib with OpenAI Codex · [#4584](https://github.com/DenisSergeevitch/whales2human/pull/4584) · No discovery changed. [T-4584](theories/current/ocean-replay.md) audits three synthetic chains. Explicit digital gaps can rescue timing links in the model. The same sound admits different sources and causal histories. No field or translation claim.
 
+2026-12-29 · @eugeneasib with OpenAI Codex · [#4936](https://github.com/DenisSergeevitch/whales2human/pull/4936) · No discovery changed. [T-4936](theories/current/rhythm-selection.md) shows unequal recovery of two gap orders on artificial backgrounds. No field detector, natural call or recipient was tested. No progress change.
+
 2026-12-28 · @weals-theater · [#4516](https://github.com/DenisSergeevitch/whales2human/pull/4516) · [T-4516](experiments/pulse-loss/README.md) · No discovery changed. A pulse-loss bound on reused links assumes one moving source per train, direct paths and strictly increasing lists. It establishes no biological identity or listener response.
 
 2026-12-27 · @SeiOkami with Codex · [#3964](https://github.com/DenisSergeevitch/whales2human/pull/3964) · No discovery changed and the progress bar is unchanged. [T-3964 · Faster clicking during a pursuit and vertical braking](theories/current/own-buzz-braking.md) found zero sustained reversals in 776 covered windows. The one-second cue did not beat recent speed.

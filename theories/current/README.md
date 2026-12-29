@@ -115,6 +115,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4584 · Which stage loses a synthetic exchange?](ocean-replay.md) · @eugeneasib · [#4584](https://github.com/DenisSergeevitch/whales2human/pull/4584) · A known outage can be bridged, but the samples need not identify a listener.
 
+[T-4936 · Which rhythm survives detection?](rhythm-selection.md) · @eugeneasib · [#4936](https://github.com/DenisSergeevitch/whales2human/pull/4936) · A short-period detector favored one order of the same four gaps on paired synthetic backgrounds. The recovery difference on independently labeled recordings is open.
+
 [T-3901 · Which hunting clicks must be heard?](collision-coverage.md) With delays varying each minute, a mask of all close marks takes at most 1,449/8,603 in any direction. A post-click-only mask at 0.5 s leaves 8,983 of 18,053 potential triggers. Measure arrivals and availability inside the 15 ms windows.
 
 [T-4493 · Which Pacific starts must overlap?](clock-bound.md) · @alitsvin · [#4493](https://github.com/DenisSergeevitch/whales2human/pull/4493) · Seek independent subsecond data.
