@@ -86,6 +86,8 @@ After minus before has p = .071, and that rule still says "unclear". Scored with
 
 ## What would settle it
 
+[A whole artificial pulse on the nearest sample](../../experiments/nearest-pulse/README.md) reproduced the alignment pattern of [#4653](https://github.com/ivanbaluta/whales2human/blob/db39198c2784397807eb0f2b5a2c1a85a48fa8e1/experiments/pulse-grid/README.md) at two amplitudes (@ivanbaluta, [#4665](https://github.com/DenisSergeevitch/whales2human/pull/4665)). At 10 Hz the alignment advantage rose from 45.85 to 61.00 points at the same pulse total. Test whether the pattern survives when the scorer also reads only the nearest sample. The pattern alone cannot establish timing precision within a sample or identify a caller.
+
 Sound from one close pair, 090 or 091 of April 2015. On the maker's own tag its clicks should be far louder and arrive from a fixed direction. Score the named stretches blind to the cue.
 Until then, a test on close pairs should report its result three ways: all starts, own starts only, and none of the doubtful ones.
 
