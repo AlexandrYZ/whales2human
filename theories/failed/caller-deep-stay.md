@@ -333,7 +333,7 @@ changes the verdict.*
 ## What this does and does not show
 
 - **The rival left little room.** The movement rival alone leaves a
-  squared error of 0.034 on ln R, a typical error of about 20% on the
+  squared error of 0.034 on ln R (0.021 within documented wear), a typical error of about 20% on the
   time left. A deep coda's stage of the dive is almost fixed by depth,
   vertical speed and time since the surface. Any acoustic cue has only a
   small residual to explain, and here ln duration did not explain it on
@@ -348,7 +348,7 @@ changes the verdict.*
   within documented wear (18 in 16 in the planned run).
   Caller identity is not modelled. One whale (JOCASTA) links the scored
   splits, and sw103a's whale is unidentified (see above).
-- **Room to gain.** With a rival error of 0.034, the test cannot tell
+- **Room to gain.** With a rival error of 0.034 or 0.021, the test cannot tell
   "the coda carries nothing" apart from "there was almost nothing left
   to forecast".
 - **Depth faults.** #1927 lists S06 depth sensor faults and #2032 asks
