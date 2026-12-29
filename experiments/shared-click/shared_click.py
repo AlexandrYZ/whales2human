@@ -172,7 +172,8 @@ def twins(head, rows, other, others):
     return {n: k for n, k in found.items() if k is not None and alike(rows[n], others[k]) and int(float(rows[n][at["nClicks"]])) <= len(gaps) + 1}
 
 
-def make(inputs, out, seed=SEED):
+def make(inputs, out, seed=SEED, kinds=""):
+    """With kinds="controls" only the two controls, for more draws of them"""
     inputs, out = Path(inputs).resolve(), Path(out).resolve()
     found = {f.name: f for f in sorted(inputs.rglob("*")) if f.is_file()}
     if out.exists() and any(out.iterdir()):
@@ -186,6 +187,8 @@ def make(inputs, out, seed=SEED):
     same = {name: twins(head, rows, t[0], t[1]) for name, t in others.items()}
     own = {name: dict(zip(("first", "second", "drop"), sides(shared(t[0], t[1])[0]))) for name, t in others.items() if "TsTo" in t[0]}
     for kind, (gone, lost) in versions.items():
+        if kinds == "controls" and kind not in CONTROLS:
+            continue
         sums = {}
         for name in raw:
             if kind == "whole":
@@ -296,7 +299,7 @@ def find(out, work, which="all", part="", minutes="60"):
     if not (work / "scope.json").exists():
         (work / "scope.json").write_text(json.dumps(scope()))
     todo = commands(work, json.loads((work / "scope.json").read_text()))
-    page = pages(work, {job[0]: job[1] for job in todo})
+    result = pages(work, {job[0]: job[1] for job in todo})
     kinds = ("whole", *REPAIRS, *CONTROLS)
     names = {k: {} for k in kinds}
     for k, found in names.items():
@@ -306,15 +309,15 @@ def find(out, work, which="all", part="", minutes="60"):
     before = {r["program"]: r["answer"] for r in csv.DictReader(open(HERE.parent / "tag-off/late-codas.csv"))}
 
     def rank(job):
-        """Those that ran on the published table already, then those that ran in T-4389, the untried, the slow and those without input"""
+        """Those that ran on the published table already, the fastest first, then those that ran in T-4389, the untried, the slow, those without input"""
         x = before.get(job[0], "")[:3]
-        return not at(job).exists(), {"": 1, "too": 2, "inp": 3}.get(x, 0), next((n for n, d in enumerate(lc.PLACES) if page[job[0]].startswith(d)), 3)
+        return json.loads(at(job).read_text())["sec"]["whole"] if at(job).exists() else 1e9, {"": 1, "too": 2, "inp": 3}.get(x, 0), next((n for n, d in enumerate(lc.PLACES) if result[job[0]].startswith(d)), 3)
 
     def done(job):
         if not at(job).exists():
             return False
         runs = json.loads(at(job).read_text())["runs"]
-        return which == "whole" or "rows" in runs or bool(first_stage(job[0], page[job[0]], runs["whole"])[0])
+        return which == "whole" or "rows" in runs or bool(first_stage(job[0], result[job[0]], runs["whole"])[0])
     todo = sorted((job for job in todo if part in job[0] and not done(job)), key=rank)
     jobs, lock = queue.Queue(), threading.Lock()
     for job in todo:
@@ -327,7 +330,7 @@ def find(out, work, which="all", part="", minutes="60"):
         for name in (*kinds, "again"):
             if name in runs or name == "again" and not any(moved(runs, x) for x in kinds[1:]):
                 continue
-            if name == "first" and (which == "whole" or first_stage(program, page[program], runs["whole"])[0]):
+            if name == "first" and (which == "whole" or first_stage(program, result[program], runs["whole"])[0]):
                 break
             if to.resolve() != to:
                 raise RuntimeError(f"a program put a link in the place of {to}")
@@ -351,7 +354,10 @@ def find(out, work, which="all", part="", minutes="60"):
                     job = jobs.get_nowait()
             except queue.Empty:
                 return
-            one(w, *job)
+            try:
+                one(w, *job)
+            except Exception as e:                                 # one odd program must not stop the others
+                print(job[0], repr(e), flush=True)
 
     threads = [threading.Thread(target=worker, args=(i,)) for i in range(int(os.environ.get("AUDIT_WORKERS", 3)))]
     for t in threads:
@@ -611,7 +617,7 @@ def table(work):
 
 if __name__ == "__main__":
     what, rest = (sys.argv[1:2] or [""])[0], sys.argv[2:]
-    if what == "make" and len(rest) in (2, 3):
+    if what == "make" and len(rest) in (2, 3, 4):
         make(*rest)
     elif what == "find" and len(rest) in (2, 3, 4, 5):
         find(*rest)
