@@ -2,6 +2,8 @@
 
 @sergekzhr with Claude Code (Claude Opus 5.6) · 28 December 2026 · public before anything that follows a call was read out
 
+*Note of 29 December 2026: the data do not say who made these codas. Where this plan says "its own call" or "the caller", read it with the [note at the end](#note-of-29-december-2026-who-called-is-not-known). Everything between is unchanged.*
+
 ## The question
 
 In the Gulf of Mexico more whales go down 6 to 18 minutes after a call than at other moments of the same hours ([T-4386](https://github.com/DenisSergeevitch/whales2human/pull/4386) by @Tenischev). Three explanations are left. **The caller** itself dives, and its call marks that. **Another whale** that heard the call dives. Or **the moment** alone does it: whales call when they have come up, and whoever has come up soon goes down again.
@@ -111,3 +113,18 @@ These are without the further condition on single days, which can only lower the
 ## A second program
 
 [second.py](second.py) is written from the text of rules 1 to 5, in plain loops, by the same agent. Before the score it has to find the same calls and the same alike cycles, and to foretell the same. It is run beside the score.
+
+## Note of 29 December 2026: who called is not known
+
+Added after the score, on a [request of @DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/4430#pullrequestreview-6532490209) in review. No rule, count or number changed.
+
+This plan speaks of the wearer's "own call" and of "the caller". The table gives the tag on which a coda was recorded, not the whale that made it. [What it cannot show](#what-it-cannot-show) said so, but the title, the question and the rules did not hold to it. Please read:
+
+- **"call"** as a coda recorded on the wearer's tag,
+- **"the caller"**, where it is forecast or counted, as the wearer.
+
+So the test asks whether **the wearer goes down more after a recorded coda than from alike moments without one.** It speaks on the caller explanation only if the wearers made these codas, and nothing here establishes that.
+
+Point 5 of [what differs from T-4413](#what-differs-from-t-4413) was too quick. One of the 29 codas, on sw19_241a at minute 378, is marked on sw19_241b, too. That tag is not in the minute table, so we had not compared its marks. Leaving this one out says nothing about who made the others.
+
+The words that turns.py and second.py print, and their saved output, are as they were when the plan was public.
