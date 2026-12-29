@@ -77,10 +77,23 @@ def compare(record, matched, early_k, late_k):
         assert Fraction(actual["b_cap"]) * SCALE * k == abs(b_mid)
         assert Fraction(actual["b_min"]) * SCALE * k == smallest
         assert Fraction(actual["b_max"]) * SCALE * k == largest
-        # The analytical ramp at this magnitude must have exactly the
-        # prescribed signed change by the independently integrated kernel.
-        assert a_mid / SCALE / k * k == a_mid / SCALE
-        assert b_mid / SCALE / k * k == b_mid / SCALE
+        corner, ramp = (
+            (-1, lambda t: min(t + 1, 0)) if path == "early"
+            else (1, lambda t: max(t - 1, 0))
+        )
+        pre_sum = Fraction(
+            max(up - 1, q_minus_changes - 1) + min(up + 1, q_minus_changes + 1), 2 * SCALE
+        )
+        for change in (a_mid / SCALE, b_mid / SCALE):
+            slope = change / k
+            intercept = pre_sum / 2 - slope * window(ramp, -5, corner)
+
+            def velocity(t):
+                return intercept + slope * ramp(t)
+
+            pre = window(velocity, -5, corner)
+            post = window(velocity, 2, corner)
+            assert pre == pre_sum / 2 and post - pre == change
 
 
 def main():

@@ -62,12 +62,12 @@ def fit_rates(reported_a, reported_b, reported_pre, reported_post):
 
 def early_ramp_integral(t):
     # The lower extension at -5.9 has no effect on these pressure samples.
-    return min(t + 1, 0) ** 2 / 2
+    return min(t + 1, F(0)) ** 2 / 2
 
 
 def late_ramp_integral(t):
     # The upper extension at +7 has no effect on these pressure samples.
-    return max(t - 1, 0) ** 2 / 2
+    return max(t - 1, F(0)) ** 2 / 2
 
 
 def mean_endpoint(position, t):
