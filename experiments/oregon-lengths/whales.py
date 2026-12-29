@@ -1,7 +1,7 @@
 """How long are the sperm whales off Oregon? From the pulses inside their clicks, on the two hydrophones of T-1778
 
     python3 whales.py fetch SAMPLE RAW          both files of every slot in which T-1778 found whales on both hydrophones, against its SHA-256. SAMPLE is spring, autumn or third (July and August)
-    python3 whales.py measure SAMPLE RAW OUT    one line for each train of clicks of a whale: SAMPLE.csv, and SAMPLE-files.csv with their number in every file. OUT, a new folder for this program, keeps one small file for a slot, so it can be stopped and started
+    python3 whales.py measure SAMPLE RAW OUT    one line for each train of clicks of a whale: OUT/SAMPLE.csv, and OUT/SAMPLE-files.csv with their number in every file. OUT, a new folder for this program, keeps one small file for a slot, so it can be stopped and started
     python3 whales.py control RAW OUT           groups of small whales from the Atlantic, whose lengths four hydrophones have told, laid into Oregon sound without whales: control.csv, and control-recordings.csv with all 30 recordings
 
 A click of a sperm whale is a series of pulses. The time from one to the next is the time that sound needs through the head and back, so it grows with the body.
@@ -166,14 +166,16 @@ def measure(sample, raw, out):
 
         q.append(kept(out, name(r.date, r.time), work).assign(date=r.date, time=r.time))
         print(len(q), "of", len(f), "slots", flush=True)  # no lengths before the count
-    f[["date", "time"]].assign(trains=[len(x) for x in q]).to_csv(HERE / f"{sample}-files.csv", index=False)  # every file, also those without a train
-    pd.concat(q, ignore_index=True)[["date", "time", *COLUMNS]].to_csv(HERE / f"{sample}.csv", index=False)
+    f[["date", "time"]].assign(trains=[len(x) for x in q]).to_csv(out / f"{sample}-files.csv", index=False)  # every file, also those without a train
+    pd.concat(q, ignore_index=True)[["date", "time", *COLUMNS]].to_csv(out / f"{sample}.csv", index=False)
 
 
 def control(raw, out):
     """30 recordings of Blake Escarpment, each with a whale under 3.4 ms whose spacing is known and clear (T-1978), most with others too. Two of the four hydrophones, 0.6 m apart, go into three slots off Oregon without whales, so loud that Blake's own noise is as loud as Oregon's. Five minutes of each after its first one, or what there is"""
     import lander
+    import soundfile
 
+    blake = pd.read_csv(HERE.parent / "dive-starts" / "recordings.csv").set_index("recording").sha256
     known = pd.read_csv(HERE.parent / "adeon" / "length-development.csv")
     small = known[(known.clear == 1) & (known.clicks >= 150) & (known.spacing < 3.4)]
     names = small.recording.drop_duplicates().sample(30, random_state=11).sort_values()
@@ -187,7 +189,9 @@ def control(raw, out):
         def work():
             fetch(raw, date, time, pins)  # noqa: B023
             x, y = load(raw, date, time, pins)  # noqa: B023
-            w = lander.load(f"adeon/audio/ble/adeon_ble_{a.split('.')[0].lower()}.1-2-3-4.16/audio/{a}.flac")[:2, 960000:5760000]  # noqa: B023
+            whole = lander.fetch(f"adeon/audio/ble/adeon_ble_{a.split('.')[0].lower()}.1-2-3-4.16/audio/{a}.flac")  # noqa: B023
+            assert hashlib.sha256(whole).hexdigest() == blake[f"{a}.flac"], a  # noqa: B023
+            w = soundfile.read(io.BytesIO(whole), dtype="float32", always_2d=True)[0].T[:2, 960000:5760000]
             w = np.stack([signal.resample_poly(v, 4, 1) for v in w]).astype("f4")
             m = min(len(x), len(y), w.shape[1])
             line, k = p.clock(p.hear(x)[3], x, y), np.arange(m)
@@ -201,8 +205,8 @@ def control(raw, out):
         q.append(d.assign(recording=a, noise=name(date, time)))
         rows.append((a, name(date, time), " ".join(f"{v:.3f}" for v in sorted(s)), len(d), d.spacing_ms.notna().sum(), (d.spacing_ms < 5).sum(), (d.spacing_ms >= 7).sum()))
         print(n + 1, "of", len(names), *rows[-1], flush=True)
-    pd.concat(q, ignore_index=True)[["recording", "noise", *COLUMNS, "known_ms"]].to_csv(HERE / "control.csv", index=False)
-    pd.DataFrame(rows, columns=["recording", "noise", "known_ms", "trains", "measured", "under_5_ms", "from_7_ms"]).to_csv(HERE / "control-recordings.csv", index=False)
+    pd.concat(q, ignore_index=True)[["recording", "noise", *COLUMNS, "known_ms"]].to_csv(out / "control.csv", index=False)
+    pd.DataFrame(rows, columns=["recording", "noise", "known_ms", "trains", "measured", "under_5_ms", "from_7_ms"]).to_csv(out / "control-recordings.csv", index=False)
 
 
 if __name__ == "__main__":

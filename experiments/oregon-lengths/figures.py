@@ -1,6 +1,7 @@
-"""lengths.png: every measured train by date and length, from spring.csv, third.csv and autumn.csv. python3 figures.py"""
+"""lengths.png: every measured train by date and length, from spring.csv, third.csv and autumn.csv. python3 figures.py OUT.png"""
 
 import pathlib
+import sys
 
 import matplotlib
 
@@ -52,4 +53,4 @@ b.set(ylabel="From pulse to pulse, ms", yticks=range(1, 11))
 b.spines["right"].set_visible(True)
 b.spines["right"].set_color("#94a3b8")
 fig.tight_layout()
-fig.savefig(HERE / "lengths.png", dpi=110)
+fig.savefig(sys.argv[1], dpi=110)

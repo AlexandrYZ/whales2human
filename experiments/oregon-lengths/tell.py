@@ -39,9 +39,19 @@ def slots(sample):
     return f, q
 
 
-def who(sample):
-    """Which spacings were measured, by slot, by day and by stay of T-1778"""
+def left(sample, without=None):
+    """The files and trains of a season, or what is left of them without some files, or without trains at some times"""
     f, q = slots(sample)
+    if without:
+        files, near = without
+        f, q = (t[[x not in files for x in zip(t.date, t.time)]] for t in (f, q))
+        q = q[[not near(v) for v in q.spacing_ms]]
+    return f, q
+
+
+def who(sample, without=None):
+    """Which spacings were measured, by slot, by day and by stay of T-1778. A verdict only on the whole season"""
+    f, q = left(sample, without)
     stay = pd.read_csv(HERE.parent / "oregon-pair" / "dates.csv").set_index("date").stay
     m = q[q.spacing_ms.notna()]
     print(f"\n{TITLES[sample]}: {len(f)} slots with whales on {f.date.nunique()} days and in {f.date.map(stay).nunique()} stays. {len(q)} trains with 16 clean clicks or more, {len(m)} measured, in {len(set(zip(m.date, m.time)))} slots")
@@ -60,7 +70,8 @@ def who(sample):
     d = 5.736 + 1.258 * daily(q).spacing_ms  # metres, Growcott and others 2011
     if len(d):
         print(f"   THE LENGTH of the large ones, one train a day: {d.median():.1f} m in the middle of {len(d)} days, {d.min():.1f} to {d.max():.1f} m")
-    print("   RULE 1, three days or more with a large spacing in two calendar weeks or more:", "held" if held else "open")
+    if not without:
+        print("   RULE 1, three days or more with a large spacing in two calendar weeks or more:", "held" if held else "open")
     return held
 
 
@@ -107,9 +118,9 @@ def test(parts, shuffles=SHUFFLES):
     return now, n, (1 + more) / (1 + shuffles)
 
 
-def again(samples):
-    """Is the large male of two to five days later the same more often than by chance?"""
-    parts = [thin(d.hour.to_numpy(), d.spacing_ms.to_numpy()) for d in (daily(slots(s)[1]) for s in samples)]
+def again(samples, without=None):
+    """Is the large male of two to five days later the same more often than by chance? A verdict only on the whole seasons"""
+    parts = [thin(d.hour.to_numpy(), d.spacing_ms.to_numpy()) for d in (daily(left(s, without)[1]) for s in samples)]
     print("\nThe same length two to five days later? One large train a day, days at least 48 hours apart")
     stay = pd.read_csv(HERE.parent / "oregon-pair" / "dates.csv").set_index("date").stay
     for s, (hour, ms) in zip(samples, parts):
@@ -117,36 +128,30 @@ def again(samples):
         of = (pd.Timestamp("2023-01-01") + pd.to_timedelta(hour, "h")).strftime("%Y-%m-%d").map(stay).to_numpy()
         gap, same = np.abs(hour[j] - hour[i]), np.abs(ms[i] - ms[j]) < ALIKE
         near, far = (gap >= NEAR[0]) & (gap < NEAR[1]), gap >= FAR
+        one, two = near & (of[i] == of[j]), near & (of[i] != of[j])
         print(
-            f"   {TITLES[s]}: {len(ms)} days, {same[near].sum()} of {near.sum()} pairs within {ALIKE} ms two to five days apart, {same[far].sum()} of {far.sum()} ten days and more apart. Of the near pairs {same[near & (of[i] == of[j])].sum()} of {(near & (of[i] == of[j])).sum()} lie in one stay of T-1778, {same[near & (of[i] != of[j])].sum()} of {(near & (of[i] != of[j])).sum()} in two. In order: "
+            f"   {TITLES[s]}: {len(ms)} days. Under {ALIKE} ms apart: {same[near].sum()} of {near.sum()} pairs two to five days apart ({same[one].sum()} of {one.sum()} in one stay of T-1778, {same[two].sum()} of {two.sum()} in two), {same[far].sum()} of {far.sum()} pairs ten days and more apart. In order: "
             + ", ".join(f"{v:.2f}" for v in ms)
         )
     now, n, p = test(parts)
-    print(f"   together {n} near pairs, {100 * now:+.0f} points over chance, p = {p:.4f}" if n else "   no comparison")
-    held = n >= 10 and now > 0 and p <= 0.05
-    print("   RULE 2, ten near pairs or more, more alike than ten days apart, p at most 0.05:", "held" if held else "open")
-    return held
+    print(f"   together {n} near pairs, share of alike pairs {100 * now:+.0f} percentage points against the far pairs, each season by itself and weighted by its near pairs, p = {p:.4f}" if n else "   no comparison")
+    if not without:
+        print("   RULE 2, ten near pairs or more, more alike than ten days apart, p at most 0.05:", "held" if n >= 10 and now > 0 and p <= 0.05 else "open")
 
 
 def beside(samples):
-    """No verdict: the same without the files whose directions T-1778 doubts, without those in which it heard the station knock, and without the trains at a multiple of its ping"""
+    """No verdict: both summaries again without the files whose directions T-1778 doubts, without those in which it heard the station knock, and without the trains at a multiple of its ping"""
     f = pd.read_csv(HERE.parent / "oregon-pair" / "files.csv")
     knocking = set(zip(f.date[f.knocking == 1], f.time[f.knocking == 1]))
-    print("\nBeside it, no verdict")
-    for name, leave in (
-        ("the files with a doubtful direction", lambda q: [x in DOUBTED for x in zip(q.date, q.time)]),
-        ("the files with knocking", lambda q: [x in knocking for x in zip(q.date, q.time)]),
-        (f"the trains within 0.08 ms of two or three times {PING} ms, as the ping of the station repeats itself", lambda q: [min(abs(v - 2 * PING), abs(v - 3 * PING)) < 0.08 for v in q.spacing_ms]),
+    for name, without in (
+        ("the files with a doubtful direction", (DOUBTED, lambda v: False)),
+        ("the files with knocking", (knocking, lambda v: False)),
+        (f"the trains within 0.08 ms of two or three times {PING} ms, as the ping of the station repeats itself", ((), lambda v: min(abs(v - 2 * PING), abs(v - 3 * PING)) < 0.08)),
     ):
-        text, parts = [], []
+        print(f"\n==== Beside it, no verdict: without {name}")
         for s in samples:
-            q = slots(s)[1]
-            out = np.array(leave(q), bool)
-            d = daily(q[~out])
-            text.append(f"{TITLES[s]} {(q.spacing_ms[out] >= LARGE).sum()} large trains less, {len(d)} days with one, in {weeks(d.date)} calendar weeks")
-            parts.append(thin(d.hour.to_numpy(), d.spacing_ms.to_numpy()))
-        now, n, p = test(parts)
-        print(f"   without {name}: " + "; ".join(text) + (f"; {n} near pairs, {100 * now:+.0f} points over chance, p = {p:.4f}" if n else "; no comparison"))
+            who(s, without)
+        again(samples, without)
 
 
 def after():
