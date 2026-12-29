@@ -10976,6 +10976,10 @@ give a 95% t interval of +7.0 to +14.6 points over nine dates and
 
 [T-3557 · Result](../theories/failed/clicks-without-direction.md) · [Plans, inputs and commands](clicks-without-direction/README.md) · [Replay without field data](clicks-without-direction/test_method.py). Reuse the T-2648 dates. Expect 1,387/2,445 gap orders and 1,717/3,069 recording lists correct for magnitude. With the full fit, shifting magnitude alone gives 58.95% for order and shifting direction alone 54.43%. [When both lists are active](clicks-without-direction/README.md#two-trains-at-once) check each sensor separately.
 
+## Does a sensor trace follow the 55 marks shared with the boat?
+
+[T-2648](shared-run/README.md) · [#4621](https://github.com/DenisSergeevitch/whales2human/pull/4621) · @ivanbaluta. On 10 April 2015 the first 48 shared marks on 100b lost to reversed gaps on both clocks. Moving one click later changed the answer. [Plan](shared-run/plan.md) and [replay](shared-run/README.md#replay) with S120, S429C and S06.
+
 ## Matching the call on two recorders
 
 [T-3643](../theories/failed/click-source-clocks.md) · [Replay and input hashes](click-source-clocks/README.md) · [Archive search](click-source-clocks/search.md). Regular clicks aligned 89/89 bracketed social calls within 100 ms on two reused dates. A constant did as well. Using the local marks on each instrument, movement picked the side given sole credit in 72/141 calls, 45.19% by side and date. No independently verified emitter.
