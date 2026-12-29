@@ -34,6 +34,8 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/check.py "$D/clall
 
 Run [check.py](check.py) second on the verified files. It separately bins original marks, checks delay bands by sorted ranks, samples pressure on a centisecond clock and solves augmented least squares. It checks primary counts 140/174/56/206/138, all five MSEs within 0.0000001 m² in the primary, shifted and stricter runs, the primary best-step bound, and the 612-block diagnostic with 106 and 93 changes. This is a second calculation by the same agent on the same recordings. No manual event selection.
 
+The [post-result geometry check](review-plan.md#could-impossible-approach-distances-explain-the-loss) in the same command limits predicted approach to the initial separation. Between step sizes at which a prediction reaches that limit, only uncapped rows with a nonzero sign vary. Their weighted mean signed residual minimizes the quadratic before restricting the step to that interval. Compare all interval optima and endpoints. Expect a best step of 0.10188 m and a saving of 0.17477% for the primary sample. Separate numerical minimization on each interval with the original scorer confirmed the four ceilings.
+
 ## Later dates
 
 [Transfer result](transfer.md) · [Plan](transfer-plan.md) · [Post-result earlier-motion check](before-plan.md). Same environment and verified files. The added S429C lists are sw18_140a/b and sw21_215a/b. Credit the Dominica and Azores field and annotation teams. Use no other views of either date.

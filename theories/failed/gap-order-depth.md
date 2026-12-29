@@ -43,6 +43,8 @@ One shortening on 1 April lost pressure follow-up at −2 s. No other refit lost
 
 29 December 2026 · All these checks use previously studied encounters. [Replay guide and timeline](../../experiments/gap-order-depth/README.md).
 
+**Could impossible forecasts explain the loss?** B can close at most the initial depth gap. [Capping the two forecasts there](https://github.com/H1D/whales2human/blob/d59baef9e333ee821cca82925f0e7659d49d2834/experiments/gap-order-depth/review-plan.md#could-impossible-approach-distances-explain-the-loss) changed three of 714 predictions for each model. History still beat the half-metre rule, 5.92179 vs 6.06615 m². Even the best constant step with the cap saved only 0.175%. The corresponding ceilings for −2 s, +2 s and the stricter copy screen were 0%, 0.287% and 0.292%.
+
 **Window placement.** The step lost to the full history forecast at all 20 even starts. Changing the start also changed which ordering looked better.
 
 **Later dates.** [Keeping A’s train fixed on two later dates](../../experiments/gap-order-depth/transfer.md) gave 205 more scored forecasts. The step raised error on both dates, even on the same starts across three clock assumptions. A difference in approach was visible before the train. [The 22 unmeasured outcomes](../../experiments/gap-order-depth/missing.md) could change both later comparisons. This also extends [T-1581](depth-direction.md), which used two whole bins of pace and measured speed between future clicks. I identified that close comparison after the first score and before the follow-up.

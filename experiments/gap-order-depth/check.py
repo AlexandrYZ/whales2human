@@ -181,6 +181,34 @@ def predict(day, x, h, y):
     return f
 
 
+def capped(d, f, s, y, weights):
+    """Minimize the clipped error between every pair of changes in active rows."""
+    assert np.all(y <= d)
+
+    def loss(step):
+        return weights @ (np.minimum(d, f + step * s) - y) ** 2
+
+    crossings = (d - f) * s  # signs are 0 or ±1
+    edges = np.unique(np.r_[0, crossings[crossings > 0], np.inf])
+    best = (loss(0), 0)
+    for left, right in itertools.pairwise(edges):
+        # Active immediately to the right of left, even at tied breakpoints.
+        active = ((s > 0) & (crossings > left)) | ((s < 0) & (crossings <= left))
+        if active.any():
+            step = np.average((s * (y - f))[active], weights=weights[active])
+            step = np.clip(step, left, right)
+            best = min(best, (loss(step), step))
+        best = min(best, (loss(left), left))
+    print("above cap history, step", (f > d).sum(), (f + 0.5 * s > d).sum())
+    print(
+        "capped MSE history, step, best step size, best gain %",
+        loss(0),
+        loss(0.5),
+        best[1],
+        100 * (1 - best[0] / loss(0)),
+    )
+
+
 def verify(rows, expected):
     day, side, block, x, s, h, y = map(np.array, zip(*rows))
     f = predict(day, x, h, y)
@@ -195,6 +223,7 @@ def verify(rows, expected):
     print("counts", np.bincount(day), "tightening", int(sum(s > 0)))
     print("MSE", *(f"{v:.7f}" for v in mse))
     print("largest harm", day[worst], side[worst], block[worst] * 40, round(float(y[worst]), 6))
+    capped(x[:, 0], f, s, y, weights)
     assert len(day) == expected[0]
     np.testing.assert_allclose(mse, expected[1:], atol=1e-7, rtol=0)
     if len(day) == 714:
