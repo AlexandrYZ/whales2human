@@ -1,30 +1,39 @@
 """Is a whale heard as well in autumn as in spring? Trains of clicks of 2024 laid into other files, before anything else is done with them
 
 python3 pilot.py plants RAW2024          plants.csv: eight loud trains of the spring of 2024, from the files of T-1778, each of another day
-python3 pilot.py lay RAW2024 RAW OUT     into each file of pilot.csv two trains at four levels, one at a time: OUT/*.csv. Run it again after a break
-python3 pilot.py tell OUT                how many are found again, by season and level. Shows nothing of the whales that are in the files themselves
+python3 pilot.py lay RAW2024 RAW OUT [K N]   two trains at four levels, one at a time, into 24 files of each season in which the rule hears no whale before. OUT gets a small table for each file. The files are tried
+                                             in the order of pilot2.csv and fetched. Run it again after a break. With K and N a worker takes the K-th of every N groups of season and hours
+python3 pilot.py tell OUT                how many are found again, by season and level. How many files with whales were passed over stays in OUT until the count is done
 
 RAW2024 holds DATE T TIME-105.mseed as ../oregon-lengths/whales.py fetches them, RAW the files of fetch.py. Needs obspy, numpy, scipy, pandas, numba
 """
 
+import hashlib
 import io
 import pathlib
 import sys
 
 import numpy as np
 import pandas as pd
+from scipy import ndimage, signal
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "oregon-pair"))
 import pair as p  # noqa: E402
-from fetch import pinned, same  # noqa: E402
+from fetch import fetch  # noqa: E402
 
 FS = p.FS
 BEFORE, AFTER, EDGE = int(0.002 * FS), int(0.020 * FS), int(0.001 * FS)  # samples kept around a click
 LONG, LEAST = 60, 20  # seconds and clicks of a train that is laid in
 LEVELS = (50, 54, 58, 62)  # dB of a count: the loudest 0.27 ms of the median click at 3 to 8 kHz
-WHOLE = 290  # s, shorter files are not used
-LIST = "pilot"  # winter.py takes another list and other pairs
+WHOLE, DENSE = 290, 1500  # s, shorter files are not used; so many clicks in a file are many
+LIST = "pilot2"  # winter.py takes another list and other pairs. The first pilot is pilot.csv, pilot-plants.csv and pilot.txt, see plan.md
+PINGS = {  # s from one ping of the station to the next, by the days between two replacements. Found by period.py
+    ("2016-07-22", "2017-08-10"): 2.1900,
+    ("2017-08-10", "2018-06-25"): 2.1500,
+    ("2021-08-23", "2023-08-15"): 1.8808,
+    ("2023-08-29", "2024-08-15"): 1.4354,
+}
 PAIRS = (("2016 autumn", "2017 spring"), ("2021 autumn", "2022 spring"), ("2022 autumn", "2023 spring"))
 
 
@@ -73,15 +82,64 @@ def floor(x):
     return 20 * np.log10(np.median(e))
 
 
-def trains(x):
-    """The trains of T-1778 on one hydrophone, best first: click times and "whale", or why it is none; and whether the station knocks"""
-    t, level, _, ping = p.hear(x)
+def analytic(x, *bands, edge=300.0):
+    """analytic() of pair.py for several bands, with one Fourier transform and one spectrum for all of them. The same numbers in two thirds of the time"""
+    f = np.fft.rfftfreq(len(x), 1 / FS)
+    at, power = signal.welch(x, FS, nperseg=2048, average="median")
+    level = np.sqrt(np.interp(f, at, ndimage.median_filter(power, 5)) + 1e-12)
+    whole = np.fft.rfft(x)
+    for lo, hi in bands:
+        keep = np.clip((f - lo + edge) / edge, 0, 1) * np.clip((hi + edge - f) / edge, 0, 1) / level
+        full = np.zeros(len(x), "c8")
+        full[: len(f)] = whole * keep * 2
+        yield np.fft.ifft(full).astype("c8")
+
+
+def ping(date):
+    """The period of the station's pings on a day"""
+    return next(v for (a, b), v in PINGS.items() if a <= date <= b)
+
+
+def hear(x, about):
+    """hear() of ../oregon-pair/pair.py with one change. There a ping of the station is looked for every 1.42 to 1.46 s, which fits its years 2023 and 2024. Here it is looked for within 1 ms of the period
+    that the station had between these two replacements. Click times and levels, the ping that was found, and how many clicks went with the pings and how many for a strict period of their own"""
+    seconds, periods = len(x) / FS, np.arange(about - 0.001, about + 0.001, 8e-6)
+
+    def beat(t):
+        if len(t) < 20:
+            return 0.0, 0.0, 0.0
+        n, period, phase = p.fold(t, periods, 0.002)
+        return n * period / seconds, period, phase
+
+    ultra, a = analytic(x, (26500.0, 30500.0), p.BAND)
+    high = p.peaks(ultra, 5.0, 1500)[0] / FS
+    i, level = p.peaks(a, p.LOUD, p.MOST)
+    t, keep, first = i / FS, np.ones(len(i), bool), None
+    for _ in range(4):
+        s, period, phase = beat(high)
+        if s < 0.35:
+            break
+        first = first or (period, phase, s)
+        high = high[np.abs(p.off(high, period, phase)) >= 0.004]
+        keep &= np.abs(p.off(t, period, phase) - 0.003) >= 0.010
+    pings = int((~keep).sum())
+    for _ in range(4):
+        s, period, phase = beat(t[keep])
+        if s < 0.25:
+            break
+        keep &= np.abs(p.off(t, period, phase)) >= 0.004
+    return t[keep], level[keep], first, (pings, int((~keep).sum()) - pings)
+
+
+def trains(x, about):
+    """The trains of T-1778 on one hydrophone, best first: click times and "whale", or why it is none; whether the station knocks; and what was heard: clicks, clicks dropped, the ping and in how many cycles it was"""
+    t, level, first, dropped = hear(x, about)
     spec = p.spectra(x, t)
     t, level = t.astype("f4").astype(float), level.astype("f4").astype(float)
     out = [(t[k], "after five better ones" if n >= 5 else "weak" if s < p.ONE else "whale" if p.whale(t[k], spec[k]) else "unlike a whale") for n, (s, k) in enumerate(p.chains(t, level, price=8.0, most=8))]
     heard, knocks = p.lone(t, level, spec, len(x) / FS)
     assert heard == any(why == "whale" for _, why in out)
-    return out, knocks, len(t), ping
+    return out, int(knocks), dict(clicks=len(t), with_pings=dropped[0], strict=dropped[1], ping_s=round(first[0], 4) if first else np.nan, ping_in=round(first[2], 2) if first else np.nan)
 
 
 def cut(x, t):
@@ -97,7 +155,7 @@ def plants(raw):
     rows = []
     for path in sorted(raw.glob("2024-0[456]-*-105.mseed")):
         x, _ = read(path)
-        for t in (t for t, why in trains(x)[0] if why == "whale"):
+        for t in (t for t, why in trains(x, ping(path.name[:10]))[0] if why == "whale"):
             t = t[t < t[0] + LONG]
             if len(t) < LEAST:
                 continue
@@ -128,63 +186,74 @@ def laid(x, clicks, at, start, level):
     return y
 
 
-def found(y, times):
-    """What becomes of the train that was laid in: "whale", why it is none, or "no train". It is ours if ten clicks or more and 70% of the train
-    lie in the pieces that were laid in, from 2 ms before a click to 20 ms after it: a train can also follow an echo in them. And does the station knock?"""
-    out, knocks, _, _ = trains(y)
-    inside = lambda t: ((t[:, None] >= times - BEFORE / FS) & (t[:, None] < times + AFTER / FS)).any(1)  # noqa: E731
-    mine = [why for t, why in out if (m := inside(t)).sum() >= 10 and m.mean() >= 0.7]
-    return "whale" if "whale" in mine else mine[0] if mine else "no train", knocks
+def answer(x, about, laid=None):
+    """What the rule says of a file: 1 if it hears a whale and the station does not knock. And is one of its whales the train that was laid in? It is if ten of its clicks or more, and 70% of them,
+    lie in the pieces that were laid in, from 2 ms before a click to 20 ms after it"""
+    out, knocks, about_it = trains(x, about)
+    whales = [t for t, why in out if why == "whale"]
+    ours = 0
+    if laid is not None:
+        inside = [((t[:, None] >= laid - BEFORE / FS) & (t[:, None] < laid + AFTER / FS)).any(1) for t in whales]
+        ours = int(any(m.sum() >= 10 and m.mean() >= 0.7 for m in inside) and not knocks)
+    return int(bool(whales) and not knocks), ours, knocks, about_it
 
 
 def planned():
-    """What has to be laid in: two trains at four levels into each file of pilot.csv, the same ones into the i-th file of every season"""
-    q = pd.read_csv(HERE / f"{LIST}.csv")
-    q["i"] = 2 * q.groupby(["season", "hours"]).cumcount() + (q.hours == "others")  # so each train comes three times in each season and band of hours
-    assert len(q) == 144 and (q.groupby("season").size() == 24).all() and not q.duplicated("date").any()
-    return q, [(r.season, r.date, r.i, (r.i + 3 * j) % 8, level) for r in q.itertuples() for j in range(2) for level in LEVELS]
+    """The order in which files are tried, and what has to be laid in: two trains at four levels into each of 24 files of a season, the same ones into the i-th file of every season.
+    Even i are files that begin from 03:00 to 12:59 UTC, odd ones begin at other hours"""
+    return pd.read_csv(HERE / f"{LIST}.csv"), sorted((s, i, (i + 3 * j) % 8, level) for pair in PAIRS for s in pair for i in range(24) for j in range(2) for level in LEVELS)
 
 
-def lay(raw24, raw, out):
+def lay(raw24, raw, out, k=0, n=1):
     out.mkdir(parents=True, exist_ok=True)
-    source, q, pins = sources(raw24), planned()[0], pinned(HERE / f"{LIST}.csv")
-    for r in q.sort_values(["i", "season"]).itertuples():
-        path = out / f"{r.date}.csv"
-        if path.exists():
+    source = sources(raw24)
+    for m, ((season, hours), g) in enumerate(planned()[0].groupby(["season", "hours"])):
+        if m % int(n) != int(k):
             continue
-        x, odd = read(same(raw / r.file.replace(":", ""), pins[r.file]))
-        _, knocks, clicks, ping = trains(x)
-        odd |= dict(noise_db=round(float(p.noise(x)), 1), floor_db=round(float(floor(x)), 1), clicks=clicks, ping_s=round(ping[0], 4) if ping else np.nan, knocks=int(knocks))
-        rows = []
-        for j in range(2):
-            n = (r.i + 3 * j) % 8
-            w, at = source[n]
-            start = int(np.random.default_rng([r.i, j]).uniform(1, WHOLE - 1 - at[-1] / FS) * FS)  # the same in every season
-            for level in LEVELS:
-                why, b = found(laid(x, w, at, start, level), (at + start) / FS) if odd["seconds"] >= WHOLE else ("short file", 0)
-                rows.append(dict(season=r.season, hours=r.hours, date=r.date, i=r.i, plant=n, level=level, found=int(why == "whale"), why=why, dropped=int(b)) | odd)
-        pd.DataFrame(rows).to_csv(path.with_suffix(".part"), index=False)
-        path.with_suffix(".part").rename(path)
-        print(r.i, r.season, flush=True)
+        done = 0
+        for r in g.sort_values("rank").itertuples():
+            if done == 12:
+                break
+            path = out / f"{season} {hours} {r.rank:02d}.csv"
+            if not path.exists():
+                file = fetch(raw, r.date, r.file)
+                x, odd = read(file)
+                yes, _, knocks, about = answer(x, ping(r.date))
+                odd |= dict(noise_db=round(float(p.noise(x)), 1), floor_db=round(float(floor(x)), 1), knocks=knocks) | about
+                row = dict(season=season, hours=hours, rank=r.rank, date=r.date, time=r.time, file=r.file, bytes=file.stat().st_size, sha256=hashlib.sha256(file.read_bytes()).hexdigest())
+                if odd["seconds"] < WHOLE or yes:
+                    rows = [row | dict(passed="a whale" if yes else "short") | odd]
+                else:
+                    rows, i = [], 2 * done + (hours == "others")
+                    for j in range(2):
+                        w, at = source[(i + 3 * j) % 8]
+                        start = int(np.random.default_rng([i, j]).uniform(1, WHOLE - 1 - at[-1] / FS) * FS)  # the same in every season
+                        for level in LEVELS:
+                            now, ours, _, _ = answer(laid(x, w, at, start, level), ping(r.date), (at + start) / FS)
+                            rows.append(row | dict(passed="no", i=i, plant=(i + 3 * j) % 8, level=level, found=ours, turned=now) | odd)
+                pd.DataFrame(rows).to_csv(path.with_suffix(".part"), index=False)
+                path.with_suffix(".part").rename(path)
+            done += pd.read_csv(path).passed[0] == "no"
+        print(season, hours, done, "files", flush=True)
 
 
 def laid_in():
-    """The trains of pilot-plants.csv. Stops if one is missing, stands there twice or has no answer"""
+    """The table of this pilot. Stops if a train is missing, stands there twice or has no answer"""
     q = pd.read_csv(HERE / f"{LIST}-plants.csv")
-    assert sorted(zip(q.season, q.date, q.i, q.plant, q.level)) == sorted(planned()[1]), "not every train is there once"
-    assert q.found.isin([0, 1]).all() and q.dropped.isin([0, 1]).all() and np.isfinite(q.seconds).all() and (q.groupby("date").seconds.nunique() == 1).all()
-    return q.assign(whole=q.seconds >= WHOLE, good=q.found * (1 - q.dropped))
+    assert sorted(zip(q.season, q.i, q.plant, q.level)) == planned()[1], "not every train is there once"
+    assert q.found.isin([0, 1]).all() and (q.seconds >= WHOLE).all() and (q.groupby(["season", "i"]).file.nunique() == 1).all()
+    return q
 
 
 def usable(pairs, show=print):
-    """The pairs of seasons that pass: 22 whole files of 24 or more in each, half of the loudest trains found or more in each, and in autumn 0.8 times as many of all trains found as in spring or more"""
+    """The pairs of seasons that pass: half of the loudest trains found or more in each, and in the first season 0.8 times as many of all trains found as in the second or more"""
     q, out = laid_in(), []
-    top = q[q.whole & (q.level == max(LEVELS))].groupby("season").good.mean()
-    for pair in pairs:
-        (a, n, na), (b, m, nb) = ((int(g.good[g.whole].sum()), int(g.whole.sum()), g.date[g.whole].nunique()) for g in (q[q.season == s] for s in pair))
-        ok = na >= 22 and nb >= 22 and top[pair[0]] >= 0.5 and top[pair[1]] >= 0.5 and 5 * a * m >= 4 * b * n
-        show(f"{pair[0]}: {a} of {n} trains found in {na} whole files. {pair[1]}: {b} of {m} in {nb}. Of the loudest {top[pair[0]]:.0%} and {top[pair[1]]:.0%}. {'passes' if ok else 'DOES NOT PASS'}")
-        out += [pair] if ok else []
+    top, every = q[q.level == max(LEVELS)].groupby("season").found.mean(), q.groupby("season").found.agg(["sum", "size"])
+    for a, b in pairs:
+        x, y = (int(every["sum"][s]) for s in (a, b))
+        ok = top[a] >= 0.5 and top[b] >= 0.5 and 5 * x >= 4 * y
+        show(f"{a}: {x} of {every['size'][a]} trains found. {b}: {y} of {every['size'][b]}. Of the loudest {top[a]:.0%} and {top[b]:.0%}. {'passes' if ok else 'DOES NOT PASS'}")
+        out += [(a, b)] if ok else []
     return out
 
 
@@ -201,47 +270,50 @@ def ears(show=print):
     """The shares of the second season of a pair are taken times this, as if they had been heard with the ears of the first"""
     q, out = laid_in(), {}
     for a, b in PAIRS:
-        x, y = (q[q.whole & (q.season == s)].pivot_table(index="date", columns="level", values="good") for s in (a, b))
+        x, y = (q[q.season == s].pivot_table(index="i", columns="level", values="found") for s in (a, b))
         out[b] = handicap(x.to_numpy(), y.to_numpy())
-        show(
-            f"{a}, {len(x)} whole files, and {b}, {len(y)}: percent of the trains found at {', '.join(map(str, x.columns))} dB {(100 * x.mean()).round().astype(int).tolist()} and {(100 * y.mean()).round().astype(int).tolist()}. The shares of {b} are taken times {out[b]:.2f}"
-        )
+        show(f"{a} and {b}: percent of the trains found at {', '.join(map(str, x.columns))} dB {(100 * x.mean()).round().astype(int).tolist()} and {(100 * y.mean()).round().astype(int).tolist()}. The shares of {b} are taken times {out[b]:.2f}")
     return out
 
 
 def tell(out):
-    pd.concat([pd.read_csv(out / f"{d}.csv") for d in planned()[0].date], ignore_index=True).to_csv(HERE / f"{LIST}-plants.csv", index=False)
+    """Writes the table of the trains, and that of all files that were tried, which tells where whales were heard and stays in OUT until the count is done"""
+    q = pd.concat([pd.read_csv(f) for f in sorted(out.glob("*.csv"))], ignore_index=True).sort_values(["season", "hours", "rank"])
+    tried, order = q.drop_duplicates("file"), planned()[0]
+    for k, g in tried.groupby(["season", "hours"]):  # nothing skipped, and stopped at the twelfth
+        o = order[(order.season == k[0]) & (order.hours == k[1])].sort_values("rank")
+        assert g.file.tolist() == o.file.tolist()[: len(g)], f"{k}: not in the order of the list"
+        if (g.passed == "no").sum() < 12:
+            raise SystemExit(f"{k}: the list ran out before twelve files without a whale. The rule stays open")
+    tried.drop(columns=["i", "plant", "level", "found", "turned"]).to_csv(out / "tried.txt", index=False)
+    q = q[q.passed == "no"].astype({"i": int, "plant": int, "level": int, "found": int, "turned": int}).sort_values(["season", "i", "plant", "level"])
+    q.drop(columns=["passed", "rank", "bytes", "sha256"]).to_csv(HERE / f"{LIST}-plants.csv", index=False)
     q = laid_in()
-    f = q.drop_duplicates("date")
+    f = q.drop_duplicates(["season", "i"])
     print(
         f.groupby("season")
         .agg(
-            files=("date", "size"),
-            whole=("whole", "sum"),
+            files=("file", "size"),
+            days=("date", "nunique"),
             gaps=("gaps", "sum"),
-            clipped=("clipped", lambda v: (v > 0).sum()),
             noise=("noise_db", "median"),
             floor=("floor_db", "median"),
             clicks=("clicks", "median"),
+            dense=("clicks", lambda v: (v >= DENSE).sum()),
+            knocks=("knocks", "sum"),
             ping=("ping_s", "median"),
             without_ping=("ping_s", lambda v: v.isna().sum()),
-            knocks=("knocks", "sum"),
+            dropped_strict=("strict", "sum"),
         )
         .to_string()
     )
-    w = q[q.whole]
-    print("what became of the trains:")
-    print(w.assign(why=w.why.where(w.good == 1, w.why.where(w.found == 0, "whale, but the station knocks"))).pivot_table(index="season", columns="why", values="good", aggfunc="size", fill_value=0).to_string())
-    print("where the station knocks before anything is laid in, files:", w[w.knocks == 1].groupby("season").date.nunique().to_dict(), "; knocking only with the train, trains:", w[(w.knocks == 0) & (w.dropped == 1)].groupby("season").size().to_dict())
     print("percent of the trains found, by level:")
-    print((100 * w.pivot_table(index="season", columns="level", values="good")).round(0).assign(all=(100 * w.groupby("season").good.mean()).round(1)).to_string())
+    print((100 * q.pivot_table(index="season", columns="level", values="found")).round(0).assign(all=(100 * q.groupby("season").found.mean()).round(1), file_turned=(100 * q.groupby("season").turned.mean()).round(1)).to_string())
+    for name, k in (("knocking files", q.knocks == 1), (f"files with {DENSE:,} clicks or more", q.clicks >= DENSE), ("the others", (q.knocks == 0) & (q.clicks < DENSE))):
+        print(f"in {name}:", ", ".join(f"{s} {int(g.found.sum())} of {len(g)}" for s, g in q[k].groupby("season")))
     usable(PAIRS)
-    r = np.random.default_rng(144)
-    for a, b in PAIRS:
-        x, y = (w[w.season == s].groupby("i").good.mean().to_numpy() for s in (a, b))
-        many = [r.choice(x, len(x)).mean() / r.choice(y, len(y)).mean() for _ in range(9999)]
-        print(f"{a} / {b}: {x.mean() / y.mean():.2f} ({np.percentile(many, 2.5):.2f} to {np.percentile(many, 97.5):.2f})")
+    ears()
 
 
 if __name__ == "__main__":
-    {"plants": plants, "lay": lay, "tell": tell}[sys.argv[1]](*map(pathlib.Path, sys.argv[2:]))
+    {"plants": plants, "lay": lay, "tell": tell}[sys.argv[1]](*[pathlib.Path(a) for a in sys.argv[2:5]], *sys.argv[5:])

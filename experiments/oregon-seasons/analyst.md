@@ -23,7 +23,7 @@
 - April 2018 was heard by the same instrument as the seasons of 2021 to 2022
 - 18 of the 1,510 files are also on the grid of a table of all years that we want to make. They will not be counted twice
 
-**The rule under test** is that of the count, unchanged ([`measure.py`](measure.py)): a train of clicks passes as a whale on hydrophone 105, and the station does not knock. We have seen the marks, but no answer of the rule in any file of 2018.
+**The rule under test** is that of the count ([`measure.py`](measure.py)): a train of clicks passes as a whale on hydrophone 105, and the station does not knock. *(Changed at 12:09 UTC with [the count](plan.md#what-the-first-version-gave-and-why-there-is-a-second), before any of these files was opened. In [the first version](https://github.com/lemonleks/whales2human/blob/963329d0f0/experiments/oregon-seasons/analyst.md) the pings of the station were looked for at the period of 2023 and 2024. In April 2018 it was 2.150 s, seen in eight files of February, March, May and June.)* We have seen the marks, but no answer of the rule in any file of 2018.
 
 ## What must come out
 

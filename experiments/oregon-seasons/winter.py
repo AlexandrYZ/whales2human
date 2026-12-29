@@ -1,7 +1,7 @@
 """The other half of the year: January to March against July to September. The plan is plan-winter.md. The programs are those of plan.md, with other lists and a rule of its own for the hearing
 
-python3 winter.py files ARCHIVE.csv             winter.csv, the files of more.csv under the names of their seasons, and winter-pilot.csv, 24 other files of each season. ARCHIVE.csv as for days.py
-python3 winter.py lay RAW2024 RAW OUT           as pilot.py lay, and winter.py pilot OUT as pilot.py tell
+python3 winter.py files ARCHIVE.csv             winter.csv, the files of more.csv under the names of their seasons, and winter-pilot.csv, the order in which files are tried for the pilot. ARCHIVE.csv as for days.py
+python3 winter.py lay RAW2024 RAW OUT [K N]     as pilot.py lay, and winter.py pilot OUT as pilot.py tell
 python3 winter.py power                         how often would the rule hold on made-up years?
 python3 winter.py count                         the rule, once, from winter-files.csv (measure.py run and table with winter.csv)
 python3 winter.py draw RAW OUT BLIND            as judges.py draw, and winter.py answers OUT A.csv B.csv as judges.py tell. OUT is another folder than that of the first plan
@@ -12,11 +12,11 @@ python3 winter.py monterey PRESENCE.csv         both places on the days for whic
 import pathlib
 import sys
 
+import days
 import numpy as np
 import pandas as pd
 import pilot
 import tell
-from days import FULL, STEP
 from more import STRETCHES
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -38,27 +38,11 @@ tell.SLOTS, tell.HOURS, tell.JUDGED = "winter", None, "winter-judged.csv"
 
 def files(archive):
     q = pd.read_csv(HERE / "more.csv")
-    q.assign(season=q.season.map(SEASONS)).to_csv(HERE / "winter.csv", index=False)
-    f = pd.read_csv(archive, dtype={"time": str})
-    f = f[(f.mb >= FULL) & f.file.str.startswith("OO-HYEA1--YDH") & f.time.fillna("").str.match(r"\d\d:\d[05]:00")]
-    f = f.assign(at=pd.to_datetime(f.date + " " + f.time)).drop_duplicates("at", keep="last").set_index("at").sort_index()
-    f = f[f.date.isin(q.date)]
-    parts = []
-    for name, (first, last) in STRETCHES.items():
-        g = f[(f.date >= first) & (f.date <= last)]
-        beside = np.abs((((g.index - pd.Timestamp(first)).total_seconds() // 60).astype(int) + STEP // 2) % STEP - STEP // 2)
-        parts.append(g[beside >= 60].assign(season=SEASONS[name]))
-    free, r, some = pd.concat(parts), np.random.default_rng(521), []
-    early = (free.index.hour < 13) & (free.index.hour >= 3)
-    for name in sorted(set(SEASONS.values())):
-        for band, g in (("3 to 13", free[early & (free.season == name)]), ("others", free[~early & (free.season == name)])):
-            left = sorted(set(g.date) - {x.date for x in some})
-            for d in r.choice(left, 12, replace=False):
-                some.append(g[g.date == d].sample(1, random_state=int(r.integers(1 << 30))).assign(hours=band).iloc[0])
-    some = pd.DataFrame(some).sort_index()
-    some[["season", "hours", "date", "time", "file"]].to_csv(HERE / "winter-pilot.csv", index=False)
-    print(q.assign(season=q.season.map(SEASONS)).groupby("season").agg(days=("date", "nunique"), files=("file", "size")).to_string())
-    print(len(some), "files for the pilot,", round(some.mb.sum() / 1000, 1), "GB, in both lists:", some.file.isin(q.file).sum())
+    q = q.assign(season=q.season.map(SEASONS))
+    q.to_csv(HERE / "winter.csv", index=False)
+    f = days.whole(archive)
+    days.order(f[f.date.isin(q.date)], [(SEASONS[k], *v) for k, v in STRETCHES.items()], 521).to_csv(HERE / "winter-pilot.csv", index=False)
+    print(q.groupby("season").agg(days=("date", "nunique"), files=("file", "size")).to_string())
 
 
 def verdict(low, high, before, after):
@@ -105,9 +89,9 @@ def judged():
 def monterey(name):
     m, q = pd.read_csv(name).set_index("date").yes, tell.heard()[1]
     q = q[q.date.isin(m.index)]
-    a, days = tell.shares(q), q.drop_duplicates("date")
+    a, one = tell.shares(q), q.drop_duplicates("date")
     for x in (s for pair in PAIRS for s in pair):
-        d = days[days.season == x].date
+        d = one[one.season == x].date
         print(f"{x}: {len(d)} days with both places, " + (f"Oregon {a[x]:.1f}% of the files, Monterey {100 * m[d].mean():.1f}% of the days" if len(d) else "none"))
 
 
@@ -173,4 +157,4 @@ if __name__ == "__main__":
     import judges
 
     todo = {"files": files, "lay": pilot.lay, "pilot": pilot.tell, "power": power, "count": count, "draw": judges.draw, "answers": judges.answers, "judged": judged, "monterey": monterey}
-    todo[sys.argv[1]](*map(pathlib.Path, sys.argv[2:]))
+    todo[sys.argv[1]](*[pathlib.Path(a) for a in sys.argv[2:5]], *sys.argv[5:])

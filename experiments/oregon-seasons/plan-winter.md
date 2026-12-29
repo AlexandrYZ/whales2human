@@ -1,6 +1,6 @@
 # Plan: is winter the low season off Oregon, when it is a high one off Monterey?
 
-29 December 2026, @lemonleks. Written before any file of these months was opened, and before the pilot or the count of [the first plan](plan.md) was looked at.
+29 December 2026, @lemonleks. Public at 11:36 UTC, before any file of these months was opened, and before the first test or the count of [the first plan](plan.md) was looked at. Changed at 12:09 UTC, still before any of these files was opened: the test of hearing uses files in which the rule hears no whale, and the station's pings are taken away at the period of each file. [Why](plan.md#what-the-first-version-gave-and-why-there-is-a-second).
 
 **Why.** The first plan compares October to December with April to June. But off Monterey these two are not far apart. In the table of [Oestreich and others](https://doi.org/10.1186/s40462-024-00500-x), with 2016 counted like the other years, whales are heard on 54% of the days in October to December and on 44% in April to June. The gap between the other two quarters is larger: 54% in January to March and 32% in July to September. If whales go north for the summer and come back for the winter, one prediction is that off Oregon they are heard less in January to March than in July to September. We chose the first pair because T-1778 had seen it off Oregon in 2023 and 2024. What the whales do there in winter we do not know. T-1778 keeps 8 January to 24 March 2024 closed, and we have not found a published table.
 
@@ -20,9 +20,9 @@
 
 ## With the ears of the winter
 
-Storms make winter louder, and a station that hears less then would make a season where there is none. So we lay trains of clicks into other files first, as in the first plan: 24 files of each season ([`winter-pilot.csv`](winter-pilot.csv)), the same eight trains, four levels and places.
+Storms make winter louder, and a station that hears less then would make a season where there is none. So we lay trains of clicks into other files first, as in the second version of the first plan: 24 files of each season in which the rule hears no whale before ([`winter-pilot.csv`](winter-pilot.csv) is the order in which files are tried, and if a list runs out the rule stays open), the same eight trains, four levels and places.
 
-- A line is used only if 22 files or more are whole in winter and in summer, and half or more of the loudest trains are found in both. Else the rule stays open
+- A line is used only if half or more of the loudest trains are found in winter and in summer. Else the rule stays open
 - **Then every share of the summer is made smaller, as if it had been heard in winter.** We take the smallest ratio, trains found in winter to trains found in summer: over all levels together, and at each level at which summer finds half or more. The summer's shares are taken times this number, at most 1
 - So a poor pilot does not stop the count, it makes the task harder. We will not lower the 15 points for it
 
@@ -48,7 +48,7 @@ How often would it hold, before the judges (`python3 winter.py power`: runs of 5
 
 ## What we will say
 
-- **If both plans hold:** off Oregon, in these three years, whales were heard more in April to June than in October to December, and more in July to September than in January to March. Off Monterey it was the other way round. This does not put all four quarters in an order
+- **If both plans hold:** off Oregon, in these three years, whales were heard more in April to June than in October to December, and more in July to September than in January to March. In Monterey's published table, of partly other years, both differences go the other way. This does not put all four quarters in an order
 - **If one holds:** which pair goes the other way than off Monterey, and which stays open
 
 **Told beside it:** each part of each summer by itself, without the ears of the winter, and what the first plan tells beside its count, with calendar months of equal weight. The share of laid-in trains found at each level, and the contrast above the lowest level at which all six seasons find 90% or more of them, there and at all louder ones, or that there is no such level. This cannot turn an open result into one that holds. And both places on the days for which the table of Monterey has an answer (`python3 winter.py monterey`), without a verdict.

@@ -20,11 +20,11 @@ FS = pilot.FS
 
 def one(path, out, stem):
     x, odd = pilot.read(path)
-    every, knocks, clicks, ping = pilot.trains(x)
+    every, knocks, about = pilot.trains(x, pilot.ping(stem[:10]))
     good = [t for t, why in every if why == "whale"]
     level = [np.median(pilot.loud(pilot.cut(x, t)[0])) for t in good]
     row = dict(train=int(bool(good)), knocks=int(knocks), trains=len(good), loudest_db=round(max(level), 1) if level else np.nan, longest_s=round(max((t[-1] - t[0] for t in good), default=0), 1))
-    row |= dict(clicks=clicks, noise_db=round(float(pilot.p.noise(x)), 1), floor_db=round(float(pilot.floor(x)), 1), ping_s=round(ping[0], 4) if ping else np.nan) | odd
+    row |= dict(noise_db=round(float(pilot.p.noise(x)), 1), floor_db=round(float(pilot.floor(x)), 1)) | about | odd
     if good:
         k = [np.round(t * FS).astype(int) for t in good]
         at = np.concatenate(k)

@@ -5,6 +5,7 @@ python3 days.py files ARCHIVE.csv IN     ARCHIVE.csv: date, time, file, mb of ev
 A day counts if OOI has 100 files or more of 30 MB or more that begin on a five-minute mark, two or more of them on the grid of every 520 minutes from the first midnight of its season (UTC),
 and MBARI has 23 recorded hours or more (for 2023 by the size of its file, that is what could have been recorded). Writes slots.csv, the files on the grid, and pilot.csv, 24 other files of each season, each of another day and an hour or more beside the grid, 12 that begin from 03:00 to 12:59 UTC and 12 at other hours.
 
+python3 days.py second ARCHIVE.csv       pilot2.csv: the order in which files are tried for the second pilot, an hour or more beside the grid and beside every file of pilot.csv
 python3 days.py hours IN SCAN            hours.csv: the hours that were recorded off Monterey on the days of slots.csv. For 2023 from the noise that ../monterey-2016/scan.py keeps, because a gap can be filled with zeros. On days
                                          of other years in SCAN both ways are compared
 """
@@ -57,10 +58,39 @@ def hours(folder, scan):
         print("hours.csv is written")
 
 
+def whole(archive):
+    """The files of full size that begin on a five-minute mark, by their time"""
+    f = pd.read_csv(archive, dtype={"time": str})
+    f = f[(f.mb >= FULL) & f.file.str.startswith("OO-HYEA1--YDH") & f.time.fillna("").str.match(r"\d\d:\d[05]:00")]
+    return f.assign(at=pd.to_datetime(f.date + " " + f.time)).drop_duplicates("at", keep="last").set_index("at").sort_index()
+
+
+def order(f, stretches, seed):
+    """The order in which files are tried for a pilot: for each season, and for the hours from 03:00 to 12:59 UTC and the others apart, one file of each day, an hour or more beside the grid, the days in random order.
+    stretches: season, first and last day. The grid begins at the first midnight of a stretch"""
+    parts = []
+    for name, first, last in stretches:
+        g = f[(f.date >= first) & (f.date <= last)]
+        far = np.abs((((g.index - pd.Timestamp(first)).total_seconds() // 60).astype(int) + STEP // 2) % STEP - STEP // 2)
+        parts.append(g[far >= 60].assign(season=name))
+    free, r, some = pd.concat(parts), np.random.default_rng(seed), []
+    free["hours"] = np.where((free.index.hour < 13) & (free.index.hour >= 3), "3 to 13", "others")
+    for _, g in free.groupby(["season", "hours"]):
+        one = g.sample(frac=1, random_state=int(r.integers(1 << 30))).drop_duplicates("date").sort_values("date")  # a file of each day
+        some.append(one.sample(frac=1, random_state=int(r.integers(1 << 30))).assign(rank=range(len(one))))
+    return pd.concat(some)[["season", "hours", "rank", "date", "time", "file"]]
+
+
+def second(archive):
+    f, old = whole(archive), pd.read_csv(HERE / "pilot.csv")
+    f = f[f.date.isin(pd.read_csv(HERE / "slots.csv").date)]
+    for t in pd.to_datetime(old.date + " " + old.time):
+        f = f[np.abs((f.index - t).total_seconds()) >= 3600]
+    order(f, [(k, *v) for k, v in SEASONS.items()], 522).to_csv(HERE / "pilot2.csv", index=False)
+
+
 def main(archive, folder):
-    f = pd.read_csv(archive)
-    f = f[(f.mb >= FULL) & f.file.str.startswith("OO-HYEA1--YDH") & f.time.str.match(r"\d\d:\d[05]:00")]
-    f = f.assign(at=pd.to_datetime(f.date + " " + f.time)).drop_duplicates("at", keep="last").set_index("at")
+    f = whole(archive)
     there, r, slots, pilot = monterey(folder), np.random.default_rng(520), [], []
     for name, (first, last) in SEASONS.items():
         start, days = pd.Timestamp(first), pd.date_range(first, last).strftime("%Y-%m-%d")
@@ -84,4 +114,4 @@ def main(archive, folder):
 
 
 if __name__ == "__main__":
-    {"files": main, "hours": hours}[sys.argv[1]](*map(pathlib.Path, sys.argv[2:]))
+    {"files": main, "second": second, "hours": hours}[sys.argv[1]](*map(pathlib.Path, sys.argv[2:]))

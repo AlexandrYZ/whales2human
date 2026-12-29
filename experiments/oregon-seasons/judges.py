@@ -1,6 +1,6 @@
 """Are the trains sperm whales? Pictures for two judges who know neither date nor season, and what comes of their answers
 
-python3 judges.py draw RAW OUT BLIND        ten files with a whale of each season and 20 files without any train, each as BLIND/NN.png. The key goes to OUT/key.csv, nobody looks into it before both have answered
+python3 judges.py draw RAW OUT BLIND        ten files with a whale of each season, 20 files without any train, and 20 that the rule rejects although they knock or have many clicks, each as BLIND/NN.png. The key goes to OUT/key.csv, nobody looks into it before both have answered
 python3 judges.py tell OUT A.csv B.csv      A and B: number, answer ("sperm whale", "not", "cannot tell"). Writes judged.csv: the part of the ten of each season that both call sperm whale
 
 RAW holds the sound, OUT what measure.py run has written
@@ -19,7 +19,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
-FS, PIECE, EACH, NONE = pilot.FS, 20, 10, 20  # samples a second, seconds shown, files of a season, files without a train
+FS, PIECE, EACH, NONE, ODD = pilot.FS, 20, 10, 20, 20  # samples a second, seconds shown, files of a season, files without a train, files that the rule rejects although they knock or have many clicks
 ANSWERS = ("sperm whale", "not", "cannot tell")
 
 
@@ -52,7 +52,7 @@ def shown(x, s, out):
         loud = [np.median(pilot.loud(pilot.cut(x, z["sample"][z["train"] == k] / FS)[0])) for k in range(z["train"].max() + 1)]
         c = z["sample"][z["train"] == np.argmax(loud)]
     else:
-        t, level = pilot.p.hear(x)[:2]
+        t, level = pilot.hear(x, pilot.ping(s.date))[:2]
         c = np.sort((t[np.argsort(level)[-40:]] * FS).astype(int))
     first = max(c, key=lambda a: ((c >= a) & (c < a + PIECE * FS)).sum())
     start = min(max(first / FS - 0.5, 0), len(x) / FS - PIECE)
@@ -63,13 +63,15 @@ def draw(raw, out, blind):
     q = tell.heard()[1].merge(pd.read_csv(HERE / f"{tell.SLOTS}.csv"))
     r = np.random.default_rng(60)
     some = [g.sample(min(EACH, len(g)), random_state=int(r.integers(1 << 30))) for _, g in q[q.yes == 1].groupby("season")]
-    some.append(q[q.trains + q.knocks == 0].sample(NONE, random_state=int(r.integers(1 << 30))))
+    odd = (q.yes == 0) & ((q.knocks == 1) | (q.clicks >= pilot.DENSE))
+    some.append(q[(q.trains == 0) & ~odd].sample(NONE, random_state=int(r.integers(1 << 30))))
+    some.append(q[odd].sample(min(ODD, odd.sum()), random_state=int(r.integers(1 << 30))).assign(odd=1))
     some = pd.concat(some).sample(frac=1, random_state=int(r.integers(1 << 30))).reset_index(drop=True)
     blind.mkdir(parents=True)
     for n, s in enumerate(some.itertuples(), 1):
         x, _ = pilot.read(raw / s.file.replace(":", ""))
         picture(x, *shown(x, s, out), blind / f"{n:02d}.png")
-    some.assign(number=range(1, len(some) + 1))[["number", "season", "date", "time", "yes"]].to_csv(out / "key.csv", index=False)
+    some.assign(number=range(1, len(some) + 1)).fillna({"odd": 0})[["number", "season", "date", "time", "yes", "odd"]].to_csv(out / "key.csv", index=False)
     print(len(some), "pictures")
 
 
@@ -79,8 +81,11 @@ def answers(out, a, b):
     assert all(set(v.index) == set(key.number) and v.index.is_unique and v.isin(ANSWERS).all() for v in (A, B)), "an answer is missing"
     key["a"], key["b"] = key.number.map(A), key.number.map(B)
     key.to_csv(HERE / tell.JUDGED, index=False)
-    none = key[key.yes == 0]
-    print(f"files without a train: called sperm whale by the first {(none.a == ANSWERS[0]).sum()} and the second {(none.b == ANSWERS[0]).sum()} of {len(none)}")
+    for name, k in (("files without a train", (key.yes == 0) & (key.odd == 0)), ("files that the rule rejects although they knock or have many clicks", key.odd == 1)):
+        print(
+            f"{name}: called sperm whale by the first {(key.a[k] == ANSWERS[0]).sum()}, the second {(key.b[k] == ANSWERS[0]).sum()} and both {((key.a == ANSWERS[0]) & (key.b == ANSWERS[0]))[k].sum()} of {k.sum()}, by season",
+            (key.season[k] + ": " + key.a[k] + " / " + key.b[k]).value_counts().to_dict(),
+        )
     print((key[key.yes == 1].assign(both=lambda k: (k.a == ANSWERS[0]) & (k.b == ANSWERS[0])).groupby("season").both.agg(["sum", "size"])).to_string())
 
 

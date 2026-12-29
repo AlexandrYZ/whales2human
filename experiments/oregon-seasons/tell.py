@@ -72,6 +72,8 @@ def counted(every, q):
                 "days_short_off_monterey": every.date[~every.sea].groupby(every.season).nunique().reindex(g.size().index, fill_value=0),
                 "with_a_train": g.train.sum(),
                 "dropped_for_knocking": g.train.sum() - g.yes.sum(),
+                "knocking": g.knocks.sum(),
+                "many_clicks_but_no": every[(every.yes == 0) & (every.clicks >= pilot.DENSE)].groupby("season").size().reindex(g.size().index, fill_value=0),
                 "days_that_count": q.groupby("season").date.nunique(),
                 "files_that_count": q.groupby("season").size(),
                 "with_a_whale": q.groupby("season").yes.sum(),
@@ -95,10 +97,11 @@ def oregon():
     ready = len(pilot.usable(PAIRS)) == len(PAIRS)
     every, q = heard()
     counted(every, q)
-    held = rule(q) and ready
-    print(f"THE RULE, all three pairs passed the pilot, spring above autumn in all three and by more than {MORE} points in the mean:", "held, if it does after the judges too" if held else "open")
-    print("Beside it: would it hold if spring had been heard with the ears of autumn?")
-    rule(q, pilot.ears())
+    print("as counted")
+    rule(q)
+    print("spring with the ears of autumn")
+    held = rule(q, pilot.ears()) and ready
+    print(f"THE RULE, all three pairs pass the test of hearing, spring above autumn in all three and by more than {MORE} points in the mean, with the ears of autumn:", "held, if it does after the judges too" if held else "open")
     beside(every, q)
 
 
@@ -109,7 +112,7 @@ def beside(every, q):
     b = 100 * month["mean"].groupby("season").mean()
     print("every month with the same weight:", ", ".join(f"{b[y] - b[x]:+.1f}" for x, y in PAIRS))
     v = pilot.laid_in()
-    v = v[v.whole].pivot_table(index="season", columns="level", values="good").min()
+    v = v.pivot_table(index="season", columns="level", values="found").min()
     v = v.sort_index(ascending=False).cummin().sort_index()  # no louder level may do worse
     loud = v.index[v >= 0.9]
     if not len(loud):
@@ -123,6 +126,10 @@ def beside(every, q):
         print(f"only files {name}:", ", ".join(f"{c[y] - c[x]:+.1f}" for x, y in PAIRS))
     c = shares(q[~q.date.isin(np.concatenate([longest(g) for _, g in q.groupby("season")]))])
     print("without the longest stay of each season:", ", ".join(f"{c[y] - c[x]:+.1f}" for x, y in PAIRS))
+    first = set(pd.read_csv(HERE / "pilot.csv").date) & set(q.date)
+    if first:
+        c, k = shares(q[~q.date.isin(first)]), q[~q.date.isin(first)].groupby("season").date.nunique()
+        print("without the days of the first test:", ", ".join(f"{c[y] - c[x]:+.1f} ({k[x]} and {k[y]} days)" for x, y in PAIRS))
     print("within three classes of the same noise:", ", ".join(f"{alike(q[q.season == x], q[q.season == y]):+.1f}" for x, y in PAIRS))
     c = 100 * every.groupby(["season", "date"]).yes.mean().groupby("season").mean()
     print("all files and days counted, the short ones too:", ", ".join(f"{c[y] - c[x]:+.1f}" for x, y in PAIRS))
@@ -142,13 +149,14 @@ def confirmed(q):
 
 def judged():
     """Each share times the part of its ten that both judges call sperm whale. The rule must hold before that and after it"""
-    q = heard()[1]
+    q, w = heard()[1], pilot.ears(lambda *_: None)
     part = confirmed(q)
     print("both judges say sperm whale:", {k: f"{v:.0%}" for k, v in part.items()})
-    before, after = rule(q), rule(q, None, part)
+    print("as counted, after the judges")
+    rule(q, None, part)
+    print("with the ears of autumn, before the judges and after them")
+    before, after = rule(q, w), rule(q, w, part)
     print("THE RULE, before the judges and after them:", "held" if before and after and len(pilot.usable(PAIRS)) == len(PAIRS) else "open")
-    print("Beside it, after the judges and with the ears of autumn:")
-    rule(q, pilot.ears(lambda *_: None), part)
 
 
 def both(name):
