@@ -68425,3 +68425,14 @@ python3 -I experiments/s01-5r1-rubato-shape-lag1-perm/check.py --data-dir "$D" -
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
 
+### T-4725 · Mean pitch (pitch_mean) vs. duration in focal pre-sonar S299R BUZZ bouts (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s299r-focal-buzz-pitch-mean-vs-duration.md) · [Frozen plan](s299r-focal-buzz-pitch-mean-vs-duration/plan.md) · [Score](s299r-focal-buzz-pitch-mean-vs-duration/score.py) · [Independent check](s299r-focal-buzz-pitch-mean-vs-duration/check.py) · [PR #4725](https://github.com/DenisSergeevitch/whales2human/pull/4725)
+
+```bash
+python3 experiments/s299r-focal-buzz-pitch-mean-vs-duration/score.py --self-test
+python3 experiments/s299r-focal-buzz-pitch-mean-vs-duration/score.py --data-dir "$DATA_DIR" --json-out /tmp/s299r-focal-buzz-pitch-mean-vs-duration.json
+python3 experiments/s299r-focal-buzz-pitch-mean-vs-duration/check.py --data-dir "$DATA_DIR" --json-in /tmp/s299r-focal-buzz-pitch-mean-vs-duration.json
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0236` (`p=0.7329`, `12` dates, `893` rows), `CHECK_PASS max_diff=1.041e-17`.
