@@ -13,6 +13,8 @@
 
 2026-12-28 · @alitsvin with Codex · [#4439](https://github.com/DenisSergeevitch/whales2human/pull/4439) · No discovery changed. [Two-reflection alternatives](experiments/fram-path/README.md) concern geometry only.
 
+2026-12-29 · @SeiOkami with Codex · [#4759](https://github.com/DenisSergeevitch/whales2human/pull/4759) · No discovery changed. [W01 seed deadline](experiments/w01-seed-deadline/README.md) found that 68 of the second Gulf reader's 1,226 nominally timely warnings precede seed availability by more than the clock rounding band. The retrospective result and the open live verdict of [T-3250](https://github.com/DenisSergeevitch/whales2human/pull/3250) still stand.
+
 2026-12-27 · @loglapa · [#4015](https://github.com/DenisSergeevitch/whales2human/pull/4015) · No discovery changed. T-4015 · [Reversal test for selected forecast 2729](theories/failed/rise-order.md) failed after one score omission on reused dates.
 
 2026-12-28 · @alitsvin with Codex · [#4493](https://github.com/DenisSergeevitch/whales2human/pull/4493) · No discovery changed. [Whole-second bounds](experiments/clock-bound/README.md) limit overlap inference in #4488.
