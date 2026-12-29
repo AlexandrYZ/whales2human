@@ -68783,6 +68783,18 @@ python3 -I experiments/slowdown-heldout/posthoc_regions.py "$D"   # post hoc, th
 
 About a minute each. Expect `VERDICT (frozen rule): INCONCLUSIVE`, S28V 2019-20 gain `+0.03873` (CI `+0.01700` to `+0.06191`), S782M gain `-0.12389` (CI `-0.17745` to `-0.06867`), and the same numbers with `recount verdict: INCONCLUSIVE` from the recount. From `posthoc_split.py` expect, for S28V, `part at clicks with S = 0: +0.03523` and `S alone 0.502`; from `posthoc_regions.py`, `BAL 8%, HEL 92%`. Fixed seed 20261225, no manual step.
 
+## T-3799 · How much of a turn do two sensors determine?
+
+[Result](../theories/current/magnetic-twist.md) · [Plan](magnetic-twist/plan.md) · [Proof](magnetic-twist/geometry.md) · [Input and replay guide](magnetic-twist/README.md).
+Use NumPy and SciPy. D holds s.csv from S19A and the S06 folder in the T-429 manifest.
+Expect 87 of 456 comparisons reversible at 0.010 g.
+
+```sh
+python3 -I experiments/magnetic-twist/example.py
+python3 -I experiments/magnetic-twist/score.py "$D"
+python3 -I experiments/magnetic-twist/check.py "$D"
+```
+
 ## T-2023 · Does a coda reverse the expected order of departure?
 
 [Plan](leader-rest/plan.md) · [Results and inputs](leader-rest/README.md) · [Question](../theories/current/dive-order.md#can-a-call-overturn-the-expected-order). Python 3.12 with NumPy, SciPy and openpyxl. D holds photos.xlsx (S1645B), retag.csv (S19A) and the 19 S06 v2 MATs under S06/. Keep detailed output private.
