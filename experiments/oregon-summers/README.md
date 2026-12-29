@@ -1,4 +1,4 @@
-# Clicks that fit large male sperm whales passed our test off Oregon in three of five more summers
+# Clicks that fit large male sperm whales off Oregon, on seven to nine days in three of five more summers. Four were asked
 
 29 December 2026, @lemonleks, [#5040](https://github.com/DenisSergeevitch/whales2human/pull/5040). [The plan](plan.md) was public before any click of these summers was measured. Counted once.
 
@@ -30,7 +30,7 @@
 ## What a biologist can take from it
 
 - **The summer of 2024 was not the only one.** Clicks that fit large males were measured in every summer in which our program heard whales on more than two days: 2017, 2022, 2023, and 2024. We saw it in this form after the count, and 2024 was measured in another way, with two hydrophones and more recordings a day
-- **In 2017 the whales came and went within the summer.** The program heard them on all 13 days that we read from 6 to 18 July, and on none of the seven from 2 to 15 August. So one or two days of listening would tell little about a summer
+- **In 2017 the detections stopped within the summer.** The program heard sperm whales on all 13 days that we read from 6 to 18 July, and in none of 15 recordings on seven days from 2 to 15 August. That is 75 minutes of sound, so it does not show that the whales had left
 - **It says nothing on females and young whales.** The rule looks for large ones only
 
 ## What it does not tell
@@ -42,7 +42,7 @@
 
 ## Can we trust it?
 
-**The rule was fixed before.** It takes a train of clicks as large only if all its clicks, every other one, the rest, the first half and the second half give the same time from pulse to pulse, within 0.08 ms. In 2023 and 2024 we had a second hydrophone beside it. There this rule calls 62 trains large, and 58 of them were large with both. With both there were 177 such trains, so it misses many. One of the two hydrophones is the same, so this is no proof from outside. It called none of 30 whales of 10 m or less large, and none of 32 others of 8 to 14 m, all laid into sound of this station. 20 and 21 of these had a train clear enough to be measured ([all of it](plan.md#what-is-a-large-whale-here)).
+**The rule was fixed before.** It takes a train of clicks as large only if all its clicks, every other one, the rest, the first half and the second half give the same time from pulse to pulse, within 0.08 ms. In 2023 and 2024 there was a second hydrophone beside it. In the 294 recordings in which both had heard whales this rule calls 62 trains large. Over 58 of them lies a train that both hydrophones together had measured as large, one for one, with the same time from pulse to pulse within 0.08 ms and over half of its length or more ([`calibration.csv`](calibration.csv)). With both there were 177 such trains, so the rule misses many. One of the two hydrophones is the same, so this is no proof from outside. It called none of 30 whales of 10 m or less large, and none of 32 others of 8 to 14 m, all laid into sound of this station. 20 and 21 of these had a train clear enough to be measured ([all of it](plan.md#what-is-a-large-whale-here)).
 
 **The trains are the program's.** No person has listened to them, and no reviewer has looked at pictures of these days yet. Of the recordings with a whale by the same rule off Oregon two AI reviewers together confirm about half ([T-5004](../oregon-seasons/README.md#can-we-trust-it)). A train of 16 clean clicks whose five readings agree is much clearer than most.
 
@@ -50,10 +50,10 @@
 
 ## Take the data, run it
 
-[`files.csv`](files.csv) has a row for each of the 474 recordings, with its SHA-256. [`trains.csv`](trains.csv) has each train that was measured, with its time from pulse to pulse. What the program printed at the count: [`told.txt`](told.txt).
+[`files.csv`](files.csv) has a row for each of the 474 recordings, and [`summers-inputs.csv`](summers-inputs.csv) their names, sizes and SHA-256. [`trains.csv`](trains.csv) has each train that was measured, with its time from pulse to pulse. What the program printed at the count: [`told.txt`](told.txt).
 
 ```sh
-python3 summers.py again                     # the verdict from the two tables, in this folder
+python3 summers.py again                     # the table and the verdict from files.csv and trains.csv, in this folder. It stops if they do not fit
 python3 figure.py OUT.png                    # the picture. OUT.png outside the repository
 ```
 
