@@ -68681,7 +68681,8 @@ add to a movement rival for the log time until the wearer next reaches
 opening, ln duration and click count. The later dates were already
 scored (see [Which recordings count](#which-recordings-count)): #876
 printed the return times that close 15 of the 18 held-out excursions,
-so the study is exploratory.
+so the study is exploratory. Two of the 18 returns came after the tag
+had left the whale. The last command reruns the study without them.
 
 The study uses [S19A](../SOURCES.md#s19a-retagged-deployment) and
 [S06](../SOURCES.md#s06-depth-and-posture), with the depth, window and
@@ -68700,6 +68701,7 @@ python3 -I experiments/caller_deep_stay.py "$D/S01/retag.csv" "$D/S06" experimen
 python3 -I experiments/caller_deep_stay.py "$D/S01/retag.csv" "$D/S06" experiments/w02-later.sha256 --held --corrected-clock   # post hoc
 python3 -I experiments/caller_deep_stay_recount.py "$D/S01/retag.csv" "$D/S06" experiments/w02-later.sha256
 python3 -I experiments/caller_deep_stay_review.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/retag.csv" "$D/S06" experiments/w02-later.sha256   # post hoc, second review
+python3 -I experiments/caller_deep_stay_wear.py "$D/S01/retag.csv" "$D/S06" experiments/w02-later.sha256   # post hoc, returns within documented wear
 ```
 
 Each run takes a few seconds. Expected results:
@@ -68724,4 +68726,8 @@ Each run takes a few seconds. Expected results:
   −0.01398 with unweighted standardization; 44 of 214 development codas
   on tags without a release flag; without the pitch columns of the
   rival, `log_dur` still chosen and gain −0.02133.
+- Returns within documented wear
+  ([caller-deep-stay-wear-output.txt](caller-deep-stay-wear-output.txt)):
+  116 codas in 16 excursions, gain −0.02377 (−0.05617 to −0.00418), 1
+  of 5 dates positive, `FAILED`.
 
