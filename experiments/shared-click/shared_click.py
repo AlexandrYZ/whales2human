@@ -89,10 +89,13 @@ def apart(head, rows, found, seed):
     return out
 
 
-def nudge(clicks, seed):
-    """The control for `apart`: the clicks that the control `clicks` takes out, each moved by 0 to APART / 2 to one side"""
-    rng = random.Random(f"nudge {seed}")
-    return {n: {k: rng.choice((-1, 1)) * rng.uniform(0, APART) / 2000 for k in sorted(gone)} for n, gone in sorted(clicks.items())}
+def nudge(draws, seed):
+    """The control for `apart`: the clicks that two draws of the control `clicks` take out, each moved by 0 to APART / 2 to one side"""
+    rng, all_of = random.Random(f"nudge {seed}"), defaultdict(set)
+    for clicks in draws:
+        for n, gone in clicks.items():
+            all_of[n] |= gone
+    return {n: {k: rng.choice((-1, 1)) * rng.uniform(0, APART) / 2000 for k in sorted(gone)} for n, gone in sorted(all_of.items())}
 
 
 def moved_marks(head, row, shift):
@@ -240,7 +243,7 @@ def make(inputs, out, seed=SEED, kinds=""):
     others = {name: read(raw[name]) for name in raw if name != S19A}
     same = {name: twins(head, rows, t[0], t[1]) for name, t in others.items()}
     own = {name: repairs(t[0], t[1], shared(t[0], t[1])[0]) for name, t in others.items() if "TsTo" in t[0]}
-    moves = dict(apart={S19A: apart(head, rows, clicks, seed)}, nudge={S19A: nudge(versions["clicks"][0], seed)})
+    moves = dict(apart={S19A: apart(head, rows, clicks, seed)}, nudge={S19A: nudge([changes(head, rows, int(seed) + k)[0]["clicks"][0] for k in (0, 100)], seed)})
     versions |= dict.fromkeys(moves, ({}, set()))
     for move in moves.values():
         move |= {name: {k: move[S19A][n] for n, k in same[name].items() if n in move[S19A]} for name in others}
