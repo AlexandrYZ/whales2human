@@ -67724,7 +67724,7 @@ python3 -I experiments/s429c-bottom-regular-ici-vs-duration/check.py --data-dir 
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0827`, `p = 0.0760`), and `CHECK_PASS max_diff=2.776e-17`.
 
-### Within-type tempo autocorrelation decay across oceans (`S19A`, `S782M`, `S01` overlap)
+### T-4572 · Within-type tempo autocorrelation decay across oceans (`S19A`, `S782M`, `S01` overlap)
 [Result](../theories/failed/tempo-memory-decay.md) · [plan](tempo-memory-decay/plan.md) · [report](tempo-memory-decay/report.md) · [scorer](tempo-memory-decay/score.py) · [stdlib verifier](tempo-memory-decay/check.py) · [results JSON](tempo-memory-decay/results.json). Reuses pinned `S19A` (`17b37605...`), `S782M` (`67148f6e...`), and `S01` (`1856c8bf...`, ~96% Dominica overlap) outside the repository plus `tools/coda-pairs.csv`.
 ```bash
 python3 -I experiments/tempo-memory-decay/score.py --self-test

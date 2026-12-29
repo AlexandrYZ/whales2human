@@ -27,6 +27,7 @@ from typing import Any
 SEED = 20261228
 B_PERM = 1000
 B_BOOT = 2000
+B_BOOT_PERM = 100
 LAGS = (1, 2, 3, 4, 5)
 BOUT_GAP_S = 10.0
 
@@ -469,9 +470,15 @@ def compute_run_stats(
 def aggregate_stats(
     cluster_stats: list[dict[int, list[float]]], lags: tuple[int, ...] = LAGS
 ) -> tuple[dict[int, float], dict[int, float], dict[int, float], dict[int, int]]:
+    """Aggregate observed correlation and the ratio-of-expected-sums null approximation.
+
+    Note: r_null_ratio_approx = E[sum xy] / sqrt(E[sum x^2] * E[sum y^2]) is a
+    ratio-of-expectations approximation to E[r_perm], not the exact mean of
+    permuted correlations because the denominator varies across permutations.
+    """
     r_obs: dict[int, float] = {}
-    r_null_exact: dict[int, float] = {}
-    r_adj_exact: dict[int, float] = {}
+    r_null_ratio_approx: dict[int, float] = {}
+    r_adj_ratio_approx: dict[int, float] = {}
     n_pairs: dict[int, int] = {}
     for k in lags:
         m_tot = 0.0
@@ -493,13 +500,13 @@ def aggregate_stats(
             ro = s_xy / math.sqrt(s_x2 * s_y2)
             rn = n_num / n_den
             r_obs[k] = ro
-            r_null_exact[k] = rn
-            r_adj_exact[k] = ro - rn
+            r_null_ratio_approx[k] = rn
+            r_adj_ratio_approx[k] = ro - rn
         else:
             r_obs[k] = float("nan")
-            r_null_exact[k] = float("nan")
-            r_adj_exact[k] = float("nan")
-    return r_obs, r_null_exact, r_adj_exact, n_pairs
+            r_null_ratio_approx[k] = float("nan")
+            r_adj_ratio_approx[k] = float("nan")
+    return r_obs, r_null_ratio_approx, r_adj_ratio_approx, n_pairs
 
 
 def percentile(sorted_vals: list[float], p: float) -> float:
@@ -514,12 +521,50 @@ def percentile(sorted_vals: list[float], p: float) -> float:
     return sorted_vals[lo] + (idx - lo) * (sorted_vals[hi] - sorted_vals[lo])
 
 
+def classify_regime(
+    r_adj: dict[int, float],
+    delta_decay: float,
+    pacf2: float,
+    ci95: dict[str, list[float]],
+    lodo: dict[str, list[float]],
+) -> tuple[str, dict[str, bool], dict[str, bool]]:
+    ar1_conds = {
+        "r1_pos_ci_and_lodo": (
+            r_adj[1] > 0.0 and ci95["lag_1"][0] > 0.0 and lodo["lag_1"][0] > 0.0
+        ),
+        "monotonic_1_3_5": (r_adj[1] > r_adj[3] > r_adj[5]),
+        "decay_pos_ci": (delta_decay > 0.0 and ci95["delta_decay"][0] > 0.0),
+        "pacf2_collapsed": (
+            abs(pacf2) < 0.5 * r_adj[1]
+            or (ci95["pacf2"][0] <= 0.0 <= ci95["pacf2"][1])
+        ),
+    }
+    drift_conds = {
+        "r1_and_r5_pos_ci": (
+            r_adj[1] > 0.0
+            and r_adj[5] > 0.0
+            and ci95["lag_1"][0] > 0.0
+            and ci95["lag_5"][0] > 0.0
+        ),
+        "no_sig_decay": (delta_decay <= 0.0 or ci95["delta_decay"][0] <= 0.0),
+        "pacf2_pos_ci": (ci95["pacf2"][0] > 0.0),
+    }
+    if all(ar1_conds.values()):
+        regime = "AR1_SHORT_MEMORY"
+    elif all(drift_conds.values()):
+        regime = "PERSISTENT_DRIFT"
+    else:
+        regime = "HETEROGENEOUS_OR_NULL"
+    return regime, ar1_conds, drift_conds
+
+
 def analyze_runs(
     runs: list[dict[str, Any]],
     spec_name: str,
     fixed_min_len: int | None = 6,
     b_perm: int = B_PERM,
     b_boot: int = B_BOOT,
+    b_boot_perm: int = B_BOOT_PERM,
     seed: int = SEED,
 ) -> dict[str, Any]:
     # Filter eligible runs and demean each run
@@ -543,33 +588,48 @@ def analyze_runs(
         })
 
     clusters = sorted({p["cluster"] for p in prepared})
+    cluster_idx_map = {c: i for i, c in enumerate(clusters)}
     n_clusters = len(clusters)
     n_runs = len(prepared)
     n_codas = sum(p["len"] for p in prepared)
 
     # Pre-aggregate per-cluster sufficient statistics
-    cluster_map: dict[str, dict[int, list[float]]] = {
-        c: {k: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] for k in LAGS}
-        for c in clusters
-    }
+    cluster_list: list[dict[int, list[float]]] = [
+        {k: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] for k in LAGS}
+        for _ in range(n_clusters)
+    ]
     for p in prepared:
-        cm = cluster_map[p["cluster"]]
+        ci = cluster_idx_map[p["cluster"]]
+        cm = cluster_list[ci]
         for k, st in p["stats"].items():
             arr = cm[k]
             for idx in range(6):
                 arr[idx] += st[idx]
-    cluster_list = [cluster_map[c] for c in clusters]
 
-    r_obs, r_null_exact, r_adj_exact, n_pairs = aggregate_stats(cluster_list, LAGS)
+    r_obs, r_null_ratio_approx, r_adj_ratio_approx, n_pairs = aggregate_stats(cluster_list, LAGS)
 
-    # Deterministic within-run permutation null (Nickell-bias guard + exact p-values)
+    # Deterministic within-run permutation null (Nickell-bias guard + exact p-values).
+    # Also retain per-cluster shuffled sums so LODO and bootstrap draws use the exact
+    # same mean-of-permuted-correlations estimator (denominator varying per shuffle).
     rng_perm = random.Random(f"{seed}:perm:{spec_name}")
+    c_perm_xy: dict[int, list[list[float]]] = {
+        k: [[0.0] * b_perm for _ in range(n_clusters)] for k in LAGS
+    }
+    c_perm_x2: dict[int, list[list[float]]] = {
+        k: [[0.0] * b_perm for _ in range(n_clusters)] for k in LAGS
+    }
+    c_perm_y2: dict[int, list[list[float]]] = {
+        k: [[0.0] * b_perm for _ in range(n_clusters)] for k in LAGS
+    }
+    tot_perm_xy: dict[int, list[float]] = {k: [0.0] * b_perm for k in LAGS}
+    tot_perm_x2: dict[int, list[float]] = {k: [0.0] * b_perm for k in LAGS}
+    tot_perm_y2: dict[int, list[float]] = {k: [0.0] * b_perm for k in LAGS}
     perm_r: dict[int, list[float]] = {k: [] for k in LAGS}
-    for _ in range(b_perm):
-        s_xy = {k: 0.0 for k in LAGS}
-        s_x2 = {k: 0.0 for k in LAGS}
-        s_y2 = {k: 0.0 for k in LAGS}
+    sqrt = math.sqrt
+
+    for b in range(b_perm):
         for p in prepared:
+            ci = cluster_idx_map[p["cluster"]]
             arr = list(p["res"])
             rng_perm.shuffle(arr)
             n = len(arr)
@@ -583,16 +643,21 @@ def analyze_runs(
                 y2 = 0.0
                 for i in range(m):
                     a = arr[i]
-                    b = arr[i + k]
-                    xy += a * b
+                    bb = arr[i + k]
+                    xy += a * bb
                     x2 += a * a
-                    y2 += b * b
-                s_xy[k] += xy
-                s_x2[k] += x2
-                s_y2[k] += y2
+                    y2 += bb * bb
+                c_perm_xy[k][ci][b] += xy
+                c_perm_x2[k][ci][b] += x2
+                c_perm_y2[k][ci][b] += y2
+                tot_perm_xy[k][b] += xy
+                tot_perm_x2[k][b] += x2
+                tot_perm_y2[k][b] += y2
         for k in LAGS:
-            if s_x2[k] > 0.0 and s_y2[k] > 0.0:
-                perm_r[k].append(s_xy[k] / math.sqrt(s_x2[k] * s_y2[k]))
+            tx2 = tot_perm_x2[k][b]
+            ty2 = tot_perm_y2[k][b]
+            if tx2 > 0.0 and ty2 > 0.0:
+                perm_r[k].append(tot_perm_xy[k][b] / sqrt(tx2 * ty2))
             else:
                 perm_r[k].append(float("nan"))
 
@@ -633,41 +698,145 @@ def analyze_runs(
     )
     p_perm["pacf2"] = (1 + ge_pacf2) / (1 + b_perm)
 
-    # Date-cluster bootstrap (refitting r_obs and r_null_exact on every draw)
+    # Pre-slice per-cluster shuffled sums into disjoint blocks of size b_boot_perm
+    # so repeated cluster copies within a bootstrap draw receive independent shuffles.
+    n_blocks = max(1, b_perm // b_boot_perm)
+    m_inner = min(b_boot_perm, b_perm)
+    blocks_xy: dict[int, list[list[list[float]]]] = {
+        k: [
+            [c_perm_xy[k][ci][blk * m_inner : (blk + 1) * m_inner] for blk in range(n_blocks)]
+            for ci in range(n_clusters)
+        ]
+        for k in LAGS
+    }
+    blocks_x2: dict[int, list[list[list[float]]]] = {
+        k: [
+            [c_perm_x2[k][ci][blk * m_inner : (blk + 1) * m_inner] for blk in range(n_blocks)]
+            for ci in range(n_clusters)
+        ]
+        for k in LAGS
+    }
+    blocks_y2: dict[int, list[list[list[float]]]] = {
+        k: [
+            [c_perm_y2[k][ci][blk * m_inner : (blk + 1) * m_inner] for blk in range(n_blocks)]
+            for ci in range(n_clusters)
+        ]
+        for k in LAGS
+    }
+
+    # Date-cluster bootstrap:
+    # Primary ci95 uses within-draw mean of permuted correlations (m_inner independent shuffles).
+    # Parallel ci95_ratio_approx quantifies the ratio-of-expected-sums approximation.
     rng_boot = random.Random(f"{seed}:boot:{spec_name}")
     boot_lags: dict[int, list[float]] = {k: [] for k in LAGS}
     boot_decay: list[float] = []
     boot_pacf2: list[float] = []
+    boot_lags_approx: dict[int, list[float]] = {k: [] for k in LAGS}
+    boot_decay_approx: list[float] = []
+    boot_pacf2_approx: list[float] = []
+
     if n_clusters > 0:
         for _ in range(b_boot):
-            sampled = [cluster_list[rng_boot.randrange(n_clusters)] for _ in range(n_clusters)]
-            _, _, adj_b, _ = aggregate_stats(sampled, LAGS)
+            idxs = [rng_boot.randrange(n_clusters) for _ in range(n_clusters)]
+            sampled = [cluster_list[i] for i in idxs]
+            ro_b, _, adj_b_approx, _ = aggregate_stats(sampled, LAGS)
+
+            occ_counts: dict[int, int] = {}
+            pairs: list[tuple[int, int]] = []
+            for ci in idxs:
+                occ = occ_counts.get(ci, 0)
+                occ_counts[ci] = occ + 1
+                pairs.append((ci, occ % n_blocks))
+
+            adj_b: dict[int, float] = {}
             for k in LAGS:
+                bxy_k = blocks_xy[k]
+                bx2_k = blocks_x2[k]
+                by2_k = blocks_y2[k]
+                s_xy_it = map(sum, zip(*(bxy_k[ci][blk] for ci, blk in pairs)))
+                s_x2_it = map(sum, zip(*(bx2_k[ci][blk] for ci, blk in pairs)))
+                s_y2_it = map(sum, zip(*(by2_k[ci][blk] for ci, blk in pairs)))
+                r_sum = 0.0
+                r_cnt = 0
+                for xy_v, x2_v, y2_v in zip(s_xy_it, s_x2_it, s_y2_it):
+                    if x2_v > 0.0 and y2_v > 0.0:
+                        r_sum += xy_v / sqrt(x2_v * y2_v)
+                        r_cnt += 1
+                if r_cnt > 0 and math.isfinite(ro_b[k]):
+                    adj_b[k] = ro_b[k] - (r_sum / r_cnt)
+                else:
+                    adj_b[k] = float("nan")
+
                 if math.isfinite(adj_b[k]):
                     boot_lags[k].append(adj_b[k])
+                if math.isfinite(adj_b_approx[k]):
+                    boot_lags_approx[k].append(adj_b_approx[k])
+
             if math.isfinite(adj_b[1]) and math.isfinite(adj_b[5]):
                 boot_decay.append(adj_b[1] - adj_b[5])
             if math.isfinite(adj_b[1]) and math.isfinite(adj_b[2]):
                 boot_pacf2.append(yule_walker_pacf2(adj_b[1], adj_b[2]))
+            if math.isfinite(adj_b_approx[1]) and math.isfinite(adj_b_approx[5]):
+                boot_decay_approx.append(adj_b_approx[1] - adj_b_approx[5])
+            if math.isfinite(adj_b_approx[1]) and math.isfinite(adj_b_approx[2]):
+                boot_pacf2_approx.append(yule_walker_pacf2(adj_b_approx[1], adj_b_approx[2]))
 
-    ci95: dict[str, list[float]] = {}
-    for k in LAGS:
-        vals = sorted(boot_lags[k])
-        ci95[f"lag_{k}"] = [percentile(vals, 0.025), percentile(vals, 0.975)]
-    vals_d = sorted(boot_decay)
-    ci95["delta_decay"] = [percentile(vals_d, 0.025), percentile(vals_d, 0.975)]
-    vals_p = sorted(boot_pacf2)
-    ci95["pacf2"] = [percentile(vals_p, 0.025), percentile(vals_p, 0.975)]
+    def build_ci(
+        bl: dict[int, list[float]], bd: list[float], bp: list[float]
+    ) -> dict[str, list[float]]:
+        out_ci: dict[str, list[float]] = {}
+        for k in LAGS:
+            vals = sorted(bl[k])
+            out_ci[f"lag_{k}"] = [percentile(vals, 0.025), percentile(vals, 0.975)]
+        vals_d = sorted(bd)
+        out_ci["delta_decay"] = [percentile(vals_d, 0.025), percentile(vals_d, 0.975)]
+        vals_p = sorted(bp)
+        out_ci["pacf2"] = [percentile(vals_p, 0.025), percentile(vals_p, 0.975)]
+        return out_ci
 
-    # Leave-One-Date-Out (LODO) sensitivity
+    ci95 = build_ci(boot_lags, boot_decay, boot_pacf2)
+    ci95_ratio_approx = build_ci(boot_lags_approx, boot_decay_approx, boot_pacf2_approx)
+
+    # Leave-One-Date-Out (LODO) sensitivity:
+    # Primary lodo uses exact within-fold mean of all b_perm permuted correlations.
+    # Parallel lodo_ratio_approx quantifies the ratio-of-expected-sums approximation.
     lodo_r1: list[float] = []
     lodo_r5: list[float] = []
     lodo_decay: list[float] = []
     lodo_pacf2: list[float] = []
+    lodo_r1_approx: list[float] = []
+    lodo_r5_approx: list[float] = []
+    lodo_decay_approx: list[float] = []
+    lodo_pacf2_approx: list[float] = []
+    max_lodo_fold_diff = 0.0
+
     if n_clusters >= 2:
         for drop_idx in range(n_clusters):
             sub = [cluster_list[i] for i in range(n_clusters) if i != drop_idx]
-            _, _, adj_l, _ = aggregate_stats(sub, LAGS)
+            ro_l, _, adj_l_approx, _ = aggregate_stats(sub, LAGS)
+            adj_l: dict[int, float] = {}
+            for k in LAGS:
+                txy = tot_perm_xy[k]
+                tx2 = tot_perm_x2[k]
+                ty2 = tot_perm_y2[k]
+                dxy = c_perm_xy[k][drop_idx]
+                dx2 = c_perm_x2[k][drop_idx]
+                dy2 = c_perm_y2[k][drop_idx]
+                r_sum = 0.0
+                r_cnt = 0
+                for b in range(b_perm):
+                    x2_v = tx2[b] - dx2[b]
+                    y2_v = ty2[b] - dy2[b]
+                    if x2_v > 0.0 and y2_v > 0.0:
+                        r_sum += (txy[b] - dxy[b]) / sqrt(x2_v * y2_v)
+                        r_cnt += 1
+                if r_cnt > 0 and math.isfinite(ro_l[k]):
+                    adj_l[k] = ro_l[k] - (r_sum / r_cnt)
+                    if math.isfinite(adj_l_approx[k]):
+                        max_lodo_fold_diff = max(max_lodo_fold_diff, abs(adj_l[k] - adj_l_approx[k]))
+                else:
+                    adj_l[k] = float("nan")
+
             if math.isfinite(adj_l[1]):
                 lodo_r1.append(adj_l[1])
             if math.isfinite(adj_l[5]):
@@ -677,12 +846,29 @@ def analyze_runs(
             if math.isfinite(adj_l[1]) and math.isfinite(adj_l[2]):
                 lodo_pacf2.append(yule_walker_pacf2(adj_l[1], adj_l[2]))
 
-    lodo = {
-        "lag_1": [min(lodo_r1), max(lodo_r1)] if lodo_r1 else [float("nan"), float("nan")],
-        "lag_5": [min(lodo_r5), max(lodo_r5)] if lodo_r5 else [float("nan"), float("nan")],
-        "delta_decay": [min(lodo_decay), max(lodo_decay)] if lodo_decay else [float("nan"), float("nan")],
-        "pacf2": [min(lodo_pacf2), max(lodo_pacf2)] if lodo_pacf2 else [float("nan"), float("nan")],
-    }
+            if math.isfinite(adj_l_approx[1]):
+                lodo_r1_approx.append(adj_l_approx[1])
+            if math.isfinite(adj_l_approx[5]):
+                lodo_r5_approx.append(adj_l_approx[5])
+            if math.isfinite(adj_l_approx[1]) and math.isfinite(adj_l_approx[5]):
+                lodo_decay_approx.append(adj_l_approx[1] - adj_l_approx[5])
+            if math.isfinite(adj_l_approx[1]) and math.isfinite(adj_l_approx[2]):
+                lodo_pacf2_approx.append(yule_walker_pacf2(adj_l_approx[1], adj_l_approx[2]))
+
+    def build_lodo(
+        lr1: list[float], lr5: list[float], ldec: list[float], lp2: list[float]
+    ) -> dict[str, list[float]]:
+        return {
+            "lag_1": [min(lr1), max(lr1)] if lr1 else [float("nan"), float("nan")],
+            "lag_5": [min(lr5), max(lr5)] if lr5 else [float("nan"), float("nan")],
+            "delta_decay": [min(ldec), max(ldec)] if ldec else [float("nan"), float("nan")],
+            "pacf2": [min(lp2), max(lp2)] if lp2 else [float("nan"), float("nan")],
+        }
+
+    lodo = build_lodo(lodo_r1, lodo_r5, lodo_decay, lodo_pacf2)
+    lodo_ratio_approx = build_lodo(
+        lodo_r1_approx, lodo_r5_approx, lodo_decay_approx, lodo_pacf2_approx
+    )
 
     half_life = (
         (-math.log(2.0) / math.log(r_adj[1]))
@@ -690,34 +876,35 @@ def analyze_runs(
         else None
     )
 
-    # Single-ocean regime classification
-    ar1_conds = {
-        "r1_pos_ci_and_lodo": (
-            r_adj[1] > 0.0 and ci95["lag_1"][0] > 0.0 and lodo["lag_1"][0] > 0.0
+    regime, ar1_conds, drift_conds = classify_regime(
+        r_adj, delta_decay, pacf2, ci95, lodo
+    )
+    regime_ratio_approx, _, _ = classify_regime(
+        r_adj, delta_decay, pacf2, ci95_ratio_approx, lodo_ratio_approx
+    )
+
+    # Quantify difference between within-draw shuffles and ratio-of-expected-sums approximation
+    max_headline_diff = max(
+        abs(r_perm_mean[k] - r_null_ratio_approx[k])
+        for k in LAGS
+        if math.isfinite(r_perm_mean[k]) and math.isfinite(r_null_ratio_approx[k])
+    )
+    max_ci95_diff = max(
+        (
+            max(abs(ci95[key][0] - ci95_ratio_approx[key][0]), abs(ci95[key][1] - ci95_ratio_approx[key][1]))
+            for key in ci95
+            if math.isfinite(ci95[key][0]) and math.isfinite(ci95_ratio_approx[key][0])
         ),
-        "monotonic_1_3_5": (r_adj[1] > r_adj[3] > r_adj[5]),
-        "decay_pos_ci": (delta_decay > 0.0 and ci95["delta_decay"][0] > 0.0),
-        "pacf2_collapsed": (
-            abs(pacf2) < 0.5 * r_adj[1]
-            or (ci95["pacf2"][0] <= 0.0 <= ci95["pacf2"][1])
+        default=0.0,
+    )
+    max_lodo_range_diff = max(
+        (
+            max(abs(lodo[key][0] - lodo_ratio_approx[key][0]), abs(lodo[key][1] - lodo_ratio_approx[key][1]))
+            for key in lodo
+            if math.isfinite(lodo[key][0]) and math.isfinite(lodo_ratio_approx[key][0])
         ),
-    }
-    drift_conds = {
-        "r1_and_r5_pos_ci": (
-            r_adj[1] > 0.0
-            and r_adj[5] > 0.0
-            and ci95["lag_1"][0] > 0.0
-            and ci95["lag_5"][0] > 0.0
-        ),
-        "no_sig_decay": (delta_decay <= 0.0 or ci95["delta_decay"][0] <= 0.0),
-        "pacf2_pos_ci": (ci95["pacf2"][0] > 0.0),
-    }
-    if all(ar1_conds.values()):
-        regime = "AR1_SHORT_MEMORY"
-    elif all(drift_conds.values()):
-        regime = "PERSISTENT_DRIFT"
-    else:
-        regime = "HETEROGENEOUS_OR_NULL"
+        default=0.0,
+    )
 
     return {
         "spec": spec_name,
@@ -728,18 +915,28 @@ def analyze_runs(
         "n_pairs": {f"lag_{k}": n_pairs[k] for k in LAGS},
         "r_obs": {f"lag_{k}": r_obs[k] for k in LAGS},
         "r_perm_mean": {f"lag_{k}": r_perm_mean[k] for k in LAGS},
-        "r_null_exact": {f"lag_{k}": r_null_exact[k] for k in LAGS},
+        "r_null_ratio_approx": {f"lag_{k}": r_null_ratio_approx[k] for k in LAGS},
         "r_adj": {f"lag_{k}": r_adj[k] for k in LAGS},
-        "r_adj_exact": {f"lag_{k}": r_adj_exact[k] for k in LAGS},
+        "r_adj_ratio_approx": {f"lag_{k}": r_adj_ratio_approx[k] for k in LAGS},
         "delta_decay": delta_decay,
         "pacf2": pacf2,
         "implied_ar1_half_life_codas": half_life,
         "p_perm": p_perm,
         "ci95": ci95,
+        "ci95_ratio_approx": ci95_ratio_approx,
         "lodo": lodo,
+        "lodo_ratio_approx": lodo_ratio_approx,
         "ar1_criteria": ar1_conds,
         "drift_criteria": drift_conds,
         "regime": regime,
+        "regime_ratio_approx": regime_ratio_approx,
+        "approx_comparison": {
+            "max_abs_headline_null_diff": max_headline_diff,
+            "max_abs_lodo_fold_diff": max_lodo_fold_diff,
+            "max_abs_lodo_range_diff": max_lodo_range_diff,
+            "max_abs_ci95_bound_diff": max_ci95_diff,
+            "regime_changed": (regime != regime_ratio_approx),
+        },
     }
 
 
@@ -764,7 +961,7 @@ def run_self_test() -> None:
                 x = 0.60 * x + rng.gauss(0.0, math.sqrt(1.0 - 0.60 * 0.60))
                 vals.append(x)
             ar1_runs.append({"cluster": f"D{d:02d}", "group": f"G{d}_{r}", "ctype": "T", "values": vals})
-    res_ar1 = analyze_runs(ar1_runs, "self_ar1", fixed_min_len=6, b_perm=300, b_boot=400, seed=101)
+    res_ar1 = analyze_runs(ar1_runs, "self_ar1", fixed_min_len=6, b_perm=300, b_boot=400, b_boot_perm=50, seed=101)
     assert res_ar1["regime"] == "AR1_SHORT_MEMORY", f"AR1 failed: {res_ar1['regime']} {res_ar1['ar1_criteria']}"
     assert abs(res_ar1["pacf2"]) < 0.15, f"AR1 PACF2 too large: {res_ar1['pacf2']}"
 
@@ -774,10 +971,10 @@ def run_self_test() -> None:
         for r in range(6):
             vals = [rng.gauss(0.0, 1.0) for _ in range(10)]
             iid_runs.append({"cluster": f"D{d:02d}", "group": f"G{d}_{r}", "ctype": "T", "values": vals})
-    res_iid = analyze_runs(iid_runs, "self_iid", fixed_min_len=6, b_perm=300, b_boot=400, seed=102)
+    res_iid = analyze_runs(iid_runs, "self_iid", fixed_min_len=6, b_perm=300, b_boot=400, b_boot_perm=50, seed=102)
     assert res_iid["regime"] == "HETEROGENEOUS_OR_NULL", f"IID failed: {res_iid['regime']}"
     assert abs(res_iid["r_adj"]["lag_1"]) < 0.08, f"IID Nickell bias not removed: {res_iid['r_adj']['lag_1']}"
-    assert abs(res_iid["r_perm_mean"]["lag_1"] - res_iid["r_null_exact"]["lag_1"]) < 0.01
+    assert abs(res_iid["r_perm_mean"]["lag_1"] - res_iid["r_null_ratio_approx"]["lag_1"]) < 0.01
 
     # 3. Synthetic persistent flat within-run shift + noise (flat r_k across lags 1..5)
     drift_runs = []
@@ -786,9 +983,18 @@ def run_self_test() -> None:
             sign = rng.choice([-1.0, 1.0])
             vals = [(sign if t < 60 else -sign) + rng.gauss(0.0, 1.4) for t in range(120)]
             drift_runs.append({"cluster": f"D{d:02d}", "group": f"G{d}_{r}", "ctype": "T", "values": vals})
-    res_drift = analyze_runs(drift_runs, "self_drift", fixed_min_len=6, b_perm=300, b_boot=400, seed=103)
+    res_drift = analyze_runs(drift_runs, "self_drift", fixed_min_len=6, b_perm=300, b_boot=400, b_boot_perm=50, seed=103)
     assert res_drift["regime"] == "PERSISTENT_DRIFT", f"Drift failed: {res_drift['regime']} {res_drift['drift_criteria']}"
     assert res_drift["pacf2"] > 0.15
+
+    # 4. Single centered run [-1, -1, -1, -1, -1, 5] at lag 5 (reviewer counterexample):
+    # Exact mean of permuted correlations is +1/3, while ratio of expected sums gives -1/5.
+    skew_runs = [{"cluster": "D00", "group": "G0", "ctype": "T", "values": [-1.0, -1.0, -1.0, -1.0, -1.0, 5.0]}]
+    res_skew = analyze_runs(skew_runs, "self_skew", fixed_min_len=6, b_perm=2000, b_boot=20, b_boot_perm=200, seed=104)
+    assert abs(res_skew["r_null_ratio_approx"]["lag_5"] - (-0.2)) < 1e-12
+    assert abs(res_skew["r_perm_mean"]["lag_5"] - (1.0 / 3.0)) < 0.04, (
+        f"Expected perm mean ~ +1/3, got {res_skew['r_perm_mean']['lag_5']}"
+    )
 
     print("SELF_TEST_PASS")
 
@@ -888,11 +1094,33 @@ def main() -> int:
         results_specs["S19A_primary"], results_specs["S782M_primary"]
     )
 
+    ratio_approx_summary = {
+        "max_abs_headline_null_diff": max(
+            sp["approx_comparison"]["max_abs_headline_null_diff"] for sp in results_specs.values()
+        ),
+        "max_abs_lodo_fold_diff": max(
+            sp["approx_comparison"]["max_abs_lodo_fold_diff"] for sp in results_specs.values()
+        ),
+        "max_abs_lodo_range_diff": max(
+            sp["approx_comparison"]["max_abs_lodo_range_diff"] for sp in results_specs.values()
+        ),
+        "max_abs_ci95_bound_diff": max(
+            sp["approx_comparison"]["max_abs_ci95_bound_diff"] for sp in results_specs.values()
+        ),
+        "any_regime_changed": any(
+            sp["approx_comparison"]["regime_changed"] for sp in results_specs.values()
+        ),
+        "n_specs_regime_changed": sum(
+            1 for sp in results_specs.values() if sp["approx_comparison"]["regime_changed"]
+        ),
+    }
+
     payload = {
         "experiment": "tempo-memory-decay",
         "seed": SEED,
         "b_perm": B_PERM,
         "b_boot": B_BOOT,
+        "b_boot_perm": B_BOOT_PERM,
         "bout_gap_s": BOUT_GAP_S,
         "sha256": actual_hashes,
         "counts": {
@@ -905,6 +1133,7 @@ def main() -> int:
             "S01_overlap_check": s01_counts,
         },
         "verdict": verdict,
+        "ratio_approx_summary": ratio_approx_summary,
         "specs": results_specs,
     }
 

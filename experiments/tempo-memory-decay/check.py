@@ -3,9 +3,10 @@
 
 ZERO imports from score.py. ZERO hardcoded local user paths.
 Independently loads raw CSV inputs, verifies SHA-256 hashes, recomputes every
-count, r_obs, r_perm_mean, r_null_exact, r_adj, delta_decay, pacf2, p_perm,
-date-cluster bootstrap 95% CI, LODO range, sensitivity split, and verdict, and
-asserts agreement with results.json.
+count, r_obs, r_perm_mean, r_null_ratio_approx, r_adj, delta_decay, pacf2,
+p_perm, within-draw-shuffle date-cluster bootstrap 95% CI and LODO range,
+ratio-approximation comparison, sensitivity splits, and verdict, and asserts
+agreement with results.json.
 
 Usage:
     python3 -I experiments/tempo-memory-decay/check.py
@@ -322,6 +323,7 @@ def eval_spec(
     seed: int,
     b_perm: int,
     b_boot: int,
+    b_boot_perm: int,
 ) -> dict[str, Any]:
     min_all = fixed_min if fixed_min is not None else 3
     prep: list[tuple[str, list[float]]] = []
@@ -335,10 +337,13 @@ def eval_spec(
         prep.append((cl, res))
 
     clusters = sorted({cl for cl, _ in prep})
-    c_stats: dict[str, dict[int, list[float]]] = {
-        cl: {k: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] for k in LAGS} for cl in clusters
-    }
+    c_to_i = {cl: i for i, cl in enumerate(clusters)}
+    nc = len(clusters)
+    cl_list: list[dict[int, list[float]]] = [
+        {k: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] for k in LAGS} for _ in range(nc)
+    ]
     for cl, res in prep:
+        ci = c_to_i[cl]
         n = len(res)
         ss = sum(e * e for e in res)
         for k in LAGS:
@@ -349,15 +354,13 @@ def eval_spec(
             xy = sum(res[i] * res[i + k] for i in range(m))
             x2 = sum(res[i] * res[i] for i in range(m))
             y2 = sum(res[i + k] * res[i + k] for i in range(m))
-            arr = c_stats[cl][k]
+            arr = cl_list[ci][k]
             arr[0] += m
             arr[1] += xy
             arr[2] += x2
             arr[3] += y2
             arr[4] += -m * (ss / (n * (n - 1)))
             arr[5] += m * (ss / n)
-
-    cl_list = [c_stats[cl] for cl in clusters]
 
     def agg(sub: list[dict[int, list[float]]]) -> tuple[dict[int, float], dict[int, float], dict[int, float], dict[int, int]]:
         ro, rn, ra, np = {}, {}, {}, {}
@@ -374,15 +377,21 @@ def eval_spec(
             ra[k] = ro[k] - rn[k]
         return ro, rn, ra, np
 
-    r_obs, r_null_exact, r_adj_exact, n_pairs = agg(cl_list)
+    r_obs, r_null_rat, r_adj_rat, n_pairs = agg(cl_list)
 
     rng_p = random.Random(f"{seed}:perm:{spec}")
+    c_xy = {k: [[0.0] * b_perm for _ in range(nc)] for k in LAGS}
+    c_x2 = {k: [[0.0] * b_perm for _ in range(nc)] for k in LAGS}
+    c_y2 = {k: [[0.0] * b_perm for _ in range(nc)] for k in LAGS}
+    t_xy = {k: [0.0] * b_perm for k in LAGS}
+    t_x2 = {k: [0.0] * b_perm for k in LAGS}
+    t_y2 = {k: [0.0] * b_perm for k in LAGS}
     perm_vals: dict[int, list[float]] = {k: [] for k in LAGS}
-    for _ in range(b_perm):
-        sxy = {k: 0.0 for k in LAGS}
-        sx2 = {k: 0.0 for k in LAGS}
-        sy2 = {k: 0.0 for k in LAGS}
-        for _cl, res in prep:
+    sqrt = math.sqrt
+
+    for b in range(b_perm):
+        for cl, res in prep:
+            ci = c_to_i[cl]
             buf = list(res)
             rng_p.shuffle(buf)
             n = len(buf)
@@ -391,14 +400,21 @@ def eval_spec(
                 if n < req:
                     continue
                 m = n - k
+                xy = x2 = y2 = 0.0
                 for i in range(m):
                     a = buf[i]
-                    b = buf[i + k]
-                    sxy[k] += a * b
-                    sx2[k] += a * a
-                    sy2[k] += b * b
+                    bb = buf[i + k]
+                    xy += a * bb
+                    x2 += a * a
+                    y2 += bb * bb
+                c_xy[k][ci][b] += xy
+                c_x2[k][ci][b] += x2
+                c_y2[k][ci][b] += y2
+                t_xy[k][b] += xy
+                t_x2[k][b] += x2
+                t_y2[k][b] += y2
         for k in LAGS:
-            perm_vals[k].append(sxy[k] / math.sqrt(sx2[k] * sy2[k]))
+            perm_vals[k].append(t_xy[k][b] / sqrt(t_x2[k][b] * t_y2[k][b]))
 
     r_pm = {k: sum(perm_vals[k]) / len(perm_vals[k]) for k in LAGS}
     r_adj = {k: r_obs[k] - r_pm[k] for k in LAGS}
@@ -422,31 +438,86 @@ def eval_spec(
         )
     ) / (1 + b_perm)
 
+    n_blk = max(1, b_perm // b_boot_perm)
+    m_in = min(b_boot_perm, b_perm)
+    bxy = {k: [[c_xy[k][ci][j * m_in : (j + 1) * m_in] for j in range(n_blk)] for ci in range(nc)] for k in LAGS}
+    bx2 = {k: [[c_x2[k][ci][j * m_in : (j + 1) * m_in] for j in range(n_blk)] for ci in range(nc)] for k in LAGS}
+    by2 = {k: [[c_y2[k][ci][j * m_in : (j + 1) * m_in] for j in range(n_blk)] for ci in range(nc)] for k in LAGS}
+
     rng_b = random.Random(f"{seed}:boot:{spec}")
     blags: dict[int, list[float]] = {k: [] for k in LAGS}
     bdec: list[float] = []
     bp2: list[float] = []
-    nc = len(cl_list)
+    blags_rat: dict[int, list[float]] = {k: [] for k in LAGS}
+    bdec_rat: list[float] = []
+    bp2_rat: list[float] = []
+
     for _ in range(b_boot):
-        draw = [cl_list[rng_b.randrange(nc)] for _ in range(nc)]
-        _, _, ra_b, _ = agg(draw)
+        idxs = [rng_b.randrange(nc) for _ in range(nc)]
+        draw = [cl_list[i] for i in idxs]
+        ro_b, _, ra_b_rat, _ = agg(draw)
+        occ_map: dict[int, int] = {}
+        pairs: list[tuple[int, int]] = []
+        for ci in idxs:
+            occ = occ_map.get(ci, 0)
+            occ_map[ci] = occ + 1
+            pairs.append((ci, occ % n_blk))
+        ra_b: dict[int, float] = {}
         for k in LAGS:
+            s_xy = map(sum, zip(*(bxy[k][ci][bl] for ci, bl in pairs)))
+            s_x2 = map(sum, zip(*(bx2[k][ci][bl] for ci, bl in pairs)))
+            s_y2 = map(sum, zip(*(by2[k][ci][bl] for ci, bl in pairs)))
+            acc = 0.0
+            cnt = 0
+            for xv, x2v, y2v in zip(s_xy, s_x2, s_y2):
+                if x2v > 0.0 and y2v > 0.0:
+                    acc += xv / sqrt(x2v * y2v)
+                    cnt += 1
+            ra_b[k] = ro_b[k] - (acc / cnt)
             blags[k].append(ra_b[k])
+            blags_rat[k].append(ra_b_rat[k])
         bdec.append(ra_b[1] - ra_b[5])
         bp2.append(pacf2_yw(ra_b[1], ra_b[2]))
+        bdec_rat.append(ra_b_rat[1] - ra_b_rat[5])
+        bp2_rat.append(pacf2_yw(ra_b_rat[1], ra_b_rat[2]))
 
-    ci95 = {f"lag_{k}": [quant(sorted(blags[k]), 0.025), quant(sorted(blags[k]), 0.975)] for k in LAGS}
-    ci95["delta_decay"] = [quant(sorted(bdec), 0.025), quant(sorted(bdec), 0.975)]
-    ci95["pacf2"] = [quant(sorted(bp2), 0.025), quant(sorted(bp2), 0.975)]
+    def mk_ci(bl: dict[int, list[float]], bd: list[float], bp: list[float]) -> dict[str, list[float]]:
+        out = {f"lag_{k}": [quant(sorted(bl[k]), 0.025), quant(sorted(bl[k]), 0.975)] for k in LAGS}
+        out["delta_decay"] = [quant(sorted(bd), 0.025), quant(sorted(bd), 0.975)]
+        out["pacf2"] = [quant(sorted(bp), 0.025), quant(sorted(bp), 0.975)]
+        return out
+
+    ci95 = mk_ci(blags, bdec, bp2)
+    ci95_rat = mk_ci(blags_rat, bdec_rat, bp2_rat)
 
     lr1, lr5, ldec, lp2 = [], [], [], []
+    lr1_r, lr5_r, ldec_r, lp2_r = [], [], [], []
+    max_fold_d = 0.0
     for drop_i in range(nc):
         sub = [cl_list[j] for j in range(nc) if j != drop_i]
-        _, _, ra_l, _ = agg(sub)
+        ro_l, _, ra_l_rat, _ = agg(sub)
+        ra_l: dict[int, float] = {}
+        for k in LAGS:
+            acc = 0.0
+            cnt = 0
+            txy, tx2, ty2 = t_xy[k], t_x2[k], t_y2[k]
+            dxy, dx2, dy2 = c_xy[k][drop_i], c_x2[k][drop_i], c_y2[k][drop_i]
+            for b in range(b_perm):
+                x2v = tx2[b] - dx2[b]
+                y2v = ty2[b] - dy2[b]
+                if x2v > 0.0 and y2v > 0.0:
+                    acc += (txy[b] - dxy[b]) / sqrt(x2v * y2v)
+                    cnt += 1
+            ra_l[k] = ro_l[k] - (acc / cnt)
+            max_fold_d = max(max_fold_d, abs(ra_l[k] - ra_l_rat[k]))
         lr1.append(ra_l[1])
         lr5.append(ra_l[5])
         ldec.append(ra_l[1] - ra_l[5])
         lp2.append(pacf2_yw(ra_l[1], ra_l[2]))
+        lr1_r.append(ra_l_rat[1])
+        lr5_r.append(ra_l_rat[5])
+        ldec_r.append(ra_l_rat[1] - ra_l_rat[5])
+        lp2_r.append(pacf2_yw(ra_l_rat[1], ra_l_rat[2]))
 
     lodo = {
         "lag_1": [min(lr1), max(lr1)],
@@ -454,21 +525,45 @@ def eval_spec(
         "delta_decay": [min(ldec), max(ldec)],
         "pacf2": [min(lp2), max(lp2)],
     }
+    lodo_rat = {
+        "lag_1": [min(lr1_r), max(lr1_r)],
+        "lag_5": [min(lr5_r), max(lr5_r)],
+        "delta_decay": [min(ldec_r), max(ldec_r)],
+        "pacf2": [min(lp2_r), max(lp2_r)],
+    }
 
-    ar1_ok = (
-        r_adj[1] > 0.0 and ci95["lag_1"][0] > 0.0 and lodo["lag_1"][0] > 0.0
-        and r_adj[1] > r_adj[3] > r_adj[5]
-        and decay > 0.0 and ci95["delta_decay"][0] > 0.0
-        and (abs(p2) < 0.5 * r_adj[1] or (ci95["pacf2"][0] <= 0.0 <= ci95["pacf2"][1]))
-    )
-    drift_ok = (
-        r_adj[1] > 0.0 and r_adj[5] > 0.0
-        and ci95["lag_1"][0] > 0.0 and ci95["lag_5"][0] > 0.0
-        and (decay <= 0.0 or ci95["delta_decay"][0] <= 0.0)
-        and ci95["pacf2"][0] > 0.0
-    )
-    regime = "AR1_SHORT_MEMORY" if ar1_ok else ("PERSISTENT_DRIFT" if drift_ok else "HETEROGENEOUS_OR_NULL")
+    def cls(ci_d: dict[str, list[float]], ld_d: dict[str, list[float]]) -> str:
+        ar1_ok = (
+            r_adj[1] > 0.0 and ci_d["lag_1"][0] > 0.0 and ld_d["lag_1"][0] > 0.0
+            and r_adj[1] > r_adj[3] > r_adj[5]
+            and decay > 0.0 and ci_d["delta_decay"][0] > 0.0
+            and (abs(p2) < 0.5 * r_adj[1] or (ci_d["pacf2"][0] <= 0.0 <= ci_d["pacf2"][1]))
+        )
+        drift_ok = (
+            r_adj[1] > 0.0 and r_adj[5] > 0.0
+            and ci_d["lag_1"][0] > 0.0 and ci_d["lag_5"][0] > 0.0
+            and (decay <= 0.0 or ci_d["delta_decay"][0] <= 0.0)
+            and ci_d["pacf2"][0] > 0.0
+        )
+        return "AR1_SHORT_MEMORY" if ar1_ok else ("PERSISTENT_DRIFT" if drift_ok else "HETEROGENEOUS_OR_NULL")
+
+    regime = cls(ci95, lodo)
+    regime_rat = cls(ci95_rat, lodo_rat)
     hl = (-math.log(2.0) / math.log(r_adj[1])) if (0.0 < r_adj[1] < 1.0) else None
+
+    approx_cmp = {
+        "max_abs_headline_null_diff": max(abs(r_pm[k] - r_null_rat[k]) for k in LAGS),
+        "max_abs_lodo_fold_diff": max_fold_d,
+        "max_abs_lodo_range_diff": max(
+            max(abs(lodo[k][0] - lodo_rat[k][0]), abs(lodo[k][1] - lodo_rat[k][1]))
+            for k in lodo
+        ),
+        "max_abs_ci95_bound_diff": max(
+            max(abs(ci95[k][0] - ci95_rat[k][0]), abs(ci95[k][1] - ci95_rat[k][1]))
+            for k in ci95
+        ),
+        "regime_changed": (regime != regime_rat),
+    }
 
     return {
         "n_clusters": nc,
@@ -477,16 +572,20 @@ def eval_spec(
         "n_pairs": {f"lag_{k}": n_pairs[k] for k in LAGS},
         "r_obs": {f"lag_{k}": r_obs[k] for k in LAGS},
         "r_perm_mean": {f"lag_{k}": r_pm[k] for k in LAGS},
-        "r_null_exact": {f"lag_{k}": r_null_exact[k] for k in LAGS},
+        "r_null_ratio_approx": {f"lag_{k}": r_null_rat[k] for k in LAGS},
         "r_adj": {f"lag_{k}": r_adj[k] for k in LAGS},
-        "r_adj_exact": {f"lag_{k}": r_adj_exact[k] for k in LAGS},
+        "r_adj_ratio_approx": {f"lag_{k}": r_adj_rat[k] for k in LAGS},
         "delta_decay": decay,
         "pacf2": p2,
         "implied_ar1_half_life_codas": hl,
         "p_perm": p_perm,
         "ci95": ci95,
+        "ci95_ratio_approx": ci95_rat,
         "lodo": lodo,
+        "lodo_ratio_approx": lodo_rat,
         "regime": regime,
+        "regime_ratio_approx": regime_rat,
+        "approx_comparison": approx_cmp,
     }
 
 
@@ -548,6 +647,7 @@ def main() -> int:
     seed = int(res["seed"])
     b_perm = int(res["b_perm"])
     b_boot = int(res["b_boot"])
+    b_boot_perm = int(res["b_boot_perm"])
     gap_s = float(res["bout_gap_s"])
 
     s19a_p = find_file(data_dir, ["S19A/dswp-2014-2016-retagged-maor-2025.csv", "dswp-2014-2016-retagged-maor-2025.csv", "S19A.csv"])
@@ -595,9 +695,31 @@ def main() -> int:
     ]
     recomputed: dict[str, dict[str, Any]] = {}
     for name, runs, fmin in spec_inputs:
-        ev = eval_spec(runs, name, fmin, seed, b_perm, b_boot)
+        ev = eval_spec(runs, name, fmin, seed, b_perm, b_boot, b_boot_perm)
         recomputed[name] = ev
         compare_tree(f"specs.{name}", res["specs"][name], ev, diffs)
+
+    exp_summary = {
+        "max_abs_headline_null_diff": max(
+            sp["approx_comparison"]["max_abs_headline_null_diff"] for sp in recomputed.values()
+        ),
+        "max_abs_lodo_fold_diff": max(
+            sp["approx_comparison"]["max_abs_lodo_fold_diff"] for sp in recomputed.values()
+        ),
+        "max_abs_lodo_range_diff": max(
+            sp["approx_comparison"]["max_abs_lodo_range_diff"] for sp in recomputed.values()
+        ),
+        "max_abs_ci95_bound_diff": max(
+            sp["approx_comparison"]["max_abs_ci95_bound_diff"] for sp in recomputed.values()
+        ),
+        "any_regime_changed": any(
+            sp["approx_comparison"]["regime_changed"] for sp in recomputed.values()
+        ),
+        "n_specs_regime_changed": sum(
+            1 for sp in recomputed.values() if sp["approx_comparison"]["regime_changed"]
+        ),
+    }
+    compare_tree("ratio_approx_summary", res["ratio_approx_summary"], exp_summary, diffs)
 
     r_s19 = recomputed["S19A_primary"]["regime"]
     r_s78 = recomputed["S782M_primary"]["regime"]
