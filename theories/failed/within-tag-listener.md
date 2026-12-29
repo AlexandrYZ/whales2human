@@ -110,6 +110,8 @@ Row 223 stands alone in sw061b002_7968. In sw061b003, 8 of 58 openings were fast
 
 Run `python3 -I experiments/t01-local-support/audit.py` from the root with Python 3.10+ and the checked-in manifest. Of 475 rows, 144 overlap and 12 further views drop out. The script prints all six date totals and the cells with departures. Without March 2 there are 207 cues and no crossings. The row probabilities assume exchangeable labels inside cells. They cannot measure uncertainty across dive dates here. REC is a catalogue label, roles are provisional, and the table cannot establish arrival, identity or a common starting state. Seek both tempos across independent dive dates with verified sources and pre-call motion.
 
+[Departure calibration](departure-calibration.md) ([#4288](https://github.com/DenisSergeevitch/whales2human/pull/4288)) checks the same 319 rows. When empirical forecasts give zero risk after training without events, any reassignment within a test date preserves Brier error here. A lower error than the training frequency can therefore coexist with missing both dives.
+
 ## Did the whale move at comparable speeds?
 
 **None of the four slower calls before the second dive had a prior speed
