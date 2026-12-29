@@ -80,3 +80,5 @@ So neither place supports the idea by the rule, and neither speaks against it. B
 - **A weak relation could have been missed.** A planted r of 0.3 is found in 46% and 29% of the cases, one of 0.5 in all
 
 After the count one line of `front.py` was mended (the name of an index, without which the part "beside" stopped). No number of `count.txt` depends on it.
+
+*Corrected on 29 December: "+0.20 to +0.38 in every check, and 3% to 7% in every rank" holds for the checks with the front of the same month in `beside.txt`. With the front of the months before it is +0.19 to +0.30 and 3 to 16%, and without one year of whales at a time 3 to 15% ([after.txt](after.txt)). "For a forecast" should read: if the front of the same month is known.*

@@ -4,6 +4,8 @@
   python3 front.py old IN        the 73 months of the paper in the Gulf of Alaska, known before the plan
   python3 front.py count IN      the two counts of the plan
   python3 front.py beside IN     what is told beside them
+  python3 front.py after IN      added after the count: the slope in the Gulf with hours counted in other ways and without one year at a time
+  python3 front.py alike IN 2016.csv   California with 2016 counted like the other years, 2016.csv of ../monterey-2016
 
 IN holds presence.csv, NPTZ_monthly_new.csv, NPTZ_monthly_goa_new.csv and goa_perc.csv of github.com/woestreich/cachalot_seasonal (commit 3b83f194c4), and AllSites_HourlyBinaryData.csv
 (doi 10.5061/dryad.4tmpg4fg2). inputs.sha256 has what we used."""
@@ -38,10 +40,13 @@ def line(files):
     pd.DataFrame(out).sort_index().round(3).to_csv(HERE / "front.csv", index_label="month")
 
 
-def series(folder):
+def series(folder, new=None):
     """the whales by month, the front as the authors have it, how much of each month was recorded, and the slope by days"""
     folder = pathlib.Path(folder)
     p = pd.read_csv(folder / "presence.csv")
+    if new is not None:
+        assert set(new.index) == set(p.date[p.year == 2016])
+        p["yn"] = p.date.map(new).fillna(p.yn)
     p["m"] = name(p.year, p.month)
     h = pd.read_csv(folder / "AllSites_HourlyBinaryData.csv")
     t = pd.to_datetime(h.tbin, format="mixed")
@@ -62,13 +67,15 @@ def series(folder):
     return whales, theirs, covered, 100 * d.groupby("m").heard.mean()
 
 
-def without(x, months, trend=False, step=None):
-    """what is left of x without the mean of each calendar month, and if wanted without a straight trend in time and a step at one month"""
+def without(x, months, trend=False, step=None, years=False):
+    """what is left of x without the mean of each calendar month, and if wanted without a straight trend in time, a step at one month, or the mean of each year"""
     columns = [(months.str[5:] == m).astype(float) for m in sorted(set(months.str[5:]))]
     if trend:
         columns.append(pd.PeriodIndex(months, freq="M").asi8 - pd.Period(months[0], "M").ordinal)
     if step:
         columns.append((months >= step).astype(float))
+    if years:
+        columns += [(months.str[:4] == y).astype(float) for y in sorted(set(months.str[:4]))[1:]]
     c = np.column_stack(columns)
     return x - c @ np.linalg.lstsq(c, x, rcond=None)[0]
 
@@ -128,23 +135,64 @@ def planted(place, whales, front, sign):
     months = whales.index
     w = without(whales.to_numpy(float), months)
     f = {y: without(v, months) for y in range(-80, 81) if not np.isnan(v := moved(front, months, y)).any()}
+    wrong = {y: x for y, x in f.items() if abs(y) > 1}
     for target in (0.3, 0.5, 0.7):
         found = 0
-        for y, x in f.items():
+        for y, x in wrong.items():
             x = x / x.std()
             rest = w - (w * x).mean() * x
             n = rest + sign * x * rest.std() * target / np.sqrt(1 - target**2)  # r is now the target
             others = [np.corrcoef(n, v)[0, 1] for k, v in f.items() if abs(k - y) > 1]
             found += np.mean([sign * v >= target for v in others]) <= 0.05
-        print(f"{place}: a planted r of {sign * target:+.1f} is found by the rule in {found} of {len(f)} cases ({found / len(f):.0%})")
+        print(f"{place}: a planted r of {sign * target:+.1f} is found by the rule in {found} of {len(wrong)} cases ({found / len(wrong):.0%})")
 
 
 SIGN = {"California": -1, "Gulf of Alaska, slope": 1, "Gulf of Alaska, all sites": 1, "Gulf of Alaska, the paper": 1}
 TWO = ("California", "Gulf of Alaska, slope")
 
+
+def after(folder, california):
+    """The count divides hours with whales by the time recorded, and its checks of coverage counted rows of the table. What if both go by time, or both by rows?"""
+    h = pd.read_csv(pathlib.Path(folder) / "AllSites_HourlyBinaryData.csv")
+    h = h[h.Site == "CB"]
+    t = pd.to_datetime(h.tbin, format="mixed")
+    h = h.assign(m=t.dt.strftime("%Y-%m"), day=t.dt.floor("D"), hour=t.dt.floor("h"), recorded=h.Effort_Sec.clip(upper=3600) / 3600)
+    front = pd.read_csv(HERE / "front.csv", index_col="month").ersst
+    print(f"{len(h)} rows, {h.hour.duplicated().sum()} hours stand there twice, {(h.Effort_Sec < 3600).sum()} rows with less than an hour recorded")
+    g = h.groupby("m")
+    time, rows = 100 * g.PreAbs.sum() / g.recorded.sum(), 100 * g.PreAbs.mean()
+    full = g.recorded.sum() / (pd.PeriodIndex(time.index, freq="M").days_in_month * 24) >= 0.8
+    d = h.groupby("day").agg(m=("m", "first"), recorded=("recorded", "sum"), heard=("PreAbs", "max"))
+    once = h.sort_values("PreAbs").drop_duplicates("hour", keep="last").groupby("m")
+    place = "Gulf of Alaska, slope"
+    tell(place, time, front, 1, ", as counted")
+    tell(place, time[full], front, 1, ", months with 80% of the time recorded")
+    tell(place, 100 * d[d.recorded >= 12].groupby("m").heard.mean(), front, 1, ", percent of days with 12 hours recorded")
+    tell(place, 100 * once.PreAbs.sum() / once.recorded.sum(), front, 1, ", each hour once")
+    tell(place, rows, front, 1, ", share of rows")
+    tell(place, rows[full], front, 1, ", share of rows, months with 80% of the time recorded")
+    for y in sorted(set(time.index.str[:4])):
+        tell(place, time[time.index.str[:4] != y], front, 1, f", without {y}")
+    ten = (time.index >= "2012-05") & (time.index <= "2013-02")
+    tell(place, time[~ten], front, 1, ", without May 2012 to February 2013, when 10 minutes of every 12 were recorded")
+    tell(place, time, front, 1, ", without the mean of each year too", years=True)
+    tell("California", california, front, -1, ", without the mean of each year too", years=True)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "line":
         line(sys.argv[2:])
+        sys.exit()
+    if sys.argv[1] == "after":
+        after(sys.argv[2], series(sys.argv[2])[0]["California"])
+        sys.exit()
+    if sys.argv[1] == "alike":
+        c, front = series(sys.argv[2], pd.read_csv(sys.argv[3], index_col="date").counted_alike)[0]["California"], pd.read_csv(HERE / "front.csv", index_col="month")
+        tell("California", c, front.ersst, -1, ", 2016 counted like the other years")
+        tell("California", c, front.ersst, -1, ", trend taken out", trend=True)
+        tell("California", c.drop("2017-06"), front.ersst, -1, ", trend and a step at the new hydrophone taken out", trend=True, step="2017-07")
+        tell("California", c, front.hadisst, -1, ", HadISST")
+        forecast("California", c, front.ersst)
         sys.exit()
     fronts = pd.read_csv(HERE / "front.csv", index_col="month")
     whales, theirs, covered, days = series(sys.argv[2])
