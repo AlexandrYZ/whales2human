@@ -12,10 +12,10 @@ Within qualifying deep segments (`z >= 200 m` per click, `>= 30` clicks, `>= 300
 | `G1` | 53 | 844 | -0.0022 | [-0.0911, 0.0868] | 0.9609 | 25/53 |
 | `G2` | 87 | 973 | -0.0254 | [-0.1058, 0.0574] | 0.5423 | 39/87 |
 | `G3` | 23 | 301 | -0.0084 | [-0.1600, 0.1495] | 0.9230 | 9/23 |
-| `G4` | 73 | 869 | 0.0055 | [-0.0774, 0.0916] | 0.8953 | 40/73 |
+| `G4` | 45 | 431 | 0.0150 | [-0.0895, 0.1159] | 0.7781 | 27/45 |
 
 ## Interpretation & Scope
-- `S429C` (`clall.txt` SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`, `ListOfTagsUsed.txt` SHA-256 `4756564011fa6dbadb4ede563cff1a285bfb3eccf4001f0fda25c4308ad58eb6`) filters every click strictly to `z >= 200 m` (`z >= 400 m` in `G2`) before segmenting at gaps `>= 300 s` and retaining segments with `>= 30` clicks and `>= 300 s` duration.
+- `S429C` (`clall.txt` SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`, `ListOfTagsUsed.txt` SHA-256 `4756564011fa6dbadb4ede563cff1a285bfb3eccf4001f0fda25c4308ad58eb6`) filters every click strictly to `z >= 200 m` (`z >= 400 m` in `G2`, and `G4` restricted strictly to documented non-Azores tags in `ListOfTagsUsed.txt`) before segmenting at gaps `>= 300 s` and retaining segments with `>= 30` clicks and `>= 300 s` duration.
 - No discovery or translation check changed. This is a single-tag foraging-click measurement with no listener-response claim.
 
 ## Strongest Limitation & Next Decisive Test
@@ -23,9 +23,10 @@ Within qualifying deep segments (`z >= 200 m` per click, `>= 30` clicks, `>= 300
 - Next decisive test: measure whether deep-segment click patterns predict an independently tagged neighbor's foraging or dive change after controlling for the neighbor's prior trajectory.
 
 ## Reproduction
-- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=6.939e-18`).
+- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=6.939e-18).
 ```bash
+D=$(mktemp -d)
 python3 experiments/s429c-seg-ici-iqr-vs-dur/score.py --self-test
-python3 experiments/s429c-seg-ici-iqr-vs-dur/score.py --data-dir "$DATA_DIR" --json-out /tmp/s429c-seg-ici-iqr-vs-dur.json
-python3 experiments/s429c-seg-ici-iqr-vs-dur/check.py --data-dir "$DATA_DIR" --json-in /tmp/s429c-seg-ici-iqr-vs-dur.json
+python3 experiments/s429c-seg-ici-iqr-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-ici-iqr-vs-dur.json"
+python3 experiments/s429c-seg-ici-iqr-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-ici-iqr-vs-dur.json"
 ```

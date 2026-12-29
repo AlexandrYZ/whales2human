@@ -68430,9 +68430,10 @@ Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.
 - [Theory note](../theories/failed/s429c-seg-ici-iqr-vs-dur.md) · [Frozen plan](s429c-seg-ici-iqr-vs-dur/plan.md) · [Score](s429c-seg-ici-iqr-vs-dur/score.py) · [Independent check](s429c-seg-ici-iqr-vs-dur/check.py) · [PR #4812](https://github.com/DenisSergeevitch/whales2human/pull/4812)
 
 ```bash
+D=$(mktemp -d)
 python3 experiments/s429c-seg-ici-iqr-vs-dur/score.py --self-test
-python3 experiments/s429c-seg-ici-iqr-vs-dur/score.py --data-dir "$DATA_DIR" --json-out /tmp/s429c-seg-ici-iqr-vs-dur.json
-python3 experiments/s429c-seg-ici-iqr-vs-dur/check.py --data-dir "$DATA_DIR" --json-in /tmp/s429c-seg-ici-iqr-vs-dur.json
+python3 experiments/s429c-seg-ici-iqr-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-ici-iqr-vs-dur.json"
+python3 experiments/s429c-seg-ici-iqr-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-ici-iqr-vs-dur.json"
 ```
 
-Expect: `NOT_SUPPORTED`, `P1=0.0022` (`p=0.9556`, `96` tags, `1170` segments), `CHECK_PASS max_diff=6.939e-18`.
+Expect: `NOT_SUPPORTED`, `P1=0.0022` (`p=0.9556`, `96` units, `1170` items), `CHECK_PASS max_diff=6.939e-18`.
