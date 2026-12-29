@@ -8125,6 +8125,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4631](https://github.com/DenisSergeevitch/whales2human/pull/4631) · No discovery changed. [T-3401 · Unresolved projected-turn ratings](experiments/visual-turn-outcome-bounds/README.md). At 25 ms, visual-minus-combined Brier loss ranges from −0.0294704 to −0.0032241 on seven Mauritius anchors, and −0.0096530 to +0.0076353 on 15 Dominica anchors. The two-camera forecast criterion still fails across rating completions.
 
+2026-12-28 · @kviz781 · [#4466](https://github.com/DenisSergeevitch/whales2human/pull/4466) · No discovery or translation check changed. [T-4466 · Closing interval share vs. duration in Pacific codas (S02)](theories/current/s02-final-ici-share-vs-duration.md) — frozen 3-clan subset preserved; 7-clan recount (`PALI`, `PO`, `RI`, `SI`, `REG`, `SH`, `FP`) gives `P1 = -0.4142` (`U=191`, `N=19560`, `p=0.0001`).
 
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4632](https://github.com/DenisSergeevitch/whales2human/pull/4632) · No discovery changed. [T-1887 follow-up](theories/failed/uneven-opening-order.md) tested a signed opening forecast on seven reused S01 dates. Actual order increased error over the same cue magnitude with the returner’s earlier order.
 
