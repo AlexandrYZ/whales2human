@@ -508,6 +508,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [Page](whales-and-food/README.md), [days](whales-and-food/days.csv), [hours](whales-and-food/hours.csv.gz). `python3 whales-and-food/make.py FOLDER check` makes both again from the four files of [Zenodo 24044208](https://doi.org/10.5281/zenodo.24044208), some seconds. Needs numpy, pandas, scipy.
 
+## T-4598 Raven's energy detector in the open
+
+[Page](../tools/raven-detector/README.md). In `tools/raven-detector`: `python3 check.py 1` compares four days with Raven's own tables, about a minute, 0.3 GB of sound. `python3 -m unittest test_raven_detector.py` needs no internet. Needs numpy and scipy.
+
 ## T-4485 Density map and spring
 
 [Page](../theories/current/maps-when.md). In `maps-when`: `python3 when.py score` counts the planned test from [months.csv](maps-when/months.csv) and [maps.csv](maps-when/maps.csv) with numpy and pandas ([output](maps-when/when.txt)), `python3 when.py spring` prints the look afterwards ([output](maps-when/spring.txt)), `python3 older.py score` the same for older reports on these recorders, for sperm whales and Risso's dolphins ([output](maps-when/older.txt)), `python3 when.py made` tries the rule on made-up coasts. `python3 control.py score` counts the control with two dolphins ([plan](maps-when/control-plan.md), [output](maps-when/control.txt)), `python3 control.py seasons` the look after it ([output](maps-when/control-seasons.txt)). `months` and `maps` make the two tables from the open files that the [plan](maps-when/plan.md) names. With the word `mended` behind it a step leaves out the days for which the table has zeros and no data ([output](maps-when/when-mended.txt), [months](maps-when/months-mended.csv)).
@@ -68299,7 +68303,6 @@ python3 -I experiments/s03-a-vs-i-coda-duration/check.py --data-dir "$D" --score
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0938`, `p = 0.4004`), and `CHECK_PASS max_diff=1.388e-17`.
 ### T-4110 · Partner coda duration vs. recipient next-turn duration change in S19A (NOT_SUPPORTED)
 [Result](../theories/failed/s19a-turn-duration-change-from-partner.md) · [plan](s19a-turn-duration-change-from-partner/plan.md) · [scorer](s19a-turn-duration-change-from-partner/score.py) · [stdlib verifier](s19a-turn-duration-change-from-partner/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
-
 ```bash
 python3 -I experiments/s19a-turn-duration-change-from-partner/score.py --self-test
 python3 -I experiments/s19a-turn-duration-change-from-partner/score.py --data-dir "$D" --json-out "$D/t4110.json"
