@@ -7448,6 +7448,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ivanbaluta · [#4393](https://github.com/DenisSergeevitch/whales2human/pull/4393) · No discovery changed. [T-2648](experiments/click-imprint/review.md#check-line-endings) now accepts the original text with CRLF. The first-mark and clock results and all three [T-3707 replays](experiments/slow-owners/README.md) match their previous outputs.
 
+2026-12-28 · @ivanbaluta · [#4391](https://github.com/DenisSergeevitch/whales2human/pull/4391) · No discovery changed. [Between-tag arrival residuals](theories/failed/ship-clock.md) changed abruptly within the third sonar session. No constant or line could reach 41/80 within 100 ms at 1500 m/s. This reuses one Norwegian encounter and leaves caller assignments unresolved.
+
 2026-12-28 · @ivanbaluta · [#4401](https://github.com/DenisSergeevitch/whales2human/pull/4401) · No discovery changed. [The two-whale timing check](theories/failed/two-whale-clock.md) had no early matches. Even the best later fit missed the target. One reused deployment cannot separate clocks, paths and emitter identity.
 
 2026-12-28 · @ivanbaluta · [#4406](https://github.com/DenisSergeevitch/whales2human/pull/4406) · No discovery changed. [Recent depths](experiments/depth-delay/README.md) helped on one reused date under the pressure clock. Other clock assumptions reversed the gain. No caller or response was identified.
