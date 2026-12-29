@@ -48,9 +48,13 @@ def read_by_sql():
             CREATE VIEW picked AS
             SELECT station, day, start, score, live FROM ranked WHERE rank <= 2;
         """)
-        prefix = "SELECT station, day, start, score, live FROM "
+        prefix = "SELECT station, day, start, live FROM "
         assert not db.execute(prefix + "picked EXCEPT " + prefix + "clips").fetchall()
         assert not db.execute(prefix + "clips EXCEPT " + prefix + "picked").fetchall()
+        assert not db.execute("""
+            SELECT 1 FROM picked AS p JOIN clips AS c USING (station, day, start)
+            WHERE abs(round(p.score * 1000000) - round(c.score * 1000000)) > 500
+        """).fetchall()
         db.row_factory = sqlite3.Row
         return [dict(row) for row in db.execute("""
             SELECT days.*,

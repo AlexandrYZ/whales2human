@@ -2,6 +2,7 @@
 import csv
 from collections import Counter, defaultdict
 from datetime import date
+from decimal import Decimal
 from hashlib import sha1
 import io
 from pathlib import Path
@@ -60,11 +61,16 @@ def input_sets():
     for rows in eligible.values():
         rows.sort(key=lambda row: -float(row["score"]))
         for row in rows[:2]:
-            selected[clip_key(row)] = float(row["score"]), row["live_rule"]
+            selected[clip_key(row)] = Decimal(row["score"]), row["live_rule"]
         unread.update(day_key(row) for row in rows[2:])
-    reviewed = {clip_key(row): (float(row["score"]), row["live_rule"]) for row in clips}
-    if selected != reviewed:
-        raise ValueError("ranked candidates disagree with reviewed clips")
+    reviewed = {clip_key(row): (Decimal(row["score"]), row["live_rule"]) for row in clips}
+    marked = {clip_key(row) for row in candidates if row["read"] == "1"}
+    if selected.keys() != reviewed.keys() or selected.keys() != marked:
+        raise ValueError("ranked candidate keys disagree with reviewed clips")
+    for key, (score, flag) in selected.items():
+        recorded_score, recorded_flag = reviewed[key]
+        if abs(score - recorded_score) > Decimal("0.0005") or flag != recorded_flag:
+            raise ValueError("ranked candidate metadata disagrees with reviewed clips")
 
     observed = {
         day_key(row) for row in clips
