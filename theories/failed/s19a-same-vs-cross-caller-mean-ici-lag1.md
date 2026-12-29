@@ -16,7 +16,7 @@ Following up `T-4160`, does same-caller lag-1 Spearman persistence of mean click
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | **`P1`** (Non-overlapping consecutive pairs (`0 < gap <= 5.0 s`, same `REC` & `Bout`, `>= 6` same-caller & `>= 6` cross-caller pairs per date).) | 14 | 1989 | `0.4907` | `0.0004` | `13/14` | `[0.3330, 0.6439]` |
 | **`G1`** (Tighter inter-coda window `0 < gap <= 2.0 s`.) | 3 | 386 | `0.2705` | `0.2499` | `3/3` | `[0.2002, 0.3076]` |
-| **`G2`** (Exclude recording `sw061b00` (`T-2524`).) | 14 | 1455 | `0.4884` | `0.0004` | `13/14` | `[0.3281, 0.6435]` |
+| **`G2`** (Exclude recording `sw061b00` (`T-2524`).) | 14 | 1455 | `0.4884` | `0.0001` | `13/14` | `[0.3281, 0.6435]` |
 | **`G3`** (Restricted to focal tag wearer as second caller (`Focal_cur == 1`).) | 9 | 668 | `0.3818` | `0.0138` | `8/9` | `[0.1693, 0.5838]` |
 | **`G4`** (Restricted to `nClicks >= 4` on both calls.) | 14 | 1930 | `0.5262` | `0.0005` | `13/14` | `[0.3291, 0.7476]` |
 
