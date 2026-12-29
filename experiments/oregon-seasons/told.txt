@@ -1,4 +1,4 @@
-the count, read once at 2026-12-29 14:12:12 UTC
+read once at 2026-12-29 14:12:12 UTC, Monterey at 14:15:12
 2016 autumn: 105 of 192 trains found. 2017 spring: 100 of 192. Of the loudest 79% and 85%. passes
 2021 autumn: 94 of 192 trains found. 2022 spring: 91 of 192. Of the loudest 77% and 79%. passes
 2022 autumn: 89 of 192 trains found. 2023 spring: 97 of 192. Of the loudest 83% and 81%. passes
@@ -56,7 +56,6 @@ within three classes of the same noise: +22.0, +37.2, +13.6
 all files and days counted, the short ones too: +24.1, +40.4, +13.7
 share of days with a whale in any file: 17 to 52, 15 to 78, 35 to 53
 
-Monterey, read once at 2026-12-29 14:15:12 UTC
 Monterey, the same days: 2016 autumn 59.6%, 2017 spring 39.3%, -20.3 points
 Monterey, the same days: 2021 autumn 55.0%, 2022 spring 20.0%, -35.0 points
 Monterey, the same days: 2022 autumn 56.5%, 2023 spring 47.2%, -9.3 points

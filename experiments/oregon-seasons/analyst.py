@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import hypergeom
 
-from fetch import save
+from fetch import outside, pinned, same, save
 
 HERE = pathlib.Path(__file__).resolve().parent
 SHA256 = "b606276be5a0213b1a32fe4b35067ba0d98a836ee9e542156f700c549cd247d5"  # https://ndownloader.figshare.com/files/39253103, supplement 1 of doi 10.3389/fmars.2023.1025464, CC BY 4.0
@@ -102,9 +102,10 @@ def draw(raw, out, blind):
     take = lambda g, n: g.sample(min(n, len(g)), random_state=int(r.integers(1 << 30)))  # noqa: E731
     some = pd.concat([take(q[(q.yes == 1) & (q.label != "sperm whale")], 20), take(q[(q.yes == 1) & (q.label == "sperm whale")], 10), take(q[(q.trains + q.knocks == 0) & q.known & (q.label == "nothing")], 10)])
     some = some.sample(frac=1, random_state=int(r.integers(1 << 30))).reset_index(drop=True)
+    pins, out, blind = pinned(HERE / "analyst.csv"), outside(out), outside(blind)
     blind.mkdir(parents=True)
     for n, s in enumerate(some.itertuples(), 1):
-        x, _ = pilot.read(raw / s.file.replace(":", ""))
+        x, _ = pilot.read(same(raw / s.file.replace(":", ""), pins[s.file]))
         judges.picture(x, *judges.shown(x, s, out), blind / f"{n:02d}.png")
     some.assign(number=range(1, len(some) + 1))[["number", "date", "time", "label", "yes"]].to_csv(out / "analyst-key.csv", index=False)
     print(len(some), "pictures")

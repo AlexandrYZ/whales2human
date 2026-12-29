@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 import pilot
-from fetch import pinned, same, save
+from fetch import outside, pinned, same, save
 
 HERE = pathlib.Path(__file__).resolve().parent
 FS = pilot.FS
@@ -35,23 +35,24 @@ def one(path, out, stem):
 
 
 def run(name, raw, out, back=None):
-    q, pins = pd.read_csv(name), pinned(name)
+    q, pins, out = pd.read_csv(name), pinned(name), outside(out)
     out.mkdir(parents=True, exist_ok=True)
     for n, r in enumerate(list(q.itertuples())[:: -1 if back else 1], 1):
         stem = f"{r.date}T{r.time[:5].replace(':', '')}"
         path = out / f"{stem}.csv"
         if not path.exists():
             part = path.with_suffix(".back" if back else ".part")
-            pd.DataFrame([one(same(raw / r.file.replace(":", ""), pins[r.file]), out, stem)]).to_csv(part, index=False)
+            row = one(same(raw / r.file.replace(":", ""), pins[r.file]), out, stem)
+            pd.DataFrame([row | dict(sha256=pins[r.file])]).to_csv(part, index=False)
             part.rename(path)
         if n % 10 == 0:
             print(n, "of", len(q), flush=True)
 
 
 def table(name, out):
-    q = pd.read_csv(name)
+    q, pins = pd.read_csv(name), pinned(name)
     rows = [pd.read_csv(out / f"{r.date}T{r.time[:5].replace(':', '')}.csv") for r in q.itertuples()]  # stops if one is missing
-    assert all(len(x) == 1 for x in rows)
+    assert all(len(x) == 1 and x.pop("sha256")[0] == pins[f] for x, f in zip(rows, q.file)), "a row of OUT is not from the file of the list"
     save(pd.concat([q[["season", "date", "time"]], pd.concat(rows, ignore_index=True)], axis=1), f"{pathlib.Path(name).stem}-files.csv")
     print(len(q), "files")
 

@@ -13,7 +13,7 @@ import pandas as pd
 
 import days
 import pilot
-from fetch import fetch, save
+from fetch import known, save
 
 HERE = pathlib.Path(__file__).resolve().parent
 PERIODS, WIDTH = np.arange(1.0, 3.0, 1e-5), 0.002  # s
@@ -53,7 +53,7 @@ def files(archive):
 
 def tell(name, raw, every=1):
     for r in pd.read_csv(name).iloc[:: int(str(every))].itertuples():
-        a, share = period(pilot.read(fetch(raw, r.date, r.file))[0])
+        a, share = period(pilot.read(known(name, raw, r))[0])
         print(f"{r.season}, {r.date} {r.time[:5]}: {a:.4f} s in {share:.0%} of the cycles", flush=True)
 
 

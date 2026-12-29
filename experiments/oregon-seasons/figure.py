@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
 import tell  # noqa: E402
+from fetch import outside  # noqa: E402
 
 INK, OREGON, MONTEREY = "#334155", "#1f5fa8", "#c2410c"
 
@@ -36,4 +37,4 @@ if __name__ == "__main__":
         a.tick_params(length=0)
     fig.legend(handles=lines, loc="upper left", frameon=False, fontsize=11)
     fig.tight_layout(w_pad=1.5, rect=(0, 0, 1, 0.84))
-    fig.savefig(sys.argv[1], dpi=110)
+    fig.savefig(outside(sys.argv[1]), dpi=110)

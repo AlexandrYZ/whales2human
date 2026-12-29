@@ -21,7 +21,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "oregon-pair"))
 import pair as p  # noqa: E402
 
-from fetch import fetch, save  # noqa: E402
+from fetch import known, outside, same, save  # noqa: E402
 
 FS = p.FS
 BEFORE, AFTER, EDGE = int(0.002 * FS), int(0.020 * FS), int(0.001 * FS)  # samples kept around a click
@@ -171,12 +171,12 @@ def plants(raw):
 
 def sources(raw):
     """The eight trains as cut-out clicks at a median level of 0 dB, and their samples from the first one on"""
-    out = []
+    out, pins = [], pd.read_csv(HERE.parent / "oregon-pair" / "inputs.csv").query("hydrophone == 105").set_index(["date", "time"]).sha256
     for r in pd.read_csv(HERE / "plants.csv").itertuples():
-        x, _ = read(raw / f"{r.date}T{r.time.replace(':', '')}-105.mseed")
+        x, _ = read(same(raw / f"{r.date}T{r.time.replace(':', '')}-105.mseed", pins[r.date, r.time]))
         k = np.array(r.samples.split(), int)
-        w, same = cut(x, (k + 0.5) / FS)
-        assert (same == k).all()
+        w, at = cut(x, (k + 0.5) / FS)
+        assert (at == k).all()
         out.append((w / 10 ** (np.median(loud(w)) / 20), k - k[0]))
     return out
 
@@ -207,6 +207,7 @@ def planned():
 
 
 def lay(raw24, raw, out, k=0, n=1):
+    raw, out = outside(raw), outside(out)
     out.mkdir(parents=True, exist_ok=True)
     source = sources(raw24)
     for m, ((season, hours), g) in enumerate(planned()[0].groupby(["season", "hours"])):
@@ -218,7 +219,7 @@ def lay(raw24, raw, out, k=0, n=1):
                 break
             path = out / f"{season} {hours} {r.rank:02d}.csv"
             if not path.exists():
-                file = fetch(raw, r.date, r.file)
+                file = known(HERE / f"{LIST}.csv", raw, r)
                 x, odd = read(file)
                 yes, _, knocks, about = answer(x, ping(r.date))
                 odd |= dict(noise_db=round(float(p.noise(x)), 1), floor_db=round(float(floor(x)), 1), knocks=knocks) | about
@@ -239,17 +240,17 @@ def lay(raw24, raw, out, k=0, n=1):
         print(season, hours, done, "files", flush=True)
 
 
-def laid_in():
-    """The table of this pilot. Stops if a train is missing, stands there twice or has no answer"""
-    q = pd.read_csv(HERE / f"{LIST}-plants.csv")
+def laid_in(q=None):
+    """The table of this pilot, that of this folder or a new one. Stops if a train is missing, stands there twice or has no answer"""
+    q = pd.read_csv(HERE / f"{LIST}-plants.csv") if q is None else q
     assert sorted(zip(q.season, q.i, q.plant, q.level)) == planned()[1], "not every train is there once"
     assert q.found.isin([0, 1]).all() and (q.seconds >= WHOLE).all() and (q.groupby(["season", "i"]).file.nunique() == 1).all()
     return q
 
 
-def usable(pairs, show=print):
+def usable(pairs, show=print, new=None):
     """The pairs of seasons that pass: half of the loudest trains found or more in each, and in the first season 0.8 times as many of all trains found as in the second or more"""
-    q, out = laid_in(), []
+    q, out = laid_in(new), []
     top, every = q[q.level == max(LEVELS)].groupby("season").found.mean(), q.groupby("season").found.agg(["sum", "size"])
     for a, b in pairs:
         x, y = (int(every["sum"][s]) for s in (a, b))
@@ -268,9 +269,9 @@ def handicap(low, high):
     return min([1, x.mean() / y.mean()] + [a / b for a, b in zip(x, y) if b >= 0.5])
 
 
-def ears(show=print):
+def ears(show=print, new=None):
     """The shares of the second season of a pair are taken times this, as if they had been heard with the ears of the first"""
-    q, out = laid_in(), {}
+    q, out = laid_in(new), {}
     for a, b in PAIRS:
         x, y = (q[q.season == s].pivot_table(index="i", columns="level", values="found") for s in (a, b))
         out[b] = handicap(x.to_numpy(), y.to_numpy())
@@ -290,8 +291,7 @@ def tell(out):
     tried.drop(columns=["i", "plant", "level", "found", "turned"]).to_csv(out / "tried.txt", index=False)
     q = q[q.passed == "no"].astype({"i": int, "plant": int, "level": int, "found": int, "turned": int}).sort_values(["season", "i", "plant", "level"])
     save(q.drop(columns=["passed", "rank", "bytes", "sha256"]), f"{LIST}-plants.csv")
-    q = laid_in()
-    f = q.drop_duplicates(["season", "i"])
+    f = laid_in(q).drop_duplicates(["season", "i"])
     print(
         f.groupby("season")
         .agg(
@@ -314,8 +314,8 @@ def tell(out):
     for name, k in (("knocking files", q.knocks == 1), (f"files with {DENSE:,} clicks or more", q.clicks >= DENSE), ("the others", (q.knocks == 0) & (q.clicks < DENSE))):
         print(f"in {name}:", ", ".join(f"{s} {int(g.found.sum())} of {len(g)}" for s, g in q[k].groupby("season")))
     if GATE:
-        usable(PAIRS)
-    ears()
+        usable(PAIRS, new=q)
+    ears(new=q)
 
 
 if __name__ == "__main__":
