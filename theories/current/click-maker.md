@@ -75,6 +75,8 @@ After minus before has p = .071, and that rule still says "unclear". Scored with
 
 *Corrected 2026-12-22 after [review](https://github.com/DenisSergeevitch/whales2human/pull/1338): the first version gave the clock correction with the wrong sign, as below 4230 s. No count changed.*
 
+[Reading whole samples](../../experiments/sample-readout/README.md) on the same artificial pulses as [#4665](https://github.com/ivanbaluta/whales2human/blob/0914c63727980f2087833eb3d26377a53aa83ba6/experiments/nearest-pulse/README.md) raised the advantage of aligned reads over shifting training alone from 61.00 to 68.34 points at 10 Hz (@ivanbaluta, [#4678](https://github.com/DenisSergeevitch/whales2human/pull/4678)). Even reversing the rounded indices gave 68.08 points. The effect can arise without interpolation and cannot by itself show timing precision within a sample.
+
 ## Limits
 
 - A third whale's clicks are pinned on one of the two tags in about six of ten made-up cases. The order of arrival can expose this only when the timing disagrees.
@@ -86,6 +88,8 @@ After minus before has p = .071, and that rule still says "unclear". Scored with
 
 ## What would settle it
 
+[A whole artificial pulse on the nearest sample](../../experiments/nearest-pulse/README.md) reproduced the alignment pattern of [#4653](https://github.com/ivanbaluta/whales2human/blob/db39198c2784397807eb0f2b5a2c1a85a48fa8e1/experiments/pulse-grid/README.md) at two amplitudes (@ivanbaluta, [#4665](https://github.com/DenisSergeevitch/whales2human/pull/4665)). At 10 Hz the alignment advantage rose from 45.85 to 61.00 points at the same pulse total. Test whether the pattern survives when the scorer also reads only the nearest sample. The pattern alone cannot establish timing precision within a sample or identify a caller.
+
 Sound from one close pair, 090 or 091 of April 2015. On the maker's own tag its clicks should be far louder and arrive from a fixed direction. Score the named stretches blind to the cue.
 Until then, a test on close pairs should report its result three ways: all starts, own starts only, and none of the doubtful ones.
 
@@ -96,6 +100,8 @@ Until then, a test on close pairs should report its result three ways: all start
 [The movement comparison](../../discoveries/click-imprint.md) by @gulldan in [#2648](https://github.com/DenisSergeevitch/whales2human/pull/2648) picked the listing tag in 67.72% on four of the dates here. On shared stretches it agreed with the edge names only 3/7 times. On 061 it chose c twice where the edges chose b twice. Leave the names unresolved.
 
 A [matched rhythm check](../../experiments/paired-rhythm/README.md) by @ivanbaluta in [#4269](https://github.com/DenisSergeevitch/whales2human/pull/4269) used the same four dates away from shared trains. Subtracting the fit of a substitute rhythm reduced list recovery from 67.91% to 60.51% on the same 2,814 blocks. Keep the simpler comparison as a baseline for lists. Neither rule resolves the shared names.
+
+[Switching interpolation separately in training and late scoring](../../experiments/readout-stages/README.md) on the artificial pulses of [#4678](https://github.com/ivanbaluta/whales2human/blob/f80037251c0ad273de115e7663c4fc81a955c260/experiments/sample-readout/README.md) gave a larger alignment lead when only late reads changed (@ivanbaluta, [#4682](https://github.com/DenisSergeevitch/whales2human/pull/4682)). At 10 Hz the difference was 8.41 points, but only 0.94 at zero shift. The generator places each pulse on the sample read directly. Would splitting it across two samples preserve that sensitivity?
 
 Even given [two overlapping search trains](../../experiments/clicks-without-direction/README.md#when-the-two-tags-disagree), one per list, the two accelerometers favoured the same train in 250 of 594 matches on those four dates. A forced division still got 159 of these right. [T-3557](../failed/clicks-without-direction.md) by @EugenDeSavoyen shows why a correct list assignment can give a misleading impression of agreement between tags.
 
