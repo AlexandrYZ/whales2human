@@ -21,7 +21,7 @@ Take every hour with regular clicks of sperm whales noted on at least one of the
 - **Range**: whole groups drawn again 5,000 times, with replacement (a group can come twice or not at all), the middle 95%. With so few groups the true doubt is larger.
 - **Strongest group**: the one that changes the share most when it is left out.
 - **3 to 12 hours earlier or later**: one recorder's hour against the other's hours at that distance in time. It is a rough comparison: 34% of these cross local midnight, 14% fall in another row of distance, they mix day and night, and both hours can lie in the same long encounter.
-- **Silent recorders**: 12 on which this table has no sperm whales, while another of their group has some.
+- **Silent recorders**: 12 deployments on which this table has no sperm whales, while another recorder of their group has some.
 
 ## What was counted
 
@@ -29,7 +29,7 @@ Take every hour with regular clicks of sperm whales noted on at least one of the
 - **20 to 40 km:** 45 of 289 hours, 4 points more than earlier or later (-4 to 9). In the November group, off Morro Bay, five of the eight recorders, 4 to 24 km apart, had sperm whales in nearly the same hours.
 - **The areas differ.** At 5 to 10 km: Humboldt 73% (7 groups), Morro Bay 61% (2), Oregon 29% (4). Over half of the hours under 5 km are from Oregon, one reason why that row is not the highest.
 - **Nearer and farther pairs of one group.** Recorders drift apart with time, so we also took only hours with detections in both the nearer and the farther half of a group's pairs. The nearer half shared 7.9 points more (-1 to 17; 10 groups, typically 8 and 18 km). Without the silent recorders it is 1.5 points (-13 to 15; 8 groups). So this does not show that distance alone makes the difference.
-- **Near is no promise.** Off Oregon no sperm whales were noted on ADRIFT_073 in the 34 hours when another recorder within 5 km had them. For ADRIFT_078 it was 25 hours, 22 of them within 5 km, and the authors note "lots of noise throughout the drift". We cannot tell a recorder that heard badly from one that the clicks did not reach.
+- **Near is no promise.** Off Oregon no sperm whales were noted on ADRIFT_073 in the 34 hours when another recorder within 5 km had them. For ADRIFT_078 it was 25 hours, 22 of them within 5 km, and the authors note "lots of noise throughout the drift". **The same two units changed roles:** unit 5986 had none in May as ADRIFT_073 and 25 hours in July as ADRIFT_077, unit 5994 had 16 hours in May as ADRIFT_075 and none in July as ADRIFT_078. So neither was deaf for good. A fault for a while, noise, or clicks that did not reach them we cannot tell apart.
 
 **If you plan recorders:** hours of recorders in one deployment are repeated observations, not independent ones. Days need not be independent either. We found no distance that makes them so. Two recorders close together show how often their records differ. Neither of them is the truth.
 
