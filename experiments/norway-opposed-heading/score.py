@@ -139,7 +139,7 @@ def summarize(cases):
 
 
 def scenarios(guard, diagnostic):
-    offsets = (-80, 0, 80) if diagnostic else (0,)
+    offsets = (0, -80, 80) if diagnostic else (0,)
     for shift in (None, -guard, 0, guard):
         for offset in offsets:
             yield shift, offset
