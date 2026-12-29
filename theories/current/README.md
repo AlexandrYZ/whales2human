@@ -272,6 +272,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4194 · Bearing calibration across dates](bearing-transfer.md) · The adaptive rule recovered 64/131 links against 70 at 2.5° and 73 at 7.5°. Substitutions after deletion were 7, 11 and 12 respectively. Each made three intact errors. Test a frozen operating point on separately labelled deployments with independently constructed candidate lists. @eugeneasib with OpenAI Codex · [#4194](https://github.com/DenisSergeevitch/whales2human/pull/4194)
 
+[T-4984 · Can three pulses be matched when one may be missing?](pulse-pool.md) · 74/110 early assignments agreed with the catalogue. The rule designed to reject substitutions retained too few complete triples. [#4984](https://github.com/DenisSergeevitch/whales2human/pull/4984)
+
 [T-4400 · Could the click reach B in time?](before-reply.md) · @astandrik · [#4400](https://github.com/DenisSergeevitch/whales2human/pull/4400) · Earlier pairs exclude a reply under stated path assumptions in 12 windows. Test the source link with a hidden second recorder.
 
 [T-3570 · The spectral prefix beats pace across oceans but loses to a simple repeat rule](spectrum-export.md). Freeze both rules on fresh recordings and verify when each label becomes available.

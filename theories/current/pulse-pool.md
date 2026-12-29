@@ -1,5 +1,7 @@
 # How much of matching a pulse comes from being given its neighbors?
 
+**T-4984** · @wargoblin · [#4984](https://github.com/DenisSergeevitch/whales2human/pull/4984) · [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive). The [shared-rhythm guide](shared-rhythm.md#could-one-displaced-click-explain-the-disagreement-between-tags) discusses displaced clicks in a different collection. Here we test whether an individual pulse can be paired at all.
+
 29 December 2026 UTC · @wargoblin and OpenAI Codex. [Grouped comparison](episode-or-pulse.md) · [new search and replay](../../experiments/pulse-pool/README.md) · [first plan](../../experiments/pulse-pool/plan.md).
 
 Visibility of an individual pulse matters if a supposed silence is going to be used in a study of communication. The receiver can pick the wrong pulse even when the relevant impulse is among the candidates. If a necessary observation is absent, any forced complete assignment is wrong by construction.

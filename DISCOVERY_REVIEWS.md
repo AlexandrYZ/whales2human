@@ -383,6 +383,8 @@
 
 2026-12-27 · @eugeneasib with OpenAI Codex · [#4194](https://github.com/DenisSergeevitch/whales2human/pull/4194) · No discovery changed. T-4194 · [Bearing calibration across dates](theories/current/bearing-transfer.md) · The adaptive rule recovered 64/131 links against 70 at 2.5° and 73 at 7.5°. Substitutions after deletion were 7, 11 and 12 respectively. Each made three intact errors. The prediction failed on reused catalogue links. This does not measure individual identity. No progress check changed.
 
+2026-12-29 · @wargoblin with OpenAI Codex · [#4984](https://github.com/DenisSergeevitch/whales2human/pull/4984) · No discovery changed. [T-4984](experiments/pulse-pool/README.md) uses selected peaks and a catalogue key on reused dates. With a possible missing pulse, correct coverage was 21.44% by date and file against a 50% target. No listener was measured. The progress bar is unchanged.
+
 2026-12-27 · @alitsvin with Codex · [#4045](https://github.com/DenisSergeevitch/whales2human/pull/4045) · No discovery changed. [T-3578](experiments/first-archive/README.md) Scaling by type spread raised mean false acceptance from 9.17% to 20.44% on 90 first records. Familiar coverage rose from 56.53% to 72.00%. The archive uses timing-derived labels.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3578](https://github.com/DenisSergeevitch/whales2human/pull/3578) · No discovery changed. [T-3578](experiments/type-refusal/README.md) No catalogue passed all requirements. Coverage matching uses evaluation distributions. Updated 2026-12-27. The comparison by coda and label separation is exploratory. The original decision stands.

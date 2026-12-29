@@ -40,6 +40,41 @@ The main guard accepts only if the best assignment beats the next by more than t
 
 The last three rows are exploratory. The winning score orders complete above incomplete versions from the **same reference** more often than the margin (0.866567 versus 0.712064 with half weight for ties). This within-question result does not ensure calibration across recordings. In the main test 280/330 complete searches were declined. Seven of the 12 false acceptances are from 2 November. We cannot use a failed assignment or an omitted mark to infer absence of emission.
 
+## Related deletion tests at Blake
+
+@eugeneasib hid catalogue **tracks** and tested geometry. [T-3837](https://github.com/DenisSergeevitch/whales2human/pull/3837) accepted 12 substitutes among 178 queries. In [T-4194](https://github.com/DenisSergeevitch/whales2human/pull/4194) the adaptive bearing rule recovered 64/131 intact links and accepted seven substitutes after deletion. [T-4624](https://github.com/DenisSergeevitch/whales2human/pull/4624) instead uses flanking picks to search gaps. Here a four-channel waveform comparison matches individual **pulses** without clock labels or target episode boundaries. Deleting a distractor or a partner leaves the same number of alternatives. The catalogue selection, denominator and unit differ across studies. These Blake recordings can overlap, so the counts cannot be combined or used to rank the methods.
+
+## One failure in detail
+
+**Selected after scoring.** On 2 November 2019, case 36, reference F143 (row 14), W matched all three positions in the full pool. The zero-based key was `405` in reference order. Removing distractor 1, 2 or 3 preserved all matches. Removing partner 0, 4 or 5 in separate trials produced `425`, `205` and `403` respectively. The held-date guard accepted all six decisions. The two remaining partners were correct each time. This was the only one of 110 reference questions for which all six decisions were accepted.
+
+Across E AC, the 12 false acceptances came from seven reference questions. Eleven of the 12 came from questions the reader matched correctly with all six candidates present. These are repeated deletions. The example illustrates substitution among supplied snippets and says nothing about a particular animal's silence.
+
+After the [replay](#replay) the following checks use its private output tables. Expect `74 12 7 11` and the six choices above.
+
+```sh
+"$PY" -IB - "$TMP/pool" <<'PY'
+import csv, sys
+from pathlib import Path
+
+def read(name):
+    with (Path(sys.argv[1]) / name).open() as f:
+        return [r for r in csv.DictReader(f, delimiter="\t")
+                if (r["label"], r["link"], r["reader"]) == ("E", "AC", "W")]
+
+full = {r["row"]: r for r in read("references.tsv")}
+five = read("five.tsv")
+errors = [r for r in five if r["false"] == "1"]
+print(sum(int(r["exact"]) for r in full.values()), len(errors),
+      len({r["row"] for r in errors}),
+      sum(int(full[r["row"]]["exact"]) for r in errors))
+assert len(full) == 110 and len(five) == 660
+assert [k for k in full if all(r["accept"] == "1" for r in five if r["row"] == k)] == ["14"]
+assert full["14"]["assigned"] == full["14"]["six_top"] == "405"
+print(sorted((r["omitted"], r["found"]) for r in five if r["row"] == "14"))
+PY
+```
+
 ## After seeing the primary outcome
 
 * [Pressure offsets and common cutoffs](threshold-plan.md), local a3f296746. We retrieved all 1,560 distinct original packets by signal identity in 42 of the 92 checked recordings. At ±50 ms offsets none of the re-cut packets clipped or had zero energy. Moving all nine windows by −50 and +50 ms gives 6 and 2 exact early matches. Moving just the six alternatives gives 2 and 2. The date-balanced advantage over the best displaced variant is +0.614033, at least +0.574705 after each date omission, above the 0.25 diagnostic floor. Other pulses or correlated sound can still occur there. [Tables](displaced.tsv).
