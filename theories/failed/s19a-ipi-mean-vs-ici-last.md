@@ -8,15 +8,16 @@ In single-tag-per-calendar-date `S19A` codas (14 canonical calendar dates) with 
 ## Results
 | Spec | Canonical dates | Codas | Mean stat | 95% CI | Exact sign-flip `p` | Positive dates |
 | --- | ---: | ---: | ---: | --- | ---: | ---: |
-| `P1` | 14 | 3173 | 0.0883 | [-0.0255, 0.1971] | 0.1595 | 9/14 |
-| `G1` | 14 | 3173 | 0.0883 | [-0.0242, 0.1963] | 0.1595 | 9/14 |
-| `G2` | 13 | 1148 | -0.0353 | [-0.1631, 0.0952] | 0.6082 | 5/13 |
-| `G3` | 14 | 1871 | 0.0671 | [-0.0329, 0.1622] | 0.2159 | 10/14 |
-| `G4` | 11 | 2924 | 0.1005 | [-0.0321, 0.2206] | 0.1699 | 8/11 |
+| `P1` | 14 | 3071 | 0.0869 | [-0.0295, 0.1973] | 0.1713 | 9/14 |
+| `G1` | 14 | 3071 | 0.0869 | [-0.0277, 0.1969] | 0.1713 | 9/14 |
+| `G2` | 13 | 1147 | -0.0351 | [-0.1631, 0.0955] | 0.6116 | 5/13 |
+| `G3` | 14 | 1788 | 0.0714 | [-0.0316, 0.1679] | 0.1981 | 11/14 |
+| `G4` | 11 | 2823 | 0.0990 | [-0.0373, 0.2214] | 0.1816 | 8/11 |
 
 ## Interpretation & Scope
 - `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`) normalizes Hebrew month names (`מרץ -> 03`, `מאי -> 05`) so `18` raw `Date` spellings collapse to `14` canonical calendar dates before choosing one tag view per date (`0` dual-tag links).
 - `Focal == 1` is treated strictly as a focal-annotation label (not independently verified caller identity), and blank `pair_category` is treated as `"unpaired annotation"` (not solo calling).
+- Rows containing the `65535` missing-value sentinel in `IPI` columns (e.g., `IPI1` on `S19A` line 40) are excluded.
 - No discovery or translation check changed.
 
 ## Strongest Limitation & Next Decisive Test
@@ -24,9 +25,10 @@ In single-tag-per-calendar-date `S19A` codas (14 canonical calendar dates) with 
 - Next decisive test: measure the same relationship on new multi-tag recordings with verified caller attribution and pre-call recipient baselines.
 
 ## Reproduction
-- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=1.388e-17`).
+- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=1.388e-17).
 ```bash
+D=$(mktemp -d)
 python3 experiments/s19a-ipi-mean-vs-ici-last/score.py --self-test
-python3 experiments/s19a-ipi-mean-vs-ici-last/score.py --data-dir "$DATA_DIR" --json-out /tmp/s19a-ipi-mean-vs-ici-last.json
-python3 experiments/s19a-ipi-mean-vs-ici-last/check.py --data-dir "$DATA_DIR" --json-in /tmp/s19a-ipi-mean-vs-ici-last.json
+python3 experiments/s19a-ipi-mean-vs-ici-last/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-ipi-mean-vs-ici-last.json"
+python3 experiments/s19a-ipi-mean-vs-ici-last/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-ipi-mean-vs-ici-last.json"
 ```
