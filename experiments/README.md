@@ -67965,6 +67965,18 @@ python3 -I experiments/paired-step-consistency/score.py "$S160W" | diff - experi
 
 Expect no differences. Both directions reuse all 33 marked endpoints.
 
+## T-4482 Borrow the companion's last step after a marked buzz
+
+[Study, source and dependencies](buzz-step-alignment/README.md).
+Set S160W to the pinned supplementary file outside this tree.
+
+```bash
+python3 -I experiments/buzz-step-alignment/score.py "$S160W" | diff - experiments/buzz-step-alignment/result.txt
+python3 -I experiments/buzz-step-alignment/check.py "$S160W"
+```
+
+Expect no differences and negative gains on both encounters.
+
 ## Alignment of predicted rises
 
 [T-4079 plan](rise-alignment/plan.md) · [Replay](rise-alignment/README.md) · [Report](../theories/current/rise-alignment.md). Permute rises in #4046.
