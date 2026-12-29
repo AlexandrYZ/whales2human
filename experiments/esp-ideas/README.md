@@ -10,7 +10,7 @@ Three papers were read only in part, because their publishers' pages were closed
 
 | No | Idea, and the paper it comes from | What we found | Page |
 | ---: | --- | --- | --- |
-| 1, 2 | Lay training calls over other sound and mark that sound "no" (BirdCODE, synthetic scenes) | Hawaii clicks found at the strict cut go from .21 and .16 to .66 and .65, false clicks among dolphins stay near the old number. Development sound only, against our older recipe and not the detector we use. **On five unseen Dominica days it failed:** +.044 marked clicks where .05 was asked, and the detector we use finds more | [#4477](https://github.com/DenisSergeevitch/whales2human/pull/4477) |
+| 1, 2 | Lay training calls over other sound and mark that sound "no" (BirdCODE, synthetic scenes) | Hawaii clicks found at the strict cut go from .21 and .16 to .66 and .65, false clicks among dolphins stay near the old number. With equal numbers of reports the gain is only +.05. Development sound only, against our older recipe and not the detector we use. **On five unseen Dominica days it failed:** +.044 marked clicks where .05 was asked, and the detector we use finds more | [#4477](https://github.com/DenisSergeevitch/whales2human/pull/4477) |
 | 11 | Clock times for Pacific codas (a data file of the project) | The next coda within 10 seconds is of the same type 10.3 points more often than chance | [#4403](https://github.com/DenisSergeevitch/whales2human/pull/4403) |
 | 12 | Does a file's name give the answer? (BEANS) | In the public Watkins test the tape number alone names 317 of 339 clips | [#4425](https://github.com/DenisSergeevitch/whales2human/pull/4425) |
 | 20 | Clean the sound first (biodenoising) | Two common cleaners weaken or erase clicks | [#4428](https://github.com/DenisSergeevitch/whales2human/pull/4428) |
@@ -29,31 +29,34 @@ Idea 6, from the bee dance. [T-1963](../../theories/failed/depth-gauge.md) by @b
 | First gap as a share, for each 100 m deeper | −0.6 points (−1.6 to +0.4) |
 | Length, for each 100 m deeper | +1.1% (−1.2 to +3.8); T-1963 has +0.8% (−2.0 to +3.5) |
 
-The ranges draw the whales again. In made-up data a change of 20% for each 1 m/s was found 97 times in 100, one of 10% only 61 times. So small changes stay open.
+The ranges draw the whales again. They are somewhat too narrow, because there are only nine whales: with no real link they leave out 0 in 10 to 12 of 100 made-up studies, not 5. All four include 0, so the reading stays.
+
+**The planned test** turns the forms round inside each dive and takes the largest of the first three slopes. It gives p 1.00, 1.00 and .60. In 2,000 made-up studies it finds a change of 20% for each 1 m/s in 98 of 100, one of 10% in 62, and one of 5 points of the first gap in 76. With no link it raises a false alarm in fewer than 2 of 100 for each slope. So small changes stay open.
+
+The made-up studies keep the 183 calls with their dive, whale, speed and depth. The forms are turned round inside their own dive, then a change is added to each call from its own speed. Each whale has its own size of change: the planted one times a normal draw (mean 1, spread .5), kept between 0 and 2. No call is added or moved to another dive. Our first figures, 97 and 61, came from 200 studies.
 
 ```sh
 python3 -I experiments/esp-ideas/form_check.py S19A.csv CONTEXT.csv
+uv run --with numpy python -I experiments/esp-ideas/power.py S19A.csv CONTEXT.csv
 ```
 
-[Program](form_check.py) · [Our output](form_check.txt) · `S19A.csv` is the public table of [S19A](../../SOURCES.md#s19a-retagged-deployment), `CONTEXT.csv` is [retag_context.csv](../galapagos-ocean/extensions/dominica/retag_context.csv), with depth and sinking speed at each call.
+[Program](form_check.py) · [Our output](form_check.txt) · [Made-up studies](power.py), seed 6, half a minute · [Their output](power.txt) · `S19A.csv` is the public table of [S19A](../../SOURCES.md#s19a-retagged-deployment), `CONTEXT.csv` is [retag_context.csv](../galapagos-ocean/extensions/dominica/retag_context.csv), with depth and sinking speed at each call.
 
-## Small results from our own tools
+## Nine ideas to test
 
-These are notes on our own networks and sound. They help others mainly as a warning or as a saved step. Their programs and sound are not public, so they cannot be repeated from here. "Twice" means that a second count by another program gave the same number.
+We tried these on our own networks and sound. Earlier versions of this page gave our scores. **We withdrew them on 28 December, after review:** the networks and the scored pieces are not public, so nobody could check them. What stays is the question, and what a test that others can check would need. Read no result into this list.
 
-| No | Question | What we saw | Checked |
-| ---: | --- | --- | --- |
-| 13 | Do our networks listen, or use a shortcut? (BEANS-Next) | With noise of the same loudness and colour in place of the sound, three of four coda networks fall to chance. The live network is undecided. **On Gulf calls, "fewer clicks" alone gives .754, as good as our network's .756.** We looked that up after the score | twice |
-| 14 | Can a small classifier tell planted clicks from real ones? (synthesizers) | Yes, .938 (.895 to .969), mostly by the sound 8 to 21 ms after the click. Two places only, and we asked quiet after the click of planted ones only. Repeat before relying on it | once |
-| 15 | Does the dolphin sign above 30 kHz survive sound at 48 kHz? (OpenWhistle) | Yes: .944 (.900 to .983) against .952. Sound used before, a hint | twice |
-| 16 | Read all layers of a sound model, not only the last | No: .713 against .750 | twice |
-| 17 | What do its layers know? | Loudness is read better in the middle layers (.753) than in the last (.647) | once |
-| 18 | Does more sound still help to name sperm whales? (BEBE) | More places do: half the places .732, all .839. Half the clips from all places gives .828. Four places, three of them off California | once |
-| 19 | Search by likeness with one bit a number (hypercube) | 5.8 of the 10 nearest stay | once |
-| 21 | Early layers of a speech model | Undecided: .601 against .608 | twice |
-| 22 | Show five examples, find the rest (synthetic scenes) | Our simple search by rhythm finds .27, we asked for .50. The project's own network was not tested | once |
-
-For 13 to 16, 18 and 21, .5 is chance and 1 is perfect. For 17 the number is a correlation.
+| No | Question | What a test needs |
+| ---: | --- | --- |
+| 13 | Do sound networks listen, or use a shortcut? (BEANS-Next) | A public network and public clips. Put noise of the same loudness and colour in place of the sound. Beside it, score the number of clicks alone |
+| 14 | Can a small classifier tell planted clicks from real ones? (synthesizers) | Several places, and the same rule for the quiet after the click for planted and real ones |
+| 15 | Does the dolphin sign above 30 kHz survive sound at 48 kHz? (OpenWhistle) | Dolphins and sperm whales recorded at 96 kHz or more, on days not used to find the sign |
+| 16 | Does reading all layers of a sound model beat the last one? | A public model, the pass mark set before, whole places left out |
+| 17 | What do its layers know: loudness, recorder, animal? | The same model and pieces as 16 |
+| 18 | Do more places help more than more clips to name sperm whales? (BEBE) | More than a handful of places, not mostly from one coast |
+| 19 | Does search by likeness survive one bit a number? (hypercube) | Public vectors, and the ten nearest of each with and without the cut |
+| 21 | Do the early layers of a speech model carry more than the late ones? | More pieces than we had, or the answer stays open |
+| 22 | Show five examples, find the rest (synthetic scenes) | The project's own network, against a search by rhythm and random moments |
 
 ## Not tested, and why
 
