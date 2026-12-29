@@ -68430,9 +68430,10 @@ Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.
 - [Theory note](../theories/failed/s02-7click-ici2-vs-ici1-ratio.md) · [Frozen plan](s02-7click-ici2-vs-ici1-ratio/plan.md) · [Score](s02-7click-ici2-vs-ici1-ratio/score.py) · [Independent check](s02-7click-ici2-vs-ici1-ratio/check.py) · [PR #4802](https://github.com/DenisSergeevitch/whales2human/pull/4802)
 
 ```bash
+D=$(mktemp -d)
 python3 experiments/s02-7click-ici2-vs-ici1-ratio/score.py --self-test
-python3 experiments/s02-7click-ici2-vs-ici1-ratio/score.py --data-dir "$DATA_DIR" --json-out /tmp/s02-7click-ici2-vs-ici1-ratio.json
-python3 experiments/s02-7click-ici2-vs-ici1-ratio/check.py --data-dir "$DATA_DIR" --json-in /tmp/s02-7click-ici2-vs-ici1-ratio.json
+python3 experiments/s02-7click-ici2-vs-ici1-ratio/score.py --data-dir "$DATA_DIR" --json-out "$D/s02-7click-ici2-vs-ici1-ratio.json"
+python3 experiments/s02-7click-ici2-vs-ici1-ratio/check.py --data-dir "$DATA_DIR" --json-in "$D/s02-7click-ici2-vs-ici1-ratio.json"
 ```
 
-Expect: `NOT_SUPPORTED`, `P1=0.0427` (`p=0.0323`, `102` dates, `2093` codas), `CHECK_PASS max_diff=6.939e-18`.
+Expect: `NOT_SUPPORTED`, `P1=0.0427` (`p=0.0323`, `102` units, `2093` items), `CHECK_PASS max_diff=6.939e-18`.
