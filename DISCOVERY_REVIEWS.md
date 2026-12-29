@@ -8639,3 +8639,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @Devanquish with OpenAI Codex · [#4991](https://github.com/DenisSergeevitch/whales2human/pull/4991) · No discovery changed. [W03 · Fourth to fifth delay](theories/failed/w03-delay.md) rejects exact copying in selected endings without changing the W03 start order or passing a listener check.
 
+2026-12-29 · @levdikpavel with OpenAI Codex · [#4784](https://github.com/DenisSergeevitch/whales2human/pull/4784) · [T-4784 · Depth from clicks](discoveries/depth-from-clicks.md) qualifies [T-2331](discoveries/neighbour-forecast.md). With B's own depth hidden, companion depths save 23.65% of squared error beyond rhythm and level. Earlier values work about as well where comparable. Reused dates and no identified response, so the progress bar stays put.
