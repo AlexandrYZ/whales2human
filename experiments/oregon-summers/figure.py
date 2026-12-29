@@ -23,7 +23,7 @@ def main(out):
     for k, kind in (
         (d.heard == 0, dict(marker="_", color=QUIET, s=45, label="a day with sound, no sperm whale")),
         ((d.heard == 1) & (d.large == 0), dict(marker="o", facecolor="white", edgecolor=LARGE, linewidth=1.8, s=70, label="sperm whales, none measured as large")),
-        (d.large == 1, dict(marker="o", color=LARGE, s=80, label="clicks that fit 14.5 to 18 m")),
+        (d.large == 1, dict(marker="o", color=LARGE, s=80, label="clicks that fit 14.5 to 18.3 m")),
     ):
         a.scatter(d.day[k], d.row[k], zorder=3, **kind)
     a.set(yticks=list(rows.values()), yticklabels=list(rows), ylim=(len(rows) - 0.5, -0.6), xticks=[5, 10, 15, 18, 33, 38, 43, 46], xticklabels=["5 July", "10", "15", "18", "2 August", "7", "12", "15"], xlim=(3.5, 47.5))

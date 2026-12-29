@@ -1,34 +1,37 @@
-# In three of five summers clicks off Oregon fit large male sperm whales. In the two others hardly a whale was heard
+# Clicks that fit large male sperm whales passed our test off Oregon in three of five more summers
 
 29 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). [The plan](plan.md) was public before any click of these summers was measured. Counted once.
 
-**Do large males use the slope off Oregon every summer?** In July and August 2024 we had measured [clicks that fit whales of 15 to 17 m](../oregon-lengths/README.md) there on 25 days. Females reach at most 12 m, so these were males. We asked the same of five other summers, in four weeks of each.
+**Do large males use the slope off Oregon every summer?** In July and August 2024 we had measured [clicks that fit whales of 15 to 17 m](../oregon-lengths/README.md) there on 25 days. Only grown males become so large, females reach at most 12 m. Nobody saw these whales: their size is worked out from the pulses in their clicks. We asked the same of five other summers, in four weeks of each.
 
-**In 2017, 2022 and 2023 it was so again, on seven to nine days each. In 2016 and 2018 sperm whales were heard on one and on two days only.** The plan asked for four of the five summers. **So by the plan the answer stays open.**
+**In 2017, 2022 and 2023 such clicks came on seven to nine days each. In 2016 and 2018 our program heard sperm whales on one and on two days only,** and clicks of a large one on one and on none. The plan asked for four of the five summers. **So by the plan the answer stays open.**
 
-![The days of five summers, 5 to 18 July and 2 to 15 August. In 2017 sperm whales on every day of July that has sound, large ones on nine, and none in August. In 2022 whales on 18 days, large ones on seven. In 2023 whales on ten days, large ones on seven. In 2016 one day with whales, a large one. In 2018 two days with whales, none measured as large](summers.png)
+![The days of five summers, 5 to 18 July and 2 to 15 August. In 2017 sperm whales on every day of July that has sound, clicks that fit a large one on nine, and no whale in August. In 2022 whales on 18 days, such clicks on seven. In 2023 whales on ten days, such clicks on seven. In 2016 one day with whales, with such clicks. In 2018 two days with whales, without them](summers.png)
+
+*A place without a sign is a day that we did not read, because the archive has too little sound of it.*
 
 ## What came out
 
-| Summer | Days with sound | Days with sperm whales | Days with a train clear enough to measure | Days with clicks that fit a large male | Their length, one train a day, middle and range |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 2016 | 21 | 1 | 1 | **1** | 15.6 m |
-| 2017 | 20 | 13 | 12 | **9** | 16.5 m (15.1 to 17.0) |
-| 2018 | 24 | 2 | 1 | **0** | |
-| 2022 | 22 | 18 | 18 | **7** | 16.2 m (14.8 to 16.6) |
-| 2023 | 22 | 10 | 9 | **7** | 16.2 m (14.9 to 17.0) |
+| Summer | Days read | Days with sperm whales | Days with a train of 16 clean clicks | Days on which its readings agree | Days with clicks that fit a large male | Their length, one train a day, middle and range |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2016 | 21 | 1 | 1 | 1 | **1** | 15.6 m |
+| 2017 | 20 | 13 | 12 | 12 | **9** | 16.5 m (15.1 to 17.0) |
+| 2018 | 24 | 2 | 1 | 0 | **0** | |
+| 2022 | 22 | 18 | 18 | 13 | **7** | 16.2 m (14.8 to 16.6) |
+| 2023 | 22 | 10 | 9 | 7 | **7** | 16.2 m (14.9 to 17.0) |
 
 *A day has sperm whales if [the rule of T-1778](../oregon-pair/README.md) hears them in one of the recordings that we read on it. "Large" means a time of 7 to 10 ms from pulse to pulse, that is 14.5 to 18.3 m. So the range of the lengths is partly our own choice. An estimate can be a metre off.*
 
-- **A summer counts** if large whales are measured on four days or more, and if two days three days apart are left, whichever 0.16 ms we leave out for each instrument. That guards against an echo of the station, which would always give the same time. 2017, 2022 and 2023 pass, 2016 and 2018 do not
-- **With the recordings of the fixed grid alone** the same three summers count. (On days with a whale and no large one yet we had read up to three more recordings for each on the grid, as planned. 474 recordings in all, 273 of them on the grid)
-- **Without the times near 8.28 ms,** three times a distance in the station's own ping, the same three count too
+- **A summer counts** if clicks of a large whale are measured on four days or more. And two days that lie three days or more apart must be left when we take away all trains of any 0.16 ms for each instrument, whichever hurt most. That guards against an echo of the station, which would always give the same time. 2017, 2022 and 2023 pass, 2016 and 2018 do not
+- **Which recordings.** Five minutes every 520 minutes on every day with enough sound, 273 in all. On days with a whale and no large one yet we read more, up to three beside each of them, 201 in all. That is fair for "on this day or not", and no measure of how often whales are heard. With the 273 alone the same three summers count
+- **Without the times of 8.28 ± 0.08 ms,** three times a distance in the station's own ping, the same three count too
+- July and August apart, and the times of all large trains, stand in [`told.txt`](told.txt)
 
 ## What a biologist can take from it
 
-- **Large males are no single event of 2024 here.** Their clicks were measured in each summer in which whales were heard on more than two days: 2017, 2022, 2023 and 2024. We saw it in this form after the count
-- **They are not there on every day of a summer.** Whales come in runs of days: on all 13 days with sound from 6 to 18 July 2017, and on none of seven days in August of that year. Whoever goes out for them should listen first
-- **Small whales may well be among them.** This rule finds large ones only, and misses more than half of these
+- **The summer of 2024 was not the only one.** Clicks that fit large males were measured in every summer in which our program heard whales on more than two days: 2017, 2022, 2023, and 2024. We saw it in this form after the count, and 2024 was measured in another way, with two hydrophones and more recordings a day
+- **In 2017 the whales came and went within the summer.** The program heard them on all 13 days that we read from 6 to 18 July, and on none of the seven from 2 to 15 August. So one or two days of listening would tell little about a summer
+- **It says nothing on females and young whales.** The rule looks for large ones only
 
 ## What it does not tell
 
@@ -39,7 +42,7 @@
 
 ## Can we trust it?
 
-**The rule was fixed before.** It takes a train of clicks as large only if all its clicks, every other one, the rest, the first half and the second half give the same time from pulse to pulse, within 0.08 ms. In 2023 and 2024, with a second hydrophone beside it, 58 of the 62 trains that it calls large were large with both. It called none of 30 whales of 10 m or less large, and none of 32 others of 8 to 14 m, all laid into sound of this station. 20 and 21 of these had a train clear enough to be measured ([all of it](plan.md#what-is-a-large-whale-here)).
+**The rule was fixed before.** It takes a train of clicks as large only if all its clicks, every other one, the rest, the first half and the second half give the same time from pulse to pulse, within 0.08 ms. In 2023 and 2024 we had a second hydrophone beside it. There this rule calls 62 trains large, and 58 of them were large with both. With both there were 177 such trains, so it misses many. One of the two hydrophones is the same, so this is no proof from outside. It called none of 30 whales of 10 m or less large, and none of 32 others of 8 to 14 m, all laid into sound of this station. 20 and 21 of these had a train clear enough to be measured ([all of it](plan.md#what-is-a-large-whale-here)).
 
 **The trains are the program's.** No person has listened to them, and no reviewer has looked at pictures of these days yet. Of the recordings with a whale by the same rule off Oregon two AI reviewers together confirm about half ([T-5004](../oregon-seasons/README.md#can-we-trust-it)). A train of 16 clean clicks whose five readings agree is much clearer than most.
 
@@ -47,7 +50,7 @@
 
 ## Take the data, run it
 
-[`files.csv`](files.csv) has a row for each of the 474 recordings, with its SHA-256. [`trains.csv`](trains.csv) has each train that was measured, with its time from pulse to pulse. What the program printed: [`told.txt`](told.txt).
+[`files.csv`](files.csv) has a row for each of the 474 recordings, with its SHA-256. [`trains.csv`](trains.csv) has each train that was measured, with its time from pulse to pulse. What the program printed at the count: [`told.txt`](told.txt).
 
 ```sh
 python3 summers.py again                     # the verdict from the two tables, in this folder
