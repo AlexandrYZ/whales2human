@@ -24,9 +24,10 @@ In 5-click named-clan Pacific codas (`nclicks == 5`, `len(icis) == 4`) in `S02`,
 - Next decisive test: measure the same interval structure on newly collected, individually attributed multi-tag recordings with pre-call listener baselines.
 
 ## Reproduction
-- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=2.776e-17`).
+- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=2.776e-17).
 ```bash
+D=$(mktemp -d)
 python3 experiments/s02-5click-ici21-vs-dur/score.py --self-test
-python3 experiments/s02-5click-ici21-vs-dur/score.py --data-dir "$DATA_DIR" --json-out /tmp/s02-5click-ici21-vs-dur.json
-python3 experiments/s02-5click-ici21-vs-dur/check.py --data-dir "$DATA_DIR" --json-in /tmp/s02-5click-ici21-vs-dur.json
+python3 experiments/s02-5click-ici21-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s02-5click-ici21-vs-dur.json"
+python3 experiments/s02-5click-ici21-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s02-5click-ici21-vs-dur.json"
 ```
