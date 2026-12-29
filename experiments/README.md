@@ -68204,3 +68204,39 @@ python3 -I experiments/s01-113-duration-lag1-perm/check.py --data-dir "$D" --sco
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.5406`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
 
+### T-4203 · Fixed-type lag-1 opening-gap (ICI1) persistence in Dominica 1+1+3 codas (S01) (Exploratory)
+
+[Result](../theories/current/s01-113-ici1-lag1-perm.md) · [plan](s01-113-ici1-lag1-perm/plan.md) · [scorer](s01-113-ici1-lag1-perm/score.py) · [stdlib verifier](s01-113-ici1-lag1-perm/check.py). Reuses pinned `S01` (`DominicaCodas.csv`, SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`) outside the repository.
+
+```bash
+python3 -I experiments/s01-113-ici1-lag1-perm/score.py --self-test
+python3 -I experiments/s01-113-ici1-lag1-perm/score.py --data-dir "$D" --json-out "$D/t4203.json"
+python3 -I experiments/s01-113-ici1-lag1-perm/check.py --data-dir "$D" --score-json "$D/t4203.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.4332`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
+
+### T-4204 · Fixed-type lag-1 rhythm-proportion persistence in Dominica 1+1+3 codas (S01) (Exploratory)
+
+[Result](../theories/current/s01-113-rhythm-ratio-lag1-perm.md) · [plan](s01-113-rhythm-ratio-lag1-perm/plan.md) · [scorer](s01-113-rhythm-ratio-lag1-perm/score.py) · [stdlib verifier](s01-113-rhythm-ratio-lag1-perm/check.py). Reuses pinned `S01` (`DominicaCodas.csv`, SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`) outside the repository.
+
+```bash
+python3 -I experiments/s01-113-rhythm-ratio-lag1-perm/score.py --self-test
+python3 -I experiments/s01-113-rhythm-ratio-lag1-perm/score.py --data-dir "$D" --json-out "$D/t4204.json"
+python3 -I experiments/s01-113-rhythm-ratio-lag1-perm/check.py --data-dir "$D" --score-json "$D/t4204.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.4210`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
+
+### T-4205 · Fixed-type lag-1 duration persistence in Dominica 5R1 regular codas (S01) (Exploratory)
+
+[Result](../theories/current/s01-5r1-duration-lag1-perm.md) · [plan](s01-5r1-duration-lag1-perm/plan.md) · [scorer](s01-5r1-duration-lag1-perm/score.py) · [stdlib verifier](s01-5r1-duration-lag1-perm/check.py). Reuses pinned `S01` (`DominicaCodas.csv`, SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`) outside the repository.
+
+```bash
+python3 -I experiments/s01-5r1-duration-lag1-perm/score.py --self-test
+python3 -I experiments/s01-5r1-duration-lag1-perm/score.py --data-dir "$D" --json-out "$D/t4205.json"
+python3 -I experiments/s01-5r1-duration-lag1-perm/check.py --data-dir "$D" --score-json "$D/t4205.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2779`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
+
