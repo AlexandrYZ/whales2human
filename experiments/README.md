@@ -66519,6 +66519,8 @@ python -I -B experiments/recheck-descent-pause-resumption/check.py /path/to/reta
 
 [T-3214 follow-up · Recovery during an existing pause](../theories/current/pause-age.md#attribution-limits-and-replay) · [Plan](pause-age/plan.md). With the same files expect four first decisions, one match, and zero recoveries on both sides.
 
+[T-3214 follow-up · Fixed-window phase and recovery audit](recheck-descent-pause-phase/README.md). Run `python -I experiments/recheck-descent-pause-phase/check.py` for 173/576 two-second interruption hits and 50/72 hits followed by renewed slowing.
+
 ## T-3234 · Newly detected regular-click tracks
 
 [Coverage, source links and replay](recheck-adeon-new-track-directional-pace/README.md). The minute-table control paired three scorable newcomers with a false source, below the planned minimum of 15 encounters.

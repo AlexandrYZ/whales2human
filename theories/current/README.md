@@ -507,7 +507,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4207 · Pulse spacing in 17 Blake minutes](ble-pulse-spacing.md) · On channel 1, 5/34 links cleared quality and 3 agreed. None of 17 minutes supported a full comparison. Channel 2 gave zero agreements among four usable original links. Check bandwidth and path distortion against independently attributed tracks before using pulse spacing for assignment. @eugeneasib with OpenAI Codex · [#4207](https://github.com/DenisSergeevitch/whales2human/pull/4207)
 
-[T-3214 · A pressure dip and recovery during descent](descent-pause-resumption.md) found earlier same-excursion comparisons for 13 of 43 eligible marked openings. Six pairs supported the placebo. Seek better-covered pressure and independently assigned arrivals.
+[T-3214 · A pressure dip and recovery during descent](descent-pause-resumption.md) found earlier same-excursion comparisons for 13 of 43 eligible marked openings. Six pairs supported the placebo. Seek better-covered pressure and independently assigned arrivals. A [synthetic follow-up](../../experiments/recheck-descent-pause-phase/README.md) shows why the detector's fixed windows do not measure all interruption onsets or require terminal recovery.
 
 [Pauses underway before the opening](pause-age.md) yielded one match at the same pause age and no recoveries on either side. Require histories within continuous recording coverage.
 
