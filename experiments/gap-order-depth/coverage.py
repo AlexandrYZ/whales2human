@@ -93,6 +93,7 @@ def collect(marks, pressure, phase):
     bins = check.read_blocks(marks, check.PAIRS, phase)
     rows, original, total = {}, {}, Counter()
     changes = []
+    enrollment = np.zeros((3, 10, 2))
     for day, (a, b, offset) in enumerate(check.PAIRS):
         readers = [pressure[a], pressure[b]]
         end = min(
@@ -118,34 +119,42 @@ def collect(marks, pressure, phase):
                 count["A ready"] += 1
                 if not any(listener[:2]):
                     count["empty B"] += 1
-                if not check.valid(listener[:2]):
+                ready = check.valid(listener[:2])
+                if any(None in part for part in listener[:2]):
+                    count["unassessable"] += 1
                     continue
-                count["both ready"] += 1
-                ca, lb = check.valid(caller[2:]), check.valid(listener[2:])
-                count[["neither", "B only", "A only", "both"][2 * ca + lb]] += 1
-                if not lb:
-                    count["B failed" if listener[2] else "B absent"] += 1
                 short = check.copied(caller[:2], listener[:2])
-                count["early veto"] += int(short)
-                count["B loss after screen"] += int(not short and not lb)
-                if short and not (ca and lb):
+                ca, lb = check.valid(caller[2:]), check.valid(listener[2:])
+                if ready:
+                    count["both ready"] += 1
+                    count[["neither", "B only", "A only", "both"][2 * ca + lb]] += 1
+                    if not lb:
+                        count["B failed" if listener[2] else "B absent"] += 1
+                    count["early veto"] += int(short)
+                    count["B loss after screen"] += int(not short and not lb)
+                elif short:
+                    count["irregular veto"] += 1
+                if short and not (ready and ca and lb):
                     continue
                 z = [r(t, 3000) for r, t in zip(readers, starts)]
                 if None in z:
-                    count["lost history"] += int(not short)
+                    count["lost history" if ready else "irregular lost"] += int(not short)
                     continue
-                keep = ca and lb and not check.copied(caller, listener)
-                count["late veto"] += int(ca and lb and not keep)
+                keep = ready and ca and lb and not check.copied(caller, listener)
+                count["late veto"] += int(ready and ca and lb and not keep)
                 later = readers[j](starts[j] + 3000, 1000)
                 if later is None:
-                    count["lost follow-up"] += int(not short)
+                    count["lost follow-up" if ready else "irregular lost"] += int(not short)
                     continue
                 target = z[1 - j][-1]
                 projected = 2 * z[j][-1] - z[j][-3]
                 sign = np.sign(check.measurements(caller[:2], z[1 - j][::2])[13])
                 error = abs(target - projected) - abs(target - later[-1])
                 if not short:
-                    rows[day, j, start] = ca, lb, sign, error
+                    kind = 2 if ready else int(any(listener[:2]))
+                    enrollment[kind, 2 * day + j] += (1, sign * error)
+                    if ready:
+                        rows[day, j, start] = ca, lb, sign, error
                 if keep:
                     count["kept despite early veto"] += int(short)
                     count["kept"] += 1
@@ -166,7 +175,20 @@ def collect(marks, pressure, phase):
         if not phase:
             print(a, dict(count))
         total.update(count)
-    return rows, original, total, changes
+    return rows, original, total, changes, enrollment
+
+
+def report_enrollment(label, enrollment):
+    for name, cells in zip(
+        ("empty", "irregular", "regular", "any"), [*enrollment, enrollment.sum(0)]
+    ):
+        counts, sums = cells.T
+        print(label, name, int(counts.sum()), counts.astype(int))
+        if min(counts) == 0:
+            continue
+        dates = (sums / counts).reshape(5, 2).mean(1)
+        groups = np.r_[dates[:3], dates[3:].mean()]
+        print("dates, mean, omissions", dates, groups.mean(), (groups.sum() - groups) / 3)
 
 
 def cells(rows):
@@ -194,9 +216,13 @@ def main(path, folder):
     with (check.ROOT / "pressure-faults/faults.csv").open() as f:
         faults = list(csv.DictReader(f))
     pressure = {tag: check.pressure(tag, folder, wear, faults) for tag in marks}
-    results, strata, timing = [], [], []
+    results, strata, timing, samples = [], [], [], []
+    losses = Counter()
     for phase in range(40):
-        rows, original, total, changes = collect(marks, pressure, phase)
+        rows, original, total, changes, enrollment = collect(marks, pressure, phase)
+        samples.append(enrollment)
+        losses.update(total)
+        assert enrollment[2, :, 0].sum() == len(rows)
         timing.append(changes)
         if not phase:
             print("total", dict(total))
@@ -208,6 +234,20 @@ def main(path, folder):
         results.append(grid(rows, original))
         strata.append(cells(rows))
         print("origin", phase, *results[-1])
+    print("enrollment totals", dict(losses))
+    report_enrollment("nominal B", samples[0])
+    report_enrollment("pooled B", np.sum(samples, axis=0))
+    # Compare irregular-but-present B with regular B, with no empty cells.
+    n, total = np.moveaxis(np.array(samples)[:, 1:], 3, 0)
+    assert n.min() > 0
+    pooled = (total.sum(0) / n.sum(0)).reshape(2, 5, 2)
+    per_start = (total / n).reshape(40, 2, 5, 2).mean(3)
+    for label, by_side, by_start in [
+        ("irregular above regular", pooled[0] > pooled[1], per_start[:, 0] > per_start[:, 1]),
+        ("regular negative", pooled[1] < 0, per_start[:, 1] < 0),
+    ]:
+        print(label, "directions", by_side.sum(1), "starts", by_start.sum(0),
+              "all five", np.flatnonzero(by_start.all(1)))
     timing, geometry, departure = np.moveaxis(timing, 2, 0)
     print(
         "change by date at zero, mean, positive",

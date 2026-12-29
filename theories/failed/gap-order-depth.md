@@ -127,6 +127,21 @@ Use the same weights across directions, dates and groups within each subset. On 
 
 These are repeated views of five dates. The two screens also reject different possible copies. A change in B's dive phase could affect both regularity and movement. These results concern selection on the continuation error. We cannot compute the original full history forecast when a required click bin fails or interpret the reversal as a response.
 
+### What if B has no listed clicks?
+
+[Remove the requirement for regular B marks through second 20](https://github.com/H1D/whales2human/blob/c3465758a1e764027850b19a1bf841249bc5a04f/experiments/gap-order-depth/coverage-plan.md#what-if-b-has-no-marks-during-the-cue-and-lead-in). Keep A regular through 20 s and compare B's pressure with continuing its own motion as above. Of 2,184 candidates, the early copy screen rejected 60 regular and 27 irregular cases. All others had pressure follow-up. With no marks on B we cannot check for copies or infer silence.
+
+| B marks in seconds 0–20 | Original rows | Signed mean (m) | Overlapping rows, 40 starts | Pooled mean (m) |
+| --- | ---: | ---: | ---: | ---: |
+| None | 566 | +0.075 | 22,263 | +0.010 |
+| Present but irregular | 467 | +0.282 | 18,627 | −0.015 |
+| Regular | 1,064 | −0.064 | 42,875 | −0.039 |
+| All | 2,097 | +0.061 | 83,765 | −0.018 |
+
+Pool starts within date and direction, then apply the original weights. Removing any one group leaves the combined mean between −0.021 and −0.013 m. The 566 empty histories include only nine in one direction on 2 March. The pooled mean for empty histories ranges from −0.004 to +0.026 m when omitting a group.
+
+**Pooling hides a disagreement on every date.** The irregular mean exceeded the regular mean on all five dates after pooling starts and averaging directions. [Checking each direction separately](https://github.com/H1D/whales2human/blob/c46537793e9a37e5181e4824a66707a7709c912a/experiments/gap-order-depth/coverage-plan.md#do-both-directions-and-separate-grids-support-the-ordering), exactly one direction on each date gave that ordering. Only one of the 40 starts (2 s) showed it on all five dates. The regular mean was negative on all five dates at just three starts. These comparisons describe different samples of movement. They do not establish that the presence of B's clicks changes its response.
+
 ## Could the test miss its own signal?
 
 [Yes in a conditional sensitivity check](../../experiments/gap-order-depth/sensitivity.md). We added a half-metre signal to the answers in 16 constructed configurations. In the initial construction five passed all primary tests and none also passed both clock shifts with the addition tied to the scored original blocks. Other constructions allowed up to three of 16 through under the original caller timing. These constructed errors measure a limitation of the decision rule. They cannot estimate how often a whale responds.
