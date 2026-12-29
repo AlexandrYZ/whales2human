@@ -74,6 +74,8 @@ python3 -I experiments/savannah-beginnings/recount.py
 [T-4600 · Triple flags on clips marked empty](empty-clip-audit/README.md) · [Exploratory plan](empty-clip-audit/plan.md) · [Exact check](empty-clip-audit/check.py). In a synthetic example, a missed start and a shared false alarm give the same probabilities for all 512 three-clip outcomes.
 
 [T-4250 · Can an echo pass for a click of a call?](echo-clicks/README.md) · [Rule](echo-clicks/echo_rule.py) · [Recount](echo-clicks/check.py), standard library. Expect `right among known 82%`.
+
+[T-4384 · Echoes checked by direction](echo-angles/README.md) · [Recount](echo-angles/check.py), standard library. Expect `right 23 of 34` with both lander depths.
 [T-3922 · A Gulf tag recorded a played coda](../theories/current/gulf-playback.md) · [Plan](gulf-playback/plan.md) · [Replay](gulf-playback/README.md). Includes two tests of crossing-time feasibility, source pages and synthetic boundaries.
 
 [T-3915, pitch at the first buzz mark](s299r-buzz-opening-pitch/results.md) ([#3915](https://github.com/DenisSergeevitch/whales2human/pull/3915)), @antonakulov with OpenAI Codex. [Plan](s299r-buzz-opening-pitch/plan.md) and [open question](../theories/current/s299r-buzz-opening-pitch.md). Set CSV to the pinned external [S299R](../SOURCES.md#s299r-regular-search-trains) supplement. Use Python 3.12 or later with the standard library.
