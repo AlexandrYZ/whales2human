@@ -564,6 +564,12 @@ Expect 4/9 and 9/12 graded, pair error 32.29867° and 69.07846°, site error 32.
 Check why excluding overlaps reverses the estimate across 647 pairs and why a fixed three-second comparison of 100 repeats remains inconclusive.
 
 
+[T-1362 · Two disputed starts](two-start-clocks/README.md) · [Plan](two-start-clocks/plan.md) · [Output](two-start-clocks/output.txt) · [Independent count](two-start-clocks/check.txt). On pinned S429C expect 56 and 21 earlier matches, one conflict and an April lead of 0.8297 s after one second of travel.
+
+
+[T-3719 · Early neighbour](../theories/failed/early-neighbour.md) · [Replay and inputs](early-neighbour/README.md). Two short windows recovered 1/9 new pairs and accepted 4/9 drifting copies.
+
+
 [T-297 · Which side adds inward speed?](../theories/failed/which-side.md#replay) · [Plan](which-side/plan.md) · [Scores](which-side/output.txt). On the two April 1 tags expect 3/9 for the listener, 1/9 for the caller, 6/9 for history and 3/9 before the cue.
 
 [T-2859 · Final caller merge](../theories/current/near-quiet-pruning.md#replay) · [Plan](recheck-near-quiet-caller-pruning/plan.md). Recount 11 dropped rows and zero restorable direction credits on the pinned Gulf archive.
@@ -20685,6 +20691,12 @@ Run the [independent check](clan_depth_check.py) after the two corrected
 runs have verified the inputs. It rebuilds cases and both forecasts from
 those inputs without importing the scorer. Expect exclusions 2383, 2550,
 2554 and `matched 461` with maximum discrepancy below 10⁻⁸.
+
+## T-3720 First sustained rise
+
+[Plan](trio-rise/plan.md) · [Sources, commands and results](../theories/failed/trio-rise.md#replay).
+On S148M and S160W expect 51 and 45 marked votes. The
+[recount](trio-rise/check.py) verifies all 429 forecasts.
 
 ## T-372 Trio activity
 
