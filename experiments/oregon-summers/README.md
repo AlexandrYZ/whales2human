@@ -44,7 +44,18 @@
 
 **The rule was fixed before.** It takes a train of clicks as large only if all its clicks, every other one, the rest, the first half and the second half give the same time from pulse to pulse, within 0.08 ms. In 2023 and 2024 there was a second hydrophone beside it. In the 294 recordings in which both had heard whales this rule calls 62 trains large. Over 58 of them lies a train that both hydrophones together had measured as large, one for one, with the same time from pulse to pulse within 0.08 ms and over half of its length or more ([`calibration.csv`](calibration.csv)). With both there were 177 such trains, so the rule misses many. One of the two hydrophones is the same, so this is no proof from outside. Two trains of July 2024 speak against a reflection from the station: both have 8.48 ms from pulse to pulse, but the sound came from another direction, with 0.9 ms of difference between the two hydrophones ([`third.csv`](../oregon-lengths/third.csv), 18 July 08:00 and 21 July 20:30). For the single hydrophone of the other summers we cannot show that. It called none of 30 whales of 10 m or less large, and none of 32 others of 8 to 14 m, all laid into sound of this station. 20 and 21 of these had a train clear enough to be measured ([all of it](plan.md#what-is-a-large-whale-here)).
 
-**The trains are the program's.** No person has listened to them, and no reviewer has looked at pictures of these days yet. Of the recordings with a whale by the same rule off Oregon two AI reviewers together confirm about half ([T-5004](../oregon-seasons/README.md#can-we-trust-it)). A train of 16 clean clicks whose five readings agree is much clearer than most.
+**Would somebody see them too? Added after the count.** No person has listened to these trains. Two AI models, GPT-6.3 Astra and Claude Fable 5.2, both at low effort, looked at a picture of each of the 30 large trains, mixed with 30 recordings of the same summers in which our rule hears no whale. They were not told which was which, nor what time from pulse to pulse we expect ([what they were told](look-brief.md), [their answers](looked.csv), [counted](looked.txt)).
+
+| | Large trains | Recordings without a whale by our rule |
+| --- | ---: | ---: |
+| Both say: clicks of one sperm whale | 21 of 30 | 3 of 30 |
+| Only one of them says so | 8 | 4 |
+| Both read our time from pulse to pulse off the picture, within 1 ms | 17 of 30 | |
+| All of it together: one whale, and our time | **15 of 30** | |
+
+- **The three summers still have four days each,** 2017, 2022 and 2023, if only these 15 trains count. 2016 has none then
+- **Four lengths may be wrong.** There both read the same other time, twice 2.7 ms where we have 8.2 and 8.9, once about 4.2 for 8.3, and once 6.8 for 8.5 (3 August 2022, 13 July 2023, 7 August 2022 13:20, 6 July 2023). With a shorter time the whale is smaller
+- All our times lie between 7.2 and 9.0 ms, so a reader who always said 8.3 would come close too. But the readers' numbers follow ours from picture to picture: mixed up, they come as near in 1 of 10,000 cases
 
 **The hydrophone** was changed on 22 July 2016, 10 August 2017, 25 June 2018, 23 August 2021 and 20 August 2022. So July and August of 2016 and of 2017 were heard by two instruments.
 
@@ -54,6 +65,7 @@
 
 ```sh
 python3 summers.py again                     # the table and the verdict from files.csv and trains.csv, in this folder. It stops if they do not fit
+python3 look.py told                         # what the two readers said, from looked.csv
 python3 figure.py OUT.png                    # the picture. OUT.png outside the repository
 ```
 
