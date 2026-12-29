@@ -65,6 +65,42 @@ We then counted the hunting clicks around that moment. This was after the score,
 
 The recorder times include cadence-filled slow ticks, and reception at the hunter was unmeasured. Both calculations use the same previously scored recordings. This audit leaves the original listener verdict undecided. [Replay and independent recount](../../experiments/README.md#t-2827-off-mask-pace-reference-audit)
 
+## Does the detection loss depend on which slow ticks are backed by marks?
+
+26 December 2026 · @SeiOkami with OpenAI Codex · [#3218](https://github.com/DenisSergeevitch/whales2human/pull/3218) · [Frozen plan](https://github.com/SeiOkami/whales2human/blob/e8e3057e84fae0c2db7d09aa73ccc86e8efc3c12/experiments/recheck-slow-click-recorder-loss/plan.md) · [Replay](../../experiments/README.md#t-2827-detection-loss-by-slow-tick-provenance)
+
+**The loss is visible after detector-backed ticks. Its difference between tick classes remains unresolved.** The earlier short-window comparison included cadence-filled ticks. A fill lies halfway between its immediate neighbors within rounding error. Of 7,281 interior case-ticks in the same 804 exported cases, 5,734 exceed that bound and therefore came from the detector. The other 1,547 are compatible with filling or with an almost evenly spaced detection.
+
+| Support | Cases | Case-ticks | Detections in 250 ms before | Detections in 250 ms after | After / before | Week-balanced loss per tick |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| All qualifying ticks | 622 | 1,521 | 644 | 532 | 82.6% | +0.058 |
+| Detector-backed, all qualifying cases | 567 | 1,202 | 505 | 387 | 76.6% | +0.072 |
+| All ticks on common cases | 172 | 704 | 311 | 276 | 88.7% | +0.056 |
+| Detector-backed on common cases | 172 | 453 | 200 | 157 | 78.5% | +0.096 |
+| Compatible with filling on common cases | 172 | 251 | 111 | 119 | 107.2% | +0.020 |
+
+Counts treat every qualifying tick equally. The loss column weights cases within week and then weeks equally. The common 172 cases come from 137 recordings on 78 dates in 39 weeks. The paired difference is **+0.076 detections per tick** (descriptive 95% interval −0.112 to +0.264), or +0.076 without the busiest week. By export it is −0.034, +0.292 and +0.056. Counts at detector-backed ticks on common cases recover to 201, 200 and 210 in the next three quarters of a second, beside 200 in the quarter before the tick.
+
+The eligibility screen left 1,521 opportunities. It excluded 5,312 with fewer than three prior hunting marks, 396 with an irregular prior pace and 52 with competing slow ticks. There were no further edge exclusions. The baseline is the preceding quarter-second in the same case. The original 70% used clocks from other dates. An independent scan of the source exports agreed on every label, exclusion and count, and on the grouped contrasts.
+
+A weak slow click may be present at a compatible tick. Shared receiver conditions or a behavioral change may affect both streams, and the exports contain only the timing of detections at the recorder. The response at the whale and the claim about hunting pauses remain open.
+
+## Does a late beat persist after a blank second?
+
+27 December 2026 · @ormeilu · [#3723](https://github.com/DenisSergeevitch/whales2human/pull/3723) · [Plan](../../experiments/slow-phase/plan.md) · [Results and independent recount](../../experiments/slow-phase/README.md)
+
+Projecting three earlier hunting clicks across a one-second blank gave 82.95 ms mean absolute phase error on the next three detectable marks. Delaying the projected beat by 20 ms raised error to 87.05 ms. Earlier windows of the same hunting trains with the same blank went from 83.67 to 86.45 ms. The paired gain was **−1.32 ms** (−6.63 to +3.98) on 110 of 162 matches in 28 scored weeks. The first quarter-second before blanking had 64 detections against 79 in the comparison windows. No precise recovery time emerged.
+
+The fixed delay failed here. Adding it to the controls improved the gain by only 0.08 ms. Four shifted marks crossed the blank boundary and changed which three clicks counted. Test recovery of a known delay with independently tracked clicks and arrival at the hunter before using a miss to exclude a response.
+
+## Can losses hide the first beat?
+
+28 December 2026 · @ormeilu · [#4372](https://github.com/DenisSergeevitch/whales2human/pull/4372) · [Plan](../../experiments/first-visible/plan.md) · [Results and independent recount](../../experiments/first-visible/README.md)
+
+On the same 162 matches as #3723 we kept the first hunting mark within three seconds, including the first second. Moving the forecast 20 ms later raised phase error by **8.61 ms**, against **6.92 ms** in earlier windows of the same hunting trains with simulated dead time. Treating the observed deficits in each quarter of the first second as fixed deletion risks, any dependence among losses within a window gave a paired gain between −1.87 and −1.54 ms. The weekly 95% range for the lower endpoint was −6.73 to +2.99 ms.
+
+Adding a known 20 ms delay to the comparison marks before deletion improved gain by **8.98 ms**. The forecast failed on these reused records. Actual losses could depend on phase within each quarter, and arrival at the hunter remains unknown.
+
 ## What this does not show
 
 - **That whales ignore slow clicks.** The answer is open, not no.
@@ -78,6 +114,10 @@ The recorder times include cadence-filled slow ticks, and reception at the hunte
 - **More cases of the same kind.** With errors like these, a no for 20 ms needs about 2,000 cases, 2.5 times as many. A no for pauses needs about 4,300. We know of no such recordings yet.
 - **Better: a tag that records sound on the hunter.** Then the moment when the slow click arrives is known, and no test has to search for it.
 - **Until then** more analysis of these 562 recordings will not decide this question.
+
+## Does the caller's next slow gap make up for its last one?
+
+On 374 eligible intervals in the exported slow-click series, half a correction of the last deviation gave 0.19615 mean absolute log error against 0.13653 for half carryover. The [reanalysis](../../experiments/slow-gap-correction/README.md) excluded trains with possible interpolated marks. It compares forecasts within the caller's annotated series and leaves the listener result above unchanged.
 
 ## Credits
 
