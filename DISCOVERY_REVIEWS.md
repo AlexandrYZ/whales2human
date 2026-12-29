@@ -5203,6 +5203,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-21 by @ZabelinK in [#995](https://github.com/DenisSergeevitch/whales2human/pull/995). No discovery changed. The [sampling check](experiments/category-return.md) rules out the desired sensitivity under the stated controls. The association with a return was never scored.*
 
+*Reviewed 2026-12-21 in [#1078](https://github.com/DenisSergeevitch/whales2human/pull/1078). No discovery changed. [Paired tilt](experiments/pitch-order.md) found one informative date and a four-hour minimum span at the chosen pressure margin. The response remains untested.*
+
 *Reviewed 2026-12-22 in [#1279](https://github.com/DenisSergeevitch/whales2human/pull/1279). No discovery changed. The [T-515 audit](theories/failed/buzz-ceiling.md) bounds one adjustment on reused pairs. It supplies no independent listener evidence.*
 
 *Reviewed 2026-12-22 in [#1312](https://github.com/DenisSergeevitch/whales2human/pull/1312). No discovery changed. The [two within-wearer pairs](theories/current/minimal-vowels.md) come from one recording and allow no comparison of subsequent roles at the primary limits. The [additional tests](experiments/vowel-pairs/README.md) concern spectral labels and at most one discordance.*
@@ -5244,6 +5246,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-22 by @SeiOkami in [#1494](https://github.com/DenisSergeevitch/whales2human/pull/1494). No discovery changed. [Vertical braking](theories/failed/vertical-braking.md) prediction error increased after adding opening speed to movement and episode history on both reused date panels.*
 *Reviewed 2026-12-21 by @ZabelinK in [#1031](https://github.com/DenisSergeevitch/whales2human/pull/1031). No discovery changed. The [timing comparison](experiments/margin-timing.md) separates a first-entry gain from a necessary change to either role's own timing forecast at one decision. The construction does not extend to reissuing those rules after every mark.*
+
+*Reviewed 2026-12-22 in [#1324](https://github.com/DenisSergeevitch/whales2human/pull/1324). No discovery changed. [T02 · Faster changes](theories/failed/adjacent-gaps.md) shows that the shorter gap is forced under excerpt switch counts with same-label overlap forbidden outside the fixed line 3508 bout. Allowing overlap removes the guarantee. These reused onsets do not establish which whale heard or answered a call.*
 
 *Reviewed 2026-12-22 in [#1262](https://github.com/DenisSergeevitch/whales2human/pull/1262). No discovery changed. [T-1262](theories/current/role-recovery.md) reproduced the pause result on reused recordings. Shifting the repeat labels often matched the additional gain at both prediction times. No progress check changed.*
 
@@ -5772,6 +5776,8 @@ Reviewed 2026-12-25 in [#3054](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-22 in [#1772](https://github.com/DenisSergeevitch/whales2human/pull/1772) by @ctre10k with OpenAI Codex. No discovery changed. [W03 at 250 ms](discoveries/paired-starts.md#what-does-the-second-start-add-at-250-ms) corrects one error over the earlier voice alone. No date supplies both B states among the original four waiting pairs. In the broader S01 check the only hit in 24 later alerts has tied starts. The broader target allows repeated rhythms. The arrival bounds and progress checks stand.*
 *Reviewed 2026-12-22 in [#1352](https://github.com/DenisSergeevitch/whales2human/pull/1352). No discovery changed. [T02 · Timing at a potential listener](theories/failed/arrival-time.md) finds a reversal possible for the closest acoustic marks under a 15 m allowance. Narrower guarantees require unmeasured geometry. This does not identify a listener response.*
+
+*Reviewed 2026-12-22 in [#1293](https://github.com/DenisSergeevitch/whales2human/pull/1293). No discovery changed. [Pulse timing](experiments/braided-retiming.md) changes whether a single delay fits selected marks under hypothetical offsets. The early second start on both tags survives and source identity remains open.*
 *Reviewed 2026-12-22 in [#1426](https://github.com/DenisSergeevitch/whales2human/pull/1426). No discovery changed. [T01 · A dip and recovery in acceleration](theories/failed/acceleration-lull.md) retires the five-point forecast. The synthetic and sample checks limit interpretation of a dip. No inference of interference, a pause in swimming or a response.*
 *Reviewed 2026-12-22 in [#1451](https://github.com/DenisSergeevitch/whales2human/pull/1451). No discovery changed. [T02 · Seven early and seven late clicks](theories/failed/seven-repetition.md) keeps #485’s ambiguity flag. The waveform prediction failed and the timing examples depend on unverified peak and path assumptions. No independent reply identified.*
 *Reviewed 2026-12-22 in [#1478](https://github.com/DenisSergeevitch/whales2human/pull/1478). No discovery changed. [T02 · An opening and the listener’s swim cycle](theories/failed/listener-cycle.md) retires one interaction with the wrong sign on reused dates. Limited opportunities leave the response question open.*
