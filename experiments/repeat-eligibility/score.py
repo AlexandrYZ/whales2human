@@ -111,15 +111,17 @@ def screen(a, b, tags, counts):
             candidates[j] = recent
         if not recent:
             counts["no recent A"] += 1
-        elif not B.base[i] or not np.isfinite(B.mark[i]):
-            counts[f"lost x={x}"] += 1
-        else:
-            check_cutoff(A, j+1, ha)
-            check_cutoff(B, i, hb)
-            own = (*motion, *flags[:2])
-            both = (*own, *features, *marks[:-1], abs(motion[0] - features[0]), lag)
-            rows.append(Row(a, b, j, A.row[j], B.row[i], lag, x, int(B.mark[i]), own, both))
-            counts["scored"] += 1
+            continue
+        check_cutoff(A, j+1, ha)
+        check_cutoff(B, i, hb)
+        if not B.base[i] or not np.isfinite(B.mark[i]):
+            reason = "outside baseline" if not B.base[i] else "missing"
+            counts[f"{reason} x={x}"] += 1
+            continue
+        own = (*motion, *flags[:2])
+        both = (*own, *features, *marks[:-1], abs(motion[0] - features[0]), lag)
+        rows.append(Row(a, b, j, A.row[j], B.row[i], lag, x, int(B.mark[i]), own, both))
+        counts["scored"] += 1
     assert {r.j for r in rows} == {j for j, ok in candidates.items() if ok}
     return rows, candidates
 

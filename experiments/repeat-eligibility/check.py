@@ -114,8 +114,10 @@ def fit(train, width, label):
     return lambda v: solution.x[0] + ((v[:, :width]-mu)/sd) @ solution.x[1:]
 
 
-def verify(file):
-    tags = corrected(file)
+def verify(tags, delta=0):
+    print("259b clock shift (s)", delta)
+    tags = tags.copy()
+    tags["259b"] = tags["259b"].assign(datetime=tags["259b"].datetime + delta)
     keys, panels = [], {}
     for pair in PAIRS:
         panels[pair] = []
@@ -125,10 +127,13 @@ def verify(file):
             panels[pair].extend(rows)
             counts += stats
         print(pair, "runs mixed rejected", *counts)
-    assert len(set(keys)) == len(keys) == 392
+    assert len(set(keys)) == len(keys)
+    if not delta:
+        assert len(keys) == 392
     records = "".join(f"{a},{b}\n" for a, b in sorted(keys))
     print("A,B row SHA256", hashlib.sha256(records.encode()).hexdigest())
     print("pair starts/n H C F G rebuilt_gain D")
+    gains = []
     for pair, test in panels.items():
         train = np.array([r[0] for k, rows in panels.items() if k != pair for r in rows])
         own, both, cue = fit(train, 10, -1), fit(train, 24, -1), fit(train, 24, -2)
@@ -139,9 +144,13 @@ def verify(file):
             h, base, full = np.logaddexp(0, np.vstack([own(v), c, f])*(1-2*v[:, -1]))
             scores.append([h[0], base[0], full[0], base[0]-full[0], (base-full).mean()])
         values = np.mean(scores, axis=0)
+        gains.append(values[3])
         n = int(sum(v[0, -1] for v in test))
         print(pair, f"{n}/{len(test)}", *(f"{x:.12f}" for x in [*values, values[3]-values[4]]))
+    print("mean G", f"{np.mean(gains):.12f}")
 
 
 if __name__ == "__main__":
-    verify(Path(sys.argv[1]))
+    data = corrected(Path(sys.argv[1]))
+    for shift in (0, 5.9, 6, 6.1):
+        verify(data, shift)

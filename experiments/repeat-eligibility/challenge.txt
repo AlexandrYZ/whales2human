@@ -21,9 +21,24 @@ returns lost/new/same B/changed A row/changed cue 0 0 60 0 0
 all right 15 G by pair and mean 0.0027523757 0.0030786676 0.0017773484 -0.0214465189 -0.0034595318
 targets lost/new/same B/changed A row/changed cue 32 32 360 289 105
 returns lost/new/same B/changed A row/changed cue 8 8 52 39 14
+259 only
 targets lost/new/same B/changed A row/changed cue 6 6 18 18 10
 returns lost/new/same B/changed A row/changed cue 2 2 4 4 3
+return 43690 A row/lag/cue before and after 43989 36.0 1 43988 81.0 0
+return 44022 A row/lag/cue before and after 43719 84.0 1 43720 39.0 0
+return 44140 A row/lag/cue before and after 43837 84.0 1 43838 39.0 0
 259b 5.9 G by pair and mean -0.0047114686 0.0033059066 0.0003780091 0.0219063549 0.0052197005
 259b 6 G by pair and mean -0.0042561991 0.0037995591 -0.0003652510 -0.0040874255 -0.0012273291
+259 only
+targets lost/new/same B/changed A row/changed cue 1 2 23 7 4
+returns lost/new/same B/changed A row/changed cue 0 2 6 2 2
+return 44022 A row/lag/cue before and after 43719 84.0 1 43720 30.0 0
+return 44140 A row/lag/cue before and after 43837 84.0 1 43838 30.0 0
 259b 6.1 G by pair and mean -0.0032861865 0.0038677309 -0.0015532747 -0.0199137273 -0.0052213644
+259 only
+targets lost/new/same B/changed A row/changed cue 6 6 18 18 10
+returns lost/new/same B/changed A row/changed cue 2 2 4 4 3
+return 43690 A row/lag/cue before and after 43989 36.0 1 43988 89.9 0
+return 44022 A row/lag/cue before and after 43719 84.0 1 43720 30.1 0
+return 44140 A row/lag/cue before and after 43837 84.0 1 43838 30.1 0
 259b 15 G by pair and mean -0.0032583706 0.0039020879 -0.0013764133 -0.0198415382 -0.0051435585

@@ -73,8 +73,16 @@ def main(path):
               audit["numbers"]([*(values[:, 0]-values[:, 1]), values[:, 0].mean()-values[:, 1].mean()]))
         if not last_only:
             compare(sum(original.values(), []), sum(current.values(), []))
-        if delta == 15 and not last_only:
+        if (delta == 15 and not last_only) or (last_only and delta in (6, 6.1)):
+            print("259 only")
             compare(original["259"], current["259"])
+            before = {r.rb: r for r in original["259"] if r.y}
+            after = {r.rb: r for r in current["259"] if r.y}
+            for i in sorted(before.keys() & after.keys()):
+                a, b = before[i], after[i]
+                if a.x != b.x:
+                    print("return", i, "A row/lag/cue before and after", a.ra, a.lag, a.x,
+                          b.ra, b.lag, b.x)
 
 
 if __name__ == "__main__":

@@ -3,10 +3,10 @@
 
 repaired right clock shift (s) 0
 241 screen {'B history': 621, 'A history': 21, 'shallow': 673, 'no recent A': 283, 'recent B': 893, 'scored': 169}
-245 screen {'B history': 528, 'recent B': 1052, 'no recent A': 120, 'scored': 71, 'shallow': 693, 'A history': 383, 'lost x=1': 1}
+245 screen {'B history': 528, 'recent B': 1052, 'no recent A': 120, 'scored': 71, 'shallow': 693, 'A history': 383, 'outside baseline x=1': 1}
 255 screen {'B history': 245, 'recent B': 590, 'scored': 128, 'shallow': 358, 'no recent A': 101, 'A history': 129}
 259 screen {'B history': 379, 'A history': 253, 'shallow': 313, 'no recent A': 69, 'recent B': 677, 'scored': 24}
-all {'B history': 1773, 'A history': 786, 'shallow': 2037, 'no recent A': 573, 'recent B': 3212, 'scored': 392, 'lost x=1': 1}
+all {'B history': 1773, 'A history': 786, 'shallow': 2037, 'no recent A': 573, 'recent B': 3212, 'scored': 392, 'outside baseline x=1': 1}
 A,B row digest cab85a0f1ffbef5c60f4f590ec3af4a5283105777df430b2f1badd8386cba58f
 H C F G fixed-all fixed-kept rebuilt D
 241 returns after repeat/zero 14/99 15/70
@@ -40,10 +40,10 @@ PASS
 
 original right clock shift (s) 0
 241 screen {'B history': 621, 'A history': 21, 'shallow': 673, 'no recent A': 283, 'recent B': 893, 'scored': 169}
-245 screen {'B history': 528, 'recent B': 846, 'no recent A': 172, 'shallow': 693, 'scored': 84, 'A history': 524, 'lost x=1': 1}
+245 screen {'B history': 528, 'recent B': 846, 'no recent A': 172, 'shallow': 693, 'scored': 84, 'A history': 524, 'outside baseline x=1': 1}
 255 screen {'B history': 245, 'recent B': 477, 'scored': 134, 'shallow': 358, 'no recent A': 179, 'A history': 158}
 259 screen {'B history': 379, 'A history': 253, 'shallow': 313, 'no recent A': 69, 'recent B': 677, 'scored': 24}
-all {'B history': 1773, 'A history': 956, 'shallow': 2037, 'no recent A': 703, 'recent B': 2893, 'scored': 411, 'lost x=1': 1}
+all {'B history': 1773, 'A history': 956, 'shallow': 2037, 'no recent A': 703, 'recent B': 2893, 'scored': 411, 'outside baseline x=1': 1}
 A,B row digest 787e05c1cbcda305e3bc67af26af5572494b497d5f6ad6f0fc25bdcb7bc0d893
 H C F G fixed-all fixed-kept rebuilt D
 241 returns after repeat/zero 14/99 15/70
@@ -77,10 +77,10 @@ PASS
 
 excluded right clock shift (s) 0
 241 screen {'B history': 621, 'A history': 21, 'shallow': 673, 'no recent A': 283, 'recent B': 893, 'scored': 169}
-245 screen {'B history': 847, 'recent B': 841, 'A history': 367, 'shallow': 662, 'no recent A': 84, 'scored': 45, 'lost x=1': 1, 'lost x=0': 1}
-255 screen {'B history': 453, 'recent B': 472, 'scored': 72, 'shallow': 338, 'no recent A': 61, 'A history': 152, 'lost x=1': 3}
+245 screen {'B history': 847, 'recent B': 841, 'A history': 367, 'shallow': 662, 'no recent A': 84, 'scored': 45, 'outside baseline x=1': 1, 'outside baseline x=0': 1}
+255 screen {'B history': 453, 'recent B': 472, 'scored': 72, 'shallow': 338, 'no recent A': 61, 'A history': 152, 'outside baseline x=1': 3}
 259 screen {'B history': 379, 'A history': 253, 'shallow': 313, 'no recent A': 69, 'recent B': 677, 'scored': 24}
-all {'B history': 2300, 'A history': 793, 'shallow': 1986, 'no recent A': 497, 'recent B': 2883, 'scored': 310, 'lost x=1': 4, 'lost x=0': 1}
+all {'B history': 2300, 'A history': 793, 'shallow': 1986, 'no recent A': 497, 'recent B': 2883, 'scored': 310, 'outside baseline x=1': 4, 'outside baseline x=0': 1}
 A,B row digest 6f78c3002f5eda6de0a2550bfdbc64ac9f59aa65c963219b64568983a9c61e20
 H C F G fixed-all fixed-kept rebuilt D
 241 returns after repeat/zero 14/99 15/70
@@ -114,10 +114,10 @@ PASS
 
 repaired right clock shift (s) -15
 241 screen {'B history': 621, 'A history': 21, 'shallow': 673, 'no recent A': 283, 'recent B': 893, 'scored': 169}
-245 screen {'B history': 528, 'recent B': 1052, 'no recent A': 120, 'scored': 71, 'shallow': 693, 'A history': 383, 'lost x=1': 1}
+245 screen {'B history': 528, 'recent B': 1052, 'no recent A': 120, 'scored': 71, 'shallow': 693, 'A history': 383, 'outside baseline x=1': 1}
 255 screen {'B history': 245, 'recent B': 590, 'scored': 128, 'shallow': 358, 'no recent A': 101, 'A history': 129}
 259 screen {'B history': 379, 'A history': 253, 'shallow': 313, 'no recent A': 69, 'recent B': 677, 'scored': 24}
-all {'B history': 1773, 'A history': 786, 'shallow': 2037, 'no recent A': 573, 'recent B': 3212, 'scored': 392, 'lost x=1': 1}
+all {'B history': 1773, 'A history': 786, 'shallow': 2037, 'no recent A': 573, 'recent B': 3212, 'scored': 392, 'outside baseline x=1': 1}
 A,B row digest cab85a0f1ffbef5c60f4f590ec3af4a5283105777df430b2f1badd8386cba58f
 H C F G fixed-all fixed-kept rebuilt D
 241 returns after repeat/zero 14/99 15/70
@@ -151,10 +151,10 @@ PASS
 
 repaired right clock shift (s) 15
 241 screen {'B history': 621, 'A history': 19, 'no recent A': 282, 'shallow': 673, 'recent B': 893, 'scored': 172}
-245 screen {'B history': 528, 'recent B': 1052, 'no recent A': 120, 'scored': 71, 'shallow': 693, 'A history': 383, 'lost x=1': 1}
+245 screen {'B history': 528, 'recent B': 1052, 'no recent A': 120, 'scored': 71, 'shallow': 693, 'A history': 383, 'outside baseline x=1': 1}
 255 screen {'B history': 245, 'recent B': 590, 'scored': 125, 'shallow': 358, 'no recent A': 104, 'A history': 129}
 259 screen {'B history': 379, 'no recent A': 70, 'shallow': 313, 'scored': 24, 'recent B': 677, 'A history': 252}
-all {'B history': 1773, 'A history': 783, 'no recent A': 576, 'shallow': 2037, 'recent B': 3212, 'scored': 392, 'lost x=1': 1}
+all {'B history': 1773, 'A history': 783, 'no recent A': 576, 'shallow': 2037, 'recent B': 3212, 'scored': 392, 'outside baseline x=1': 1}
 A,B row digest 9a5905f98d03fa194667fd7d9a50d3ca495cb00cef1359e437a30bd41809364d
 H C F G fixed-all fixed-kept rebuilt D
 241 returns after repeat/zero 17/97 13/75
