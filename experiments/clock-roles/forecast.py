@@ -97,7 +97,7 @@ def scheduled(series, marks):
     return records_by_tag, {k: np.array(v) for k, v in predictions.items()}
 
 
-def signals(raw, marks, rows, seeds, delayed=0):
+def signals(raw, marks, rows, seeds, delayed=0, certifier=None):
     """Prefix search at every decision. Clocks and names never see stroke labels."""
     x, y = marks
     # A seed becomes observable when both fifth marks are inside the cutoff.
@@ -126,9 +126,12 @@ def signals(raw, marks, rows, seeds, delayed=0):
         require(complete == chain(a, b, candidates(a, b)), "future click affected candidate")
         checks += 1
         events, parents = records(raw, complete[: max(idx) + 1], "twelve")
-        allowed = online(events, parents, Limits())
+        if certifier is None:
+            allowed = online(events, parents, Limits())
+        else:
+            allowed = certifier(events, parents)
         classifications = []
-        for mode in (0, 1):
+        for mode in range(len(allowed[1])):
             answers = [allowed[k + 1][mode] for k in idx]
             if any(not x for x in answers):
                 category = "infeasible"
