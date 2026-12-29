@@ -11,7 +11,14 @@ old = {(r["collection"], r["file"], r["order_in_file"]) for r in rows if r["scor
 new = {(r["collection"], r["file"], r["order_in_file"]) for r in rows if r["word"] == "echo"}
 print(f"check: {len(rows)} calls; scored rule {len(old)}, found again {len(old & new)}, new {len(new - old)}: {sorted(f for _, f, _ in new - old)}, lost {sorted(f for _, f, _ in old - new)}")
 print("  words:", dict(collections.Counter(r["word"] for r in rows)))
-print("  ", "PASSED" if len(old & new) >= 17 and len(new - old) <= 2 else "MISSED", "(asked 17 of 19 or more, 2 new or fewer)")
+gates = []
+for r in csv.DictReader(open(HERE / "check-gates.csv")):
+    n, low = int(r["controls"]), int(r["controls_p_below_01"])
+    passed = n >= 50 and low / n <= .02
+    gates.append(passed == (r["asked"] == "pass"))
+    print(f"  control {r['collection']}: {low} of {n} moved looks under .01 ({low / n:.2%}, at most 2%): {'passed' if passed else 'failed'}, asked: {r['asked']}")
+overlap = len(old & new) >= 17 and len(new - old) <= 2
+print("  ", "PASSED" if overlap and len(gates) == 3 and all(gates) else "MISSED", "(asked: 17 of 19 or more, 2 new or fewer, both controls passed, the control of 2018 failed)")
 
 if (HERE / "mark-collections.csv").exists():
     t = collections.Counter()
@@ -26,7 +33,7 @@ if (HERE / "mark-collections.csv").exists():
     same = 1 - (t["python"] + t["rust"] - 2 * t["both"]) / t["calls"]
     found, right = t["both"] / t["python"], t["both"] / t["rust"]
     ok = same >= .98 and found >= .9 and right >= .9 and abs(t["rust"] / t["python"] - 1) <= .05 and abs(chance[1] / chance[0] - 1) <= .05
-    print(f"mark: {t['calls']} calls; Python {t['python']}, Rust {t['rust']}, both {t['both']}; same answer {same:.1%}, found {found:.1%}, right {right:.1%}; chance {chance[0]:.1f} and {chance[1]:.1f}: {'PASSED' if ok else 'MISSED'}")
+    print(f"mark: {t['calls']} calls; Python {t['python']}, Rust {t['rust']}, both {t['both']}; same answer {same:.2%}, found {found:.1%}, right {right:.1%}; expected from moved distances {chance[0]:.1f} and {chance[1]:.1f}: {'PASSED' if ok else 'MISSED'}")
 
 ships = collections.defaultdict(list)
 for r in csv.DictReader(open(HERE / "ship.csv")):

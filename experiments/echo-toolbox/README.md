@@ -10,6 +10,7 @@ cd experiments/echo-forensics/tool && cargo test --release                    # 
 | File | What it is |
 | --- | --- |
 | [check-calls.csv](check-calls.csv) | 519 calls: found by the scored rule of T-3791 or not, the word that `check` gives now, delay and p |
+| [check-gates.csv](check-gates.csv) | the control of each collection: looks moved by -4 and +4 s at calls whose clicks stand 6 dB or more above the sound, how many have p < .01, and what the plan asked. The replay says "MISSED" if one of the three is not as asked |
 | [mark-collections.csv](mark-collections.csv) | `mark` in Python (T-4250) and in Rust after the repair of the filter, by collection. The first run gave 422 marked, 368 of them shared |
 | [ship.csv](ship.csv) | the four ships: strength at the true place against the best of 20 shifted copies, and the median distance error in % with the seabed map, with a flat seabed, and for "always 7.5 km" |
 

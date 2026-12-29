@@ -18,7 +18,15 @@
 
 ## The program against the Python that was scored
 
-**`check`: passed.** Asked were 17 of the 19 calls and at most 2 new ones. It lost `s07_1275` and added `s07_1377` and `s07_1411`. T-3791 had listed both new ones under its second rule. All shared calls have the same delay to the millisecond. The control of the tags of 2018 fails as before (2.5%, at most 2% allowed), so none of their calls gets a word.
+**`check`: passed.** Asked were 17 of the 19 calls and at most 2 new ones. It lost `s07_1275` and added `s07_1377` and `s07_1411`. T-3791 had listed both new ones under its second rule. All shared calls have the same delay to the millisecond. The controls are as the plan asked:
+
+| Collection | Calls | Looks 4 s away | Under .01 | Share, at most 2% |
+| --- | ---: | ---: | ---: | --- |
+| Dominica clips | 430 | 295 | 4 | 1.36%, passed |
+| Tag with depth meter | 89 | 80 | 0 | 0%, passed |
+| Dominica tags of 2018 | 954 | 1,868 | 46 | 2.46%, failed, as before |
+
+So no call of 2018 gets a word.
 
 The result moves by a call or two because the draws are random and the old program cut the sound into pieces first. **Do not read one call at the edge as a finding.**
 
@@ -26,15 +34,15 @@ The result moves by a call or two because the draws are random and the old progr
 
 | 11,792 calls | Asked | First run | After the repair |
 | --- | --- | ---: | ---: |
-| Same yes or no | 98% | 99.0% | 99.99% |
+| Same yes or no | 98% | 99.0% | 99.98% |
 | Marks of the Python found | 90% | **85%** | 99.8% |
 | Our marks also in the Python | 90% | **87%** | 99.8% |
 | Marked, Python 432 | within 5% | 422 | 432 |
-| By chance, Python 257.5 | within 5% | 255.5 | 256.8 |
+| Marked with the distance moved, Python 257.5 | within 5% | 255.5 | 256.8 |
 
 The cause was the filter. The Python uses one band-pass, and our program ran a high-pass and then a low-pass. That is not the same where the band is narrow, and most of the difference was in the recordings of Pearl and Hermes at 10 kHz. With the same filter all 273 marks there agree. The second run is on the same calls, so it shows that the repair is right and is not a fresh test. A new unit test holds the filter to scipy.
 
-**Chance alone marks 257 of these 432.** So do not count marks. Look at each one.
+**With the distance moved by 30 or 45 ms the same rule still marks 257 calls, against 432.** That is an estimate of how many marks could come without an echo. It cannot say which of the 432 they are. So do not count marks, and look at each one.
 
 ## Ships: no verdict
 

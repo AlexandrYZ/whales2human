@@ -382,7 +382,7 @@ fn main() -> Res<()> {
             for ((_, id, _), (w, l)) in rows.iter().zip(w.iter().zip(&v)) { match l { Some(l) => writeln!(out, "{id} {} {:.5} {:.0} {:.1} {:.1} {:.1}", w.text(), l.p, l.delay, l.over, l.limit, l.click)?, None => writeln!(out, "{id} {} - - - - -", w.text())? } }
             let n = |q: gate::Word| w.iter().filter(|&&v| v == q).count();
             writeln!(out, "# calls {}: echo {}, tail {}, next-click {}, undecided {}, not-in-sound {}, too-short {}", w.len(), n(gate::Word::Echo), n(gate::Word::Tail), n(gate::Word::NextClick), n(gate::Word::Undecided), n(gate::Word::NotInSound), n(gate::Word::TooShort))?;
-            writeln!(out, "# control: {} looks 4 s away, {:.1}% under .01 (at most 2%, 50 looks or more): {}", k.controls, 100.0 * k.share, if k.pass { "passed" } else { "FAILED, no verdict for this collection. Do not use single calls of it" })?;
+            writeln!(out, "# control: {} looks 4 s away, {} of them under .01, {:.1}% (at most 2%, 50 looks or more): {}", k.controls, k.under, 100.0 * k.share, if k.pass { "passed" } else { "FAILED, no verdict for this collection. Do not use single calls of it" })?;
         }
         Some("call") if a.len() > 1 => {
             let o = options(&a[2..])?;

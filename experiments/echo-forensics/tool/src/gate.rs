@@ -43,17 +43,18 @@ pub fn look(x: &Part, fs: f64, t: &[f64], s: &Set, seed: u64) -> Option<Look> {
     Some(Look { p: e.p, delay: e.delay, over: e.over, limit: e.limit, click: e.click, control, next })
 }
 #[derive(Clone, Copy, Debug)]
-pub struct Gate { pub controls: usize, pub share: f64, pub pass: bool }
+pub struct Gate { pub controls: usize, pub under: usize, pub share: f64, pub pass: bool }
 /// A word for every call of ONE collection.
 pub fn words(v: &[Option<Look>]) -> (Vec<Word>, Gate) {
     let heard: Vec<usize> = (0..v.len()).filter(|&i| v[i].as_ref().is_some_and(|l| l.click >= 6.0)).collect();
     let c: Vec<f64> = heard.iter().flat_map(|&i| v[i].as_ref().unwrap().control).flatten().collect();
-    let share = if c.is_empty() { f64::NAN } else { c.iter().filter(|&&p| p < 0.01).count() as f64 / c.len() as f64 };
+    let under = c.iter().filter(|&&p| p < 0.01).count();
+    let share = if c.is_empty() { f64::NAN } else { under as f64 / c.len() as f64 };
     let pass = c.len() >= 50 && share <= 0.02;
     let mut by = heard.clone();
     by.sort_by(|&a, &b| v[a].as_ref().unwrap().p.total_cmp(&v[b].as_ref().unwrap().p));
     let n = by.iter().enumerate().filter(|(k, &i)| v[i].as_ref().unwrap().p <= 0.05 * (k + 1) as f64 / by.len() as f64).map(|q| q.0 + 1).max().unwrap_or(0);
     let mut w: Vec<Word> = v.iter().map(|l| match l { None => Word::TooShort, Some(l) if l.click < 6.0 => Word::NotInSound, _ => if pass { Word::Undecided } else { Word::NoVerdict } }).collect();
     if pass { for &i in &by[..n] { let l = v[i].as_ref().unwrap(); w[i] = if l.delay <= 45.0 { Word::Tail } else if l.next { Word::NextClick } else { Word::Echo }; } }
-    (w, Gate { controls: c.len(), share, pass })
+    (w, Gate { controls: c.len(), under, share, pass })
 }
