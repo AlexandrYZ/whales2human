@@ -6888,6 +6888,8 @@ python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR PATH_TO_CLALL_TXT
 
 [T-1850 · The side of rolling killer whales](orca-side/README.md)
 
+See the [T-1869 matched-dive buzz follow-up](../theories/current/orca-buzz-catch.md#replay) for the S1850K table replay and independent recount.
+
 [T-1838 · Hunting whales roll over by the left side](right-handed/README.md)
 
 
