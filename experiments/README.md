@@ -6850,7 +6850,7 @@ python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR PATH_TO_CLALL_TXT
 
 [T-2376 · A coda as a heading bookmark](course-bookmark/README.md)
 
-[T-1767 · A late click before a pause](late-click/README.md)
+[T-1767 · A late click before a pause](late-click/README.md) · [direction audit](late-click-direction/README.md)
 
 [T03 · Original versus substituted endings](id-bandnull-impostor.md) · [Two external donors matched in time](id-bandcopy-impostor.md) · [Focal balance](id-bandcopy-roleimp.md) · [Single-channel scoring](id-bandnull-monoimp.md) · [Donor pool](id-bandcopy-poolimp.md) · [Before mixing](id-bandnull-envelopeimp.md) · S07 and S19A with the pinned #3235 scorer.
 

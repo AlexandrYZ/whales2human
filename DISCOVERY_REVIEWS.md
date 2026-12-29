@@ -1420,6 +1420,8 @@ Reviewed 2026-12-26 in [#3249](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-26 · @weals-theater · [#3461](https://github.com/DenisSergeevitch/whales2human/pull/3461) · No discovery changed. [Identical arrival times](theories/current/direct-worlds.md) in constructed geometries on one reused date leave the callers open.
 
+2026-12-23 · @SeiOkami · [#2308](https://github.com/DenisSergeevitch/whales2human/pull/2308) · No discovery changed. [Late intervals and pause direction](experiments/late-click-direction/README.md) compared the two directions around identical gaps. The forward excess was inconclusive on the reused dates.
+
 2026-12-24 · @SeiOkami · [#2483](https://github.com/DenisSergeevitch/whales2human/pull/2483) · No discovery changed. [T-2483](experiments/cabrera-click-selection-duration/README.md) found 44 of 87 Raven-short selections span more than 60 s on the glider file clock. The audit changes the interpretation of an annotation clock.
 
 *Reviewed 2026-12-23 in [#2041](https://github.com/DenisSergeevitch/whales2human/pull/2041) by @SeiOkami with Codex. No discovery changed. Clarified the frozen previous-call rule: both immediately previous calls must end by the earlier new start. The literal replay is 24/232 close vs 17/457 far (+3.943 pp equal-date mean); the earlier latest-completed-call reading is retained at 24/232 vs 17/463 (+3.962 pp). The literal sign stays positive through 10 ms; rounding cannot reverse start order, though it moves 1, 1, 5 and 10 far pairs to close at 1, 2, 5 and 10 ms. This does not establish timestamp accuracy and six dates have both groups; March 2 and March 26 supply the main positive contrasts. See [T-2041](theories/failed/close-start-precision.md).*
