@@ -35,7 +35,7 @@ def rows(table, kind, folder):
             if ok: out.append(Row(d, r["Unit"].strip(), "", d[-4:], r["CodaType"].strip(), len(g) + 1, g, dur, {}))
     elif table == "S782M":
         for _, r in R:
-            if r["codacontam"].strip().lower() != "clean" or int(r["codanum"]) in (range(761, 1201) if kind == "761-1200" else MED_TWICE): continue
+            if r["codacontam"].strip().lower() != "clean" or int(r["codanum"]) in MED_TWICE: continue
             g = positive(r, 9, kind == "four seas")
             if g and (kind == "four seas" or len(g) >= 2): out.append(Row(r["date"].strip(), r["loc"].strip(), r["loc"].strip(), r["year"], r["codatype"], len(g) + 1, g, sum(g), {}))
     elif table == "S03":
@@ -55,6 +55,7 @@ def rows(table, kind, folder):
             for k in range(1, 41):
                 v = T.number(r[f"IPI{k}"])
                 if kind == "" and (v is None or v <= 0): break
+                if kind == "" and v >= 65535: ipi = []; break                 # the filler of a missing pulse: the coda has none
                 if kind == "" or (v is not None and 2 <= v <= 9): ipi.append(v)
             x = {"label of the wearer": T.number(r["Focal"])}
             if ipi: x |= {"mean IPI": sum(ipi) / len(ipi), "median IPI": float(np.median(ipi))}

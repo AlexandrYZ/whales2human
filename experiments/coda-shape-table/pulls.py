@@ -43,6 +43,4 @@ add("S19A", "", "gap", "4739 any label of the wearer ~ D; 4740 any label of the 
 add("S19A", "older", "rho", "4197 any D ~ median IPI; 4198 any mean gap ~ median IPI"); add("S19A", "older", "level", "4199 any ln last / first IPI")
 for t in ("S02", "S782M", "S01", "S03"):
     add(t, "four seas", "rho", "4126 4+ clicks ~ share of last gap; 4127 4+ clicks ~ share of first gap; 4128 5+ D ~ unevenness of inner gaps"); add(t, "four seas", "level", "4129 5+ second half / first half")
-for n in S:                                   # 27 studies leave out codanum 761 to 1200 in place of the 33 rows that stand twice
-    if n >= 4709 and S[n][0][0] == "S782M": S[n] = [(x[0], "761-1200", *x[2:]) for x in S[n]]
 SPEC = {n: [(t, r, f, s, SHORT.get(a, a), SHORT.get(b, b), g) for t, r, f, s, a, b, g in v] for n, v in S.items()}

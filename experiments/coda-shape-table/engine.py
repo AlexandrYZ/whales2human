@@ -29,14 +29,12 @@ def measure(name, G):
 
 def ranks(M):
     """Ranks along the last axis, equal values share the mean rank, minus the mean"""
-    M = np.asarray(M, float); n = M.shape[-1]; o = np.argsort(M, -1, kind="stable"); s = np.take_along_axis(M, o, -1)
-    R = np.empty_like(M); np.put_along_axis(R, o, np.broadcast_to(np.arange(n, dtype=float), M.shape), -1)
-    tied = (s[..., 1:] == s[..., :-1]).any(-1)
-    if tied.any():
-        flat, F = M.reshape(-1, n), R.reshape(-1, n)
-        for i in np.flatnonzero(tied.ravel()):
-            _, inv, c = np.unique(flat[i], return_inverse=True, return_counts=True); end = np.cumsum(c); F[i] = (end - (c + 1) / 2)[inv]
-    return R - (n - 1) / 2
+    M = np.asarray(M, float); n = M.shape[-1]; o = np.argsort(M, -1, kind="stable"); s = np.take_along_axis(M, o, -1); at = np.broadcast_to(np.arange(n, dtype=float), M.shape)
+    new = s[..., 1:] != s[..., :-1]
+    if not new.all():
+        first = np.concatenate([np.zeros((*M.shape[:-1], 1)), np.where(new, at[..., 1:], 0)], -1); last = np.concatenate([np.where(new, at[..., :-1], n - 1), np.full((*M.shape[:-1], 1), n - 1.0)], -1)
+        at = (np.maximum.accumulate(first, -1) + np.minimum.accumulate(last[..., ::-1], -1)[..., ::-1]) / 2
+    R = np.empty_like(M); np.put_along_axis(R, o, at, -1); return R - (n - 1) / 2
 
 
 def rho(a, b):

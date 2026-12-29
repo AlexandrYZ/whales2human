@@ -5,6 +5,7 @@ import numpy as np
 import engine as E, tables as T
 
 B, LEAST, DATES = 400, 6, 8
+KEEP = None                                                                    # rule.py family: a dict here collects every draw of the controls
 STEP = lambda m: [f"gap {k + 1} / gap {k}" for k in range(1, m)]
 LEVELS = ["last gap / first gap", "edge gaps / inner gaps", "second half / first half"]
 FIXED = LEVELS + ["share of first gap", "share of last gap", "unevenness", "unevenness of inner gaps", "longest gap / shortest gap"]
@@ -32,8 +33,13 @@ def fixed(G, rng):
     m, n = G.shape; shape = [x for x in STEP(m) + FIXED if fits(x, m)] if m > 2 else ["gap 2 / gap 1", "unevenness"]; out = {}; d = G.sum(0)
     raw = E.rho(d, np.stack([E.measure(x, G) for x in shape])); Y = E.deal(G, B, rng); made = E.rho(Y.sum(-2)[:, None], np.stack([E.measure(x, Y) for x in shape], 1))
     for x, r, a in zip(shape, raw, average(made)): out["rho", "duration", x] = r, a
-    Y = E.deal(G, B, rng, False)
-    for k, (r, a) in enumerate(zip(E.rho(d, G), average(E.rho(Y.sum(-2)[:, None], Y))), 1): out["rho", "duration", f"gap {k}"] = r, a
+    Y = E.deal(G, B, rng, False); gap = E.rho(Y.sum(-2)[:, None], Y)
+    for k, (r, a) in enumerate(zip(E.rho(d, G), average(gap)), 1): out["rho", "duration", f"gap {k}"] = r, a
+    if KEEP is not None:
+        names = shape + [f"gap {k}" for k in range(1, m + 1)]; free = E.rho(E.shuffled(d[None], B, rng), np.concatenate([np.stack([E.measure(x, G) for x in shape]), G]))
+        for i, x in enumerate(names): KEEP["dealt", "duration", x] = np.concatenate([made, gap], 1)[:, i]; KEEP["free", "duration", x] = free[:, i]
+        for i in range(m):
+            for j in range(i): KEEP["zero", f"gap {j + 1}", f"gap {i + 1}"] = E.rho(Y[:, j], Y[:, i])
     R = E.ranks(G); C = R @ R.T; s = np.sqrt(np.diag(C))
     for i in range(m):
         for j in range(i): out["rho", f"gap {j + 1}", f"gap {i + 1}"] = (C[i, j] / s[i] / s[j] if s[i] > 0 and s[j] > 0 else np.nan), 0.0
@@ -48,6 +54,7 @@ def levels(by, names, rng):
         if sum(by[m].shape[1] for m in q) < LEAST: continue
         a = 0.0 if x not in ("edge gaps / inner gaps", "second half / first half") else float(np.concatenate([part(x, mixed[m]) for m in q], -1).mean())
         out["level", x, ""] = float(np.concatenate([part(x, by[m]) for m in q]).mean()), a
+        if KEEP is not None: KEEP["zero", "level", x] = np.concatenate([part(x, mixed[m]) for m in q], -1).mean(-1)
     return out
 
 
@@ -65,6 +72,9 @@ def anylength(codas, rng, clicks=True, level=True):
         f = lambda A, k: (np.concatenate([A[m].sum(-2) for m in k], -1), np.concatenate([part(x, A[m]) for m in k], -1)); r = float(E.rho(*f(by, q)))
         if sum(two[m].shape[1] for m in q2) >= LEAST: out["rho", "duration", x] = r, r - (float(E.rho(*f(two, q2))) - float(np.nanmean(E.rho(*f(Y, q2)))))
         else: out["rho", "duration", x] = r, np.nan
+        if KEEP is not None:
+            if sum(two[m].shape[1] for m in q2) >= LEAST: KEEP["dealt", "duration", x] = E.rho(*f(Y, q2))
+            KEEP["free", "duration", x] = E.rho(E.shuffled(f(by, q)[0][None], B, rng)[:, 0], f(by, q)[1])
     if clicks and len(by) > 1:
         L = {m: np.log(G) for m, G in by.items()}; pace = np.concatenate([a.mean(0) for a in L.values()]); dev = np.concatenate([((a - a.mean(0)) * np.sqrt(m / (m - 1))).T.ravel() for m, a in L.items()])
         P = np.take_along_axis(np.broadcast_to(pace, (B, len(pace))), rng.random((B, len(pace))).argsort(-1), -1); D = np.take_along_axis(np.broadcast_to(dev, (B, len(dev))), rng.random((B, len(dev))).argsort(-1), -1); M = {}; i = j = 0
@@ -72,7 +82,8 @@ def anylength(codas, rng, clicks=True, level=True):
         for x in CLICKS:
             q = [m for m in by if fits(x, m)]
             if len(q) < 2 or sum(by[m].shape[1] for m in q) < LEAST: continue
-            c = np.concatenate([np.full(by[m].shape[1], m + 1.0) for m in q]); out["rho", "clicks", x] = float(E.rho(c, np.concatenate([part(x, by[m]) for m in q]))), float(np.nanmean(E.rho(c, np.concatenate([part(x, M[m]) for m in q], -1))))
+            c = np.concatenate([np.full(by[m].shape[1], m + 1.0) for m in q]); y = np.concatenate([part(x, by[m]) for m in q]); made = E.rho(c, np.concatenate([part(x, M[m]) for m in q], -1)); out["rho", "clicks", x] = float(E.rho(c, y)), float(np.nanmean(made))
+            if KEEP is not None: KEEP["dealt", "clicks", x] = made; KEEP["free", "clicks", x] = E.rho(E.shuffled(c[None], B, rng)[:, 0], y)
     return out
 
 
@@ -108,6 +119,7 @@ def pairs(codas, todo, rng):
             for i in o: n = len(P[i]); Y[:, i] = SPREAD[b](D[:, j:j + n] + P[i].mean()); j += n
             z = float(np.nanmean(E.rho(x, Y)))
         out["rho", a, b] = float(E.rho(x, y)), z
+        if KEEP is not None: KEEP["zero", a, b] = E.rho(E.shuffled(x[None], B, rng)[:, 0], y)
     return out
 
 
@@ -163,7 +175,7 @@ def run(table, rows, rng, groups=True, types=True):
 
 
 if __name__ == "__main__":
-    import time; out = {}; block = {}
+    import time, warnings; warnings.simplefilter("ignore"); out = {}; block = {}
     for table in T.FILES:
         rows = T.load(table, sys.argv[1]); t0 = time.time(); clean = [c for c in rows if not c.more.get("coarse")]
         block[table] = {c.date: f"{c.more.get('loc', c.place if table == 'S782M' else '')} {c.date[:4]}" for c in rows}
