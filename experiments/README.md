@@ -51714,6 +51714,17 @@ ms². Inconclusive. The displaced-pair check reports
 38, 56 and 69 of 1,000 passing both gain conditions at 2, 3 and 4 ms.
 No mixes or audio required.
 
+## W04 T-28 peer-ceiling audit
+
+[Plan](w04-peer-ceiling/plan.md) · [Result](../discoveries/fourth-click-peer-ceiling.md) · [Scorer](w04-peer-ceiling/score.py) · [Independent check](w04-peer-ceiling/check.py). Rebuild T-28 from the pinned S28V workbook, then score the full eligible peer list and the six-click continuation contrast.
+
+```sh
+python3 -I experiments/w04-peer-ceiling/score.py "$D/S28V/rsos211737_si_002.xlsx" "$D/S01/DominicaCodas.csv"
+python3 -I experiments/w04-peer-ceiling/check.py "$D/S28V/rsos211737_si_002.xlsx"
+```
+
+Expect the published T-28 counts, matched **7/19 vs 0.3333**, full-list **7/19 vs 0.8409**, and among openings with at least six clicks **8/14** sharp against **11/40** mild. The 2019–2020 survey subset is underpowered.
+
 ## W04 disjoint mild peers
 
 [Plan](w04-disjoint-peers-plan.md) · [Result](../discoveries/fourth-click-new-encounters.md#does-reusing-mild-peers-account-for-the-excess) · [Scorer](w04_disjoint_peers.py).
