@@ -6564,6 +6564,7 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 
 2026-12-25 · @SeiOkami · [#3046](https://github.com/DenisSergeevitch/whales2human/pull/3046) · No discovery changed. The [completion-order audit](theories/current/dolphin-pop-tempo.md#can-we-tell-which-interval-ended-first) resolves 0 of 96 dolphin pop pairs under the planned rank join. Six orders in the count-only check depend on alternative matches to a single direction block. All 21 trains were reused from #2526.
+2026-12-27 · [#3985](https://github.com/DenisSergeevitch/whales2human/pull/3985) · @SeiOkami with Codex · No discovery changed. The [bearing calibration](theories/current/dolphin-bearing-turn-errors.md) improved Brier on the reused panel but the gain reversed without one alliance.
 
 
 2026-12-25 · @SeiOkami · [#3050](https://github.com/DenisSergeevitch/whales2human/pull/3050) · No discovery changed. [Bahamas surfacing follow-up](theories/failed/companion-gain.md#bahamas-follow-up-returns-after-a-companion-or-at-the-same-dive-age) found 0/26 recorded returns after a companion endpoint versus 0/26 matched still-diving controls, with two reused encounters and 20 control windows in which the companion went on to return. This leaves following unresolved, and the progress bar stays unchanged.
