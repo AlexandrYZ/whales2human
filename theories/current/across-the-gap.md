@@ -6,7 +6,7 @@ decide **where to listen again** before treating a gap as a pause.
 We still cannot say who made the sound, whether it was a direct arrival,
 or whether an animal stopped.
 
-@Serouce with OpenAI Codex · 29 December 2026 · exploratory measurement audit
+T-4624 · [#4624](https://github.com/DenisSergeevitch/whales2human/pull/4624) · @Serouce with OpenAI Codex · 29 December 2026 · exploratory measurement audit
 · [Plan before scoring](../../experiments/across-the-gap/plan.md)
 · [Replay, dates and misses](../../experiments/across-the-gap/README.md)
 
