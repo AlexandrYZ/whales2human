@@ -123,6 +123,7 @@ def verify_tables(tracks, exp, results, certificates, root, size):
             assert set(records) == set(paths)
             n = 0
             wrong = []
+            covered = {}
             hits = 0
             for name, indices in paths.items():
                 x, slots = records[name]
@@ -130,8 +131,15 @@ def verify_tables(tracks, exp, results, certificates, root, size):
                 assert all(0 <= i < len(x) for i in indices)
                 n += len(indices)
                 keep = [x[t] for t in sorted(indices)]
-                hits += sum(pack(keep, a, b, length) is not None for a, b in slots)
+                covered[name] = sum(pack(keep, a, b, length) is not None for a, b in slots)
+                hits += covered[name]
                 wrong.append(witnesses(keep, slots, length))
+            if size == 55 and label == "cautious" and int(k) == 35:
+                days = json.loads((root / "date-loss.json").read_text())
+                assert {r["day"] for r in days} == {name[:-1] for name in records}
+                for r in days:
+                    left = sum(h for tag, h in covered.items() if tag[:-1] != r["day"])
+                    assert left == r["remaining"] >= 28 and r["possible"] == size - left
             assert hits == v["blocked"] and int(k) <= hits
             assert n == v["verify"] == variant["prices"][int(k)]
             reach = merge(wrong)

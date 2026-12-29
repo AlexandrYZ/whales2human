@@ -5,7 +5,7 @@ T-5012 · [#5012](https://github.com/DenisSergeevitch/whales2human/pull/5012) ·
 
 **Only 17 of 55 eligible final climbs could have been warned of in time by a 30-second gap in the other tag's click list.** That gives the forecaster the answers, lets it skip any number of alarms and even lets it change the clocks within limits for each climb. With the original fixed rule, four of fourteen warnings preceded a short rise. None anticipated a final climb in the thirteen cases with an observable final climb.
 
-A gap in a list may reflect the detector. The useful next check needs **210 selected marks** on the original recordings. If independent readers confirm any 203 of them as clicks of the intended animal within one second of the listed time, at most 27 of the 55 climbs could have a warning. No one has made those audio judgements here.
+A gap in a list may reflect the detector. The useful next check needs **210 selected marks** on the original recordings. If independent readers confirm any 203 of them as clicks of the intended animal within one second of the listed time, at most 27 of the 55 climbs could have a warning. The same limit holds if confirmation is lost for any one date and all remaining marks are sound. These are separate scenarios. No one has made those audio judgements here.
 
 ## Start from the animal that moves
 
@@ -48,6 +48,14 @@ For the 55, successive targets on one timeline are at least 2,950 s apart. Each 
 ## A test small enough to review by ear
 
 A confirmed direct click at time x with uncertainty ±1 s rules out 30 s without a click for every cutoff from x + 1 inclusive to x + 29 exclusive. Six such intervals can cover all 150 seconds. We found six suitable marks in each of 35 disjoint time intervals preceding final climbs. Seven failed checks can spoil at most seven groups, leaving at least 28 climbs ruled out. Eight can break the guarantee. The [blinded protocol](../../experiments/quiet-before-ascent/review.md) generates the lists locally. The protocol withholds B’s outcomes from both readers. Common misidentification remains possible even when they agree.
+
+## If one date cannot be checked
+
+The [first list](https://github.com/astandrik/whales2human/blob/d600ffe4e09d75c068170ad20604d845a826498a/experiments/quiet-before-ascent/evidence/intervals.jsonl) placed nine of the 35 groups on 2 March. If all confirmations from that date were missing, it would exclude only 26 climbs. **[@vivogf](https://github.com/DenisSergeevitch/whales2human/pull/5012#issuecomment-8190840710) proposed moving two groups to 16 April.** We made that change before any listening. The new list shares 198 of its 210 marks with the first list.
+
+With all 55 pressure starts retained, losing the confirmations on any single date now leaves **at least 28 excluded**, allowing at most 27 warnings. The [seven date counts](../../experiments/quiet-before-ascent/evidence/date-loss.csv) use both recorders together. On 2 March the possible count falls from 29 to 27. This is a check on missing confirmations. Dropping the pressure starts of an entire date would ask a different question.
+
+The [minimum is still 210](../../experiments/quiet-before-ascent/method.md#one-missing-date). The two safeguards apply separately. Losing seven groups on one date **and** an essential mark in another group can leave only 27 excluded. These are calculated limits. The readers have not yet judged the clicks.
 
 ## Did a fixed warning help?
 

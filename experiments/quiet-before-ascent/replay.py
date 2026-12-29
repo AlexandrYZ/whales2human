@@ -123,6 +123,11 @@ def report(work):
                 ):
                     line.append(vec[i] if i < len(vec) else "")
             w.writerow(line)
+    rows = load("date-loss")
+    with (out / "date-loss.csv").open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
     return out
 
 
@@ -189,7 +194,7 @@ def execute(repo, data, work):
     assert {p.name for p in out.iterdir()} == {p.name for p in REFERENCE.iterdir()}
     for p in out.iterdir():
         assert (REFERENCE / p.name).read_bytes() == p.read_bytes(), p.name
-    print("PASS · five public tables reproduced, elapsed seconds", round(monotonic() - now, 2))
+    print("PASS · six public tables reproduced, elapsed seconds", round(monotonic() - now, 2))
 
 
 if __name__ == "__main__":

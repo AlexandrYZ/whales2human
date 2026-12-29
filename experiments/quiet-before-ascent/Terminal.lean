@@ -63,6 +63,17 @@ theorem seven (bad : List Nat) (targets : Nat)
   have h := losses bad
   omega
 
+/-- Count the loss of all confirmations on one date. The 55 targets stay fixed. -/
+theorem dateLoss (lost possible : Nat) (cap : lost ≤ 7)
+    (covered : possible + 35 ≤ 55 + lost) : 2 * possible < 55 := by omega
+
+/-- vivogf's capacity argument. Four dates together can cover at most 14 starts.
+Losing each of the other three dates must still leave 28 covered. -/
+theorem dateBudget (a b c small n checks : Nat) (total : n = a + b + c + small)
+    (capacity : small ≤ 14) (dropA : 28 + a ≤ n) (dropB : 28 + b ≤ n)
+    (dropC : 28 + c ≤ n) (disjointChecks : 6 * n ≤ checks) :
+    35 ≤ n ∧ 210 ≤ checks := by omega
+
 variable {R : Type} [Field R] [LE R] [LT R] [LawfulOrderLT R]
   [IsLinearOrder R] [OrderedRing R]
 

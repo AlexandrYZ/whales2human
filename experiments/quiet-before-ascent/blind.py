@@ -53,6 +53,16 @@ def write_form(p, ids, status=None):
         w.writerows((i, "" if status is None else status[i]) for i in order)
 
 
+def date_losses(groups, marks):
+    """Drop every confirmation on both directions of a date. Never drop its outcomes."""
+    protected = defaultdict(int)
+    for tag, (x, slots, length) in groups.items():
+        keep = sorted(x[i] for name, i, _ in marks if name == tag)
+        protected[tag[:-1]] += len(slots) - achievable(keep, slots, length)
+    total = sum(protected.values())
+    return {day: total - n for day, n in protected.items()}
+
+
 def create(root, kind, dst):
     # The key contains individual detection times. Never put it beneath a checkout.
     dst = dst.resolve()
@@ -60,7 +70,11 @@ def create(root, kind, dst):
         Path(__file__).resolve().parent
     ):
         raise ValueError("review material must stay outside the checkout")
-    _, eligible, n, summary = study(root, kind)
+    groups, eligible, n, summary = study(root, kind)
+    if kind == "terminal":
+        remaining = date_losses(groups, eligible)
+        if len(remaining) != 7 or min(remaining.values()) <= n // 2:
+            raise ValueError("terminal list does not tolerate date loss. Replay into a new folder")
     dst.mkdir(mode=0o700, exist_ok=False)
     key = {secrets.token_hex(12): list(t) for t in eligible}
     if len(key) != len(eligible):
@@ -144,6 +158,18 @@ def exercise(root, kind):
             assert v["agreed"] == len(key) - miss
             assert v["fewer_than_half"] == (miss < price)
             print("SIMULATED judgments only", miss, v)
+        if kind == "terminal":
+            for day, remaining in sorted(date_losses(groups, required).items()):
+                lost = dest / f"synthetic-{day}.csv"
+                write_form(
+                    lost,
+                    key,
+                    {i: "" if tag[:-1] == day else "yes" for i, (tag, _, _) in key.items()},
+                )
+                v = score(root, secret, f, lost)
+                assert v["labels"] == 55 and v["blocked"] == remaining >= 28
+                assert v["possible_upper"] == 55 - remaining and v["fewer_than_half"]
+                print("SIMULATED loss of all confirmations", day, v)
         try:
             score(root, secret, f, f)
             raise AssertionError("same file accepted")

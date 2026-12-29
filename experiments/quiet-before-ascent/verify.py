@@ -55,6 +55,56 @@ def total(parts):
     return cur
 
 
+def check_dates(groups, rows):
+    """Recount actual protections from the challenge diagonal. Neither direction is a date."""
+    totals = {}
+    for g in groups:
+        day = g["tag"][:-1]
+        r = totals.setdefault(day, [0, 0, 0, 0])
+        r[0] += g["n"]
+        for cover, loss in zip(g["margin"], g["challenge"], strict=True):
+            fee, exposed = cover[-1], loss[-1]
+            assert fee is None or fee >= 6
+            assert exposed in (0, 1) and (not exposed or fee == 6)
+            r[1] += fee is not None
+            r[2] += fee == 6
+            r[3] += exposed
+    assert len(totals) == len(rows) == 7
+    assert sum(v[0] for v in totals.values()) == 55
+    # Reconstruct the uncapped minimum: ties in the old combine() prefer later dates.
+    before = {}
+    needed = 35
+    for day in sorted(totals, reverse=True):
+        before[day] = min(needed, totals[day][2])
+        needed -= before[day]
+    assert needed == 0 and max(before.values()) == 9
+    assert sum(v[3] for v in totals.values()) == 35
+    for day, line in zip(sorted(totals), rows, strict=True):
+        n, available, six, selected = totals[day]
+        assert line[0] == day
+        assert list(map(int, line[1:])) == [
+            n,
+            available,
+            six,
+            before[day],
+            selected,
+            35 - selected,
+            20 + selected,
+        ]
+        assert 35 - selected >= 28
+    # Include the seventh-mark candidate in the capacity, even if we ignore its extra cost.
+    assert sum(sorted(v[1] for v in totals.values())[:4]) == 14
+    # Fewer than 35 chains cannot work.
+    for n in range(28, 35):
+        assert sum(min(v[1], n - 28) for v in totals.values()) < n
+    print(
+        "One lost date, all 55 outcomes: worst protected",
+        35 - max(before.values()),
+        "->",
+        35 - max(v[3] for v in totals.values()),
+    )
+
+
 def interval_costs(c):
     raw = (E / "intervals.jsonl").read_text().splitlines()
     records_by_stream = [json.loads(line) for line in raw]
@@ -102,6 +152,7 @@ def interval_costs(c):
         assert upper == (27 if n == 55 else 113)
         single = sorted(row[-1] for b in groups for row in b["erase"])
         if n == 55:
+            check_dates(groups, records("date-loss"))
             shape = c["chain"]
             listing = (
                 (ROOT / "Terminal.lean")

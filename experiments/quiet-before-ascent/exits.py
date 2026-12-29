@@ -11,6 +11,7 @@ from tags import days, US
 from departure import terminal
 from protect import material, select, SCHEMES
 from windows import cost, combine, cheapest
+from allocation import by_date, audit_rows
 
 
 def overlap(a, b, pts):
@@ -90,17 +91,28 @@ def run(root):
         for amt in sorted({28, 30, 35, len(choices) - 1}):
             if amt >= len(choices):
                 continue
-            found, possible, drops = select(d, choices[amt], 28)
+            selection = choices[amt]
+            if key == "cautious" and amt == 35:
+                # Post-review strengthening by vivogf. Same 55 starts and 210 marks to check.
+                prices = {
+                    tag: [cost for cost, _ in solutions] for tag, (_, _, _, solutions) in d.items()
+                }
+                selection = by_date(prices, count=amt, required=28)
+                assert selection[0] == choices[amt][0] == 210
+                rows = audit_rows(d, choices[amt][1], selection[1])
+                (root / "date-loss.json").write_text(json.dumps(rows, indent=1) + "\n")
+                print("Terminal protection by date", rows)
+            found, possible, drops = select(d, selection, 28)
             assert possible <= 55 - amt
             priv[key][str(amt)] = found
             cases[str(amt)] = dict(
-                verify=choices[amt][0],
+                verify=selection[0],
                 blocked=55 - possible,
                 possible=possible,
                 can_fail=drops - 1,
                 selected_by_tag={k: len(x) for k, x in found.items()},
             )
-            print(amt, choices[amt][0], 55 - possible, "can fail", drops - 1)
+            print(amt, selection[0], 55 - possible, "can fail", drops - 1)
         out[key] = dict(
             settings=scheme,
             triangles=tri,

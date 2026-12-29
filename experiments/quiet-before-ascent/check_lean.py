@@ -12,8 +12,8 @@ HERE = Path(__file__).resolve().parent
 # SDK harness adapted from our earlier two-parallaxes check (T-4953).
 SHA = {
     "RiseWarning": "dc82a3401967b51a451d4dfddeb5e3224e4ebc0636931d7a913d24b9e46cd076",
-    "Terminal": "a0cdcf7b388bd3f10f93a53d155fa1a4e007cd5fe9780f3f3947da4ae1d45919",
-    "CheckRise": "18bab272e5a4771f588a1dcfe25420cbf81b66c131d0798864b65d6e335fc7cf",
+    "Terminal": "9791e7d80ea72bfcfe1691cb694789b7094d300c787f4d9db42617b7163a7f01",
+    "CheckRise": "aa572cec29c0fbd48c86c27355566a300447d5b37a0e3834a854b23b011a92a4",
 }
 NAMES = tuple(
     "RiseWarning." + n
@@ -21,7 +21,18 @@ NAMES = tuple(
 )
 NAMES += tuple(
     "Terminal." + q
-    for q in ["discount", "values", "underBudget", "losses", "seven", "disjoint", "point", "chain"]
+    for q in [
+        "discount",
+        "values",
+        "underBudget",
+        "losses",
+        "seven",
+        "dateLoss",
+        "dateBudget",
+        "disjoint",
+        "point",
+        "chain",
+    ]
 )
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -119,6 +130,18 @@ def verify(path):
             and "296" in output
         ), output
         print("Wrong price 295 rejected at the expected type.")
+        bound = "35 ≤ n ∧ 210 ≤ cost :="
+        assert check.count(bound) == 1
+        (temp / "TooManyChecks.lean").write_text(check.replace(bound, bound.replace("210", "211")))
+        output = run("lean", "-j1", "TooManyChecks.lean", bad=True)
+        assert (
+            output.count("error:") == 1
+            and "error: Type mismatch" in output
+            and "210" in output
+            and "211" in output
+            and "Terminal.dateBudget" in output
+        ), output
+        print("Overstated minimum 211 rejected at the expected type.")
 
 
 if __name__ == "__main__":

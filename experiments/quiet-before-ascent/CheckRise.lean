@@ -74,11 +74,21 @@ example (x y z u v w a t : R)
     (∀ q, w-1 ≤ q → q ≤ w+1 → t-30 < q ∧ q ≤ t) :=
   Terminal.chain x y z u v w a t h0 h1 h2 h3 h4 h5 h6 h7 h8
 
+example (d h : Nat) (atMostSeven : d ≤ 7) (other : h + 35 ≤ 55 + d) :
+    2 * h < 55 := Terminal.dateLoss d h atMostSeven other
+
+example (x y z rest n cost : Nat) (size : n = x + y + z + rest)
+    (four : rest ≤ 14) (a : 28 + x ≤ n) (b : 28 + y ≤ n) (c : 28 + z ≤ n)
+    (price : 6 * n ≤ cost) : 35 ≤ n ∧ 210 ≤ cost :=
+  Terminal.dateBudget x y z rest n cost size four a b c price
+
 #print axioms Terminal.discount
 #print axioms Terminal.values
 #print axioms Terminal.underBudget
 #print axioms Terminal.losses
 #print axioms Terminal.seven
+#print axioms Terminal.dateLoss
+#print axioms Terminal.dateBudget
 #print axioms Terminal.disjoint
 #print axioms Terminal.point
 #print axioms Terminal.chain
