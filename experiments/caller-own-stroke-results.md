@@ -209,3 +209,18 @@ About 10 s. Expected output: [caller-own-stroke-review-output.txt](caller-own-st
 - **R4 Posture in doubt.** On ten S06 files the published whale frame drifts within dives ([drifting posture](../discoveries/drifting-posture.md), #2647). Nine are scored here: sw106b, sw114b, sw061b and sw090a in development, sw091a, sw100a, sw103a, sw133a and sw134a held. sw115b (held) is off by about 74° throughout (same page). sw106b, sw114b and sw119b have one wrong axis sign, which corrupts heading but not pitch ([compass repair](../discoveries/compass-repair.md), #1613). Without these 11 tags, 1,388 development points on 6 dates and 363 held points on 3 dates remain. On them the development cue helps (C1 +0.00127, C2 −0.00076; coefficient −0.0811). But the held gain is −0.00024, positive on 1 of 3 dates: NOT HELD. The free held effect is −0.035 (−0.310 to +0.240). On the remaining tags the outcome's correlation with stroke-band Aw z is +.56.
 
 Not checked: the pressure faults audited in [#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032). Depth and vertical speed are rival features here, and depth splits R3.
+
+## Post hoc, after the maintainer's review (29 December 2026)
+
+The plan lists sw133b as a held tag; the scorer dropped it for having no own coda. [`caller_own_stroke_133b.py`](caller_own_stroke_133b.py) keeps it, repeats the plan's rotation null and placebo, reads the two 12.5 Hz files both ways, and adds runs inside documented wear. Its full output is [saved](caller-own-stroke-133b-output.txt). Run A repeats the planned held score, p and placebo exactly.
+
+| Run | Held points | Gain | Dates |
+|---|---:|---:|---:|
+| A. Planned run, without sw133b | 1,042 | −0.00009 | 3/7 |
+| B. sw133b kept | 1,262 | +0.00024 | 4/7 |
+| B2. As B, 12.5 Hz files indexed at 10 Hz | 1,262 | +0.00015 | 4/7 |
+| C. As B, held points inside documented wear | 1,245 | +0.00023 | 4/7 |
+| D. As C, development inside documented wear, refit | 1,245 | +0.00025 | 4/7 |
+| E. Without sw133b, both splits inside documented wear, refit | 1,042 | −0.00010 | 3/7 |
+
+With sw133b the rotation p is .298 and the placebo −0.00202, so the plan's rule still reads not held.
