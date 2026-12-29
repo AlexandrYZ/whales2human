@@ -26,6 +26,7 @@ python3 plants.py plant CLICKS SOUND plants.csv.gz 4 7500
 python3 plants.py single CLICKS single.txt 4
 python3 score.py find CLICKS FOUND.pkl 4
 python3 score.py blind CLICKS FOUND.pkl 4
+python3 score.py worlds plants.csv.gz
 python3 score.py score FOUND.pkl plants.csv.gz cases.csv
 python3 plants.py after CLICKS cases.csv
 python3 plants.py plant CLICKS SOUND plants-near.csv.gz 4 5000 4

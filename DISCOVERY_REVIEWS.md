@@ -3,7 +3,7 @@
 2026-12-27 · [#3942](https://github.com/DenisSergeevitch/whales2human/pull/3942) · @SeiOkami with Codex · No discovery changed. [Coda form coverage](theories/current/coda-form-coverage.md) found no supported uneven form across both catalogues. The Dominica 1+1+3 timing decomposition remains descriptive. [Evidence](experiments/recheck-tempo-shape-architecture-transfer/README.md).
 
 # Discovery review history
-2026-12-29 · @solucas1 with Claude Code · [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW) · No discovery changed and the progress bar is unchanged. [T-NEW](theories/current/near-starts.md) tells two whales side by side at Blake Escarpment apart by their pulse spacing and asks if their codas start together: undetermined, 8 starts in the first second and 12 in the next two.
+2026-12-29 · @solucas1 with Claude Code · [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW) · No discovery changed and the progress bar is unchanged. [T-NEW](theories/current/near-starts.md) tells two whales side by side at Blake Escarpment apart by their pulse spacing and asks if their codas start together: undetermined, 8 cells in the first second and 12 in the next two.
 
 *Reviewed 2026-12-27 in [#3978](https://github.com/DenisSergeevitch/whales2human/pull/3978) by @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. [Interior-click compactness after the longer gap](theories/current/interior-click-compactness.md) had 11 of 30 required acoustic pairs. A post hoc annotation audit gave 28 greedy pairs and a maximum of 32 before sound screens. One channel missed null calibration tolerance and the broader model lost to the baseline. The S04 comparison remains unmeasured.*
 
