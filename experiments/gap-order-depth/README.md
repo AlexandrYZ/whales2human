@@ -4,15 +4,17 @@
 
 Start with the primary commands below. Each follow-up reuses the same inputs unless it names extra files. The original prediction and exclusions remain fixed.
 
-| Question | Results | Commands |
-| --- | --- | --- |
-| Did the step help on two later dates? | [205 scored of 227](transfer.md) | [Later dates](#later-dates) |
-| Could the 22 missing depths reverse those comparisons? | [Possible completions](missing.md) | [Missing outcomes](#missing-outcomes) |
-| Do repeated wearers or clock shifts matter? | [Review](../../theories/failed/gap-order-depth.md#which-clock-moved) | [Review checks](#review-checks) |
-| Could a larger change carry a stronger cue? | [Monotone bound](shape.md) | [Nonlinear bound](#nonlinear-bound) |
-| Does the most promising fit work on other pressure pairs? | [231 more forecasts](camera.md) | [Three camera pairs](#three-camera-pairs) |
-| Could the test miss a known signal? | [Constructed cases](sensitivity.md) | [Conditional sensitivity](#conditional-sensitivity) |
-| Does requiring regular clicks affect the comparison? | [Selection reversal](../../theories/failed/gap-order-depth.md#does-selection-change-the-apparent-direction) | [Selection](#selection) |
+All follow-ups below came after the primary result. Each uses previously studied dates.
+
+| When defined | Question | Results | Commands |
+| --- | --- | --- | --- |
+| Planned before transfer | Did the step help on two later dates? | [205 scored of 227](transfer.md) | [Later dates](#later-dates) |
+| After transfer | Could the 22 missing depths reverse those comparisons? | [Possible completions](missing.md) | [Missing outcomes](#missing-outcomes) |
+| After review | Do repeated wearers or clock shifts matter? | [Review](../../theories/failed/gap-order-depth.md#which-clock-moved) | [Review checks](#review-checks) |
+| After the window check | Could a larger change carry a stronger cue? | [Monotone bound](shape.md) | [Nonlinear bound](#nonlinear-bound) |
+| Planned before applying the curve | Does the most promising fit work on other pressure pairs? | [231 more forecasts](camera.md) | [Three camera pairs](#three-camera-pairs) |
+| After the failed forecast | Could the test miss a known signal? | [Constructed cases](sensitivity.md) | [Conditional sensitivity](#conditional-sensitivity) |
+| After review | Does requiring regular clicks affect the comparison? | [Selection reversal](../../theories/failed/gap-order-depth.md#does-selection-change-the-apparent-direction) | [Selection](#selection) |
 
 ## Primary forecast
 
@@ -97,7 +99,7 @@ For each signal and size the first vector counts cumulative passes through both 
 OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/missing.py "$D/clall.txt" "$D/S06"
 ```
 
-The two readers must agree on every issued key, forecast and available outcome. Expect RMS bounds within 0.0001 m of 2.74126 and 2.97682 m. The second of three speed thresholds is 2.79414 and 2.13875 m/s at second 40 and 1.72240 and 2.13875 allowing the final 1.5 s. Expect a fixed rotation margin of −0.27102917 m² for the +2 s Azores alignment. Margins compare the adjusted forecast to history, continuation, reversal and rotation in that order.
+The two readers must agree on every issued key, forecast and available outcome. Expect RMS bounds within 0.0001 m of 2.74126 and 2.97682 m. The second of three speed thresholds is 2.79414 and 2.13875 m/s at second 40 and 1.72240 and 2.13875 allowing the final 1.5 s. Expect a fixed rotation margin of −0.27102917 m² for the +2 s Azores alignment, reproduced on the 46 rows with differing signs alone. Margins compare the adjusted forecast to history, continuation, reversal and rotation in that order.
 
 ## Selection
 
@@ -107,4 +109,4 @@ The two readers must agree on every issued key, forecast and available outcome. 
 OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/coverage.py "$D/clall.txt" "$D/S06"
 ```
 
-Expect 1,124 directed slots with both tags regular through 20 seconds, 764 through 30 seconds and 714 after screening. The recount uses separate pressure readers and mark bins, then checks the exact keys against the primary implementation. The last part reports the [selection check](../../theories/failed/gap-order-depth.md#does-selection-change-the-apparent-direction). With only the first two bins required and screened, expect 1,064 cases and a signed continuation error of −0.0640 m overall, −0.5056 m where B fails the next bin. Each subset prints ten counts (first then second tag as B by date), five date means, overall mean, four group omissions, product of means, covariance, average of medians and limits after single block deletions.
+Expect 1,124 directed slots with both tags regular through 20 seconds, 764 through 30 seconds and 714 after screening. The recount uses separate pressure readers and mark bins, then checks the exact keys against the primary implementation. The last part reports the [selection check](../../theories/failed/gap-order-depth.md#does-selection-change-the-apparent-direction). With only the first two bins required and screened, expect 1,064 cases and a signed continuation error of −0.0640 m overall, −0.5056 m where B fails the next bin. At the original start each subset prints ten counts (first then second tag as B by date), five date means, overall mean, four group omissions, product of means, covariance, average of medians and limits after single block deletions. The last 40 lines of individual scores give the origin, three counts (original, early, B failed) and four signed means (original, early, B failed, B regular). Expect 28,091, 42,875 and 8,285 overlapping rows and only three original-positive to early-negative reversals.

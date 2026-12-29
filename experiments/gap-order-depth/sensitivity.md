@@ -4,6 +4,8 @@
 
 29 December 2026 · @H1D with OpenAI Codex · [T-4599](https://github.com/DenisSergeevitch/whales2human/pull/4599) · [Plan before running](https://github.com/H1D/whales2human/blob/a4c059c24b681a4806bc87c2f2e7e63b505c40cb/experiments/gap-order-depth/sensitivity-plan.md) · [Reproduce](README.md#conditional-sensitivity)
 
+[Wearer check](../../theories/failed/gap-order-depth.md#could-repeated-whales-affect-the-score). Wearer codes 5759 and 5151 link groups 1, 3 and 4 across folds. The 16 reflections treat the four date groups as separate switches. They cannot represent 16 equally likely outcomes for independent animals.
+
 ## What can hide the signal?
 
 * **History absorbs a little.** Add a metre times the observed sign to every outcome, without capping for this algebra check. Refit the regression on the other groups. The signed mean remaining in its errors is 94.37% of the addition on the original grid, 93.04% and 94.98% at the two clock shifts and 91.99% with the stricter copy screen. The calculation uses linearity in the training targets and agrees with direct refits. It says nothing about movement already absorbed in the ten seconds **before** the forecast.

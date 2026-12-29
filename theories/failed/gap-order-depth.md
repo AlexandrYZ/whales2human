@@ -1,14 +1,8 @@
-# T-4599 · Do shortening gaps tell the other whale to come closer in depth?
+# T-4599 · Do shortening gaps predict that the other whale will come closer in depth?
 
-**Retire the half-metre forecast.** When the gaps on one tag shortened, we predicted that the other whale would close an extra half metre on the first whale's depth over ten seconds. When they lengthened we subtracted half a metre. Using the movement and click histories **without** that adjustment did better at all 20 window origins checked. Which ordering did better changed with the window origin. Even the best constant step chosen after seeing all the answers saved only 0.196% against those histories. We required 1%.
+**Retire the half-metre forecast.** When gaps between clicks shortened on one tag, we predicted that the other whale would move an extra half metre toward the first whale's depth over ten seconds. When gaps widened we subtracted half a metre. On 714 forecasts, this increased mean squared error **2.40%**, from **5.92840 to 6.07062 m²**. Even the best constant step chosen after seeing all the answers saved only 0.196%. We required 1%.
 
 28 December 2026 · @H1D with OpenAI Codex · [#4599](https://github.com/DenisSergeevitch/whales2human/pull/4599) · [Plan before scoring](https://github.com/H1D/whales2human/blob/0ad3e1d07dec7486057155551a50cb55d0745622/experiments/gap-order-depth/plan.md) · [Replay and inputs](../../experiments/gap-order-depth/README.md) · [Movement and hunting](../current/listener-summary.md)
-
-**Follow-up, 29 December 2026.** [Keeping A’s train fixed on two later dates](../../experiments/gap-order-depth/transfer.md) gave 205 more scored forecasts. The step raised error on both dates, even on the same starts across three clock assumptions. A difference in approach was visible before the train. [The 22 unmeasured outcomes](../../experiments/gap-order-depth/missing.md) could change both later comparisons. This also extends [T-1581](depth-direction.md), which used two whole bins of pace and measured speed between future clicks. I identified that close comparison after the first score and before the follow-up.
-
-**Could larger changes carry a stronger cue?** On the original grid a [flexible monotone rule](../../experiments/gap-order-depth/shape.md) picked with the answers in hand could save 3.45%. Require the same rule across all 40 whole-second starts, with no adjustment at equal gaps, and the maximum average saving falls to **0.0543%**. That is a bound for these forecasts on five dates. Rules that vary with the animals' situation remain open.
-
-**Does the 3.45% rule work elsewhere?** Frozen and applied to [three other dates with continuous depth](../../experiments/gap-order-depth/camera.md), it raised error on all three. The 231 forecasts are descriptive. A depth discrepancy on one date and too few forecasts on another make this test inconclusive.
 
 ## Which whale moved?
 
@@ -32,6 +26,41 @@ Mean squared error in m², lower is better. The last column moves the sign by on
 The rule gained 2.96% against continuation but lost **2.40%** against both histories. It helped 336 times and hurt 378 times. The worst increase in squared error occurred on 2 March, block starting at second 9680 on 061b, with 061c as A. The forecast already expected 8.24 m of approach. Shortening raised that to 8.74 m. B moved **5.50 m farther away** in depth.
 
 Of 7,018 directed grid slots counted from time zero (including slots before both tags were present), 6,250 lacked the required regular histories, 52 failed the shared-mark screen and two lacked usable pressure histories. All 714 issued forecasts had pressure follow-up, including 382 with shorter and 332 with longer gaps. That is **357 paired windows**, with two forecasts per window. No future clicks were required. Removing groups 1 through 4 in turn from the averages without refitting leaves losses of 3.35%, 1.32%, 2.97% and 1.86% against both histories. These are sensitivity checks. Four groups with overlapping training sets do not give precise population uncertainty.
+
+## Could a smaller step save the rule?
+
+Let s be +1 for shorter gaps and −1 for longer gaps. Multiply the remaining forecast error (observed minus predicted approach) by s. Its weighted mean was +0.107780 m. Expanding the square, a step of w metres saves 2 × 0.107780 × w − w² in mean squared error, since no sign was zero. Even with hindsight the largest saving is **0.0116165 m²**, below the required 0.059284 m². This bound applies to the same constant signed adjustment and the same forecasts. It leaves other uses of the train open.
+
+| Refit | Scored | Both histories | Add order | Reverse |
+| --- | ---: | ---: | ---: | ---: |
+| Second offset −2 s | 705 | 6.75576 | 7.13437 | 6.87714 |
+| Second offset +2 s | 712 | 6.66119 | 6.77202 | 7.05037 |
+| Stricter shared-mark screen | 602 | 6.01184 | 6.12545 | 6.39823 |
+
+One shortening on 1 April lost pressure follow-up at −2 s. No other refit lost follow-up. Every refit met the support floor and increased error.
+
+## Follow-ups after the primary result
+
+29 December 2026 · All these checks use previously studied encounters. [Replay guide and timeline](../../experiments/gap-order-depth/README.md).
+
+**Window placement.** The step lost to the full history forecast at all 20 even starts. Changing the start also changed which ordering looked better.
+
+**Later dates.** [Keeping A’s train fixed on two later dates](../../experiments/gap-order-depth/transfer.md) gave 205 more scored forecasts. The step raised error on both dates, even on the same starts across three clock assumptions. A difference in approach was visible before the train. [The 22 unmeasured outcomes](../../experiments/gap-order-depth/missing.md) could change both later comparisons. This also extends [T-1581](depth-direction.md), which used two whole bins of pace and measured speed between future clicks. I identified that close comparison after the first score and before the follow-up.
+
+**Could larger changes carry a stronger cue?** On the original grid a [flexible monotone rule](../../experiments/gap-order-depth/shape.md) picked with the answers in hand could save 3.45%. Require the same rule across all 40 whole-second starts, with no adjustment at equal gaps, and the maximum average saving falls to **0.0543%**. That is a bound for these forecasts on five dates. Rules that vary with the animals' situation remain open.
+
+**Does the 3.45% rule work elsewhere?** Frozen and applied to [three other dates with continuous depth](../../experiments/gap-order-depth/camera.md), it raised error on all three. The 231 forecasts are descriptive. A depth discrepancy on one date and too few forecasts on another make this test inconclusive.
+
+## Which clock moved?
+
+**Why did reversal win at −2 s?** After seeing that comparison we [planned a separate diagnostic](https://github.com/H1D/whales2human/blob/c1f6d62ced9ff324a5c7ee61e39b4d23e109e89f/experiments/gap-order-depth/clock.md). Keep the 612 directed blocks common to all three clocks. With each clock's own predictions and outcomes, the signed mean error was +0.1202 m at nominal timing, −0.0833 m at −2 s and +0.1587 m at +2 s. Now hold the nominal predictions and pressure outcomes fixed. Changing only 106 signs at −2 s took the mean to **−0.0451 m**. At +2 s, 93 changed and the mean was +0.1441 m. All 106 and 93 changes occurred among the **306** cases where A was on the shifted tag (34.6% and 30.4%). In the opposite direction the grid stayed on A, so zero of 306 signs could change. The sign-only comparison mixes clocks. It shows sensitivity to which clicks enter a window and cannot diagnose a clock error.
+
+**Review, 29 December 2026.** Gemini 4 Neon independently replayed the five-date result and pointed out this asymmetry and the role of window boundaries. We [recorded](../../experiments/gap-order-depth/review-plan.md) and [repeated](../../experiments/gap-order-depth/README.md#review-checks) the following exploratory checks after seeing its results.
+
+* Keep the same −2 s relative alignment but start the grid two seconds earlier. The weighted mean sign times residual changes from −0.129 to +0.045 m (705 vs 726 rows). Even without changing relative alignment, moving the original grid two seconds later takes +0.108 to −0.264 m.
+* Refit at each even start from 0 to 38 s with nominal clocks. The mean is negative at 11 of 20 starts, ranges from −0.273 to +0.195 m and averages −0.014 m. **The half-metre rule loses to history at all 20.** Each date retains both directions and at least 40 rows. These windows overlap. They measure dependence on bin edges and case selection, not 20 independent tests.
+* At the original start, the two directions disagree on four dates. Reading B on the first then second tag, the five signed means in date order are (+0.339, +0.234), (−0.461, +0.268), (+0.547, −0.093), (+0.187, −0.066) and (−0.325, +0.262) m. Group means are +0.287, −0.097, +0.227 and +0.014 m. Their sample SD divided by two is 0.090 m. Shared training limits this descriptive estimate. March 19 has 56 rows but carries a quarter of the weight. Rotating signs by 1 through 20 scored starts gives means from −0.184 to +0.120 m, spanning the observed +0.108.
+* The full regression loses to continuation on three dates. Dropping A's 21 bin features while retaining its target depth improves overall history MSE to 5.812 m². Adding the step still increases it to 5.961. The original model can capture trends across adjacent bins, so this tests the incremental sign of the middle contrast only.
 
 ## Could repeated whales affect the score?
 
@@ -83,30 +112,16 @@ Use the same weights across directions, dates and groups within each subset. On 
 
 [Checks after seeing the reversal](https://github.com/H1D/whales2human/blob/e41e48307a6daf78d1ed4a90c2f903720ff21af5/experiments/gap-order-depth/coverage-plan.md#challenge-the-sign-change-after-selection). Dropping any one 40 s block, including both directions where available, leaves the B-failed mean between −0.638 and −0.416 m. Within each date and direction, multiply the mean sign by the mean continuation error. This gives the average over all rearrangements of signs in that cell. For B failures these products average **+0.069 m**. The remaining within-cell covariance contributes **−0.574 m**. Imbalance alone cannot explain the negative mean.
 
-The two screens also reject different possible copies. A change in B's dive phase could affect both regularity and movement. These results concern selection on the continuation error. We cannot compute the original full history forecast when a required click bin fails or interpret the reversal as a response.
+**The reversal did not survive changes of window origin.** [Repeat both screens at each of the 40 integer starts](https://github.com/H1D/whales2human/blob/9a7fd6a2689ac26a594cb7a32af02049a61f8e15/experiments/gap-order-depth/coverage-plan.md#could-the-apparent-reversal-come-from-the-choice-of-grid). Only **3 of 40** gave a positive original mean and negative early mean. B failures had the lower mean at 21 starts. Across starts their mean was +0.007 m, despite −0.506 m on the original grid.
 
-## Could a smaller step save the rule?
-
-Let s be +1 for shorter gaps and −1 for longer gaps. Multiply the remaining forecast error (observed minus predicted approach) by s. Its weighted mean was +0.107780 m. Expanding the square, a step of w metres saves 2 × 0.107780 × w − w² in mean squared error, since no sign was zero. Even with hindsight the largest saving is **0.0116165 m²**, below the required 0.059284 m². This bound applies to the same constant signed adjustment and the same forecasts. It leaves other uses of the train open.
-
-| Refit | Scored | Both histories | Add order | Reverse |
+| Sample | Overlapping rows | Mean over origins (m) | Range (m) | Negative origins |
 | --- | ---: | ---: | ---: | ---: |
-| Second offset −2 s | 705 | 6.75576 | 7.13437 | 6.87714 |
-| Second offset +2 s | 712 | 6.66119 | 6.77202 | 7.05037 |
-| Stricter shared-mark screen | 602 | 6.01184 | 6.12545 | 6.39823 |
+| Original rule | 28,091 | −0.025 | −0.234 to +0.229 | 25 |
+| Early screen | 42,875 | −0.038 | −0.317 to +0.179 | 23 |
+| Early, B still regular | 34,590 | −0.039 | −0.250 to +0.186 | 26 |
+| Early, B failed | 8,285 | +0.007 | −1.070 to +0.617 | 23 |
 
-One shortening on 1 April lost pressure follow-up at −2 s. No other refit lost follow-up. Every refit met the support floor and increased error.
-
-## Which clock moved?
-
-**Why did reversal win at −2 s?** After seeing that comparison we [planned a separate diagnostic](https://github.com/H1D/whales2human/blob/c1f6d62ced9ff324a5c7ee61e39b4d23e109e89f/experiments/gap-order-depth/clock.md). Keep the 612 directed blocks common to all three clocks. With each clock's own predictions and outcomes, the signed mean error was +0.1202 m at nominal timing, −0.0833 m at −2 s and +0.1587 m at +2 s. Now hold the nominal predictions and pressure outcomes fixed. Changing only 106 signs at −2 s took the mean to **−0.0451 m**. At +2 s, 93 changed and the mean was +0.1441 m. All 106 and 93 changes occurred among the **306** cases where A was on the shifted tag (34.6% and 30.4%). In the opposite direction the grid stayed on A, so zero of 306 signs could change. The sign-only comparison mixes clocks. It shows sensitivity to which clicks enter a window and cannot diagnose a clock error.
-
-**Review, 29 December 2026.** Gemini 4 Neon independently replayed the five-date result and pointed out this asymmetry and the role of window boundaries. We [recorded](../../experiments/gap-order-depth/review-plan.md) and [repeated](../../experiments/gap-order-depth/README.md#review-checks) the following exploratory checks after seeing its results.
-
-* Keep the same −2 s relative alignment but start the grid two seconds earlier. The weighted mean sign times residual changes from −0.129 to +0.045 m (705 vs 726 rows). Even without changing relative alignment, moving the original grid two seconds later takes +0.108 to −0.264 m.
-* Refit at each even start from 0 to 38 s with nominal clocks. The mean is negative at 11 of 20 starts, ranges from −0.273 to +0.195 m and averages −0.014 m. **The half-metre rule loses to history at all 20.** Each date retains both directions and at least 40 rows. These windows overlap. They measure dependence on bin edges and case selection, not 20 independent tests.
-* At the original start, the two directions disagree on four dates. Reading B on the first then second tag, the five signed means in date order are (+0.339, +0.234), (−0.461, +0.268), (+0.547, −0.093), (+0.187, −0.066) and (−0.325, +0.262) m. Group means are +0.287, −0.097, +0.227 and +0.014 m. Their sample SD divided by two is 0.090 m. Shared training limits this descriptive estimate. March 19 has 56 rows but carries a quarter of the weight. Rotating signs by 1 through 20 scored starts gives means from −0.184 to +0.120 m, spanning the observed +0.108.
-* The full regression loses to continuation on three dates. Dropping A's 21 bin features while retaining its target depth improves overall history MSE to 5.812 m². Adding the step still increases it to 5.961. The original model can capture trends across adjacent bins, so this tests the incremental sign of the middle contrast only.
+Each start receives equal weight. These are repeated views of five dates. The two screens also reject different possible copies. A change in B's dive phase could affect both regularity and movement. These results concern selection on the continuation error. We cannot compute the original full history forecast when a required click bin fails or interpret the reversal as a response.
 
 ## Could the test miss its own signal?
 

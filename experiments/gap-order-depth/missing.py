@@ -190,6 +190,24 @@ def bounds(rows, data, name, shift):
         margins(np.minimum(cap, 0)),
     )
 
+    if name == "sw21_215" and shift == 2:
+        # Equal signs cancel row by row, including both unmeasured outcomes.
+        different = s != rotated
+        assert (
+            different.sum() == 46
+            and missing.sum() == 2
+            and not any(different & missing)
+        )
+        r = residual[different]
+        difference = w[different] @ (
+            (r - rotated[different] / 2) ** 2 - (r - s[different] / 2) ** 2
+        )
+        np.testing.assert_allclose(
+            difference, margins(np.zeros_like(cap))[3], rtol=0, atol=1e-10
+        )
+        print(
+            "unequal signs, rotation margin on those rows", different.sum(), difference
+        )
     if shift:
         return clocks(cap, margins, s[missing], rotated[missing], wm)
 

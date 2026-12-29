@@ -69,32 +69,39 @@ def compare(rows, original):
             )
 
 
-def main(path, folder):
-    data, tags = score.read(Path(path)), score.records(folder)
-    primary = {
-        (d, j, t): (s, y - h)
-        for d, j, t, _, h, s, y in score.cases(data, tags, verbose=False)
-    }
-    rows = {}
-    marks = check.read_marks(path, check.PAIRS)
-    bins = check.read_blocks(marks, check.PAIRS, 0)
-    with (check.ROOT / "behaviour-labels/deployments.csv").open() as f:
-        wear = {
-            r["tag"]: (int(r["on_whale_s"]), int(r["off_whale_s"]))
-            for r in csv.DictReader(f)
-        }
-    with (check.ROOT / "pressure-faults/faults.csv").open() as f:
-        faults = list(csv.DictReader(f))
-    final, total = set(), Counter()
+def grid(rows, original):
+    def average(values):
+        day, side, _ = map(np.array, zip(*values))
+        assert np.bincount(2 * day + side, minlength=10).min() > 0
+        sign, error = map(np.array, zip(*values.values()))
+        return check.weights_for(day, side) @ (sign * error)
+
+    early = {k: v[-2:] for k, v in rows.items()}
+    failed, regular = [
+        {k: early[k] for k, v in rows.items() if v[1] == state}
+        for state in (False, True)
+    ]
+    return [
+        len(original),
+        len(early),
+        len(failed),
+        *map(average, (original, early, failed, regular)),
+    ]
+
+
+def collect(marks, pressure, phase):
+    bins = check.read_blocks(marks, check.PAIRS, phase)
+    rows, original, total = {}, {}, Counter()
     for day, (a, b, offset) in enumerate(check.PAIRS):
-        readers = [check.pressure(tag, folder, wear, faults) for tag in (a, b)]
+        readers = [pressure[a], pressure[b]]
         end = min(
             max(t for t, _ in marks[a]), max(t for t, _ in marks[b]) + offset * 10**7
         )
         count = Counter()
-        for block in range(end // (40 * check.NS) + 1):
+        for block in range((end - phase * check.NS) // (40 * check.NS) + 1):
             count["slots"] += 2
-            starts = [4000 * block, 4000 * block - offset]
+            start = phase + 40 * block
+            starts = [100 * start, 100 * start - offset]
             if any(r(t, 2000) is None for r, t in zip(readers, starts)):
                 continue
             count["pressure"] += 2
@@ -119,39 +126,76 @@ def main(path, folder):
                 short = check.copied(caller[:2], listener[:2])
                 count["early veto"] += int(short)
                 count["B loss after screen"] += int(not short and not lb)
-                if not short:
-                    z = [r(t, 3000) for r, t in zip(readers, starts)]
-                    later = readers[j](starts[j] + 3000, 1000)
-                    if None in z:
-                        count["lost history"] += 1
-                    elif later is None:
-                        count["lost follow-up"] += 1
-                    else:
-                        target = z[1 - j][-1]
-                        projected = 2 * z[j][-1] - z[j][-3]
-                        s = np.sign(check.measurements(caller[:2], z[1 - j][::2])[13])
-                        rows[day, j, block * 40] = (
-                            ca,
-                            lb,
-                            s,
-                            abs(target - projected) - abs(target - later[-1]),
-                        )
-                if not (ca and lb):
+                if short and not (ca and lb):
                     continue
-                if any(r(t, 3000) is None for r, t in zip(readers, starts)):
-                    count["late pressure failure"] += 1
-                elif check.copied(caller, listener):
-                    count["late veto"] += 1
-                else:
+                z = [r(t, 3000) for r, t in zip(readers, starts)]
+                if None in z:
+                    count["lost history"] += int(not short)
+                    continue
+                keep = ca and lb and not check.copied(caller, listener)
+                count["late veto"] += int(ca and lb and not keep)
+                later = readers[j](starts[j] + 3000, 1000)
+                if later is None:
+                    count["lost follow-up"] += int(not short)
+                    continue
+                target = z[1 - j][-1]
+                projected = 2 * z[j][-1] - z[j][-3]
+                sign = np.sign(check.measurements(caller[:2], z[1 - j][::2])[13])
+                error = abs(target - projected) - abs(target - later[-1])
+                if not short:
+                    rows[day, j, start] = ca, lb, sign, error
+                if keep:
                     count["kept despite early veto"] += int(short)
                     count["kept"] += 1
-                    final.add((day, j, block * 40))
-        print(a, dict(count))
+                    original[day, j, start] = sign, error
+        if not phase:
+            print(a, dict(count))
         total.update(count)
-    print("total", dict(total))
-    assert final == primary.keys() and len(final) == 714
-    assert total["slots"] == 7018
-    compare(rows, primary)
+    return rows, original, total
+
+
+def main(path, folder):
+    data, tags = score.read(Path(path)), score.records(folder)
+    primary = {
+        (d, j, t): (s, y - h)
+        for d, j, t, _, h, s, y in score.cases(data, tags, verbose=False)
+    }
+    marks = check.read_marks(path, check.PAIRS)
+    with (check.ROOT / "behaviour-labels/deployments.csv").open() as f:
+        wear = {
+            r["tag"]: (int(r["on_whale_s"]), int(r["off_whale_s"]))
+            for r in csv.DictReader(f)
+        }
+    with (check.ROOT / "pressure-faults/faults.csv").open() as f:
+        faults = list(csv.DictReader(f))
+    pressure = {tag: check.pressure(tag, folder, wear, faults) for tag in marks}
+    results = []
+    for phase in range(40):
+        rows, original, total = collect(marks, pressure, phase)
+        if not phase:
+            print("total", dict(total))
+            assert original.keys() == primary.keys() and len(primary) == 714
+            assert total["slots"] == 7018
+            for key, v in primary.items():
+                np.testing.assert_allclose(original[key], v, atol=1e-10, rtol=0)
+            compare(rows, primary)
+        results.append(grid(rows, original))
+        print("origin", phase, *results[-1])
+    out = np.array(results)
+    orig, early, failed, regular = out[:, 3:].T
+    print("counts", out[:, :3].sum(0))
+    print(
+        "mean, min, max, negative",
+        out[:, 3:].mean(0),
+        out[:, 3:].min(0),
+        out[:, 3:].max(0),
+        (out[:, 3:] < 0).sum(0),
+    )
+    print(
+        "reversal, lower when B failed",
+        ((orig > 0) & (early < 0)).sum(),
+        (failed < regular).sum(),
+    )
 
 
 if __name__ == "__main__":

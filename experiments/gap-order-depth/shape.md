@@ -6,6 +6,8 @@
 
 We then [tested the original-grid fit on three other pressure pairs](camera.md). It lost on all three, with insufficient support for a firm conclusion.
 
+[Wearer check](../../theories/failed/gap-order-depth.md#could-repeated-whales-affect-the-score). Wearer codes 5759 and 5151 link groups 1, 3 and 4 across folds. The bound applies to those original date-based forecasts.
+
 ## The objection to half a metre
 
 Perhaps a slight shortening does nothing, while a large change signals a depth worth visiting. Divide A's median gap in the first half of the cue by the median in the second half, skipping the central gap if needed. A ratio above one means shortening. Keep the existing forecast for how far B will approach A's fixed depth. Allow **any** correction in metres that never decreases as this ratio increases and is zero at one. The rule can wait for a threshold, jump, level off and have different shapes on either side. It cannot change with the tag, date or start time.
