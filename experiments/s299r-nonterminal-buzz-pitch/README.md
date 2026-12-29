@@ -28,3 +28,15 @@ python -I experiments/s299r-nonterminal-buzz-pitch/check.py INPUT.csv
 ```
 
 Expect 7, 44 and 0 retained cases and `Independent PASS`. The checker reconstructs neighbors by position and computes matched differences before weighting each case by tag, day and block. It agrees on all three matching graphs, support counts and aggregate estimates. No thresholds changed after scoring.
+
+## Post hoc sensitivity to tiny overlaps
+
+[@DenisSergeevitch's review](https://github.com/DenisSergeevitch/whales2human/pull/4693#pullrequestreview-6543525466) suggested allowing gaps as low as −0.00000001 s to admit tiny overlaps consistent with rounding. Apply this lower edge to both train boundaries in the resumed-search comparison. Use the frozen upper edge, remaining screens, matching rules and weights.
+
+The tolerance matched **20 of 257** eligible buzzes and retained **19** across **two blocks**. The residual was **−0.0814 rad**, with block estimates of −0.0573 and −0.1055 rad. The frozen comparison retained 7 of 135 in one block and gave −0.0665 rad. Both comparisons fall short of the six-block floor. The two-block sign-flip tail is 2/4.
+
+```sh
+python -I experiments/s299r-nonterminal-buzz-pitch/followup.py INPUT.csv
+```
+
+Expect 19 retained cases and `Independent PASS`. A separate rational timeline rebuilds the tolerant adjacency and checks the matching graph and block estimates.
