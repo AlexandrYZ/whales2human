@@ -20,10 +20,10 @@ In one-view-per-date `S19A`, do codas inside labeled exchanges (`pair_category !
 | **`G3`** (Restricted to focal tag wearer (`Focal == 1`).) | 12 | 1143 | `-0.0524` | `0.6570` | `5/12` | `[-0.2534, 0.1291]` |
 | **`G4`** (Fixed click count `nClicks == 5`.) | 13 | 2251 | `-0.0426` | `0.7051` | `6/13` | `[-0.2732, 0.1770]` |
 
-## Strongest competing explanation & next decisive test
+- **Strongest competing explanation:** Behavioral context or coda-type mixture differing between paired and unpaired annotations.
 
-- **Strongest competing explanation:** Different behavioral contexts (socializing at surface vs. diving/isolated calling) or click-count composition between solo and exchange bouts.
-- **Next decisive test:** Compare exchange vs. solo coda duration within fixed coda types and matched dive depths on independent deployments.
+- **Strongest competing explanation:** Behavioral context or coda-type mixture differing between paired and unpaired annotations.
+- **Next decisive test:** Compare paired vs. unpaired-annotation coda duration strictly within identical coda types on independent deployments.
 
 
 
