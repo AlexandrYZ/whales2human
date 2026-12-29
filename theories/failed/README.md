@@ -2,6 +2,8 @@
 
 [T-1171 · Norway pace gain changes sign under date removal](norway-centering.md)
 
+[T-4566 · After a track first appears, no demonstrated extra closing towards it](resident-turn-newcomer.md)
+
 [T-4240 · Every positive fixed copying weight lost on seven reused dates](copy-weight.md)
 
 A failed prediction rules out a particular explanation under particular conditions. A new sensor, a new population or a different prediction time may open a better test. Record how it differs.
@@ -11,6 +13,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
 | [T-4480 · After a call in the Gulf of Mexico the others that hunt click more slowly](pace-after-a-call.md) | Planned, counted once. After 168 calls in 67 encounters the pace changed by −0.6% (−1.4 to +0.1), and minus is faster. At the same places half a minute earlier, where nobody called, −0.2% (−0.9 to +0.5). A slowing of all by 3% is ruled out. One by 1.5% is ruled out by the main calibration, but stays open if every tag of our check weighs the same. | A count that finds a slowing by 3% in every made-up study and says "slower" without one in 1 of 100. The pace lead of T-3198 (+3.1%, corrected *p* .064) did not come back in another sea. |
+| [T-4566 · After a track first appears, no demonstrated extra closing towards it](resident-turn-newcomer.md) | Full-sample equal-day excess −0.139 degrees on 3,762 pairs, shift p 0.998. Removing one Savannah day leaves +0.030 degrees and an inconclusive sensitivity. | No demonstrated extra closing. The data do not show that the resident does not turn. A listed appearance is not a clean start. |
 | [T-4329 · Seen but silent](seen-but-silent.md) | 87 of 379 days with "missed" humpback calls shrank to 16 in a stricter reading. The species is unresolved. | Take a control where the animals that could fool you live. |
 | [T-4258 · Neighbours turn at once to a whale that closes in on prey](turn-to-hunter.md) | No large, prompt turn in 808 cases, most of them over a kilometre apart. Not every quick run need be a buzz. | Ask it of pairs a few hundred metres apart. Keep the calm minutes and the planted turns. |
 | [T-4413 · After a call the caller, or another whale nearby, goes down](who-goes-down.md) | Off Dominica, planned and counted once: 6 to 18 minutes after its own call a tagged whale is not shown to go down more than from the same point of its dive without a call (+.085, −.028 to +.182, 17 calls on 10 days), nor after another whale's (−.027, −.091 to +.039, 21 on 7). A call that sends every second whale down is unlikely for another whale. | The size of what the moment alone foretells, +.33 and +.27. Held against other moments of the same hours, moments without any call "go down more" in 98 to 100% of made-up studies. A call that sends down every fourth whale would be missed in two studies of three. |
