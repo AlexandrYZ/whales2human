@@ -107,11 +107,17 @@ def main():
             icis.append(v)
         valid_icis = icis if len(icis) == nc - 1 else []
         ipis = []
+        has_sentinel = False
         for k in range(1, 41):
             v = pfloat(r.get(f"IPI{k}"))
             if v is None or v <= 0:
                 break
+            if v >= 65535.0:
+                has_sentinel = True
+                break
             ipis.append(v)
+        if has_sentinel:
+            ipis = []
         foc_f = pfloat(r.get("Focal"))
         rows.append({
             "date": cd, "year": yr, "nclicks": nc, "dur": pfloat(r.get("Duration")),
