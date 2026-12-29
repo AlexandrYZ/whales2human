@@ -1,7 +1,8 @@
-"""python3 without_beat.py HEARD.csv OUT-FOLDER: the count of T-4255 (../one-against-four) without the lines that are the sounder's beat.
+"""python3 without_beat.py HEARD.csv OUT-FOLDER [delay]: the count of T-4255 (../one-against-four) without the lines that are the sounder's beat.
 
 HEARD.csv is the table of T-4601 (experiments/sounder-beat/heard.csv): in which recording the beat was heard, and its gap.
-A line, turned line or tail within 3 ms of the gap goes, in recordings with the beat only. Then the page's own program counts, nothing in it is changed.
+A line, turned line or tail goes if the beat was heard in its recording (strength 25 or more, the rule of T-4601), if it lies within 3 ms of the gap,
+and if its minute (30 s on both sides of its middle) begins before the last ping that was heard. With a third argument "delay" the last of the three is not asked. Then the page's own program counts, nothing in it is changed.
 A recording is "clean" if it has at least 5 lines and few turned ones, so some recordings lose their place with their lines.
 The cleaning cannot be counted again without the sound: a beat's lines stay in its row "lines gone".
 """
@@ -9,7 +10,9 @@ import contextlib, csv, io, pathlib, shutil, sys
 sys.path.insert(0, "../one-against-four"); import count_four as c
 
 heard, out = sys.argv[1], pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True); new = pathlib.Path("../one-against-four/new")
-gap = {r["recording"]: 1000 * float(r["gap"]) for r in csv.DictReader(open(heard)) if float(r["strength"]) > 0}; key = lambda r: f"{r['recorder']}_{r['stamp']}"; beat = lambda r: key(r) in gap and abs(float(r["ms"]) - gap[key(r)]) <= 3
+whole = sys.argv[3:] == ["delay"]; key = lambda r: f"{r['recorder']}_{r['stamp']}"
+BEAT = {r["recording"]: (1000 * float(r["gap"]), float(r["last_ping"])) for r in csv.DictReader(open(heard)) if float(r["strength"]) >= 25}
+beat = lambda r: key(r) in BEAT and abs(float(r["ms"]) - BEAT[key(r)][0]) <= 3 and (whole or float(r["mid"]) - 30 < BEAT[key(r)][1])
 
 
 def write(name, R): w = csv.DictWriter(open(out / f"{name}.csv", "w", newline=""), R[0]); w.writeheader(); w.writerows(R)

@@ -1,6 +1,6 @@
-lines: 311 of 4888 rows are the beat
-back: 292 of 1187 rows are the beat
-tails: 156 of 2188 rows are the beat
+lines: 281 of 4888 rows are the beat
+back: 264 of 1187 rows are the beat
+tails: 141 of 2188 rows are the beat
 
 as on the page
   tail against steepness (height over period squared, asked afterwards): +0.45, chance 0.00048
