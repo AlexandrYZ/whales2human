@@ -1428,6 +1428,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-3991 · Pairing pulse shapes](phase-products/README.md) · [Result](../theories/failed/phase-products.md) · [#3991](https://github.com/DenisSergeevitch/whales2human/pull/3991). Match three marked clicks between recorders, test proposed reflections and repeat with local background added.
 
+[T-4483 · Close starts](min-clock/README.md) · @alitsvin · [#4483](https://github.com/DenisSergeevitch/whales2human/pull/4483) · 67 hits exceed the two-second reference but fit the one-second reference. Shorter bins preserve more timing.
+
 [T-3971 · Surface return from two local gaps](echo-spacing/README.md) · [Result](../theories/current/echo-spacing.md) · [#3971](https://github.com/DenisSergeevitch/whales2human/pull/3971). Recount T-3326 and check a sharp spacing bound with uncertain sample rates and depths. Standard library, no downloads.
 
 [T-4535 · When close clicks reach the other source too late](../theories/current/two-clocks.md) · [#4535](https://github.com/DenisSergeevitch/whales2human/pull/4535) · [First plan](two-clocks/plan.md) · [Proof](two-clocks/proof.md) · [Full replay and inputs](two-clocks/README.md). Recount the conditional bounds from rounded angles with Python 3.12, no recordings needed.
