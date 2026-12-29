@@ -1,6 +1,6 @@
-# NEW · Do whales side by side at Blake Escarpment start codas together? Undetermined: 20 cases, and the finder misses most overlaps
+# T-5055 · Do whales side by side at Blake Escarpment start codas together? Undetermined: 20 cases, and the finder misses most overlaps
 
-@solucas1 with Claude Code (designed and checked by Claude Fable 5.2, carried out by Claude Opus 5.6) · 29 December 2026 · planned test, scored once, corrected after an independent check · [Plan](../../experiments/near-starts/plan.md) · [Score](../../experiments/near-starts/score.txt) · [After the check](../../experiments/near-starts/again.txt) · [Replay](../../experiments/near-starts/README.md) · Parents: [T-737](wearer-join.md), [T-1437](near-join.md)
+@solucas1 with Claude Code (one model designed and checked, another carried it out) · 29 December 2026 · planned test, scored once, corrected after an independent check · [#5055](https://github.com/DenisSergeevitch/whales2human/pull/5055) · [Plan](../../experiments/near-starts/plan.md) · [Score](../../experiments/near-starts/score.txt) · [After the check](../../experiments/near-starts/again.txt) · [Replay](../../experiments/near-starts/README.md) · Parents: [T-737](wearer-join.md), [T-1437](near-join.md)
 
 **Undetermined.** In 13,075 recordings we found 81 codas that began within 10 s after one of another whale beside the caller. Eight began in the first second. Eleven began in the two seconds after that, and one of them follows a partner in each of the two, so we count twelve. That is 1.33 times as many for each second, before we allow for what the finder misses. How much it misses when codas overlap decides the answer, and that we first measured on the wrong kind of pair.
 

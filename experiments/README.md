@@ -67706,7 +67706,7 @@ python3 -I experiments/s429c-bottom-regular-ici-vs-duration/check.py --data-dir 
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0827`, `p = 0.0760`), and `CHECK_PASS max_diff=2.776e-17`.
 
-### T-NEW · Whales side by side at Blake Escarpment start codas together (UNDETERMINED)
+### T-5055 · Whales side by side at Blake Escarpment start codas together (UNDETERMINED)
 
 [Result](../theories/current/near-starts.md) · [plan](near-starts/plan.md) · [programs and files](near-starts/README.md)
 
