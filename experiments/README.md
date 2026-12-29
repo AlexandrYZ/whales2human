@@ -69433,3 +69433,7 @@ python3 -I experiments/partner-bout-termination/score.py --data-dir "$DATA_DIR" 
 python3 -I experiments/partner-bout-termination/check.py --data-dir "$DATA_DIR" --null-dir /tmp/partner_bout_termination_nulls --score-json experiments/partner-bout-termination/results.json
 ```
 Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT` (`n = 729`, `17` dates; `ln_dur_partner` `beta = -0.00103`, `p = 0.9700`, `0/20` `turned` / `0/20` `family`; `type_match` `beta = -0.00673`, `p = 0.7333`, `1/20` `turned` / `0/20` `family`), and `CHECK_PASS max_diff=5.690e-16 verdict=NULL_OR_NO_ANSWER_ARTIFACT`.
+
+## T02 · A lull under changing caller labels
+
+[Result and replay](lag-deficit.md) · [Exploratory plan](lag-deficit-plan.md). On the retained S01 starts in [#1027](https://github.com/DenisSergeevitch/whales2human/pull/1027), 365 close pairs across labels suffice for a pooled deficit one to three seconds apart against the short shifts with up to five labels. The following rebound can reverse if membership of label 1 may change.

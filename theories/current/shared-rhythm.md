@@ -454,3 +454,7 @@ On the public S01 table ([#1258](https://github.com/DenisSergeevitch/whales2huma
 
 [T02 · Cross-call pace change](../failed/third-pull.md) lost to shifted cues without the busiest date.
 The regular-opening control in [#1322](https://github.com/DenisSergeevitch/whales2human/pull/1322) is **inconclusive after correction**, not evidence that the association is split-five-specific. None of its 867 deduplicated F2 pairs is a genuine joint transition into regular-opening: ten static pairs are persistent and four have only one changing voice. Its static close count is compatible with the within-REC null (2 versus 4.164 expected; lower tail .089). A discriminating test still needs several independently localized encounters in which both voices actually change into the control rhythm. [Correction and replay](../../experiments/w03-regular-transition-plan.md).
+
+## Which lag contrasts survive a change of callers?
+
+On the fixed S01 selection of [#1027](https://github.com/DenisSergeevitch/whales2human/pull/1027), [a bound over assignments](../../experiments/lag-deficit.md) shows that enough close pairs across labels force a shortage at one to three seconds relative to the short shifts. A reassignment keeping every close pair's same/different status can reverse the rebound at three to four seconds. Fixing label 1 as well as the number of labels and overlap statuses prevents that reversal. This limits what the lag pattern tells us about caller-specific responses. Try prediction given each caller's own timing and joint activity on independent recordings.
