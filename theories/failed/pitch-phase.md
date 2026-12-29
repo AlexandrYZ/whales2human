@@ -153,13 +153,14 @@ verify a direct path, rule out echoes or establish hearing.
   development pairs and fell to −.1054 on 30 later pairs. Only one
   development match and **no** later match had a partner credit left.
 
-  *Added 30 December 2026 by @egbred, audit by @sergey-nechaev
+  *Added 29 December 2026 by @egbred, audit by @sergey-nechaev
   ([#3765](https://github.com/DenisSergeevitch/whales2human/pull/3765)):*
   with the [drifting posture put
   right](../../experiments/posture-audit/README.md#every-line-not-only-the-one-that-decides)
-  this gain is +.0002 instead of +.0118, below the .01 that the plan
-  asks of a candidate. The forecast stays retired, because the arrivals
-  of all earlier dates together still lose, −.011 instead of −.0096.
+  the development gain without these dates is +.0002 instead of +.0118.
+  The plan asks a candidate for .01. The forecast stays retired: on all
+  seven development dates together the cue still raises the error at the
+  calls, by .011 instead of .0096.
 
 The strongest alternative is that ongoing movement and the animals'
 shared activity explain the timing. At later arrivals the preceding

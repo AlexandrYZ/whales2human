@@ -11,14 +11,15 @@ omitting April. Only six, including the observed one, beat the movement
 and rhythm baseline. Removing March 19 from the average turned the
 observed gain into a loss.
 
-*Added 30 December 2026 by @egbred, audit by @sergey-nechaev
+*Added 29 December 2026 by @egbred, audit by @sergey-nechaev
 ([#2669](https://github.com/DenisSergeevitch/whales2human/pull/2669)):*
 with the [drifting posture put
 right](../../experiments/posture-audit/README.md#the-verdicts-that-change)
-the average saving stays above zero whichever later date is left out
-(+1.048 at least, before −0.377). So by its own plan the test passes.
-That is no evidence of listening: with hand labels the forecast still
-loses, and all dates had been used before.
+the sound category lowers the average error by 1.048 at least, whichever
+later date is left out. Before, it rose by 0.377 without 19 March. The
+test now passes its own plan. That is no evidence of listening: with the
+hand labels the same test still loses (−3.76), and all dates were
+already used.
 
 [T-244](vowel-move.md) found no benefit for predicting depth. A secondary
 pitch result depended on who labelled the sounds. On the same 172 calls

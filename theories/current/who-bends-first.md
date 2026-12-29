@@ -56,7 +56,7 @@ So the two leave closer together than the rule alone would give. Bending after t
 Not shown. The two whales point the same way in the last minute (median cosine .98), but they do so for much of the stay: rank .60 among its other minutes, p = .13. With two minutes it is .63, p = .07.
 In 7 stays that ended apart the last minute did stand out (rank .79, p = .002). We have no explanation, and it was not the question.
 
-*Added 30 December 2026 by @egbred, audit by @sergey-nechaev ([#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118)):* this hangs on the [wrong compass](../../experiments/compass-audit/README.md#five-verdicts-hang-on-the-sensor) of 119b. With the magnetometer blamed *p* is .037 instead of .13, and by the plan they do line up first. With the accelerometer blamed, [likelier but not settled](../../experiments/which-sensor/README.md), it is .087, still not shown, and the *p* = .002 of the stays that ended apart becomes .44.
+*Added 29 December 2026 by @egbred, audit by @sergey-nechaev ([#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118)):* the answer depends on which sensor of tag 119b [was wrong](../../experiments/compass-audit/README.md#five-verdicts-hang-on-the-sensor). If it was the magnetometer, *p* is .037 instead of .13, and by the plan the two whales do line up first. If it was the accelerometer, [likelier but not settled](../../experiments/which-sensor/README.md), *p* is .087, still not shown. Then the *p* = .002 for stays that ended apart becomes .44.
 
 ## Does the second one hurry?
 
