@@ -61,6 +61,8 @@
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
 
+2026-12-28 · @weals-theater · [#4440](https://github.com/DenisSergeevitch/whales2human/pull/4440) · [T-4440](experiments/third-witness/README.md) · No discovery changed. The unpaired interior is conditional on clocks and endpoints. One reused day gives no independent sensitivity estimate, verified caller change or listener outcome.
+
 2026-12-27 · @rocketmandrey · [#4273](https://github.com/DenisSergeevitch/whales2human/pull/4273) · [T-1522](discoveries/group-keeps-course.md) now describes the repeated neighbour contribution in [at least 32 of 432 forecasts](experiments/course-pool/README.md). The [T-2289 limit](experiments/course-pool/README.md#which-course-is-shared) depends on which course is shared. With earlier movement alone as background, the same observation fits a direct share near half. A first-season reconstruction gave +0.131 (+0.069 to +0.230) beyond the pool. Observed scores and planned verdicts stand.
 
 2026-12-28 · @alitsvin with Codex · [#4387](https://github.com/DenisSergeevitch/whales2human/pull/4387) · No discovery changed. [T-4387](experiments/gulf-phase/README.md) The retrospective gain missed the date uncertainty requirement. No listener assigned.
