@@ -55,8 +55,8 @@ def compare(record, matched, early_k, late_k):
     assert (record["block"], record["locator"], record["caller"]) == (int(block), locator, caller)
     assert (record["history"], record["result"]) == (history, result)
     ua, ub, up, uq = map(integer_center, (a, b, p, q))
-    # At a fixed B, the possible interval of A + P + B spans six integer
-    # half-ulp units. It intersects the Q interval exactly for these B.
+    # With B fixed, the A + P + B interval and the Q interval intersect
+    # exactly when their centres differ by at most three half-ulp units.
     b_low = max(ub - 1, uq - ua - up - 3)
     b_high = min(ub + 1, uq - ua - up + 3)
     assert b_low <= b_high
