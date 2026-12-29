@@ -2,6 +2,8 @@
 
 **Question.** When two animals are at similar stages of a surface interval, does one whale's fast five-click opening help predict the other one's departure?
 
+A within-tag test was inconclusive: the fast opening did not predict the recipient's departure, but the whole positive signal was two dives on one date, zero fast departures had probability 0.56 under the test's own shuffle, and the caller's own behaviour was never measured ([within-tag listener test](../failed/within-tag-listener.md)). That design records only the tagged whale's movement, so it cannot exclude a common cause. The two-tag test below stays open.
+
 [W02](../../discoveries/dive.md) tested the caller after it was already submerged. [F02](../failed/descent-command.md) shows why even a listener whose depth is nearly constant might already be turning. A useful next test needs observations before departure.
 
 [F05](../failed/fast-listener.md) asked whether the listener would be at least 3 m deeper 20 seconds after click five. That happened in 0/9 fast and 2/28 slower cases. Both movements came from one date. The fast opening added no forecast benefit. [#2](one-minute-departure.md) asked whether a wearer in the top 10 m reaches 30 m within 60 s of another voice's fifth click and found 0 departures in 154 screened openings, including 0/26 on these seven dates. A [stricter 60 s crossing check](../../discoveries/t01-deeper-endpoint.md) (T-239, [PR #239](https://github.com/DenisSergeevitch/whales2human/pull/239)) finds zero outcomes on 37 F05 windows: the maximum depth at 60 s is 27.2 m. 32 of those 37 windows are among #2's screened openings; the other five come from 078a, where #2 used 078c. Four later 30 m reaches are one shared sw061b crossing. The onset question on this page stays open; [#14](paired-descent.md) already scored an onset rule.
@@ -9,6 +11,11 @@
 The [five-second pitch check](../failed/recipient-pitch.md) used the same development archive. One second after the first arrival it predicted the signed change in body angle over the next five seconds. Its 0.239° gain over history was below the planned 0.25° minimum. Holding the current angle constant did better. None of the lower endpoints began at or above horizontal and finished below it. A sustained departure test on independent paired tags remains open.
 
 ## What two tags showed
+
+[Comparing Fork with herself on earlier days](../failed/fork-swap.md),
+the fast-opening rule beat the substitute in six of 55 cases, each time
+by leaving the speed forecast alone. Requiring a second tag to support
+the caller left just one comparison, with two slow openings.
 
 In the [paired descent check](paired-descent.md), all 28 windows with later
 downward movement came from four excursions on one date. The potential
@@ -39,6 +46,18 @@ Neither opening has a matching mark on the second tag. On new dates
 with verified arrivals, compare both tempos at similar depths and
 stages of a dive. Check whether each training date can be left out
 without changing the forecast.
+
+[Earlier clock matches](../../experiments/stay-clock-support/) support
+the same second for nine of the twelve openings. Line 2061 has no
+earlier matches. The only remaining gain over B's descent, line 1532,
+relies on matches before a clock gap. Require independent alignment
+through the prediction time on new pairs.
+
+[Photographs of the two wearers](../../experiments/photo-clock-090/)
+recover the March 31 scores without matching clicks across tags.
+On a common camera clock sound and B's prior speed or depth both
+score 7/7, against 6/7 for speed alone. All seven fits depend on
+later dives. The camera used for each photograph is unknown.
 
 ## What the one-minute test added
 
@@ -74,7 +93,15 @@ The signal-aligned [phase availability audit](../../experiments/recipient-phase-
 
 The [paired-tag baseline-mask audit](../failed/buzz-target-coverage.md) excluded eight next-minute targets among 1,760 eligible windows. Seven had finite depth with `fitBool_baseline = 0`, and one had no consecutive next row after a buzz on 241b. The matched difference disappeared without 241a/b and was under one percentage point in the depth-only sensitivity. Future paired tests should track prior eligibility, target-mask exclusions and measured-depth gaps.
 
+We found fast calls in the minute before [1 of 87 departures](../failed/fast-departure.md), even with all roles. The two tables share recordings. New encounters need continuous audio before the wearer leaves the surface.
+
+[Prefix shape and surfacing](external-prefix-surfacing.md) compares two shapes on already marked openings for the reverse endpoint. Only two dates support contrasting the shapes, and the source-confirmed estimate remains unavailable.
+
 ## Proposed test
+
+[Brief slowing and recovery](descent-pause-resumption.md) used an earlier matched time on the same excursion. Thirteen pairs and six common placebos fell short of the required coverage. Both arms yielded zero joint pressure dips and recoveries.
+
+[When slowing had already begun](pause-age.md), only one of four pauses had an earlier match of the same age. Both missed recovery. Check for varied recovery outcomes and earlier comparable pauses before reserving new dates.
 
 - Find independently identifiable callers and listeners with synchronized clocks and movement records. Document the uncertainty in role and propagation time. Use an existing observational recording.
 - At click five, compare openings under 500 ms with slower openings. Use a listener near the surface. Choose a measurable endpoint in advance, for example the onset of a sustained descent within 60 seconds that ultimately crosses 30 m. Fix the depth, duration, recovery and coverage rules before viewing the outcome.
@@ -84,5 +111,7 @@ The [paired-tag baseline-mask audit](../failed/buzz-target-coverage.md) excluded
 **What would change our minds?** If the acoustic model fails to improve on movement or the listener has started turning first, retain the simpler explanation. If it helps on independent encounters, show the unsuccessful cases and the strongest remaining common cause. A useful forecast would still leave intentional signaling open.
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
+
+**The same rival in another species.** In meerkats, where caller and companion are both known, companions came towards a caller 1.14 times as often as expected (0.98 to 1.29) when only its walk before the call was matched, and 1.01 times when its walk after the call was matched as well ([T-2629](../failed/voice-or-mover.md)). So compare a calling whale with itself doing the same without the call, and show both rows. In goats the herd came no nearer in the two minutes after a call than at silent moments in the same state, though a pull of 5 m could hide ([T-2741](../failed/goat-calls.md)). Nothing about whales follows from either.
 
 [Paired recording inventory and proposed endpoint](paired-data.md). The proposal is untested.
