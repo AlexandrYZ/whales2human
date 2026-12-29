@@ -41,6 +41,7 @@
 | | turn toward the buzz site after its own chase? | Open. In 21 forecasts the previous ordinary train always lay on the same side. Only 13 next heading steps could be scored. | [T-3748](chase-side.md) |
 | | turn away from the other heading? | No stable sign. On the one pair diving together both readings reversed when we excluded recent buzz marks on the listener, leaving eight cases. | [T-3847](../failed/relative-swimmer-turn.md) |
 | **clicks on the hunt** | follow its pace? | Not shown. At most about 5% of the change. Choosing the closest direction over pooled history raised error by 0.065% on 1,882 forecasts. The sign changed with coverage. | [T-1171](side-by-side.md), [coverage check](../failed/pace-memory.md) |
+| | click at a pace like the tracks heard before it began? | In the Gulf, earlier tracks predicted pace on 64 targets. Without the busiest run, dropping the closest pace saved 14% but the worst choices of returns for each target cost 21%. | [T-2560 return audit](../../experiments/gulf-returns/README.md) |
 | | change its next interval with the other train’s beat? | Open. Adding phase raised forecast error from 35.77 to 36.03 ms on 1,528 Atlantic marks. The test missed its sensitivity requirement. | [Hawaii](past-phase.md), [Atlantic](frozen-directions.md) |
 | | change its pace by more, in either direction, next minute? | None of three cues cut squared error by 5% across two Atlantic sites. Later cues did better in two of three comparisons on 497 cases. | [T-3091](../failed/pace-change-warning.md) |
 | | end its own hunt within ten minutes when the other speeds up? | The speedup saved 0.84% of the error against a 3% target at 708 forecast moments. The target tag's own history beat both models that used the two tags' histories. Only listed clicks were tested. | [T-3348](../failed/paired-hunt-pace.md) |
@@ -121,6 +122,12 @@ On 93 cases with both earlier and later matches, the other track helped estimate
 ## These are not hundreds of separate answers
 
 Of 318 pages picked by topic and title and read in full, 303 ask the question at least in part: 131 after buzzes, 108 after codas. **275 of the 303 (91%) use, at least in part, the Dominica tags of 2014 to 2016 or the Norwegian tags.** 56 name one and the same table, of four pairs tagged in 2019.
+
+**Two different questions can use the same seconds of depth.** On three
+Dominica dates, [102 of 123 reversal forecasts](shared-pressure.md)
+used future readings also scored for ascent. Only 68 started at the
+same tick. On the one date when the preceding ending helped, all three
+calls behind the gain shared readings.
 
 **Most of the Norwegian pairs were not shown to be together.** Of nine only one, 241, has good evidence of having been close. Four were some 5 to 54 km apart at times, and for four nobody knows ([T-401](../failed/norway-pair-separation.md)). A miss on the other eight says little about listening. No page shows that a listener heard the sound. At best its own tag shows that the sound arrived. On the two 2017 pairs, [nine of 218 warnings](../../experiments/buzz-receipt/README.md) came too soon for both seconds of the buzz cue under a 1 km error allowance per position. None of the 18 delayed search endings was ruled out at its own deadline.
 
