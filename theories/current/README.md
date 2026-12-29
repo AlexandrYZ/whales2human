@@ -8,6 +8,8 @@ These are open questions. Each page proposes a test. No result has been counted 
 | --- | --- |
 | Within deduplicated pre-sonar `ExposureType == 'BP'` regular click trains (`RC`) in `S299R`, does body acceleration (`odba_rms`) correlate with median inter-click interval (`ICI_med`) across deployment dates? | [T-4450 · Body acceleration (odba_rms) vs. median click interval (ICI_med) in pre-sonar S299R RC trains](s299r-rc-odba-vs-ici-med.md) |
 | Within deduplicated pre-sonar `ExposureType == 'BP'` regular click trains (`RC`) in `S299R`, does click rate (`ClickN / duration`) correlate with `odba_rms` across deployment dates? | [T-4457 · Click rate (ClickN / duration) vs. body acceleration (odba_rms) in pre-sonar S299R RC trains](s299r-rc-click-rate-vs-odba.md) |
+| Across named-clan Pacific codas (`>= 4` clicks, complete `ICI1`–`ICI30` matching `nclicks`) in `S02`, does the opening interval's share `ICI1 / sum(ICIs)` correlate with total coda duration? | [T-4465 · Opening interval share (ICI1 / sum(ICIs)) vs. total coda duration in Pacific codas (S02)](s02-ici1-share-vs-duration.md) |
+| In clean 4-click Mediterranean codas (`nclicks == 4`, `len(icis) == 3`) in `S782M`, is `ln(ICI3 / ICI1)` systematically nonzero across dates and basins (`BAL` vs. `HEL`)? | [T-4468 · Closing vs. opening interval ratio ln(ICI3 / ICI1) in 4-click Mediterranean codas (S782M)](s782m-4click-last-vs-first-ici.md) |
 | Does a fresh opening shape predict the next gap during a reply? | [Opening shape during a reply](fresh-opening-shape.md) · Inconclusive, 49 of 50 distinguishable pairs. |
 | Do form frequencies explain opposite tempo–rhythm associations? | [Coda form coverage](coda-form-coverage.md) · [#3942](https://github.com/DenisSergeevitch/whales2human/pull/3942) |
 | Can earlier partner transitions predict who appears in the next two marks? | [Two-mark participation](two-mark-participation.md) · [#3955](https://github.com/DenisSergeevitch/whales2human/pull/3955) · Coverage insufficient for comparison. |
@@ -76,6 +78,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3791 · What one recorder can say about a whale from its echoes](echo-forensics.md) Exploratory tool. An echo alone gives neither depth nor distance, and on a tag it gives the depth only if the tagged whale calls. Repeat the depth rule on another tagged whale.
 [T-3895 · One clock per tag in a shifted comparison](clock-couplings.md) Eight dates, 22 directions. With independent dates, simultaneous pace SD rose from .216 to .332–.340. Later change SD fell from .245 to .206–.214. Prespecify the joint controls on new synchronized tags.
 
+[T-4464 · Which agreements to verify?](hidden-audits.md) On artificial additions all disagreements can be verified without excluding a broken error bound when prevalence is unknown. Known balance changes the answer. · [@weals-theater · #4464](https://github.com/DenisSergeevitch/whales2human/pull/4464)
+
 [T-4439 · Which FRAM echo route fits an independent arrival?](fram-path.md) · @alitsvin · [#4439](https://github.com/DenisSergeevitch/whales2human/pull/4439) · Two measured delays leave multiple locations.
 
 [T-3891 · Which voice stays fixed?](switch-cuts.md) 1,897 paired steps. The same +.04951 gives .042 excluding every original start and .061 allowing them, independently .056. Holding change counts gives .097 or .044 depending on the anchor. Choose the anchor on biological grounds before seeing new dates.
@@ -109,6 +113,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4041 · Disputed duplicate rows](ambiguous-links.md) · [#4041](https://github.com/DenisSergeevitch/whales2human/pull/4041). All choices of the listed rows leave a positive opening-to-closing gain in S01 and S19A. Test alternative name assignments and segment boundaries with localized callers.
 [T-3748 · Which way after the chase?](chase-side.md) · @ormeilu · [#3748](https://github.com/DenisSergeevitch/whales2human/pull/3748). All 21 forecasts gave the same side for ordinary clicks and a buzz. Seek close pairs with measured arrivals and different sides.
+
+[T-4472 · Timing between incomplete detections](time-inversion.md) Exact mean gaps recover the true change rate with a known one-end rule. With additive timing, the sharp separation at half coverage is 2/3 as a supremum. · @weals-theater · [#4472](https://github.com/DenisSergeevitch/whales2human/pull/4472)
 
 [T-4441 · Other callers on paired tags](shared-arrivals.md) Two outside voices can reverse the sign of excess switching without changing any wearer assignment, clock or missed call. · @weals-theater · [#4441](https://github.com/DenisSergeevitch/whales2human/pull/4441)
 
@@ -249,6 +255,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3866 · Later Adriatic species labels](adriatic-transfer.md) · Mean recall rose from 40% to 92.5% on 21 decisions. All 111 eligible sperm whale runs belonged to one group, so its omission removes that class. Adding level yielded 42.5%. Collect independent species evidence on multiple new sperm whale days before testing the fixed predictor again. @eugeneasib · [#3866](https://github.com/DenisSergeevitch/whales2human/pull/3866) Review update. On 28 December we recovered the original 206694 SHA-256 and all 25/35/21 zero-based column lists. The replay matched result.txt byte for byte, including all feature hashes and the single test group.
 
 [T-3876 · Reconnecting two tracks](visual-crossing.md) · No horizontal reversal occurred in 979 eligible windows. At 10° both streams agreed uniquely in 17 and preserved both names each time. Keeping sides recovered all 905 assignments with a shift control. Use permitted video with two independently tracked animals visible through a change of sides and keep sound hidden from the visual reviewers. @eugeneasib · [#3876](https://github.com/DenisSergeevitch/whales2human/pull/3876) Review update. Untestable. Ali stayed anatomically left of Daren in all 79 retained pairs. Acoustic order disagrees in 22/79. Of 17 joint keeps, 16 have a successor. The shifted control ties the joint score in 081356. Post hoc review by [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3876#pullrequestreview-6521341686).
+
+[T-4474 · False alarms in a gap](gap-alarms.md) · Three imperfect searches and retained mark triples can recover the individual false alarm rates under independence. Can we detect common alarms with fewer observations? · [@weals-theater · #4474](https://github.com/DenisSergeevitch/whales2human/pull/4474)
 
 [T-3586 · Counting within-event gaps as pauses can reverse a planted effect](pause-bias.md). Separate adjustment gaps from the event definition. [All 1,047 T-2038 cases fit inside files](../../experiments/aeon-file-gaps/). Verify coverage within them.
 
