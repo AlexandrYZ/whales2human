@@ -29,13 +29,19 @@ We checked the same three repository tables at [the original local baseline](htt
 Use a local Python environment with NumPy and SciPy. The [existing S06 helper](../gaps-before-climb/fetch_pressure.py) can fetch the 17 pressure files separately. The replay is offline. Set `DATA` to the external directory above, and `D` to a **new** private path outside the repository and the data folder.
 
 ```sh
-python -IB -m unittest discover -s experiments/quiet-before-ascent -p 'test_*.py' -v
-python -IB experiments/quiet-before-ascent/replay.py "$DATA" "$D"
+python -IB -Werror -m unittest discover -s experiments/quiet-before-ascent -p 'test_*.py' -v
+python -IB -Werror experiments/quiet-before-ascent/replay.py "$DATA" "$D"
 ```
 
-Expect 18 tests. The full replay verifies 17 files, 430,644 listed marks before the wear cut, 411,212 retained and 462,279 valid pressure seconds. It rebuilds the grid, events and clocks, finds the least correction prices and generates two temporary audits with simulated answers. It checks the results with a second parser and algorithms before comparing all five aggregate files. Costs count distinct marks.
+Expect 25 tests. The full replay verifies 17 files, 430,644 listed marks before the wear cut, 411,212 retained and 462,279 valid pressure seconds. It rebuilds the grid, events and clocks, finds the least correction prices and generates two temporary audits with simulated answers. It checks the results with a second parser and algorithms before comparing all five aggregate files. Costs count distinct marks.
 
 Keep `D` private. It holds exact detection times, keys for the reviewer design, temporary data products and candidate corrections. No real waveform review runs automatically. The only manual steps are obtaining inputs and, separately, the proposed [blinded validation](review.md).
+
+## Numerical check before clipping
+
+On macOS arm64 with Accelerate, [the original fit](https://github.com/astandrik/whales2human/blob/36381c28306a5e7bade3305751f4325529e73f63/experiments/quiet-before-ascent/grid.py#L100) emitted `RuntimeWarning` in `matmul` with NumPy 2.2.6. The ordinary replay had matched all five tables. The strict replay stopped at the weighted feature mean. We also reproduced the warnings on small, exactly representable products with exact answers. This is consistent with [NumPy's account of Arm floating-point status flags](https://github.com/numpy/numpy/pull/29223). We found no warning in the same control with NumPy 2.3.5. Both checks used CPython 3.12.14 and SciPy 1.16.3.
+
+The fit now uses explicit weighted sums and a direct contraction for the small ridge matrix. No warnings are suppressed. The [second implementation](audit_raw.py) fits augmented least squares. It compares finite linear scores **before** clipping with an absolute tolerance of 1e-10 and zero relative tolerance. It then requires exact agreement at millionth precision. [Regression tests](test_numerics.py) exercise a known ridge solution, out-of-range scores, unequal weights and invalid inputs. The two new linear-score arrays stay in the private output directory.
 
 ## Verification scope
 
