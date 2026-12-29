@@ -138,7 +138,7 @@ def read_and_clean(fpath: str):
             rel = tuple(x / total_d for x in gaps)
             is_fine = any(abs(round(x * 1000.0) % 10) != 0 for x in gaps)
 
-            clan_rows.setdefault(c, []).append((ct, nk, yr, ld, rel, is_fine))
+            clan_rows.setdefault(c, []).append((ct, nk, yr, ld, rel, is_fine, dt))
             counts["kept_rows"] += 1
 
     return clan_rows, counts
@@ -220,7 +220,7 @@ def l2(u, v):
 
 def eval_draw(sample, min_n):
     buckets = {}
-    for ct, nk, _yr, ld, rel, _fg in sample:
+    for ct, nk, _yr, ld, rel, _fg, _dt in sample:
         buckets.setdefault((ct, nk), []).append((ld, rel))
 
     by_k = {}
@@ -453,6 +453,36 @@ def main():
 
     fine = {c: [r for r in rows if r[5]] for c, rows in clan_rows.items()}
     verify_block("fine_grid_min5", fine, res["sensitivities"]["fine_grid_min5"], tracker)
+
+    # Independently verify post-hoc date-coverage and REG dominant-date omission
+    ph = res["post_hoc"]
+    dc_res = ph["date_coverage"]
+    assert sorted(dc_res.keys()) == sorted(clan_rows.keys()), "post_hoc.date_coverage clan keys mismatch"
+    for c, rows in sorted(clan_rows.items()):
+        by_dt = {}
+        yrs = []
+        for r in rows:
+            by_dt[r[6]] = by_dt.get(r[6], 0) + 1
+            yrs.append(r[2])
+        top_dt, top_cnt = min(by_dt.items(), key=lambda kv: (-kv[1], kv[0]))
+        rec = dc_res[c]
+        assert rec["eligible_codas"] == len(rows), f"date_coverage.{c}.eligible_codas mismatch"
+        assert rec["unique_dates"] == len(by_dt), f"date_coverage.{c}.unique_dates mismatch"
+        assert rec["year_min"] == min(yrs), f"date_coverage.{c}.year_min mismatch"
+        assert rec["year_max"] == max(yrs), f"date_coverage.{c}.year_max mismatch"
+        assert rec["dominant_date"] == top_dt, f"date_coverage.{c}.dominant_date mismatch"
+        assert rec["dominant_date_codas"] == top_cnt, f"date_coverage.{c}.dominant_date_codas mismatch"
+        check_close(f"date_coverage.{c}.dominant_date_share", top_cnt / len(rows), rec["dominant_date_share"], tracker)
+
+    ph_omit = ph["omit_reg_dominant_date_n500_min5"]
+    assert ph_omit["omitted_clan"] == "REG"
+    assert ph_omit["omitted_date"] == "2000-04-09"
+    no_reg_dom = {
+        c: [r for r in rows if not (c == "REG" and r[6] == "2000-04-09")]
+        for c, rows in clan_rows.items()
+    }
+    assert ph_omit["omitted_codas"] == len(clan_rows["REG"]) - len(no_reg_dom["REG"])
+    verify_block("post_hoc.omit_reg_dominant_date_n500_min5", no_reg_dom, ph_omit, tracker)
 
     # Independently verify decision rules
     p_nnd = res["primary_n500_min5"]["correlations"]["mean_NND"]

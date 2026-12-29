@@ -152,6 +152,7 @@ def load_s02(path: str) -> Tuple[Dict[str, List[dict]], dict]:
                     "coda_type": coda_type,
                     "nclicks": nclicks,
                     "year": year,
+                    "date": date_str,
                     "ln_dur": ln_dur,
                     "rhythm": rhythm,
                     "fine_grid": fine_grid,
@@ -643,6 +644,32 @@ def self_test() -> None:
     print("SELF_TEST_PASS")
 
 
+def compute_date_coverage(by_clan: Dict[str, List[dict]]) -> Dict[str, dict]:
+    """Post-hoc per-clan date coverage and dominant-date concentration summary."""
+    out: Dict[str, dict] = {}
+    for clan in sorted(by_clan):
+        rows = by_clan[clan]
+        date_counts: Dict[str, int] = defaultdict(int)
+        years: List[int] = []
+        for r in rows:
+            date_counts[r["date"]] += 1
+            years.append(r["year"])
+        dom_date, dom_count = min(
+            date_counts.items(), key=lambda kv: (-kv[1], kv[0])
+        )
+        total = len(rows)
+        out[clan] = {
+            "eligible_codas": total,
+            "unique_dates": len(date_counts),
+            "year_min": min(years),
+            "year_max": max(years),
+            "dominant_date": dom_date,
+            "dominant_date_codas": dom_count,
+            "dominant_date_share": dom_count / total,
+        }
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-path", default=DEFAULT_DATA_PATH)
@@ -677,6 +704,22 @@ def main() -> None:
 
     decision = evaluate_verdict(primary, sens_n300, sens_full)
 
+    # Post-hoc date-coverage audit & dominant-date omission sensitivity (PR #4561 review)
+    date_coverage = compute_date_coverage(by_clan)
+    dom_clan = "REG"
+    dom_date = "2000-04-09"
+    by_clan_no_reg_dom = {
+        c: [r for r in rows if not (c == dom_clan and r["date"] == dom_date)]
+        for c, rows in by_clan.items()
+    }
+    omitted_codas = len(by_clan[dom_clan]) - len(by_clan_no_reg_dom[dom_clan])
+    post_hoc_omit_reg_dom = run_rarefaction_analysis(
+        by_clan_no_reg_dom, target_n=500, n_draws=200, min_type_n=5, seed=SEED
+    )
+    post_hoc_omit_reg_dom["omitted_clan"] = dom_clan
+    post_hoc_omit_reg_dom["omitted_date"] = dom_date
+    post_hoc_omit_reg_dom["omitted_codas"] = omitted_codas
+
     payload = {
         "experiment": "clan-acoustic-packing",
         "frozen_plan_commit": "a835006a81",
@@ -695,6 +738,14 @@ def main() -> None:
             "post_1993_min5": sens_post1993,
             "fine_grid_min5": sens_fine_grid,
         },
+        "post_hoc": {
+            "note": (
+                "Post-hoc date-coverage audit and REG dominant-date (2000-04-09) omission "
+                "sensitivity requested in PR #4561 review; not part of the pre-registered decision gate."
+            ),
+            "date_coverage": date_coverage,
+            "omit_reg_dominant_date_n500_min5": post_hoc_omit_reg_dom,
+        },
     }
 
     with open(args.out, "w", encoding="utf-8") as f:
@@ -706,7 +757,8 @@ def main() -> None:
         f"rho_NND={primary['correlations']['mean_NND']['rho']:.4f} "
         f"(p2={primary['correlations']['mean_NND']['p_two_sided']:.4f}) "
         f"rho_Spread={primary['correlations']['mean_Spread']['rho']:.4f} "
-        f"(p2={primary['correlations']['mean_Spread']['p_two_sided']:.4f})"
+        f"(p2={primary['correlations']['mean_Spread']['p_two_sided']:.4f}) "
+        f"post_hoc_no_REG_2000-04-09_rho_Spread={post_hoc_omit_reg_dom['correlations']['mean_Spread']['rho']:.4f}"
     )
 
 

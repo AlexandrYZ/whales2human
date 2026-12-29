@@ -174,8 +174,65 @@ def build_report(data: dict) -> str:
             ]
         )
 
+    ph = data["post_hoc"]
+    dc = ph["date_coverage"]
+    ph_omit = ph["omit_reg_dominant_date_n500_min5"]
+    ph_nnd = ph_omit["correlations"]["mean_NND"]
+    ph_spr = ph_omit["correlations"]["mean_Spread"]
+    ph_rhy = ph_omit["correlations"]["Spread_rhythm_only"]
+    ph_loco_nnd = ph_omit["loco"]["mean_NND"]
+    ph_loco_spr = ph_omit["loco"]["mean_Spread"]
+
     lines.extend(
         [
+            "",
+            "## Post-Hoc Date Coverage & Dominant-Date Check",
+            "",
+            "> **Post-hoc sensitivity (added in PR #4561 review; not part of the pre-registered decision gate).** "
+            "Equal-coda rarefaction (`N = 500` codas/clan) equalizes total codas per clan but leaves within-clan date concentration intact.",
+            "",
+            "| Clan | Eligible codas | Unique dates | Year span | Dominant date | Dominant-date codas | Dominant-date share |",
+            "| --- | ---: | ---: | --- | --- | ---: | ---: |",
+        ]
+    )
+    for c in sorted(dc):
+        d = dc[c]
+        lines.append(
+            f"| `{c}` | {d['eligible_codas']:,} | {d['unique_dates']} | {d['year_min']}–{d['year_max']} | "
+            f"`{d['dominant_date']}` | {d['dominant_date_codas']:,} | {100.0 * d['dominant_date_share']:.1f}% |"
+        )
+
+    reg_dc = dc[ph_omit["omitted_clan"]]
+    lines.extend(
+        [
+            "",
+            (
+                f"`{ph_omit['omitted_clan']}` has the largest single-date concentration: `{ph_omit['omitted_date']}` contributes "
+                f"**{ph_omit['omitted_codas']:,} / {reg_dc['eligible_codas']:,}** eligible codas "
+                f"({100.0 * reg_dc['dominant_date_share']:.1f}%). Omitting `{ph_omit['omitted_clan']}` on `{ph_omit['omitted_date']}` "
+                f"(leaving `{ph_omit['clan_counts'][ph_omit['omitted_clan']]:,}` `{ph_omit['omitted_clan']}` codas) and repeating the "
+                f"seeded primary calculation (`N = {ph_omit['n_eff']}`, `B = {ph_omit['n_draws']}`, `min_type_n = {ph_omit['min_type_n']}`, "
+                f"`seed = {ph_omit['seed']}`) yields (post-hoc):"
+            ),
+            "",
+            "| Post-hoc estimand (omit `REG` `2000-04-09`) | Spearman `rho` | Exact 2-sided `p` | Exact 1-sided `p` | Rarefaction-draw 95% CI | LOCO range (`n = 6`) | LOCO sign stability |",
+            "| --- | ---: | ---: | ---: | --- | --- | ---: |",
+            (
+                f"| Crowding: `rho(K, mean_NND)` | `{fmt_rho(ph_nnd['rho'])}` | `{fmt_p(ph_nnd['p_two_sided'])}` | "
+                f"`{fmt_p(ph_nnd['p_one_sided'])}` | `{fmt_ci(ph_nnd.get('draw_rho_ci95'))}` | "
+                f"`[{ph_loco_nnd['min_rho']:+.4f}, {ph_loco_nnd['max_rho']:+.4f}]` | "
+                f"{ph_loco_nnd['n_predicted_sign']}/{ph_loco_nnd['n_subsets']} negative |"
+            ),
+            (
+                f"| Expansion: `rho(K, mean_Spread)` | `{fmt_rho(ph_spr['rho'])}` | `{fmt_p(ph_spr['p_two_sided'])}` | "
+                f"`{fmt_p(ph_spr['p_one_sided'])}` | `{fmt_ci(ph_spr.get('draw_rho_ci95'))}` | "
+                f"`[{ph_loco_spr['min_rho']:+.4f}, {ph_loco_spr['max_rho']:+.4f}]` | "
+                f"{ph_loco_spr['n_predicted_sign']}/{ph_loco_spr['n_subsets']} positive |"
+            ),
+            (
+                f"| Rhythm-only: `rho(K, Spread_rhythm_only)` | `{fmt_rho(ph_rhy['rho'])}` | `{fmt_p(ph_rhy['p_two_sided'])}` | "
+                f"`{fmt_p(ph_rhy['p_one_sided'])}` | `{fmt_ci(ph_rhy.get('draw_rho_ci95'))}` | — | — |"
+            ),
             "",
             "## Leave-One-Clan-Out Detail (Primary `N = 500`, `min_type_n = 5`)",
             "",
@@ -188,13 +245,31 @@ def build_report(data: dict) -> str:
             f"| `{sub_n['dropped_clan']}` | `{fmt_rho(sub_n['rho'])}` | `{fmt_rho(sub_s['rho'])}` |"
         )
 
+    prim_k_ord = ", ".join(sorted(prim["clans"], key=lambda c: prim["per_clan"][c]["K"]))
+    m10_blk = sens["rarefaction_n500_min10"]
+    m10_k_ord = ", ".join(sorted(m10_blk["clans"], key=lambda c: m10_blk["per_clan"][c]["K"]))
+    fg_blk = sens["fine_grid_min5"]
+    fg_k_ord = ", ".join(sorted(fg_blk["clans"], key=lambda c: fg_blk["per_clan"][c]["K"]))
+
     lines.extend(
         [
             "",
             "## Limitations & Statistical Power",
             "",
-            f"- **Small-$N$ clan power:** With $n = {p_spr['n']}$ Pacific clans ({p_spr['n_perms']:,} exact permutations), two-sided exact permutation $p \\le 0.05$ requires $|\\rho| \\ge 0.7857$ (`p = {fmt_p(p_spr['p_two_sided'])}`). A single rank swap shifts `rho_Spread` to `{fmt_rho(sens['rarefaction_n500_min10']['correlations']['mean_Spread']['rho'])}` (`p = {fmt_p(sens['rarefaction_n500_min10']['correlations']['mean_Spread']['p_two_sided'])}`), as observed in the `min_type_n = 10` and `fine_grid_min5` sensitivities.",
+            (
+                f"- **Small-$N$ clan power & rank sensitivity:** With $n = {p_spr['n']}$ Pacific clans ({p_spr['n_perms']:,} exact permutations), "
+                f"two-sided exact permutation $p \\le 0.05$ requires $|\\rho| \\ge 0.7857$ (`p = {fmt_p(p_spr['p_two_sided'])}`). "
+                f"Only the `fine_grid_min5` comparison differs from the primary run by a single adjacent rank swap "
+                f"(increasing `K`: `{fg_k_ord}` vs. primary `{prim_k_ord}`, with unchanged `mean_Spread` ranks), "
+                f"which shifts `rho_Spread` to `{fmt_rho(fg_blk['correlations']['mean_Spread']['rho'])}` "
+                f"(`p = {fmt_p(fg_blk['correlations']['mean_Spread']['p_two_sided'])}`). "
+                f"By contrast, the stricter `min_type_n = 10` threshold changes multiple ranks in both `K` "
+                f"(increasing `K`: `{m10_k_ord}`) and `mean_Spread`, also giving `rho_Spread = {fmt_rho(m10_blk['correlations']['mean_Spread']['rho'])}` "
+                f"(`p = {fmt_p(m10_blk['correlations']['mean_Spread']['p_two_sided'])}`)."
+            ),
             "- **Rarefaction CI interpretation:** Rarefaction-draw 95% intervals quantify subsampling stability across the `B = 200` draws at fixed $n = 7$ clans, not additional clan-level degrees of freedom.",
+            "- **Date concentration:** Equal-coda rarefaction does not balance recording dates within clans (see the post-hoc date-coverage table above); omitting the single largest clan-date (`REG` `2000-04-09`, `1,959/8,100` codas) gives post-hoc `rho_Spread = "
+            + f"{fmt_rho(ph_spr['rho'])}` (`p = {fmt_p(ph_spr['p_two_sided'])}`).",
             "- **Clan-label circularity ([T-2419](../../theories/current/clan-name-leak.md)):** `S02` clan labels derive from repertoire-level coda clustering (Hersh et al. 2022). Independent non-acoustic clan assignments or out-of-Pacific clan catalogues are needed to test biological generality.",
             "",
         ]
@@ -211,6 +286,7 @@ def build_theory_note(data: dict) -> str:
     p_nnd = prim["correlations"]["mean_NND"]
     p_spr = prim["correlations"]["mean_Spread"]
     p_rhy = prim["correlations"]["Spread_rhythm_only"]
+    p_dur_k = prim["correlations"]["Spread_dur_within_k"]
     p_dur_nnd = prim["correlations"]["NND_dur_overall"]
     p_dur_spr = prim["correlations"]["Spread_dur_overall"]
     loco_nnd = prim["loco"]["mean_NND"]
@@ -220,6 +296,17 @@ def build_theory_note(data: dict) -> str:
     s_full = sens["full_sample_min5"]["correlations"]
     s_p93 = sens["post_1993_min5"]
     s_fg = sens["fine_grid_min5"]["correlations"]
+
+    ph = data["post_hoc"]
+    ph_omit = ph["omit_reg_dominant_date_n500_min5"]
+    ph_corr = ph_omit["correlations"]
+    reg_dc = ph["date_coverage"][ph_omit["omitted_clan"]]
+
+    prim_k_ord = ", ".join(sorted(prim["clans"], key=lambda c: prim["per_clan"][c]["K"]))
+    m10_blk = sens["rarefaction_n500_min10"]
+    m10_k_ord = ", ".join(sorted(m10_blk["clans"], key=lambda c: m10_blk["per_clan"][c]["K"]))
+    fg_blk = sens["fine_grid_min5"]
+    fg_k_ord = ", ".join(sorted(fg_blk["clans"], key=lambda c: fg_blk["per_clan"][c]["K"]))
 
     pc_sh = prim["per_clan"]["SH"]
     pc_ri = prim["per_clan"]["RI"]
@@ -301,24 +388,40 @@ def build_theory_note(data: dict) -> str:
             f"`{fmt_rho(s_fg['mean_Spread']['rho'])}` (`{fmt_p(s_fg['mean_Spread']['p_two_sided'])}`) | "
             f"`{fmt_rho(s_fg['Spread_rhythm_only']['rho'])}` (`{fmt_p(s_fg['Spread_rhythm_only']['p_two_sided'])}`) |"
         ),
+        (
+            f"| **Post-hoc:** omit `{ph_omit['omitted_clan']}` `{ph_omit['omitted_date']}` (`{ph_omit['omitted_codas']:,}/{reg_dc['eligible_codas']:,}`) | {len(ph_omit['clans'])} | "
+            f"`{fmt_rho(ph_corr['mean_NND']['rho'])}` (`{fmt_p(ph_corr['mean_NND']['p_two_sided'])}`) | "
+            f"`{fmt_rho(ph_corr['mean_Spread']['rho'])}` (`{fmt_p(ph_corr['mean_Spread']['p_two_sided'])}`) | "
+            f"`{fmt_rho(ph_corr['Spread_rhythm_only']['rho'])}` (`{fmt_p(ph_corr['Spread_rhythm_only']['p_two_sided'])}`) |"
+        ),
         "",
         "## Mechanism & caveats",
         "",
         (
-            f"- **Rhythm-shape expansion drives the signal:** Within click counts, normalized rhythm-shape spread tracks repertoire size most strongly "
-            f"(`rho = {fmt_rho(p_rhy['rho'])}`, `p = {fmt_p(p_rhy['p_two_sided'])}`). "
-            f"Larger rarefied repertoires (`SH` `K = {pc_sh['K']:.2f}`, `RI` `{pc_ri['K']:.2f}`, `FP` `{pc_fp['K']:.2f}`) have much wider rhythm-shape spread "
+            f"- **Primary-run rhythm vs. duration comparisons:** In the primary run, within-`nclicks` normalized rhythm-shape spread has the strongest "
+            f"rank association with repertoire size (`rho = {fmt_rho(p_rhy['rho'])}`, `p = {fmt_p(p_rhy['p_two_sided'])}`), "
+            f"compared with within-`nclicks` duration-only spread (`rho = {fmt_rho(p_dur_k['rho'])}`, `p = {fmt_p(p_dur_k['p_two_sided'])}`) "
+            f"and flat overall 1D `ln Duration` spacing (`NND_dur_overall rho = {fmt_rho(p_dur_nnd['rho'])}`, `p = {fmt_p(p_dur_nnd['p_two_sided'])}`; "
+            f"`Spread_dur_overall rho = {fmt_rho(p_dur_spr['rho'])}`, `p = {fmt_p(p_dur_spr['p_two_sided'])}`). "
+            f"Larger rarefied repertoires (`SH` `K = {pc_sh['K']:.2f}`, `RI` `{pc_ri['K']:.2f}`, `FP` `{pc_fp['K']:.2f}`) show higher rhythm-shape spread "
             f"(`{pc_sh['Spread_rhythm_only']:.4f}`, `{pc_ri['Spread_rhythm_only']:.4f}`, `{pc_fp['Spread_rhythm_only']:.4f}`) than smaller repertoires "
-            f"(`REG` `K = {pc_reg['K']:.2f}`, spread `{pc_reg['Spread_rhythm_only']:.4f}`; `PO` `K = {pc_po['K']:.2f}`, spread `{pc_po['Spread_rhythm_only']:.4f}`). "
-            f"By contrast, overall 1D `ln Duration` spacing across all click counts shows no monotonic trend "
-            f"(`NND_dur_overall rho = {fmt_rho(p_dur_nnd['rho'])}`, `p = {fmt_p(p_dur_nnd['p_two_sided'])}`; "
-            f"`Spread_dur_overall rho = {fmt_rho(p_dur_spr['rho'])}`, `p = {fmt_p(p_dur_spr['p_two_sided'])}`)."
+            f"(`REG` `K = {pc_reg['K']:.2f}`, `{pc_reg['Spread_rhythm_only']:.4f}`; `PO` `K = {pc_po['K']:.2f}`, `{pc_po['Spread_rhythm_only']:.4f}`). "
+            f"That primary-run comparison alone does not establish which component drives the combined result."
         ),
         (
-            f"- **Small-$N$ boundary sensitivity:** With only $n = {p_spr['n']}$ clans, `p = {fmt_p(p_spr['p_two_sided'])}` sits right at the `0.05` threshold; "
-            f"a single rank swap in `min_type_n = 10` (`rho = {fmt_rho(s_m10['mean_Spread']['rho'])}`, `p = {fmt_p(s_m10['mean_Spread']['p_two_sided'])}`) "
-            f"or `fine_grid_min5` (`rho = {fmt_rho(s_fg['mean_Spread']['rho'])}`, `p = {fmt_p(s_fg['mean_Spread']['p_two_sided'])}`) "
-            f"crosses `p = 0.05`, though all `6/6` or `7/7` LOCO subsets remain positive in every specification."
+            f"- **Small-$N$ boundary & rank sensitivity:** With only $n = {p_spr['n']}$ clans, `p = {fmt_p(p_spr['p_two_sided'])}` sits right at the `0.05` threshold. "
+            f"Only `fine_grid_min5` differs from the primary run by a single adjacent rank swap (increasing `K`: `{fg_k_ord}` vs. primary `{prim_k_ord}`, "
+            f"with unchanged `mean_Spread` ranks), shifting `rho_Spread` to `{fmt_rho(s_fg['mean_Spread']['rho'])}` (`p = {fmt_p(s_fg['mean_Spread']['p_two_sided'])}`). "
+            f"The stricter `min_type_n = 10` threshold changes multiple ranks in both `K` (increasing `K`: `{m10_k_ord}`) and `mean_Spread`, "
+            f"likewise yielding `rho_Spread = {fmt_rho(s_m10['mean_Spread']['rho'])}` (`p = {fmt_p(s_m10['mean_Spread']['p_two_sided'])}`), "
+            f"while all `6/6` or `7/7` LOCO subsets remain positive across every specification."
+        ),
+        (
+            f"- **Post-hoc date-coverage check:** Equal-coda rarefaction leaves within-clan date concentration intact (full table in the report). "
+            f"`{ph_omit['omitted_clan']}` has the largest single-date share (`{ph_omit['omitted_date']}` contributes `{ph_omit['omitted_codas']:,}/{reg_dc['eligible_codas']:,}` codas, "
+            f"`{100.0 * reg_dc['dominant_date_share']:.1f}%`); omitting that date and repeating the seeded primary calculation gives post-hoc "
+            f"`rho(K, mean_Spread) = {fmt_rho(ph_corr['mean_Spread']['rho'])}` (`p = {fmt_p(ph_corr['mean_Spread']['p_two_sided'])}`) and "
+            f"`rho(K, mean_NND) = {fmt_rho(ph_corr['mean_NND']['rho'])}` (`p = {fmt_p(ph_corr['mean_NND']['p_two_sided'])}`)."
         ),
         (
             "- **Exploratory & clan-label caveat ([T-2419](clan-name-leak.md)):** Because `S02` clan labels come from repertoire-level coda clustering, "

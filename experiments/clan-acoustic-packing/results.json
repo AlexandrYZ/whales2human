@@ -35,6 +35,426 @@
     "sha256": "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf",
     "source_id": "S02"
   },
+  "post_hoc": {
+    "date_coverage": {
+      "FP": {
+        "dominant_date": "2003-07-01",
+        "dominant_date_codas": 200,
+        "dominant_date_share": 0.08074283407347597,
+        "eligible_codas": 2477,
+        "unique_dates": 27,
+        "year_max": 2014,
+        "year_min": 1985
+      },
+      "PALI": {
+        "dominant_date": "2013-02-11",
+        "dominant_date_codas": 348,
+        "dominant_date_share": 0.17042115572967678,
+        "eligible_codas": 2042,
+        "unique_dates": 15,
+        "year_max": 2014,
+        "year_min": 1993
+      },
+      "PO": {
+        "dominant_date": "1987-04-16",
+        "dominant_date_codas": 442,
+        "dominant_date_share": 0.22300706357214933,
+        "eligible_codas": 1982,
+        "unique_dates": 15,
+        "year_max": 1993,
+        "year_min": 1978
+      },
+      "REG": {
+        "dominant_date": "2000-04-09",
+        "dominant_date_codas": 1959,
+        "dominant_date_share": 0.24185185185185185,
+        "eligible_codas": 8100,
+        "unique_dates": 50,
+        "year_max": 2007,
+        "year_min": 1985
+      },
+      "RI": {
+        "dominant_date": "2007-05-26",
+        "dominant_date_codas": 207,
+        "dominant_date_share": 0.11993047508690614,
+        "eligible_codas": 1726,
+        "unique_dates": 19,
+        "year_max": 2013,
+        "year_min": 1985
+      },
+      "SH": {
+        "dominant_date": "2000-10-03",
+        "dominant_date_codas": 772,
+        "dominant_date_share": 0.1694840834248079,
+        "eligible_codas": 4555,
+        "unique_dates": 54,
+        "year_max": 2014,
+        "year_min": 1985
+      },
+      "SI": {
+        "dominant_date": "1999-03-15",
+        "dominant_date_codas": 177,
+        "dominant_date_share": 0.15649867374005305,
+        "eligible_codas": 1131,
+        "unique_dates": 16,
+        "year_max": 2017,
+        "year_min": 1987
+      }
+    },
+    "note": "Post-hoc date-coverage audit and REG dominant-date (2000-04-09) omission sensitivity requested in PR #4561 review; not part of the pre-registered decision gate.",
+    "omit_reg_dominant_date_n500_min5": {
+      "clan_counts": {
+        "FP": 2477,
+        "PALI": 2042,
+        "PO": 1982,
+        "REG": 6141,
+        "RI": 1726,
+        "SH": 4555,
+        "SI": 1131
+      },
+      "clans": [
+        "FP",
+        "PALI",
+        "PO",
+        "REG",
+        "RI",
+        "SH",
+        "SI"
+      ],
+      "correlations": {
+        "NND_dur_overall": {
+          "direction": "less",
+          "draw_rho_ci95": [
+            -0.8002443895363603,
+            0.14505093149398518
+          ],
+          "draw_rho_mean": -0.36939903385368084,
+          "n": 7,
+          "n_perms": 5040,
+          "p_one_sided": 0.2488095238095238,
+          "p_two_sided": 0.4976190476190476,
+          "rho": -0.3214285714285714,
+          "valid_joint_draws": 200
+        },
+        "NND_dur_within_k": {
+          "direction": "less",
+          "draw_rho_ci95": [
+            -0.7822193781913006,
+            0.11036483918020648
+          ],
+          "draw_rho_mean": -0.4056371894183233,
+          "n": 7,
+          "n_perms": 5040,
+          "p_one_sided": 0.1767857142857143,
+          "p_two_sided": 0.3535714285714286,
+          "rho": -0.4285714285714285,
+          "valid_joint_draws": 200
+        },
+        "NND_rhythm_only": {
+          "direction": "less",
+          "draw_rho_ci95": [
+            0.10536522317698128,
+            0.6678835221919889
+          ],
+          "draw_rho_mean": 0.34315386888761645,
+          "n": 7,
+          "n_perms": 5040,
+          "p_one_sided": 0.7511904761904762,
+          "p_two_sided": 0.555952380952381,
+          "rho": 0.2857142857142857,
+          "valid_joint_draws": 200
+        },
+        "Range_dur_overall": {
+          "direction": "greater",
+          "draw_rho_ci95": [
+            -0.11101709295111553,
+            0.6669906650491315
+          ],
+          "draw_rho_mean": 0.2891334794854617,
+          "n": 7,
+          "n_perms": 5040,
+          "p_one_sided": 0.33075396825396824,
+          "p_two_sided": 0.6615079365079365,
+          "rho": 0.21428571428571425,
+          "valid_joint_draws": 200
+        },
+        "Spread_dur_overall": {
+          "direction": "greater",
+          "draw_rho_ci95": [
+            -0.21672943413131893,
+            0.7207499701564472
+          ],
+          "draw_rho_mean": 0.3001380024682732,
+          "n": 7,
+          "n_perms": 5040,
+          "p_one_sided": 0.2779761904761905,
+          "p_two_sided": 0.555952380952381,
+          "rho": 0.2857142857142857,
+          "valid_joint_draws": 200
+        },
+        "Spread_dur_within_k": {
+          "direction": "greater",
+          "draw_rho_ci95": [
+            0.3210508255757694,
+            0.9374254299347291
+          ],
+          "draw_rho_mean": 0.6966047964358008,
+          "n": 7,
+          "n_perms": 5040,
+          "p_one_sided": 0.04404761904761905,
+          "p_two_sided": 0.0880952380952381,
+          "rho": 0.7142857142857142,
+          "valid_joint_draws": 200
+        },
+        "Spread_rhythm_only": {
+          "direction": "greater",
+          "draw_rho_ci95": [
+            0.5761495073938099,
+            0.898246427188579
+          ],
+          "draw_rho_mean": 0.7658539430459641,
+          "n": 7,
+          "n_perms": 5040,
+          "p_one_sided": 0.033134920634920635,
+          "p_two_sided": 0.06626984126984127,
+          "rho": 0.7499999999999999,
+          "valid_joint_draws": 200
+        },
+        "mean_MPD": {
+          "direction": "greater",
+          "draw_rho_ci95": [
+            0.2857142857142857,
+            0.9549937104572925
+          ],
+          "draw_rho_mean": 0.7011642623347787,
+          "n": 7,
+          "n_perms": 5040,
+          "p_one_sided": 0.017063492063492062,
+          "p_two_sided": 0.034126984126984124,
+          "rho": 0.8214285714285713,
+          "valid_joint_draws": 200
+        },
+        "mean_NND": {
+          "direction": "less",
+          "draw_rho_ci95": [
+            -0.5228729922971957,
+            0.52344466582612
+          ],
+          "draw_rho_mean": -0.006328686186977629,
+          "n": 7,
+          "n_perms": 5040,
+          "p_one_sided": 0.35654761904761906,
+          "p_two_sided": 0.7130952380952381,
+          "rho": -0.17857142857142855,
+          "valid_joint_draws": 200
+        },
+        "mean_Spread": {
+          "direction": "greater",
+          "draw_rho_ci95": [
+            0.5582553143392149,
+            0.9549937104572925
+          ],
+          "draw_rho_mean": 0.7916783800983549,
+          "n": 7,
+          "n_perms": 5040,
+          "p_one_sided": 0.017063492063492062,
+          "p_two_sided": 0.034126984126984124,
+          "rho": 0.8214285714285713,
+          "valid_joint_draws": 200
+        }
+      },
+      "excluded_clans": {},
+      "loco": {
+        "mean_NND": {
+          "max_rho": 0.3142857142857143,
+          "min_rho": -0.5428571428571428,
+          "n_predicted_sign": 5,
+          "n_subsets": 7,
+          "subsets": [
+            {
+              "dropped_clan": "FP",
+              "rho": -0.2571428571428571
+            },
+            {
+              "dropped_clan": "PALI",
+              "rho": -0.2571428571428571
+            },
+            {
+              "dropped_clan": "PO",
+              "rho": 0.02857142857142857
+            },
+            {
+              "dropped_clan": "REG",
+              "rho": -0.2571428571428571
+            },
+            {
+              "dropped_clan": "RI",
+              "rho": -0.5428571428571428
+            },
+            {
+              "dropped_clan": "SH",
+              "rho": 0.3142857142857143
+            },
+            {
+              "dropped_clan": "SI",
+              "rho": -0.2571428571428571
+            }
+          ]
+        },
+        "mean_Spread": {
+          "max_rho": 0.8857142857142857,
+          "min_rho": 0.7142857142857143,
+          "n_predicted_sign": 7,
+          "n_subsets": 7,
+          "subsets": [
+            {
+              "dropped_clan": "FP",
+              "rho": 0.7142857142857143
+            },
+            {
+              "dropped_clan": "PALI",
+              "rho": 0.7142857142857143
+            },
+            {
+              "dropped_clan": "PO",
+              "rho": 0.8857142857142857
+            },
+            {
+              "dropped_clan": "REG",
+              "rho": 0.8857142857142857
+            },
+            {
+              "dropped_clan": "RI",
+              "rho": 0.7714285714285715
+            },
+            {
+              "dropped_clan": "SH",
+              "rho": 0.7714285714285715
+            },
+            {
+              "dropped_clan": "SI",
+              "rho": 0.8857142857142857
+            }
+          ]
+        }
+      },
+      "min_type_n": 5,
+      "n_draws": 200,
+      "n_eff": 500,
+      "omitted_clan": "REG",
+      "omitted_codas": 1959,
+      "omitted_date": "2000-04-09",
+      "per_clan": {
+        "FP": {
+          "K": 24.555,
+          "K_paired": 24.245,
+          "NND_dur_overall": 0.04631400593583215,
+          "NND_dur_within_k": 0.1253018714642704,
+          "NND_rhythm_only": 0.10786945102723877,
+          "Range_dur_overall": 1.6634667789855981,
+          "Spread_dur_overall": 0.3616980290498619,
+          "Spread_dur_within_k": 0.21723402235153447,
+          "Spread_rhythm_only": 0.1299211418670339,
+          "mean_MPD": 0.4266590629869227,
+          "mean_NND": 0.2394958742640684,
+          "mean_Spread": 0.2705055320870058,
+          "valid_draws": 200
+        },
+        "PALI": {
+          "K": 22.015,
+          "K_paired": 21.105,
+          "NND_dur_overall": 0.027955833702669096,
+          "NND_dur_within_k": 0.2409756446631107,
+          "NND_rhythm_only": 0.09544154448037848,
+          "Range_dur_overall": 0.9691996242660023,
+          "Spread_dur_overall": 0.2077049475660248,
+          "Spread_dur_within_k": 0.20362312544735173,
+          "Spread_rhythm_only": 0.08229747592278586,
+          "mean_MPD": 0.40400008781344815,
+          "mean_NND": 0.28566693931698817,
+          "mean_Spread": 0.22772648870092335,
+          "valid_draws": 200
+        },
+        "PO": {
+          "K": 16.56,
+          "K_paired": 14.97,
+          "NND_dur_overall": 0.038358019894641215,
+          "NND_dur_within_k": 0.2626562962989467,
+          "NND_rhythm_only": 0.07186850707428726,
+          "Range_dur_overall": 0.9946184330708239,
+          "Spread_dur_overall": 0.2526811037914963,
+          "Spread_dur_within_k": 0.20721018809946087,
+          "Spread_rhythm_only": 0.05673846262698432,
+          "mean_MPD": 0.3979463237708954,
+          "mean_NND": 0.2908381310073793,
+          "mean_Spread": 0.22126299822370502,
+          "valid_draws": 200
+        },
+        "REG": {
+          "K": 17.495,
+          "K_paired": 16.095,
+          "NND_dur_overall": 0.05803516375351075,
+          "NND_dur_within_k": 0.21576573130727034,
+          "NND_rhythm_only": 0.020500163433399297,
+          "Range_dur_overall": 1.523583206457566,
+          "Spread_dur_overall": 0.34212151907256755,
+          "Spread_dur_within_k": 0.1831526618982792,
+          "Spread_rhythm_only": 0.018160043085643663,
+          "mean_MPD": 0.3319112725935455,
+          "mean_NND": 0.22286594858825082,
+          "mean_Spread": 0.185785065701488,
+          "valid_draws": 200
+        },
+        "RI": {
+          "K": 26.83,
+          "K_paired": 26.57,
+          "NND_dur_overall": 0.051560829114466265,
+          "NND_dur_within_k": 0.24199229519083928,
+          "NND_rhythm_only": 0.11017677567362737,
+          "Range_dur_overall": 2.093440309685045,
+          "Spread_dur_overall": 0.3561812316231729,
+          "Spread_dur_within_k": 0.31274510557208324,
+          "Spread_rhythm_only": 0.11261555681319167,
+          "mean_MPD": 0.5723953306116037,
+          "mean_NND": 0.3244018645632125,
+          "mean_Spread": 0.34864408655896617,
+          "valid_draws": 200
+        },
+        "SH": {
+          "K": 29.27,
+          "K_paired": 27.74,
+          "NND_dur_overall": 0.02980668485314995,
+          "NND_dur_within_k": 0.1359329470972461,
+          "NND_rhythm_only": 0.06289034423000321,
+          "Range_dur_overall": 1.499829875224326,
+          "Spread_dur_overall": 0.35033679073573154,
+          "Spread_dur_within_k": 0.2565754077071684,
+          "Spread_rhythm_only": 0.09927818174903624,
+          "mean_MPD": 0.4476783268457117,
+          "mean_NND": 0.21458177945692053,
+          "mean_Spread": 0.28666102555520173,
+          "valid_draws": 200
+        },
+        "SI": {
+          "K": 17.285,
+          "K_paired": 14.925,
+          "NND_dur_overall": 0.07547890501545872,
+          "NND_dur_within_k": 0.18901229386656734,
+          "NND_rhythm_only": 0.0815735343686127,
+          "Range_dur_overall": 1.786091237587422,
+          "Spread_dur_overall": 0.3565190538999011,
+          "Spread_dur_within_k": 0.1861997281865303,
+          "Spread_rhythm_only": 0.07264770780853173,
+          "mean_MPD": 0.3488708469761423,
+          "mean_NND": 0.2270839863459621,
+          "mean_Spread": 0.20558434201812506,
+          "valid_draws": 200
+        }
+      },
+      "seed": 20261228,
+      "target_n": 500
+    }
+  },
   "primary_n500_min5": {
     "clan_counts": {
       "FP": 2477,

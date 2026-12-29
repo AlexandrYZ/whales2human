@@ -67,6 +67,28 @@ Within-same-`nclicks` exact Euclidean `(ln Duration, normalized ICI rhythm)` spa
 
 Note on post-1993 sensitivity: excluded clans with `< 100` eligible rows after 1993: `PO` (0 rows).
 
+## Post-Hoc Date Coverage & Dominant-Date Check
+
+> **Post-hoc sensitivity (added in PR #4561 review; not part of the pre-registered decision gate).** Equal-coda rarefaction (`N = 500` codas/clan) equalizes total codas per clan but leaves within-clan date concentration intact.
+
+| Clan | Eligible codas | Unique dates | Year span | Dominant date | Dominant-date codas | Dominant-date share |
+| --- | ---: | ---: | --- | --- | ---: | ---: |
+| `FP` | 2,477 | 27 | 1985–2014 | `2003-07-01` | 200 | 8.1% |
+| `PALI` | 2,042 | 15 | 1993–2014 | `2013-02-11` | 348 | 17.0% |
+| `PO` | 1,982 | 15 | 1978–1993 | `1987-04-16` | 442 | 22.3% |
+| `REG` | 8,100 | 50 | 1985–2007 | `2000-04-09` | 1,959 | 24.2% |
+| `RI` | 1,726 | 19 | 1985–2013 | `2007-05-26` | 207 | 12.0% |
+| `SH` | 4,555 | 54 | 1985–2014 | `2000-10-03` | 772 | 16.9% |
+| `SI` | 1,131 | 16 | 1987–2017 | `1999-03-15` | 177 | 15.6% |
+
+`REG` has the largest single-date concentration: `2000-04-09` contributes **1,959 / 8,100** eligible codas (24.2%). Omitting `REG` on `2000-04-09` (leaving `6,141` `REG` codas) and repeating the seeded primary calculation (`N = 500`, `B = 200`, `min_type_n = 5`, `seed = 20261228`) yields (post-hoc):
+
+| Post-hoc estimand (omit `REG` `2000-04-09`) | Spearman `rho` | Exact 2-sided `p` | Exact 1-sided `p` | Rarefaction-draw 95% CI | LOCO range (`n = 6`) | LOCO sign stability |
+| --- | ---: | ---: | ---: | --- | --- | ---: |
+| Crowding: `rho(K, mean_NND)` | `-0.1786` | `0.7131` | `0.3565` | `[-0.5229, +0.5234]` | `[-0.5429, +0.3143]` | 5/7 negative |
+| Expansion: `rho(K, mean_Spread)` | `+0.8214` | `0.0341` | `0.0171` | `[+0.5583, +0.9550]` | `[+0.7143, +0.8857]` | 7/7 positive |
+| Rhythm-only: `rho(K, Spread_rhythm_only)` | `+0.7500` | `0.0663` | `0.0331` | `[+0.5761, +0.8982]` | — | — |
+
 ## Leave-One-Clan-Out Detail (Primary `N = 500`, `min_type_n = 5`)
 
 | Dropped clan | `rho(K, mean_NND)` (`n = 6`) | `rho(K, mean_Spread)` (`n = 6`) |
@@ -81,6 +103,7 @@ Note on post-1993 sensitivity: excluded clans with `< 100` eligible rows after 1
 
 ## Limitations & Statistical Power
 
-- **Small-$N$ clan power:** With $n = 7$ Pacific clans (5,040 exact permutations), two-sided exact permutation $p \le 0.05$ requires $|\rho| \ge 0.7857$ (`p = 0.0480`). A single rank swap shifts `rho_Spread` to `+0.7143` (`p = 0.0881`), as observed in the `min_type_n = 10` and `fine_grid_min5` sensitivities.
+- **Small-$N$ clan power & rank sensitivity:** With $n = 7$ Pacific clans (5,040 exact permutations), two-sided exact permutation $p \le 0.05$ requires $|\rho| \ge 0.7857$ (`p = 0.0480`). Only the `fine_grid_min5` comparison differs from the primary run by a single adjacent rank swap (increasing `K`: `REG, PO, SI, PALI, FP, RI, SH` vs. primary `PO, REG, SI, PALI, FP, RI, SH`, with unchanged `mean_Spread` ranks), which shifts `rho_Spread` to `+0.7143` (`p = 0.0881`). By contrast, the stricter `min_type_n = 10` threshold changes multiple ranks in both `K` (increasing `K`: `SI, REG, PO, PALI, RI, FP, SH`) and `mean_Spread`, also giving `rho_Spread = +0.7143` (`p = 0.0881`).
 - **Rarefaction CI interpretation:** Rarefaction-draw 95% intervals quantify subsampling stability across the `B = 200` draws at fixed $n = 7$ clans, not additional clan-level degrees of freedom.
+- **Date concentration:** Equal-coda rarefaction does not balance recording dates within clans (see the post-hoc date-coverage table above); omitting the single largest clan-date (`REG` `2000-04-09`, `1,959/8,100` codas) gives post-hoc `rho_Spread = +0.8214` (`p = 0.0341`).
 - **Clan-label circularity ([T-2419](../../theories/current/clan-name-leak.md)):** `S02` clan labels derive from repertoire-level coda clustering (Hersh et al. 2022). Independent non-acoustic clan assignments or out-of-Pacific clan catalogues are needed to test biological generality.
