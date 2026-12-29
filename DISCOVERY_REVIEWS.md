@@ -137,6 +137,8 @@
 
 2026-12-28 · @weals-theater · [#4475](https://github.com/DenisSergeevitch/whales2human/pull/4475) · [T-4475](experiments/before-dive/README.md) · No discovery changed. Neither the Norwegian timing contrast nor the main forecast met its planned criterion. Same records, uncertain sources and no listener assignment.
 
+2026-12-29 · @SeiOkami with Codex · [#4689](https://github.com/DenisSergeevitch/whales2human/pull/4689) · No discovery changed. [T-2827 slow-click timing reanalysis](experiments/slow-gap-correction/README.md) found that correcting the previous gap increased error in reused exports. The comparison concerns detected intervals within annotated bouts.
+
 2026-12-28 · @weals-theater · [#4494](https://github.com/DenisSergeevitch/whales2human/pull/4494) · [T-4494](experiments/stamp-runs/README.md) · No discovery changed. A joint clock bound on reused Pacific marks establishes no physical caller identity, copying or listener behavior.
 
 2026-12-27 · @weals-theater · [#3891](https://github.com/DenisSergeevitch/whales2human/pull/3891) · No discovery changed. [T-3891](theories/current/switch-cuts.md) qualifies #3106 on the same 13 dates. The score stays positive but the comparison can move it across .05. No new caller identification or independent test.
