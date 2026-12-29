@@ -67758,3 +67758,15 @@ python3 -I experiments/s03-a-vs-i-coda-duration/check.py --data-dir "$D" --score
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0938`, `p = 0.4004`), and `CHECK_PASS max_diff=1.388e-17`.
 
+### T-4110 · Partner coda duration vs. recipient next-turn duration change in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-duration-change-from-partner.md) · [plan](s19a-turn-duration-change-from-partner/plan.md) · [scorer](s19a-turn-duration-change-from-partner/score.py) · [stdlib verifier](s19a-turn-duration-change-from-partner/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-duration-change-from-partner/score.py --self-test
+python3 -I experiments/s19a-turn-duration-change-from-partner/score.py --data-dir "$D" --json-out "$D/t4110.json"
+python3 -I experiments/s19a-turn-duration-change-from-partner/check.py --data-dir "$D" --score-json "$D/t4110.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.2706`, `p = 0.0006`), and `CHECK_PASS max_diff=5.551e-17`.
+
