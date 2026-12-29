@@ -2,6 +2,7 @@
 
     python3 pace.py old TABLES pace-days.csv [PROCESSES]   the years 2015 to 2022 without 2016, which was made with other settings
     python3 pace.py new TABLES new-pace.csv [PROCESSES]    the test on the days of new-days.txt, once. The rule is in plan-pace.md
+    python3 pace.py power                                  how often the rule would say what, if the new years are like the old ones, from pace-days.csv
 
 TABLES is the folder data/BLED of github.com/woestreich/cachalot_seasonal, commit 3b83f194c4, or a folder with tables of the new days made with the same settings. The pace is the time from click to click: the median within a train of 20 even clicks or more, then geometric means of the trains of a day, of the days of a visit and of the visits of a season, each with one vote. Days with trains at most two days apart are one visit. It belongs to winter if most of its days with trains lie in November to April.
 """
@@ -45,13 +46,41 @@ def compare(v, title, times=10000):
     return "held" if x < 1 and below >= 9500 else "not held" if x >= 1 else "open"
 
 
+def slow_visits(v):
+    slow = v.log > np.log(1.2)
+    print(f"visits slower than 1.2 s: {(slow & v.winter).sum()} in winter, {(slow & ~v.winter).sum()} in summer")
+    compare(v[~slow], "Without them")
+
+
+def power(times=2000):
+    """Visits drawn from the old ones, as many as the new days would bring, and the rule with 1,000 drawings each. Then the same with the old difference taken out of the summer"""
+    q = pd.read_csv(HERE / "pace-days.csv")
+    v, new = visits(q), pd.Series((HERE / "new-days.txt").read_text().split())
+    r = np.random.default_rng(1230)
+    old = [v.log[v.winter].to_numpy(), v.log[~v.winter].to_numpy()]
+    share = [k.mean() for k in (q.date.str[5:7].astype(int).isin(z.WINTER), new.str[5:7].astype(int).isin(z.WINTER))]
+    n = [round(len(x) * len(new) * b / (len(q) * a)) for x, a, b in zip(old, (share[0], 1 - share[0]), (share[1], 1 - share[1]))]
+    print(f"visits to expect: {n[0]} in winter and {n[1]} in summer")
+    for title, move in (("like the old years", 0), ("no difference between the seasons", old[0].mean() - old[1].mean())):
+        said = {"held": 0, "open": 0, "not held": 0}
+        for _ in range(times):
+            w, s = r.choice(old[0], n[0]), r.choice(old[1] + move, n[1])
+            below = (r.choice(w, (1000, n[0])).mean(axis=1) < r.choice(s, (1000, n[1])).mean(axis=1)).mean()
+            x = w.mean() - s.mean()
+            said["held" if x < 0 and below >= 0.95 else "not held" if x >= 0 else "open"] += 1
+        print(f"{title}: " + ", ".join(f"{k} {100 * c / times:.0f}%" for k, c in said.items()))
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "power":
+        sys.exit(power())
     files = z.tables(pathlib.Path(sys.argv[2]))
     if sys.argv[1] == "new":
-        days = {d.replace("-", "") for d in (HERE / "new-days.txt").read_text().split()}
-        files = [f for f in files if f.name[5:13] in days]
-        if len(files) != len(days):
-            raise SystemExit(f"{len(files)} of {len(days)} days are there, nothing is told")
+        days = sorted((HERE / "new-days.txt").read_text().split())
+        files = [f for f in files if f"{f.name[5:9]}-{f.name[9:11]}-{f.name[11:13]}" in set(days)]
+        have = sorted(f"{f.name[5:9]}-{f.name[9:11]}-{f.name[11:13]}" for f in files)
+        if have != days:  # every day once
+            raise SystemExit(f"{len(set(have))} of {len(days)} days are there in {len(have)} tables, nothing is told")
     with Pool(int(sys.argv[4]) if len(sys.argv) > 4 else 4) as pool:
         q = pd.DataFrame(pool.imap(one, files, chunksize=10), columns=["date", "trains", "pace"])
     q.to_csv(sys.argv[3], index=False)
@@ -64,12 +93,11 @@ if __name__ == "__main__":
         compare(v[v["first"] < "2025"], "Instrument until August 2024")
         compare(v[v["first"] > "2025"], "Instrument from April 2025")
         compare(pd.concat([visits(pd.read_csv(HERE / "pace-days.csv")), v]), "Old and new years together")
+        slow_visits(v)
     else:
         compare(v[v["first"] < "2017-06-13"], "First hydrophone")
         compare(v[v["first"] >= "2017-06-13"], "Second hydrophone")
-        slow = v.log > np.log(1.2)
-        print(f"visits slower than 1.2 s: {(slow & v.winter).sum()} in winter, {(slow & ~v.winter).sum()} in summer")
-        compare(v[~slow], "Without them")
+        slow_visits(v)
         year = v["first"].str[:4].astype(int) - (v["first"].str[5:7].astype(int) < 5)
         for y in range(2017, 2022):
             x = v[year == y]

@@ -7,7 +7,7 @@
 | The study says | What we found |
 | --- | --- |
 | **Figure 4:** the times from click to click are spread alike in all months. The lowest and the highest of the monthly curves lie close to their mean | These curves are not months. They are twelve overlapping stretches of five to seven years. [Real months differ](#the-twelve-curves-are-not-months) |
-| **Every month** has short times, of females and young (under 0.6 s), and long ones, of adult males (over 0.8 s) | One whale gives both. By the study's own rule both were there [within the first hour of a tag](#one-whale-clicks-fast-and-slow) on 17 of 17 large males and on 31 of 37 females |
+| **Every month** has short times, of females and young (under 0.6 s), and long ones, of adult males (over 0.8 s) | One whale gives both. In the rows that the study's rule keeps both were there [within an hour of the first click of a tag](#one-whale-clicks-fast-and-slow) on 17 of 17 large males and on 31 of 37 females |
 | **A model** in which only the males move does not fit the recordings. It is 31.9 points off, the favoured one 15.6 | It lets every whale that does not move live in the south. [Small changes turn the order around](#small-changes-turn-the-models-around) |
 | **Off Alaska** too, females, young and males are heard "year-round" | True, but [not alike](#off-alaska-the-seasons-differ). In the study it cites the adult males are heard most in summer, the groups of females in spring or autumn |
 
@@ -28,9 +28,9 @@ We took the even trains of clicks of every day from August 2015 to December 2022
 
 In winter the time is 10% shorter (95% limits 2 to 17%, visits drawn anew). It is shorter in all five years that are nearly complete, May 2017 to April 2022, on both hydrophones (16 and 9%), and in the study's own table of clicks, 0.76 against 0.83 s as means of the months. The study finds no change with the season. It compares twelve months at once, with one number for each of 89 months, and this can miss much.
 
-**Most of the difference comes from a few very slow visits.** Without the 23 that are slower than 1.2 s it is 2.5%. Are they slow, or did the finder miss clicks? We went back to the sound of 463 trains of 1.1 s and slower, from 125 days until 9 December 2018 ([`between.py`](between.py)). In three of them, all in winter, two of three clicks were missed. In the other 460 most gaps are empty. The sound of 18 of the 23 slow visits is reserved for tests with a plan, and we have not opened it.
+**Most of the difference comes from a few very slow visits.** Without the 23 that are slower than 1.2 s it is 2.5%. Are they slow, or did the finder miss clicks? We went back to the sound of 463 trains of 1.1 s and slower, from 125 days until 9 December 2018 ([`between.py`](between.py), [every train](between-trains.csv)). Three of them, all in winter, meet our screen for missed clicks: in most of their gaps a sound stands out at both thirds of the way. The other 460 do not, halfway or at the thirds. Five of the 23 slow visits lie in these days, with 27 of the trains, and none of these meets the screen. The other 18 visits come later, when the sound is reserved for tests with a plan.
 
-**These are mostly whales that click alone.** The finder keeps a train only if there are few other clicks around it. Groups of females that hunt together are hardly seen this way. At Blake Escarpment in the Atlantic, where such groups are heard, it found [one train in 60 recordings](https://github.com/lemonleks/whales2human/blob/research/monterey-lengths/experiments/monterey-lengths/plan.md) with known whales.
+**These are mostly trains that stand alone.** The finder keeps a train only if there are few other finds around it. Groups of females that hunt together are hardly seen this way. At Blake Escarpment in the Atlantic, where such groups are heard, it found [one train in 60 recordings](https://github.com/lemonleks/whales2human/blob/research/monterey-lengths/experiments/monterey-lengths/plan.md) with known whales.
 
 **What it means we do not know.** Other whales may come in winter, or the same ones may hunt in another way. And one cannot take summer from winter to find who comes in addition: the visits last longer in winter, and on a day more than one whale can be heard.
 
@@ -56,6 +56,8 @@ Whales that wore a recorder. A train here is 20 clicks or more that follow each 
 | 0.6 to 0.8 s, "mid-size" | 7% | 45% |
 | Over 0.8 s, "adult males" | 1% | 28% |
 
+The study does not look at such trains but at rows of six times or more that round to the same quarter of a second. Within an hour of the first recorded click 17 of 17 tags on large males and 31 of 37 on females have rows whose middle time is under 0.6 s and others where it is over 0.8 s.
+
 So a fast train does not mean a female, and a month with both may have had one male. The mean over an hour tells more: it is under 0.6 s on 36 of 37 tags on females and on 4 of 17 on large males. None of these tags is from the Northeast Pacific, and a tag hears more clicks than a hydrophone far away.
 
 ## A rule makes three humps out of one
@@ -76,7 +78,7 @@ We took the authors' own simulated tracks and let some of the 50 that stay live 
 
 *Shaded: 95% of 500 choices of whales.*
 
-- With 25 to 35 of the 50 in the north it is 13.9 to 14.9 points off, a little better than the favoured model
+- With 25, 30 or 35 of the 50 in the north it is 14.9, 13.9 or 14.6 points off, a little better than the favoured model
 - The gain is all in the north. Off Monterey it fits worse than the favoured one, 14.6 against 9.9 points with 30 in the north
 - The favoured model gains from a small change too. If its northern hydrophone hears a fifth further, it is 13.1 points off
 
@@ -117,7 +119,8 @@ python3 figure4.py cachalot_seasonal/outputs/files/acoustic_outputs figure4.png
 python3 model.py cachalot_seasonal model.png
 python3 humps.py cachalot_seasonal/data/BLED humps.png
 python3 pace.py old cachalot_seasonal/data/BLED pace-days.csv
-python3 between.py cachalot_seasonal/data/BLED
+python3 between.py cachalot_seasonal/data/BLED between-trains.csv
+python3 pace.py power
 python3 north.py AllSites_HourlyBinaryData.csv
 python3 sizes.py tags clall.txt
 python3 sizes.py try clall.txt
