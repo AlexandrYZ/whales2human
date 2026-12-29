@@ -87,6 +87,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 [T-1074 · Overdue returns](../theories/current/overdue-repeat.md#limits-and-replay) · [Plan](overdue-repeat/plan.md) · [Scores](overdue-repeat/result.txt) · [Recount](overdue-repeat/recount.txt). Expect 38 issues and 93 planted false skips, 28 passing both slot checks.
 [T-3771 · False positives in second review](listener-review-errors/README.md) · Exact synthetic replay with a one-error cap.
 
+[T-4501 · Which call gets the credit?](single-credit/README.md) · [Plan](single-credit/plan.md) · [Proof](single-credit/proof.md) · @weals-theater · [#4501](https://github.com/DenisSergeevitch/whales2human/pull/4501). Count one outside start once under the same priorities on observed and rotated marks.
+
 [T-4353 · Which track continues after two bearings cross?](../theories/current/blake-crossings.md) · [Plan](blake-crossings/plan.md) · [Replay](blake-crossings/README.md) · [Recount](blake-crossings/recount.txt). Run `python3 -I experiments/blake-crossings/audit.py` and `python3 -I experiments/blake-crossings/check.py`. Expect two sign changes among five paired forecasts, both in one file.
 
 [T-3747 · Recorder drift and two-track forecasts](../theories/current/flank-yaw.md#replay) · [Plan](flank-yaw/plan.md) · [Audit](flank-yaw/audit.py) · [Independent count](flank-yaw/check.py). On 85 measured directions the first error cap allowing +0.010 on the 0.1° grid was 0.5° per minute.
