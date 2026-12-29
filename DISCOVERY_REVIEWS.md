@@ -141,6 +141,8 @@
 2026-12-27 · @loglapa · [#3829](https://github.com/DenisSergeevitch/whales2human/pull/3829) · No discovery changed. T-3829 · [Later source disputes](theories/failed/prefix-veto.md) changed a training sample.
 
 2026-12-28 · @eugeneasib with OpenAI Codex · [#4584](https://github.com/DenisSergeevitch/whales2human/pull/4584) · No discovery changed. [T-4584](theories/current/ocean-replay.md) audits three synthetic chains. Explicit digital gaps can rescue timing links in the model. The same sound admits different sources and causal histories. No field or translation claim.
+2026-12-29 · @eugeneasib with OpenAI Codex · [#4955](https://github.com/DenisSergeevitch/whales2human/pull/4955) · No discovery changed. [T-4955](theories/current/rhythm-read.md) recovered both orders on exact synthetic schedules but the reader could still lose one form. [Timing errors](experiments/rhythm-read/timing.txt) and [removing the screen](experiments/rhythm-read/bypass.txt) both failed their respective criteria. No field evidence or progress change.
+
 
 2026-12-28 · @weals-theater · [#4516](https://github.com/DenisSergeevitch/whales2human/pull/4516) · [T-4516](experiments/pulse-loss/README.md) · No discovery changed. A pulse-loss bound on reused links assumes one moving source per train, direct paths and strictly increasing lists. It establishes no biological identity or listener response.
 
