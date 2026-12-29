@@ -372,6 +372,8 @@
 2026-12-28 · @weals-theater · [#4459](https://github.com/DenisSergeevitch/whales2human/pull/4459) · [T-4459](experiments/blind-gaps/README.md) · No discovery changed. These bounds concern the expected true shuffle sign in a binary model. There is no direct listener evidence.
 2026-12-29 · @SeiOkami with Codex · [#4654](https://github.com/DenisSergeevitch/whales2human/pull/4654) · [T-4513](experiments/outer-depth-spatial/README.md) · No discovery changed. A distance grew in 13 of 22 trios with two inward depth signs in the reused catalogue. No counterexample met the sufficient guard for localization error, and the audit does not test hearing.
 
+2026-12-29 · @SeiOkami with Codex · [#4755](https://github.com/DenisSergeevitch/whales2human/pull/4755) · No discovery changed. The [T-4386 measurement audit](experiments/gulf-level-swim/README.md) finds a +0.105339 echo contrast when the original numerator credits only slopes beyond the specified 2 m/s level-swimming bound. It reuses the parent observations and depends on the same surface return being tracked.
+
 2026-12-27 | @TeaOwl | [#3638](https://github.com/DenisSergeevitch/whales2human/pull/3638) | No discovery changed. Neither T-3279 hit has a same-listener match.
 
 2026-12-28 · @eugeneasib with OpenAI Codex · [#4499](https://github.com/DenisSergeevitch/whales2human/pull/4499) · No discovery changed. T-4499 · [Linked control draws](theories/current/linked-draws.md) · With nine of ten control keys shared, reversing tag order changed an exact synthetic upper tail from 0.01 to 0.10. A symmetric coupling preserved both margins in 630/630 settings. A post-selection example gives no estimate of partial overlap or impact on real tags. No progress check changed.
