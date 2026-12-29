@@ -68430,9 +68430,10 @@ Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.
 - [Theory note](../theories/failed/s19a-ipi-trend-vs-duration.md) · [Frozen plan](s19a-ipi-trend-vs-duration/plan.md) · [Score](s19a-ipi-trend-vs-duration/score.py) · [Independent check](s19a-ipi-trend-vs-duration/check.py) · [PR #4736](https://github.com/DenisSergeevitch/whales2human/pull/4736)
 
 ```bash
+D=$(mktemp -d)
 python3 experiments/s19a-ipi-trend-vs-duration/score.py --self-test
-python3 experiments/s19a-ipi-trend-vs-duration/score.py --data-dir "$DATA_DIR" --json-out /tmp/s19a-ipi-trend-vs-duration.json
-python3 experiments/s19a-ipi-trend-vs-duration/check.py --data-dir "$DATA_DIR" --json-in /tmp/s19a-ipi-trend-vs-duration.json
+python3 experiments/s19a-ipi-trend-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-ipi-trend-vs-duration.json"
+python3 experiments/s19a-ipi-trend-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-ipi-trend-vs-duration.json"
 ```
 
-Expect: `NOT_SUPPORTED`, `P1=0.0182` (`p=0.5454`, `14` dates, `3185` codas), `CHECK_PASS max_diff=6.939e-18`.
+Expect: `NOT_SUPPORTED`, `P1=0.0272` (`p=0.3849`, `14` units, `3082` items), `CHECK_PASS max_diff=1.735e-17`.
