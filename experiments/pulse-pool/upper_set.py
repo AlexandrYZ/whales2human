@@ -29,11 +29,15 @@ class Grid:
         i, j = np.unravel_index((c * keep).argmax(), f.shape)
         return self.x[i], self.y[j], int(c[i, j]), int(h[i, j]), int(f[i, j])
 
-    def optimize(self, price):
-        a, b = price.numerator, price.denominator
-        c, _, f = self.cells
-        assert (a + b) * self.den < 2**62
-        gain = c * b - f * a
+    def optimize(self, price, wrong=F(0)):
+        from math import lcm
+
+        b = lcm(price.denominator, wrong.denominator)
+        a = int(price * b)
+        e = int(wrong * b)
+        c, h, f = self.cells
+        assert (a + b + e) * self.den < 2**62
+        gain = c * b - f * a - h * e
         # For decreasing scores the minimum accepted margin can only rise.
         optim = np.zeros_like(gain)
         prev = np.zeros(gain.shape[1], dtype=np.int64)
@@ -54,7 +58,7 @@ class Grid:
         mass = tuple(
             int(x) for x in self.cells[:, np.arange(len(path)), path].sum(axis=1)
         )
-        assert mass[0] * b - mass[2] * a == int(np.max(prev))
+        assert mass[0] * b - mass[2] * a - mass[1] * e == int(np.max(prev))
         return mass, coords
 
 
@@ -91,8 +95,17 @@ def show(d):
     ]
     print("Weight for higher false", alpha)
     print("Mixture", *mix, *(float(k) for k in mix))
-    cap = monotone.pair(data, p, F(0))[0]
-    print("Check", cap, cap == mix[0])
+    cap = monotone.certificate(d, monotone.pair(data, p, F(0)))
+    assert cap == mix[0] and mix[1] <= F(1, 20) and mix[2] <= F(1, 10)
+    with (d / "corners.tsv").open("w") as out:
+        print("rule", "weight", "score_ticks", "margin_ticks", sep="\t", file=out)
+        for rule, prob, vertices in (
+            ("high", alpha, high[1]),
+            ("low", 1 - alpha, low[1]),
+        ):
+            for x, y in vertices:
+                print(rule, prob, x, y, sep="\t", file=out)
+    print("Matching upper and lower bounds.")
 
 
 if __name__ == "__main__":

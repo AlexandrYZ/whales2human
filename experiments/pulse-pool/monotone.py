@@ -1,7 +1,6 @@
 """A finite upper bound for sharing a bivariate monotone accept rule."""
 
 import bisect
-import itertools
 import math
 import sys
 from fractions import Fraction as F
@@ -62,17 +61,7 @@ def pair(data, f, b):
     return cap, f, b, edges, scale
 
 
-def run(d):
-    data = lamps(bounds.read(d))
-    candidates = [F(x, 4) for x in range(17)]
-    sol = min(pair(data, f, b) for f, b in itertools.product(candidates, repeat=2))
-    for step in (16, 64, 256):
-        a, b = sol[1:3]
-        coords = (
-            [v + F(i, step) for i in range(-5, 6) if v + F(i, step) >= 0]
-            for v in (a, b)
-        )
-        sol = min(pair(data, f, b) for f, b in itertools.product(*coords))
+def certificate(d, sol):
     cap, f, b, edges, scale = sol
     print("Prices missing, wrong", f, b)
     print("Edges, denominator", len(edges), scale)
@@ -93,6 +82,4 @@ def run(d):
         for edge in edges:
             print(f, b, scale, *edge, sep="\t", file=out)
 
-
-if __name__ == "__main__":
-    run(Path(sys.argv[1]))
+    return cap
