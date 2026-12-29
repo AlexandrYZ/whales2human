@@ -67259,12 +67259,12 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 ```sh
 cd experiments/own-other-adeon
 python3 own.py count > count-after-fix.txt
-OMP_NUM_THREADS=1 python3 own.py power > power.txt     # run before the score; several minutes
+OMP_NUM_THREADS=1 python3 own.py power > power-after-fix.txt   # the power again with the corrected links; several minutes
 OMP_NUM_THREADS=1 python3 own.py score > score.txt
 python3 second.py > second.txt                         # the four fits again, without numpy
 ```
 
-Expected: the files as committed. `count.txt`, `power.txt` and `score-before-fix.txt` were made before a rounding error was corrected (see the page).
+Expected: the files as committed. `count.txt`, `power.txt` and `score-before-fix.txt` were made before a rounding error was corrected (see the page) and are kept as they were; no command here writes them. `power.txt` is the run the plan's note quotes, made before the score. `power-after-fix.txt` was made later: with an own share of 0.5 and nothing from others rule 3 says "little or nothing" in 52% of worlds and is open in 40%, against 53% and 39% before.
 
 ## Other codas during the forecast
 
