@@ -4,7 +4,7 @@ import csv
 import gzip
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
 from statistics import fmean, median
@@ -52,7 +52,7 @@ def apart(a, b):
 class Case:
     season: str
     file: str
-    day: object
+    day: date
     A: int
     B: int
     minute: int
@@ -62,6 +62,8 @@ class Case:
     b: float
     rate: float
     y: float
+    first: int
+    held: float
 
     def history(self):
         z = (self.b + self.usual) / 500
@@ -102,6 +104,7 @@ def cases(season, inventory, exclude, strict):
         counts["tracks"] += len(tracks)
         mid = {i: middle(rows) for i, rows in tracks.items()}
         batch = []
+        memory = {}
         for m in range(30):
             past = {i: [rows[k] for k in (m-2, m-1) if k in rows] for i, rows in tracks.items()}
             past = {i: p for i, p in past.items() if p}
@@ -126,6 +129,9 @@ def cases(season, inventory, exclude, strict):
                 if not partners:
                     counts["no_A"] += 1
                     continue
+                # No knowledge of B's follow-up when first remembering A.
+                for a in partners:
+                    memory.setdefault((a, b), (m, depth[a]-u))
                 future = [float(tracks[b][k]["depth"]) for k in (m+1, m+2) if k in tracks[b]]
                 if len(future) < (2 if strict else 1):
                     counts["insufficient_followup"] += 1
@@ -135,7 +141,7 @@ def cases(season, inventory, exclude, strict):
                 counts["scored_B"] += 1
                 batch.append([Case(season, name, t.date(), a, b, m, 1 / len(partners),
                                    u, depth[a]-u, depth[b]-u, fmean(rates) if rates else np.nan,
-                                   fmean(future)-u) for a in partners])
+                                   fmean(future)-u, *memory[a, b]) for a in partners])
         for group in batch:
             for case in group:
                 case.weight /= len(batch)
@@ -162,7 +168,7 @@ def fits(train, test, conditional):
     beta = fit(X)
     base = Z[:, :-1] @ fit(X[:, :-1]) if conditional else np.zeros(len(test))
     print("A coefficient", round(beta[-1].item(), 8))
-    return base, Z[:, :-1] @ beta[:-1], Z[:, -1] * beta[-1]
+    return base, Z[:, :-1] @ beta[:-1], Z[:, -1] * beta[-1], beta[-1]
 
 
 def worst(x, residual, weights):
@@ -194,29 +200,35 @@ def scores(total):
     """Loss sums are for U, baseline, actual, independent and worst."""
     u, base, actual, independent, bad = np.moveaxis(total, -1, 0)
     s, ind, w = 100 * (base - np.array([actual, independent, bad])) / u
-    return np.stack([s, ind, w, s-w, w-s/2], axis=-1)
+    return np.stack([s, ind, w, s-w, w-s/2, s-ind], axis=-1)
 
 
 def fmt(values):
     return " ".join(f"{v:9.4f}" for v in values)
 
 
-def summarize(daily, equal=False):
+def block_totals(daily):
     blocks = []
+    previous = None
     for d in sorted(daily):
-        if not blocks or d - previous > timedelta(days=1):
-            blocks.append(np.zeros(6))
+        if previous is None or d - previous > timedelta(days=1):
+            blocks.append(np.zeros_like(daily[d]))
         blocks[-1] += daily[d]
         previous = d
-    totals = np.array(blocks)
+    return np.array(blocks)
+
+
+def summarize(daily, equal=False):
+    totals = block_totals(daily)
+    n = len(totals)
     if equal:
         totals /= totals[:, 5:6]
     losses = totals[:, :5]
     full = losses.sum(axis=0)
-    print("blocks", len(blocks), "S independent W S-W W-S/2")
+    print("blocks", n, "S independent W S-W W-S/2 S-independent")
     print("  points", fmt(scores(full)))
-    if len(blocks) > 1:
-        idx = np.random.default_rng(2331).integers(len(blocks), size=(10000, len(blocks)))
+    if n > 1:
+        idx = np.random.default_rng(2331).integers(n, size=(10000, n))
         low, high = np.percentile(scores(losses[idx].sum(axis=1)), [2.5, 97.5], axis=0)
         dropped = scores(full - losses)
         print("  2.5%  ", fmt(low))
@@ -226,10 +238,39 @@ def summarize(daily, equal=False):
     return totals.sum(axis=0)
 
 
+def memory_check(test, y, w, base, h, x, beta):
+    """Post-score diagnostic specified separately in hold-plan.md."""
+    for delay in (0, 2):
+        daily = defaultdict(lambda: np.zeros(4))
+        n = changed = 0
+        for i, c in enumerate(test):
+            if c.minute - c.first < delay:
+                continue
+            n += 1
+            changed += int(c.a != c.held)
+            err = y[i] - h[i]
+            daily[c.day] += w[i] * np.array([
+                y[i]**2, (y[i]-base[i])**2, (err-x[i])**2, (err-beta*c.held)**2,
+            ])
+        losses = block_totals(daily)
+        k = len(losses)
+        draws = np.random.default_rng(2331).integers(k, size=(10000, k))
+
+        def points(sums):
+            u, ref, actual, held = sums.T
+            return 100 * np.stack([ref-actual, ref-held, held-actual], axis=-1) / np.asarray(u)[..., None]
+
+        ci = np.percentile(points(losses[draws].sum(axis=1)), [2.5, 97.5], axis=0)
+        print(f"memory lag>={delay} rows={n} changed={changed} blocks={k} actual/held/difference")
+        print("  points", fmt(points(losses.sum(axis=0))))
+        print("  2.5%  ", fmt(ci[0]))
+        print("  97.5% ", fmt(ci[1]))
+
+
 def audit(train, test, conditional, strict, writer):
     test = [c for c in test if not conditional or np.isfinite(c.rate)]
     print("with B history" if conditional else "A alone")
-    base, h, x = fits(train, test, conditional)
+    base, h, x, beta = fits(train, test, conditional)
     y = np.array([c.y for c in test])
     w = np.array([c.weight for c in test])
     pairs = defaultdict(list)
@@ -270,12 +311,13 @@ def audit(train, test, conditional, strict, writer):
         support[kind] += [1, len(indices), mass.sum()]
 
     full = summarize(daily)
-    if not strict and not conditional:
-        assert len(test) == 3439 and round(scores(full[:5])[0], 1) == 21.3
+    if not strict and not conditional and (len(test) != 3439 or round(scores(full[:5])[0], 1) != 21.3):
+        raise ValueError("Failed to reproduce the parent depth forecast")
     print("  RMSE m, U/base/actual/independent/worst", fmt(np.sqrt(full[:5] / full[5])))
     print("  % of baseline error saved, S/independent/W", fmt(100*(1-full[2:5]/full[1])))
     for season, values in sorted(seasonal.items()):
         print(season, fmt(scores(values[:5])))
+    memory_check(test, y, w, base, h, x, beta)
     if conditional:
         return
     for label, values in sorted(support.items()):
@@ -293,7 +335,7 @@ def audit(train, test, conditional, strict, writer):
         c = test[i]
         print(c.file, f"{c.A}->{c.B} m={c.minute} usual/predicted/outcome m",
               fmt(c.usual + np.array([0, h[i]+x[i], y[i]])))
-    print("UTC start   rows files    S       independent W       S-W       W-S/2")
+    print("UTC start   rows files    S       independent W       S-W       W-S/2    S-independent")
     for d, loss in sorted(daily.items()):
         print(d, f"{nrows[d]:5d} {loss[5]:5.0f}", fmt(scores(loss[:5])))
 
@@ -304,7 +346,7 @@ def main(writer):
         print("MEASUREMENT CHALLENGE" if strict else "PARENT")
         data = {s: cases(s, inventory, exclude, strict) for s in sorted({k[0] for k in inventory})}
         train = data.pop(FIT)
-        test = sum(data.values(), [])
+        test = [row for rows in data.values() for row in rows]
         for conditional in (False, True):
             audit(train, test, conditional, strict, writer)
 
