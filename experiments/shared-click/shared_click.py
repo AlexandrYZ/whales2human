@@ -2,7 +2,7 @@
 
   python3 shared_click.py make INPUTS OUT [seed]       OUT/whole, three repairs (first, second, drop) and two controls (clicks, rows)
   python3 shared_click.py find OUT WORK all [part] [min]   run published commands on whole and, if they print what is published, on the others
-  python3 shared_click.py draws SEEDS WORK part        one program on more draws of the controls, SEEDS/n made by `make INPUTS SEEDS/n n controls`
+  python3 shared_click.py draws SEEDS WORK part        one program on more draws, SEEDS/n made by `make INPUTS SEEDS/n n controls` or `... n apart`
   python3 shared_click.py table WORK                   sort the runs into WORK/results.csv, one row for each program in scope
 
 Start it in the root of a checkout. INPUTS is the folder that ../tag-off/late_codas.py (#4389) describes: S19A is needed, the other files are
@@ -35,6 +35,7 @@ audit = lc.audit
 
 lc.LIMIT = float(os.environ.get("SHARED_LIMIT", 120))              # s for one run of one command
 SEED = 2524
+APART = 8.0                                                        # ms: marks of two whales nearer than this are too rare, see whose_click.py
 REPAIRS, CONTROLS = ("first", "second", "drop"), ("clicks", "rows")
 S19A, S01, DOM = lc.S19A, lc.S01, "S01/DominicaCodas.csv"
 NAMES = lc.NAMES | {S19A: (*lc.NAMES[S19A], "S19A/retagged.csv", "S19A/retag.csv", "S19A/S19A.csv", "S14/dswp-2014-2016-retagged-maor-2025.csv")}
@@ -62,6 +63,47 @@ def without(head, row, gone):
     for name in (x for x in GAPS if x in at):
         v = row[at[name]]
         row[at[name]] = v if isinstance(v, str) else repr(round(v, 7)) if v else "0.0" if pulses else "0"       # each table's own zero
+    return row
+
+
+def apart(head, rows, found, seed):
+    """{row: {click: s to move it}} for the scenario that both whales clicked, a little apart. The marks of a shared click get one distance between
+    0 and APART, drawn at random, half of it to each side of their middle, and a random order. The draw hangs on the seed and on the gaps of the two
+    codas, so S19A and S01 get the same one"""
+    at = {k: n for n, k in enumerate(head)}
+    name = lambda n: " ".join(f"{float(rows[n][at[k]]):.4f}" for k in GAPS[:4])
+    groups = []
+    for m, j, n, k, _ in found:                                    # marks that hang together: a gap of 0 can put two of one row on one of the other
+        near = [g for g in groups if g & {(m, j), (n, k)}]
+        groups = [g for g in groups if g not in near] + [set().union({(m, j), (n, k)}, *near)]
+    out, time = defaultdict(dict), {}
+    for g in groups:
+        first, *others = sorted({n for n, _ in g}, key=lambda n: (marks(head, rows[n])[0], n))
+        where = {(n, k): time.setdefault(n, marks(head, rows[n]))[k] for n, k in g}
+        middle = (min(where.values()) + max(where.values())) / 2
+        rng = random.Random(f"{seed} {rows[first][at['Tag']] if 'Tag' in at else rows[first][at['REC']][:6]} {name(first)} {name(others[0])} {min(k for n, k in g if n == first)}")
+        half, side = rng.uniform(0, APART) / 2000, rng.choice((-1, 1))
+        for (n, k), t in where.items():
+            own = [x for (q, _), x in where.items() if q == n]     # marks of one row keep their distance to each other
+            out[n][k] = middle + (side if n == first else -side) * half + t - sum(own) / len(own) - t
+    return out
+
+
+def moved_marks(head, row, shift):
+    """The row with some clicks moved. Start, duration, gaps follow, and a pulse interval stays with its click if two change places"""
+    at, row, old = {k: n for n, k in enumerate(head)}, list(row), marks(head, row)
+    new = sorted((t + shift.get(k, 0), k) for k, t in enumerate(old))
+    for i, name in enumerate([x for x in GAPS if x in at][:len(new) - 1]):
+        (a, j), (b, k) = new[i], new[i + 1]
+        if k != j + 1 or j in shift or k in shift:
+            row[at[name]] = repr(round(b - a, 7))
+    if "TsTo" in at:
+        row[at["TsTo"]] = repr(round(new[0][0], 4))
+    row[at["Duration"]] = repr(round(new[-1][0] - new[0][0], 7))
+    pulses = {i: row[at[f"IPI{k + 1}"]] for i, (_, k) in enumerate(new) if f"IPI{k + 1}" in at}
+    for i, x in pulses.items():
+        if f"IPI{i + 1}" in at:
+            row[at[f"IPI{i + 1}"]] = x
     return row
 
 
@@ -179,7 +221,7 @@ def twins(head, rows, other, others):
 
 
 def make(inputs, out, seed=SEED, kinds=""):
-    """With kinds="controls" only the two controls, for more draws of them. With "wearer" a fourth repair, chosen after the plan"""
+    """With kinds="controls" only the two controls, for more draws of them. "wearer" and "apart" are scenarios added after the plan, see its notes"""
     inputs, out = Path(inputs).resolve(), Path(out).resolve()
     found = {f.name: f for f in sorted(inputs.rglob("*")) if f.is_file()}
     if out.exists() and any(out.iterdir()):
@@ -192,13 +234,22 @@ def make(inputs, out, seed=SEED, kinds=""):
     others = {name: read(raw[name]) for name in raw if name != S19A}
     same = {name: twins(head, rows, t[0], t[1]) for name, t in others.items()}
     own = {name: repairs(t[0], t[1], shared(t[0], t[1])[0]) for name, t in others.items() if "TsTo" in t[0]}
+    versions["apart"], move = ({}, set()), {S19A: apart(head, rows, clicks, seed)}
+    move[DOM] = {k: move[S19A][n] for n, k in same.get(DOM, {}).items() if n in move[S19A]}
+    move |= {name: apart(t[0], t[1], shared(t[0], t[1])[0], seed) for name, t in others.items() if name in own}
     for kind, (gone, lost) in versions.items():
-        if kind not in dict(controls=CONTROLS, wearer=["wearer"]).get(kinds, ("whole", *REPAIRS, *CONTROLS)):
+        if kind not in dict(controls=CONTROLS, wearer=["wearer"], apart=["apart"]).get(kinds, ("whole", *REPAIRS, *CONTROLS)):
             continue
         sums = {}
         for name in raw:
             if kind == "whole":
                 new = raw[name]
+            elif kind == "apart":
+                h, r2, l2 = (head, rows, lines) if name == S19A else others[name]
+                now = [moved_marks(h, r, move[name][n]) if n in move[name] else list(r) for n, r in enumerate(r2)]
+                history(h, r2, now, set(move[name]), set())
+                new = write(l2, r2, now, set())
+                print(kind, name, sum(map(len, move[name].values())), "marks moved in", len(move[name]), "rows")
             elif name == S19A:
                 changed = [without(head, r, gone[n]) if n in gone else list(r) for n, r in enumerate(rows)]
                 history(head, rows, changed, set(gone), lost)

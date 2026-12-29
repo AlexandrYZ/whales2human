@@ -72,3 +72,12 @@ One row for each program in scope in `results.csv`, also for those not run. The 
 - **Ten slow programs.** `click_avoid.py` was compared. `shared_overlap.py` stops on repaired tables, because it finds no shared clicks there. `answer-or-together/score.py` did not end in 600 s. `near-start-bound/run.py` lacks the sound of S04. `wearer_join.py` was stopped, because T-2538 had answered the same question for it, and `prolong.py` and the rest for want of time. Programs that start several processes got one or two.
 - **Side checks.** A command can print a count and not the result of its page. The column `tests` says `main` if we saw the main result in the output, or, unread, if the number stands above the first heading of the page.
 - **Twenty more draws** of the controls were made for each result that depends on the choice.
+
+## After two reviews: a fourth scenario (29 December, 15:10, before its first run)
+
+Two independent checks of the first version read the second tag as we did not: often a shared mark stands for **two clicks**, one of each whale, that came too close together to get a mark each. Marks of two whales 1 to 8 ms apart are too rare, by about the number of the shared ones. So `first` and `second` can take away a real click. They are scenarios and restore nothing. We therefore add:
+
+- **`apart`: both whales clicked, a little apart.** For each shared mark one distance is drawn, evenly from 0 to 8 ms. The two marks move apart around their middle, half of the distance each, in a random order. `TsTo`, `Duration` and `ICI` follow, the number of clicks, the pulse intervals and everything else stay. If more than two marks hang together, because a gap is 0, they get one draw. S19A and S01 get the same draw for the same call. 20 draws, seeds 1 to 20.
+- **For which results:** those flagged so far, by us or by the reviews: T-747, T-284, #1086, T-770, T-1278, T-1028, T-39, T-271, T-319, T-451 and T-310.
+- **What is counted:** the draws in which the rule of the study's own plan gives another verdict than on the published table. [verdicts.py](verdicts.py) holds these rules. It was written before the first run of `apart` and tried on the runs of the other scenarios. The controls of T-1028, T-39, T-271, T-310 and T-451 get their 20 draws too and are judged by the same program.
+- **What it will say:** if `apart` never changes a verdict, the study is safe if the marks are two clicks, and depends on them only if they are one.
