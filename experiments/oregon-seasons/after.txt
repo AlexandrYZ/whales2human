@@ -1,0 +1,22 @@
+a whale by the rule, autumn: 29 pictures, both say sperm whale in 10
+a whale by the rule, spring: 30 pictures, both say sperm whale in 17
+no train: 20 pictures, both say sperm whale in 0
+rejected, knocking or many clicks: 20 pictures, both say sperm whale in 0
+loudest train, middle: 70.0 dB of a count if both say sperm whale, 63.2 if not
+recordings whose packets all carry one time: 38, from 2023-06-07 to 2023-06-29
+as counted: +24.1, +40.4, +13.3, mean 25.94
+with the ears of autumn: +21.8, +39.1, +10.7, mean 23.87
+after the judges, without the ears: +13.2, +26.9, +9.9, mean 16.69
+after both, the last step of the plan: +12.1, +26.1, +8.3, mean 15.52
+the same, each judged file weighted like its day in the count: +12.8, +24.8, +6.9, mean 14.85
+one picture less confirmed in 2017 spring: mean 14.56
+one picture more confirmed in 2022 autumn: mean 14.87
+one picture less confirmed in 2022 spring: mean 13.99
+one picture less confirmed in 2023 spring: mean 14.52
+without one of the eight trains that were laid in, mean: 15.66, 15.74, 15.15, 15.67, 15.50, 14.60, 15.64, 14.94
+without a whale in the 4 files of 201 with a rhythm like a machine's, as counted: +24.1, +37.0, +13.3, mean 24.83
+the same, after both: +12.1, +24.2, +8.3, mean 14.87
+without one pair of seasons, as counted: mean 26.9, 18.7, 32.2
+without one pair of seasons, after both: mean 17.2, 10.2, 19.1
+without May and November, Oregon: +29.3, +45.6, +1.4, mean 25.42
+without May and November, Monterey: -9.0, -20.2, -0.4, mean -9.86

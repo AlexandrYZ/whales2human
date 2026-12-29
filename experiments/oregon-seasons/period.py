@@ -7,12 +7,13 @@ python3 period.py tell LIST.csv RAW [EVERY]     fetches the files of a list, or 
 import pathlib
 import sys
 
-import days
 import numba
 import numpy as np
 import pandas as pd
+
+import days
 import pilot
-from fetch import fetch
+from fetch import known, save
 
 HERE = pathlib.Path(__file__).resolve().parent
 PERIODS, WIDTH = np.arange(1.0, 3.0, 1e-5), 0.002  # s
@@ -47,12 +48,12 @@ def files(archive):
     f = days.whole(archive)
     f = f[f.date.str[:7].isin(["2018-02", "2018-03", "2018-05", "2018-06"])]
     f = f.groupby(f.date.str[:7]).sample(2, random_state=2018).assign(season="February to June 2018")
-    pd.concat([q, f])[["season", "date", "time", "file"]].to_csv(HERE / "period.csv", index=False)
+    save(pd.concat([q, f])[["season", "date", "time", "file"]], "period.csv")
 
 
 def tell(name, raw, every=1):
     for r in pd.read_csv(name).iloc[:: int(str(every))].itertuples():
-        a, share = period(pilot.read(fetch(raw, r.date, r.file))[0])
+        a, share = period(pilot.read(known(name, raw, r))[0])
         print(f"{r.season}, {r.date} {r.time[:5]}: {a:.4f} s in {share:.0%} of the cycles", flush=True)
 
 

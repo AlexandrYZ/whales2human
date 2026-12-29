@@ -1,0 +1,123 @@
+# From autumn to spring sperm whale detection rates rose off Oregon and fell off Monterey, in three pairs of seasons
+
+29 December 2026, @lemonleks, [#5004](https://github.com/DenisSergeevitch/whales2human/pull/5004). [The plan](plan.md) was public before the count. It is a second version, because the first failed its own test of hearing, and so the count is no blind confirmation. Counted once.
+
+**In three pairs of seasons a program found sperm whale clicks off Oregon in more recordings of April to June (31 to 47%) than of the October to December before (7 to 19%). On the same 333 days the detections off Monterey, 880 km further south, went the other way: whales on 55 to 60% of the autumn days and on 20 to 47% of the spring days.** This is exploratory. Most of the half of Monterey was known before.
+
+**The direction is well supported, the size is not.** The plan asked for more than 15 points of difference off Oregon in the mean. As counted there are 25.9. After its two corrections, for hearing and for what two AI reviewers confirm, 15.5 are left. So the rule held, but only just, and small changes of the last step would undo it.
+
+![Three pairs of seasons. Off Monterey the share of days with sperm whales falls from autumn to spring, from 60 to 39%, 55 to 20% and 56 to 47%. Off Oregon the share of recordings with sperm whales rises, from 7 to 31%, 7 to 47% and 19 to 33%](seasons.png)
+
+## What came out
+
+| The same days | Oregon, October to December | April to June | Difference | Monterey, October to December | April to June | Difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2016 and 2017 | 7.1% | 31.1% | **+24.1** | 59.6% | 39.3% | −20.3 |
+| 2021 and 2022 | 6.7% | 47.0% | **+40.4** | 55.0% | 20.0% | −35.0 |
+| 2022 and 2023 | 19.4% | 32.7% | **+13.3** | 56.5% | 47.2% | −9.3 |
+| Mean | | | **+25.9** | | | −21.5 |
+
+*Oregon: the share of a day's recordings of five minutes in which the rule hears a sperm whale, two or three a day, then the mean over the days. Monterey: the share of days with sperm whales in 23 hours of sound or more, by the detector and the rule of Oestreich and others 2024 ([paper](https://doi.org/10.1186/s40462-024-00500-x), [open copy](https://pmc.ncbi.nlm.nih.gov/articles/PMC11421108/)). So compare the direction, not the size.*
+
+| Mean difference off Oregon | Points |
+| --- | ---: |
+| As counted | 25.9 |
+| Spring with the ears of autumn | 23.9 |
+| Each season times the part that both reviewers confirm | 16.7 |
+| Both, the last step of the plan. More than 15 were asked, and more in spring in all three years | **15.5** |
+
+**The rule held.** Then GPT-6.3 Astra asked how much hangs on small things, and we tried it ([`after.py`](after.py), [output](after.txt)). This changes no verdict:
+- **Another fair weighting gives 14.85.** The plan counts each judged recording alike. If it is weighted like its day in the count, the last step falls below 15
+- **One picture can turn it:** one confirmed less in the spring of 2017, 2022 or 2023, or one more in the autumn of 2022, gives 14.0 to 14.9
+- **Without one of the three pairs** the last step gives 10.2 to 19.1, and 18.7 to 32.2 points as counted
+- **Without one of the eight trains** that the test of hearing lays in (below) it gives 14.60 to 15.74. Two of the eight bring it below 15
+
+**Seen after the count:** the year with the largest difference off Oregon also has the largest off Monterey, and the smallest goes with the smallest. With three years that is a hint and no more.
+
+## How we counted
+
+- **Where.** Hydrophone HYDBBA105 of the NSF Ocean Observatories Initiative at Oregon Offshore, 44.37° north, on the slope, 581 m deep. It is replaced every summer. Each autumn and the spring after it were heard by the same instrument
+- **What.** One recording of five minutes every 520 minutes, on all days with enough sound at both places ([how they were chosen](plan.md#the-question)). We began with 870 recordings of 337 days. Four days of spring 2023 turned out to have less than 23 hours off Monterey ([`hours.csv`](hours.csv)). Without them 859 recordings of 333 days are left
+- **The rule** is that of [T-1778](../oregon-pair/README.md) by @yesetsissenov for this hydrophone: a train of ten clicks or more that is like a sperm whale's, while the station itself does not knock. We changed one thing. The station sends a ping at a strict rhythm, and T-1778 looks for that of 2023 and 2024. Here it is taken away at the rhythm of each year, 2.190 s in the first pair and 1.881 s in the two others
+
+## Can we trust it?
+
+**Are they sperm whales?** GPT-6.3 Astra (at low effort) and Claude Fable 5.2 (at medium effort) looked at 99 pictures of 20 seconds each, mixed, without date, season or our answer ([their answers](judged.csv), [the brief](brief.md)). No person has listened yet.
+
+| | Pictures | Both say sperm whale |
+| --- | ---: | ---: |
+| With a whale by our rule, October to December | 29 | 10 |
+| With a whale by our rule, April to June | 30 | 17 |
+| Without any train of clicks | 20 | 0 |
+| Rejected by our rule, although there is knocking or many clicks | 20 | 0 |
+
+The trains that both confirm are mostly loud and long. The others are 7 dB fainter in the middle, and there the reviewers often cannot tell. The dashed line in the picture is an estimate: the share of each season times the part of its pictures that both accept, without the correction for hearing. It is 1 to 10% in autumn and 16 to 28% in spring.
+
+**Some trains hold a rhythm like a machine's.** In four of the 201 recordings with a whale by our rule, all of spring 2022, eight gaps in a row or more differ by less than 0.5 ms, at about 2.2501 s ([`strict.csv`](strict.csv)). It is not the ping that we take away, and we do not know what it is. If none of the four had a whale, the difference of that pair would be 37.0 points and not 40.4, and the last step of the plan 14.87.
+
+**Does the station hear as well in autumn as in spring?** We laid eight loud trains of clicks, all from the spring of 2024, at four levels into 24 recordings of each season in which the rule hears no whale:
+
+| Found, of 192 trials | Autumn | Spring |
+| --- | ---: | ---: |
+| 2016 and 2017 | 105 | 100 |
+| 2021 and 2022 | 94 | 91 |
+| 2022 and 2023 | 89 | 97 |
+
+By the plan we lowered the shares of spring by 3 to 8%, by how often these trains were found in autumn and in spring. The differences are then 21.8, 39.1 and 10.7 points. This tests a few loud trains and not real whales. No level that we tried was found nine times in ten in every season.
+
+**The first version of this test failed,** and we saw then that the springs have more sounds. In spring 2022 it found only 25% of the loudest trains. Two likely reasons: it laid them into recordings that were already dense with clicks, and it missed the station's ping. We changed both at once before the count, so we cannot say which it was. [The plan](plan.md#what-the-first-version-gave-and-why-there-is-a-second) tells it in full, and [here is its first version](https://github.com/lemonleks/whales2human/blob/f48cf2ce0b/experiments/oregon-seasons/plan.md).
+
+**The direction stays the same in other checks:**
+
+| Spring less autumn off Oregon, points | 2016 and 2017 | 2021 and 2022 | 2022 and 2023 |
+| --- | ---: | ---: | ---: |
+| Each month with the same weight | +29.1 | +40.4 | +15.8 |
+| Among recordings with the same noise | +22.0 | +37.2 | +13.6 |
+| Only from 03:00 to 12:59 UTC | +24.7 | +36.3 | +13.3 |
+| Only at other hours | +20.8 | +41.8 | +11.5 |
+| Without the longest stay of each season | +23.1 | +40.0 | +10.7 |
+| Without the days of the first test | +22.4 | +45.8 | +10.1 |
+| Days with a whale in any recording, autumn and spring | 17 to 52% | 15 to 78% | 35 to 53% |
+
+The last pair is the weakest. In October 2022 whales are in 34% of the recordings, more than in June 2023 (21%). Without November and May hardly anything is left of this pair, at both places (+1.4 and −0.4).
+
+## What it does not tell
+
+- **That whales swim from one place to the other.** [Oestreich and others](https://pmc.ncbi.nlm.nih.gov/articles/PMC11421108/) think that they follow their food north in summer. This count fits that, and it does not show it. A place can be busier because more whales come, because they stay longer, because they click more, or because sound carries farther in that season
+- **How many there are, or who they are.** An earlier count found clicks here that fit [large males](https://github.com/DenisSergeevitch/whales2human/pull/4927)
+- **Winter and summer.** January to March against July to September has [its own plan](plan-winter.md) and is not counted yet
+- One hydrophone at each place, three years of ten
+
+## Take the data
+
+- [`slots-files.csv`](slots-files.csv): a row for each of the 870 recordings: whale or not, knocking, number and loudness of the trains, noise. [`slots-inputs.csv`](slots-inputs.csv): their names, sizes and SHA-256. In 38 of June 2023 all packets carry the same time (`back`). The sound runs on from one to the next without a jump, so we took them in their order
+- [`monterey.csv`](monterey.csv): yes or no off Monterey for the same days, and by whom
+- [`pilot2-plants.csv`](pilot2-plants.csv), [`pilot2-inputs.csv`](pilot2-inputs.csv): each train that we laid in, and each recording that we tried for it
+- What the programs printed: [`told.txt`](told.txt), [`judged.txt`](judged.txt), [`after.txt`](after.txt), [`pilot2.txt`](pilot2.txt), and of the failed test [`pilot.txt`](pilot.txt)
+
+## Run it
+
+From the tables here, without any sound, in this folder. The programs write nothing into the repository:
+
+```sh
+work=$(mktemp -d)
+export PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR="$work/numba"
+python3 tell.py oregon               # the rule for Oregon
+python3 tell.py judged               # the same after the two reviewers
+python3 tell.py both monterey.csv    # the same days off Monterey
+python3 after.py                     # how much hangs on small things
+python3 figure.py "$work/seasons.png"
+```
+
+From the sound, 33 GB, each file checked by its SHA-256. A processor needs about 18 seconds and 1.3 GB of memory for a file:
+
+```sh
+python3 fetch.py slots.csv "$work/raw"
+python3 measure.py run slots.csv "$work/raw" "$work/out" && python3 measure.py table slots.csv "$work/out"    # the table of slots-files.csv, it says where it lies
+```
+
+We used Python 3.12, numpy 2.5.5, scipy 1.18.1, pandas 3.1.2, numba 0.68.1, obspy 1.5.2 and matplotlib 3.11.2. `days.py`, `pilot.py`, `judges.py` and `monterey.py` made the lists, the test of hearing, the pictures and `monterey.csv`, and say at their head how. The days, and yes or no off Monterey, replay from the tables here. OOI's list of files of 29 December 2026 and our scan of MBARI's sound of 2023 are not supplied for a rebuild from the source. The scan is that of [#4915](https://github.com/DenisSergeevitch/whales2human/pull/4915) at [08c12c814a](https://github.com/lemonleks/whales2human/tree/08c12c814afea2dd531d563c4fe45c76f77a5bc0/experiments/monterey-2016).
+
+*Sound off Oregon: [Ocean Observatories Initiative](../../SOURCES.md#s-ooi-oregon-offshore-hydrophones), HYDBBA105, October 2016 to June 2017 and October 2021 to June 2023. The rule and the first count of this station are by @yesetsissenov ([T-1778](../oregon-pair/README.md)). Off Monterey: the table of William K. Oestreich and others ([MIT](https://github.com/woestreich/cachalot_seasonal/blob/3b83f194c4cbd3851865e5a922436273975a0b54/LICENSE)) for 228 days, our repeat of 2016 for 52, and our copy of their detector for the 57 of 2023. Pacific Ocean Sound Recordings was accessed on 29 December 2026 from https://registry.opendata.aws/pacific-sound. It is by the Monterey Bay Aquarium Research Institute, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+
+*This material is based upon work supported by the Ocean Observatories Initiative (OOI), a major facility fully funded by the US National Science Foundation under Cooperative Agreement No. 2244833, and the Woods Hole Oceanographic Institution OOI Program Office.*

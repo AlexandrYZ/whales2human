@@ -12,11 +12,14 @@ import sys
 import matplotlib
 import numpy as np
 import pandas as pd
+
 import pilot
 import tell
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+
+from fetch import outside, pinned, same, save
 
 HERE = pathlib.Path(__file__).resolve().parent
 FS, PIECE, EACH, NONE, ODD = pilot.FS, 20, 10, 20, 20  # samples a second, seconds shown, files of a season, files without a train, files that the rule rejects although they knock or have many clicks
@@ -67,9 +70,10 @@ def draw(raw, out, blind):
     some.append(q[(q.trains == 0) & ~odd].sample(NONE, random_state=int(r.integers(1 << 30))))
     some.append(q[odd].sample(min(ODD, odd.sum()), random_state=int(r.integers(1 << 30))).assign(odd=1))
     some = pd.concat(some).sample(frac=1, random_state=int(r.integers(1 << 30))).reset_index(drop=True)
+    pins, out, blind = pinned(HERE / f"{tell.SLOTS}.csv"), outside(out), outside(blind)
     blind.mkdir(parents=True)
     for n, s in enumerate(some.itertuples(), 1):
-        x, _ = pilot.read(raw / s.file.replace(":", ""))
+        x, _ = pilot.read(same(raw / s.file.replace(":", ""), pins[s.file]))
         picture(x, *shown(x, s, out), blind / f"{n:02d}.png")
     some.assign(number=range(1, len(some) + 1)).fillna({"odd": 0})[["number", "season", "date", "time", "yes", "odd"]].to_csv(out / "key.csv", index=False)
     print(len(some), "pictures")
@@ -80,7 +84,7 @@ def answers(out, a, b):
     A, B = (pd.read_csv(f).set_index("number").answer.str.strip() for f in (a, b))
     assert all(set(v.index) == set(key.number) and v.index.is_unique and v.isin(ANSWERS).all() for v in (A, B)), "an answer is missing"
     key["a"], key["b"] = key.number.map(A), key.number.map(B)
-    key.to_csv(HERE / tell.JUDGED, index=False)
+    save(key, tell.JUDGED)
     for name, k in (("files without a train", (key.yes == 0) & (key.odd == 0)), ("files that the rule rejects although they knock or have many clicks", key.odd == 1)):
         print(
             f"{name}: called sperm whale by the first {(key.a[k] == ANSWERS[0]).sum()}, the second {(key.b[k] == ANSWERS[0]).sum()} and both {((key.a == ANSWERS[0]) & (key.b == ANSWERS[0]))[k].sum()} of {k.sum()}, by season",
