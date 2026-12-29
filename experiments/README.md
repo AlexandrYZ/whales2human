@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-4515 · Strictly causal 6-channel S08 test of W01](../theories/current/s08-causal-6ch-w01.md) ([#4515](https://github.com/DenisSergeevitch/whales2human/pull/4515)) · [Plan](s08-causal-6ch-w01/plan.md) · [Replay](s08-causal-6ch-w01/README.md) · [Results](s08-causal-6ch-w01/results.txt). Run `python3 -I experiments/s08-causal-6ch-w01/recount.py` offline (`ALL CHECKS PASS`; `5` eligible trains in `Stratum A`, `0` in `Stratum B`, `0` matched peers, Gate 0 `UNDERPOWERED`).
+
 [T-4383 · Two Cabrera releases](paired-release-check/README.md) · [Plan](paired-release-check/plan.md). Run `python3 -I experiments/paired-release-check/check.py` with network access. Expect 6,147 FLAC fingerprint matches, no shared basenames and five flagged endpoint discrepancies.
 
 [T-4019 · Unknown-count coda repair](../theories/failed/coda-unknown-corruption.md) · [Frozen plan](coda-unknown-corruption/plan.md) · [Replay and exact counts](coda-unknown-corruption/README.md) · [Review plan](coda-unknown-corruption/review-plan.md) · [120-panel mechanism audit](coda-unknown-corruption/mechanism-report.md). The primary gate fails; compare oracle restrictions, five template banks and independent checks.
@@ -11,6 +13,20 @@
 [T-4484 · Past measured sonar dose](sonar-dose-forecast/README.md) · [#4484](https://github.com/DenisSergeevitch/whales2human/pull/4484) · [Frozen plan](sonar-dose-forecast/plan.md) · [Results](sonar-dose-forecast/result.json) · [Independent check](sonar-dose-forecast/check.json). 630 overlapping forecasts across seven recording groups (six supported); dose worsened held-group Brier 0.232504→0.233479; 198/199 local decoys matched/exceeded real; future dose better than past; no discovery changed.
 
 [T-4503 · Pacific local composition and directional order](pacific-local-order/README.md) · [#4503](https://github.com/DenisSergeevitch/whales2human/pull/4503) · [Frozen plan](pacific-local-order/plan.md) · [Results](pacific-local-order/result.json) · [Independent check](pacific-local-order/check.json) · [Conditional clock guard](pacific-local-order/guard.json). A: 7,401 steps/58 dates, 10.304 pp session excess falls to 2.172 pp with 30s mixture; B: 5,409 cases/51 dates/7 held years, symmetric loss 2.985962 vs directed 2.995335; conditional clock guard 3,874 cases, 0/7 years favor direction. Both frozen gates fail; no biological or discovery claim.
+
+[T-4511 · Count-controlled shape transport and role specificity](shape-affinity-transfer/README.md) · [#4511](https://github.com/DenisSergeevitch/whales2human/pull/4511) · [Frozen plan](shape-affinity-transfer/plan.md) · [Aggregate results](shape-affinity-transfer/result.json) · [Independent replay](shape-affinity-transfer/check.py). A: 3,868 Pacific cases, +0.03446 nats within count; 276 Dominica cross-role cases, +0.01114 over local baseline, 5/9 days improve vs transferred count. B: +0.01698 vs own-role factor, +0.00869 vs count baseline; only 1/199 shape decoys worse. Both frozen gates failed.
+
+[T-4528 · Joint marked feeding-state forecast and synchronization feasibility](joint-feeding-state/README.md) · [#4528](https://github.com/DenisSergeevitch/whales2human/pull/4528) · [Plan](joint-feeding-state/plan.md) · [Results](joint-feeding-state/result.json) · [Independent check](joint-feeding-state/check.py). Under-supported: 585 paired windows, four dates (three supported). J 0.960041 to D 0.960674 nats; no incremental association gain. Coverage 144 exact-grid windows; 1,911 within 30 s, not scored. 14,400 synthetic prospective realizations show the design needs substantially more independent coverage.
+
+[T-4529 · Exact group-level design for two content-specific playback contrasts](causal-specificity/README.md) · [#4529](https://github.com/DenisSergeevitch/whales2human/pull/4529) · [Plan](causal-specificity/plan.md) · [Results](causal-specificity/result.json) · [Independent check](causal-specificity/check.py). Design only: historical 4 groups, 66 bouts; aggregate post/pre cessation 10/31 vs 8/32. Four independent paired groups cannot attain one-sided .05. Hypothetical 80% directional probability requires 23 groups for conservative joint power ≥80%; no new causal claim.
+
+[T-4530 · Does received acoustic density distinguish projected visual overlap?](multimodal-overlap/README.md) · [#4530](https://github.com/DenisSergeevitch/whales2human/pull/4530) · [Plan](multimodal-overlap/plan.md) · [Results](multimodal-overlap/result.json) · [Independent check](multimodal-overlap/check.py). Under-supported: 29 eligible windows in two camera groups; 16 + 1 matched pairs; equal-group rank fraction 0.28125, shuffle p=.68. Projection is not contact or source identity.
+
+[T-4531 · Can prior same-unit catalogue presence predict newly catalogued types?](cultural-catalogue/README.md) · [#4531](https://github.com/DenisSergeevitch/whales2human/pull/4531) · [Plan](cultural-catalogue/plan.md) · [Results](cultural-catalogue/result.json) · [Independent check](cultural-catalogue/check.py). Under-supported: 1,504 eligible named rows, five focal-years, three years, two units, 11 targets. Clan prior 2.2814 to blended unit prior 2.2372 nats (+1.94%, CI crosses zero); other-unit decoy 2.2653. Catalogue presence is not acquisition or hearing.
+
+[T-4532 · Can acoustic pace reconstruct Hatteras instrument echo depth?](environment-echo-depth/README.md) · [#4532](https://github.com/DenisSergeevitch/whales2human/pull/4532) · [Plan](environment-echo-depth/plan.md) · [Results](environment-echo-depth/result.json) · [Independent check](environment-echo-depth/check.py). Not supported: 204 matched hours, 56 held weeks; 38 kHz MAE 19.526 to 19.801 m (−1.41%); 125 kHz +1.42%. Echo depth is not whale-specific prey or intentional signal content.
+
+[T-4533 · Cross-tag held-gap timing correction](dual-view-timing/README.md) · [#4533](https://github.com/DenisSergeevitch/whales2human/pull/4533) · [Frozen plan](dual-view-timing/plan.md) · [Results](dual-view-timing/result.json) · [Independent replay](dual-view-timing/check.py). NOT_SUPPORTED: 365 full pairs, four dates; uncorrected 0.25468 ms vs additive 0.34012 and scale 0.35824 ms (−33.55%, −40.66%). Adjacent 0.24463 ms uncertain; selection stress 126,000 synthetic draws shows matching itself may create negative adjacent discrepancy.
 
 [T-4022 · Short-to-long coda fragments](short-long-motifs/README.md) · [#4022](https://github.com/DenisSergeevitch/whales2human/pull/4022) · [Frozen plan](short-long-motifs/plan.md) · [Results](short-long-motifs/result.json) · [Independent replay](short-long-motifs/check.py). 779 unseen-position predictions, ordered 1.65711 bits/gap vs 1.31702 even pace; failed joint gate. 4,674 independent model predictions verified.
 
@@ -177,7 +193,11 @@ python3 -I experiments/s2760c-multisite-pilot-silence/make_chart.py \
 Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]`), `Arm 2 NO SILENCE >= 15%` (`n=5,706`, `Δ_AB=-0.0593 [-0.1190, +0.0015]`), `33/33` strata exact, `RECOUNT: PASS`.
 
 
+[T-4508 · Pooled outside sources](pooled-runs/README.md) · [Plan](pooled-runs/plan.md) · [Proof](pooled-runs/proof.md) · [Sampling rule](pooled-runs/audit.md). Sharp bounds when individual shares and the true change rate are known.
+
 [T-3448 · The BLE coda candidate list shares 33 of 190 file pairs and 12 of 15 dates](panel-overlap/README.md) · [Plan](panel-overlap/plan.md) · [Output](panel-overlap/result.txt). The full T-3198 candidate screen intersects 33/190 T-3063 file pairs by exact key, 176/190 by date and 182/190 with a one-day buffer. A year shift gives 0, 2 and 21. The register now has 76 keys on 17 dates.
+
+[T-4509 · One distance](shared-distance/README.md) · [Plan](shared-distance/plan.md) · [Proofs](shared-distance/method.md). Common-distance screen, emission order and explicit direct paths for linked S19A pulses.
 
 [T-3789 · Repeated 1+1+3 shape](repeat-shape/README.md) · [#3789](https://github.com/DenisSergeevitch/whales2human/pull/3789) · [Plan](repeat-shape/plan.md) · [Result](../theories/failed/repeat-shape.md). Replay 539 triples and two checks of the minimum number of calls to move under a 2 ms internal-click stress test.
 
@@ -193,6 +213,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T-3814 · Can the right deadline rescue a return forecast?](return-horizon/README.md) · [Result](../theories/failed/return-horizon.md) · [Bounds](return-horizon/bounds.md). The best common blend of five forecasts gained less than 0.004453 across four groups on the full roster. [Score deletions](return-horizon/bounds.md#score-deletions) include the clip that reverses the comparison to wearer history. Includes May insertion and role checks.
 
 [T-3507 · First vs. final interval variability in regular (`even`) codas (`S02`, `S01`, `S782M`, `S19A`)](cross-ocean-even-coda-first-vs-last-var/plan.md) · [`score.py`](cross-ocean-even-coda-first-vs-last-var/score.py) · [`check.py`](cross-ocean-even-coda-first-vs-last-var/check.py) · [Report](../theories/failed/cross-ocean-even-coda-first-vs-last-var.md).
+
+[T-4514 · One reflected trajectory](shared-track/README.md) · [Plan](shared-track/plan.md) · [Proof](shared-track/proof.md) · [#4514](https://github.com/DenisSergeevitch/whales2human/pull/4514). Synthetic position checks with bounded acceleration.
 
 [T-3513 · Phrase-final lengthening in regular (`even`) codas (`S02`, `S782M`, `S01`, `S19A`)](cross-ocean-coda-final-lengthening/plan.md) · [`score.py`](cross-ocean-coda-final-lengthening/score.py) · [`check.py`](cross-ocean-coda-final-lengthening/check.py) · [Report](../theories/failed/cross-ocean-coda-final-lengthening.md).
 
@@ -7970,6 +7992,30 @@ done
 Expect three passing tests, then eight, then no line from the loop: every row of the three older lists is still in today's list. The first test adds two unrelated rows. Each program gets past the check, and all but the pulse-swap reader go on to their first missing data file. It then changes, removes or repeats a row in use, and each program must stop with the matching message.
 
 **Not replayed:** no field score was computed again. The S04, S06 and S62R recordings were not at hand. The two later-returns programs were run on the real S01 and S19A tables with a stand-in for the worksheet reader, up to the first missing S04 worksheet. No rule, score or verdict changes.
+
+### Commands that stopped when a shared program changed
+
+[#4507](https://github.com/DenisSergeevitch/whales2human/pull/4507) · @lebedevilya with an AI agent · 28 December 2026
+
+**Eight published commands run past their version check again.** Two studies compare a program they borrow with a fixed checksum. Both borrowed programs changed after that checksum was taken, so the studies refused to run. Each now has the checksum of today's version. Nothing they use from it had changed.
+
+| Published commands | Owner and study | Borrowed program | What changed in it |
+| --- | --- | --- | --- |
+| `test.py`, `run.py`, `plant.py`, `steer.py`, `delays.py` and `plot.py` in [quiet-sectors](quiet-sectors/README.md) | @karasunokami, [#2121](https://github.com/DenisSergeevitch/whales2human/pull/2121) | [adeon/lander.py](adeon/lander.py) | Only `fit_array`, which now needs less memory ([#1782](https://github.com/DenisSergeevitch/whales2human/pull/1782)). These commands never call it |
+| `score.py` and `check.py` in [descent-click-forecast](../theories/failed/descent-click-forecast.md#limits-and-replay) | @ormeilu, [#3380](https://github.com/DenisSergeevitch/whales2human/pull/3380) | [tools/s06.py](../tools/s06.py) | A repair of the posture on request ([#3331](https://github.com/DenisSergeevitch/whales2human/pull/3331)). These commands take only the list `FAULTS`, which is the same |
+
+To see both from the repository root, in a clone with history:
+
+```sh
+git diff 6d567cf656 -- experiments/adeon/lander.py
+for b in 38e501dc144dc17870d261506bb619ed9f178783 0a6fc0e2dd61b680d58764960fd4912506855804; do
+    git show "$b" | sed -n '/^FAULTS/,/^# The tag/p' | git hash-object --stdin
+done
+```
+
+Expect one changed place, inside `fit_array`, then the same line twice. The old checksum of `lander.py` stays in the frozen [plan](quiet-sectors/plan.md). A later change to either program stops these commands again, as their authors intended.
+
+**Not replayed:** no recording was opened and no score was computed again. The version checks were run with stand-ins for NumPy, SciPy and the sound reader. The eight synthetic tests in `quiet-sectors/test.py` were not run. No rule, score or verdict changes.
 
 ## T-1891 · Does an outside opening forecast movement along a single axis?
 
@@ -18919,6 +18965,9 @@ It prints the same implementation check, per-clan counts, verdicts, field-effort
 ## Companion-date intake gate and arrival-gap separation floor
 
 [Plan](companion-intake-plan.md) · [support audit](companion_support.py) · [synthetic power check](companion_power.py) · [arrival-gap floor](arrival_gap_floor.py) · [theory](../theories/current/companion-addressee.md).
+
+[Selection check](companion-selection.md) · [Worked example](../theories/current/companion-addressee.md#stage-b-what-to-record-before-the-physical-checks): which opportunities to record before the Stage B checks. No recordings needed.
+
 Keep external inputs outside the checkout. Download [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues) and [S82R Results.xlsx](../SOURCES.md#s82r-recording-identifiers) into `$D/S82R`. Both scripts verify pinned SHA-256 hashes and keep real acoustic form-vs-companion distances strictly blind.
 
 ```sh
@@ -37753,7 +37802,10 @@ Expect 19 recordings, 472 codas, `m` 1.1674 s. End window 90/64.34 = 1.399 [1.11
 ## Phase response
 
 [Plan](phase-response-plan.md) · [analysis](phase_response.py) · [independent recount](phase_response_check.py) · [result](../theories/failed/phase-response.md).
-Use the S01 and S05 CSVs above, the 27 S04 sheets in `$D/S04` and the
+
+[Follow-up check](phase-response-control.md) · [Worked example](../theories/failed/phase-response.md#when-to-forecast-the-future-cue): updating the forecast can remove a shared timing shift from the future cue. No recordings are needed for this calculation.
+
+For the original analysis, use the S01 and S05 CSVs above, the 27 S04 sheets in `$D/S04` and the
 [S19A](../SOURCES.md#s19a-retagged-deployment) CSV directly in `$D`. All are SHA-256 checked.
 Standard library, plus `xlrd==2.0.2` for `--sample confirm`.
 
