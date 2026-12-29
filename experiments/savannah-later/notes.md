@@ -7,3 +7,7 @@ The published beginning list was rebuilt from `SAV2019-679.parquet`, SHA-256 `9b
 The archive listing of `SAV2019-679` matches the digest in the plan: 627 files.
 
 The sensitivity check in `power.txt` was written after the plan commit and before any sound was opened. If this recorder behaved like Blake Escarpment, vote 1 would say repeats in 286 of 300 made-up recorders. The votes were not changed.
+
+## 29 December 2026, planted check read before any share
+
+`gate.py pick` drew 126 hosts: 75 of the odd half and 51 of the even half, the even half being limited by its 51 recordings. At 5.8 dB the search found 106 of 126 planted trains (84.1%). With nothing planted it found 3 of 126 (2.4%). Both T-3944 lines hold: 80% of 126 is 100.8, so 101 finds would have been enough, and 10% of 126 is 12.6. The odd half found 75 of 75 at 5.8 dB and 3 of 75 with nothing planted. The even half found 31 of 51 at 5.8 dB and 0 of 51 with nothing planted. The plan pools the halves. No share of the beginnings was read before these counts.

@@ -131,7 +131,8 @@ def main(folder, recorder):
     extra = folder / "around-mean.csv"
     groups = [("not after a noise", ~noisy), ("after a noise", noisy), ("with a listener", listeners > 0), ("without a listener", listeners == 0),
               ("days of kind sperm", sperm), ("without days of empty kind", ~blank), ("pace under 1.2 s", pace < 1.2), ("odd weeks", halves == "odd"), ("even weeks", halves == "even"),
-              (f"without the largest week ({size.max()} beginnings)", W != top), ("without July and August 2020", (month != "202007") & (month != "202008"))]
+              (f"without the largest week ({size.max()} beginnings)", W != top),
+              ("without July and August 2019", (month != "201907") & (month != "201908")) if recorder == "BLE2018-384" else ("without July and August 2020", (month != "202007") & (month != "202008"))]
     if extra.exists():
         m = {key(r): int(r["clicks_before"]) for r in csv.DictReader(open(extra))}
         groups.insert(6, ("at most 3 clicks round the mean direction", np.array([m[key(r)] <= 3 for r in R])))
