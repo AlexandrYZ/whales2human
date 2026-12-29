@@ -76,6 +76,8 @@ python3 -I experiments/savannah-beginnings/recount.py
 [T-4600 · Triple flags on clips marked empty](empty-clip-audit/README.md) · [Exploratory plan](empty-clip-audit/plan.md) · [Exact check](empty-clip-audit/check.py). In a synthetic example, a missed start and a shared false alarm give the same probabilities for all 512 three-clip outcomes.
 
 [T-4250 · Can an echo pass for a click of a call?](echo-clicks/README.md) · [Rule](echo-clicks/echo_rule.py) · [Recount](echo-clicks/check.py), standard library. Expect `right among known 82%`.
+
+[T-4384 · Echoes checked by direction](echo-angles/README.md) · [Recount](echo-angles/check.py), standard library. Expect `right 23 of 34` with both lander depths.
 [T-3922 · A Gulf tag recorded a played coda](../theories/current/gulf-playback.md) · [Plan](gulf-playback/plan.md) · [Replay](gulf-playback/README.md). Includes two tests of crossing-time feasibility, source pages and synthetic boundaries.
 
 [T-3915, pitch at the first buzz mark](s299r-buzz-opening-pitch/results.md) ([#3915](https://github.com/DenisSergeevitch/whales2human/pull/3915)), @antonakulov with OpenAI Codex. [Plan](s299r-buzz-opening-pitch/plan.md) and [open question](../theories/current/s299r-buzz-opening-pitch.md). Set CSV to the pinned external [S299R](../SOURCES.md#s299r-regular-search-trains) supplement. Use Python 3.12 or later with the standard library.
@@ -281,6 +283,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 
 [T-3578 · Earlier years and first archive records](first-archive/README.md) · [Plan](first-archive/plan.md) · Scaling by type spread raised mean false acceptance from 9.17% to 20.44% on 90 first records. Familiar coverage rose from 56.53% to 72.00%.
+
+[T-3578 · Refusal and repeats](repeat-refusal/README.md) · [#4331](https://github.com/DenisSergeevitch/whales2human/pull/4331) · [Plan](repeat-refusal/plan.md) · [Output](repeat-refusal/result.txt). Python 3.12 and pinned S19A. Expect 145 triples and zero retained comparisons among 173 involving an omitted label.
 
 [T-3578 · Unfamiliar coda types still receive familiar names at matched coverage](type-refusal/README.md) · [Plan](type-refusal/plan.md) · [Output](type-refusal/result.txt). At 80% known coverage, mean false assignment per withheld label and evaluation block was 8.64%, 43.69% and 34.65% for nearest examples in Dominica, the Pacific and the Balearics. Nearest means gave 8.93%, 47.37% and 50.10%. A ten-point gain was impossible in Dominica.
 
@@ -1589,6 +1593,8 @@ python3 -ISB experiments/two-clocks/quick.py
 [T-3684 · Third forms](../theories/failed/third-form.md#replay) · [Plan](third-form/plan.md) · [Scores](third-form/result.txt). Pinned S19A CSV, 91 decisions, 63 usable returns and 2/18 versus 6/45 third forms.
 
 [T-1443 · Type matches at fixed length](type-at-length/README.md) · [Plan](type-at-length/plan.md) · Two calculations from S19A give 79 matches under every rearrangement that preserves tag, prior type and both lengths.
+
+[T-1443 · A tag with no forecast connects two groups](wearer-bridge/README.md) · [Plan](wearer-bridge/plan.md) · Compare date and wearer splits on the same 145 returns. Ten forecasts change when sw114a links two dates.
 
 [T01 · Two recent hunting depths](../theories/current/recent-buzz-layer.md#replay-and-evidence-limits) · [Plan](recheck-recent-buzz-layer/plan.md). Replay on pinned S160W. Expect 281 issues, 278 scores and only five band hits that can change cue under the local control.
 
@@ -2970,6 +2976,8 @@ the analysis. No manual annotation or external data service is required.
 ## Paired previous
 
 [T-2954 result](../theories/current/paired-previous.md) · [Frozen plan](paired-previous-plan.md) · [Mascarene search](paired-previous-archive.md)
+
+[T-2954 · Shared pressure samples](../theories/current/shared-pressure.md) · [Plan](shared-pressure/plan.md) · [Counts](shared-pressure/result.txt). With the [S19A table](../SOURCES.md#s19a-retagged-deployment), run `python3 -I experiments/shared-pressure/audit.py RETAG_CSV` and `python3 -I experiments/shared-pressure/check.py RETAG_CSV`. Expect 102 of 123 future windows sharing readings with ascent, versus 68 identical decision ticks. Published pressure eligibility and Brier means, no MAT files.
 
 Use the [paired swing download](#paired-swing) with the S19A CSV and
 S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
@@ -9104,6 +9112,13 @@ python -I experiments/w03-surface/score.py "$D" --check
 Expect 2/2 pairs and exact checks passed. With free assignment the
 required delays are 0 and 57 ms against ceilings of 13.46 and 17.18 ms.
 
+## W03 bottom reflections
+
+[Replay and independent check](w03-bottom/README.md) · [Result](../discoveries/paired-starts.md#could-the-bottom-hide-click-two).
+Use the S01 dialogue CSV with Python and z3-solver. At 1917/1918 expect
+five necessary bottom picks with fixed labels, three with ordered regrouping
+(two under wider depth limits) and two with crossings.
+
 ## W03 partially shared marks
 
 [Plan](w03-shared-marks-plan.md) · [Result](../theories/current/w03-shared-marks.md).
@@ -10293,6 +10308,8 @@ to under 2 seconds yields at most 205 starts, nine off 2 March
 dates with five examples. The zero-lead bound is 4.6229 seconds.
 
 ## Third click forecast
+
+[T-88 · Choosing among six timing cues](third-choice/README.md) · [#4380](https://github.com/DenisSergeevitch/whales2human/pull/4380) · [Plan](third-choice/plan.md). On 461 paired forecasts, expect 24 of 128 artificial labelings flagged before repeating selection and two afterwards. Includes a separate recount.
 
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.
 
@@ -24234,6 +24251,8 @@ python3 -I bahamas.py "$HOME/whales2human-inputs/monaco"
 ```
 
 Expect three whales at 1.03, 1.02 and 0.96 m/s, mean cos +0.986 with p 0.0038, and a rank score of -0.185. No step needs a manual decision.
+
+[T-4368 · Pacific neighbours](../discoveries/pacific-neighbours.md) compares near and far tracks on common windows. [Replay both calculations](pacific-neighbours/README.md) with the incomplete first 2024 table and Python 3.14 or 3.15.
 
 ## T-377 Rate direction
 
@@ -46573,6 +46592,8 @@ python3 figure.py
 `couples.csv` says which train of S6 and which whale of the canyon are one whale, `clocks.csv` has the matches that tie the clocks. To make them again one needs the click times of both recorders, from `deep-gulf/scan.py` (S6, deployment 1) and `gulf-pace/scan.py` (canyon 2018), some hundreds of GB streamed and not kept. Then `both.py clocks`, `both.py couples` and `codas.py` as their first lines say, ten minutes on four cores. Expect 114 of 138 matches on the line, 41 couples that are one whale, and no coda of S6 at the canyon.
 
 ## The pace of the hour
+[Could an earlier hunter be the target again?](gulf-returns/README.md) · [Plan](gulf-returns/plan.md) · [Run totals](gulf-returns/results.txt). From the repository root with Python 3.12 and NumPy 2.5.5, run `python3 -I experiments/gulf-returns/audit.py`, `python3 -I experiments/gulf-returns/check.py` and `python3 -I experiments/gulf-returns/test_graph.py`. Expect 257 forecasts on 64 tracks. Dropping the closest pace saves 30.41% and the separate worst choices save 7.11%. Without the busiest run the same comparisons give +13.85% and −21.07%.
+
 
 [Page](../discoveries/pace-of-the-hour.md). Plans: [first](gulf-pace/plan.md), [second](gulf-pace/plan-more.md), [time of day](gulf-pace/plan-day.md), [ships and air guns](gulf-pace/plan-sound.md). Without the audio, two minutes with Python 3.11, numpy, numba and matplotlib:
 
@@ -66418,6 +66439,8 @@ python -I -B experiments/recheck-descent-pause-resumption/check.py /path/to/reta
 
 [Coverage, source links and replay](recheck-adeon-new-track-directional-pace/README.md). The minute-table control paired three scorable newcomers with a false source, below the planned minimum of 15 encounters.
 
+[Earlier loud direction](earlier-direction/README.md) · 50 matched forecasts, opposite adjustments in 11 groups. Changing the first pace minute reversed the gain on 34 cases.
+
 - [T-3602, Watkins paired-shift audit](watkins-paired-shift-audit/results.md) — [Frozen plan](watkins-paired-shift-audit/plan.md). Matched intact-pair vs broken-pair null shifts on 25 Watkins groups (88.47 vs 14.61 false tracks/hr, +73.86 [+12.32, +147.89]).
 
 - [T-3604, stratified ADEON rays](ble-snell-refraction/results.md) — [Frozen plan](ble-snell-refraction/plan.md). Used 6,342 held track-minutes (.7923 deg Snell vs .7839 tuned and .9327 reversed; post-hoc range-depth confounding decomposition).
@@ -67674,6 +67697,19 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 [T-3937 plan](net-rise/plan.md) · [Replay](net-rise/README.md) · [Report](../theories/failed/net-rise.md). Rescore the paths of #3772 for net rise.
 
+## Companion against a whale of the hour, for depth
+
+[Page](../theories/current/depth-companion-hour.md), [plan](depth-companion-hour/plan.md). From the committed [minute tables](forecast/), under a minute with Python 3 and numpy:
+
+```sh
+cd experiments/depth-companion-hour
+python3 hour.py score > score.txt
+python3 second.py > second.txt     # written again from the plan
+python3 after.py > after.txt       # after the score
+```
+
+Expected: the files as committed.
+
 ## Own and another whale's pace on the ADEON recorders
 
 [Page](../theories/current/own-other-adeon.md), [plan](own-other-adeon/plan.md). From the committed [whale tables](../tools/whale-minutes.md) alone, a few minutes with Python 3 and numpy:
@@ -68558,6 +68594,8 @@ python3 -I experiments/s429c-bottom-regular-ici-vs-duration/check.py --data-dir 
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0827`, `p = 0.0760`), and `CHECK_PASS max_diff=2.776e-17`.
 
+
+[T-4476 · Do two whales start codas together on the Dominica codas table?](../theories/current/synchronous-whale-responses.md) · @stghoul with OpenCode · [#4476](https://github.com/DenisSergeevitch/whales2human/pull/4476) · [Programs](join-starts-s01/README.md) · [Expected output](join-starts-s01/expected-output.txt). Standard-library recount of [S01](../SOURCES.md#s01-dominica-dialogues) as a check of [T-1408](../theories/current/joining-summary.md): 79 of 316 label pairs under 100 ms. Five nulls/sensitivities bracket it: a 5–30 s shift of one whale gives 34.6 mean (25–46); a uniform-within-2 s-bin shuffle preserving busy periods gives 54.5 (44–65) against the observed 79; @sergey-nechaev's both-sides control, which removes the 25 shared-click double entries (the [T-2524](../theories/current/second-voice.md) fault) from **both** sides, leaves 60 against 45.0 (35–55) with 2 of 1,000 shuffles reaching it at 2 s resolution; @sergey-nechaev's shared-once control (`once.py`, using [tools/coda-pairs.csv](../tools/coda-pairs.csv), T-3074), which counts every coda listed on two tags of one day once on both sides, gives 52 against 41.1 (32–51) with 17 of 1,000 (50 against 40.3 with 21 when the shared coda leaves the larger tag); and @DenisSergeevitch's single-view sensitivity (`single-view.py`, observed 43 reproduced exactly by @stghoul), keeping only the largest tag per day, gives 43 against 37.081 (29–46) with 118 of 1,000 — **the 2-second excess ranges between 0.2% and 11.8% of shuffles reaching it across the counting choices, and the S19A `Name` column shows the within-day tags are different whales, so the view question is how to count co-recorded calls, not which whale to keep**. @sergey-nechaev's chance.py, both-sides.py and once.py run verbatim reproduce his numbers byte-identically.
 ### T-4109 · Within-date duration ratio of 'a'-vowel vs. 'i'-vowel codas in S03 (NOT_SUPPORTED)
 [Result](../theories/failed/s03-a-vs-i-coda-duration.md) · [plan](s03-a-vs-i-coda-duration/plan.md) · [scorer](s03-a-vs-i-coda-duration/score.py) · [stdlib verifier](s03-a-vs-i-coda-duration/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
 ```bash
@@ -68928,6 +68966,19 @@ Expect `PRE-REGISTERED VERDICT RECOUNT: FAIL` and `ALL CHECKS PASS`. To regenera
 python3 experiments/pacific-overlap-lock/score.py --data-dir /path/to/s02_and_times --dom-dir /path/to/dom_and_worlds
 ```
 
+## T-4430 · After a coda on its tag, does a tagged male go down?
+
+[Result](../theories/current/norway-coda-dives.md) · [Plan](norway-call-turns/plan.md). One input: `Pipeline/experiment_clean.RData` of [S2648R](../SOURCES.md#s2648r-norwegian-sound-intervals), [version 1](https://osf.io/download/6ac6e69e73f202a07cf7ce6f/?version=1), 320,502,077 bytes, SHA-256 `22da2fa0fb7addd25370766265a278a475922f5265cd5bf8181d16ace4602bd9`. The programs check it. Needs Python 3.9 or later and NumPy. Keep the file outside the repository. Nothing in it is run. The programs print "calls" for codas recorded on the tag. Who made them is not known.
+
+```sh
+python3 -I experiments/norway-call-turns/turns.py blind    experiment_clean.RData   # 29 codas on 15 days, net way without a coda +0.294
+python3 -I experiments/norway-call-turns/turns.py future   experiment_clean.RData   # the answer changes at 0 of 300
+python3 -I experiments/norway-call-turns/turns.py rehearse experiment_clean.RData   # false alarms and power, about two minutes
+python3 -I experiments/norway-call-turns/turns.py score    experiment_clean.RData   # seen +0.375, foretold +0.294, chance 0.1428; writes days.csv
+python3 -I experiments/norway-call-turns/second.py score   experiment_clean.RData   # the same by a second program, chance 0.1437
+python3 -I experiments/norway-call-turns/early.py clocks   experiment_clean.RData   # after the score: matched before the coda, +0.153 by our weights, +0.17185 by those of T-4475
+```
+
 ## Seven starting times that are an hour early
 
 [Result](hour-early/README.md) · [the programs that read them](hour-early/programs.csv) · [all lines that change](hour-early/changes.txt). `TagOnTime` in [S19A](../SOURCES.md#s19a-retagged-deployment), S82R and S58B is an hour early for 078a, 090b, 091a, 091b, 097a, 100a and 100b. [hour.py](hour-early/hour.py) runs a finished program as if they were right, without changing a file. `$D` holds `S19A/`, `S06/`, `S01/`, `S82R/Results.xlsx` and `S429C/clall.txt`. Needs NumPy, SciPy, pandas and openpyxl.
@@ -68944,6 +68995,7 @@ cmp beside.txt experiments/hour-early/beside.txt
 `changes.sh` runs 17 programs twice, side by side, in about a minute. [beside.py](hour-early/beside.py) counts how often a second tagged whale goes down beside the wearer's codas on the way down ([rule and result](hour-early/README.md#the-usual-share)). Fixed seeds, no manual step.
 
 
+[T-4549 · Same-source lags](lag-budget/README.md) · [Plan](lag-budget/plan.md) · [Proof](lag-budget/proof.md) · [Mixed comparison](lag-budget/mixture.md). Worst-case counts of distinct lag probabilities and examples with over 99% label accuracy.
 ## Slowdown against a counting rival in two other seas
 
 [Result](../theories/failed/slowdown-heldout.md) · [Plan](slowdown-heldout/plan.md) (committed before any fit and left as it was; its title and its list of earlier uses are [corrected on the result page](../theories/failed/slowdown-heldout.md#corrections-26-december-2026)) · [Recorded outputs](slowdown-heldout/outputs.md), also saved unedited as `.txt` files beside it. Put [S02](../SOURCES.md#s02-pacific-codas) `pacific_coda_data.csv` at the top of a data folder `D`, [S28V](../SOURCES.md#s28v-caribbean-repertoires) `rsos211737_si_002.xlsx` in `D/S28V` and [S782M](../SOURCES.md#s782m-mediterranean-dialects) `mediterranean_codas.csv` in `D/S782M`. Each script checks the three SHA-256 digests first.
@@ -69099,5 +69151,20 @@ python3 -I $E/false_rows.py clall.txt $D | diff - $E/false_rows.txt && echo the 
 python3 -I $E/after.py tags $D CODAS.csv clall.txt S06                                         # half a minute: the last five lines of after.txt
 for w in 0 1 2 3 4 5 6 7 8 9; do python3 -I $E/tags.py CODAS.csv clall.txt S06 $D $w 8; done | diff - $E/laid.txt && echo the same     # two to three hours with 8 processes, 17 hours with one: what the test would say if the callers did as these whales
 for w in 1 2 3 6 7 8 9; do python3 -I $E/quieter.py laid $D CODAS.csv clall.txt S06 $w 200 8; done | diff - $E/quieter-laid.txt && echo the same     # a quarter of an hour with 8 processes: question 1 with a stricter silence
+```
+
+### Mid-water three-ear recovery (`FRAM F5-17`, `T-4438`)
+
+[Plan](midwater-three-ears/plan.md) · [Wave 1 results](midwater-three-ears/results.txt) · [Wave 2 results](midwater-three-ears/results_wave2.txt) · [Decisive SHA-256 pins](midwater-three-ears/decisive_recordings.sha256) · [Report](../theories/current/midwater-three-ears.md). Re-verifies Wave 1 and Wave 2 split integrity, zero filename overlap, `60` shared UTC dates, Wave 1 `<24 h` midnight clusters (`3/24` pri `p=0.125`, `4/24` sec `p=0.0625`), Wave-1-date-excluded paired tests using eligible-donor swaps only (`excl_w1_swap_*`: `11/324` pri on `7/57` active dates `p=7.81e-3`, `16/324` sec on `10/57` dates `p=9.77e-4`), `>= 4.0 h` Wave 2 spacing, straight-ray `(r, z_w)` path closure (`<= 15 m`), window-, file-, and UTC-date-level exact McNemar p-values, LOMO minimums, `Zone B` vs `Zone C` counts, and `23/23` SHA-256 pin coverage offline from CSV manifests (standard library only):
+
+```sh
+python3 -I experiments/midwater-three-ears/recount.py
+```
+
+Expect `WAVE 1: Manifest files=120 | Split check: PASS | Geometry check: 6/6 PASS`, `WAVE 2: Manifest files=420 | Disjoint from W1: PASS (0 overlap) | Min gap: 6.01 h (>=4.0 h PASS) | Split check: PASS | Geometry check: 15/15 PASS`, `DATE OVERLAP: W1=120 dates, W2=161 dates, shared=60 UTC dates`, `SHA-256 PINS: 23 verified entries covering all 23/23 decisive hit files -> PASS`, and `ALL CHECKS PASS`. To re-stream the committed manifests from public NOAA GCS with size and MD5 verification before decoding (`numpy`, `scipy`, `ffmpeg` required; pass `--rebuild-manifest` only to re-query live GCS listings):
+
+```sh
+python3 experiments/midwater-three-ears/score.py
+python3 experiments/midwater-three-ears/score_wave2.py
 ```
 
