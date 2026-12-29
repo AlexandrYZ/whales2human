@@ -90,23 +90,48 @@ def weights(d, grp, valid):
     return weights / weights.sum()
 
 
-def predict(x, y, groups, w):
+def weighted_sum(weights, values):
+    """One-dimensional contraction, without the BLAS matmul path."""
+    if weights.ndim != 1 or weights.shape != values.shape:
+        raise ValueError("expected one weight per value")
+    return np.sum(weights * values, dtype=np.float64)
+
+
+def predict(x, y, groups, w, *, clip=True):
+    """Leave a whole block out. The audit checks the linear scores before clipping."""
+    if not all(np.isfinite(a).all() for a in (x, y, w)):
+        raise FloatingPointError("non-finite fit input")
     yhat = np.zeros(len(y))
     for g in blocks(groups):
         test = groups == g
         train = (~test) & (w > 0)
-        v = w[train] / w[train].sum()
+        if not np.any(train):
+            raise ValueError(f"No training weight outside block {g}")
+        train_weight = w[train].sum()
+        if not np.isfinite(train_weight):
+            raise FloatingPointError(f"non-finite training weight in block {g}")
+        v = w[train] / train_weight
         z = x[train]
-        avg = v @ z
-        scale = np.sqrt(v @ ((z - avg) ** 2))
+        # On Apple Accelerate, even exactly representable matmul products can
+        # raise spurious FP flags (numpy/numpy#29223). Use direct reductions.
+        avg = np.sum(v[:, None] * z, axis=0)
+        scale = np.sqrt(np.sum(v[:, None] * (z - avg) ** 2, axis=0))
+        if not (np.isfinite(avg).all() and np.isfinite(scale).all()):
+            raise FloatingPointError(f"non-finite scaling in block {g}")
         scale[scale < 1e-9] = 1
         m = (z - avg) / scale
-        intercept = v @ y[train]
-        beta = np.linalg.solve(
-            (m.T * v) @ m + 0.1 * np.eye(x.shape[1]), m.T @ (v * (y[train] - intercept))
-        )
-        yhat[test] = np.clip(intercept + ((x[test] - avg) / scale) @ beta, 0, 1)
-    return yhat
+        intercept = weighted_sum(v, y[train])
+        gram = np.einsum("ni,nj->ij", v[:, None] * m, m, optimize=False)
+        rhs = np.sum(m * (v * (y[train] - intercept))[:, None], axis=0)
+        if not (np.isfinite(gram).all() and np.isfinite(rhs).all()):
+            raise FloatingPointError(f"non-finite ridge equations in block {g}")
+        beta = np.linalg.solve(gram + 0.1 * np.eye(x.shape[1]), rhs)
+        if not np.isfinite(beta).all():
+            raise FloatingPointError(f"non-finite coefficients in block {g}")
+        yhat[test] = intercept + np.sum(((x[test] - avg) / scale) * beta, axis=1)
+    if not np.isfinite(yhat).all():
+        raise FloatingPointError("non-finite prediction before clipping")
+    return np.clip(yhat, 0, 1) if clip else yhat
 
 
 def assess(d, grp="group", outcome="base", source="age"):
@@ -115,8 +140,15 @@ def assess(d, grp="group", outcome="base", source="age"):
     w = weights(d, grp, valid)
     wfull = weights(d, grp, np.ones(len(valid), bool))
     x = d["x"]
-    ps = [predict(views, y, d[grp], w) for views in (x[:, :15], x)]
-    own, context = [np.rint(p * US).astype(np.int64) for p in ps]
+    linear = {
+        name: predict(features, y, d[grp], w, clip=False)
+        for name, features in [("own", x[:, :15]), ("context", x)]
+    }
+
+    def rounded(name):
+        return np.rint(np.clip(linear[name], 0, 1) * US).astype(np.int64)
+
+    own, context = rounded("own"), rounded("context")
 
     def values(signal):
         return np.minimum(context + signal * 100000, US)
@@ -129,7 +161,7 @@ def assess(d, grp="group", outcome="base", source="age"):
         "earlier": values(d["lag"] >= 30 * US),
     }
     rawloss = {k: (val / US - y) ** 2 for k, val in pmat.items()}
-    loss = {k: float(w @ a) for k, a in rawloss.items()}
+    loss = {k: float(weighted_sum(w, a)) for k, a in rawloss.items()}
     for name in ("own", "context", "earlier"):
         loss[name + "_gain"] = loss[name] - loss["plus"]
         loss[name + "_rel"] = loss[name + "_gain"] / loss[name] if loss[name] else None
@@ -137,10 +169,10 @@ def assess(d, grp="group", outcome="base", source="age"):
     for g in blocks(d[grp]):
         ix = (d[grp] == g) & valid
         ww = ix * w
-        part = {k: float(ww @ v / ww.sum()) for k, v in rawloss.items()}
+        part = {k: float(weighted_sum(ww, v) / ww.sum()) for k, v in rawloss.items()}
         keep = (~ix) * w
         miss = {
-            k: float(keep @ (v - rawloss["plus"]) / keep.sum())
+            k: float(weighted_sum(keep, v - rawloss["plus"]) / keep.sum())
             for k, v in rawloss.items()
             if k != "plus"
         }
@@ -169,14 +201,19 @@ def assess(d, grp="group", outcome="base", source="age"):
         true = corr & (y == 1)
         miss = a & ~valid
         update = values(a)
-        cap = float(w @ (rawloss["context"] * true))
-        anycap = float(w @ (rawloss["context"] * corr))
-        fullcap = float(wfull @ (rawloss["context"] * true + ((1 - context / US) ** 2) * miss))
-        fullany = float(
-            wfull
-            @ (rawloss["context"] * corr + (np.maximum(context / US, 1 - context / US) ** 2) * miss)
+        cap = float(weighted_sum(w, rawloss["context"] * true))
+        anycap = float(weighted_sum(w, rawloss["context"] * corr))
+        fullcap = float(
+            weighted_sum(wfull, rawloss["context"] * true + ((1 - context / US) ** 2) * miss)
         )
-        either = float(w @ (rawloss["context"] - (update / US - y) ** 2))
+        fullany = float(
+            weighted_sum(
+                wfull,
+                rawloss["context"] * corr
+                + (np.maximum(context / US, 1 - context / US) ** 2) * miss,
+            )
+        )
+        either = float(weighted_sum(w, rawloss["context"] - (update / US - y) ** 2))
         options.append(
             dict(
                 wait=threshold,
@@ -186,7 +223,7 @@ def assess(d, grp="group", outcome="base", source="age"):
                 hit_starts=events(true),
                 bouts=counts(corr),
                 hit_bouts=counts(true),
-                mass=float(w @ corr),
+                mass=float(weighted_sum(w, corr)),
                 gain=either,
                 inc=cap,
                 either=anycap,
@@ -219,7 +256,15 @@ def assess(d, grp="group", outcome="base", source="age"):
             for day in blocks(d["day"])
         },
     )
-    return result, {**d, **pmat, "w": w, "wfull": wfull, "y": y.astype(int)}
+    return result, {
+        **d,
+        **pmat,
+        "w": w,
+        "wfull": wfull,
+        "y": y.astype(int),
+        "own_linear": linear["own"],
+        "context_linear": linear["context"],
+    }
 
 
 def exact(full):
@@ -276,14 +321,14 @@ def run(data, dest):
     main, full = assess(d)
     # Preserve continuous-valued forecasts separately for the rounding check.
     score_raw = {}
-    for field, matrix in [("own", d["x"][:, :15]), ("context", d["x"])]:
-        raw = predict(matrix, full["y"].astype(float), d["group"], full["w"])
+    for field in ("own", "context"):
+        raw = np.clip(full[field + "_linear"], 0, 1)
         np.testing.assert_array_equal(np.rint(raw * US), full[field])
         full[field + "_raw"] = raw
-        score_raw[field] = float(full["w"] @ ((raw - full["y"]) ** 2))
+        score_raw[field] = float(weighted_sum(full["w"], (raw - full["y"]) ** 2))
     for field, feature in [("plus", "age"), ("earlier", "lag")]:
         raw = np.minimum(1, full["context_raw"] + 0.1 * (full[feature] >= 30 * US))
-        score_raw[field] = float(full["w"] @ ((raw - full["y"]) ** 2))
+        score_raw[field] = float(weighted_sum(full["w"], (raw - full["y"]) ** 2))
     assert max(abs(score_raw[k] - main["loss"][k]) for k in score_raw) < 1e-6
     main["continuous_loss"] = score_raw
     np.savez(target / "grid.npz", **full)

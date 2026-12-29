@@ -218,24 +218,25 @@ def run(source, data, record):
     grid = {}
     events = {
         v["A"]: (v["B"], v["anchors"], v["targets"])
-        for pair in json.load(open(record / "events/base-private.json"))
+        for pair in json.loads((record / "events/base-private.json").read_text())
         for v in pair
     }
-    x = np.load(record / "tags.npz", allow_pickle=False)
-    per = 0
-    for group in read(source, data):
-        for obj in group:
-            np.testing.assert_array_equal(x[obj.name + "_t"], obj.x)
-            np.testing.assert_array_equal(x[obj.name + "_z"], obj.z)
-            per += sum(np.isfinite(obj.z))
-        for A, B in permutations(group, 2):
-            grid.update(decisions(A, B))
-            if A.name in events and B.name == events[A.name][0]:
-                assert event_read(A, B) == events.pop(A.name)[1:]
-        common.cache_clear()
+    with np.load(record / "tags.npz", allow_pickle=False) as x:
+        per = 0
+        for group in read(source, data):
+            for obj in group:
+                np.testing.assert_array_equal(x[obj.name + "_t"], obj.x)
+                np.testing.assert_array_equal(x[obj.name + "_z"], obj.z)
+                per += sum(np.isfinite(obj.z))
+            for A, B in permutations(group, 2):
+                grid.update(decisions(A, B))
+                if A.name in events and B.name == events[A.name][0]:
+                    assert event_read(A, B) == events.pop(A.name)[1:]
+            common.cache_clear()
     assert not events
     print("exact seconds", per, "14 directed anchor/target lists matched, all tag marks")
-    d = dict(np.load(record / "grid/grid.npz", allow_pickle=False))
+    with np.load(record / "grid/grid.npz", allow_pickle=False) as archive:
+        d = dict(archive)
     assert len(d["t"]) == len(grid)
     cols = []
     for i, k in enumerate(zip(d["a"], d["b"], d["t"])):
@@ -265,7 +266,7 @@ def run(source, data, record):
     for mode, size in [("own", 15), ("context", a.shape[1])]:
         matrix = a[:, :size]
         y = d["base"] >= 0
-        pred = np.zeros(len(use))
+        linear = np.zeros(len(use))
         for g in bygroup:
             tr = use & (groups != g)
             w = v[tr] / v[tr].sum()
@@ -276,10 +277,19 @@ def run(source, data, record):
             data_x = np.vstack([np.sqrt(w[:, None]) * z[tr], np.sqrt(0.1) * np.eye(size + 1)[1:]])
             data_y = np.r_[np.sqrt(w) * y[tr], np.zeros(size)]
             coef = np.linalg.lstsq(data_x, data_y, rcond=None)[0]
-            pred[groups == g] = np.clip(z[groups == g] @ coef, 0, 1)
+            if not np.isfinite(coef).all():
+                raise FloatingPointError(f"non-finite audit coefficients in block {g}")
+            linear[groups == g] = np.einsum("ni,i->n", z[groups == g], coef, optimize=False)
+        # Check both fits before clipping can hide extreme predictions.
+        primary = d[mode + "_linear"]
+        if not (np.isfinite(linear).all() and np.isfinite(primary).all()):
+            raise FloatingPointError("non-finite linear score in audit")
+        np.testing.assert_allclose(linear, primary, rtol=0, atol=1e-10, equal_nan=False)
+        print(mode, "largest linear difference", float(np.max(np.abs(linear - primary))))
+        pred = np.clip(linear, 0, 1)
         h = np.rint(pred * M).astype(int)
         np.testing.assert_array_equal(h, d[mode])
-        print(mode, "all rounded predictions match. Loss", np.dot(v, (h / M - y) ** 2))
+        print(mode, "all rounded predictions match. Loss", np.sum(v * (h / M - y) ** 2))
     for method, q in [("plus", "age"), ("earlier", "lag")]:
         m = np.minimum(d["context"] + 100000 * (d[q] >= 30 * M), M)
         np.testing.assert_array_equal(m, d[method])

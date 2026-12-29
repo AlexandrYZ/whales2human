@@ -12,7 +12,8 @@ from tags import days, US
 
 def record(root):
     by = {a.name: a for _, _, _, g in days(root) for a in g}
-    grid = dict(np.load(root / "grid/grid.npz", allow_pickle=False))
+    with np.load(root / "grid/grid.npz", allow_pickle=False) as archive:
+        grid = dict(archive)
     a, b, t, u = (grid[k] for k in ("a", "b", "t", "u"))
 
     def describe(v, k):

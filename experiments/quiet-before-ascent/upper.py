@@ -47,7 +47,8 @@ def pack(d, complete, ref, grp="group", wait=30, drop=None):
 
 
 def bound(root):
-    rows = dict(np.load(root / "grid/grid.npz", allow_pickle=False))
+    with np.load(root / "grid/grid.npz", allow_pickle=False) as archive:
+        rows = dict(archive)
     results = {}
     for name, complete in (("complete", True), ("all", False)):
         bands = list(pack(rows, complete, "context"))
