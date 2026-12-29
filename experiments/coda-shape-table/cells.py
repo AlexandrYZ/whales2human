@@ -114,7 +114,7 @@ def plain(c, name):
 
 
 def pairs(codas, todo, rng):
-    """Measures from other columns. No common part, so arithmetic gives 0, but for the spread of pulses, measured on more or fewer clicks"""
+    """Measures from other columns. No common part, so made-up codas give 0, but for the spread of pulses, measured on more or fewer clicks"""
     out = {}
     for a, b in todo:
         v = [(x, y, c) for c in codas if (x := plain(c, a)) is not None and (y := plain(c, b)) is not None] if b else [(x, 0, c) for c in codas if (x := plain(c, a)) is not None]

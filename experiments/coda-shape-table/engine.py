@@ -1,4 +1,4 @@
-"""Scores for coda-shape-table: measures of one coda, rank correlation inside a date, what arithmetic alone gives, exact sign flips. Needs NumPy."""
+"""Scores for coda-shape-table: measures of one coda, rank correlation inside a date, three models of made-up codas, exact sign flips. Needs NumPy."""
 import collections, math
 import numpy as np
 
