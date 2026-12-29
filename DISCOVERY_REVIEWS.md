@@ -7582,6 +7582,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ivanbaluta · [#4391](https://github.com/DenisSergeevitch/whales2human/pull/4391) · No discovery changed. [Between-tag arrival residuals](theories/failed/ship-clock.md) changed abruptly within the third sonar session. No constant or line could reach 41/80 within 100 ms at 1500 m/s. This reuses one Norwegian encounter and leaves caller assignments unresolved.
 
+2026-12-29 · @crimeacs with Claude Code · [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW) · No discovery changed and the progress bar is unchanged. The [literature map](LITERATURE.md) gains 8 works, 6 of them read from the abstract alone and marked so in their rows, and 2 read in full. They add controls and rival explanations for tests here, among them a clan difference in dive synchrony of sperm whales, and no evidence about a sperm whale listener. Nothing was tested, so the README discovery table stays as it is.
+
 2026-12-28 · @ivanbaluta · [#4401](https://github.com/DenisSergeevitch/whales2human/pull/4401) · No discovery changed. [The two-whale timing check](theories/failed/two-whale-clock.md) had no early matches. Even the best later fit missed the target. One reused deployment cannot separate clocks, paths and emitter identity.
 
 2026-12-28 · @ivanbaluta · [#4406](https://github.com/DenisSergeevitch/whales2human/pull/4406) · No discovery changed. [Recent depths](experiments/depth-delay/README.md) helped on one reused date under the pressure clock. Other clock assumptions reversed the gain. No caller or response was identified.
