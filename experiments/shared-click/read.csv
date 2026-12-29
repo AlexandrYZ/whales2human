@@ -10,7 +10,7 @@ experiments/bend.py,inconclusive,"retired (first), inconclusive (second, drop)",
 experiments/both_return.py,,same,,main,Failed: the rule raises the error on every table
 experiments/braided_paths.py,,same,,main,The three known overlaps are the same with the mark given to the first coda. With the second coda it ends in the time limit
 experiments/caller_own_turn_posthoc.py,,same,,main,"Inconclusive: gain +2.8 and +3.1, rotation p .134 and .082, before .134. With the mark given to the first coda it ran into the time limit"
-experiments/calling_listener.py,,same,,main,"Inconclusive: the squared error falls by .1%, .5% and .8%, before .2%"
+experiments/calling_listener.py,inconclusive,same,main verdict,main,"Inconclusive: the squared error falls by .1%, .5% and .8%, before .2%. If both whales clicked, the gain is zero or less in 4 of 20 draws, which retires the update by its plan"
 experiments/chorus_dive.py,,same,,main,Inconclusive: 15 or 16 bouts where 20 were needed
 experiments/chorus_join_check.py,,same,,main,"Evidence gap. The gain stays below zero, -.0016, -.0015 and -.0010, before -.0013"
 experiments/click-imprint/phase_free.py,,same,,side,A side analysis of the discovery page: overlap of codas with search clicks. The page's 65.26% does not come from S19A
@@ -118,7 +118,7 @@ experiments/recheck-reciprocal-range/score.py,,same,,main,The links that decide 
 experiments/recheck-wearer-repertoire/check.py,,same,,main,"Counts of cases by two or three, no type taken up"
 experiments/recipient_pace.py,,same,,main,"Retired: 5 ms needed, +1.2, +1.2 and +1.5, before +1.7"
 experiments/recipient_turn.py,,same,,main,"Failed: the error rises by .23, .24 and .28 degrees, before .24"
-experiments/reciprocity.py,inconclusive,"same (first, second, drop), failed in 3 of 20 draws with two clicks a little apart",main verdict,main,"The main question stays inconclusive on the three tables. Two of its three predictions change without both codas: direct copying from failed to inconclusive, mirrored change from inconclusive to failed"
+experiments/reciprocity.py,inconclusive,same,main verdict,main,"The main question stays inconclusive. If both whales clicked it fails in 3 of 20 draws. Two of its three predictions change without both codas: direct copying from failed to inconclusive, mirrored change from inconclusive to failed"
 experiments/repeat_transfer.py,all four rules fail,"fourth rule passes (first, drop), fails (second)",the fourth of four rules,main,Of its four rules the first three lose on every table. The fourth failed only because one date with one case turns the saving. On these two tables it passes all conditions of the plan. The page doubts it for other reasons too
 experiments/reply-deadlines/recount.py,,same,,main,The exchange clock still loses to half the own cycle on every table
 experiments/reply-deadlines/score.py,,same,,main,"The exchange clock loses to half the own cycle, 246.2 against 238.5 and 215.6 against 209.1"

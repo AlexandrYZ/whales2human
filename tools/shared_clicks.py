@@ -1,7 +1,7 @@
 """Which rows of the Dominica coda tables share a mark with the row of another whale? The list is shared-clicks.csv.
 
-One mark can stand for one click, listed twice, or for two clicks that came too close together. The tables do not say which, and the second is
-often the case: experiments/shared-click/README.md.
+One mark can stand for one click, listed twice, or for two clicks that came too close together. The tables do not say which. Most are
+probably two clicks: experiments/shared-click/README.md.
 
   In a program:   sys.path.insert(0, "tools"); import shared_clicks
                   shared_clicks.rows("S19A")      {line, ...} of the 446 rows that share a mark. The header of the file is line 1
@@ -11,8 +11,9 @@ often the case: experiments/shared-click/README.md.
   The list again: python3 -I tools/shared_clicks.py find S19A.csv DIALOGUES.csv > tools/shared-clicks.csv
 
 To time one voice against another, KEEP the rows: they all are overlaps, so without them overlaps are lost first (T-2538). Give the result as
-published, with the mark taken out of either coda, and with the two clicks a little apart. For the rhythm, the clicks or the pulse interval of
-single codas leave the rows out, and give both results.
+published, with the mark taken out of either coda, and with the two clicks a little apart (`shared_click.py make INPUTS OUT 1 apart` there).
+For the rhythm, the clicks or the pulse interval of single codas leave the rows out, give both results, and look whether leaving them out changes
+the mix of calls.
 
 "S19A" is dswp-2014-2016-retagged-maor-2025.csv, "dialogues" is sperm-whale-dialogues.csv of S01. The lines belong to these versions of the files.
 Python 3.11 or later, standard library only."""

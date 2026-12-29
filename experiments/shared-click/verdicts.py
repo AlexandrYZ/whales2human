@@ -87,6 +87,11 @@ def t319(r):                                                       # interferenc
     return s["verdict"], 100 * s["main"]["equal_date"]["effect"]
 
 
+def limits319(r):                                                  # its two limits: 2 points or more, and a rank of .05 or less
+    m = summary(r)["main"]
+    return m["equal_date"]["effect"] >= .02 and m["tail"]["lower"] <= .05
+
+
 def t451(r):                                                       # click-avoid-plan.md. Printed. The number is the p of the pull, a lead of the page
     return re.search(r"verdict (\w+)", r["out"])[1], number(r["out"], r"attraction tail of the same null: p = ([\d.]+)")
 
@@ -133,7 +138,12 @@ def main(work):
             some = [v for k, v in got.items() if re.fullmatch(kind + r"\d+", k)]
             if some:
                 x = sorted(v[1] for v in some if v[1] is not None)
-                print(f"  {kind:7} {sum(v[0] != base for v in some)} of {len(some)} differ:", dict(Counter(v[0] for v in some)), f"{x[0]:+.4g} to {x[-1]:+.4g}" if x else "")
+                ran = [v[0] for v in some if v[0] != "stops"]          # a program can check its counts and stop on a changed table
+                print(f"  {kind:7} {sum(v != base for v in ran)} of {len(ran)} differ:", dict(Counter(ran)), f"{x[0]:+.4g} to {x[-1]:+.4g}" if x else "",
+                      f"{len(some) - len(ran)} stop" if len(ran) < len(some) else "")
+        if name == "T-319":
+            passed = Counter(re.sub(r"\d", "", k) for k, r in runs[program].items() if r["code"] == 0 and limits319(r))
+            print("  shortfall past both limits of the plan:", dict(passed))
 
 
 if __name__ == "__main__":
