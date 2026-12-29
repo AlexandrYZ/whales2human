@@ -48,6 +48,16 @@ All means are metres. Each column is rounded independently. The two motion share
 
 Across all three timed panels the eligible union is 60 and the common set is 56. Within that common set, one cue switches between observed closure below 10 m and the class meeting 10 m under both comparisons. Forty cues retain that closure class in all three panels. Removing the zero floor on continuation at the nominal clock preserves all 57 memberships and all 41 observed-closer classifications. The clocks were tested at three offsets per date. Drift and intermediate offsets were outside the diagnostic.
 
+## Post hoc review checks
+
+**Post hoc checks suggested by [@cheack](https://github.com/DenisSergeevitch/whales2human/pull/4662#issuecomment-8177397780).** At the nominal clock, continuing the provisional caller's preceding minute of depth change while holding the other wearer at its cue-end depth reached 10 m of closure in 45/57 windows, including 41/41 observed closers. Holding the provisional caller and continuing the other wearer reached 10 m in 30/57 windows, including 27/41 observed closers. Using the common A clock on each date and keeping the earliest cue followed by cues at least 60 s after the last retained cue left 11 windows (1, 5 and 5 by date). Eight closed by 10 m, and all eight reached that threshold under either continuation of both wearers or continuation of the provisional caller with the other wearer held. Extrapolating each wearer's last 15, 30, 45, 75 or 90 s of movement to 60 s, with the continuation depth floored at zero, also preserved the 41/41 result in each of those two comparisons. The spaced windows can still share pre-cue samples and behavior within dates. These checks use the same three encounters and address the geometry of the two endpoints. Source identity, hearing and response remain open.
+
+Run the supplement with the same inputs as the replay below. Its five count columns are labelled in the output.
+
+```sh
+python -I -B experiments/deep-coda-gap-attribution/followup.py RETAG_CSV S06_DIR
+```
+
 ## Replay
 
 The [plan](plan.md) pins S19A from the Dominica Sperm Whale Project via Assayag, Gero, Paradise and Diamant, and six S06 v2 depths from Jacobs and colleagues (CC BY 4.0). Original annotation terms remain unclear. Only aggregate summaries are reported. See the [S19A](../../SOURCES.md#s19a-retagged-deployment) and [S06](../../SOURCES.md#s06-depth-and-posture) ledgers.
