@@ -3612,6 +3612,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-21 by @ZabelinK in [#939](https://github.com/DenisSergeevitch/whales2human/pull/939). No discovery changed. The [training comparison](experiments/paired-wait.md) checks #469 on four reused dates. The paired change lowers the gain, while the winner depends on training weights and penalty.*
 
+*Reviewed 2026-12-22 in [#1333](https://github.com/DenisSergeevitch/whales2human/pull/1333). No discovery changed. [T02 · Which voice returns](theories/failed/target-specificity.md) found no stable speed advantage for the preceding outside label. Reused switches leave the addressed recipient unidentified.*
+
 *Reviewed 2026-12-21 in [#940](https://github.com/DenisSergeevitch/whales2human/pull/940). No discovery changed. [Timing and tilt-pressure agreement](theories/failed/tilt-side.md) raised error on alternate tags. The initial improvement did not transfer.*
 
 *Reviewed 2026-12-22 on [#1782](https://github.com/DenisSergeevitch/whales2human/pull/1782). **One finding qualified**: [hunting whales share a course at one site](discoveries/shared-course.md). A [planned test at four other sites](theories/failed/shared-course-elsewhere.md) did not confirm it: +0.06 (-0.12 to 0.32) on 29 station-days, with a measure that finds it at BLE. With one of six verticals wrong by 10 degrees it would have passed, +0.25 (0.06 to 0.54). Days that the plan had left out give +0.54, seen after the score, so its absence there is not shown either. The progress bar is unchanged.*
