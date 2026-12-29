@@ -1,7 +1,7 @@
 # Partner Click-Count Convergence (`Delta_n_focal` vs `Delta_n_partner`) in Dominica `S19A`
 
 **Verdict:** **`NULL_OR_NO_ANSWER_ARTIFACT`**  
-**Track:** `[NEW]` Listener frontier (reused Dominica `S19A`, Assayag et al. 2026)  
+**Track:** `T-5001` ([#5001](https://github.com/DenisSergeevitch/whales2human/pull/5001)) · Listener frontier (reused Dominica `S19A`, Assayag et al. 2026)  
 **Owner:** `@lebedevilya`  
 **Pre-registered plan:** [plan.md](plan.md) · **Scorer:** [score.py](score.py) · **Independent verifier:** [check.py](check.py) · **Results JSON:** [results.json](results.json)
 
@@ -124,7 +124,8 @@ Note that in `--world turned` (where partner voices stay inside the same exchang
 
 1. **Annotation-role framing:** `Focal == 1` and `Focal == 0` are table-level annotation labels in `S19A` (Assayag et al. 2026). Neither **listener identity** (that one animal produced all `Focal == 1` codas and one partner produced all `Focal == 0` codas) nor **acoustic arrival / reception** (whether the focal animal heard `partner` before `next` started) is independently verified.
 2. **Concentration and sparse variance:** `sw061b` (`2015-03-02`) supplies `104` of `244` transitions, and `13/18` sessions lack full within-session `(x1, x2)` rank (largely because `n_prev` is almost invariant at `5` clicks).
-3. **What this excludes and leaves open:** Under mean-reversion-controlled linear FE-OLS on `S19A`, partner click-count convergence (`beta_conv`) does not distinguish real exchanges from `no_answer.py` rotations (`p_perm_one = 0.118881`, LODO `Delta_MSE = −0.010606`). Testing weaker or coda-type-specific acoustic matching requires new multi-tag or localized-array deployments with verified caller identities, verified direct arrivals, and higher click-count diversity.
+3. **Power limit for small/moderate copying (noted in `@cheack`'s independent recount on `#5001`):** In `155` of the `244` scored transitions, the partner's click count already equals the focal whale's previous click count (`n_partner == n_prev`), leaving `89` informative transitions with non-zero partner difference. Accordingly, this test rules out strong copying well (e.g., ~`90/100` gate passes at `50%` planted copying), whereas a modest effect such as copying in `1` of `5` turns (`20%`) would usually be missed on `S19A`. The result should therefore be read as linear partner click-count convergence **not detected on `S19A`** (power-bounded against weak/moderate copying), not as proof that weak copying is impossible.
+4. **What this excludes and leaves open:** Under mean-reversion-controlled linear FE-OLS on `S19A`, partner click-count convergence (`beta_conv`) does not distinguish real exchanges from `no_answer.py` rotations (`p_perm_one = 0.118881`, LODO `Delta_MSE = −0.010606`). Testing weaker or coda-type-specific acoustic matching requires new multi-tag or localized-array deployments with verified caller identities, verified direct arrivals, and higher click-count diversity.
 
 ---
 

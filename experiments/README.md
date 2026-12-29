@@ -69072,7 +69072,7 @@ for w in 1 2 3 6 7 8 9; do python3 -I $E/quieter.py laid $D CODAS.csv clall.txt 
 ```
 
 
-### `[NEW]` · Partner click-count convergence in Dominica `S19A` (`NULL_OR_NO_ANSWER_ARTIFACT`)
+### `[#5001](https://github.com/DenisSergeevitch/whales2human/pull/5001)` · Partner click-count convergence in Dominica `S19A` (`NULL_OR_NO_ANSWER_ARTIFACT`)
 
 [Report](../theories/failed/partner-click-count-convergence.md) · [Frozen plan](partner-click-count-convergence/plan.md) · [Full analysis](partner-click-count-convergence/report.md) · [Scorer](partner-click-count-convergence/score.py) · [Independent check](partner-click-count-convergence/check.py) · [Render docs](partner-click-count-convergence/render_docs.py) · [Results JSON](partner-click-count-convergence/results.json). Reuses pinned [S19A](../SOURCES.md#s19a-retagged-deployment) (`17b37605...`, Assayag et al. 2026) and [S01](../SOURCES.md#s01-dominica-dialogues) outside the repository (`40` `tools/no_answer.py` null worlds generated in `/tmp/pcc_null_worlds`).
 

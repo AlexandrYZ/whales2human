@@ -1,7 +1,7 @@
-# `[NEW]` · Does a focal whale shift its click count toward an intervening partner coda in Dominica `S19A`?
+# T-5001 · Does a focal whale shift its click count toward an intervening partner coda in Dominica `S19A`?
 
-**Verdict: `NULL_OR_NO_ANSWER_ARTIFACT` (Retire linear partner click-count convergence on `S19A`).**  
-@lebedevilya · 2026-12-29 · [Frozen plan](../../experiments/partner-click-count-convergence/plan.md) · [Full report](../../experiments/partner-click-count-convergence/report.md) · [Scorer](../../experiments/partner-click-count-convergence/score.py) · [Independent check](../../experiments/partner-click-count-convergence/check.py) · [Results JSON](../../experiments/partner-click-count-convergence/results.json)
+**Verdict: `NULL_OR_NO_ANSWER_ARTIFACT` (Linear partner click-count convergence not detected on `S19A`; power-bounded against weak/moderate copying).**  
+@lebedevilya · [#5001](https://github.com/DenisSergeevitch/whales2human/pull/5001) · 2026-12-29 · [Frozen plan](../../experiments/partner-click-count-convergence/plan.md) · [Full report](../../experiments/partner-click-count-convergence/report.md) · [Scorer](../../experiments/partner-click-count-convergence/score.py) · [Independent check](../../experiments/partner-click-count-convergence/check.py) · [Results JSON](../../experiments/partner-click-count-convergence/results.json)
 
 ---
 
@@ -25,6 +25,7 @@ This converges with prior Dominica negative results on discrete click-count conv
 
 ## Scope, Limits, and Next Decisive Test
 
+- **Statistical power limit:** As noted in `@cheack`'s independent recount on `#5001`, in `155` of `244` transitions `n_partner == n_prev`, leaving `89` transitions with a non-zero partner difference. This rules out strong copying well (`50%` planted copying passes the primary gate ~`90/100`), whereas modest copying (e.g. `20%`, 1 in 5 turns) would usually be missed on `S19A`. Read the conclusion as **not detected on `S19A`** rather than ruling out small effects.
 - **Annotation-role framing:** `Focal == 1` and `Focal == 0` are table-level annotation role flags; neither biological listener identity nor acoustic arrival / reception at the focal whale is verified (`S19A` is also a reused archive overlapping `S01` and `S06`).
 - **Next decisive test:** Test fine-grained acoustic/rhythm convergence within fixed click counts (or vocal-type transitions) on unseen multi-tag or localized-array deployments with independently verified callers, direct arrivals, and multi-day balanced encounter sampling.
 
