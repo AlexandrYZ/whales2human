@@ -34,7 +34,21 @@ def read(path):
     x = np.concatenate([q.data for q in parts]).astype("f4")  # in the order of the file, as there
     gaps = [b.stats.starttime - a.stats.endtime - 1 / FS for a, b in zip(parts, parts[1:])]
     odd = dict(rate=parts[0].stats.sampling_rate, seconds=round(len(x) / FS, 2), gaps=sum(g > 0.02 for g in gaps), gap_s=round(sum(g for g in gaps if g > 0.02), 2), back=sum(g < -0.02 for g in gaps), clipped=int((np.abs(x) >= 0.999 * 2**23).sum()))
-    return x - np.median(x), odd
+    return even(x - np.median(x)), odd
+
+
+def even(x):
+    """A length for which the Fourier transform is fast. A file within 10 ms of 300 s is cut or filled with silence to 300 s, any other one loses less than a second at its end"""
+    n = 300 * FS
+    if abs(len(x) - n) < 0.01 * FS:
+        return np.pad(x, (0, max(n - len(x), 0)))[:n]
+    n, left = len(x) + 1, 0
+    while left != 1:
+        n, left = n - 1, n - 1
+        for f in (2, 3, 5, 7, 11):
+            while left % f == 0:
+                left //= f
+    return x[:n]
 
 
 def loud(w):

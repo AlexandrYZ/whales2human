@@ -65,6 +65,8 @@ How often would it hold (`python3 tell.py power`, runs of 5, 10 or 20 days drawn
 
 **The files off Oregon.** Those of hydrophone HYDBBA105 that [OOI's archive](https://rawdata.oceanobservatories.org/files/CE04OSBP/LJ01C/HYDBBA105/) lists on 29 December 2026 with 30 MB or more and a start on a five-minute mark. If it lists two for a mark, we take the last. The grid begins at 00:00 UTC on 1 October or 1 April. Name, size and SHA-256 of each file: [`slots-inputs.csv`](slots-inputs.csv) and [`pilot-inputs.csv`](pilot-inputs.csv), and the programs stop at another file.
 
+A file within 10 ms of 300 seconds is cut or filled with silence to 300, any other one loses less than a second at its end. *(Amended at 09:51 UTC. Many files are one millisecond short, and at such a length the Fourier transform takes eight times as long. Seven of the 144 files of the pilot had been run. Nobody had looked at them, and they are run again.)*
+
 **Is there a whale?** The [rule of T-1778 for hydrophone 105 alone](../oregon-pair/README.md#method), its steps 1 to 3 and 6 to 9:
 - A click is a peak at 3 to 8 kHz of at least 3.3 times the median level around it, the largest within 5 ms. Clicks beside the pings of the station are left out, and so are clicks that keep a strict period
 - A train is the most likely chain of clicks by rhythm and level: ten or more, 0.28 to 1.7 s apart, with at most two missed in a row and a score of 25 or more. Only the five best trains of a file are asked
