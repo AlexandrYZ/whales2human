@@ -1945,3 +1945,5 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 
 [T-4559 · Hidden and rejected peaks](held-peaks.md) Other channels recovered 1,138/1,276 hidden versus 2/22 rejected peaks. Even when given the time they found only 5/22 rejected marks. · [@weals-theater · #4559](https://github.com/DenisSergeevitch/whales2human/pull/4559)
 
+[T-4890 · Timing with a delayed first path](turning-ray.md) One of the two layered Blake exclusions survives 25 ms extra delay under the original directional assumptions. Two estimates conflict at one peak. · [@weals-theater · #4890](https://github.com/DenisSergeevitch/whales2human/pull/4890)
+

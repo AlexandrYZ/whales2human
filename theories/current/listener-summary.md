@@ -105,6 +105,8 @@ On 93 cases with both earlier and later matches, the other track helped estimate
 
 **A close pair at a recorder can be far apart at the animals.** In [T-4535](two-clocks.md) two arrays recorded gaps of 6.75 and 231 ms. Both sources would have received the other click at least 73 ms after their own under the direct-path and calibration assumptions, or 39 ms in the layered check. Keep the clicks in the history and check exposure separately.
 
+[T-4890](turning-ray.md) tightens that layered limit. With a 25 ms allowance the 31 October pair still gives at least 18.825 ms both ways if the bearings bound the shortest paths. The other pair gives only 4.862 ms in one direction. At one of the October peaks two accepted directions differ by 31.3862°. Peak selection remains unresolved. Removing files with possible hum leaves neither example.
+
 **A "no" excludes only what its interval leaves out, or what its page planted and found.** Of 49 failed whale tests on any question, drawn at random, at most about a third (35%) could have found an effect of plausible size ([T-1467](fair-chance.md)). Tests with a known or planted answer:
 
 | Found | Missed |
