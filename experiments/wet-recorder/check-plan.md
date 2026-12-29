@@ -1,0 +1,51 @@
+# Does the comparison survive hiding a date's outcomes?
+
+29 December 2026 · T-4928 · after [the first results](results.txt) at
+ddb2c2b9, before this check. The date and depth calibration reduced the
+expectation from 3.987 to 0.012. It uses event totals from the very
+rows being examined. With zero events it must assign zero, and only
+April 1 has any remaining expected coincidences. This is a serious
+objection to a predictive reading. We also know there were eight
+additional wet A-only windows, none with a crossing. No independent
+sample or new success criterion for the original question.
+
+**Rival test.** Keep whole dates out of fitting. Do not estimate a
+test-day intercept. Require that adding A's depth regime alone removes
+at least half the expectation on marked rows **and** improves the total
+log score over the same rows including unmarked ones to call that a
+predictive explanation of the historical shortage. Report a reversal.
+This cannot make the historical eligibility prospective.
+
+For both tables below leave out each deployment day in turn, all
+directions together. Repeated individuals can link dates. Use one
+logistic fit per column set, minimizing summed natural log loss plus
+half squared coefficients (intercept weight 1e−6, others 1 as in
+[T-2863](../dive-risk/plan.md)). Use each ordered tick once. Report sum
+of predicted probabilities on the actual A-cue rows, log score in
+bits over all rows, per-date increments, and unweighted mean of the
+day-specific bits per 1000 ticks. No new fitted cutoffs. List joint
+support directly by date and A depth.
+
+1. The 2,708 T-1577 rows use the original movement logit as fixed
+   offset with a fitted intercept. Add the any-≥50 m A flag.
+2. On the 2,454 [forward pairs](plan.md) predict a deep start in
+   the bin directly (no fitted crossing submodel). Use intercept,
+   B log(age/600), latest completed deep run log(duration/1800)
+   and maximum/500, depth at t−1 divided by 10, trailing 30 s slope
+   in m/s, proportions ≥2 m for 60 and 300 s and ≥5 m for 60 s,
+   log(1+uninterrupted shallow seconds), B's recent end flag and
+   min(10, B ends in (t−301,t−61])/10. Compare this B-only model
+   with one adding A's prior depth regime (any ≥50 m during the
+   same 60 mapped seconds) and movement (last depth ≥10 m, <10
+   in previous 120 s and last 5 s slope >0.3 m/s, T-1577). If the
+   full 120 s are unavailable at attachment, take the part present.
+   Never use A after the last mapped sample.
+
+For each augmented movement model add one binary term at a time:
+the same recent A cue, its focal-only version, or the 300 s older
+control from the first plan. Compare each against augmented movement.
+All three use identical rows and the two clocks retain their original
+outcome windows. No claim of a listener response from these checks.
+Verify optimization with another solver. Also print how many rows
+carry each outcome and exposure in each date × A-depth cell. No
+changes to the frozen descriptive test.
