@@ -84,6 +84,8 @@
 
 2026-12-27 · @weals-theater · [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973) · No discovery changed. [T-3973](theories/current/roll-separation.md) bounds attribution in a model on reused timings. No new listener observation or progress check.
 
+2026-12-27 · @weals-theater with OpenAI Codex · [#3974](https://github.com/DenisSergeevitch/whales2human/pull/3974) · No discovery changed. [T-3974](theories/current/switch-margin.md) bounds a shuffle contrast on assigned labels. Independent clocks pass it too. No listener or progress change.
+
 2026-12-28 · @weals-theater · [#4397](https://github.com/DenisSergeevitch/whales2human/pull/4397) · [T-4397](experiments/echo-mirror/README.md) · No discovery changed. The Gulf count reproduced. A paired test on reused encounters missed its forward advantage criterion. Caller and recipient remain unassigned.
 
 2026-12-29 · @weals-theater · [#4549](https://github.com/DenisSergeevitch/whales2human/pull/4549) · [T-4549](experiments/lag-budget/README.md) · No discovery changed. Exact probabilities at chosen lags can settle a shuffle comparison under the recording model. No true distances or recipients were verified.
