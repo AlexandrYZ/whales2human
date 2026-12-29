@@ -92,8 +92,9 @@ def tell(out):
 
     q = pd.concat([pd.read_csv(f) for f in sorted(out.glob("*.csv"))], ignore_index=True)
     save(q, "mend-control.csv")
-    a, b = (q[q.sound == s].reset_index(drop=True) for s in ("good", "mended"))
+    a, b = (q[q.sound == s].sort_values(["date", "time", "plant", "level"]).reset_index(drop=True) for s in ("good", "mended"))
     alone = a.level.isna()
+    assert a[["date", "time", "plant", "level"]].equals(b[["date", "time", "plant", "level"]]) and alone.sum() == 24 and (~alone).sum() == 96, "not every answer is there twice"
     print("files as they are, a whale by the rule: good sound (rows) and mended (columns)")
     print(pd.crosstab(a.whale[alone], b.whale[alone]).to_string())
     print(

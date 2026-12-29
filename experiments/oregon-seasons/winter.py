@@ -109,7 +109,7 @@ def mend_table(out):
     )
 
 
-def mended(q):
+def mended(q, show=print):
     """The count and the ears of the winter with the faulty files mended. Nothing is left out"""
     m, v, first = pd.read_csv(HERE / "winter-mended-files.csv"), pd.read_csv(HERE / "winter-mended-plants.csv"), pilot.laid_in()
     out = q[q.ping_s.isna()]
@@ -121,7 +121,7 @@ def mended(q):
     m = m.assign(yes=m.train * (1 - m.knocks), whole=m.seconds >= pilot.WHOLE, sea=True).set_index(["season", "date", "time"])
     k = pd.concat([k.drop(m.index), m[k.columns]]).sort_index().reset_index()
     assert len(k) == len(q) and k.whole.all()
-    return k, pilot.ears(new=v)
+    return k, pilot.ears(show, new=v)
 
 
 def beside_mended(q, part=None):

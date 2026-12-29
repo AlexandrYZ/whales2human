@@ -52,8 +52,10 @@ def band(q, wind):
 
 def main(folder, winter=""):
     if winter:
-        import winter  # noqa: F401  it puts its own lists into pilot and tell
+        import winter  # it puts its own lists into pilot and tell
     wind, q, v = buoy(folder), tell.heard()[1], pilot.laid_in()
+    if winter:  # with the faulty files of early 2022 mended
+        q, v = winter.mended(q, lambda *_: None)[0], pd.read_csv(tell.HERE / "winter-mended-plants.csv")
     q, v = q.assign(band=band(q, wind)), v.assign(band=band(v, wind))
     order = [s for pair in tell.PAIRS for s in pair]
     for name, k, value in (("recordings, and percent of them with a whale", q, "yes"), ("trains that were laid in, and percent of them found", v, "found")):
