@@ -3,6 +3,7 @@
 python3 read.py run RAW OUT [K N]       one small table for each recording. Prints no result. RAW as ../oregon-seasons/fetch.py leaves it, OUT a folder outside the repository. With K and N a worker takes the K-th of every N
 python3 read.py wind BUOY               the 17 files of wind that WIND names, from NOAA's National Data Buoy Center
 python3 read.py table OUT BUOY          recordings.csv, trains.csv, days.csv and months.csv, once every recording is there
+python3 read.py one BEGIN FOLDER        one recording for your own eyes and ears, by its begin_utc: fetches it (40 MB), reads it again, and writes 20 seconds of it as a picture and as a WAV file
 python3 read.py again                   makes days.csv and months.csv once more from recordings.csv in this folder, and stops if they are not the same. Then what the two AI models say, counted
 python3 read.py draw RAW OUT BLIND      pictures of all recordings with a whale that no reviewer has seen yet, mixed with 48 without. From recordings.csv in this folder. The key goes to OUT/key-days.csv
 python3 read.py judged OUT A.csv B.csv  their answers, in days-judged.csv. With it in this folder, table fills the columns of the reviewers
@@ -282,6 +283,28 @@ def again():
     assert (t.set_index("begin_utc").trains.fillna(0).sub(k, fill_value=0) == 0).all(), "trains.csv has another number of trains"
 
 
+def one(begin, folder):
+    """The 20 seconds with most clicks of the loudest train, a triangle over each of them, or with most of the 40 loudest sounds if there is no train"""
+    import types
+
+    import scipy.signal
+    from fetch import known
+    from scipy.io import wavfile
+
+    q, folder = pd.read_csv(HERE / "grid.csv"), outside(folder)
+    r = q[q.date + "T" + q.time.str[:8] + "Z" == str(begin)].iloc[0]
+    stem = f"{r.date}T{r.time[:5].replace(':', '')}"
+    folder.mkdir(parents=True, exist_ok=True)
+    sound = known(HERE / "grid.csv", folder, r)
+    row = measure.one(sound, folder, stem)
+    x, yes = pilot.read(sound)[0], int(row["train"] and not row["knocks"])
+    clicks, start = judges.shown(x, types.SimpleNamespace(yes=yes, date=r.date, time=r.time), folder)
+    judges.picture(x, clicks, start, folder / f"{stem}.png", mark=True)
+    y = scipy.signal.sosfiltfilt(scipy.signal.butter(4, (1500, 15000), "band", fs=pilot.FS, output="sos"), x[int(start * pilot.FS) : int((start + judges.PIECE) * pilot.FS)])[::2]
+    wavfile.write(folder / f"{stem}.wav", pilot.FS // 2, (0.9 * 32767 * y / np.abs(y).max()).astype("i2"))
+    print(f"{begin}: the program says {yes}. Written into {folder}: {stem}.png and {stem}.wav, 20 seconds from second {start:.1f}, with {len(clicks)} of the sounds marked")
+
+
 def wind(buoy):
     """NOAA's files, each held against its SHA-256 when it is read"""
     import urllib.request
@@ -296,5 +319,15 @@ def wind(buoy):
 
 
 if __name__ == "__main__":
-    todo = {"again": again, "wind": wind, "run": lambda raw, out, k=0, n=1: run(raw, out, str(k), str(n)), "table": table, "draw": draw, "judged": lambda out, a, b: judges.answers(out, a, b, "key-days.csv", "days-judged.csv"), "alike": alike, "told": told}
+    todo = {
+        "again": again,
+        "one": one,
+        "wind": wind,
+        "run": lambda raw, out, k=0, n=1: run(raw, out, str(k), str(n)),
+        "table": table,
+        "draw": draw,
+        "judged": lambda out, a, b: judges.answers(out, a, b, "key-days.csv", "days-judged.csv"),
+        "alike": alike,
+        "told": told,
+    }
     todo[sys.argv[1]](*map(pathlib.Path, sys.argv[2:]))
