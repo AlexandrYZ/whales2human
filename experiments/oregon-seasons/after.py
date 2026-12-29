@@ -1,7 +1,7 @@
 """How much hangs on small things? Added after the count, most of it asked for by a reviewer (GPT-6.3 Astra). It changes no verdict
 
 python3 after.py                 from the tables in this folder
-python3 after.py rhythm OUT      strict.csv: every stretch of a train with eight gaps in a row or more that differ by less than 0.5 ms, as a machine's do. OUT is what measure.py run has written
+python3 after.py rhythm OUT [winter]    strict.csv, or winter-strict.csv for the recordings of plan-winter.md: every stretch of a train with eight gaps in a row or more that differ by less than 0.5 ms, as a machine's do. OUT is what measure.py run has written
 """
 
 import pathlib
@@ -27,7 +27,9 @@ def said(name, d):
     print(f"{name}: {', '.join(f'{v:+.1f}' for v in d)}, mean {np.mean(d):.2f}")
 
 
-def rhythm(out):
+def rhythm(out, winter=""):
+    if winter:
+        import winter  # noqa: F401  it puts its own lists into pilot and tell
     rows = []
     for r in tell.heard()[1].query("yes == 1").itertuples():
         z = np.load(pathlib.Path(out) / f"{r.date}T{r.time[:5].replace(':', '')}.npz")
@@ -42,7 +44,7 @@ def rhythm(out):
                 if n >= 8:
                     rows.append((r.season, r.date, r.time, k, round(float(at[first]), 1), n, round(float(gap[first : first + n].mean()), 4)))
                 first += n if n >= 8 else 1
-    save(pd.DataFrame(rows, columns=["season", "date", "time", "train", "from_s", "gaps", "gap_s"]), "strict.csv")
+    save(pd.DataFrame(rows, columns=["season", "date", "time", "train", "from_s", "gaps", "gap_s"]), "winter-strict.csv" if winter else "strict.csv")
 
 
 def pictures(every):
@@ -104,4 +106,4 @@ def main():
 
 
 if __name__ == "__main__":
-    rhythm(sys.argv[2]) if len(sys.argv) > 1 else main()
+    rhythm(*sys.argv[2:]) if len(sys.argv) > 1 else main()

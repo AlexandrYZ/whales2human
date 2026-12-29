@@ -73,11 +73,14 @@ By the plan we lowered the shares of spring by 3 to 8%, by how often these train
 | --- | ---: | ---: | ---: |
 | Each month with the same weight | +29.1 | +40.4 | +15.8 |
 | Among recordings with the same noise | +22.0 | +37.2 | +13.6 |
+| At the same winds | +23.0 | +36.2 | +13.5 |
 | Only from 03:00 to 12:59 UTC | +24.7 | +36.3 | +13.3 |
 | Only at other hours | +20.8 | +41.8 | +11.5 |
 | Without the longest stay of each season | +23.1 | +40.0 | +10.7 |
 | Without the days of the first test | +22.4 | +45.8 | +10.1 |
 | Days with a whale in any recording, autumn and spring | 17 to 52% | 15 to 78% | 35 to 53% |
+
+**So storms do not make the difference.** At 5 m/s of wind or less, by the buoy about 1 km away, whales are in 18% of the recordings of autumn and 40% of spring in the first pair, in 14 and 63% in the second, and in 25 and 37% in the third ([`weather.txt`](weather.txt)).
 
 The last pair is the weakest. In October 2022 whales are in 34% of the recordings, more than in June 2023 (21%). Without November and May hardly anything is left of this pair, at both places (+1.4 and −0.4).
 
@@ -93,7 +96,7 @@ The last pair is the weakest. In October 2022 whales are in 34% of the recording
 - [`slots-files.csv`](slots-files.csv): a row for each of the 870 recordings: whale or not, knocking, number and loudness of the trains, noise. [`slots-inputs.csv`](slots-inputs.csv): their names, sizes and SHA-256. In 38 of June 2023 all packets carry the same time (`back`). The sound runs on from one to the next without a jump, so we took them in their order
 - [`monterey.csv`](monterey.csv): yes or no off Monterey for the same days, and by whom
 - [`pilot2-plants.csv`](pilot2-plants.csv), [`pilot2-inputs.csv`](pilot2-inputs.csv): each train that we laid in, and each recording that we tried for it
-- What the programs printed: [`told.txt`](told.txt), [`judged.txt`](judged.txt), [`after.txt`](after.txt), [`pilot2.txt`](pilot2.txt), and of the failed test [`pilot.txt`](pilot.txt)
+- What the programs printed: [`told.txt`](told.txt), [`judged.txt`](judged.txt), [`after.txt`](after.txt), [`weather.txt`](weather.txt), [`pilot2.txt`](pilot2.txt), and of the failed test [`pilot.txt`](pilot.txt)
 
 ## Run it
 
@@ -109,6 +112,8 @@ python3 after.py                     # how much hangs on small things
 python3 figure.py "$work/seasons.png"
 ```
 
+`python3 weather.py FOLDER` needs the wind of five years, whose addresses and checksums it holds.
+
 From the sound, 33 GB, each file checked by its SHA-256. A processor needs about 18 seconds and 1.3 GB of memory for a file:
 
 ```sh
@@ -118,6 +123,6 @@ python3 measure.py run slots.csv "$work/raw" "$work/out" && python3 measure.py t
 
 We used Python 3.12, numpy 2.5.5, scipy 1.18.1, pandas 3.1.2, numba 0.68.1, obspy 1.5.2 and matplotlib 3.11.2. `days.py`, `pilot.py`, `judges.py` and `monterey.py` made the lists, the test of hearing, the pictures and `monterey.csv`, and say at their head how. The days, and yes or no off Monterey, replay from the tables here. OOI's list of files of 29 December 2026 and our scan of MBARI's sound of 2023 are not supplied for a rebuild from the source. The scan is that of [#4915](https://github.com/DenisSergeevitch/whales2human/pull/4915) at [08c12c814a](https://github.com/lemonleks/whales2human/tree/08c12c814afea2dd531d563c4fe45c76f77a5bc0/experiments/monterey-2016).
 
-*Sound off Oregon: [Ocean Observatories Initiative](../../SOURCES.md#s-ooi-oregon-offshore-hydrophones), HYDBBA105, October 2016 to June 2017 and October 2021 to June 2023. The rule and the first count of this station are by @yesetsissenov ([T-1778](../oregon-pair/README.md)). Off Monterey: the table of William K. Oestreich and others ([MIT](https://github.com/woestreich/cachalot_seasonal/blob/3b83f194c4cbd3851865e5a922436273975a0b54/LICENSE)) for 228 days, our repeat of 2016 for 52, and our copy of their detector for the 57 of 2023. Pacific Ocean Sound Recordings was accessed on 29 December 2026 from https://registry.opendata.aws/pacific-sound. It is by the Monterey Bay Aquarium Research Institute, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+*Sound off Oregon: [Ocean Observatories Initiative](../../SOURCES.md#s-ooi-oregon-offshore-hydrophones), HYDBBA105, October 2016 to June 2017 and October 2021 to June 2023. Wind: its buoy Waldport Offshore, by the [National Data Buoy Center](https://www.ndbc.noaa.gov/station_page.php?station=46098), station 46098. The rule and the first count of this station are by @yesetsissenov ([T-1778](../oregon-pair/README.md)). Off Monterey: the table of William K. Oestreich and others ([MIT](https://github.com/woestreich/cachalot_seasonal/blob/3b83f194c4cbd3851865e5a922436273975a0b54/LICENSE)) for 228 days, our repeat of 2016 for 52, and our copy of their detector for the 57 of 2023. Pacific Ocean Sound Recordings was accessed on 29 December 2026 from https://registry.opendata.aws/pacific-sound. It is by the Monterey Bay Aquarium Research Institute, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 *This material is based upon work supported by the Ocean Observatories Initiative (OOI), a major facility fully funded by the US National Science Foundation under Cooperative Agreement No. 2244833, and the Woods Hole Oceanographic Institution OOI Program Office.*

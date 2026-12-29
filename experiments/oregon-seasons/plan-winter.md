@@ -46,12 +46,26 @@ How often would it hold, before the judges (`python3 winter.py power`: runs of 5
 | it is as large, 33 points | nearly always |
 | it is as large, and a quarter of the whales are missed in winter | 95 to 96% |
 
+**This table takes something for granted** (added on 29 December at 15:25 UTC, before the test of hearing of these seasons was read, on the advice of GPT-6.3 Astra; the rule is not changed). In its rows with whales missed, the trains that we lay in are missed as often as the whales. If that is not so, the test of hearing cannot help:
+
+| If in truth | It holds in |
+| --- | --- |
+| winter and summer are alike, half of the whales are missed in winter, and all of our trains are found | 65 to 66% |
+| the same, and a quarter of our trains are missed too | 13 to 14% |
+
+Whales could be missed so if sound carries less far in winter, or if they click in another way. So even if the rule holds, it speaks of whales that are heard, not of whales that are there.
+
 ## What we will say
 
 - **If both plans hold:** off Oregon, in these three years, whales were heard more in April to June than in October to December, and more in July to September than in January to March. In Monterey's published table, of partly other years, both differences go the other way. This does not put all four quarters in an order
 - **If one holds:** which pair goes the other way than off Monterey, and which stays open
 
 **Told beside it:** each part of each summer by itself, without the ears of the winter, and what the first plan tells beside its count, with calendar months of equal weight. The share of laid-in trains found at each level, and the contrast above the lowest level at which all six seasons find 90% or more of them, there and at all louder ones, or that there is no such level. This cannot turn an open result into one that holds. And both places on the days for which the table of Monterey has an answer (`python3 winter.py monterey`), without a verdict.
+
+Also told beside it (added at 15:25 UTC, as above):
+- **The wind** at the buoy about 1 km away: recordings with a whale and laid-in trains found at 5 m/s or less, up to 10, and over 10, and the difference of the seasons at the same winds (`python3 weather.py FOLDER winter`). Of the recordings of winter 54 have more than 10 m/s, of those of summer five. The buoy has no wind before October 2016
+- **Rhythms like a machine's** in the trains that pass as whales, as in the first plan (`after.py rhythm OUT winter`)
+- **For Monterey:** the days with 23 recorded hours or more by themselves, and the parts of the summers before and after the winter apart. The hydrophone there was replaced on 13 June 2017, between the winter and the later part of that summer. A day with sound but without an answer stops the program
 
 ## What it cannot tell
 

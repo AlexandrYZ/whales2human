@@ -6,13 +6,14 @@ A day counts if OOI has 100 files or more of 30 MB or more that begin on a five-
 and MBARI has 23 recorded hours or more (for 2023 by the size of its file, that is what could have been recorded). Writes slots.csv, the files on the grid, and pilot.csv, 24 other files of each season, each of another day and an hour or more beside the grid, 12 that begin from 03:00 to 12:59 UTC and 12 at other hours.
 
 python3 days.py second ARCHIVE.csv       pilot2.csv: the order in which files are tried for the second pilot, an hour or more beside the grid and beside every file of pilot.csv
-python3 days.py hours IN SCAN            hours.csv: the hours that were recorded off Monterey on the days of slots.csv. For 2023 from the noise that ../monterey-2016/scan.py keeps, because a gap can be filled with zeros. On days
-                                         of other years in SCAN both ways are compared
+python3 days.py hours IN SCAN [LIST.csv] hours.csv: the hours that were recorded off Monterey on the days of slots.csv, or LIST-hours.csv for the days of another list. For 2023 from the noise that ../monterey-2016/scan.py keeps,
+                                         because a gap can be filled with zeros. On days of other years in SCAN both ways are compared. A day that MBARI has no file of gets 0, and it stops if one is not scanned yet
 """
 
 import pathlib
 import re
 import sys
+import urllib.error
 import urllib.request
 
 import numpy as np
@@ -48,16 +49,29 @@ def monterey(folder):
     return pd.concat([old, pd.Series(new)])
 
 
-def hours(folder, scan):
+def absent(day):
+    """MBARI has no file of this day"""
+    try:
+        urllib.request.urlopen(urllib.request.Request(f"https://pacific-sound-16khz.s3.amazonaws.com/{day[:4]}/{day[5:7]}/MARS-{day.replace('-', '')}T000000Z-16kHz.wav", method="HEAD"), timeout=60)
+        return False
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        return True
+
+
+def hours(folder, scan, name="slots.csv"):
     """A block of two seconds is recorded if its noise is above nothing"""
-    old, days = recorded(folder), pd.unique(pd.read_csv(HERE / "slots.csv").date)
+    old, days = recorded(folder), pd.unique(pd.read_csv(HERE / name).date)
     noise = {f.stem: 24 * float(np.mean(np.load(f)["OLD_noise"] > -29)) for f in sorted(scan.glob("*.npz"))}
     both = pd.Series({d: noise[d] - old[d] for d in noise if d in old.index}, dtype=float)
     if len(both):
         print(f"{len(both)} days with both: largest difference {both.abs().max():.2f} hours, mean {both.mean():+.4f}")
-    if set(days) <= set(old.index) | set(noise):
-        save(pd.DataFrame({"date": days, "hours": [round(old.get(d, noise.get(d)), 2) for d in days]}), "hours.csv")
-        print("hours.csv is written")
+    noise |= {d: 0.0 for d in days if d not in old.index and d not in noise and absent(d)}
+    late = [d for d in days if d not in old.index and d not in noise]
+    if late:
+        raise SystemExit(f"{len(late)} days are not scanned yet, the first is {late[0]}")
+    save(pd.DataFrame({"date": days, "hours": [round(old.get(d, noise.get(d)), 2) for d in days]}), "hours.csv" if str(name) == "slots.csv" else f"{pathlib.Path(name).stem}-hours.csv")
 
 
 def whole(archive):

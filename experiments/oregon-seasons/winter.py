@@ -6,7 +6,7 @@ python3 winter.py power                         how often would the rule hold on
 python3 winter.py count                         the rule, once, from winter-files.csv (measure.py run and table with winter.csv)
 python3 winter.py draw RAW OUT BLIND            as judges.py draw, and winter.py answers OUT A.csv B.csv as judges.py tell. OUT is another folder than that of the first plan
 python3 winter.py judged                        the rule after the judges
-python3 winter.py monterey PRESENCE.csv         both places on the days for which the table has a yes or no (date, yes)
+python3 winter.py monterey MONTEREY.csv HOURS.csv    both places on the days that have an answer for Monterey (monterey.py), and on those with 23 recorded hours there (days.py hours IN SCAN winter.csv). Stops if a day with sound has no answer
 """
 
 import pathlib
@@ -88,13 +88,19 @@ def judged():
     print("THE RULE, before the judges and after them:", "held" if rule(q, w, part) and held else "open")
 
 
-def monterey(name):
-    m, q = pd.read_csv(name).set_index("date").yes, tell.heard()[1]
-    q = q[q.date.isin(m.index)]
-    a, one = tell.shares(q), q.drop_duplicates("date")
-    for x in (s for pair in PAIRS for s in pair):
-        d = one[one.season == x].date
-        print(f"{x}: {len(d)} days with both places, " + (f"Oregon {a[x]:.1f}% of the files, Monterey {100 * m[d].mean():.1f}% of the days" if len(d) else "none"))
+def monterey(name, hours):
+    m, h, q = pd.read_csv(name).set_index("date").yes, pd.read_csv(hours).set_index("date").hours, tell.heard()[1]
+    assert m.index.is_unique and m.isin([0, 1]).all() and h.index.is_unique and h.between(0, 24.01).all()
+    late = [d for d in q.date.unique() if h[d] >= 23 and d not in m.index]
+    assert not late, f"{len(late)} days with sound off Monterey have no answer, the first is {late[0]}"
+    middle = {b: q[q.season == a].date.min() for a, b in PAIRS}
+    part = [s if s not in middle else f"{s}, {'before' if d < middle[s] else 'after'} the winter" for s, d in zip(q.season, q.date)]
+    q = q.assign(part=part, sea=q.date.map(h), there=q.date.map(m)).dropna(subset=["there"])
+    for title, k in (("the days with an answer for Monterey", q), ("those of them with 23 recorded hours or more there", q[q.sea >= 23])):
+        day = k.groupby(["season", "part", "date"]).agg(oregon=("yes", "mean"), monterey=("there", "first")).reset_index()
+        t = pd.concat([day.groupby(by).agg(days=("date", "size"), oregon=("oregon", "mean"), monterey=("monterey", "mean")) for by in ("season", "part")]).sort_index()
+        print(f"{title}: days, percent of the files off Oregon, percent of the days off Monterey")
+        print(t.assign(oregon=(100 * t.oregon).round(1), monterey=(100 * t.monterey).round(1)).drop_duplicates().to_string())
 
 
 def runs(r, old, n, part, block, kept=1.0):
@@ -112,7 +118,7 @@ def recovered(r, chance, files=24):
 
 
 FOUND = np.array([0.1, 0.45, 0.8, 0.95])  # chance at 50, 54, 58 and 62 dB, about as in three files of 2024
-MADE_UP = (  # part of the days taken from the second season, in the first and in the second of a pair, and the part of the whales and of the trains that are heard in the first
+MADE_UP = (  # part of the days taken from the second season, in the first and in the second of a pair, the part of the whales that is heard in the first, and if it is another one, the part of the trains that we lay in
     ("no difference, half and half", 0.5, 0.5, 1),
     ("no difference, both like the second season", 1, 1, 1),
     ("no difference, but a quarter of the files with a whale missed in the first season", 1, 1, 0.75),
@@ -120,6 +126,8 @@ MADE_UP = (  # part of the days taken from the second season, in the first and i
     ("half of the difference of 2023 to 2024", 0.25, 0.75, 1),
     ("the difference of 2023 to 2024", 0, 1, 1),
     ("the same, and a quarter missed in the first season", 0, 1, 0.75),
+    ("no difference, but half of the whales missed in the first season, and none of the trains that we lay in", 1, 1, 0.5, 1),
+    ("the same, and a quarter of the trains", 1, 1, 0.5, 0.75),
 )
 
 
@@ -139,7 +147,7 @@ def power(times=2000):
     for x, y in PAIRS:
         n, m = (q[q.season == v].groupby("date").size() for v in (x, y))
         arms.append((n.to_numpy(), m[m.index < n.index[0]].to_numpy(), m[m.index > n.index[0]].to_numpy()))
-    for name, a, b, kept in MADE_UP:
+    for name, a, b, kept, *trains in MADE_UP:
         held = []
         for block in (5, 10, 20):
             r, k = np.random.default_rng([521, block]), 0
@@ -147,7 +155,7 @@ def power(times=2000):
                 v = []
                 for x, y, z in arms:
                     low, one, two = runs(r, old, x, a, block, kept), runs(r, old, y, b, block), runs(r, old, z, b, block)
-                    w = pilot.handicap(recovered(r, kept * FOUND), recovered(r, FOUND))
+                    w = pilot.handicap(recovered(r, (trains or [kept])[0] * FOUND), recovered(r, FOUND))
                     v.append((low.mean(), w * np.r_[one, two].mean(), w * one.mean(), w * two.mean()))
                 v = 100 * np.array(v)
                 k += np.isfinite(v).all() and verdict(*v.T)
