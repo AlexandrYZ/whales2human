@@ -3135,6 +3135,10 @@ Expect `VERDICT: NULL_OR_NO_COUPLING`, `118` listed tags / `838` dives / `2,035,
 
 [Plan](past-noise/plan.md) · [Replay](past-noise/README.md) · [Result](../theories/current/past-noise.md). With NumPy, `python3 -I experiments/past-noise/score.py` gives 226, 436 and 65 losses. On the separate common panel `python3 -I experiments/past-noise/clock_score.py` gives 207, 408 and 37 versus 213, 216 and 212 after shifting the clock.
 
+## T-4683 · Waveforms in four-second gaps
+
+[Result](../theories/current/gap-sound.md) · [Plan](gap-sound/plan.md) · [Full replay](gap-sound/README.md). Run `python3 -I experiments/gap-sound/score.py` with NumPy for the [timing screen](gap-sound/results.txt), and `python3 -I experiments/gap-sound/count_directions.py` with the standard library for the [extra direction check](gap-sound/bearings.txt).
+
 ## T-3313 · Can a third hydrophone check a predicted sequence of arrivals?
 
 [Plan](third-hydrophone-check/plan.md) · [Replay](third-hydrophone-check/README.md) · [Result](../theories/current/third-hydrophone-check.md)
