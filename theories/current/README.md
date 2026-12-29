@@ -323,6 +323,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3561 · Eight usable joint file pairs yield no eligible short run for confirmation](dual-confirm.md). Check the second-recorder procedure on independently labeled events with measured visibility.
 
+[T-4547 · Can hidden starts calibrate searches for natural misses?](repeat-search.md) Two ordinary pair types can separate false alarms from both sensitivities under a rank condition and independent passes. · [@weals-theater · #4547](https://github.com/DenisSergeevitch/whales2human/pull/4547)
+
 [T-3879 · Whole-minute matching at Blake](minute-matching.md) · Both rules correctly assigned 173/176 shared decisions across eight dates. Removing partners gave 28 substitutions independently and seven jointly. The comparison passed every single-date omission. The joint rule lost four correct neighbouring links during deletion trials. Test whole-minute assignments against independent timing references with separately constructed track lists, missing partners and extra detections. @eugeneasib · [#3879](https://github.com/DenisSergeevitch/whales2human/pull/3879) Review update. Counting lost neighbours as well as substitutes gives 28 versus 11 errors on 176 removal trials. Requiring no extra neighbour loss fails (0 versus 4).
 
 [T-3588 · Similar bearings leave large uncertainty in horizontal range](bearing-neighbors.md). Test synchronous localizations during a slow-click series with calibrated timing.
