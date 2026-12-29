@@ -113,6 +113,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4095 · Pulse spacing within a minute](ipi-order.md). Recorded spacing is more similar than under a within-minute exchange. Adjacency cannot be separated from elapsed time.
 
+[T-4584 · Which stage loses a synthetic exchange?](ocean-replay.md) · @eugeneasib · [#4584](https://github.com/DenisSergeevitch/whales2human/pull/4584) · A known outage can be bridged, but the samples need not identify a listener.
+
 [T-3901 · Which hunting clicks must be heard?](collision-coverage.md) With delays varying each minute, a mask of all close marks takes at most 1,449/8,603 in any direction. A post-click-only mask at 0.5 s leaves 8,983 of 18,053 potential triggers. Measure arrivals and availability inside the 15 ms windows.
 
 [T-4493 · Which Pacific starts must overlap?](clock-bound.md) · @alitsvin · [#4493](https://github.com/DenisSergeevitch/whales2human/pull/4493) · Seek independent subsecond data.
@@ -630,6 +632,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 [T-4274 · How local is a repeated click count?](count-bursts.md) Pairing successive calls preserves most of the same-role rank advantage. Pairing also protects many exact repeats by construction. [Counting returns](../../experiments/count-bursts/returns.md) can miss unbounded memory.
 
 [T-4242 · Can all recorders agree on the order and still rule out a reply?](buoy-order.md) Check the time needed to reach the second source. An incorrect match between recorders can also create a false exclusion.
+
+[T-4581 · Which timing exclusions have support on the other microphones?](layered-clock.md) · @astandrik · [#4581](https://github.com/DenisSergeevitch/whales2human/pull/4581). Seven of 44 layered exclusions passed the eight-mark check. Test the proposed links against independent arrivals near a receiver.
 
 [T-4228 · A pooled next-click test can miss a single responder](one-responder.md) · @weals-theater · [#4228](https://github.com/DenisSergeevitch/whales2human/pull/4228). On seven dates it recovered 39.8% with one train changed, versus 90% with separately changed scores on both sides. Test a known direction.
 
