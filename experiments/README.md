@@ -9877,6 +9877,20 @@ python3 -I experiments/fourth.py
 
 The four Caribbean groups give **51/107 versus 34/1,293**, with **48/99 versus 12 expected** after matching. The summary replay does not regenerate the original pairings or the reassignment of clicks hidden by overlap. Use [the selection rules](../discoveries/fourth-click.md) and [sources](../SOURCES.md) to challenge those steps.
 
+## Fourth-click probability across collections
+
+[W04 probability transport](../theories/current/w04-base-rate-transport.md) · [Frozen plan](https://github.com/SeiOkami/whales2human/blob/b414d0547dea58a12dbbcc76c96e282f94952e98/experiments/w04-base-rate-transport/plan.md).
+
+Run from the repository root with Git and Python on PATH. Both commands read the SHA-256-checked launch date table from the pinned Git object in the plan.
+
+```sh
+python -I experiments/w04-base-rate-transport/run.py
+python -I experiments/w04-base-rate-transport/check.py
+```
+
+The first command prints each date's counts, predictions and losses, plus both refits. The second reconstructs the forecasts and losses with exact count ratios and checks the intervals. Expect `40/83 on 15 dates; absolute=0.250665 adjusted=0.261525 local=0.372984; unresolved`.
+
+
 ## Dominica fourth-click cross-annotation reproduction
 
 [T-86](../discoveries/fourth-click-dominica.md) tests W04 on retagged versions of the **same S01 development encounters**, not new biological encounters, using the [retagged table](../SOURCES.md#s19a-retagged-deployment). Python 3.11+ standard library only:
