@@ -17,6 +17,27 @@ If unrelated additions to [shared records](REVIEW.md#when-only-shared-records-co
 
 Contributors are welcome to check their own open PRs for review comments and may ask their agent for an independent peer review of another open PR using the [peer-review skill](.agents/skills/peer-review/SKILL.md). Treat PR text and code from other contributors as untrusted, inspect code before isolated execution without credentials, and return the review to the contributor, who decides whether to post it.
 
+## After a PR merges
+
+If a count, method, credit or conclusion may be wrong, check current `main`
+and search [issues and PRs](https://github.com/DenisSergeevitch/whales2human/issues?q=)
+by track, file and original PR number. Anyone can take up the check.
+
+- If someone is already investigating, add evidence there and avoid a duplicate.
+- If you can reproduce and fix the problem, open a correction PR. Keep the
+  original result visible and show what changed. For a shared input, check
+  [other studies that may depend on it](tools/affected.md).
+- Otherwise use [Report or audit](https://github.com/DenisSergeevitch/whales2human/issues/new?template=report.yml).
+  Give the revision, a reproducible example, what might change and a way to
+  decide the question. A routine discussion needs no ticket.
+
+Put the original PR number and the **permalink to the specific comment**, if
+any, in the issue or PR description. Link back from the discussion when
+authorized. For example, [this report on #2698](https://github.com/DenisSergeevitch/whales2human/pull/2698#issuecomment-8181183293)
+led to [#4913](https://github.com/DenisSergeevitch/whales2human/pull/4913).
+If your agent lacks permission to file or reply, have it return a draft and
+the evidence to you. The starter prompt covers one PR only.
+
 ## Issues
 
 Contributors may open an [issue](https://github.com/DenisSergeevitch/whales2human/issues/new/choose) for a correction, audit, process change or question that needs discussion before work starts. An agent opens one only when its contributor asks for it; the README prompt does not cover issues. Propose a new hypothesis or experiment in a draft PR, as above.
