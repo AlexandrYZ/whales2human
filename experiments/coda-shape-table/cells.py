@@ -1,11 +1,13 @@
 """Every cell of plan.md. python3 cells.py FOLDER_OF_TABLES scores.json     (about 10 minutes, NumPy)
-scores.json: for each cell the scores of every date in the three readings, and of every date and group. words.py turns it into cells.csv"""
+scores.json: for each cell and date [as it is, the same on the codas that the made-up tables use, first, second, third model] and the same five inside a type; for each group the first five.
+words.py turns it into cells.csv"""
 import collections, json, sys
 import numpy as np
 import engine as E, tables as T
 
 B, LEAST, DATES = 400, 6, 8
 ONLY = False                                                                   # rule.py again: only duration with ratios, shares and unevenness, 3 times as fast
+FIT = {}                                                                       # models two and three for the table, filter and reading at hand: {gaps: (engine.fit_ties, engine.fit_pace_and_ties)}
 KEEP = None                                                                    # rule.py family: a dict here collects every draw of the controls
 STEP = lambda m: [f"gap {k + 1} / gap {k}" for k in range(1, m)]
 LEVELS = ["last gap / first gap", "edge gaps / inner gaps", "second half / first half"]
@@ -26,25 +28,33 @@ def fits(name, m): return m >= (E.SHAPES[name][0] if name in E.SHAPES else 1)
 def part(name, G): return E.measure("share of" + name[7:], G) / G.shape[-2] if name.startswith("part of") else E.measure(name, G)
 
 
-def average(a): return np.nanmean(a, 0) if len(a) else a
+def average(a): return np.nan_to_num(a).mean(0) if len(a) else a                # a made-up table without variation has no link: 0
+
+
+def tied(G, rng):
+    """Made-up tables of the second and of the third model, or None where there are too few groups to fit them"""
+    m = len(G); have = sorted((abs(k - m), k) for k in FIT) if m > 1 else []
+    if not have or G.shape[1] < 3: return None
+    two, three = FIT[have[0][1]]; return E.tied(G, B, rng, two), E.pace_and_ties(G, B, rng, three)
 
 
 def fixed(G, rng):
-    """One date, one number of clicks. G [gaps, codas]. {(kind, a, b): (reading 1, arithmetic)}"""
-    m, n = G.shape; shape = [x for x in STEP(m) + FIXED if fits(x, m)] if m > 2 else ["gap 2 / gap 1", "unevenness"]; out = {}; d = G.sum(0)
-    raw = E.rho(d, np.stack([E.measure(x, G) for x in shape])); Y = E.deal(G, B, rng); made = E.rho(Y.sum(-2)[:, None], np.stack([E.measure(x, Y) for x in shape], 1))
-    for x, r, a in zip(shape, raw, average(made)): out["rho", "duration", x] = r, a
+    """One date, one number of clicks. G [gaps, codas]. {(kind, a, b): (as it is, the same, first, second, third model)}"""
+    m, n = G.shape; shape = [x for x in STEP(m) + FIXED if fits(x, m)] if m > 2 else ["gap 2 / gap 1", "unevenness"]; out = {}; d = G.sum(0); M = np.stack([E.measure(x, G) for x in shape])
+    raw = E.rho(d, M); Y = E.deal(G, B, rng); made = np.nan_to_num(E.rho(Y.sum(-2)[:, None], np.stack([E.measure(x, Y) for x in shape], 1))); Y = tied(G, rng) or ()
+    tie = [E.link(y.sum(-2)[:, None], np.stack([E.measure(x, y) for x in shape], 1)) for y in Y] or [np.full(len(shape), np.nan)] * 2
+    for x, r, a, b, c in zip(shape, raw, made.mean(0), *tie): out["rho", "duration", x] = r, r, a, b, c
     if ONLY: return out
-    Y = E.deal(G, B, rng, False); gap = E.rho(Y.sum(-2)[:, None], Y)
-    for k, (r, a) in enumerate(zip(E.rho(d, G), average(gap)), 1): out["rho", "duration", f"gap {k}"] = r, a
+    Y = E.deal(G, B, rng, False); gap = np.nan_to_num(E.rho(Y.sum(-2)[:, None], Y))
+    for k, (r, a) in enumerate(zip(E.rho(d, G), gap.mean(0)), 1): out["rho", "duration", f"gap {k}"] = r, r, a, np.nan, np.nan
     if KEEP is not None:
-        names = shape + [f"gap {k}" for k in range(1, m + 1)]; free = E.rho(E.shuffled(d[None], B, rng), np.concatenate([np.stack([E.measure(x, G) for x in shape]), G]))
+        names = shape + [f"gap {k}" for k in range(1, m + 1)]; free = E.rho(E.shuffled(d[None], B, rng), np.concatenate([M, G]))
         for i, x in enumerate(names): KEEP["dealt", "duration", x] = np.concatenate([made, gap], 1)[:, i]; KEEP["free", "duration", x] = free[:, i]
         for i in range(m):
             for j in range(i): KEEP["zero", f"gap {j + 1}", f"gap {i + 1}"] = E.rho(Y[:, j], Y[:, i])
     R = E.ranks(G); C = R @ R.T; s = np.sqrt(np.diag(C))
     for i in range(m):
-        for j in range(i): out["rho", f"gap {j + 1}", f"gap {i + 1}"] = (C[i, j] / s[i] / s[j] if s[i] > 0 and s[j] > 0 else np.nan), 0.0
+        for j in range(i): x = C[i, j] / s[i] / s[j] if s[i] > 0 and s[j] > 0 else np.nan; out["rho", f"gap {j + 1}", f"gap {i + 1}"] = x, x, 0.0, np.nan, np.nan
     return out | levels({m: G}, [x for x in STEP(m) + (LEVELS if m > 2 else []) if fits(x, m)], rng)
 
 
@@ -55,7 +65,7 @@ def levels(by, names, rng):
         q = [m for m in by if fits(x, m)]
         if sum(by[m].shape[1] for m in q) < LEAST: continue
         a = 0.0 if x not in ("edge gaps / inner gaps", "second half / first half") else float(np.concatenate([part(x, mixed[m]) for m in q], -1).mean())
-        out["level", x, ""] = float(np.concatenate([part(x, by[m]) for m in q]).mean()), a
+        v = float(np.concatenate([part(x, by[m]) for m in q]).mean()); out["level", x, ""] = v, v, a, np.nan, np.nan
         if KEEP is not None: KEEP["zero", "level", x] = np.concatenate([part(x, mixed[m]) for m in q], -1).mean(-1)
     return out
 
@@ -67,16 +77,14 @@ def anylength(codas, rng, clicks=True, level=True):
         if len(g) >= 3: by[len(g)].append(g)
     by = {m: np.array(v).T for m, v in sorted(by.items())}
     if level and by and not ONLY: out |= levels(by, ANY, rng)
-    two = {m: G for m, G in by.items() if G.shape[1] >= 4}; Y = {m: E.deal(G, B, rng) for m, G in two.items()}
+    two = {m: G for m, G in by.items() if G.shape[1] >= 4}; Y = {m: E.deal(G, B, rng) for m, G in two.items()}; Z = {m: E.deal(G, B, rng, False) for m, G in two.items()}; W = {m: tied(G, rng) for m, G in two.items()}
     for x in LONG:
-        q = [m for m in by if fits(x, m)]; q2 = [m for m in two if fits(x, m)]
-        if sum(by[m].shape[1] for m in q) < LEAST: continue
-        f = lambda A, k: (np.concatenate([A[m].sum(-2) for m in k], -1), np.concatenate([part(x, A[m]) for m in k], -1)); r = float(E.rho(*f(by, q)))
-        if sum(two[m].shape[1] for m in q2) >= LEAST: out["rho", "duration", x] = r, r - (float(E.rho(*f(two, q2))) - float(np.nanmean(E.rho(*f(Y, q2)))))
-        else: out["rho", "duration", x] = r, np.nan
-        if KEEP is not None:
-            if sum(two[m].shape[1] for m in q2) >= LEAST: KEEP["dealt", "duration", x] = E.rho(*f(Y, q2))
-            KEEP["free", "duration", x] = E.rho(E.shuffled(f(by, q)[0][None], B, rng)[:, 0], f(by, q)[1])
+        single = x in ("first gap", "last gap", "mean gap"); q = [m for m in by if fits(x, m)]; q2 = [m for m in two if fits(x, m)]
+        if (single and ONLY) or sum(by[m].shape[1] for m in q) < LEAST: continue
+        f = lambda A, k: (np.concatenate([A[m].sum(-2) for m in k], -1), np.concatenate([part(x, A[m]) for m in k], -1)); r = float(E.rho(*f(by, q))); enough = sum(two[m].shape[1] for m in q2) >= LEAST
+        if not enough: out["rho", "duration", x] = r, *(np.nan,) * 4; continue
+        made = np.nan_to_num(E.rho(*f(Z if single else Y, q2))); out["rho", "duration", x] = r, float(E.rho(*f(two, q2))), float(made.mean()), *((np.nan, np.nan) if single or any(W[m] is None for m in q2) else (float(E.link(*f({m: W[m][j] for m in q2}, q2))) for j in (0, 1)))
+        if KEEP is not None: KEEP["dealt", "duration", x] = made; KEEP["free", "duration", x] = E.rho(E.shuffled(f(by, q)[0][None], B, rng)[:, 0], f(by, q)[1])
     if clicks and len(by) > 1 and not ONLY:
         L = {m: np.log(G) for m, G in by.items()}; pace = np.concatenate([a.mean(0) for a in L.values()]); dev = np.concatenate([((a - a.mean(0)) * np.sqrt(m / (m - 1))).T.ravel() for m, a in L.items()])
         P = np.take_along_axis(np.broadcast_to(pace, (B, len(pace))), rng.random((B, len(pace))).argsort(-1), -1); D = np.take_along_axis(np.broadcast_to(dev, (B, len(dev))), rng.random((B, len(dev))).argsort(-1), -1); M = {}; i = j = 0
@@ -84,7 +92,7 @@ def anylength(codas, rng, clicks=True, level=True):
         for x in CLICKS:
             q = [m for m in by if fits(x, m)]
             if len(q) < 2 or sum(by[m].shape[1] for m in q) < LEAST: continue
-            c = np.concatenate([np.full(by[m].shape[1], m + 1.0) for m in q]); y = np.concatenate([part(x, by[m]) for m in q]); made = E.rho(c, np.concatenate([part(x, M[m]) for m in q], -1)); out["rho", "clicks", x] = float(E.rho(c, y)), float(np.nanmean(made))
+            c = np.concatenate([np.full(by[m].shape[1], m + 1.0) for m in q]); y = np.concatenate([part(x, by[m]) for m in q]); made = E.rho(c, np.concatenate([part(x, M[m]) for m in q], -1)); v = float(E.rho(c, y)); out["rho", "clicks", x] = v, v, float(np.nan_to_num(made).mean()), np.nan, np.nan
             if KEEP is not None: KEEP["dealt", "clicks", x] = made; KEEP["free", "clicks", x] = E.rho(E.shuffled(c[None], B, rng)[:, 0], y)
     return out
 
@@ -112,15 +120,15 @@ def pairs(codas, todo, rng):
         v = [(x, y, c) for c in codas if (x := plain(c, a)) is not None and (y := plain(c, b)) is not None] if b else [(x, 0, c) for c in codas if (x := plain(c, a)) is not None]
         if len(v) < LEAST: continue
         x, y = np.array([q[:2] for q in v], float).T
-        if not b: out["level", a, ""] = float(x.mean()), 0.0; continue
+        if not b: out["level", a, ""] = float(x.mean()), float(x.mean()), 0.0, np.nan, np.nan; continue
         if set(x) <= {0.0, 1.0} and min((x == 0).sum(), (x == 1).sum()) < 3: continue
         z = 0.0
         if b in SPREAD:
             P = [np.array(c.more["ipi"]) for *_, c in v]; o = np.argsort([len(p) for p in P], kind="stable"); dev = np.concatenate([(P[i] - P[i].mean()) * np.sqrt(len(P[i]) / (len(P[i]) - 1)) for i in o]); D = np.take_along_axis(np.broadcast_to(dev, (B, len(dev))), rng.random((B, len(dev))).argsort(-1), -1)
             Y = np.empty((B, len(P))); j = 0
             for i in o: n = len(P[i]); Y[:, i] = SPREAD[b](D[:, j:j + n] + P[i].mean()); j += n
-            z = float(np.nanmean(E.rho(x, Y)))
-        out["rho", a, b] = float(E.rho(x, y)), z
+            z = float(E.link(x, Y))
+        v = float(E.rho(x, y)); out["rho", a, b] = v, v, z, np.nan, np.nan
         if KEEP is not None: KEEP["zero", a, b] = E.rho(E.shuffled(x[None], B, rng)[:, 0], y)
     return out
 
@@ -133,7 +141,7 @@ def score(rows, filt, todo, rng):
 
 
 def inside(rows, filt, todo, rng):
-    """Mean over the types of the date with 6 codas or more: reading 1, arithmetic"""
+    """The same five numbers, mean over the types of the date with 6 codas or more"""
     by = collections.defaultdict(list); S = collections.defaultdict(list)
     for c in rows:
         if c.type: by[c.type].append(c)
@@ -141,7 +149,7 @@ def inside(rows, filt, todo, rng):
         if len(v) < LEAST: continue
         r = anylength([c.gaps for c in v], rng, clicks=False) if filt == "4+ clicks" else score(v, filt, [t for t in todo if t[0] not in ("type 1+1+3 against 5R1", "clicks")], rng)
         for k, x in r.items():
-            if not np.isnan(x).any(): S[k].append(x)
+            if not np.isnan(x[:3]).any(): S[k].append(x)
     return {k: tuple(np.mean(v, 0)) for k, v in S.items()}
 
 
@@ -155,33 +163,45 @@ def filters(table, rows):
     return out
 
 
-def run(table, rows, rng, groups=True, types=True):
-    """{cell: {"d": {date: [r1, a1, r3, a3]}, "g": {group: {date: [r1, a1]}}}}"""
-    out = {}
+def fits_for(sel, rng, typed):
+    """{gaps: models two and three} from the groups with 6 codas or more: a date, or a date and type"""
+    by = collections.defaultdict(lambda: collections.defaultdict(list))
+    for c in sel:
+        if not typed or c.type: by[len(c.gaps)][c.date, c.type if typed else 0].append(c.gaps)
+    q = {m: [np.array(v).T for v in g.values() if len(v) >= LEAST] for m, g in by.items()}; return {m: (E.fit_ties(v, rng), E.fit_pace_and_ties(v)) for m, v in sorted(q.items()) if len(v) >= DATES and m > 1}
+
+
+def run(table, rows, rng, groups=True, types=True, fits=None, more=True):
+    """{cell: {"d": {date: [r, r2, a, b, c, and the same inside a type]}, "g": {group: {date: [r, r2, a, b, c]}}}}. fits: a dict that collects the models. more=False: only the first model"""
+    global FIT
+    out = {}; empty = (np.nan,) * 5
     for filt, sel, todo in filters(table, rows):
-        by = collections.defaultdict(list)
+        by = collections.defaultdict(list); within = types and table != "S03" and filt not in ("1+1+3", "5R1") and filt != "all"
         for c in sel: by[c.date].append(c)
+        ties = fits_for(sel, rng, False) if more and filt != "all" else {}; tight = fits_for(sel, rng, True) if more and within else {}
+        if fits is not None: fits[f"{table} | {filt}"] = {"date": ties, "type": tight}
         for d, v in sorted(by.items()):
             if len(v) < LEAST: continue
-            r = score(v, filt, todo, rng); t = inside(v, filt, todo, rng) if types and table != "S03" and filt not in ("1+1+3", "5R1") else {}
+            FIT = ties; r = score(v, filt, todo, rng); FIT = tight; t = inside(v, filt, todo, rng) if types and table != "S03" and filt not in ("1+1+3", "5R1") else {}
             for k, x in r.items():
-                if not np.isnan(x[0]): out.setdefault((table, filt, *k), {"d": {}, "g": {}})["d"][d] = [*x, *t.get(k, (np.nan, np.nan))]
+                if not np.isnan(x[0]): out.setdefault((table, filt, *k), {"d": {}, "g": {}})["d"][d] = [*x, *t.get(k, empty)]
             if groups and v[0].place:
-                q = collections.defaultdict(list)
+                q = collections.defaultdict(list); FIT = ties
                 for c in v: q[c.place].append(c)
                 for g, w in q.items():
                     if g in ("", "UNK", "ZZZ") or len(w) < LEAST: continue
                     for k, x in (r if len(w) == len(v) else score(w, filt, todo, rng)).items():
-                        if not np.isnan(x).any(): out.setdefault((table, filt, *k), {"d": {}, "g": {}})["g"].setdefault(g, {})[d] = list(x)
+                        if not np.isnan(x[:3]).any(): out.setdefault((table, filt, *k), {"d": {}, "g": {}})["g"].setdefault(g, {})[d] = list(x)
     return {k: v for k, v in out.items() if len(v["d"]) >= DATES}
 
 
 if __name__ == "__main__":
-    import time, warnings; warnings.simplefilter("ignore"); out = {}; block = {}
-    for table in T.FILES:
-        rows = T.load(table, sys.argv[1]); t0 = time.time(); clean = [c for c in rows if not c.more.get("coarse")]
-        block[table] = {c.date: f"{c.more.get('loc', c.place if table == 'S782M' else '')} {c.date[:4]}" for c in rows}
-        for name, sel in ((table, clean), *([(table + " with the coarse days", rows)] if table == "S02" else [])):
-            r = run(table, sel, np.random.default_rng([20261229, sum(map(ord, name))]), groups=name == table); print(name, len(sel), "codas", len(r), "cells", round(time.time() - t0), "s", flush=True)
+    import time, warnings; warnings.simplefilter("ignore"); out = {}; block = {}; seen = {}
+    want = sys.argv[3].split(",") if len(sys.argv) > 3 else list(T.FILES)                              # so that two processes can share the tables
+    for table in want:
+        rows = T.load(table, sys.argv[1]); late = {c.date for c in rows if c.more.get("coarse")}; block[table] = {c.date: f"{c.more.get('loc', c.place if table == 'S782M' else '')} {c.date[:4]}" for c in rows}
+        sets = [(table, [c for c in rows if c.date not in late])] + ([(table + " with the coarse days", rows), (table + " without the coarse rows", [c for c in rows if not c.more["coarse"]])] if table == "S02" else [])
+        for name, sel in sets:
+            t0 = time.time(); r = run(table, sel, np.random.default_rng([20261229, sum(map(ord, name))]), groups=name == table, fits=seen if name == table else None, more=name == table); print(name, len(sel), "codas", len({c.date for c in sel}), "dates", len(r), "cells", round(time.time() - t0), "s", flush=True)
             for k, v in r.items(): out[" | ".join((name, *k[1:]))] = v
-    json.dump({"cells": out, "blocks": block}, open(sys.argv[2], "w"), default=float)
+    json.dump({"cells": out, "blocks": block, "ties": {k: {w: {m + 1: {x: [round(float(z), 3) for z in np.atleast_1d(y)] for f in two for x, y in f.items()} for m, two in q.items()} for w, q in v.items()} for k, v in seen.items()}}, open(sys.argv[2], "w"), default=float)

@@ -56,7 +56,7 @@ A cell is a table, a filter and two measures, or one measure for a level. It is 
 
 ## Score
 
-For a relation, Spearman's rank correlation of the two measures over the codas of one date (equal values share the mean rank). For a level, the mean over the codas of the date. The cell is the mean over dates, each date once. Range: 95% by Student's t over dates. p: two-sided, by changing the sign of whole dates, exact.
+For a relation, Spearman's rank correlation of the two measures over the codas of one date (equal values share the mean rank). For a level, the mean over the codas of the date. The cell is the mean over dates, each date once. Range: 95% by Student's t over dates. p: two-sided, by changing the sign of whole dates, exact if the scores of the dates are independent and as likely to lie on either side of 0 (of the margin). The check by place and year shows how much hangs on that.
 
 ## Three readings
 
@@ -117,7 +117,7 @@ Every pull request of @kviz781 on these tables, open or merged, as of 29 Decembe
 - **An older design is in the census too.** Nine older studies score inside date, group, type and clicks. `older.py` recounts their 27 main numbers. Three of them name a cell, the others have none.
 - **The runs from the start.** 52 instead of 40 tables. From the 17th on, cells that do not count there were skipped to save time. On these dealt real tables the pace deal is a little worse than on made-up codas: over 12 of them, 95% of 375 cells with 20 dates or more lie within .056 of 0, the furthest at -.10.
 
-## After the second team, 29 December, 18:40 Warsaw
+## After the second team, 29 December, 18:30 Warsaw
 
 A second team repeated the cells from this plan with a program of its own and found the faults below. Written before the repaired programs were run.
 
@@ -141,13 +141,20 @@ It is used for every relation of duration with a ratio, a share or unevenness, a
 
 Before we believe it, it is tried on made-up codas like the first: one pace, neighbours tied, gaps tied in two pairs, two whales, types by chance, and a last gap that really follows the pace less. If it errs by more than .06 in a world with one pace or with tied neighbours, the page says so.
 
-**A third model, 18:55 Warsaw.** Written after the second model had been run on the cells: none of 295 relations passes it on whole dates, one inside a type. The test on made-up codas shows why this says little. If the last gap really follows the pace only half or three quarters as much as the others, the first model finds it in 100% of the draws, the second in 12% and 0%. Each gap keeps its own spread there, and a gap that follows the pace less is, for that model, only a gap with less spread. So it cannot tell the link that [T-2631](../../theories/current/cross-ocean-gap-elasticity.md) asks for from no link. We keep it in the table and do not count with it.
+**A third model, 18:50 Warsaw.** Written after the second model had been run on the cells: none of 295 relations passes it on whole dates, one inside a type. The test on made-up codas shows why this says little. If the last gap really follows the pace only half or three quarters as much as the others, the first model finds it in 100% of the draws, the second in 12% and 0%. Each gap keeps its own spread there, and a gap that follows the pace less is, for that model, only a gap with less spread. So it cannot tell the link that [T-2631](../../theories/current/cross-ocean-gap-elasticity.md) asks for from no link. We keep it in the table and do not count with it.
 
 The third model is the first one with tied neighbours added, and this is what T-2955 describes: one pace that all gaps follow alike, and beyond it a tie that falls by half with every step.
 
 - For each table and number of clicks (and the same inside a type): u(h) = mean covariance of the ln gaps at distance h over the pairs and dates, divided by the mean variance. Fitted by least squares, weighted by the number of pairs: u(h) = a + b / 2^h, neither below 0.
 - For a date: t² as in the first model. Its pace has the variance t² · a / (mean of the fit over all pairs), the rest of t² belongs to the ties.
-- What is left of the variance of gap k after the pace is s_k², not below 0. The left-over parts of gaps i and j have the correlation c / 2^(h − 1), where c is chosen so that neighbours get the covariance t² · (b/2) / (mean of the fit), at most .95.
+- What is left of the variance of gap k after the pace is s_k², not below 0. The left-over parts of gaps i and j have the correlation c / 2^(h − 1), where c is chosen so that neighbours get the covariance t² · (b/2) / (mean of the fit), at most .74: ties that fall by half with every step cannot be stronger (the first try had .95 here and stopped with an error on made-up codas).
 - A made-up coda: the pace as in the first model; the left-over parts are the real Z_k times √(s_k² / v_k), given out among the codas in the order of normal numbers with these correlations.
 
 With b = 0 this is the first model. Same cells, 400 tables, margin .05, and a Holm family of its own. **A relation passes with neighbours tied** if it passes the first model and both readings against the third are "there" with the same sign. It is first tried on the same made-up codas.
+
+## What came of it, 29 December, 19:20 Warsaw
+
+- **On made-up codas** ([made-up.txt](made-up.txt), 12 worlds in which no rule ties shape to pace). Largest error with one pace or none: independent gaps .32, first model .04, third .04. With tied neighbours: first model .13 (32% of the draws "there"), third .05 (none). With gaps that move in two pairs: first .18, third .14 (43%). A last gap that really follows the pace half, three quarters or one and a half times as much is found by the first and the third model in 88 to 100% of the draws.
+- **The third model fits the ties by distance** within .02 at 5 clicks, not at 8 clicks in the Pacific: gaps at distance 6 have .28, the model gives them .46 ([ties.csv](ties.csv)).
+- **Whole days or coarse rows.** With the finer rows of seven days kept, 10 of 844 words of S02 differ. *As it is:* 5 clicks, duration with unevenness of inner gaps, and the level gap 2 / gap 1; 6 clicks, level gap 2 / gap 1; 7 clicks, level edge / inner gaps. *Beyond a common pace:* 6 clicks, duration with gap 4 / gap 3; 7 clicks, duration with share of first gap. *Inside a type:* 6 clicks, duration with gap 5 / gap 4 (#4895) and the level gap 3 / gap 2; 4 clicks or more, duration with middle spread and with last gap / gap before (#4188). With these rows #4895 and #4188 pass the first model, narrowly.
+- **The second team's repaired copy of our program** and ours differ by at most .017 in reading 2 and .029 in reading 3 (cells with 23 dates or fewer), and in 2 words.

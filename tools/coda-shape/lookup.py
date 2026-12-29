@@ -7,13 +7,13 @@
   python3 tools/coda-shape/lookup.py 4844                              the cell of a pull request
   python3 tools/coda-shape/lookup.py measures                          the names
 
-Names of the pull requests work too: ICI2, "ICI3/ICI2", "ln(ICI6/ICI1)", CV, nclicks. Tables: S01 S02 S03 S19A S782M. Reads cells.csv and census.csv of
+Names of the pull requests work too: ICI2, ICI_last, "ICI3/ICI2", "ln(ICI6/ICI1)", CV, nclicks. Tables: S01 S02 S03 S19A S782M. Reads cells.csv and census.csv of
 experiments/coda-shape-table, whose README.md says what the words mean. Standard library only."""
 import csv, pathlib, re, sys
 
 HOME = pathlib.Path(__file__).resolve().parents[2] / "experiments/coda-shape-table"
 ALIAS = {"cv": "unevenness", "interval cv": "unevenness", "interior cv": "unevenness of inner gaps", "nclicks": "clicks", "click count": "clicks", "number of clicks": "clicks", "dur": "duration", "total duration": "duration", "mean ici": "mean gap", "opening interval": "first gap",
-         "closing interval": "last gap", "edge/interior": "edge gaps / inner gaps", "edges/inside": "edge gaps / inner gaps", "last/first": "last gap / first gap", "max/min": "longest gap / shortest gap", "ici1": "gap 1", "mean_pk1": "first peak", "mean_pk2": "second peak", "ipi": "mean ipi"}
+         "closing interval": "last gap", "edge/interior": "edge gaps / inner gaps", "edges/inside": "edge gaps / inner gaps", "last/first": "last gap / first gap", "max/min": "longest gap / shortest gap", "ici1": "gap 1", "mean_pk1": "first peak", "mean_pk2": "second peak", "ipi": "mean ipi", "ici_last": "last gap", "ici_first": "first gap", "ici last": "last gap", "ici_last / ici1": "last gap / first gap", "gap 1 / sum": "part of first gap", "ici1 / sum(icis)": "part of first gap", "ici_last / sum(icis)": "part of last gap"}
 TABLES = ("S01", "S02", "S03", "S19A", "S782M")
 
 
@@ -52,17 +52,19 @@ def find(cells, table, one, two="", clicks=""):
 def show(c, sign, pulls):
     level = c["kind"] == "level"; unit = "mean of ln" if level and c["measure_a"] != "longest gap" else "rank correlation"
     print(f"\n{c['table']}, {c['codas']}: {c['measure_a']}" + (f" with {c['measure_b']}" if c["measure_b"] else "") + f". {c['dates']} dates, {unit}" + (". You asked for the ratio the other way round: change the sign" if sign < 0 else ""))
-    for title, k in (("as it is", "as_it_is"), ("beyond arithmetic", "beyond"), ("inside one type", "in_type")):
-        if k == "beyond" and c["arithmetic"] == "0": print("  arithmetic gives nothing here"); continue
-        if not c[k]: print(f"  {title:18s} " + ("this is one type" if c["codas"] in ("1+1+3", "5R1") and k == "in_type" else "no types in this table" if c["table"] == "S03" else "not scored, fewer than 8 dates")); continue
-        if k == "beyond": print(f"  {'arithmetic alone':18s} {float(c['arithmetic']):+.2f}")
-        print(f"  {title:18s} {float(c[k]):+.2f}  ({float(c[k + '_low']):+.2f} to {float(c[k + '_high']):+.2f})  {c[k + '_word']}" + (f", {c['in_type_dates']} dates" if k == "in_type" else ""))
-    if c["holds"] in ("yes", "no"): print("  holds beyond arithmetic and inside a type:", c["holds"])
+    beyond = f"beyond {'a ' if c['first_model'] == 'common pace' else ''}{c['first_model']}"; none = "this is one type" if c["codas"] in ("1+1+3", "5R1") else "no types in this table" if c["table"] == "S03" else "not scored, fewer than 8 dates"
+    line = lambda title, k, more="": print(f"  {title:27s} " + (f"{float(c[k]):+.2f}  ({float(c[k + '_low']):+.2f} to {float(c[k + '_high']):+.2f})  {c[k + '_word']}" if c[k] else none) + more)
+    line("as it is", "as_it_is")
+    if c["made_up"] != "0": line(beyond, "beyond", f". Made-up codas {float(c['made_up']):+.2f}, the same real ones {float(c['same_codas']):+.2f}" if c["beyond"] else "")
+    line("the same inside one type", "in_type", f", {c['in_type_dates']} dates" if c["in_type"] else "")
+    if c["beyond_tied"]: line("beyond pace and neighbours", "beyond_tied", f". Made-up codas {float(c['made_up_tied']):+.2f}")
+    if c["in_type_tied"]: line("the same inside one type", "in_type_tied")
+    if c["passes"] in ("yes", "no"): print("  passes both readings:", c["passes"] + (f" with a common pace, {c['passes_with_ties']} with neighbours tied as well" if c["passes_with_ties"] else ""))
     g = c["groups_beyond"] or c["groups_as_it_is"]; d = c["groups_differ_beyond"] or c["groups_differ"]
     if ";" in g: print(f"  clans, units or basins (dates): {g}. Difference: {'there' if d == 'yes' else d}")
     if c["cannot"] == "yes": print("  so few dates that no p could pass our test")
     if c["family"] == "no": print("  the same calls as S01, no second confirmation")
-    for p in pulls: print(f"  #{p['pr']} ({p['state']}): {float(p['published']):+.2f}, \"{p['verdict']}\"" + (f". {p['why']}" if p["why"] else ""))
+    for p in pulls: print(f"  #{p['pr']} ({p['state']} at {p['read_at'][11:]}): {float(p['published']):+.2f}, \"{p['verdict']}\"" + (f". {p['why']}" if p["why"] else ""))
     if not pulls: print("  no pull request asked this")
 
 

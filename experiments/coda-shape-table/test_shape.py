@@ -9,6 +9,11 @@ class Engine(unittest.TestCase):
 
     def test_rho_by_hand(self): self.assertAlmostEqual(float(E.rho([1, 2, 3, 4, 5], [2, 1, 4, 3, 5])), 0.8); self.assertTrue(np.isnan(E.rho([1, 1, 1], [1, 2, 3])))
 
+    def test_rounding_dust_is_not_ranked(self):
+        """A ratio that does not vary, but for its last binary digit, has no link. With the first version of ranks() this gave correlations up to .8"""
+        rng = np.random.default_rng(2); pace = np.exp(rng.normal(size=(200, 12)) * .2); ratio = np.log((.13 * pace) / (.11 * pace)); self.assertGreater(np.ptp(ratio), 0); self.assertTrue(np.isnan(E.rho(pace, ratio)).all()); self.assertEqual(E.link(pace, ratio), 0)
+        G = np.exp(np.log([[.2], [.1], [.3], [.15]]) + rng.normal(size=12) * .3 + rng.normal(size=(4, 12)) * np.array([[.3], [.3], [0], [0]])); C.FIT = {}; C.B = 100; self.assertLess(abs(C.fixed(G, rng)["rho", "duration", "gap 4 / gap 3"][2]), .05)
+
     def test_measures(self):
         G = np.array([[.1], [.2], [.4]]); v = lambda k: float(E.measure(k, G)[0])
         self.assertAlmostEqual(v("gap 3 / gap 2"), math.log(2)); self.assertAlmostEqual(v("last gap / first gap"), math.log(4)); self.assertAlmostEqual(v("edge gaps / inner gaps"), math.log(1.25)); self.assertAlmostEqual(v("share of last gap"), 12 / 7); self.assertAlmostEqual(v("mean step"), math.log(4) / 2)
@@ -30,6 +35,23 @@ class Engine(unittest.TestCase):
         r = np.mean([np.corrcoef(np.log(y))[0, 1] for y in E.deal(G, 50, rng)]); self.assertGreater(r, .7)
 
 
+    def test_the_third_model_is_the_first_without_ties_and_ties_neighbours_with_them(self):
+        rng = np.random.default_rng(1); pace = [np.exp(.3 * rng.normal(size=(1, 25)) + .1 * rng.normal(size=(5, 25)) - 1.5) for _ in range(60)]; f = E.fit_pace_and_ties(pace); self.assertLess(f["b"], .15); groups = []
+        for _ in range(60):
+            e = rng.normal(size=(5, 25))
+            for k in range(1, 5): e[k] = .7 * e[k - 1] + .714 * e[k]
+            groups.append(np.exp(.2 * e - 1.5))
+        f = E.fit_pace_and_ties(groups); self.assertGreater(f["b"], .5); see, made = (np.mean([E.by_distance(y)[0] for y in q], 0) for q in (groups, [y for G in groups for y in E.pace_and_ties(G, 10, rng, f)])); self.assertLess(np.abs(see - made).max(), .1)
+
+    def test_the_second_model_keeps_the_gaps_and_ties_neighbours(self):
+        rng = np.random.default_rng(1); groups = []
+        for _ in range(60):
+            e = rng.normal(size=(5, 25))
+            for k in range(1, 5): e[k] = .8 * e[k - 1] + .6 * e[k]
+            groups.append(np.exp(.2 * e - 1.5))
+        f = E.fit_ties(groups, rng); self.assertTrue(np.all(np.diff(f["P"]) < 0)); self.assertLess(np.abs(f["P"] - f["made"]).max(), .06); Y = E.tied(groups[0], 30, rng, f); self.assertTrue(np.allclose(np.sort(Y, -1), np.sort(groups[0], -1)[None]))
+
+
 class Rows(unittest.TestCase):
     def test_dates(self):
         self.assertEqual({T.day(x) for x in ("31/03/2015", "31-03-2015", "2015-03-31", "20150331", "31-\u05de\u05e8\u05e5-2015")}, {"2015-03-31"}); self.assertIsNone(T.day("1992"))
@@ -39,8 +61,8 @@ class Rows(unittest.TestCase):
     def test_one_table_from_start_to_end(self):
         """A made-up table: pace only. Every gap goes with duration beyond the plain deal, no ratio does beyond the pace deal"""
         rng = np.random.default_rng(5); U = np.log([.1, .12, .2, .3]); C.B = 60; rows = [T.Coda(0, f"2001-01-{d:02d}", "A" if d % 2 else "B", "5R", tuple(np.exp(U + .3 * rng.normal() + .08 * rng.normal(size=4))), {}) for d in range(1, 25) for _ in range(20)]
-        R = C.run("S02", rows, rng); mean = lambda k: np.mean([x[0] - x[1] for x in R[("S02", "5 clicks", "rho", "duration", k)]["d"].values()]); self.assertGreater(mean("gap 2"), .2)
-        for k in ("gap 3 / gap 2", "last gap / first gap", "share of last gap", "unevenness"): self.assertLess(abs(mean(k)), .1)
+        R = C.run("S02", rows, rng); mean = lambda k: np.mean([x[1] - x[2] for x in R[("S02", "5 clicks", "rho", "duration", k)]["d"].values()]); self.assertGreater(mean("gap 2"), .2)
+        for k in ("gap 3 / gap 2", "last gap / first gap", "share of last gap", "unevenness"): self.assertLess(abs(mean(k)), .1); self.assertLess(abs(np.mean([x[1] - x[4] for x in R[("S02", "5 clicks", "rho", "duration", k)]["d"].values()])), .1)
         self.assertEqual(set(R[("S02", "5 clicks", "level", "last gap / first gap", "")]["g"]), {"A", "B"})
 
 

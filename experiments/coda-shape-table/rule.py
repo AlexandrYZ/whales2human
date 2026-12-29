@@ -1,9 +1,9 @@
 """What can the rule of the studies see, and what can ours? python3 rule.py FOLDER power|types|family|again CUT     (NumPy)
 
-  power    codas of the real tables dealt by reading 2, then gap 3 / gap 2 tilted with the pace until its mean correlation with duration has risen by a known amount
+  power    codas of the real tables dealt by the first model, then gap 3 / gap 2 tilted with the pace until its mean correlation with duration has risen by a known amount
   types    the same for reading 3, planted inside every type
   family   1,000 tables in which nothing is there: in how many does anything in the whole family pass?
-  again    dealt tables through the whole of cells.py (two more numbers: up to which table, from which)
+  again    tables dealt by the first model (one pace) and by the third (one pace and tied neighbours), read from the start by both (two more numbers: up to which table, from which)
 CUT is the largest p that a single test may have to pass: .05 / size of the family"""
 import collections, math, sys, warnings
 import numpy as np
@@ -11,6 +11,9 @@ import cells as C, engine as E, tables as T
 
 warnings.simplefilter("ignore")
 GUARDS = {"S02": lambda c: (20, c.more.get("loc"), c.place == "REG", c.place == "SH"), "S01": lambda c: (20, c.place, c.more["year"] <= 2014, c.more["year"] >= 2015), "S782M": lambda c: (15, c.place, c.place == "BAL", c.place == "HEL")}
+
+
+def load(table, folder): rows = T.load(table, folder); late = {c.date for c in rows if c.more.get("coarse")}; return [c for c in rows if c.date not in late]
 
 
 def layout(rows, table):
@@ -36,10 +39,19 @@ def tilt(G, b, skip=None):
 def link(G): return float(E.rho(G.sum(0), G[2] / G[1]))
 
 
+def made(G, rng, B=30): Y = E.deal(G, B, rng); return float(E.link(Y.sum(1), Y[:, 2] / Y[:, 1]))
+
+
+def below(v, limit, slack=0.0):
+    """Is p <= limit? The exact p is worked out only where Student's t leaves it open"""
+    v = np.asarray(v, float); t = (abs(v.mean()) - slack) / (v.std(ddof=1) / math.sqrt(len(v)) + 1e-12); low, high = (1.8, 4.5) if limit == .01 else (3, 1e9)
+    return False if len(v) > 13 and t < low else True if len(v) > 20 and t > high else (E.beyond(v, slack) if slack else E.signflip(v)) <= limit
+
+
 def power(folder, cut, worlds=200):
-    print(f"Our test asks for p <= {cut:.2g}. Columns: how often of {worlds} tables 'supported' by main test and four guards; there as it is; there beyond arithmetic")
+    print(f"Our test asks for p <= {cut:.2g}. Columns: how often of {worlds} tables 'supported' by main test and four guards; there as it is; there beyond a common pace")
     for table, n, note in (("S02", 5, ""), ("S02", 8, ""), ("S01", 5, ""), ("S01", 6, ""), ("S782M", 4, ""), ("S782M", 6, ""), ("S02", 5, "absent in SH")):
-        rng = np.random.default_rng([20261229, n, len(note)]); rows = [c for c in T.load(table, folder) if len(c.gaps) == n - 1 and not c.more.get("coarse")]; by, sets, use = layout(rows, table)
+        rng = np.random.default_rng([20261229, n, len(note)]); rows = [c for c in load(table, folder) if len(c.gaps) == n - 1]; by, sets, use = layout(rows, table)
         X = {d: np.array([c.gaps for c in v]).T for d, v in by.items()}; skip = {d: np.array([c.place == "SH" for c in v]) if note else None for d, v in by.items()}; base = [{d: E.deal(G, 1, rng)[0] for d, G in X.items()} for _ in range(12)]
         mean = lambda b: np.nanmean([[link(tilt(G, b, skip[d])) for d, G in W.items()] for W in base]); zero = mean(0.0)
         print(f"{table}, {n} clicks{', ' + note if note else ''}: {len(by)} dates; units in the guards", [len(use[g]) for g in ("G1", "G2", "G3", "G4")], f"; correlation with nothing there {zero:+.3f}", flush=True)
@@ -51,9 +63,9 @@ def power(folder, cut, worlds=200):
                 W = {d: tilt(E.deal(G, 1, rng)[0], lo, skip[d]) for d, G in X.items()}; r = [link(W[d][:, list(i)]) for d, i in sets]; ok = True; m = None
                 for g, U in use.items():
                     v = np.array([np.mean([r[k] for k in q if r[k] == r[k]] or [np.nan]) for q in U.values()]); v = v[~np.isnan(v)]; m = np.mean(v) if m is None else m
-                    if len(v) < 6 or np.mean(v) * m <= 0 or E.signflip(v) >= .01: ok = False; break
-                raw = np.array([link(G) for G in W.values()]); made = np.array([np.nanmean(E.rho((Y := E.deal(G, 30, rng)).sum(1), Y[:, 2] / Y[:, 1])) for G in W.values()]); q = ~np.isnan(raw - made); raw, made = raw[q], made[q]; hit += [ok, E.signflip(raw) <= cut, E.beyond(raw - made) <= cut]
-            print(f"   risen by {want:4.2f}: rule {hit[0] / worlds:5.1%}   ours, as it is {hit[1] / worlds:5.1%}   ours, beyond arithmetic {hit[2] / worlds:5.1%}", flush=True)
+                    if len(v) < 6 or np.mean(v) * m <= 0 or not below(v, .01): ok = False; break
+                raw = np.array([link(G) for G in W.values()]); one = np.array([made(G, rng) for G in W.values()]); q = ~np.isnan(raw); raw, one = raw[q], one[q]; hit += [ok, below(raw, cut), below(raw - one, cut, .05)]
+            print(f"   risen by {want:4.2f}: rule {hit[0] / worlds:5.1%}   ours, as it is {hit[1] / worlds:5.1%}   ours, beyond a common pace {hit[2] / worlds:5.1%}", flush=True)
 
 
 def types(folder, cut, worlds=100):
@@ -61,8 +73,8 @@ def types(folder, cut, worlds=100):
     print(f"Planted inside every type with 6 codas or more. {worlds} tables, p <= {cut:.2g}")
     for table, n in (("S02", 5), ("S02", 8), ("S01", 5), ("S782M", 4)):
         rng = np.random.default_rng([20261229, n, 3]); by = collections.defaultdict(lambda: collections.defaultdict(list))
-        for c in T.load(table, folder):
-            if len(c.gaps) == n - 1 and c.type and not c.more.get("coarse"): by[c.date][c.type].append(c.gaps)
+        for c in load(table, folder):
+            if len(c.gaps) == n - 1 and c.type: by[c.date][c.type].append(c.gaps)
         D = [q for v in by.values() if (q := [np.array(g).T for g in v.values() if len(g) >= 6])]; base = [[[E.deal(G, 1, rng)[0] for G in q] for q in D] for _ in range(12)]
         mean = lambda b: np.nanmean([[np.nanmean([link(tilt(G, b)) for G in q]) for q in W] for W in base]); zero = mean(0.0); out = []
         for want in (.2, .3, .4):
@@ -72,16 +84,16 @@ def types(folder, cut, worlds=100):
                 d = []
                 for q in D:
                     z = []
-                    for G in q: X = tilt(E.deal(G, 1, rng)[0], lo); Y = E.deal(X, 30, rng); z.append(link(X) - np.nanmean(E.rho(Y.sum(1), Y[:, 2] / Y[:, 1])))
+                    for G in q: X = tilt(E.deal(G, 1, rng)[0], lo); z.append(link(X) - made(X, rng))
                     if not np.isnan(np.nanmean(z)): d.append(np.nanmean(z))
-                d = np.array(d); hit += (abs(d.mean()) - 0.05) / (d.std(ddof=1) / math.sqrt(len(d))) > 3 and E.beyond(d) <= cut
+                hit += below(d, cut, .05)
             out.append(f"+{want:.1f}: {hit / worlds:.0%}")
         print(f"{table}, {n} clicks, {len(D)} dates:", "   ".join(out), flush=True)
 
 
 def family(folder, cut, worlds=1000):
     """Draws of the controls take the place of the real codas. The mean of the other draws is the control"""
-    C.B = worlds; hits = np.zeros((3, worlds), int); tests = 0
+    C.B = worlds; C.FIT = {}; hits = np.zeros((3, worlds), int); tests = 0
     def take(M, slack):                                                            # M [dates, worlds]
         nonlocal tests
         if len(M) < 8: return None
@@ -89,7 +101,7 @@ def family(folder, cut, worlds=1000):
         return [i for i in big if E.beyond(M[:, i], slack) <= cut]
     for table in T.FILES:
         if table == "S19A": continue
-        rows = [c for c in T.load(table, folder) if not c.more.get("coarse")]; rng = np.random.default_rng([20261229, len(rows)])
+        rows = load(table, folder); rng = np.random.default_rng([20261229, len(rows)])
         for filt, sel, todo in C.filters(table, rows):
             by = collections.defaultdict(list); [by[c.date].append(c) for c in sel]; D = collections.defaultdict(list)
             for d, v in by.items():
@@ -107,33 +119,37 @@ def family(folder, cut, worlds=1000):
                             if k[0] != "free": S[k].append(x)
                 for k, x in S.items(): D["type", *k].append(np.mean(x, 0))
             for k, L in D.items():
-                M = np.array(L); M = M[~np.isnan(M).any(1)]; j = 2 if k[0] == "type" else 0 if k[0] == "free" else 1; kk = k[1:] if k[0] == "type" else k
+                M = np.nan_to_num(np.array(L)); j = 2 if k[0] == "type" else 0 if k[0] == "free" else 1; kk = k[1:] if k[0] == "type" else k
                 h = take(M - (M.sum(1, keepdims=True) - M) / (M.shape[1] - 1), 0.05 if kk[0] == "dealt" else 0)
                 if h: hits[j, h] += 1
             print(table, filt, tests, "tests so far; tables with anything:", int((hits.sum(0) > 0).sum()), flush=True)
-    C.KEEP = None; print(f"{tests} tests, p <= {cut:.2g}. Of {worlds} tables without any relation, anything passes in {(hits.sum(0) > 0).mean():.1%}; as it is {(hits[0] > 0).mean():.1%}, beyond arithmetic {(hits[1] > 0).mean():.1%}, in a type {(hits[2] > 0).mean():.1%}")
+    C.KEEP = None; print(f"{tests} tests, p <= {cut:.2g}. Of {worlds} tables without any relation, anything passes in {(hits.sum(0) > 0).mean():.1%}; as it is {(hits[0] > 0).mean():.1%}, reading 2 {(hits[1] > 0).mean():.1%}, in a type {(hits[2] > 0).mean():.1%}")
 
 
-def again(folder, cut, worlds=40, first=0):
-    """Dealt tables read from the start: reading 2 on codas dealt inside date and number of clicks, reading 3 on codas dealt inside date, number of clicks and type"""
-    C.B = 100; C.ONLY = True; any2 = any3 = 0; worst = []
+def again(folder, cut, worlds=20, first=0):
+    """Is anything found where only one pace, or only tied neighbours, are at work? Duration with ratios, shares and unevenness, S01, S02, S782M"""
+    C.B = 40; C.ONLY = True; done = collections.defaultdict(list); off = collections.defaultdict(lambda: collections.defaultdict(list))
+    base = {table: load(table, folder) for table in ("S01", "S02", "S782M")}
     for w in range(first, worlds):
-        rng = np.random.default_rng([20261229, 7, w]); n2 = n3 = 0
-        for table in ("S01", "S02", "S782M"):
-            rows = [c for c in T.load(table, folder) if not c.more.get("coarse")]
+        for how in ("one pace", "one pace and tied neighbours"):
             for typed in (False, True):
-                by = collections.defaultdict(list); new = []
-                for c in rows: by[c.date, len(c.gaps), c.type if typed else 0].append(c)
-                for v in by.values(): G = np.array([c.gaps for c in v]).T; G = E.deal(G, 1, rng)[0] if len(v) >= 3 else G; new += [c._replace(gaps=tuple(map(float, g))) for c, g in zip(v, G.T)]
-                if typed: new = [c for c in new if c.type]
-                for k, v in C.run(table, new, rng, groups=False, types=typed).items():
-                    if k[2] != "rho" or "duration" not in k[3:4] or k[4].startswith("gap ") and "/" not in k[4]: continue
-                    A = np.array(list(v["d"].values())); x = A[:, 2] - A[:, 3] if typed else A[:, 0] - A[:, 1]; x = x[~np.isnan(x)]
-                    if len(x) < 8: continue
-                    worst.append((x.mean(), len(x), k, typed)); p = E.beyond(x) if (abs(x.mean()) - 0.05) / (x.std(ddof=1) / math.sqrt(len(x)) + 1e-12) > 3 else 1.0; n2 += p <= cut and not typed; n3 += p <= cut and typed
-        any2 += n2 > 0; any3 += n3 > 0; print(w, n2, n3, flush=True)
-    m = collections.defaultdict(list); [m[k, typed].append(x) for x, n, k, typed in worst if n >= 20]; e = np.array([np.mean(v) for v in m.values()])
-    print(f"{worlds - first} tables: anything beyond arithmetic in {any2}, inside a type in {any3}. Mean of {len(e)} cells with 20 dates or more over the tables, should be 0: middle {np.median(e):+.3f}, 95% of them within {np.quantile(abs(e), .95):.3f}, furthest", max(((round(float(np.mean(v)), 3), " | ".join(k), "in a type" if t else "") for (k, t), v in m.items()), key=lambda z: abs(z[0])))
+                rng = np.random.default_rng([20261229, 7, w, typed, len(how)]); n = np.zeros(2, int)
+                for table, rows in base.items():
+                    by = collections.defaultdict(list); new = []; fit = C.fits_for(rows, rng, typed)
+                    for c in rows: by[c.date, len(c.gaps), c.type if typed else 0].append(c)
+                    for v in by.values():
+                        G = np.array([c.gaps for c in v]).T; C.B = 1; C.FIT = fit; Y = (E.deal(G, 1, rng) if how == "one pace" else (C.tied(G, rng) or (None, None))[1]) if len(v) >= 3 else None; new += v if Y is None else [c._replace(gaps=tuple(map(float, g))) for c, g in zip(v, Y[0].T)]
+                    C.B = 40; new = [c for c in new if c.type] if typed else new
+                    for k, v in C.run(table, new, rng, groups=False, types=typed).items():
+                        A = np.array(list(v["d"].values())); o = 5 * typed
+                        for j in (0, 1):
+                            x = A[:, o + 1] - A[:, o + 2 + 2 * j]; x = x[~np.isnan(x)]
+                            if len(x) >= 8: n[j] += below(x, cut, .05)
+                            if len(x) >= 20: off[how, typed, j][k].append(x.mean())
+                done[how, typed].append(n); print(w, how, "in a type" if typed else "whole dates", "found by the first model", n[0], "by the third", n[1], flush=True)
+    for (how, typed), v in done.items():
+        v = np.array(v); print(f"{how}, {'in a type' if typed else 'whole dates'}, {len(v)} tables: finds per table first model {v[:, 0].mean():.2f}, third {v[:, 1].mean():.2f}; tables with any {(v[:, 0] > 0).sum()} and {(v[:, 1] > 0).sum()}")
+    for (how, typed, j), m in off.items(): e = {k: float(np.mean(v)) for k, v in m.items()}; far = max(e, key=lambda k: abs(e[k])); print(f"error of the {('first', 'third')[j]} model, {how}, {'in a type' if typed else 'whole dates'}: {len(e)} cells with 20 dates or more, 95% within {np.quantile(np.abs(list(e.values())), .95):.3f}, furthest {e[far]:+.3f} {' | '.join(far)}")
 
 
 if __name__ == "__main__": {"power": power, "types": types, "family": family, "again": again}[sys.argv[2]](sys.argv[1], float(sys.argv[3]), *map(int, sys.argv[4:]))

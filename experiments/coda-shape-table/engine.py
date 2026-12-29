@@ -27,10 +27,13 @@ def measure(name, G):
     return G[..., int(name.split()[1]) - 1, :]
 
 
+SAME = 1e-9     # values closer than this are equal: the last digits of a ratio that does not vary are rounding dust
+
+
 def ranks(M):
-    """Ranks along the last axis, equal values share the mean rank, minus the mean"""
+    """Ranks along the last axis, equal values (closer than SAME) share the mean rank, minus the mean"""
     M = np.asarray(M, float); n = M.shape[-1]; o = np.argsort(M, -1, kind="stable"); s = np.take_along_axis(M, o, -1); at = np.broadcast_to(np.arange(n, dtype=float), M.shape)
-    new = s[..., 1:] != s[..., :-1]
+    new = s[..., 1:] - s[..., :-1] > SAME
     if not new.all():
         first = np.concatenate([np.zeros((*M.shape[:-1], 1)), np.where(new, at[..., 1:], 0)], -1); last = np.concatenate([np.where(new, at[..., :-1], n - 1), np.full((*M.shape[:-1], 1), n - 1.0)], -1)
         at = (np.maximum.accumulate(first, -1) + np.minimum.accumulate(last[..., ::-1], -1)[..., ::-1]) / 2
@@ -41,6 +44,11 @@ def rho(a, b):
     """Spearman along the last axis; nan where one side does not vary"""
     a, b = ranks(a), ranks(b); d = np.sqrt((a * a).sum(-1) * (b * b).sum(-1))
     with np.errstate(invalid="ignore", divide="ignore"): return np.where(d > 0, (a * b).sum(-1) / d, np.nan)
+
+
+def link(a, b, axis=0):
+    """Mean rank correlation over made-up tables. A table in which one side does not vary has no link and counts as 0"""
+    return np.nan_to_num(rho(a, b)).mean(axis)
 
 
 def shuffled(L, B, rng):
@@ -54,7 +62,7 @@ def common(L):
 
 
 def deal(G, B, rng, pace=True, share=None):
-    """What arithmetic alone gives. G [gaps, codas] of one date (and one number of clicks). Returns [B, gaps, codas].
+    """The first model. G [gaps, codas] of one date (and one number of clicks). Returns [B, gaps, codas].
     Every gap position is dealt anew among the codas, so no gap knows of another. pace=True keeps one link: each coda is played faster or slower as a whole, as strongly as the
     gaps of the date move together (their mean covariance). share: take that strength as this part of the mean variance instead"""
     L = np.log(G); mu = L.mean(1, keepdims=True); Z = L - mu; Y = shuffled(Z, B, rng); n = Z.shape[1]
@@ -64,6 +72,47 @@ def deal(G, B, rng, pace=True, share=None):
     if t2 <= 0 or sd <= 0: return np.exp(mu + Y)
     T = shuffled(T[None], B, rng) * math.sqrt(t2) / sd
     return np.exp(mu + Y * keep + T)
+
+
+def by_distance(G):
+    """Mean correlation of the ln gaps at distance 1, 2, ... and over all pairs. G [gaps, codas]"""
+    L = np.log(G); L = L - L.mean(1, keepdims=True); s = np.sqrt((L * L).sum(1)); C = (L @ L.T) / np.maximum(np.outer(s, s), 1e-12); C[s < SAME] = 0; C[:, s < SAME] = 0; m = len(G)
+    return np.array([np.diagonal(C, h).mean() for h in range(1, m)]), (C.sum() - np.trace(C)) / (m * (m - 1))
+
+
+def fit_ties(groups, rng, B=20):
+    """The second model for one table and number of clicks. groups: arrays [gaps, codas], 6 codas or more. {"P": by distance as seen, "Q": as used, "made": what the made-up tables show}"""
+    P = np.mean([by_distance(G)[0] for G in groups], 0); fit = {"P": P, "Q": P.copy(), "made": P}
+    for _ in range(3):
+        fit["made"] = np.mean([np.mean([by_distance(Y)[0] for Y in tied(G, B, rng, fit)], 0) for G in groups], 0)
+        if _ < 2: fit["Q"] = np.where((P > 0.02) & (fit["made"] > 0.02), fit["Q"] * P / np.maximum(fit["made"], 1e-9), fit["Q"])
+    return fit
+
+
+def tied(G, B, rng, fit):
+    """Second model: every gap position keeps its gaps, and two gaps are tied the more the nearer they stand. Returns [B, gaps, codas]"""
+    m, n = G.shape; P, Q = (np.concatenate([x, np.full(max(0, m - 1 - len(x)), x[-1])])[:m - 1] for x in (fit["P"], fit["Q"])); w = np.arange(m - 1, 0, -1); whole = (P * w).sum() / w.sum(); level = max(0.0, by_distance(G)[1]) / max(whole, 0.02)
+    K = np.eye(m); i, j = np.triu_indices(m, 1); K[i, j] = K[j, i] = np.clip(Q[j - i - 1] * level, 0, 0.98); e, V = np.linalg.eigh(K); A = V * np.sqrt(np.clip(e, 0, None)); A /= np.sqrt((A * A).sum(1, keepdims=True))
+    X = A @ rng.standard_normal((B, m, n)); return np.take_along_axis(np.broadcast_to(np.sort(G, 1), X.shape), X.argsort(-1).argsort(-1), -1)
+
+
+def fit_pace_and_ties(groups):
+    """The third model for one table and number of clicks: covariance at distance h / mean variance = a + b / 2^h, neither below 0"""
+    m = len(groups[0]); C = np.mean([np.cov(np.log(G)) for G in groups], 0); u = np.array([np.diagonal(C, h).mean() for h in range(1, m)]) / np.trace(C) * m; w = np.arange(m - 1, 0, -1.0); x = .5 ** np.arange(1, m)
+    if m == 2: return {"a": max(0.0, float(u[0])), "b": 0.0, "u": u}
+    mx, mu = (w * x).sum() / w.sum(), (w * u).sum() / w.sum(); b = (w * (x - mx) * (u - mu)).sum() / (w * (x - mx) ** 2).sum(); a = mu - b * mx
+    if b < 0: a, b = mu, 0.0
+    if a < 0: a, b = 0.0, (w * x * u).sum() / (w * x * x).sum()
+    return {"a": max(0.0, float(a)), "b": max(0.0, float(b)), "u": u}
+
+
+def pace_and_ties(G, B, rng, fit):
+    """Third model: one pace that all gaps follow alike, and beyond it a tie of neighbours that falls by half with every step. Returns [B, gaps, codas]"""
+    m, n = G.shape; L = np.log(G); mu = L.mean(1, keepdims=True); Z = L - mu; v = Z.var(1, ddof=1); t2 = common(Z); h = np.arange(1, m); w = np.arange(m - 1, 0, -1.0); whole = fit["a"] + fit["b"] * (w * .5 ** h).sum() / w.sum()
+    if t2 <= 0 or whole <= 0: return deal(G, B, rng, False)
+    pace = t2 * fit["a"] / whole; s2 = np.clip(v - pace, 0, None); c = min(.74, t2 * fit["b"] / 2 / whole / max(s2.mean(), 1e-12)); K = np.eye(m); i, j = np.triu_indices(m, 1); K[i, j] = K[j, i] = c * .5 ** (j - i - 1.0)
+    X = np.linalg.cholesky(K + 1e-12 * np.eye(m)) @ rng.standard_normal((B, m, n)); E_ = np.take_along_axis(np.broadcast_to(np.sort(Z, 1), X.shape), X.argsort(-1).argsort(-1), -1) * np.sqrt(s2 / np.maximum(v, 1e-12))[:, None]
+    T = Z.mean(0); sd = T.std(ddof=1); return np.exp(mu + E_ + (shuffled(T[None], B, rng) * math.sqrt(pace) / sd if sd > 0 else 0))
 
 
 def signflip(v):
