@@ -766,6 +766,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T02 · Does a whale change a coda while making it?](../theories/current/coda-in-progress.md) · [Methods](coda-in-progress/README.md) · [First plan](coda-in-progress/plan.md) · [Screen future opportunities](coda-in-progress/opportunity-plan.md). The comparison of 102 pending gaps matched at the same age gives −0.52 ms. [What to keep before rematching](coda-in-progress/evidence.md#what-to-keep-before-rematching).
 
+[T02 · May click assignment bounds](may-pending-wait-source-allocation/README.md) · Same 12 matched sets, +11.55 to +24.83 ms under alternative pulse allocations.
+
 [T02 · The one possible stop](stop-witness/README.md) · Run `python3 -I experiments/stop-witness/audit.py` from the root. Expect 46.5383 ms maximum gap difference, 1 ending against 1 expected in 23 sets matched on history and no second-tag pair for any of the four cases behind the direct bound.
 ## Paired residual
 
@@ -33110,6 +33112,9 @@ for improvement including the observed assignment.
 ## Opening shapes across areas and clans
 
 [T-680 plan](crossclan-plan.md) · [Report](../theories/current/crossclan.md).
+
+[T-680 coarse-donor audit](s02-crossclan-coarse-target-vs-donor-permutation/README.md) · [Frozen plan](s02-crossclan-coarse-target-vs-donor-permutation/plan.md). Run `python -I experiments/s02-crossclan-coarse-target-vs-donor-permutation/check.py PACIFIC_V2.csv`. Expect 64/3,456 to 35/288 natural shuffles and a dominant roster contribution.
+
 Retrieve [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas).
 Set `$F` to `pacific_coda_data.csv` and `$D` to an output directory
 outside the repository. Use a fresh output path. Both programs verify
