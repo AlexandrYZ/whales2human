@@ -72,6 +72,8 @@ Three ships had to be heard. Two were, and neither passed: the good one did as w
 
 `check_place.py` counts the first two rows again. **This is a port on sound already used, no new evidence.** On 11 January only the seconds around the checked clicks were on our disk (91% of each half minute).
 
+**The idea is not ours.** Tiemann, Thode and others ([2006](https://doi.org/10.1121/1.2335577), [2008](https://jcaa.caa-aca.ca/index.php/jcaa/article/view/1993)) placed a sperm whale with one microphone by comparing its echoes with those a seabed map predicts for every place. [Skarsoulis and others 2022](https://doi.org/10.3389/fmars.2022.873888) used three microphones and surface echoes. Ours is the combination, three microphones with the raw echo energy of surface and seabed and no echo picked out first, and its test in T-4611.
+
 Two traps we fell into, and the program now handles:
 
 - **A seabed map that is too small.** Our first comparison gave .71, because whales outside the map were quietly placed inside it. Now it warns.
