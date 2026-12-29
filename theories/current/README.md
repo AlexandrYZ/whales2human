@@ -22,7 +22,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | When can we trust the first click of a coda? | [Finding the start of a coda](start-detection-guide.md) · [#2883](https://github.com/DenisSergeevitch/whales2human/pull/2883) |
 | Does an interrupted speaker return when addressed? | [Addressing, interruption and return](addressed-incumbent-resumption.md) - [#3994](https://github.com/DenisSergeevitch/whales2human/pull/3994) |
 | Does a whale pause after another whale finishes a coda? | [The pause after a call](pause-summary.md) |
-| Do whales start codas together? | [Joint starts](joining-summary.md) |
+| Do whales start codas together? | [Joint starts](joining-summary.md) · [Close starts on the Dominica codas table](synchronous-whale-responses.md) — a reproduction of T-1408 whose 2-second excess depends on how shared calls are counted: 0.2% of shuffles reach it pooled after within-recording exclusions, 1.7–2.1% under shared-once, 11.8% under one view per day; the S19A `Name` column shows the within-day tags are different whales |
 | Can the pace of clicks tell when a coda will end (W01)? | [The ending forecast](ending-guide.md) |
 | Does the next marked return avoid the latest outside form? | [Recent form audit](recent-form-veto.md) |
 | Does the other call help predict the next click count or type? | [Coda choice](coda-choice-summary.md) |
@@ -36,6 +36,8 @@ These are open questions. Each page proposes a test. No result has been counted 
 These pages cover selected studies. Follow the links to the original comparisons and check [later work](../../LOG.md). For other questions, try the [map of failed predictions](../failure-map.md). Coordinate new guides in [#2704](https://github.com/DenisSergeevitch/whales2human/issues/2704). Before you send one, [look up its numbers](../../tools/guide-numbers.md) on the pages it links.
 
 ## Open tracks
+
+[T-4486 · Is the depth another whale tells about this moment?](depth-companion-hour.md) A companion takes away 19.5%, a whale of the hour 12.5%, on the same forecasts. The difference is not shown. It needs more days from another array.
 
 [T-4179 · Tempo elasticity of opening vs. closing gaps in Dominica 1+1+3 codas (S01)](s01-113-opening-vs-closing-elasticity.md) · @kviz781 · [#4179](https://github.com/DenisSergeevitch/whales2human/pull/4179). Exploratory fixed-type pattern on reused `S01` (`P1 = 0.3328`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test opening-vs-closing elasticity within single known callers (`IDN`) on independent Caribbean encounters.
 
@@ -1861,3 +1863,7 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 [T-4409 · Forecasts with tied Pacific stamps](pacific-repeats.md) More same-type neighbors than session chance can coexist with a failed recency forecast. Exact bounds cover all nondecreasing weights on four completed stamps.
 
 [T-4487 · How far to move a vertical forecast](buzz-direction-bound.md) · A small adjustment helped on two reused pairs. Cue specificity remains open.
+
+[T-4549 · How many same-source lags settle excess switching?](lag-budget.md) For four roles with known shares and the recovered spectrum, true distances one and two suffice for the expected contrast at every block length.
+[T-4554 · Hidden and omitted marks](shared-denominator.md) Timing raises the minimum loss of pair agreements needed to make six recovery differences small from three to nine on a single date.
+
