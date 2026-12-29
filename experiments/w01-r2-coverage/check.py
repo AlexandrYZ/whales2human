@@ -59,7 +59,7 @@ def reviewed_definitions(name, functions, constants):
                 kept.append(node)
                 found.add(target.id)
     assert found == functions | constants, (name, found)
-    namespace = {"np": np, "median": median, "mean": mean, "defaultdict": defaultdict}
+    namespace = {"csv": csv, "np": np, "median": median, "mean": mean, "defaultdict": defaultdict}
     exec(compile(ast.Module(body=kept, type_ignores=[]), name, "exec"), namespace)
     return namespace
 
