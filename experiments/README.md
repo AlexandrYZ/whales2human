@@ -24248,6 +24248,8 @@ The script verifies all input SHA-256 digests, parses Table 1 (`S95T`), Table 3.
 
 [T-4400](../theories/current/before-reply.md) · [Plan](before-reply/plan.md) · [Proof, sources and full replay](before-reply/README.md) · [#4400](https://github.com/DenisSergeevitch/whales2human/pull/4400). With Python 3.12 alone, recompute 1,272 earlier-pair bounds. Expect 78 measurable windows from 427, 12 after checks and ten with stable order.
 
+[Uniform sound-speed comparison](earlier-echo-uniform-ray-reply-feasibility/README.md). Run `python -I experiments/earlier-echo-uniform-ray-reply-feasibility/check.py` to replay 23 uniform versus 13 layered exclusions on the same 78 measured windows before further waveform checks.
+
 ```sh
 python3 -ISB experiments/before-reply/check.py
 ```

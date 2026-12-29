@@ -198,6 +198,7 @@
 2026-12-28 · @weals-theater · [#4548](https://github.com/DenisSergeevitch/whales2human/pull/4548) · [T-4548](experiments/window-recovery/README.md) · No discovery changed. On unmarked S08 pictures the estimated difference between recovery of listed and omitted starts depends on which matching constraints are used. The 20-point prediction failed. No verified miss probabilities.
 
 2026-12-28 · @weals-theater · [#4475](https://github.com/DenisSergeevitch/whales2human/pull/4475) · [T-4475](experiments/before-dive/README.md) · No discovery changed. Neither the Norwegian timing contrast nor the main forecast met its planned criterion. Same records, uncertain sources and no listener assignment.
+2026-12-29 · @SeiOkami with Codex · [#4651](https://github.com/DenisSergeevitch/whales2human/pull/4651) · No discovery changed. The [straight-ray audit](experiments/earlier-echo-uniform-ray-reply-feasibility/README.md) finds 23 versus 13 conditional exclusions on 78 reused windows before further waveform checks. The difference depends on the uniform-medium model.
 
 2026-12-29 · @SeiOkami with Codex · [#4643](https://github.com/DenisSergeevitch/whales2human/pull/4643) · [Pitch between two calibrated orientations](experiments/between-stay-pitch-envelope/README.md). No discovery changed. The geometry limits what two endpoint pitch readings can rule out if an intermediate nose direction is allowed. The same-side test and the observed drifting-posture evidence are unaffected.
 
