@@ -320,7 +320,7 @@ def report(findings):
             result = summarize(subset)
             print(f"  {label}: strict={result['strict']}/{result['both'] + result['vertical only']}, "
                   f"robust={result['robust']}, geometry={result['geometry']}/{result['issued']}")
-        print("  strict counterexamples: issue, run, U/V inward and approach (m), U/V horizontal and vertical change (m²)")
+        print("  strict counterexamples: issue, run, U/V inward and approach (m), U/V horizontal and vertical change (m^2)")
         for row in rows:
             if row.strict_counterexample:
                 magnitudes = row.inward + row.approach + sum(row.decomposition, ())
