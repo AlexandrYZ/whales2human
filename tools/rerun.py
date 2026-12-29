@@ -41,7 +41,8 @@ FENCE = ('(version 1)(allow default)(deny network*)(deny file-write*)(allow file
 
 def closed(work):
     """Rules to add to FENCE: the keychain does not answer, and in the reader's home nothing can be opened but WORK, this tool and the
-    folders of Python. A guard against accidents. What lies outside the home stays open, and so do the names of files."""
+    folders of Python. A guard against accidents: what lies outside the home stays open, and a program can still ask for the size of
+    a file in the home whose name it knows."""
     python = {Path(p).resolve() for p in (sys.prefix, sys.base_prefix, *sys.path) if p and Path(p).exists()}
     may = {str(p) for p in (Path(work).resolve(), *python) if not Path(HOME).resolve().is_relative_to(p)}
     return ('(deny mach-lookup (global-name "com.apple.SecurityServer")(global-name "com.apple.securityd.xpc"))'
