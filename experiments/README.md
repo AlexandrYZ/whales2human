@@ -67998,3 +67998,15 @@ python3 -I experiments/s19a-turn-tempo-matching-vs-rec-shuffle/check.py --data-d
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.3484`, `p = 0.0035`), and `CHECK_PASS max_diff=0.000e+00`.
 
+### T-4159 · Permutation-referenced lag-1 coda click-count persistence across four ocean catalogues (Exploratory)
+
+[Result](../theories/current/cross-ocean-seq-nclicks-lag1-perm.md) · [plan](cross-ocean-seq-nclicks-lag1-perm/plan.md) · [scorer](cross-ocean-seq-nclicks-lag1-perm/score.py) · [stdlib verifier](cross-ocean-seq-nclicks-lag1-perm/check.py). Reuses pinned `S02`, `S782M` (`clean`, 33 `T-3340` duplicates excluded), `S01`, and `S03` outside the repository.
+
+```bash
+python3 -I experiments/cross-ocean-seq-nclicks-lag1-perm/score.py --self-test
+python3 -I experiments/cross-ocean-seq-nclicks-lag1-perm/score.py --data-dir "$D" --json-out "$D/t4159.json"
+python3 -I experiments/cross-ocean-seq-nclicks-lag1-perm/check.py --data-dir "$D" --score-json "$D/t4159.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"`, and `CHECK_PASS counts_exact=True`.
+
