@@ -24,6 +24,10 @@ Along the sequential coda order within each recording date across four ocean cat
 - **Strongest competing explanation:** Multi-whale bout clustering (one whale or social unit repeating a coda type across consecutive rows before another group is recorded) rather than active cross-whale convergence.
 - **Next decisive test:** Separate within-caller lag-1 persistence from cross-caller lag-1 persistence on independent multi-tag recordings.
 
+
+
+**Clock-order vs. list-order sensitivity (@egbred):** `S01` is not in time order (`2014–2016` is grouped by bout and whale, and `2005–2010` is sorted by click count). On matched `2014–2016` calls (`3,071` calls across `14` dates, one tag per date), the mean excess lag-1 Spearman correlation for coda duration is **`+0.558`** by the clock of `S19A` vs. **`+0.720`** in `S01` list order (list higher on `14/14` dates). Also note that normalizing the four dual-spelled `S01` dates (`02/03/2015` vs. `02-03-2015`) consolidates `95` raw date strings into `91` calendar dates (`+0.560` vs. `+0.566`).
+
 ## Reproduction
 
 ```bash
