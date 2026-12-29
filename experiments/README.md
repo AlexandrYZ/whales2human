@@ -16,6 +16,8 @@ python3 -I experiments/resident-close-newcomer/posthoc.py
 ```
 
 Expect `scored_pairs 586`, `primary 5.883821`, `shift_p 0.4050` and `VERDICT inconclusive`.
+
+[T-4584 · Four-channel synthetic replay](ocean-replay/README.md) · [Plan](ocean-replay/plan.md) · [Failed primary test](ocean-replay/result.txt) · [Outage follow-up](ocean-replay/outage.txt) · [#4584](https://github.com/DenisSergeevitch/whales2human/pull/4584). From this directory run `python3 -I -B ocean-replay/run.py` and `python3 -I -B ocean-replay/outage.py`. No recordings required.
 ## Faint trains before beginnings at Savannah Deep
 
 [Page](../theories/current/beginnings-savannah.md) · [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · [Plan](savannah-beginnings/plan.md) · [Replay](savannah-beginnings/README.md)
@@ -496,6 +498,14 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 ## T-4540 Faults in the open table of clicks off Hawaii
 
 [Page](false-silence/README.md), [evidence](false-silence/evidence.md), [mended table](false-silence/hawaii-hours.csv.gz), [list of empty intervals](false-silence/silences.csv), [plan and outcome](false-silence/plan.md). In `false-silence`: `python3 proof.py` checks the empty intervals and the moved counts against the times of all labels, with nothing to fetch, `python3 labels.py get LABELS` fetches the times of the labels, `python3 columns.py check LABELS FOLDER` sets the table against them, `python3 columns.py mended LABELS FOLDER` writes the mended table, `python3 clicks.py LABELS FOLDER` looks for the clicks in the sound, `python3 labels.py runs LABELS FOLDER` finds the intervals without a label, `python3 gulf.py SPERM.zip DOLPHINS.zip` sets the two Gulf tables against each other, `python3 years.py score FOLDER` and `python3 sound.py score sound FOLDER` are the two planned counts. The page says where the files are.
+
+## T-4580 El Niño and the whales off Hawaii
+
+[Page](nino-days/README.md), [mended file](nino-days/days-mended.csv), [plan and outcome](nino-days/plan.md). In `nino-days`: `python3 mend.py HOURS DAILY` puts the index right, `Rscript run.R control|without|draws|recorders|mended|local|years DAILY` fits the models, `python3 tell.py` counts the other years, `python3 boats.py HOURS NOAA` sets the boats beside the recorder. The page says where the files are.
+
+## T-4585 Sperm whales and climate in the Gulf of Alaska
+
+[Page](alaska-lag/README.md), [Table S3 with the climate first](alaska-lag/table-s3-climate-first.csv), [plan and outcome](alaska-lag/plan.md). In `alaska-lag`: `Rscript lag.R IN pairs|points|right|years|ways|groups`, base R, some seconds. IN and its checksums: `inputs.sha256`.
 
 ## T-4485 Density map and spring
 
@@ -12134,6 +12144,18 @@ Later arrival error rose .823382 → .872037 even as the paired score
 improved. Run `python3 -I experiments/pitch-phase/bound.py` without any
 downloads to check why no fixed shift can pass both score thresholds
 on these later pairs. The sum of the gains is at most .003923.
+
+## T-4581 · Four buoys and the other microphones
+
+[Study](../theories/current/layered-clock.md) · [Proof](layered-clock/proof.md) · [Plan and full replay](layered-clock/README.md) · [#4581](https://github.com/DenisSergeevitch/whales2human/pull/4581).
+The offline example shows why a common arrival order can still leave too little time for a reply. Combined errors leave that example unresolved.
+
+```sh
+python3 -ISB experiments/layered-clock/quick.py
+python3 -ISB experiments/layered-clock/test_layer.py
+```
+
+For the six-date S09 audit, expect 44/47 conditional timing exclusions in horizontal layers. All eight marks passed on side sensors for 8/47 pairs versus 46/111 others.
 
 ## T-4006 · Two marks on each of four buoys
 
@@ -58496,7 +58518,7 @@ repaired shuffle. The lines before it did not change.
 python3 -I tools/onset_bench.py | diff experiments/onset-bench/output.txt -     # 4 minutes on eight cores, --jobs N for fewer
 python3 -I tools/onset_bench.py --published                                    # the counts of the pages on the tables as they are
 python3 -I tools/onset_bench.py --quick                                        # a tenth of the studies
-python3 -I tools/test_onset_bench.py                                           # 24 tests
+python3 -I tools/test_onset_bench.py                                           # 34 tests, 24 of them for this bench
 ~~~
 
 No output of `diff` means that every cell came out again. Seeds are fixed and the result does not depend on the number of processes. [The first run](onset-bench/output-first.txt) is kept as it came out, before the lines marked "Added after the first run" were printed. No manual steps.
@@ -58517,6 +58539,34 @@ Every other run that the page cites is in one script, written on 28 December aft
 
 ~~~sh
 python3 -I experiments/onset-bench/extra.py | diff experiments/onset-bench/extra.txt -     # 10 minutes on eighteen cores
+~~~
+
+## Onset bench with a shared state
+
+[T-4582](../tools/onset-state.md) · [Plan](onset-shared-state/plan.md), public in `149f433331` before any run, with twelve notes in `8226a93e1f` before the first. Standard library only, tested with Python 3.13. It reads the same tables as the [Onset bench](#onset-bench), checks their SHA-256 and stops on any other file. The worlds are in `tools/onset_bench.py`. From the repository root:
+
+~~~sh
+python3 -I experiments/onset-shared-state/state.py | diff experiments/onset-shared-state/output.txt -     # 18 minutes on twelve cores, --jobs N for fewer
+python3 -I experiments/onset-shared-state/state.py --measure                                              # only what the tables show, and the fitted strengths
+python3 -I experiments/onset-shared-state/state.py --quick                                                # a tenth of the studies
+python3 -I tools/test_onset_bench.py                                                                      # 34 tests, ten of them for these worlds
+~~~
+
+No output of `diff` means that every one of the 56 cells came out again. Seeds are fixed and the result does not depend on the number of processes. The program stops if the counts of the pages or the 20 counts of T-4217's output for weeks redrawn do not come out. No manual steps.
+
+Six runs were made after the first. Two were asked by the second count: the pairing by day against 2,000 other dealings, and the window of 15 s fitted to its own excess. Two set the programs side by side: every cell that both ran, and eight cells of the first program with the seeds of the second. Two were asked by [a review of the page](onset-shared-state/review.md): the fitted cells against their reference study by study, and the clicks of the 20 s before a beginning. Expect [their output](onset-shared-state/extra.txt). Each can be run alone by its name: `day`, `quarter`, `agree`, `seeds`, `paired`, `clicks`.
+
+~~~sh
+python3 -I experiments/onset-shared-state/extra.py | diff experiments/onset-shared-state/extra.txt -     # 7 minutes on fourteen cores
+~~~
+
+The second program was written from the two plans, the tables and the second program of T-4217 by a second agent of the same model (Claude Code, Fable 5.2). No person recounted. [Its report](onset-shared-state/second-count.md) lists thirteen places where the plan was unclear. It has its own seeds, so expect [its output](onset-shared-state/recount.txt), in the order of the commands below, and not that of the first. `RECOUNT_PROCS` sets the number of processes.
+
+~~~sh
+python3 -I experiments/onset-shared-state/recount.py asis
+python3 -I experiments/onset-shared-state/recount.py measure
+python3 -I experiments/onset-shared-state/recount.py cells           # 6 minutes on six cores
+python3 -I experiments/onset-shared-state/recount.py cells dev       # 2 minutes
 ~~~
 
 ## Which clicks could have arrived?
@@ -68201,9 +68251,7 @@ python3 -I experiments/s03-a-vs-i-coda-duration/score.py --self-test
 python3 -I experiments/s03-a-vs-i-coda-duration/score.py --data-dir "$D" --json-out "$D/t4109.json"
 python3 -I experiments/s03-a-vs-i-coda-duration/check.py --data-dir "$D" --score-json "$D/t4109.json"
 ```
-
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0938`, `p = 0.4004`), and `CHECK_PASS max_diff=1.388e-17`.
-
 ### T-4110 · Partner coda duration vs. recipient next-turn duration change in S19A (NOT_SUPPORTED)
 
 [Result](../theories/failed/s19a-turn-duration-change-from-partner.md) · [plan](s19a-turn-duration-change-from-partner/plan.md) · [scorer](s19a-turn-duration-change-from-partner/score.py) · [stdlib verifier](s19a-turn-duration-change-from-partner/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
