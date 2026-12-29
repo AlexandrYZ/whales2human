@@ -89,6 +89,12 @@ def apart(head, rows, found, seed):
     return out
 
 
+def nudge(clicks, seed):
+    """The control for `apart`: the clicks that the control `clicks` takes out, each moved by 0 to APART / 2 to one side"""
+    rng = random.Random(f"nudge {seed}")
+    return {n: {k: rng.choice((-1, 1)) * rng.uniform(0, APART) / 2000 for k in sorted(gone)} for n, gone in sorted(clicks.items())}
+
+
 def moved_marks(head, row, shift):
     """The row with some clicks moved. Start, duration, gaps follow, and a pulse interval stays with its click if two change places"""
     at, row, old = {k: n for n, k in enumerate(head)}, list(row), marks(head, row)
@@ -221,7 +227,7 @@ def twins(head, rows, other, others):
 
 
 def make(inputs, out, seed=SEED, kinds=""):
-    """With kinds="controls" only the two controls, for more draws of them. "wearer" and "apart" are scenarios added after the plan, see its notes"""
+    """With kinds="controls" only the two controls, for more draws of them. "wearer", "apart" and "nudge" were added after the plan, see its notes"""
     inputs, out = Path(inputs).resolve(), Path(out).resolve()
     found = {f.name: f for f in sorted(inputs.rglob("*")) if f.is_file()}
     if out.exists() and any(out.iterdir()):
@@ -234,17 +240,20 @@ def make(inputs, out, seed=SEED, kinds=""):
     others = {name: read(raw[name]) for name in raw if name != S19A}
     same = {name: twins(head, rows, t[0], t[1]) for name, t in others.items()}
     own = {name: repairs(t[0], t[1], shared(t[0], t[1])[0]) for name, t in others.items() if "TsTo" in t[0]}
-    versions["apart"], move = ({}, set()), {S19A: apart(head, rows, clicks, seed)}
-    move[DOM] = {k: move[S19A][n] for n, k in same.get(DOM, {}).items() if n in move[S19A]}
-    move |= {name: apart(t[0], t[1], shared(t[0], t[1])[0], seed) for name, t in others.items() if name in own}
+    moves = dict(apart={S19A: apart(head, rows, clicks, seed)}, nudge={S19A: nudge(versions["clicks"][0], seed)})
+    versions |= dict.fromkeys(moves, ({}, set()))
+    for move in moves.values():
+        move |= {name: {k: move[S19A][n] for n, k in same[name].items() if n in move[S19A]} for name in others}
+    moves["apart"] |= {name: apart(t[0], t[1], shared(t[0], t[1])[0], seed) for name, t in others.items() if name in own}
     for kind, (gone, lost) in versions.items():
-        if kind not in dict(controls=CONTROLS, wearer=["wearer"], apart=["apart"]).get(kinds, ("whole", *REPAIRS, *CONTROLS)):
+        if kind not in dict(controls=CONTROLS, wearer=["wearer"], apart=["apart"], nudge=["nudge"]).get(kinds, ("whole", *REPAIRS, *CONTROLS)):
             continue
         sums = {}
         for name in raw:
             if kind == "whole":
                 new = raw[name]
-            elif kind == "apart":
+            elif kind in moves:
+                move = moves[kind]
                 h, r2, l2 = (head, rows, lines) if name == S19A else others[name]
                 now = [moved_marks(h, r, move[name][n]) if n in move[name] else list(r) for n, r in enumerate(r2)]
                 history(h, r2, now, set(move[name]), set())
@@ -592,6 +601,12 @@ def agreement(program, run):
 
 # ---- sorting them
 
+PAGE = {"experiments/mismatch-risk/score.py": "theories/failed/mismatch-risk.md", "experiments/tilt-or-travel/rise.py": "theories/failed/rise-duration.md",
+        "experiments/unanswered_turn.py": "theories/failed/unanswered-turn.md", "experiments/local_turn.py": "theories/failed/local-turn.md",
+        "experiments/recheck-reciprocal-range/score.py": "experiments/recheck-reciprocal-range/README.md",
+        "experiments/recipient_pace.py": "theories/failed/recipient-pace.md"}      # put right after a review: another page links them first
+
+
 def pages(work, programs):
     """{program: its page}: the result page that links it, else one that links its folder, else a page of its name, the README of its folder or the page of its command"""
     f = work / "pages.json"
@@ -614,7 +629,8 @@ def pages(work, programs):
                 continue
             out[p] = (exact[p] or folder[str(Path(p).parent)] or [own if Path(own).exists() and own != "experiments/README.md" else where if where != "experiments/README.md" else ""])[0]
         f.write_text(json.dumps(out))
-    return json.loads(f.read_text())
+    out = json.loads(f.read_text())
+    return out | {p: x for p, x in PAGE.items() if p in out}
 
 
 def last(run):
@@ -739,9 +755,10 @@ def table(work):
             row["read"] = "by eye" if p in seen else "to read" if look or any(x.split(":")[0] in REPAIRS for x in cross) else ""
             row["verdict_after"] = seen[p]["verdict_after"] if p in seen else "" if row["read"] or not done else "same"
             row["note"] = seen[p]["note"] if p in seen else ""
+            row["part"] = seen[p]["part"] if p in seen else ""
             row["verdict_before"] = p in seen and seen[p]["verdict_before"] or row["verdict_before"]
             row["tests"] = "side" if p in seen and seen[p]["tests"] == "side" else "main" if main[6] == "opening" or p in seen and seen[p]["tests"] == "main" else "side"
-    names = ("program page pr speaks_of_shared_clicks row_numbers compared reason main_number found_in line whole first second drop clicks rows moves stops verdict_words crossings verdict_before verdict_after tests read note").split()
+    names = ("program page pr speaks_of_shared_clicks row_numbers compared reason main_number found_in line whole first second drop clicks rows moves stops verdict_words crossings verdict_before verdict_after part tests read note").split()
     with open(work / "results.csv", "w", newline="") as f:
         w = csv.DictWriter(f, names, lineterminator="\n")
         w.writeheader(), w.writerows(rows)

@@ -112,7 +112,7 @@ def main(work):
         for k in ("whole", "first", "second", "drop", "wearer1"):
             if k in got:
                 print(f"  {k.rstrip('1'):7}", got[k][0], "" if got[k][1] is None else f"{got[k][1]:+.4g}")
-        for kind in ("apart", "clicks", "rows"):
+        for kind in ("apart", "nudge", "clicks", "rows"):
             some = [v for k, v in got.items() if re.fullmatch(kind + r"\d+", k)]
             if some:
                 x = sorted(v[1] for v in some if v[1] is not None)
