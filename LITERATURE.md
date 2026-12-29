@@ -9,8 +9,8 @@ A map of published work and public data relevant to one question: **does a sperm
 - **Established.**
   - Codas mark clan, and to a lesser degree unit and individual identity. They are socially learned.
   - Codas occur in multi-whale exchanges, and overlap more often than chance.
-  - Coda form shifts with context: a birth, pilot whales, ship noise.
-  - The estimated median active space of a coda is about 4 km (Jacobs et al. 2024), depending on depths and noise.
+  - Coda form shifts with context in single studies: one birth, pilot whales, ship noise.
+  - The estimated median active space of a coda is about 4 km for its clicks and about 1 km for the pulses inside a click (the model of Jacobs et al. 2024), depending on depths and noise.
 - **Not established in the works examined here** (some read from abstracts only). That a coda changes what a *different, identified* whale does next. The gap is whether an identified partner’s call adds information beyond the listener’s own observed prior behaviour; the strongest published forecasting claim (WhaleLM) is not framed that way. The only systematic coda playback to sperm whales that we found is Rendell & Whitehead 2005, *Mar Mamm Sci* [doi:10.1111/j.1748-7692.2005.tb01230.x](https://doi.org/10.1111/j.1748-7692.2005.tb01230.x). It played codas of the own clan and of another clan to four groups off northern Chile, saw no consistent reaction and had low power ([details and three older reports](discoveries/published.md#responses-shown-by-experiment)).
 - **Disputed.** Whether whales "take turns". Under a within-whale null, quick replies within 2 s are *rarer* than chance, not commoner. In the study of 2008 they are fewer than expected in both of its groups, in one of them beyond chance ([counts](theories/current/turns-2008.md)). [T-124](theories/current/reply-gap.md) finds the same depletion on tags when the tagged whale itself replies (O/E 0.49) and when another whale replies (0.50) on the S19A dates. On separate 2018 tags the other-whale interval (0.62–1.05) includes parity.
 
