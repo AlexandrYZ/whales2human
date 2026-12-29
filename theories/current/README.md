@@ -87,6 +87,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4573 · Does a two-channel lag identify the same click source?](pulse-lag-continuity.md) · @eugeneasib · [#4573](https://github.com/DenisSergeevitch/whales2human/pull/4573) · Synthetic test. Bound motion, clock drift and projected separation independently.
 
+[T-5048 · Can two plausible arrivals contradict one direct ray?](two-inner-arrivals.md) · @eugeneasib · [#5048](https://github.com/DenisSergeevitch/whales2human/pull/5048). Combine two interior arrival constraints on a synthetic straight line with four working channels.
+
 [T-4256 · Five of six grown males click at the pace taken for females in five windows in a row](pace-of-males.md) · @lemonleks · [#4256](https://github.com/DenisSergeevitch/whales2human/pull/4256). Fast clicks alone do not tell females. Next: users of the published procedures who sort these tags blind, or tags on males at other places.
 
 [T-4435 · A sperm whale that is silent for half an hour has nearly always come up in that time](after-last-click.md) · @lemonleks · [#4435](https://github.com/DenisSergeevitch/whales2human/pull/4435). A whale that is there has not clicked for half an hour at one moment in seven in the Gulf of Mexico. Off Dominica and Norway it nearly always came up in that time. Next: a heat camera beside towed hydrophones.
