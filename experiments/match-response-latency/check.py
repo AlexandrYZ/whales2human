@@ -12,11 +12,13 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime
 import hashlib
 import json
 import math
 import os
 import random
+import re
 import subprocess
 import sys
 import tempfile
@@ -32,6 +34,50 @@ PIN_DIALOGUES = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da
 PIN_DOMINICA = "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"
 
 TOL = 1e-9
+
+MONTH_LOOKUP = {
+    "01": 1, "1": 1, "ינו": 1, "ינואר": 1, "jan": 1, "january": 1,
+    "02": 2, "2": 2, "פבר": 2, "פברואר": 2, "feb": 2, "february": 2,
+    "03": 3, "3": 3, "מרץ": 3, "מרס": 3, "mar": 3, "march": 3,
+    "04": 4, "4": 4, "אפר": 4, "אפריל": 4, "apr": 4, "april": 4,
+    "05": 5, "5": 5, "מאי": 5, "may": 5,
+    "06": 6, "6": 6, "יונ": 6, "יוני": 6, "jun": 6, "june": 6,
+    "07": 7, "7": 7, "יול": 7, "יולי": 7, "jul": 7, "july": 7,
+    "08": 8, "8": 8, "אוג": 8, "אוגוסט": 8, "aug": 8, "august": 8,
+    "09": 9, "9": 9, "ספט": 9, "ספטמבר": 9, "sep": 9, "sept": 9, "september": 9,
+    "10": 10, "אוק": 10, "אוקטובר": 10, "oct": 10, "october": 10,
+    "11": 11, "נוב": 11, "נובמבר": 11, "nov": 11, "november": 11,
+    "12": 12, "דצמ": 12, "דצמבר": 12, "dec": 12, "december": 12,
+}
+
+
+def canonical_iso_date(text: str) -> str:
+    """Independently normalize DD-MM-YYYY / DD-<Hebrew>-YYYY / YYYY-MM-DD to ISO YYYY-MM-DD."""
+    tokens = re.split(r"[-/]", text.strip())
+    if len(tokens) != 3:
+        raise ValueError(f"Bad date token count: {text!r}")
+    a, b, c = tokens
+    if len(a) == 4 and a.isdigit():
+        yr, mo_tok, dy = int(a), b.strip().lower(), int(c)
+    else:
+        dy, mo_tok, yr = int(a), b.strip().lower(), int(c)
+    if mo_tok not in MONTH_LOOKUP:
+        raise ValueError(f"Unknown month {mo_tok!r} in {text!r}")
+    return datetime.date(yr, MONTH_LOOKUP[mo_tok], dy).isoformat()
+
+
+def check_each_tag_single_day(records: list[dict]) -> tuple[int, int, int]:
+    """Assert every tag deployment maps to exactly one calendar date; return (n_tags, n_raw, n_iso)."""
+    by_tag: dict[str, set[str]] = {}
+    raw_set: set[str] = set()
+    iso_set: set[str] = set()
+    for r in records:
+        by_tag.setdefault(r["tag"], set()).add(r["date"])
+        raw_set.add(r["raw_date"])
+        iso_set.add(r["date"])
+    bad = {t: sorted(ds) for t, ds in by_tag.items() if len(ds) != 1}
+    assert not bad, f"Tag(s) span multiple calendar dates: {bad}"
+    return len(by_tag), len(raw_set), len(iso_set)
 
 
 def digest_file(p: Path) -> str:
@@ -60,7 +106,7 @@ def read_drop_lines(pairs_csv: Path) -> set[int]:
     return dropped
 
 
-def parse_retag_csv(csv_path: Path) -> list[dict]:
+def parse_retag_csv(csv_path: Path, *, normalize_dates: bool = True) -> list[dict]:
     out = []
     with csv_path.open(encoding="utf-8", newline="") as fh:
         for line_no, rec in enumerate(csv.DictReader(fh), start=2):
@@ -71,13 +117,15 @@ def parse_retag_csv(csv_path: Path) -> list[dict]:
             has_ct = (len(pos) < kmax - 1) or (len(pos) > 0 and min(pos) < 0.015)
             t0 = float(rec["TsTo"])
             dur = float(rec["Duration"])
+            raw_d = rec["Date"].strip()
             out.append(
                 {
                     "line": line_no,
                     "cid": int(float(rec["codaNUM2018"])),
                     "tag": rec["Tag"].strip(),
                     "rec": rec["REC"].strip(),
-                    "date": rec["Date"].strip(),
+                    "raw_date": raw_d,
+                    "date": canonical_iso_date(raw_d) if normalize_dates else raw_d,
                     "t0": t0,
                     "t1": t0 + dur,
                     "focal": rec["Focal"].strip(),
@@ -88,6 +136,8 @@ def parse_retag_csv(csv_path: Path) -> list[dict]:
                     "ct": has_ct,
                 }
             )
+    if normalize_dates:
+        check_each_tag_single_day(out)
     return out
 
 
@@ -726,7 +776,14 @@ def main() -> None:
     assert digest_file(s19a) == PIN_S19A == res["inputs"]["S19A_sha256"]
 
     drop_lines = read_drop_lines(PAIRS_FILE)
-    real_recs = parse_retag_csv(s19a)
+    real_recs = parse_retag_csv(s19a, normalize_dates=True)
+    n_tags_all, n_raw_all, n_iso_all = check_each_tag_single_day(real_recs)
+    dn = res["inputs"]["date_normalization"]
+    assert n_tags_all == dn["n_tags_total"]
+    assert n_raw_all == dn["n_raw_date_strings"]
+    assert n_iso_all == dn["n_calendar_dates"] == 14
+    assert dn["every_tag_single_calendar_date"] is True
+
     drop_ids = {r["cid"] for r in real_recs if r["line"] in drop_lines}
     assert len(real_recs) == res["inputs"]["n_s19a_rows"]
     assert len(drop_ids) == res["inputs"]["n_two_tag_second_rows"]
@@ -738,11 +795,33 @@ def main() -> None:
     cfg = res["config"]
     max_diff = [0.0]
 
-    # 1. Verify real primary (including independent Householder QR check!)
+    # 1. Verify real primary (canonical calendar dates, including independent Householder QR check!)
     real_pairs = extract_pairs(real_recs, drop_ids, max_lag=10.0, mode="offset_to_onset")
+    assert len({p["date"] for p in real_pairs}) == 14 == res["real_primary"]["n_dates"]
     got_real = verify_world(real_pairs, cfg, check_qr=True)
     for k, v in got_real.items():
         check_close(v, res["real_primary"][k], f"real_primary.{k}", max_diff)
+
+    # 1b. Verify preserved original 17-raw-string real-data snapshot
+    raw_recs = parse_retag_csv(s19a, normalize_dates=False)
+    raw_pairs = extract_pairs(raw_recs, drop_ids, max_lag=10.0, mode="offset_to_onset")
+    assert len({p["date"] for p in raw_pairs}) == 17 == res["original_raw_date_run"]["n_raw_date_strings"]
+    got_raw = verify_world(raw_pairs, cfg, check_qr=False)
+    for k in (
+        "n_pairs",
+        "E1_pooled",
+        "E2_equal_date",
+        "E3a_date_typeB",
+        "E3b_adj",
+        "CI95_E3b",
+        "p_perm_E3b",
+        "LODO_E3b_min",
+        "LODO_E3b_max",
+        "LODO_E3b_same_sign",
+        "E4_pace_adj",
+        "E4_beta_pace",
+    ):
+        check_close(got_raw[k], res["original_raw_date_run"][k], f"original_raw_date_run.{k}", max_diff)
 
     # 2. Verify all 8 sensitivities (with Householder QR check!)
     sens_specs = {

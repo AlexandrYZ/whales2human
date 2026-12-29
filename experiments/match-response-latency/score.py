@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime
 import hashlib
 import json
 import math
@@ -34,6 +35,102 @@ B_PERM = 2000
 SEED_BOOT = 20261228
 SEED_PERM = 20261229
 N_NULL_WORLDS = 20
+
+MONTH_ALIASES: dict[str, int] = {
+    "ינו": 1,
+    "ינואר": 1,
+    "jan": 1,
+    "january": 1,
+    "פבר": 2,
+    "פברואר": 2,
+    "feb": 2,
+    "february": 2,
+    "מרץ": 3,
+    "מרס": 3,
+    "mar": 3,
+    "march": 3,
+    "אפר": 4,
+    "אפריל": 4,
+    "apr": 4,
+    "april": 4,
+    "מאי": 5,
+    "may": 5,
+    "יונ": 6,
+    "יוני": 6,
+    "jun": 6,
+    "june": 6,
+    "יול": 7,
+    "יולי": 7,
+    "jul": 7,
+    "july": 7,
+    "אוג": 8,
+    "אוגוסט": 8,
+    "aug": 8,
+    "august": 8,
+    "ספט": 9,
+    "ספטמבר": 9,
+    "sep": 9,
+    "sept": 9,
+    "september": 9,
+    "אוק": 10,
+    "אוקטובר": 10,
+    "oct": 10,
+    "october": 10,
+    "נוב": 11,
+    "נובמבר": 11,
+    "nov": 11,
+    "november": 11,
+    "דצמ": 12,
+    "דצמבר": 12,
+    "dec": 12,
+    "december": 12,
+}
+
+
+def normalize_calendar_date(raw: str) -> str:
+    """Normalize S19A Date strings (including Hebrew month names) to ISO YYYY-MM-DD."""
+    s = raw.strip()
+    parts = s.replace("/", "-").split("-")
+    if len(parts) != 3:
+        raise ValueError(f"Unrecognized date format: {raw!r}")
+    if len(parts[0]) == 4 and parts[0].isdigit():
+        year_s, month_s, day_s = parts[0], parts[1], parts[2]
+    else:
+        day_s, month_s, year_s = parts[0], parts[1], parts[2]
+    year = int(year_s)
+    day = int(day_s)
+    if month_s.isdigit():
+        month = int(month_s)
+    else:
+        key = month_s.strip().lower()
+        if key not in MONTH_ALIASES:
+            raise ValueError(f"Unrecognized month token {month_s!r} in date {raw!r}")
+        month = MONTH_ALIASES[key]
+    return datetime.date(year, month, day).isoformat()
+
+
+def verify_tag_date_mapping(rows: list[dict]) -> dict:
+    """Assert every tag deployment maps to exactly 1 canonical calendar date."""
+    tag_to_dates: dict[str, set[str]] = defaultdict(set)
+    tag_to_raw: dict[str, set[str]] = defaultdict(set)
+    date_to_raw: dict[str, set[str]] = defaultdict(set)
+    for r in rows:
+        tag_to_dates[r["tag"]].add(r["date"])
+        tag_to_raw[r["tag"]].add(r["raw_date"])
+        date_to_raw[r["date"]].add(r["raw_date"])
+    multi_date_tags = {t: sorted(ds) for t, ds in tag_to_dates.items() if len(ds) != 1}
+    if multi_date_tags:
+        raise ValueError(f"Tags mapping to != 1 calendar date: {multi_date_tags}")
+    return {
+        "n_tags_total": len(tag_to_dates),
+        "n_raw_date_strings": len({r["raw_date"] for r in rows}),
+        "n_calendar_dates": len(date_to_raw),
+        "every_tag_single_calendar_date": True,
+        "split_raw_dates_merged": {
+            d: sorted(rs) for d, rs in sorted(date_to_raw.items()) if len(rs) > 1
+        },
+        "split_tags_reunified": sorted(t for t, rs in tag_to_raw.items() if len(rs) > 1),
+    }
 
 
 def sha256_file(path: Path) -> str:
@@ -59,8 +156,8 @@ def load_second_lines(coda_pairs_path: Path) -> set[int]:
     return drop
 
 
-def load_s19a_rows(path: Path) -> list[dict]:
-    """Load S19A CSV rows with 1-indexed file line numbers."""
+def load_s19a_rows(path: Path, *, normalize_dates: bool = True) -> list[dict]:
+    """Load S19A CSV rows with 1-indexed file line numbers and normalized ISO dates."""
     rows: list[dict] = []
     with path.open("r", encoding="utf-8", newline="") as f:
         for lineno, r in enumerate(csv.DictReader(f), start=2):
@@ -70,13 +167,16 @@ def load_s19a_rows(path: Path) -> list[dict]:
             click_twice_flag = (len(pos_icis) < min(n_clicks, 41) - 1) or (
                 bool(pos_icis) and min(pos_icis) < 0.015
             )
+            raw_date = r["Date"].strip()
+            norm_date = normalize_calendar_date(raw_date) if normalize_dates else raw_date
             rows.append(
                 {
                     "line": lineno,
                     "coda_id": int(float(r["codaNUM2018"])),
                     "tag": r["Tag"].strip(),
                     "rec": r["REC"].strip(),
-                    "date": r["Date"].strip(),
+                    "raw_date": raw_date,
+                    "date": norm_date,
                     "onset": float(r["TsTo"]),
                     "duration": float(r["Duration"]),
                     "offset": float(r["TsTo"]) + float(r["Duration"]),
@@ -88,6 +188,8 @@ def load_s19a_rows(path: Path) -> list[dict]:
                     "click_twice": click_twice_flag,
                 }
             )
+    if normalize_dates:
+        verify_tag_date_mapping(rows)
     return rows
 
 
@@ -887,7 +989,22 @@ def summarize_null_worlds(world_results: list[dict], real_e3b: float) -> dict:
 
 
 def self_test() -> None:
-    """Verify Schur-complement OLS and FWL weights on synthetic data."""
+    """Verify date normalization, Schur-complement OLS, and FWL weights on synthetic data."""
+    assert normalize_calendar_date("02-03-2015") == "2015-03-02"
+    assert normalize_calendar_date("02-מרץ-2015") == "2015-03-02"
+    assert normalize_calendar_date("12-05-2016") == "2016-05-12"
+    assert normalize_calendar_date("12-מאי-2016") == "2016-05-12"
+    assert normalize_calendar_date("2015-03-31") == "2015-03-31"
+    tag_check = verify_tag_date_mapping(
+        [
+            {"tag": "sw061b", "raw_date": "02-03-2015", "date": "2015-03-02"},
+            {"tag": "sw061b", "raw_date": "02-מרץ-2015", "date": "2015-03-02"},
+        ]
+    )
+    assert tag_check["every_tag_single_calendar_date"] is True
+    assert tag_check["n_calendar_dates"] == 1
+    assert tag_check["split_tags_reunified"] == ["sw061b"]
+
     rng = random.Random(42)
     synth_pairs = []
     dates = ["D1", "D2", "D3", "D4", "D5"]
@@ -952,13 +1069,14 @@ def main() -> None:
         sys.exit(f"SHA-256 mismatch on S19A: expected {SHA_S19A}, got {actual_sha}")
 
     second_lines = load_second_lines(CODA_PAIRS_CSV)
-    real_rows = load_s19a_rows(s19a_path)
+    real_rows = load_s19a_rows(s19a_path, normalize_dates=True)
+    date_audit = verify_tag_date_mapping(real_rows)
     second_ids = {r["coda_id"] for r in real_rows if r["line"] in second_lines}
     assert len(second_ids) == len(second_lines), (len(second_ids), len(second_lines))
 
     single_dup_info = detect_single_tag_duplicates(real_rows)
 
-    # 1. Pre-calibrate on 20 turned + 20 family null worlds FIRST
+    # 1. Pre-calibrate on 20 turned + 20 family null worlds FIRST (with normalized dates)
     null_dir = args.null_dir or (Path(tempfile.gettempdir()) / "match_response_latency_nulls")
     ensure_null_worlds(args.data_dir, null_dir)
 
@@ -967,16 +1085,46 @@ def main() -> None:
     for world_name, bucket in (("turned", turned_results), ("family", family_results)):
         for seed in range(1, N_NULL_WORLDS + 1):
             w_path = null_dir / f"{world_name}{seed:02d}" / "retag.csv"
-            w_rows = load_s19a_rows(w_path)
+            w_rows = load_s19a_rows(w_path, normalize_dates=True)
             w_pairs = build_pairs(w_rows, second_ids, max_lag=10.0, lag_mode="offset_to_onset")
             w_res = evaluate_pairs(w_pairs, run_inference=True)
             bucket.append(w_res)
 
-    # 2. Evaluate real data (primary)
+    # 2. Evaluate real data (primary, canonical calendar dates)
     real_pairs = build_pairs(real_rows, second_ids, max_lag=10.0, lag_mode="offset_to_onset")
     real_primary = evaluate_pairs(real_pairs, run_inference=True)
 
-    # 3. Pre-registered sensitivities on real data
+    # 2b. Preserve the original 17-raw-string real-data run for transparency
+    raw_rows = load_s19a_rows(s19a_path, normalize_dates=False)
+    raw_pairs = build_pairs(raw_rows, second_ids, max_lag=10.0, lag_mode="offset_to_onset")
+    raw_primary = evaluate_pairs(raw_pairs, run_inference=True)
+    original_raw_date_run = {
+        "note": (
+            "Original PR #4553 run (commit 001eab688f) before ISO calendar-date normalization: "
+            "stripping whitespace left numeric and Hebrew-month Date strings separate (17 raw strings "
+            "in the 837 pairs across 14 calendar days, splitting sw061b and 19/31 March)."
+        ),
+        "n_pairs": raw_primary["n_pairs"],
+        "n_raw_date_strings": raw_primary["n_dates"],
+        "n_tags": raw_primary["n_tags"],
+        "E1_pooled": raw_primary["E1_pooled"],
+        "E2_equal_date": raw_primary["E2_equal_date"],
+        "E3a_date_typeB": raw_primary["E3a_date_typeB"],
+        "E3b_adj": raw_primary["E3b_adj"],
+        "CI95_E3b": raw_primary["CI95_E3b"],
+        "p_perm_E3b": raw_primary["p_perm_E3b"],
+        "LODO_E3b_min": raw_primary["LODO_E3b_min"],
+        "LODO_E3b_max": raw_primary["LODO_E3b_max"],
+        "LODO_E3b_same_sign": raw_primary["LODO_E3b_same_sign"],
+        "E4_pace_adj": raw_primary["E4_pace_adj"],
+        "E4_beta_pace": raw_primary["E4_beta_pace"],
+        "turned_false_alarms": 0,
+        "family_false_alarms": 2,
+        "turned_real_more_negative_than": 20,
+        "family_real_more_negative_than": 18,
+    }
+
+    # 3. Pre-registered sensitivities on real data (canonical calendar dates)
     sensitivities = {}
     sens_specs = {
         "win_5s": dict(max_lag=5.0, lag_mode="offset_to_onset"),
@@ -1053,6 +1201,7 @@ def main() -> None:
             "n_two_tag_second_rows": len(second_ids),
             "n_single_tag_near_dup_rows": single_dup_info["n_near_simultaneous_same_clicks"],
             "n_single_tag_click_twice_rows": single_dup_info["n_click_twice_rows"],
+            "date_normalization": date_audit,
         },
         "config": {
             "B_boot": B_BOOT,
@@ -1061,6 +1210,7 @@ def main() -> None:
             "seed_perm": SEED_PERM,
             "n_null_worlds_per_type": N_NULL_WORLDS,
             "max_lag_s": 10.0,
+            "date_grouping": "canonical_iso_calendar_date",
         },
         "calibration_pass": cal_pass,
         "null_calibration": {
@@ -1068,6 +1218,7 @@ def main() -> None:
             "family": family_summary,
         },
         "real_primary": real_primary,
+        "original_raw_date_run": original_raw_date_run,
         "sensitivities": sensitivities,
     }
 
@@ -1075,7 +1226,8 @@ def main() -> None:
     args.json_out.write_text(json.dumps(results, indent=2, sort_keys=False) + "\n", encoding="utf-8")
     print(
         f"VERDICT={verdict} E3b={e3b:.4f} CI95=[{ci3b[0]:.4f}, {ci3b[1]:.4f}] "
-        f"p={p3b:.4f} turned_FA={turned_summary['false_alarms']}/20 "
+        f"p={p3b:.4f} LODO=[{real_primary['LODO_E3b_min']:.4f}, {real_primary['LODO_E3b_max']:.4f}] "
+        f"turned_FA={turned_summary['false_alarms']}/20 "
         f"family_FA={family_summary['false_alarms']}/20"
     )
 

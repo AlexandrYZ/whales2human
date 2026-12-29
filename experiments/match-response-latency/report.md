@@ -1,64 +1,65 @@
-# Experiment Report: Response Latency Under Vocal Type Matching vs. Switching (`match-response-latency`)
+# Experiment Report: Gaps Between Annotated Roles Under Vocal Type Matching vs. Switching (`match-response-latency`)
 
 - **Verdict:** `NULL_OR_NO_ANSWER_ARTIFACT`
 - **Destination:** [`theories/failed/match-response-latency.md`](../../theories/failed/match-response-latency.md)
 - **Frozen pre-registered plan:** [`plan.md`](plan.md) (commit `6d44f4b2e0`)
-- **Framing:** Exploratory reanalysis of familiar Dominica DTAG exchanges ([S19A](../../SOURCES.md#s19a-retagged-deployment)); no discovery or progress-bar check changed.
+- **Framing:** Exploratory reanalysis of familiar Dominica DTAG exchanges ([S19A](../../SOURCES.md#s19a-retagged-deployment)); no discovery or progress-bar check changed. Pairs are **gaps between annotated roles** (`Focal` / `Non-focal` in S19A), as neither listener identity nor acoustic arrival at a receiving whale is verified.
 
 ---
 
-## 1. Input Verification and Deduplication
+## 1. Input Verification, Date Normalization, and Deduplication
 
 - **S19A (`dswp-2014-2016-retagged-maor-2025.csv`):** SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856` (`3,933` rows).
 - **S01 companion tables (for `tools/no_answer.py`):** `sperm-whale-dialogues.csv` (`1856c8bf915c...`), `DominicaCodas.csv` (`53dd44fbfb00...`).
-- **Two-tag deduplication (`tools/coda-pairs.csv`):** `454` second-tag duplicate rows excluded as listener codas (mapped via unique `codaNUM2018` so identical exclusions apply across real data and `tools/no_answer.py` null worlds).
+- **Canonical ISO calendar-date normalization:** Raw `Date` strings in S19A mix numeric and Hebrew month labels (`18` raw strings across all `23` tags; `17` raw strings inside the `837` qualifying pairs). Normalizing to canonical ISO `YYYY-MM-DD` collapses them to **`14` calendar dates** (merging `2015-03-02` (`02-03-2015` / `02-מרץ-2015`), `2015-03-19` (`19-03-2015` / `19-מרץ-2015`), `2015-03-31` (`31-03-2015` / `31-מרץ-2015`), `2016-05-12` (`12-05-2016` / `12-מאי-2016`)), reunifies split tag `sw061b`, and passes the 1-tag-to-1-calendar-date assertion (`every_tag_single_calendar_date = True`). The original `17`-raw-string run is retained alongside the corrected run below for transparency.
+- **Two-tag deduplication (`tools/coda-pairs.csv`):** `454` second-tag duplicate rows excluded as second-role codas (mapped via unique `codaNUM2018` so identical exclusions apply across real data and `tools/no_answer.py` null worlds).
 - **Single-tag duplicate audit:** `78` rows flagged for consecutive within-tag onset gap `< 0.05 s` with identical click count; `62` rows flagged for `click_twice` (`ICI = 0` or `< 15 ms`). Sensitivity `no_single_tag_dup` excludes all pairs touching either flag.
 
 ---
 
-## 2. Pre-Calibration on 20 `tools/no_answer.py` Null Worlds
+## 2. Pre-Calibration on 20 `tools/no_answer.py` Null Worlds (Canonical Calendar Dates)
 
-Before evaluating real-data conclusions, the exact primary pipeline (`B_boot = 1000`, `B_perm = 2000`) was run on `20` `--world turned` and `20` `--world family` null worlds.
+Before evaluating real-data conclusions, the exact calendar-date-normalized primary pipeline (`B_boot = 1000`, `B_perm = 2000`) was run on `20` `--world turned` and `20` `--world family` null worlds.
 
 | Null world | Worlds | False alarms (gate `<= 2/20`) | Match-faster FA | Switch-faster FA | Mean `E3b` | SD `E3b` | Range `E3b` | Real more negative than |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |
-| `turned` | 20 | **0/20** (PASS) | 0 | 0 | `-0.0181` | `0.0891` | `[-0.1226, +0.1319]` | `20/20` |
-| `family` | 20 | **2/20** (PASS) | 1 | 1 | `+0.0066` | `0.1404` | `[-0.2829, +0.3902]` | `18/20` |
+| `turned` | 20 | **0/20** (PASS) | 0 | 0 | `-0.0195` | `0.0900` | `[-0.1237, +0.1356]` | `20/20` |
+| `family` | 20 | **2/20** (PASS) | 1 | 1 | `-0.0032` | `0.1330` | `[-0.2823, +0.3403]` | `18/20` |
 
-False-alarm calibration passes (`0/20` in `turned`, `2/20` in `family`). However, real-data `E3b = -0.1816` is more negative than only `18/20` `family` worlds (below the pre-registered `>= 19/20` separation requirement).
-
----
-
-## 3. Primary Real-Data Results (`0 < lag <= 10 s`, offset-to-onset)
-
-Qualifying deduplicated non-overlapping focal/non-focal response pairs: **N = 837** across **17 dates** and **19 tags** (`435` matches, `402` switches, match rate `51.97%`).
-
-| Estimand | Description | Estimate (`ln lag`) | Latency ratio (`exp`) | 95% Date-Cluster Bootstrap CI | Permutation `p` (2-sided) |
-| --- | --- | ---: | ---: | --- | ---: |
-| `E1` | Pooled within-`(Date, Tag)` (`18` strata) | `-0.0380` | `0.963x` | `[-0.4272, +0.2590]` | `0.6717` |
-| `E2` | Equal-date within-`(Date, Tag)` (`15` dates) | `+0.0973` | `1.102x` | `[-0.2341, +0.4501]` | `0.5752` |
-| `E3a` | Within-`(Date, type_B)` (`24` cells) | `+0.0026` | `1.003x` | `[-0.3802, +0.4248]` | `0.9845` |
-| **`E3b` (Primary)** | **`(Date, type_A, type_B)` fixed-effects OLS** | **`-0.1816`** | **`0.834x`** | **`[-0.4161, +0.2107]`** | **`0.2609`** |
-| `E4` | `E3b` + causally prior listener pace (`N = 690`, `beta_pace = +0.1915`) | `-0.1850` | `0.831x` | `[-0.4447, +0.2912]` | — |
-
-- **Leave-One-Date-Out (LODO) on `E3b`:** range `[-0.2470, +0.0053]` (`same_sign = False` — sign reverses when a single influential date is omitted).
-- **Leave-One-Date-Out (LODO) on `E1`:** range `[-0.2211, +0.0516]`.
-- **Primary trigger met:** `False`.
+False-alarm calibration passes (`0/20` in `turned`, `2/20` in `family`). However, real-data `E3b = -0.1664` is more negative than only `18/20` `family` worlds (below the pre-registered `>= 19/20` separation requirement).
 
 ---
 
-## 4. Pre-Registered Sensitivity Analyses
+## 3. Primary Real-Data Results (`0 < gap <= 10 s`, offset-to-onset between annotated roles)
+
+Qualifying deduplicated non-overlapping gaps between annotated focal and non-focal roles: **N = 837** across **14 canonical calendar dates** and **19 tags** (`435` type matches, `402` type switches, match rate `51.97%`).
+
+| Estimand | Description | Canonical (`14` calendar dates) | Latency ratio (`exp`) | 95% Date-Cluster Bootstrap CI | Permutation `p` (2-sided) | Original raw-date run (`17` raw strings) |
+| --- | --- | ---: | ---: | --- | ---: | ---: |
+| `E1` | Pooled within-`(Date, Tag)` (`17` strata) | `-0.0960` | `0.908x` | `[-0.3083, +0.0810]` | `0.3133` | `-0.0380` |
+| `E2` | Equal-date within-`(Date, Tag)` (`12` dates) | `+0.0337` | `1.034x` | `[-0.2594, +0.3590]` | `0.8446` | `+0.0973` |
+| `E3a` | Within-`(Date, type_B)` (`21` cells) | `+0.0101` | `1.010x` | `[-0.3354, +0.3060]` | `0.9315` | `+0.0026` |
+| **`E3b` (Primary)** | **`(Date, type_A, type_B)` fixed-effects OLS** | **`-0.1664`** | **`0.847x`** | **`[-0.4023, +0.1972]`** | **`0.3013`** | `-0.1816` (CI `[-0.4161, +0.2107]`, `p = 0.2609`) |
+| `E4` | `E3b` + causally prior second-role pace (`N = 690`, `beta_pace = +0.1714`) | `-0.1675` | `0.846x` | `[-0.4804, +0.2398]` | — | `-0.1850` (`beta_pace = +0.1915`) |
+
+- **Leave-One-Date-Out (LODO) on `E3b`:** canonical `14`-date range `[-0.2339, +0.0180]` (`same_sign = False` — sign reverses when a single influential calendar date is omitted); original `17`-raw-string range `[-0.2470, +0.0053]` (`same_sign = False`).
+- **Leave-One-Date-Out (LODO) on `E1`:** range `[-0.1185, -0.0496]`.
+- **Primary trigger met:** `False` (unchanged across both canonical calendar-date and original raw-date runs).
+
+---
+
+## 4. Pre-Registered Sensitivity Analyses (Canonical Calendar Dates)
 
 | Sensitivity | N | `E1` | `E3a` | `E3b` | `E3b` 95% CI | `E3b` perm `p` | `E4` |
 | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |
-| `win_5s` | 785 | `+0.0026` | `-0.0031` | `-0.2504` | `[-0.4702, +0.1741]` | `0.1504` | `-0.2003` |
-| `win_20s` | 845 | `-0.0651` | `-0.0015` | `-0.1975` | `[-0.4311, +0.1889]` | `0.2259` | `-0.2058` |
-| `onset_lag_nonoverlap` | 831 | `-0.0046` | `-0.0230` | `-0.1220` | `[-0.2462, +0.0976]` | `0.1339` | `-0.1014` |
-| `onset_lag_all` | 1463 | `+0.1108` | `+0.0514` | `+0.2148` | `[+0.0811, +0.4432]` | `0.1219` | `+0.3340` |
-| `dt_type` | 837 | `-0.0549` | `-0.0723` | `-0.2006` | `[-0.4704, +0.2124]` | `0.1919` | `-0.2617` |
-| `all_diff_whale` | 1213 | `-0.0086` | `+0.0314` | `-0.0166` | `[-0.2467, +0.2825]` | `0.8851` | `-0.0946` |
-| `pre_dedup` | 838 | `-0.0329` | `+0.0066` | `-0.1782` | `[-0.4165, +0.2124]` | `0.2604` | `-0.1808` |
-| `no_single_tag_dup` | 782 | `-0.0290` | `-0.0271` | `-0.2260` | `[-0.4895, +0.2008]` | `0.2089` | `-0.2470` |
+| `win_5s` | 785 | `-0.0410` | `+0.0062` | `-0.2331` | `[-0.4769, +0.1245]` | `0.1639` | `-0.1832` |
+| `win_20s` | 845 | `-0.1144` | `+0.0048` | `-0.1837` | `[-0.4091, +0.1559]` | `0.2584` | `-0.1897` |
+| `onset_lag_nonoverlap` | 831 | `-0.0356` | `-0.0209` | `-0.1119` | `[-0.2322, +0.1474]` | `0.1839` | `-0.0910` |
+| `onset_lag_all` | 1463 | `+0.0958` | `+0.0749` | `+0.2150` | `[+0.0876, +0.4680]` | `0.1224` | `+0.3389` |
+| `dt_type` | 837 | `-0.1110` | `-0.0607` | `-0.1918` | `[-0.5372, +0.1645]` | `0.1979` | `-0.2563` |
+| `all_diff_whale` | 1213 | `-0.0518` | `+0.0211` | `-0.0147` | `[-0.2530, +0.2864]` | `0.9000` | `-0.0861` |
+| `pre_dedup` | 838 | `-0.0914` | `+0.0146` | `-0.1631` | `[-0.4015, +0.1995]` | `0.3053` | `-0.1635` |
+| `no_single_tag_dup` | 782 | `-0.0918` | `-0.0156` | `-0.2047` | `[-0.4772, +0.1901]` | `0.2349` | `-0.2196` |
 
 ---
 
