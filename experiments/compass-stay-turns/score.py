@@ -1,5 +1,7 @@
 """Compare the four S06 calibrations on a common set of turn windows."""
 import argparse
+import csv
+from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 import subprocess
@@ -23,20 +25,33 @@ def pinned_input(folder, tag):
     return path
 
 
-def check_reader_pins():
-    for relative in ("tools/s06.py", "experiments/nose-axis/stays.csv"):
-        checked_in = subprocess.check_output(
-            ["git", "show", f"{BASE}:{relative}"], cwd=ROOT
-        )
-        if (ROOT / relative).read_bytes().replace(b"\r\n", b"\n") != checked_in:
-            raise ValueError(f"Reader pin mismatch for {relative}")
+def pinned_blob(relative):
+    return subprocess.check_output(["git", "show", f"{BASE}:{relative}"], cwd=ROOT)
+
+
+@lru_cache
+def stay_rows():
+    return tuple(csv.DictReader(pinned_blob("experiments/nose-axis/stays.csv").decode().splitlines()))
+
+
+def fixed_stays(tag):
+    return [(float(row["from_s"]), float(row["to_s"]),
+             np.array([[float(row[f"{axis}_{dim}"]) for dim in "xyz"]
+                       for axis in ("forward", "right", "up")]))
+            for row in stay_rows() if row["tag"] == tag
+            and (row["drifts"] == "1" or float(row["off"]) >= 20)]
 
 
 def summaries(folder):
-    check_reader_pins()
+    reader = ROOT / "tools/s06.py"
+    if reader.read_bytes().replace(b"\r\n", b"\n") != pinned_blob("tools/s06.py"):
+        raise ValueError("Reader pin mismatch")
+    sys.dont_write_bytecode = True
     sys.path.insert(0, str(ROOT / "tools"))
     import s06
 
+    # Read frames from the pinned Git object, including in sparse checkouts.
+    s06.stays = fixed_stays
     for tag in FILES:
         raw = s06.loadmat(pinned_input(folder, tag), repair=("faults", "end"),
                           variable_names=FIELDS)
@@ -90,7 +105,7 @@ def main():
         print("  raw fixed compass-acc both-acc compass-mag both-mag")
         print("  median_degrees=" + ",".join(f"{value:.6f}" for value in medians))
         print("  over_10=" + ",".join(map(str, large)))
-        print(f"  (removed, added) raw→acc, acc→both, raw→mag, mag→both: {switches}")
+        print(f"  (removed, added) rawв†’acc, accв†’both, rawв†’mag, magв†’both: {switches}")
 
 
 if __name__ == "__main__":

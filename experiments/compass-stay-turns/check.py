@@ -2,10 +2,12 @@
 import argparse
 import importlib.util
 from pathlib import Path
+import sys
 
 import numpy as np
 from scipy.io import loadmat
 
+sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("turn_score", Path(__file__).with_name("score.py"))
 published = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(published)
@@ -60,9 +62,8 @@ def recount(folder, tag):
     a, m, aw, mw = (raw[key][:limit].astype(float) for key in ("A", "M", "Aw", "Mw"))
     fixed_a = np.full_like(a, np.nan)
     fixed_m = np.full_like(m, np.nan)
-    stays = published.ROOT / "experiments/nose-axis/stays.csv"
-    with stays.open(newline="") as source:
-        rows = [r for r in csv.DictReader(source) if r["tag"] == tag and r["drifts"] == "1"]
+    source = published.pinned_blob("experiments/nose-axis/stays.csv").decode().splitlines()
+    rows = [r for r in csv.DictReader(source) if r["tag"] == tag and r["drifts"] == "1"]
     for bounds, row in zip(STAYS[tag], rows, strict=True):
         lo, hi = bounds
         assert bounds == (int(row["from_s"]), int(row["to_s"]))
