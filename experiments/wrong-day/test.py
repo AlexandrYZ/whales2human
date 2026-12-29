@@ -25,8 +25,41 @@ def train(seed, shift, amplitude, frequency):
     return x/128
 
 
+def boundaries(links):
+    """Compare the indexed search with #4624 near competing marks and bounds."""
+    rng = np.random.default_rng(4624)
+    witness, target = "B001384", "B009705"
+    assert match.eligible(target, witness)
+    accepted = 0
+    for i in range(600):
+        step = [5600, 10000, 19200][i % 3]
+        a = int(rng.choice([128000, 240000, 2751999]))
+        lag = int(rng.choice([-32001, -32000, 0, 31999, 32000, 32001]))
+        if not 128000 <= a-lag < 2752000:
+            lag = 0
+        seq = a-lag+step*np.arange(-1, 4)
+        xyz = seq[[0, 3, 4]][None, :]-seq[1]
+        bank = [witness], [tuple(seq)], xyz, match.cKDTree(xyz), {witness: 1}
+        x = seq[[0, 1, 3, 4]]+lag
+        x[[0, 2, 3]] += rng.choice([-97, -96, -1, 0, 1, 96, 97], size=3)
+        extra = [rng.choice(x)+rng.choice([-2400, -128, 128, 2400]) for _ in range(i % 4)]
+        t = np.unique(np.array([*x, *extra], dtype=int))
+        u = np.tile([1., 0., 0.], (len(t), 1))
+        data = links.Marks(t, u, u)
+        rows = []
+        for source, f, l, h in links.candidates(seq, data, 0):
+            m = links.classify(data, l, h)
+            rows.append((source, f, -1 if len(m)>1 else int(m[0]) if len(m) else 0))
+        indexed = match.candidates(target, t, u, bank)[0].get(witness, [])
+        assert sorted(indexed) == sorted(rows), (i, indexed, rows)
+        accepted += bool(rows)
+    assert 0 < accepted < 600
+    print("600 constructed searches agree with #4624,", accepted, "with candidates.")
+
+
 def test(out):
     _, links = prepare.parents(prepare.stage(out))
+    boundaries(links)
     from probe import Probe
     w, t = "N01A", "N02B"
     assert match.eligible(t, w) and not match.eligible(t, "N01B")
