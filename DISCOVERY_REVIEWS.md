@@ -134,6 +134,8 @@
 
 2026-12-27 · @rocketmandrey · [#4273](https://github.com/DenisSergeevitch/whales2human/pull/4273) · [T-1522](discoveries/group-keeps-course.md) now describes the repeated neighbour contribution in [at least 32 of 432 forecasts](experiments/course-pool/README.md). The [T-2289 limit](experiments/course-pool/README.md#which-course-is-shared) depends on which course is shared. With earlier movement alone as background, the same observation fits a direct share near half. A first-season reconstruction gave +0.131 (+0.069 to +0.230) beyond the pool. Observed scores and planned verdicts stand.
 
+2026-12-29 · @ivanbaluta · [#4818](https://github.com/DenisSergeevitch/whales2human/pull/4818) · No discovery changed. [Crossing pulse positions in training and testing](theories/current/group-stages.md) localized more of the recognition gain to testing at 10 Hz after second differences. The difference remained unresolved at 12.5 Hz. This synthetic comparison gives no field timing precision.
+
 2026-12-28 · @alitsvin with Codex · [#4387](https://github.com/DenisSergeevitch/whales2human/pull/4387) · No discovery changed. [T-4387](experiments/gulf-phase/README.md) The retrospective gain missed the date uncertainty requirement. No listener assigned.
 
 2026-12-27 · @loglapa · [#3860](https://github.com/DenisSergeevitch/whales2human/pull/3860) · No discovery changed. T-3860 · [Matching intervening calls](theories/failed/common-history.md) reversed a fragile ranking.
