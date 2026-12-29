@@ -41,12 +41,17 @@ python3 -IB experiments/rhythm-read/alias.py
    Leaving out any one mode keeps each point estimate above 5%.
 4. [Structural example](alias.py) below. This was developed after scoring.
 
-Each experiment has its own nine simultaneous one-sided bounds, with
+5. [Delay test](steer.md), [plan](steer-plan.md), [replay](steer.py),
+   [counts](steer.txt) and [second implementation](steer_check.py).
+   These 20,000 additional backgrounds have a separate set of 13 bounds.
+   Both planned gains missed their targets.
+
+Each of the first three experiments has its own nine simultaneous one-sided bounds, with
 coverage of at least 95% under the independent-background model,
 conditional on calibration. We make no joint 95% claim across experiments.
 Modes 0–3 are ordinary, weak, impulsive and echo. Omission rows recompute
 on 3,000 backgrounds at the original thresholds. All 20,000 distinct
-generated backgrounds across the five new panels were used. No row or
+generated backgrounds across those first five panels were used. No row or
 pulse represents an encounter. Counts of one-order readings measure
 discordance. A difference in preference for a particular direction is a
 separate question.

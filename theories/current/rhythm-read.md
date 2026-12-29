@@ -81,7 +81,7 @@ slots. We have no estimate of how many simulated misses it explains.
 
 ## What if we keep only the raw reader?
 
-[Last plan](https://github.com/eugeneasib/whales2human/blob/b639a1c2e12f4f7c4cff844661699adffb78d7c0/experiments/rhythm-read/bypass-plan.md)
+[Bypass plan](https://github.com/eugeneasib/whales2human/blob/b639a1c2e12f4f7c4cff844661699adffb78d7c0/experiments/rhythm-read/bypass-plan.md)
 · [Counts](../../experiments/rhythm-read/bypass.txt)
 
 On 4,000 further backgrounds with the same displacement grid, removing
@@ -89,6 +89,16 @@ only the early gate increased correctly read pairs from 2,253 to 2,891
 for W2 and from 2,044 to 2,858 for P5. It added **340 and 369** cases
 with just one available label. Both increases exceed the five-point
 allowance even before uncertainty. The replacement failed.
+
+## Estimating the channel delay from the two ends
+
+In a [new test](../../experiments/rhythm-read/steer.md) the two ends
+picked one of five channel alignments. Among 8,000 weak or impulsive
+backgrounds this raised correct pairs from 3,129 to 3,298 for W2 and
+from 2,823 to 3,001 for P5. Neither lower bound reached the required
+gain of two percentage points. The screen still agreed on both orders
+of every pair. The reader gave just one label on 353 and 259 of all
+16,000 backgrounds. The alignment test failed.
 
 ## What would settle the next question?
 
