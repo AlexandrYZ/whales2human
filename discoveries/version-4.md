@@ -57,7 +57,7 @@ Every place and range is in the [details](../experiments/mended-finder/details.m
 
 ## Three mends
 
-We looked for the causes in the sound of the test itself. So everything from here on is practice: it shows what the mends do to known faults and proves nothing. The plan of this second reading was [public](https://github.com/Tenischev/whales2human/blob/fd9cacbcaac220316fc2c4f9eade4cc22a871d3e/experiments/mended-finder/plan.md) before it began.
+We looked for the causes in the sound of the test itself. So everything from here on is practice: it shows what the mends do to known faults and proves nothing. The plan of this second reading was [public](https://github.com/Tenischev/whales2human/blob/fd9cacbcaac220316fc2c4f9eade4cc22a871d3e/experiments/mended-finder/plan.md) at 23:15 UTC, four minutes after the reading had begun and before anything was counted.
 
 1. **A whale is no machine because its echo is strong.** The finder checks itself: it shakes all sounds by up to 20 ms, which should destroy every true echo, and gives nothing if many lines are left. At Savannah on 7 June 2019 the echo was so strong that the shaking only smeared it. The finder then dropped all nine minutes of the whale. Now it shakes by up to 40 ms.
 2. **A machine keeps a clock.** Off Hatteras and Virginia Canyons an [echosounder](https://github.com/DenisSergeevitch/whales2human/pull/4601) (T-4601) beats at 550 ms, and both versions took it for whales. Now a line goes if its pairs of sounds stand on one steady period.
