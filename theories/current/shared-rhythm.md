@@ -426,6 +426,8 @@ A [missing-click audit](w03-missed-and-double-mark.md) also allows one entire cl
 
 The [side-by-side test](side-by-side.md) followed up to 16 foraging whales at once by direction off Hawaii. Their search clicks show no clear response to each other. Others follow less than about 5% of a change of pace, and one click moves another's by less than about 4 ms, if every whale heard pushes at once and the sound takes almost no extra travel time ([correction](side-by-side.md#for-which-pushes-does-the-4-ms-limit-hold)). The question about codas remains open.
 
+On six reused Norwegian encounters, the [pace centering audit](../../experiments/recheck-norway-pace-centering/README.md) found that later labels changed all 2,772 earlier predictions under full-encounter centering. With a training-only intercept, none changed. A new forecast needs tracks and eligibility fixed when each prediction is issued.
+
 A [forecast from earlier marks](past-phase.md) asked whether that beat persisted into the next half minute. Restarting tracking per file raised forecast error on all three dates. Cutting previously tracked sequences gave a small overall gain. Both approaches had too few minutes to decide.
 
 [The Atlantic forecast](frozen-directions.md) learned from a full minute and froze the directions before predicting. Adding phase helped in 7 of 25 weeks. Even with only a 2.2 ms beat in the target the mean saving was 0.66 ms², below the required 1. [Moving click times](../../experiments/frozen-directions/moved.md) gave too few decisions on displaced trains. Simulated missing marks reduced recovery even on regular artificial trains.
