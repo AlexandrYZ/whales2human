@@ -1241,6 +1241,8 @@ Reviewed 2026-12-26 in [#3238](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-28 · @Serouce · [#4490](https://github.com/DenisSergeevitch/whales2human/pull/4490) · No discovery changed. [T-4490](theories/current/past-noise.md) tests noise estimation on edited ADEON sound. It does not revise the six-mark result or establish any listener response.
 
+2026-12-29 · @SeiOkami with Codex · [#4842](https://github.com/DenisSergeevitch/whales2human/pull/4842) · No discovery changed. [Held-half calibration](theories/failed/dual-viewpoint-path-offset.md) on 61 reused T-3412 tracks did not improve over zero offset or a calibration fitted on other weeks.
+
 2026-12-29 · @SeiOkami with Codex · [#4835](https://github.com/DenisSergeevitch/whales2human/pull/4835) · No discovery changed. The [reciprocal selection audit](experiments/ble-echo-far-reciprocal-selection/README.md) found opposite far-range disagreement on 2/7 shared dates and leaves T-3512's absolute far-range question open.
 
 2026-12-29 · @SeiOkami with Codex · [#4695](https://github.com/DenisSergeevitch/whales2human/pull/4695) · No discovery changed. [T-2986](experiments/lander-faint-span/README.md) shows a shorter reported span for unchanged trains in reused detector calibration. The summary cannot identify which edge moved or whether a whale stopped clicking.
