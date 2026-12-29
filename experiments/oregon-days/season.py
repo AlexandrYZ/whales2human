@@ -7,6 +7,7 @@ python3 season.py run RAW OUT [K N]             one small table for each recordi
 python3 season.py draw RAW OUT BLIND            pictures of all recordings with a whale and of 48 without, for two reviewers. The number stands in each picture
 python3 season.py controls OUT A.csv B.csv      how many of the 48 each reviewer calls sperm whale, nothing else. season.py answers OUT A.csv B.csv writes season-judged.csv, if it is eight at most
 python3 season.py count                         the rule, once
+python3 season.py ranges                        the days drawn again, added after the count
 python3 season.py beside PRESENCE.csv YEAR2016.csv BUOY OUT TRIED    what is told beside it. The two tables of ../oregon-seasons/monterey.py, the five files of WIND, OUT of run, and tried.txt in OUT of lay
 RAW, RAW2024 and OUT lie outside the repository, as in ../oregon-seasons
 """
@@ -257,6 +258,23 @@ def power(times=4000):
     print(pd.DataFrame(table, columns=["if in truth", "part 1", "part 2", "part 3", "all three"]).round(1).to_string(index=False))
 
 
+def ranges():
+    """Added after the count: the days of each season drawn again in blocks of seven, as in ../oregon-seasons/after.py, for the three new years and for the three that gave the idea"""
+    w = {b[: len("2015 to 2016")]: v for b, v in pilot.ears().items()}
+    q, r, got = judged_days(), np.random.default_rng(533), {}
+    new = {y: [q[q.season == f"{y}, {s}"] for s in (DOWN, UP)] for y in YEARS}
+    d = known()
+    old = {y: [d[(d.run == y) & d.month.isin(m)] for m in (LOW, HIGH)] for y in (2016, 2021, 2022)}
+    for name, years, ears in (("new", new, dict.fromkeys(new, 1)), ("new, with the ears of September to February", new, w), ("known", old, dict.fromkeys(old, 1))):
+        for column, what in (("heard", "as the station hears it"), ("seen", "what both reviewers confirm")):
+            v = np.array([ears[y] * after.redrawn(r, up[column].to_numpy()) - after.redrawn(r, down[column].to_numpy()) for y, (down, up) in years.items()])
+            got[name, what] = v.mean(0)
+            print(f"{name}, {what}: mean {np.quantile(v.mean(0), 0.025):.1f} to {np.quantile(v.mean(0), 0.975):.1f} in 95% of the draws, above 0 in {np.mean(v.mean(0) > 0):.1%}")
+    for what in ("as the station hears it", "what both reviewers confirm"):
+        less = got["known", what] - got["new", what]
+        print(f"known less new, {what}: {np.quantile(less, 0.025):.1f} to {np.quantile(less, 0.975):.1f} in 95% of the draws")
+
+
 def draw(raw, out, blind):
     """All recordings with a whale, 24 without a train and 24 that the rule rejects although they knock or have many clicks: four of each season, and if one has fewer, the rest from all of them"""
     q = heard()[1]
@@ -350,5 +368,5 @@ if __name__ == "__main__":
         "pilot": lambda out: pilot.tell(out, "season-pilot-plants.csv"),
         "run": lambda raw, out, k=0, n=1: read.run(raw, out, str(k), str(n), "season.csv"),
     }
-    todo |= {"table": lambda out: measure.table(HERE / "season.csv", out), "draw": draw, "controls": controls, "answers": answers, "count": count, "beside": beside}
+    todo |= {"table": lambda out: measure.table(HERE / "season.csv", out), "draw": draw, "controls": controls, "answers": answers, "count": count, "beside": beside, "ranges": ranges}
     todo[sys.argv[1]](*[pathlib.Path(a) for a in sys.argv[2:7]], *sys.argv[7:])
