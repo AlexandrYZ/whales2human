@@ -1,0 +1,67 @@
+# When two detectors miss the same train, what does a third detector cost?
+
+[T-4992](https://github.com/DenisSergeevitch/whales2human/pull/4992) · 29 December 2026 · @eugeneasib with OpenAI Codex
+
+[Plan before the threshold-mixture audit](https://github.com/eugeneasib/whales2human/blob/775a32bf978d8ee7f2e94f03f792cc9fe9c9f21a/experiments/joint-rescue/plan.md) · [Code and methods](../../experiments/joint-rescue/README.md) · [Sources](../../SOURCES.md#s4992m) · [Ways to help](#ways-to-help)
+
+## Abstract
+
+A third screen recovered **744 of 3,077 joint misses** across 10,000 synthetic targets and added seven alarms on 10,000 paired backgrounds. But the full rule now fired on **6,622 of the 10,000 backgrounds**. Only 63 recovered targets were weak. We therefore tried the third screen alone. Even allowing it to randomize its threshold, it could recover at most 11.815% and 6.283% of weak targets at an expected 1% background alarm rate in two further simulations. These are sharp limits for the scores in this experiment. They do not measure performance on whales.
+
+## Why count windows where everyone said no?
+
+A second observer may face the same echo or weak signal as the first. [T-4446](shared-review.md) showed how an earlier miss selects hard cases. [T-4464](hidden-audits.md) and [#4976](https://github.com/DenisSergeevitch/whales2human/pull/4976) explain what stays uncertain when only disagreements are verified. We ask whether another look can rescue those joint misses at low total cost. The strongest competing explanation is that the rule appears cheap because it leaves an expensive baseline untouched.
+
+For each artificial scene we generate a target and a paired background with the same nuisance conditions. A target corresponds to a simulated five-pulse emission in a direction chosen before generation. A sensor mask can erase a pulse. A background lacks that target and can contain another train. The decision is due at the end of 256 ms. Every primary window gets an answer. The simulation supplies ground truth, including all agreements.
+
+S uses a fixed spatial alignment. X also looks for rhythm and a second train. The baseline raises an alert if either score is at least 0.5. M examines local phase and energy around peaks, with access to the nominal direction and training on similar mixtures. We kept each baseline alert and added one after two negatives if M scored at least 0.93. All scores are model outputs without field calibration.
+
+## Gains and costs on the same backgrounds
+
+N has near-regular intervals. V varies timing, spectrum and calibration more strongly. Each has 5,000 targets, half weak, and 5,000 backgrounds. We count each paired scene once per truth class.
+
+- **N.** Misses fell from 2,117 to 1,530. Of 587 recovered targets, 51 were weak. False alarms rose from 2,640 to 2,644 (52.88% of backgrounds).
+- **V.** Misses fell from 960 to 803. Of 157 recovered targets, 12 were weak. False alarms rose from 3,975 to 3,978 (79.56% of backgrounds).
+
+The lower bounds on gains were 10.41 and 2.45 percentage points. For weak targets alone they were 1.40 and 0.204 points. The upper bounds on **added** false alarms were 0.357 and 0.323 points. All three incremental checks passed in both panels under the [stratified binomial calculation](../../experiments/joint-rescue/plan.md). The design cannot reduce existing false alarms.
+
+For scale, if only one window in 100 had a target and these conditional rates held, the share of all alerts that were correct would be 1.31% and 1.05%. Actual prevalence and conditional rates at sea are unknown. Rotating the competitor on fresh indices also changed the gain. At the original, 90° and 45° settings, M recovered 111, 67 and 63 of 1,000 targets in N and 43, 20 and 27 in V. Each setting added one or two alarms per 1,000 backgrounds.
+
+## Can a different cutoff fix it?
+
+On a separate mixed trial M alone at 0.93 raised 13 and 11 false alarms per 4,000 backgrounds. It detected 1,529 and 1,009 of 4,000 targets, including only 154 and 69 of 2,000 weak targets. It missed our illustrative aim of finding half the weak targets while alerting on at most 1% of backgrounds.
+
+We gave the detector the advantage of choosing its best threshold **after** seeing these results, separately for each panel. Of 7,954 and 7,935 distinct decisions by score cutoff, including no alerts, the best within 40 false alarms found 226 and 119 weak targets. Reaching 1,000 required at least 746 and 1,055 false alarms.
+
+**Could a lottery between thresholds do better?** Let F count false alarms and H count weak hits. We checked the following lines against every attainable point, keeping equal scores together. A line above every point also bounds any average of those points.
+
+- **N.** H ≤ 144.3 + 2.3 F. Mix (19, 188) and (59, 280), choosing the second with probability 21/40. At 40 expected false alarms the maximum is 236.3 expected hits.
+- **V.** H ≤ 217/3 + 4 F/3. Mix (29, 111) and (77, 175), choosing the second with probability 11/48. At 40 expected false alarms the maximum is 377/3 expected hits.
+
+These mixtures attain the bounds. Their budget holds in expectation. They may exceed it on an individual draw. The [certificate and replay](../../experiments/joint-rescue/mixture.py) apply to thresholds chosen independently of the current window. A new score or a policy using additional evidence can escape this limit.
+
+## What else failed?
+
+**Changing the second detector.** Replacing X with the directional detector R reduced joint misses from 2,154 to 780 in N and 2,235 to 963 in V per 11,250 targets across nine conditions. But in the combined V stress condition misses rose from 244 to 456 per 1,250. A global 80% response quota let R answer just 479 and 717 of 2,500 mixed windows. Against an aligned, retrained X, the upper bound on growth in echo false alarms in N reached 2.98 points, above the one-point limit. [Six comparisons](../../experiments/joint-rescue/stats/guard.txt) show how the baseline matters.
+
+**Holding the alert count fixed.** Keeping all S alerts and reallocating the others by R reduced overall misses, yet weak misses rose from 736 to 738 and 297 to 332 per 1,500. With M on other indices, overall misses fell from 1,215 to 862 and 578 to 302 per 3,000 targets. Weak misses fell from 736 to 727 and 326 to 249 per 1,500. The lower gain bound for weak N was −1.40 points. The four-part test failed. Compare [T-3645](../failed/weaker-arrivals.md) on selection at matched counts.
+
+**Seeing only the ending.** In two published [W02](../../discoveries/dive.md) tables at least 25/45 and 9/18 selected openings span 500 ms or more. They cannot fit into 256 ms. These are duration bounds for those selections, never measured detector misses. We built a separate challenge in which both members of each pair have identical final windows and one earlier pulse changes direction. Any deterministic last-window method with the same auxiliary input must miss one label per pair. With 2.048 s of history, H made 580 and 743 errors per 4,000 windows instead of 2,000. It still missed 275 and 333 of 500 mixed-condition targets. This task changes the time available to the classifier.
+
+## Interpretation and limits
+
+A nominal direction, matched training conditions, an erased pulse at a shared location, nearly opposed rivals and a balanced test can all favor a particular implementation. N and V share one simulator. Original results are exploratory. Only the randomized-threshold analysis was specified here before computing it, on reused scores. No animal identity, biological replication, listener response or progress check follows.
+
+The [statistical appendix](../../experiments/joint-rescue/stats/README.md) gives identical aggregate tables with opposite decisions after regrouping and a 21-group counterexample to nominal coverage. Intervals for artificial draws cannot substitute for field uncertainty.
+
+## Ways to help
+
+Choose one task and report a reproducible result, including failures. [Field protocol and return format](../../experiments/joint-rescue/field.md).
+
+- **P3.1 — Independent reference.** Identify an author-released aggregate that covers double negatives and verifies source direction independently. A documented gap is useful.
+- **P3.2 — Longer trains.** Check the identical-ending example and test a continuous stream. Count boundary losses, duplicate triggers and delay.
+- **P3.3 — Weak targets.** Try a different score with fresh synthetic seeds. Report weak hits at a fixed background budget and compare with M.
+- **P3.4 — False alarms.** Audit full-system burden after adding a detector. State the denominator, abstentions and prevalence assumptions.
+- **P3.5 — Independent reproduction.** Verify the two supporting lines or the group-resampling counterexample using a separate implementation.
+
+The decisive next field test requires independent adjudication of all selected windows and replication at another site or season with the rule fixed. Please use only public aggregates explicitly released by their authors, or simulations. Keep individual observations and reserved material out of this discussion.

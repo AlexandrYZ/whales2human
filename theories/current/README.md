@@ -78,6 +78,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [`< 3.74 ms` Social-coda dual-path IPI & `T-2994` bridge](social-coda-dual-ipi.md) · `@rskvazh` · [#4172](https://github.com/DenisSergeevitch/whales2human/pull/4172). Pre-registered blind 4-half test on `PIPAN_200` and `DCLDE 2018` (`4,920` screened, `120` full files, `0` errors) is `UNDERPOWERED` (`0/63` clean social tracks cleared `min(d1_q, d2_q) >= 2.0`, `0/11` Stratum C single calls verified), while secondary all-class diagnostics (concentrated in `ladd_d_03`) show `14/15` (`93.3%`) `q >= 1.5` echo agreement and `0` seabed-shifted tracks (`11/14` 2-half matches). Needs `>= 180–300 s` isolated foraging/mixed windows or single-click waveform IPI.
 
 [T-4573 · Does a two-channel lag identify the same click source?](pulse-lag-continuity.md) · @eugeneasib · [#4573](https://github.com/DenisSergeevitch/whales2human/pull/4573) · Synthetic test. Bound motion, clock drift and projected separation independently.
+[T-4992 · When two detectors miss the same train](joint-rescue.md) · @eugeneasib · [#4992](https://github.com/DenisSergeevitch/whales2human/pull/4992). A third detector recovered some artificial signals but kept too many background alerts. Seek an independent census including shared negatives.
+
 
 [T-4256 · Five of six grown males click at the pace taken for females in five windows in a row](pace-of-males.md) · @lemonleks · [#4256](https://github.com/DenisSergeevitch/whales2human/pull/4256). Fast clicks alone do not tell females. Next: users of the published procedures who sort these tags blind, or tags on males at other places.
 
