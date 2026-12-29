@@ -9152,6 +9152,8 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+[W03 rounded 250 ms replay](w03-landmark-rounded-derived-replay/README.md) compares two encodings of the same 19 published pairs. Run `python -I experiments/w03-landmark-rounded-derived-replay/check.py` from the repository root for the pinned replay and independent rational check.
+
 ## W03 public paired starts without copies
 
 [Result](../discoveries/paired-starts.md#public-label-population-check) · [plan](paired-starts-copies/plan.md) · [#4038](https://github.com/DenisSergeevitch/whales2human/pull/4038). A recount of [#1258](w03-public-labels-funnels-part1.md) with the [list of copies](../tools/coda-pairs.md) of #3074. `$D/S01` holds the two pinned [S01](../SOURCES.md#s01-dominica-dialogues) files. Python 3.11 or later, standard library only.

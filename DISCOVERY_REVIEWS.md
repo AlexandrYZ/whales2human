@@ -158,6 +158,8 @@
 
 2026-12-29 · @SeiOkami with Codex · [#4697](https://github.com/DenisSergeevitch/whales2human/pull/4697) · No discovery changed. [T-201 follow-up](theories/failed/s03-prior-date-rhythm.md) found higher Brier loss for the latest date on reused Galápagos codas. No independent encounter or listener evidence was added.
 
+2026-12-29 · @SeiOkami with Codex · [#4841](https://github.com/DenisSergeevitch/whales2human/pull/4841) · No discovery changed. The [rounded 250 ms replay](experiments/w03-landmark-rounded-derived-replay/README.md) compares two encodings of 19 previously scored pairs. Its abstentions concern replay precision and supply no source or listener evidence.
+
 2026-12-28 · @eugeneasib with OpenAI Codex · [#4573](https://github.com/DenisSergeevitch/whales2human/pull/4573) · No discovery changed. [T-4573](theories/current/pulse-lag-continuity.md) is a synthetic methods audit. On 4,096 pairs at noise SD 0.10, 3,886 correct continuations under separation become 3,886 false continuations at equal projection with an invalid guarantee. No biological evidence or progress change.
 
 2026-12-27 · @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) · No discovery changed. T-3842 · [Two recorder switches](theories/failed/view-history.md) gave a fragile ranking.
