@@ -37,6 +37,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4179 · Tempo elasticity of opening vs. closing gaps in Dominica 1+1+3 codas (S01)](s01-113-opening-vs-closing-elasticity.md) · @kviz781 · [#4179](https://github.com/DenisSergeevitch/whales2human/pull/4179). Exploratory fixed-type pattern on reused `S01` (`P1 = 0.3328`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test opening-vs-closing elasticity within single known callers (`IDN`) on independent Caribbean encounters.
+
 [T-4161 · Permutation-referenced lag-1 opening interval (ICI1) persistence across four ocean catalogues](cross-ocean-seq-ici1-lag1-perm.md) · @kviz781 · [#4161](https://github.com/DenisSergeevitch/whales2human/pull/4161). Exploratory cross-ocean lag-1 persistence (`S02` `0.3416`, `S782M` `0.5250`, `S01` `0.5768`, `S03` `0.2181`, all `p < 0.01`). Next: Test lag-1 opening-interval persistence within fixed coda types and across distinct callers on new deployments.
 
 [T-4141 · Within-whale post-buzz pause duration vs. next RC opening interval in S299R](s299r-buzz-pause-vs-next-rc-ici-first.md) · @kviz781 · [#4141](https://github.com/DenisSergeevitch/whales2human/pull/4141). Exploratory descriptive pattern on reused `S299R` (`P1 = 0.3262`, `p = 0.0038`, `G1`–`G4` all `tag-level p < 0.01 (date-grouped p = 0.0156)`). Next: Test post-buzz recovery pause vs. resumption pace on independent DTAG deployments with prey-capture acceleration markers.
@@ -127,6 +129,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4483 · What produces a close start?](min-clock.md) · @alitsvin · [#4483](https://github.com/DenisSergeevitch/whales2human/pull/4483) · Seek independent cue times.
 
+[T-4284 · An echo program that checks itself](echo-toolbox.md) Tool. `check` and `mark` do the controls that T-3791 left to the user. The command for ships has no verdict. Test `mark` on a second day with tracked whales.
+
 [T-3791 · What one recorder can say about a whale from its echoes](echo-forensics.md) Exploratory tool. An echo alone gives neither depth nor distance, and on a tag it gives the depth only if the tagged whale calls. Repeat the depth rule on another tagged whale.
 [T-3895 · One clock per tag in a shifted comparison](clock-couplings.md) Eight dates, 22 directions. With independent dates, simultaneous pace SD rose from .216 to .332–.340. Later change SD fell from .245 to .206–.214. Prespecify the joint controls on new synchronized tags.
 
@@ -163,6 +167,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4103 · Can two close clicks come from one source?](ray-direction.md) · @weals-theater · [#4103](https://github.com/DenisSergeevitch/whales2human/pull/4103). Which apparent exchanges can a single source and missed paths explain at all four buoys?
 [T-4120 · Selection among constructed mergers](selective-merges.md) · @weals-theater · [#4120](https://github.com/DenisSergeevitch/whales2human/pull/4120). Which marked sevens come from a single source? Check complete lengths before comparing repeated endings.
+
 [T-651 · Which call finishes first after a slowdown?](bend-order.md) All five changed predictions got worse. Only three dates contributed changes and two-click stops are absent from the catalogue.
 
 [T-4444 · Three gap searches](gap-triad.md) · Three searches with unknown, transition-dependent sensitivity can identify the sign under conditional independence. Two can agree forever with opposite tendencies. Can shared masking be detected? · [@weals-theater · #4444](https://github.com/DenisSergeevitch/whales2human/pull/4444)
