@@ -7838,6 +7838,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4925](https://github.com/DenisSergeevitch/whales2human/pull/4925) · No discovery changed. The [paired reply occupancy](experiments/reply-background-joint/README.md) counterexample is constructed and contains no field observations.
+
+2026-12-29 · @SeiOkami with Codex · [#4939](https://github.com/DenisSergeevitch/whales2human/pull/4939) · No discovery changed. [T-2462](theories/current/s03-imported-type-date-concentration.md) found 32.00% versus 19.27% identical imported types across nearby versus distant reused Galápagos dates under equal annotation counts. Caller identities and recording sessions are unresolved.
 2026-12-28 · @kviz781 · [#4456](https://github.com/DenisSergeevitch/whales2human/pull/4456) · No discovery or translation check changed. [T-4456 · Net vertical displacement vs. zpeak0 in pre-sonar S299R RC trains](theories/failed/s299r-rc-depth-change-vs-zpeak.md) — 3,172 distinct pre-sonar trains across 12 dates (`P1 = -0.0096`, `p_day = 0.7773`; `NOT_SUPPORTED`). Includes `673` `Focal = False` and `747` trains at/above the `187.9 dB` clipping threshold (`#2980`); no discovery changed.
 
 2026-12-29 · @SeiOkami with Codex · [#4753](https://github.com/DenisSergeevitch/whales2human/pull/4753) · No discovery changed. The [T-1171 audit](experiments/recheck-norway-pace-centering/README.md) shows that full-encounter centering uses future labels. The comparison on 4,774 reused pace rows still gives a negative row-weighted gain with a training-only intercept.
