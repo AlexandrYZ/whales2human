@@ -4,13 +4,13 @@
 whales: every recording of single_rhythm.csv with a whale's rhythm, but for those that T-3412 had opened or that lie within a day of one of our rehearsal at the same recorder.
 quiet: 40 drawn by lot among the recordings of single_looked.csv without one click in the four pieces, from the same recorders, not within a day of a recording with clicks. There the tools should find next to nothing.
 """
-import csv, datetime as dt, pathlib, random, re, sys
+import csv, datetime as dt, gzip, pathlib, random, re, sys
 
 QUIET, DAY = 40, 86400
 
 
 def when(f): m = re.search(r"_(\d{6})_(\d{6})", f.split("/")[-1]); return dt.datetime.strptime(m[1] + m[2], "%y%m%d%H%M%S").timestamp()
-def rows(f): return list(csv.DictReader(open(f)))
+def rows(f): return list(csv.DictReader(open(f) if pathlib.Path(f).exists() else gzip.open(f + ".gz", "rt")))       # the two long tables are packed since the page was written (files over 1 MiB are not taken here)
 def near(site, f, R): return any(s == site and abs(when(g) - when(f)) < DAY for s, g in R)
 
 

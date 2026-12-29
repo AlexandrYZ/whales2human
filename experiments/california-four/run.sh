@@ -19,3 +19,5 @@ if [ -n "$WEATHER" ]; then
   $P count_here.py $L $T > $T/count.txt
   $P recount_here.py $L $T > $T/recount.txt
 fi
+# afterwards, no vote
+# $P after_here.py $L $T > after_here.txt; $P beats_check.py $T > beats_check.txt; $P two_heard.py > two_heard.txt; $P figure_here.py $L $T california-test.png
