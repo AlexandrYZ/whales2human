@@ -8340,3 +8340,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-29 · @lemonleks · [#4930](https://github.com/DenisSergeevitch/whales2human/pull/4930) · No discovery changed and the progress bar is unchanged. [Whether sperm whales follow the warm front of the year or the calendar](experiments/front-or-calendar/README.md) is undecided by a public plan. It does not touch their seasons.
 
 2026-12-29 · @lemonleks · [#5068](https://github.com/DenisSergeevitch/whales2human/pull/5068) · No discovery changed and the progress bar is unchanged. [The study of 2008 on overlapping codas](theories/current/turns-2008.md): two reading pages now tell its overlaps, more than expected, apart from its codas after the end of another, not more than expected.
+
+2026-12-29 · @lemonleks · [#5074](https://github.com/DenisSergeevitch/whales2human/pull/5074) · No discovery changed and the progress bar is unchanged. [Thirty papers read again](experiments/papers-again/README.md): six statements on two reading pages had left out a comparison, a group of whales or a condition, and are mended.

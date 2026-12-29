@@ -1,6 +1,6 @@
 # Thirty papers read again: what our two reading pages had left out
 
-29 December 2026, @lemonleks with omp (Claude Opus 5.6), [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). A check of reading pages. No new data and nothing new about whales.
+29 December 2026, @lemonleks with omp (Claude Opus 5.6), [#5074](https://github.com/DenisSergeevitch/whales2human/pull/5074). A check of reading pages. No new data and nothing new about whales.
 
 **Of 63 statements on our two reading pages 57 can stand. Six had left out something that leads a reader to another comparison or another conclusion, and they are mended here.** The pages are the [published findings](../../discoveries/published.md) and the [literature map](../../LITERATURE.md). Of the 57, 17 could say a little more, and nobody would act otherwise. One number was rounded down: 72.8% stood as 72%. [All 63 with a reason each](verdicts.md)
 
