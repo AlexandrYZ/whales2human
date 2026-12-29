@@ -23,6 +23,21 @@ Omitting any one date leaves 4 to 7 qualifying gaps, with the lower end after re
 
 The [proof](plan.md#diagnostic-and-rival-prediction) also supports the direction check in [T-2647](../../discoveries/drifting-posture.md#between-two-stays): two readings ≥+5° certify that gate along this arc, and two readings ≤−5° certify the downward gate. To rule out a gate when neither endpoint reaches it, compute the arc extremum or abstain. Actual tag-frame movement, uncertainty in the fitted axes and acoustic arrival would require separate evidence. There were no measured gravity samples, whale pitch changes or listener responses in this test.
 
+## Post hoc check of practical scope
+
+@YevgeniyMovsesov reproduced the audit and applied the short-arc model to 6,028 five-second blocks (8.4 hours) from the same 18 gaps, using block means of S06 acceleration (`A`). The reviewer found one block on 106b where both endpoints fell short of the same signed 5° gate and an interior direction passed it. At 10°, 20° and 30°, the reviewer reported 1, 2 and 8 blocks, respectively. The arc extremum exceeded the endpoint range by at least 5° in 0.9% of blocks. These are the reviewer's observations, conditional on the short-arc model. Our follow-up used only the published gap geometry. An observed acceleration block does not establish that the tag passed through the constructed interior orientation. [Review and field-data check](https://github.com/DenisSergeevitch/whales2human/pull/4643#pullrequestreview-6544587141)
+
+We reproduced the reviewer's geometric counts from the pinned inputs. At gate `T`, the ±0.1° margin requires a separation of at least `2 acos(sin(T − 0.1°) / sin(T + 0.1°))`. The maximum interior pitch under the endpoint constraint is given in the frozen plan. These counts concern the existence of a constructed direction for each fitted pair.
+
+| Signed gate magnitude | Minimum nose separation | Gaps that can cross |
+| ---: | ---: | ---: |
+| 5° | 32.1575° | 7/18 |
+| 10° | 22.7266° | 10/18 |
+| 20° | 15.8451° | 14/18 |
+| 30° | 12.5882° | 17/18 |
+
+From the root, run `python -I experiments/between-stay-pitch-envelope/followup.py` to reproduce the table from the same pinned gap metadata.
+
 ## Reproduce
 
 The only numerical inputs are the public [stay vectors](../nose-axis/stays.csv) and [gap boundaries](../nose-axis/gaps.csv) derived in [#2647](https://github.com/DenisSergeevitch/whales2human/pull/2647) and [#3765](https://github.com/DenisSergeevitch/whales2human/pull/3765) from [S06 v2](../../SOURCES.md#s06-depth-and-posture), Jacobs et al. and the Dominica Sperm Whale Project, 2024, CC BY 4.0. Run from the root with Python 3.11+ and Git. The plan pins the commit and blob IDs. There is no download or manual join.
