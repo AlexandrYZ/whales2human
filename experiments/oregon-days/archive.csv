@@ -4,19 +4,19 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2015-09-05,307,280,0,3,read
 2015-09-06,304,281,0,3,read
 2015-09-07,300,282,0,2,read
-2015-09-08,158,151,0,1,too few whole files
+2015-09-08,158,151,0,1,fewer than two files on the grid
 2015-09-09,279,265,0,2,read
-2015-09-10,136,126,0,1,too few whole files
+2015-09-10,136,126,0,1,fewer than two files on the grid
 2015-09-11,179,172,0,2,read
 2015-09-12,298,284,0,2,read
 2015-09-13,180,176,0,2,read
 2015-09-14,8,7,0,0,too few whole files
 2015-09-15,192,178,0,2,read
-2015-09-16,189,174,0,1,too few whole files
+2015-09-16,189,174,0,1,fewer than two files on the grid
 2015-09-17,86,79,0,0,too few whole files
-2015-09-18,156,149,0,1,too few whole files
+2015-09-18,156,149,0,1,fewer than two files on the grid
 2015-09-19,296,284,0,3,read
-2015-09-20,237,220,0,1,too few whole files
+2015-09-20,237,220,0,1,fewer than two files on the grid
 2015-09-21,279,267,0,2,read
 2015-09-22,38,36,0,1,too few whole files
 2015-09-23,0,0,0,0,no files
@@ -103,7 +103,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2015-12-13,0,0,0,0,no files
 2015-12-14,0,0,0,0,no files
 2015-12-15,0,0,0,0,no files
-2015-12-16,127,117,0,1,too few whole files
+2015-12-16,127,117,0,1,fewer than two files on the grid
 2015-12-17,0,0,0,0,no files
 2015-12-18,0,0,0,0,no files
 2015-12-19,0,0,0,0,no files
@@ -126,7 +126,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-01-05,27,23,0,0,too few whole files
 2016-01-06,0,0,0,0,no files
 2016-01-07,69,61,0,0,too few whole files
-2016-01-08,123,112,0,1,too few whole files
+2016-01-08,123,112,0,1,fewer than two files on the grid
 2016-01-09,296,284,0,2,read
 2016-01-10,304,281,0,2,read
 2016-01-11,307,277,0,3,read
@@ -138,7 +138,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-01-17,296,284,0,3,read
 2016-01-18,296,285,0,2,read
 2016-01-19,96,92,0,1,too few whole files
-2016-01-20,189,162,0,1,too few whole files
+2016-01-20,189,162,0,1,fewer than two files on the grid
 2016-01-21,74,71,0,1,too few whole files
 2016-01-22,304,281,0,2,read
 2016-01-23,28,28,0,1,too few whole files
@@ -152,8 +152,8 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-01-31,241,199,0,2,read
 2016-02-01,31,20,0,0,too few whole files
 2016-02-02,312,280,0,2,read
-2016-02-03,150,137,0,1,too few whole files
-2016-02-04,209,159,0,1,too few whole files
+2016-02-03,150,137,0,1,fewer than two files on the grid
+2016-02-04,209,159,0,1,fewer than two files on the grid
 2016-02-05,296,284,0,2,read
 2016-02-06,250,231,0,2,read
 2016-02-07,59,38,0,1,too few whole files
@@ -188,13 +188,13 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-03-07,78,77,0,1,too few whole files
 2016-03-08,273,258,0,3,read
 2016-03-09,102,94,0,1,too few whole files
-2016-03-10,142,132,0,1,too few whole files
+2016-03-10,142,132,0,1,fewer than two files on the grid
 2016-03-11,0,0,0,0,no files
-2016-03-12,232,216,0,1,too few whole files
+2016-03-12,232,216,0,1,fewer than two files on the grid
 2016-03-13,287,239,0,2,read
 2016-03-14,39,36,0,0,too few whole files
 2016-03-15,202,183,0,2,read
-2016-03-16,119,111,0,1,too few whole files
+2016-03-16,119,111,0,1,fewer than two files on the grid
 2016-03-17,57,52,0,1,too few whole files
 2016-03-18,185,146,0,2,read
 2016-03-19,0,0,0,0,no files
@@ -206,25 +206,25 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-03-25,328,283,0,2,read
 2016-03-26,298,283,0,3,read
 2016-03-27,294,285,0,2,read
-2016-03-28,212,201,0,1,too few whole files
+2016-03-28,212,201,0,1,fewer than two files on the grid
 2016-03-29,296,284,0,3,read
-2016-03-30,167,156,0,1,too few whole files
-2016-03-31,150,143,0,1,too few whole files
+2016-03-30,167,156,0,1,fewer than two files on the grid
+2016-03-31,150,143,0,1,fewer than two files on the grid
 2016-04-01,294,285,0,3,read
 2016-04-02,298,283,0,3,read
 2016-04-03,300,282,0,3,read
 2016-04-04,114,81,0,1,too few whole files
-2016-04-05,189,180,0,1,too few whole files
+2016-04-05,189,180,0,1,fewer than two files on the grid
 2016-04-06,18,16,0,0,too few whole files
 2016-04-07,37,35,0,1,too few whole files
 2016-04-08,271,263,0,2,read
 2016-04-09,0,0,0,0,no files
 2016-04-10,0,0,0,0,no files
 2016-04-11,85,81,0,1,too few whole files
-2016-04-12,160,150,0,1,too few whole files
-2016-04-13,154,146,0,1,too few whole files
-2016-04-14,137,111,0,1,too few whole files
-2016-04-15,114,107,0,1,too few whole files
+2016-04-12,160,150,0,1,fewer than two files on the grid
+2016-04-13,154,146,0,1,fewer than two files on the grid
+2016-04-14,137,111,0,1,fewer than two files on the grid
+2016-04-15,114,107,0,1,fewer than two files on the grid
 2016-04-16,127,125,0,2,read
 2016-04-17,0,0,0,0,no files
 2016-04-18,64,60,0,0,too few whole files
@@ -247,7 +247,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-05-05,300,282,0,2,read
 2016-05-06,84,80,0,1,too few whole files
 2016-05-07,59,55,0,1,too few whole files
-2016-05-08,159,150,0,1,too few whole files
+2016-05-08,159,150,0,1,fewer than two files on the grid
 2016-05-09,256,200,0,2,read
 2016-05-10,287,256,0,2,read
 2016-05-11,216,194,0,2,read
@@ -280,10 +280,10 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-06-07,23,19,0,0,too few whole files
 2016-06-08,0,0,0,0,no files
 2016-06-09,35,30,0,0,too few whole files
-2016-06-10,162,152,0,1,too few whole files
+2016-06-10,162,152,0,1,fewer than two files on the grid
 2016-06-11,79,73,0,0,too few whole files
 2016-06-12,151,119,0,2,read
-2016-06-13,139,137,0,0,too few whole files
+2016-06-13,139,137,0,0,fewer than two files on the grid
 2016-06-14,300,282,0,2,read
 2016-06-15,300,282,0,3,read
 2016-06-16,314,283,0,3,read
@@ -293,7 +293,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-06-20,91,89,0,1,too few whole files
 2016-06-21,211,195,0,2,read
 2016-06-22,74,67,0,0,too few whole files
-2016-06-23,145,138,0,1,too few whole files
+2016-06-23,145,138,0,1,fewer than two files on the grid
 2016-06-24,352,279,0,2,read
 2016-06-25,298,283,0,3,read
 2016-06-26,294,285,0,2,read
@@ -305,41 +305,41 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-07-02,254,219,0,2,read
 2016-07-03,71,63,0,1,too few whole files
 2016-07-04,289,282,0,3,read
-2016-07-05,159,151,0,1,too few whole files
+2016-07-05,159,151,0,1,fewer than two files on the grid
 2016-07-06,287,266,0,2,read
-2016-07-07,159,150,0,1,too few whole files
+2016-07-07,159,150,0,1,fewer than two files on the grid
 2016-07-08,281,268,0,3,read
-2016-07-09,130,129,0,1,too few whole files
+2016-07-09,130,129,0,1,fewer than two files on the grid
 2016-07-10,183,173,0,2,read
 2016-07-11,1398,153,0,2,read
 2016-07-12,308,284,0,3,read
-2016-07-13,148,132,0,1,too few whole files
-2016-07-14,157,151,0,1,too few whole files
+2016-07-13,148,132,0,1,fewer than two files on the grid
+2016-07-14,157,151,0,1,fewer than two files on the grid
 2016-07-15,219,205,0,2,read
 2016-07-16,230,214,0,2,read
 2016-07-17,295,279,0,2,read
 2016-07-18,12,8,0,0,too few whole files
 2016-07-19,35,33,0,0,too few whole files
 2016-07-20,296,284,0,3,read
-2016-07-21,201,181,0,1,too few whole files
-2016-07-22,221,169,0,1,too few whole files
+2016-07-21,201,181,0,1,fewer than two files on the grid
+2016-07-22,221,169,0,1,fewer than two files on the grid
 2016-07-23,0,0,0,0,no files
 2016-07-24,0,0,0,0,no files
 2016-07-25,53,51,0,1,too few whole files
-2016-07-26,166,149,0,1,too few whole files
+2016-07-26,166,149,0,1,fewer than two files on the grid
 2016-07-27,86,79,0,1,too few whole files
-2016-07-28,141,129,0,1,too few whole files
+2016-07-28,141,129,0,1,fewer than two files on the grid
 2016-07-29,294,285,0,3,read
-2016-07-30,236,220,0,1,too few whole files
+2016-07-30,236,220,0,1,fewer than two files on the grid
 2016-07-31,231,225,0,2,read
 2016-08-01,184,149,0,2,read
 2016-08-02,279,269,0,2,read
 2016-08-03,298,283,0,3,read
-2016-08-04,184,169,0,1,too few whole files
+2016-08-04,184,169,0,1,fewer than two files on the grid
 2016-08-05,193,191,0,2,read
 2016-08-06,296,284,0,3,read
 2016-08-07,227,211,0,3,read
-2016-08-08,324,244,0,1,too few whole files
+2016-08-08,324,244,0,1,fewer than two files on the grid
 2016-08-09,302,175,0,2,read
 2016-08-10,236,222,0,2,read
 2016-08-11,305,281,0,3,read
@@ -349,7 +349,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-08-15,300,282,0,2,read
 2016-08-16,296,284,0,3,read
 2016-08-17,102,79,0,0,too few whole files
-2016-08-18,205,198,0,1,too few whole files
+2016-08-18,205,198,0,1,fewer than two files on the grid
 2016-08-19,296,284,0,3,read
 2016-08-20,313,283,0,3,read
 2016-08-21,257,219,0,2,read
@@ -382,8 +382,8 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-09-17,294,285,0,3,read
 2016-09-18,298,283,0,3,read
 2016-09-19,348,283,0,3,read
-2016-09-20,234,221,0,1,too few whole files
-2016-09-21,167,163,0,1,too few whole files
+2016-09-20,234,221,0,1,fewer than two files on the grid
+2016-09-21,167,163,0,1,fewer than two files on the grid
 2016-09-22,300,282,0,3,read
 2016-09-23,298,283,0,2,read
 2016-09-24,12,8,0,0,too few whole files
@@ -409,7 +409,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-10-14,100,93,0,1,too few whole files
 2016-10-15,213,213,0,2,read
 2016-10-16,211,209,0,2,read
-2016-10-17,110,106,0,0,too few whole files
+2016-10-17,110,106,0,0,fewer than two files on the grid
 2016-10-18,94,90,0,1,too few whole files
 2016-10-19,267,233,0,3,read
 2016-10-20,247,245,0,3,read
@@ -418,7 +418,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-10-23,288,288,0,3,read
 2016-10-24,187,185,0,2,read
 2016-10-25,288,288,0,3,read
-2016-10-26,258,220,0,1,too few whole files
+2016-10-26,258,220,0,1,fewer than two files on the grid
 2016-10-27,288,288,0,3,read
 2016-10-28,288,288,0,3,read
 2016-10-29,308,288,0,3,read
@@ -436,7 +436,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-11-10,142,141,0,2,read
 2016-11-11,239,238,0,2,read
 2016-11-12,93,92,0,1,too few whole files
-2016-11-13,165,164,0,1,too few whole files
+2016-11-13,165,164,0,1,fewer than two files on the grid
 2016-11-14,288,288,0,3,read
 2016-11-15,288,288,0,3,read
 2016-11-16,322,288,0,3,read
@@ -450,7 +450,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-11-24,239,238,0,2,read
 2016-11-25,0,0,0,0,no files
 2016-11-26,31,29,0,0,too few whole files
-2016-11-27,117,116,0,1,too few whole files
+2016-11-27,117,116,0,1,fewer than two files on the grid
 2016-11-28,158,156,0,2,read
 2016-11-29,311,288,0,3,read
 2016-11-30,299,288,0,2,read
@@ -462,7 +462,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-12-06,320,288,0,3,read
 2016-12-07,288,288,0,3,read
 2016-12-08,94,93,0,1,too few whole files
-2016-12-09,189,188,0,1,too few whole files
+2016-12-09,189,188,0,1,fewer than two files on the grid
 2016-12-10,308,288,0,3,read
 2016-12-11,288,288,0,3,read
 2016-12-12,211,209,0,2,read
@@ -476,10 +476,10 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2016-12-20,221,188,0,2,read
 2016-12-21,288,288,0,3,read
 2016-12-22,22,22,0,0,too few whole files
-2016-12-23,147,146,0,1,too few whole files
+2016-12-23,147,146,0,1,fewer than two files on the grid
 2016-12-24,308,288,0,3,read
 2016-12-25,190,190,0,2,read
-2016-12-26,189,188,0,1,too few whole files
+2016-12-26,189,188,0,1,fewer than two files on the grid
 2016-12-27,321,288,0,3,read
 2016-12-28,238,237,0,2,read
 2016-12-29,187,185,0,2,read
@@ -493,7 +493,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2017-01-06,288,288,0,3,read
 2017-01-07,308,288,0,3,read
 2017-01-08,280,278,0,3,read
-2017-01-09,134,133,0,1,too few whole files
+2017-01-09,134,133,0,1,fewer than two files on the grid
 2017-01-10,22,20,0,1,too few whole files
 2017-01-11,291,272,0,3,read
 2017-01-12,288,288,0,3,read
@@ -515,7 +515,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2017-01-28,331,288,0,3,read
 2017-01-29,288,288,0,3,read
 2017-01-30,288,288,0,3,read
-2017-01-31,235,233,0,1,too few whole files
+2017-01-31,235,233,0,1,fewer than two files on the grid
 2017-02-01,308,288,0,3,read
 2017-02-02,247,245,0,2,read
 2017-02-03,288,288,0,3,read
@@ -523,7 +523,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2017-02-05,288,288,0,3,read
 2017-02-06,166,165,0,2,read
 2017-02-07,139,137,0,2,read
-2017-02-08,159,137,0,1,too few whole files
+2017-02-08,159,137,0,1,fewer than two files on the grid
 2017-02-09,261,260,0,2,read
 2017-02-10,288,288,0,3,read
 2017-02-11,329,285,0,3,read
@@ -537,7 +537,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2017-02-19,305,284,0,3,read
 2017-02-20,187,185,0,2,read
 2017-02-21,94,93,0,1,too few whole files
-2017-02-22,181,178,0,1,too few whole files
+2017-02-22,181,178,0,1,fewer than two files on the grid
 2017-02-23,288,288,0,3,read
 2017-02-24,34,33,0,0,too few whole files
 2017-02-25,112,109,0,2,read
@@ -545,11 +545,11 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2017-02-27,288,288,0,3,read
 2017-02-28,288,288,0,3,read
 2017-03-01,194,184,0,2,read
-2017-03-02,178,177,0,1,too few whole files
+2017-03-02,178,177,0,1,fewer than two files on the grid
 2017-03-03,232,229,0,2,read
 2017-03-04,288,288,0,3,read
 2017-03-05,310,288,0,3,read
-2017-03-06,199,197,0,1,too few whole files
+2017-03-06,199,197,0,1,fewer than two files on the grid
 2017-03-07,289,288,0,3,read
 2017-03-08,320,288,0,3,read
 2017-03-09,175,173,0,2,read
@@ -561,17 +561,17 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2017-03-15,320,288,0,2,read
 2017-03-16,154,153,0,2,read
 2017-03-17,153,151,0,2,read
-2017-03-18,151,149,0,1,too few whole files
+2017-03-18,151,149,0,1,fewer than two files on the grid
 2017-03-19,285,284,0,2,read
 2017-03-20,288,288,0,3,read
 2017-03-21,214,213,0,2,read
-2017-03-22,122,118,0,1,too few whole files
+2017-03-22,122,118,0,1,fewer than two files on the grid
 2017-03-23,196,193,0,3,read
 2017-03-24,288,288,0,2,read
-2017-03-25,159,137,0,1,too few whole files
+2017-03-25,159,137,0,1,fewer than two files on the grid
 2017-03-26,288,288,0,3,read
 2017-03-27,77,74,0,0,too few whole files
-2017-03-28,175,173,0,1,too few whole files
+2017-03-28,175,173,0,1,fewer than two files on the grid
 2017-03-29,319,284,0,3,read
 2017-03-30,288,288,0,3,read
 2017-03-31,288,288,0,3,read
@@ -599,7 +599,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2017-04-22,244,225,0,2,read
 2017-04-23,56,55,0,0,too few whole files
 2017-04-24,81,80,0,1,too few whole files
-2017-04-25,106,105,0,1,too few whole files
+2017-04-25,106,105,0,1,fewer than two files on the grid
 2017-04-26,134,97,0,1,too few whole files
 2017-04-27,225,224,0,2,read
 2017-04-28,235,233,0,2,read
@@ -621,16 +621,16 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2017-05-14,88,85,0,1,too few whole files
 2017-05-15,142,141,0,2,read
 2017-05-16,228,193,0,2,read
-2017-05-17,106,105,0,1,too few whole files
+2017-05-17,106,105,0,1,fewer than two files on the grid
 2017-05-18,81,80,0,0,too few whole files
 2017-05-19,288,288,0,3,read
 2017-05-20,308,288,0,3,read
 2017-05-21,81,81,0,1,too few whole files
-2017-05-22,201,200,0,1,too few whole files
+2017-05-22,201,200,0,1,fewer than two files on the grid
 2017-05-23,322,288,0,3,read
 2017-05-24,288,288,0,3,read
 2017-05-25,82,81,0,1,too few whole files
-2017-05-26,138,136,0,1,too few whole files
+2017-05-26,138,136,0,1,fewer than two files on the grid
 2017-05-27,201,200,0,2,read
 2017-05-28,288,288,0,3,read
 2017-05-29,288,288,0,3,read
@@ -642,13 +642,13 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2017-06-04,0,0,0,0,no files
 2017-06-05,0,0,0,0,no files
 2017-06-06,0,0,0,0,no files
-2017-06-07,116,112,0,1,too few whole files
-2017-06-08,139,137,0,1,too few whole files
-2017-06-09,154,153,0,1,too few whole files
+2017-06-07,116,112,0,1,fewer than two files on the grid
+2017-06-08,139,137,0,1,fewer than two files on the grid
+2017-06-09,154,153,0,1,fewer than two files on the grid
 2017-06-10,306,288,0,3,read
 2017-06-11,288,288,0,3,read
-2017-06-12,164,161,0,1,too few whole files
-2017-06-13,184,150,0,1,too few whole files
+2017-06-12,164,161,0,1,fewer than two files on the grid
+2017-06-13,184,150,0,1,fewer than two files on the grid
 2017-06-14,57,56,0,0,too few whole files
 2017-06-15,187,185,0,2,read
 2017-06-16,175,173,0,2,read
@@ -661,16 +661,16 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2017-06-23,305,288,0,3,read
 2017-06-24,91,82,0,0,too few whole files
 2017-06-25,288,288,0,3,read
-2017-06-26,199,197,0,1,too few whole files
+2017-06-26,199,197,0,1,fewer than two files on the grid
 2017-06-27,231,197,0,2,read
 2017-06-28,288,288,0,3,read
 2017-06-29,262,261,0,2,read
-2017-06-30,173,152,0,1,too few whole files
+2017-06-30,173,152,0,1,fewer than two files on the grid
 2017-07-01,283,281,0,3,read
-2017-07-02,105,102,0,1,too few whole files
+2017-07-02,105,102,0,1,fewer than two files on the grid
 2017-07-03,154,153,0,2,read
 2017-07-04,320,288,0,3,read
-2017-07-05,120,118,0,0,too few whole files
+2017-07-05,120,118,0,0,fewer than two files on the grid
 2017-07-06,288,288,0,3,read
 2017-07-07,306,288,0,3,read
 2017-07-08,288,288,0,3,read
@@ -685,7 +685,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2017-07-17,288,288,0,3,read
 2017-07-18,322,288,0,2,read
 2017-07-19,187,185,0,2,read
-2017-07-20,124,123,0,1,too few whole files
+2017-07-20,124,123,0,1,fewer than two files on the grid
 2017-07-21,57,56,0,1,too few whole files
 2017-07-22,288,288,0,2,read
 2017-07-23,288,288,0,3,read
@@ -696,7 +696,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2017-07-28,187,185,0,2,read
 2017-07-29,288,288,0,3,read
 2017-07-30,288,288,0,3,read
-2017-07-31,243,231,0,1,too few whole files
+2017-07-31,243,231,0,1,fewer than two files on the grid
 2017-08-01,259,225,0,3,read
 2017-08-02,201,200,0,2,read
 2017-08-03,288,288,0,3,read
@@ -704,7 +704,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2017-08-05,83,82,0,1,too few whole files
 2017-08-06,187,185,0,2,read
 2017-08-07,166,165,0,2,read
-2017-08-08,184,181,0,1,too few whole files
+2017-08-08,184,181,0,1,fewer than two files on the grid
 2017-08-09,166,165,0,2,read
 2017-08-10,100,96,0,2,too few whole files
 2017-08-11,64,63,0,1,too few whole files
@@ -724,18 +724,18 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2017-08-25,310,288,0,3,read
 2017-08-26,288,288,0,2,read
 2017-08-27,226,225,0,3,read
-2017-08-28,146,143,0,1,too few whole files
+2017-08-28,146,143,0,1,fewer than two files on the grid
 2017-08-29,324,288,0,3,read
 2017-08-30,288,288,0,2,read
 2017-08-31,288,288,0,3,read
 2017-09-01,288,288,0,3,read
 2017-09-02,209,185,0,2,read
-2017-09-03,187,185,0,1,too few whole files
+2017-09-03,187,185,0,1,fewer than two files on the grid
 2017-09-04,178,177,0,2,read
 2017-09-05,216,180,0,2,read
 2017-09-06,191,184,0,2,read
 2017-09-07,187,185,0,2,read
-2017-09-08,187,185,0,1,too few whole files
+2017-09-08,187,185,0,1,fewer than two files on the grid
 2017-09-09,187,185,0,2,read
 2017-09-10,166,165,0,2,read
 2017-09-11,201,200,0,2,read
@@ -755,18 +755,18 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2017-09-25,308,288,0,2,read
 2017-09-26,288,288,0,3,read
 2017-09-27,288,288,0,3,read
-2017-09-28,130,129,0,1,too few whole files
+2017-09-28,130,129,0,1,fewer than two files on the grid
 2017-09-29,42,41,0,0,too few whole files
-2017-09-30,138,137,0,1,too few whole files
+2017-09-30,138,137,0,1,fewer than two files on the grid
 2017-10-01,201,200,0,2,read
 2017-10-02,288,288,0,3,read
 2017-10-03,205,185,0,2,read
 2017-10-04,187,185,0,2,read
 2017-10-05,288,288,0,2,read
 2017-10-06,288,288,0,3,read
-2017-10-07,184,129,0,1,too few whole files
+2017-10-07,184,129,0,1,fewer than two files on the grid
 2017-10-08,0,0,0,0,no files
-2017-10-09,177,176,0,1,too few whole files
+2017-10-09,177,176,0,1,fewer than two files on the grid
 2017-10-10,184,183,0,2,read
 2017-10-11,0,0,0,0,no files
 2017-10-12,0,0,0,0,no files
@@ -937,14 +937,14 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2018-03-26,175,173,0,2,read
 2018-03-27,288,288,0,3,read
 2018-03-28,226,225,0,2,read
-2018-03-29,163,140,0,1,too few whole files
+2018-03-29,163,140,0,1,fewer than two files on the grid
 2018-03-30,288,288,0,3,read
 2018-03-31,166,165,0,2,read
 2018-04-01,285,284,0,2,read
 2018-04-02,326,285,0,3,read
 2018-04-03,223,189,0,2,read
 2018-04-04,163,161,0,2,read
-2018-04-05,124,121,0,1,too few whole files
+2018-04-05,124,121,0,1,fewer than two files on the grid
 2018-04-06,302,288,0,3,read
 2018-04-07,288,288,0,3,read
 2018-04-08,288,288,0,3,read
@@ -957,7 +957,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2018-04-15,201,200,0,2,read
 2018-04-16,288,288,0,3,read
 2018-04-17,223,221,0,2,read
-2018-04-18,243,198,0,1,too few whole files
+2018-04-18,243,198,0,1,fewer than two files on the grid
 2018-04-19,108,105,0,2,read
 2018-04-20,285,284,0,3,read
 2018-04-21,288,288,0,3,read
@@ -978,7 +978,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2018-05-06,0,0,0,0,no files
 2018-05-07,243,224,0,2,read
 2018-05-08,288,288,0,3,read
-2018-05-09,173,172,0,1,too few whole files
+2018-05-09,173,172,0,1,fewer than two files on the grid
 2018-05-10,226,225,0,2,read
 2018-05-11,611,283,0,3,read
 2018-05-12,205,203,0,3,read
@@ -1020,8 +1020,8 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2018-06-17,60,55,0,1,too few whole files
 2018-06-18,237,236,0,2,read
 2018-06-19,317,288,0,3,read
-2018-06-20,152,149,0,1,too few whole files
-2018-06-21,154,153,0,1,too few whole files
+2018-06-20,152,149,0,1,fewer than two files on the grid
+2018-06-21,154,153,0,1,fewer than two files on the grid
 2018-06-22,225,224,0,2,read
 2018-06-23,260,231,0,2,read
 2018-06-24,202,201,0,2,read
@@ -1056,12 +1056,12 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2018-07-23,288,288,0,3,read
 2018-07-24,288,288,0,3,read
 2018-07-25,82,81,0,1,too few whole files
-2018-07-26,129,128,0,1,too few whole files
+2018-07-26,129,128,0,1,fewer than two files on the grid
 2018-07-27,172,171,0,2,read
 2018-07-28,285,284,0,3,read
 2018-07-29,288,288,0,3,read
 2018-07-30,288,288,0,3,read
-2018-07-31,187,185,0,1,too few whole files
+2018-07-31,187,185,0,1,fewer than two files on the grid
 2018-08-01,34,33,0,1,too few whole files
 2018-08-02,249,248,0,3,read
 2018-08-03,288,288,0,3,read
@@ -1073,7 +1073,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2018-08-09,288,288,0,3,read
 2018-08-10,258,257,0,3,read
 2018-08-11,139,136,0,2,read
-2018-08-12,139,137,0,1,too few whole files
+2018-08-12,139,137,0,1,fewer than two files on the grid
 2018-08-13,273,272,0,2,read
 2018-08-14,178,177,0,2,read
 2018-08-15,163,161,0,2,read
@@ -1100,19 +1100,19 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2018-09-05,235,233,0,3,read
 2018-09-06,156,153,0,2,read
 2018-09-07,100,97,0,2,too few whole files
-2018-09-08,187,185,0,1,too few whole files
+2018-09-08,187,185,0,1,fewer than two files on the grid
 2018-09-09,414,177,0,2,read
 2018-09-10,163,161,0,2,read
 2018-09-11,163,161,0,2,read
-2018-09-12,126,123,0,1,too few whole files
+2018-09-12,126,123,0,1,fewer than two files on the grid
 2018-09-13,199,198,0,2,read
 2018-09-14,46,44,0,0,too few whole files
 2018-09-15,235,233,0,2,read
-2018-09-16,234,232,0,1,too few whole files
+2018-09-16,234,232,0,1,fewer than two files on the grid
 2018-09-17,235,233,0,3,read
 2018-09-18,288,288,0,3,read
 2018-09-19,417,233,0,2,read
-2018-09-20,178,113,0,1,too few whole files
+2018-09-20,178,113,0,1,fewer than two files on the grid
 2018-09-21,220,218,0,2,read
 2018-09-22,249,248,0,2,read
 2018-09-23,288,288,0,3,read
@@ -1181,9 +1181,9 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2018-11-25,256,255,0,2,read
 2018-11-26,273,272,0,2,read
 2018-11-27,238,237,0,3,read
-2018-11-28,139,137,0,1,too few whole files
+2018-11-28,139,137,0,1,fewer than two files on the grid
 2018-11-29,189,188,0,2,read
-2018-11-30,190,189,0,1,too few whole files
+2018-11-30,190,189,0,1,fewer than two files on the grid
 2018-12-01,187,185,0,2,read
 2018-12-02,261,260,0,3,read
 2018-12-03,288,288,0,3,read
@@ -1205,11 +1205,11 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2018-12-19,0,0,0,0,no files
 2018-12-20,0,0,0,0,no files
 2018-12-21,90,88,0,1,too few whole files
-2018-12-22,186,185,0,1,too few whole files
+2018-12-22,186,185,0,1,fewer than two files on the grid
 2018-12-23,171,170,0,2,read
 2018-12-24,210,208,0,2,read
 2018-12-25,288,288,0,3,read
-2018-12-26,210,208,0,1,too few whole files
+2018-12-26,210,208,0,1,fewer than two files on the grid
 2018-12-27,288,288,0,3,read
 2018-12-28,212,208,0,2,read
 2018-12-29,138,137,0,2,read
@@ -1222,8 +1222,8 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2019-01-05,263,259,0,2,read
 2019-01-06,290,287,0,3,read
 2019-01-07,301,281,0,3,read
-2019-01-08,237,160,0,1,too few whole files
-2019-01-09,189,188,0,1,too few whole files
+2019-01-08,237,160,0,1,fewer than two files on the grid
+2019-01-09,189,188,0,1,fewer than two files on the grid
 2019-01-10,394,287,0,2,read
 2019-01-11,460,288,0,3,read
 2019-01-12,288,288,0,3,read
@@ -1240,8 +1240,8 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2019-01-23,289,287,0,3,read
 2019-01-24,288,288,0,3,read
 2019-01-25,291,287,0,3,read
-2019-01-26,130,129,0,1,too few whole files
-2019-01-27,117,116,0,1,too few whole files
+2019-01-26,130,129,0,1,fewer than two files on the grid
+2019-01-27,117,116,0,1,fewer than two files on the grid
 2019-01-28,62,58,0,0,too few whole files
 2019-01-29,213,211,0,2,read
 2019-01-30,288,288,0,3,read
@@ -1258,8 +1258,8 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2019-02-10,190,189,0,2,read
 2019-02-11,91,89,0,1,too few whole files
 2019-02-12,220,217,0,3,read
-2019-02-13,166,165,0,1,too few whole files
-2019-02-14,160,157,0,1,too few whole files
+2019-02-13,166,165,0,1,fewer than two files on the grid
+2019-02-14,160,157,0,1,fewer than two files on the grid
 2019-02-15,289,288,0,3,read
 2019-02-16,288,288,0,3,read
 2019-02-17,288,288,0,2,read
@@ -1280,7 +1280,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2019-03-04,288,288,0,3,read
 2019-03-05,288,288,0,3,read
 2019-03-06,190,189,0,2,read
-2019-03-07,187,185,0,1,too few whole files
+2019-03-07,187,185,0,1,fewer than two files on the grid
 2019-03-08,187,185,0,2,read
 2019-03-09,339,284,0,3,read
 2019-03-10,26,25,0,0,too few whole files
@@ -2201,8 +2201,8 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2021-09-10,295,282,0,3,read
 2021-09-11,288,288,0,3,read
 2021-09-12,288,283,0,2,read
-2021-09-13,127,125,0,1,too few whole files
-2021-09-14,115,110,0,1,too few whole files
+2021-09-13,127,125,0,1,fewer than two files on the grid
+2021-09-14,115,110,0,1,fewer than two files on the grid
 2021-09-15,186,174,0,2,read
 2021-09-16,267,264,0,2,read
 2021-09-17,226,225,0,3,read
@@ -2213,7 +2213,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2021-09-22,0,0,0,0,no files
 2021-09-23,200,199,0,2,read
 2021-09-24,288,288,0,3,read
-2021-09-25,223,216,0,1,too few whole files
+2021-09-25,223,216,0,1,fewer than two files on the grid
 2021-09-26,43,41,0,1,too few whole files
 2021-09-27,159,150,0,2,read
 2021-09-28,291,288,0,3,read
@@ -2223,13 +2223,13 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2021-10-02,289,288,0,3,read
 2021-10-03,288,288,0,3,read
 2021-10-04,261,257,0,2,read
-2021-10-05,143,141,0,1,too few whole files
+2021-10-05,143,141,0,1,fewer than two files on the grid
 2021-10-06,46,45,0,0,too few whole files
 2021-10-07,288,288,0,3,read
 2021-10-08,288,288,0,3,read
 2021-10-09,85,84,0,0,too few whole files
 2021-10-10,201,200,0,2,read
-2021-10-11,118,117,0,1,too few whole files
+2021-10-11,118,117,0,1,fewer than two files on the grid
 2021-10-12,79,77,0,1,too few whole files
 2021-10-13,248,247,0,2,read
 2021-10-14,288,288,0,3,read
@@ -2242,11 +2242,11 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2021-10-21,288,288,0,3,read
 2021-10-22,288,288,0,2,read
 2021-10-23,68,67,0,1,too few whole files
-2021-10-24,127,125,0,1,too few whole files
+2021-10-24,127,125,0,1,fewer than two files on the grid
 2021-10-25,285,284,0,3,read
 2021-10-26,288,288,0,2,read
 2021-10-27,53,50,0,1,too few whole files
-2021-10-28,151,149,0,1,too few whole files
+2021-10-28,151,149,0,1,fewer than two files on the grid
 2021-10-29,224,223,0,2,read
 2021-10-30,210,208,0,3,read
 2021-10-31,288,288,0,2,read
@@ -2257,12 +2257,12 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2021-11-05,0,0,0,0,no files
 2021-11-06,140,137,0,2,read
 2021-11-07,82,81,0,1,too few whole files
-2021-11-08,189,188,0,1,too few whole files
+2021-11-08,189,188,0,1,fewer than two files on the grid
 2021-11-09,288,288,0,3,read
 2021-11-10,140,137,0,2,read
 2021-11-11,187,185,0,2,read
-2021-11-12,125,122,0,1,too few whole files
-2021-11-13,165,164,0,1,too few whole files
+2021-11-12,125,122,0,1,fewer than two files on the grid
+2021-11-13,165,164,0,1,fewer than two files on the grid
 2021-11-14,94,93,0,1,too few whole files
 2021-11-15,189,188,0,2,read
 2021-11-16,286,284,0,3,read
@@ -2288,15 +2288,15 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2021-12-06,288,288,0,3,read
 2021-12-07,288,288,0,3,read
 2021-12-08,288,288,0,3,read
-2021-12-09,163,158,0,1,too few whole files
+2021-12-09,163,158,0,1,fewer than two files on the grid
 2021-12-10,240,236,0,3,read
 2021-12-11,225,224,0,2,read
 2021-12-12,231,229,0,3,read
 2021-12-13,290,287,0,2,read
 2021-12-14,288,288,0,3,read
 2021-12-15,288,288,0,3,read
-2021-12-16,127,125,0,1,too few whole files
-2021-12-17,130,128,0,1,too few whole files
+2021-12-16,127,125,0,1,fewer than two files on the grid
+2021-12-17,130,128,0,1,fewer than two files on the grid
 2021-12-18,0,0,0,0,no files
 2021-12-19,9,8,0,0,too few whole files
 2021-12-20,238,237,0,2,read
@@ -2305,25 +2305,25 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2021-12-23,288,288,0,3,read
 2021-12-24,187,185,0,2,read
 2021-12-25,46,45,0,0,too few whole files
-2021-12-26,189,188,0,1,too few whole files
+2021-12-26,189,188,0,1,fewer than two files on the grid
 2021-12-27,194,192,0,2,read
-2021-12-28,196,194,0,1,too few whole files
+2021-12-28,196,194,0,1,fewer than two files on the grid
 2021-12-29,286,285,0,3,read
 2021-12-30,190,189,0,2,read
-2021-12-31,188,186,0,1,too few whole files
+2021-12-31,188,186,0,1,fewer than two files on the grid
 2022-01-01,285,284,0,2,read
 2022-01-02,238,237,0,3,read
-2022-01-03,122,121,0,1,too few whole files
-2022-01-04,114,113,0,1,too few whole files
+2022-01-03,122,121,0,1,fewer than two files on the grid
+2022-01-04,114,113,0,1,fewer than two files on the grid
 2022-01-05,285,284,0,2,read
 2022-01-06,239,236,0,3,read
 2022-01-07,0,0,0,0,no files
 2022-01-08,201,200,0,2,read
 2022-01-09,288,288,0,2,read
-2022-01-10,101,100,0,1,too few whole files
+2022-01-10,101,100,0,1,fewer than two files on the grid
 2022-01-11,191,187,0,2,read
 2022-01-12,290,287,0,3,read
-2022-01-13,144,141,0,1,too few whole files
+2022-01-13,144,141,0,1,fewer than two files on the grid
 2022-01-14,58,57,0,1,too few whole files
 2022-01-15,0,0,0,0,no files
 2022-01-16,189,188,0,2,read
@@ -2332,8 +2332,8 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-01-19,94,93,0,1,too few whole files
 2022-01-20,189,188,0,2,read
 2022-01-21,288,288,0,3,read
-2022-01-22,149,146,0,1,too few whole files
-2022-01-23,162,161,0,1,too few whole files
+2022-01-22,149,146,0,1,fewer than two files on the grid
+2022-01-23,162,161,0,1,fewer than two files on the grid
 2022-01-24,181,176,0,2,read
 2022-01-25,197,196,0,2,read
 2022-01-26,0,0,0,0,no files
@@ -2353,12 +2353,12 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-02-09,759,288,0,3,read
 2022-02-10,628,287,0,3,read
 2022-02-11,300,211,0,3,read
-2022-02-12,177,138,0,1,too few whole files
+2022-02-12,177,138,0,1,fewer than two files on the grid
 2022-02-13,269,267,0,2,read
 2022-02-14,124,122,0,2,read
 2022-02-15,288,288,0,3,read
 2022-02-16,190,189,0,2,read
-2022-02-17,187,185,0,1,too few whole files
+2022-02-17,187,185,0,1,fewer than two files on the grid
 2022-02-18,184,181,0,2,read
 2022-02-19,94,93,0,1,too few whole files
 2022-02-20,42,41,0,1,too few whole files
@@ -2374,11 +2374,11 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-03-02,209,206,0,2,read
 2022-03-03,288,288,0,3,read
 2022-03-04,288,288,0,3,read
-2022-03-05,141,141,0,1,too few whole files
-2022-03-06,166,165,0,1,too few whole files
+2022-03-05,141,141,0,1,fewer than two files on the grid
+2022-03-06,166,165,0,1,fewer than two files on the grid
 2022-03-07,288,288,0,3,read
 2022-03-08,94,93,0,1,too few whole files
-2022-03-09,136,133,0,1,too few whole files
+2022-03-09,136,133,0,1,fewer than two files on the grid
 2022-03-10,58,57,0,0,too few whole files
 2022-03-11,0,0,0,0,no files
 2022-03-12,190,189,0,2,read
@@ -2387,7 +2387,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-03-15,288,288,0,2,read
 2022-03-16,288,288,0,3,read
 2022-03-17,153,153,0,2,read
-2022-03-18,116,114,0,1,too few whole files
+2022-03-18,116,114,0,1,fewer than two files on the grid
 2022-03-19,0,0,0,0,no files
 2022-03-20,0,0,0,0,no files
 2022-03-21,0,0,0,0,no files
@@ -2397,7 +2397,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-03-25,288,288,0,3,read
 2022-03-26,288,288,0,3,read
 2022-03-27,288,288,0,3,read
-2022-03-28,251,249,0,1,too few whole files
+2022-03-28,251,249,0,1,fewer than two files on the grid
 2022-03-29,226,225,0,3,read
 2022-03-30,139,137,0,2,read
 2022-03-31,201,200,0,2,read
@@ -2408,8 +2408,8 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-04-05,228,224,0,2,read
 2022-04-06,212,211,0,3,read
 2022-04-07,212,210,0,2,read
-2022-04-08,102,101,0,1,too few whole files
-2022-04-09,116,114,0,1,too few whole files
+2022-04-08,102,101,0,1,fewer than two files on the grid
+2022-04-09,116,114,0,1,fewer than two files on the grid
 2022-04-10,0,0,0,0,no files
 2022-04-11,153,152,0,2,read
 2022-04-12,226,225,0,2,read
@@ -2421,25 +2421,25 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-04-18,0,0,0,0,no files
 2022-04-19,0,0,0,0,no files
 2022-04-20,0,0,0,0,no files
-2022-04-21,140,138,0,1,too few whole files
+2022-04-21,140,138,0,1,fewer than two files on the grid
 2022-04-22,0,0,0,0,no files
 2022-04-23,0,0,0,0,no files
 2022-04-24,0,0,0,0,no files
 2022-04-25,98,93,0,2,too few whole files
 2022-04-26,240,236,0,2,read
 2022-04-27,226,225,0,3,read
-2022-04-28,185,184,0,1,too few whole files
+2022-04-28,185,184,0,1,fewer than two files on the grid
 2022-04-29,252,249,0,3,read
 2022-04-30,288,288,0,3,read
 2022-05-01,269,268,0,2,read
 2022-05-02,98,97,0,1,too few whole files
 2022-05-03,290,287,0,3,read
 2022-05-04,288,288,0,3,read
-2022-05-05,154,153,0,1,too few whole files
+2022-05-05,154,153,0,1,fewer than two files on the grid
 2022-05-06,0,0,0,0,no files
 2022-05-07,0,0,0,0,no files
 2022-05-08,0,0,0,0,no files
-2022-05-09,122,118,0,0,too few whole files
+2022-05-09,122,118,0,0,fewer than two files on the grid
 2022-05-10,91,89,0,1,too few whole files
 2022-05-11,0,0,0,0,no files
 2022-05-12,0,0,0,0,no files
@@ -2483,7 +2483,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-06-19,200,199,0,2,read
 2022-06-20,82,81,0,1,too few whole files
 2022-06-21,430,181,0,3,read
-2022-06-22,311,221,0,1,too few whole files
+2022-06-22,311,221,0,1,fewer than two files on the grid
 2022-06-23,288,288,0,3,read
 2022-06-24,288,288,0,3,read
 2022-06-25,288,288,0,3,read
@@ -2496,11 +2496,11 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-07-02,154,153,0,2,read
 2022-07-03,124,121,0,2,read
 2022-07-04,288,288,0,3,read
-2022-07-05,222,220,0,1,too few whole files
+2022-07-05,222,220,0,1,fewer than two files on the grid
 2022-07-06,288,288,0,3,read
 2022-07-07,209,207,0,3,read
 2022-07-08,288,288,0,3,read
-2022-07-09,136,134,0,1,too few whole files
+2022-07-09,136,134,0,1,fewer than two files on the grid
 2022-07-10,100,97,0,0,too few whole files
 2022-07-11,288,288,0,3,read
 2022-07-12,392,286,0,3,read
@@ -2513,7 +2513,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-07-19,288,288,0,3,read
 2022-07-20,235,233,0,3,read
 2022-07-21,259,257,0,3,read
-2022-07-22,172,171,0,1,too few whole files
+2022-07-22,172,171,0,1,fewer than two files on the grid
 2022-07-23,63,62,0,0,too few whole files
 2022-07-24,288,288,0,3,read
 2022-07-25,211,209,0,3,read
@@ -2522,7 +2522,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-07-28,288,288,0,3,read
 2022-07-29,288,287,0,3,read
 2022-07-30,288,288,0,3,read
-2022-07-31,163,161,0,0,too few whole files
+2022-07-31,163,161,0,0,fewer than two files on the grid
 2022-08-01,288,288,0,3,read
 2022-08-02,288,288,0,3,read
 2022-08-03,195,193,0,2,read
@@ -2530,7 +2530,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-08-05,288,288,0,3,read
 2022-08-06,154,153,0,2,read
 2022-08-07,129,128,0,2,read
-2022-08-08,139,137,0,1,too few whole files
+2022-08-08,139,137,0,1,fewer than two files on the grid
 2022-08-09,285,283,0,3,read
 2022-08-10,263,261,0,3,read
 2022-08-11,288,288,0,3,read
@@ -2539,7 +2539,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-08-14,0,0,0,0,no files
 2022-08-15,185,184,0,2,read
 2022-08-16,266,261,0,2,read
-2022-08-17,196,193,0,1,too few whole files
+2022-08-17,196,193,0,1,fewer than two files on the grid
 2022-08-18,231,230,0,3,read
 2022-08-19,0,0,0,0,no files
 2022-08-20,153,152,0,2,read
@@ -2552,8 +2552,8 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-08-27,177,176,0,2,read
 2022-08-28,288,288,0,3,read
 2022-08-29,178,177,0,2,read
-2022-08-30,179,174,0,1,too few whole files
-2022-08-31,110,106,0,1,too few whole files
+2022-08-30,179,174,0,1,fewer than two files on the grid
+2022-08-31,110,106,0,1,fewer than two files on the grid
 2022-09-01,288,288,0,3,read
 2022-09-02,288,288,0,3,read
 2022-09-03,288,288,0,2,read
@@ -2570,9 +2570,9 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-09-14,254,237,0,3,read
 2022-09-15,272,270,0,3,read
 2022-09-16,250,249,0,2,read
-2022-09-17,223,220,0,1,too few whole files
-2022-09-18,145,144,0,1,too few whole files
-2022-09-19,207,204,0,1,too few whole files
+2022-09-17,223,220,0,1,fewer than two files on the grid
+2022-09-18,145,144,0,1,fewer than two files on the grid
+2022-09-19,207,204,0,1,fewer than two files on the grid
 2022-09-20,206,202,0,3,read
 2022-09-21,288,288,0,2,read
 2022-09-22,288,288,0,3,read
@@ -2596,10 +2596,10 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-10-10,180,176,0,2,read
 2022-10-11,275,271,0,3,read
 2022-10-12,288,288,0,3,read
-2022-10-13,169,165,0,1,too few whole files
-2022-10-14,117,116,0,1,too few whole files
+2022-10-13,169,165,0,1,fewer than two files on the grid
+2022-10-14,117,116,0,1,fewer than two files on the grid
 2022-10-15,180,176,0,2,read
-2022-10-16,105,104,0,1,too few whole files
+2022-10-16,105,104,0,1,fewer than two files on the grid
 2022-10-17,290,287,0,3,read
 2022-10-18,288,288,0,2,read
 2022-10-19,288,288,0,3,read
@@ -2610,19 +2610,19 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-10-24,187,186,0,2,read
 2022-10-25,288,288,0,3,read
 2022-10-26,202,199,0,2,read
-2022-10-27,101,100,0,1,too few whole files
+2022-10-27,101,100,0,1,fewer than two files on the grid
 2022-10-28,89,87,0,1,too few whole files
-2022-10-29,208,205,0,1,too few whole files
+2022-10-29,208,205,0,1,fewer than two files on the grid
 2022-10-30,293,287,0,3,read
-2022-10-31,154,153,0,1,too few whole files
+2022-10-31,154,153,0,1,fewer than two files on the grid
 2022-11-01,249,248,0,2,read
 2022-11-02,288,288,0,3,read
 2022-11-03,277,275,0,3,read
-2022-11-04,139,137,0,0,too few whole files
+2022-11-04,139,137,0,0,fewer than two files on the grid
 2022-11-05,288,288,0,3,read
 2022-11-06,232,228,0,2,read
-2022-11-07,186,183,0,1,too few whole files
-2022-11-08,196,193,0,1,too few whole files
+2022-11-07,186,183,0,1,fewer than two files on the grid
+2022-11-08,196,193,0,1,fewer than two files on the grid
 2022-11-09,288,288,0,3,read
 2022-11-10,288,288,0,3,read
 2022-11-11,288,288,0,3,read
@@ -2631,7 +2631,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-11-14,288,288,0,3,read
 2022-11-15,262,261,0,3,read
 2022-11-16,164,160,0,2,read
-2022-11-17,189,188,0,1,too few whole files
+2022-11-17,189,188,0,1,fewer than two files on the grid
 2022-11-18,211,209,0,2,read
 2022-11-19,288,288,0,3,read
 2022-11-20,288,288,0,3,read
@@ -2643,7 +2643,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-11-26,287,283,0,2,read
 2022-11-27,288,288,0,3,read
 2022-11-28,288,288,0,3,read
-2022-11-29,123,121,0,1,too few whole files
+2022-11-29,123,121,0,1,fewer than two files on the grid
 2022-11-30,0,0,0,0,no files
 2022-12-01,0,0,0,0,no files
 2022-12-02,285,284,0,3,read
@@ -2653,7 +2653,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-12-06,262,257,0,2,read
 2022-12-07,288,282,0,3,read
 2022-12-08,285,281,0,3,read
-2022-12-09,193,190,0,1,too few whole files
+2022-12-09,193,190,0,1,fewer than two files on the grid
 2022-12-10,189,188,0,2,read
 2022-12-11,172,171,0,2,read
 2022-12-12,189,188,0,2,read
@@ -2666,21 +2666,21 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2022-12-19,288,288,0,3,read
 2022-12-20,288,288,0,3,read
 2022-12-21,288,288,0,3,read
-2022-12-22,166,165,0,1,too few whole files
+2022-12-22,166,165,0,1,fewer than two files on the grid
 2022-12-23,0,0,0,0,no files
-2022-12-24,112,111,0,1,too few whole files
+2022-12-24,112,111,0,1,fewer than two files on the grid
 2022-12-25,288,288,0,3,read
 2022-12-26,288,288,0,2,read
 2022-12-27,232,203,0,2,read
 2022-12-28,100,98,0,1,too few whole files
 2022-12-29,288,288,0,3,read
-2022-12-30,165,164,0,1,too few whole files
+2022-12-30,165,164,0,1,fewer than two files on the grid
 2022-12-31,87,86,0,1,too few whole files
 2023-01-01,288,288,0,3,read
 2023-01-02,194,192,0,2,read
 2023-01-03,228,164,0,2,read
 2023-01-04,193,186,0,2,read
-2023-01-05,200,198,0,1,too few whole files
+2023-01-05,200,198,0,1,fewer than two files on the grid
 2023-01-06,288,288,0,3,read
 2023-01-07,288,288,0,3,read
 2023-01-08,288,288,0,3,read
@@ -2699,15 +2699,15 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-01-21,288,288,0,3,read
 2023-01-22,288,288,0,2,read
 2023-01-23,190,189,0,2,read
-2023-01-24,161,152,0,1,too few whole files
+2023-01-24,161,152,0,1,fewer than two files on the grid
 2023-01-25,288,288,0,3,read
-2023-01-26,246,244,0,1,too few whole files
+2023-01-26,246,244,0,1,fewer than two files on the grid
 2023-01-27,237,232,0,3,read
 2023-01-28,132,128,0,2,read
 2023-01-29,226,225,0,2,read
 2023-01-30,238,237,0,2,read
-2023-01-31,139,137,0,1,too few whole files
-2023-02-01,139,133,0,1,too few whole files
+2023-01-31,139,137,0,1,fewer than two files on the grid
+2023-02-01,139,133,0,1,fewer than two files on the grid
 2023-02-02,217,213,0,3,read
 2023-02-03,288,288,0,3,read
 2023-02-04,288,288,0,2,read
@@ -2718,7 +2718,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-02-09,215,211,0,2,read
 2023-02-10,290,287,0,3,read
 2023-02-11,220,218,0,3,read
-2023-02-12,146,142,0,1,too few whole files
+2023-02-12,146,142,0,1,fewer than two files on the grid
 2023-02-13,0,0,0,0,no files
 2023-02-14,91,89,0,1,too few whole files
 2023-02-15,0,0,0,0,no files
@@ -2726,7 +2726,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-02-17,288,288,0,2,read
 2023-02-18,288,288,0,3,read
 2023-02-19,290,287,0,3,read
-2023-02-20,118,117,0,1,too few whole files
+2023-02-20,118,117,0,1,fewer than two files on the grid
 2023-02-21,211,209,0,2,read
 2023-02-22,232,229,0,2,read
 2023-02-23,288,288,0,3,read
@@ -2736,8 +2736,8 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-02-27,288,288,0,3,read
 2023-02-28,288,288,0,3,read
 2023-03-01,288,288,0,3,read
-2023-03-02,139,133,0,0,too few whole files
-2023-03-03,222,217,0,1,too few whole files
+2023-03-02,139,133,0,0,fewer than two files on the grid
+2023-03-03,222,217,0,1,fewer than two files on the grid
 2023-03-04,202,201,0,2,read
 2023-03-05,189,188,0,2,read
 2023-03-06,211,209,0,2,read
@@ -2767,20 +2767,20 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-03-30,227,223,0,2,read
 2023-03-31,290,287,0,3,read
 2023-04-01,288,288,0,3,read
-2023-04-02,230,226,0,1,too few whole files
+2023-04-02,230,226,0,1,fewer than two files on the grid
 2023-04-03,203,198,0,3,read
 2023-04-04,260,256,0,3,read
 2023-04-05,292,286,0,2,read
 2023-04-06,288,288,0,3,read
 2023-04-07,288,288,0,3,read
 2023-04-08,284,282,0,3,read
-2023-04-09,162,161,0,0,too few whole files
+2023-04-09,162,161,0,0,fewer than two files on the grid
 2023-04-10,288,288,0,3,read
-2023-04-11,125,119,0,1,too few whole files
+2023-04-11,125,119,0,1,fewer than two files on the grid
 2023-04-12,215,212,0,2,read
 2023-04-13,55,54,0,1,too few whole files
 2023-04-14,174,172,0,2,read
-2023-04-15,141,140,0,1,too few whole files
+2023-04-15,141,140,0,1,fewer than two files on the grid
 2023-04-16,288,288,0,3,read
 2023-04-17,288,288,0,3,read
 2023-04-18,262,261,0,2,read
@@ -2791,8 +2791,8 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-04-23,288,288,0,3,read
 2023-04-24,288,288,0,3,read
 2023-04-25,94,93,0,1,too few whole files
-2023-04-26,105,101,0,1,too few whole files
-2023-04-27,181,179,0,1,too few whole files
+2023-04-26,105,101,0,1,fewer than two files on the grid
+2023-04-27,181,179,0,1,fewer than two files on the grid
 2023-04-28,201,200,0,2,read
 2023-04-29,288,288,0,3,read
 2023-04-30,288,288,0,3,read
@@ -2806,12 +2806,12 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-05-08,0,0,0,0,no files
 2023-05-09,74,73,0,0,too few whole files
 2023-05-10,10,9,0,1,too few whole files
-2023-05-11,207,204,0,1,too few whole files
+2023-05-11,207,204,0,1,fewer than two files on the grid
 2023-05-12,277,274,0,3,read
 2023-05-13,190,188,0,2,read
 2023-05-14,288,288,0,2,read
 2023-05-15,283,275,0,3,read
-2023-05-16,347,137,0,1,too few whole files
+2023-05-16,347,137,0,1,fewer than two files on the grid
 2023-05-17,157,153,0,2,read
 2023-05-18,288,288,0,2,read
 2023-05-19,288,288,0,3,read
@@ -2824,9 +2824,9 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-05-26,292,287,0,3,read
 2023-05-27,34,33,0,0,too few whole files
 2023-05-28,0,0,0,0,no files
-2023-05-29,105,104,0,1,too few whole files
-2023-05-30,118,117,0,1,too few whole files
-2023-05-31,158,152,0,1,too few whole files
+2023-05-29,105,104,0,1,fewer than two files on the grid
+2023-05-30,118,117,0,1,fewer than two files on the grid
+2023-05-31,158,152,0,1,fewer than two files on the grid
 2023-06-01,165,157,0,2,read
 2023-06-02,203,199,0,2,read
 2023-06-03,290,287,0,3,read
@@ -2835,7 +2835,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-06-06,296,272,13,3,read
 2023-06-07,290,273,4,2,read
 2023-06-08,288,288,0,3,read
-2023-06-09,218,215,0,1,too few whole files
+2023-06-09,218,215,0,1,fewer than two files on the grid
 2023-06-10,239,116,33,2,read
 2023-06-11,289,172,19,2,read
 2023-06-12,289,273,0,3,read
@@ -2843,16 +2843,16 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-06-14,288,288,0,3,read
 2023-06-15,268,267,0,3,read
 2023-06-16,288,288,0,3,read
-2023-06-17,191,178,1,1,too few whole files
+2023-06-17,191,178,1,1,fewer than two files on the grid
 2023-06-18,46,19,6,0,too few whole files
 2023-06-19,0,0,0,0,no files
 2023-06-20,36,35,0,1,too few whole files
 2023-06-21,288,288,0,3,read
-2023-06-22,289,220,67,1,too few whole files
+2023-06-22,289,220,67,1,fewer than two files on the grid
 2023-06-23,227,189,39,2,read
 2023-06-24,169,167,2,2,read
 2023-06-25,288,288,0,3,read
-2023-06-26,290,232,0,1,too few whole files
+2023-06-26,290,232,0,1,fewer than two files on the grid
 2023-06-27,290,192,0,2,read
 2023-06-28,289,226,0,2,read
 2023-06-29,289,237,0,3,read
@@ -2866,8 +2866,8 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-07-07,290,217,79,3,read
 2023-07-08,290,200,2,3,read
 2023-07-09,288,288,0,2,read
-2023-07-10,207,119,2,1,too few whole files
-2023-07-11,289,129,1,1,too few whole files
+2023-07-10,207,119,2,1,fewer than two files on the grid
+2023-07-11,289,129,1,1,fewer than two files on the grid
 2023-07-12,288,288,0,3,read
 2023-07-13,288,288,0,2,read
 2023-07-14,288,288,0,3,read
@@ -2878,7 +2878,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-07-19,288,288,0,3,read
 2023-07-20,290,235,49,2,read
 2023-07-21,290,217,80,2,read
-2023-07-22,165,164,0,1,too few whole files
+2023-07-22,165,164,0,1,fewer than two files on the grid
 2023-07-23,0,0,0,0,no files
 2023-07-24,0,0,0,0,no files
 2023-07-25,0,0,0,0,no files
@@ -2892,9 +2892,9 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-08-02,288,288,0,3,read
 2023-08-03,288,288,0,3,read
 2023-08-04,288,288,0,2,read
-2023-08-05,255,169,88,1,too few whole files
+2023-08-05,255,169,88,1,fewer than two files on the grid
 2023-08-06,199,198,0,2,read
-2023-08-07,213,137,48,1,too few whole files
+2023-08-07,213,137,48,1,fewer than two files on the grid
 2023-08-08,249,249,0,2,read
 2023-08-09,289,153,0,2,read
 2023-08-10,289,207,7,2,read
@@ -2968,12 +2968,12 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-10-17,290,266,21,3,read
 2023-10-18,288,288,0,2,read
 2023-10-19,290,265,19,2,read
-2023-10-20,180,136,55,1,too few whole files
+2023-10-20,180,136,55,1,fewer than two files on the grid
 2023-10-21,289,243,42,3,read
 2023-10-22,288,288,0,2,read
 2023-10-23,290,249,40,3,read
 2023-10-24,290,251,42,3,read
-2023-10-25,289,163,10,1,too few whole files
+2023-10-25,289,163,10,1,fewer than two files on the grid
 2023-10-26,289,249,0,2,read
 2023-10-27,290,263,29,3,read
 2023-10-28,288,288,0,3,read
@@ -2983,7 +2983,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-11-01,288,288,0,3,read
 2023-11-02,288,288,0,3,read
 2023-11-03,288,288,0,3,read
-2023-11-04,289,223,70,1,too few whole files
+2023-11-04,289,223,70,1,fewer than two files on the grid
 2023-11-05,289,270,21,3,read
 2023-11-06,288,288,0,3,read
 2023-11-07,290,241,55,2,read
@@ -3005,7 +3005,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-11-23,288,288,0,3,read
 2023-11-24,290,198,90,2,read
 2023-11-25,290,267,33,3,read
-2023-11-26,177,176,0,1,too few whole files
+2023-11-26,177,176,0,1,fewer than two files on the grid
 2023-11-27,0,0,0,0,no files
 2023-11-28,0,0,0,0,no files
 2023-11-29,0,0,0,0,no files
@@ -3027,11 +3027,11 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2023-12-15,0,0,0,0,no files
 2023-12-16,0,0,0,0,no files
 2023-12-17,0,0,0,0,no files
-2023-12-18,195,181,16,1,too few whole files
+2023-12-18,195,181,16,1,fewer than two files on the grid
 2023-12-19,289,262,26,3,read
 2023-12-20,246,226,16,2,read
 2023-12-21,288,288,0,3,read
-2023-12-22,237,223,13,1,too few whole files
+2023-12-22,237,223,13,1,fewer than two files on the grid
 2023-12-23,288,288,0,3,read
 2023-12-24,288,288,0,3,read
 2023-12-25,288,288,0,3,read
@@ -3131,20 +3131,20 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2024-03-28,288,288,0,3,read
 2024-03-29,288,288,0,3,read
 2024-03-30,292,192,11,3,read
-2024-03-31,290,250,40,1,too few whole files
+2024-03-31,290,250,40,1,fewer than two files on the grid
 2024-04-01,288,288,0,3,read
 2024-04-02,15,15,0,0,too few whole files
 2024-04-03,0,0,0,0,no files
 2024-04-04,283,280,0,3,read
 2024-04-05,289,280,7,2,read
-2024-04-06,186,152,38,1,too few whole files
+2024-04-06,186,152,38,1,fewer than two files on the grid
 2024-04-07,249,249,0,3,read
 2024-04-08,288,288,0,3,read
 2024-04-09,265,264,0,2,read
 2024-04-10,242,235,0,2,read
 2024-04-11,290,187,1,2,read
 2024-04-12,290,187,1,2,read
-2024-04-13,212,146,56,0,too few whole files
+2024-04-13,212,146,56,0,fewer than two files on the grid
 2024-04-14,288,288,0,3,read
 2024-04-15,290,277,0,2,read
 2024-04-16,288,288,0,3,read
@@ -3177,13 +3177,13 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2024-05-13,287,266,20,3,read
 2024-05-14,289,254,29,2,read
 2024-05-15,275,265,10,3,read
-2024-05-16,288,208,3,1,too few whole files
+2024-05-16,288,208,3,1,fewer than two files on the grid
 2024-05-17,260,225,0,3,read
 2024-05-18,288,288,0,2,read
 2024-05-19,288,288,0,3,read
 2024-05-20,288,288,0,3,read
 2024-05-21,288,288,0,3,read
-2024-05-22,248,201,48,1,too few whole files
+2024-05-22,248,201,48,1,fewer than two files on the grid
 2024-05-23,216,209,8,3,read
 2024-05-24,288,288,0,3,read
 2024-05-25,288,288,0,3,read
@@ -3214,11 +3214,11 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2024-06-19,290,251,42,2,read
 2024-06-20,290,227,69,2,read
 2024-06-21,288,288,0,3,read
-2024-06-22,148,130,17,0,too few whole files
+2024-06-22,148,130,17,0,fewer than two files on the grid
 2024-06-23,290,243,45,2,read
 2024-06-24,288,288,0,3,read
 2024-06-25,290,236,51,3,read
-2024-06-26,290,246,48,1,too few whole files
+2024-06-26,290,246,48,1,fewer than two files on the grid
 2024-06-27,288,288,0,3,read
 2024-06-28,261,261,0,3,read
 2024-06-29,0,0,0,0,no files
@@ -3231,11 +3231,11 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2024-07-06,288,285,0,3,read
 2024-07-07,288,286,0,3,read
 2024-07-08,269,259,0,2,read
-2024-07-09,288,274,1,1,too few whole files
+2024-07-09,288,274,1,1,fewer than two files on the grid
 2024-07-10,287,215,38,2,read
 2024-07-11,288,287,0,3,read
 2024-07-12,289,285,2,3,read
-2024-07-13,290,196,56,1,too few whole files
+2024-07-13,290,196,56,1,fewer than two files on the grid
 2024-07-14,288,2,2,0,too few whole files
 2024-07-15,292,251,36,3,read
 2024-07-16,289,261,24,2,read
@@ -3352,8 +3352,8 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2024-11-04,288,288,0,2,read
 2024-11-05,288,288,0,3,read
 2024-11-06,288,288,0,3,read
-2024-11-07,254,197,56,1,too few whole files
-2024-11-08,290,147,58,1,too few whole files
+2024-11-07,254,197,56,1,fewer than two files on the grid
+2024-11-08,290,147,58,1,fewer than two files on the grid
 2024-11-09,289,285,0,2,read
 2024-11-10,288,288,0,3,read
 2024-11-11,288,288,0,3,read
@@ -3369,7 +3369,7 @@ date,listed,five_minute_files,late_files,on_the_grid,state
 2024-11-21,288,288,0,2,read
 2024-11-22,288,288,0,3,read
 2024-11-23,290,260,26,3,read
-2024-11-24,292,190,34,1,too few whole files
+2024-11-24,292,190,34,1,fewer than two files on the grid
 2024-11-25,288,288,0,3,read
 2024-11-26,288,288,0,2,read
 2024-11-27,288,288,0,3,read

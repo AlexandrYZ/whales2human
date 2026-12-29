@@ -20,18 +20,18 @@ SHARE = LinearSegmentedColormap.from_list("share", ["#dbe7f3", "#7fa9d4", "#1f5f
 
 
 def main(out, days=HERE / "days.csv"):
-    d = pd.read_csv(days, parse_dates=["date"])
-    years = sorted(d.date.dt.year.unique())
+    d = pd.read_csv(days, parse_dates=["date_utc"])
+    years = sorted(d.date_utc.dt.year.unique())
     grid = np.full((len(years), 366), np.nan)
-    leap = pd.to_datetime("2024-" + d.date.dt.strftime("%m-%d")).dt.dayofyear - 1  # one column for each date
-    grid[d.date.dt.year - years[0], leap] = d.percent.where(d.state == "answer")
+    leap = pd.to_datetime("2024-" + d.date_utc.dt.strftime("%m-%d")).dt.dayofyear - 1  # one column for each date
+    grid[d.date_utc.dt.year - years[0], leap] = d.percent_with_a_whale.where(d.state == "answer")
     fig, a = plt.subplots(figsize=(10, 4.2))
     a.set_facecolor("white")
     shade = a.imshow(np.repeat(grid, 10, axis=0)[: 10 * len(years)], aspect="auto", cmap=SHARE, vmin=0, vmax=100, interpolation="none", extent=(0, 366, len(years) - 0.5, -0.5))
     for y in range(len(years) - 1):
         a.axhline(y + 0.5, color="white", lw=5)
     shut = d[d.state == "kept closed by T-1778"]
-    for y, g in shut.groupby(shut.date.dt.year):
+    for y, g in shut.groupby(shut.date_utc.dt.year):
         k = leap[g.index]
         a.barh(y - years[0], k.max() - k.min() + 1, left=k.min(), height=0.62, facecolor="none", edgecolor=CLOSED, hatch="////", lw=0)
     first = pd.date_range("2024-01-01", periods=12, freq="MS").dayofyear.to_numpy() - 1

@@ -1,7 +1,9 @@
 """Is a sperm whale in a recording of grid.csv, and could it have been heard? The rule of ../oregon-pair (T-1778) for hydrophone 105 as in ../oregon-seasons
 
 python3 read.py run RAW OUT [K N]       one small table for each recording. Prints no result. RAW as ../oregon-seasons/fetch.py leaves it, OUT a folder outside the repository. With K and N a worker takes the K-th of every N
-python3 read.py table OUT BUOY          recordings.csv, days.csv and months.csv, once every recording is there. BUOY holds the wind of the years 2015 to 2024 of two buoys, WIND says of which files
+python3 read.py wind BUOY               the 17 files of wind that WIND names, from NOAA's National Data Buoy Center
+python3 read.py table OUT BUOY          recordings.csv, trains.csv, days.csv and months.csv, once every recording is there
+python3 read.py again                   makes days.csv and months.csv once more from recordings.csv in this folder, and stops if they are not the same. Then what the two AI models say, counted
 python3 read.py draw RAW OUT BLIND      pictures of all recordings with a whale that no reviewer has seen yet, mixed with 48 without. From recordings.csv in this folder. The key goes to OUT/key-days.csv
 python3 read.py judged OUT A.csv B.csv  their answers, in days-judged.csv. With it in this folder, table fills the columns of the reviewers
 """
@@ -23,7 +25,7 @@ from fetch import outside, pinned, same, save  # noqa: E402
 pilot.MEND = True  # one sample in 476 is false on the days of FAULT, ../oregon-seasons/mend.py
 FAULT = "2022-01-27", "2022-02-10"
 pilot.PINGS |= {("2015-08-03", "2016-07-21"): 2.1500, ("2018-06-25", "2019-06-19"): 1.8808, ("2024-08-22", "2024-12-31"): 1.8808}  # ../oregon-summers/period.txt and period.txt
-DEPLOYMENTS = {  # first day, number and serial number of the hydrophone, by OOI's list of deployments
+DEPLOYMENTS = {  # first day, number and serial number of the hydrophone, by OOI's list of deployments. Each recording lies between the begin and the end of its deployment
     "2015-08-03": (2, "ATOSU-58324-00013"),
     "2016-07-22": (3, "ATOSU-58324-00015"),
     "2017-08-10": (4, "ATOSU-58324-00013"),
@@ -49,6 +51,10 @@ WIND = {  # https://www.ndbc.noaa.gov/data/historical/stdmet/BUOYhYEAR.txt.gz. 4
     46098: weather.PINS | {2018: "e67b948c0745b54096560a8d3eb7ba242fa37fcc027f6c3fa62928e1e8eb6016", 2019: "9daa9fb670724e98659c323c3b08cc166a4663b323453b777070115d263b71f0", 2024: "d3590489c987ef40c12f981477870ba8115597a6f1bc2f5fdc01e33eb1cb89fc"},
 }
 OTHER = "other or more sound than five minutes of this hydrophone"
+MODELS = "gpt_6_3_astra", "claude_fable_5_2"  # the columns with what each says of a picture of the recording: sperm whale, not, cannot tell, or nothing if it was not shown
+WHOLE = ["train", "knocks", "trains", "clicks", "mended", "counts", "whale", "included_in_day", "gaps", "back", "clipped"]
+COLUMNS = """begin_utc date_utc oregon_date sun_deg deployment hydrophone state counts included_in_day whale gpt_6_3_astra claude_fable_5_2 knocks trains loudest_db longest_s clicks floor_db
+    wind_46050_m_s wind_46050_min wind_46098_m_s wind_46098_min seconds gaps gap_s packets_out_of_time clipped ping_s ping_in mended read_before_for other_recordings_of_the_day_read_for file""".split()
 STATION = 44.3695, -124.9537  # degrees north and east, OOI's list of deployments
 
 
@@ -102,40 +108,43 @@ def sun(utc):
 
 
 def before(q):
-    """Which recordings, and which days, had we or T-1778 read before for whales?"""
+    """Which recordings, and which other recordings of the same UTC day, had we or others here read for whales before this table?"""
     lists = {
+        "T-1778": "oregon-pair/files.csv",
+        "T-2782": "oregon-ends/inputs.csv.gz",
         "T-5004": "oregon-seasons/slots.csv",
         "T-5004, winter and summer": "oregon-seasons/winter.csv",
         "T-5004, test of hearing": "oregon-seasons/tried.csv",
-        "T-5040, five summers": "oregon-summers/files.csv",
-        "March to July": "oregon-days/season.csv",
-        "T-1778": "oregon-pair/files.csv",
+        "T-5004, a person's marks": "oregon-seasons/analyst.csv",
+        "T-5040": "oregon-summers/files.csv",
+        "season.md": "oregon-days/season.csv",
     }
     same, day = pd.Series("", q.index), pd.Series("", q.index)
     for name, path in lists.items():
         k = pd.read_csv(HERE.parent / path)
+        if "date" not in k:
+            k = k.file.str.extract(r"(?P<date>\d{4}-\d\d-\d\d)T(?P<time>\d\d:\d\d)")
         at = set(zip(k.date, k.time.str[:5]))
         here = pd.Series([v in at for v in zip(q.date, q.time.str[:5])], q.index)
+        others = q.date.map(pd.Series([d for d, _ in at]).value_counts()).fillna(0) - here
         same[here] += "; " + name
-        day[q.date.isin(k.date) & ~here] += "; " + name
+        day[others > 0] += "; " + name
     return same.str[2:], day.str[2:]
 
 
 def reviewed():
-    """What the two reviewers have said of recordings with a whale, in all rounds. Of the days of FAULT only what they said of the mended sound"""
+    """What the two AI models have said of the pictures of recordings, in all rounds: of all that have a whale by the rule, and of some without. Of the days of FAULT only what they said of the mended sound"""
     old = [pd.read_csv(HERE.parent / "oregon-seasons" / f"{n}.csv") for n in ("judged", "judged-rest", "winter-judged", "winter-judged-rest", "winter-judged-mended")]
     old[2:4] = [k[~k.date.between(*FAULT)] for k in old[2:4]]
     k = pd.concat([*old, *(pd.read_csv(f) for f in (HERE / "season-judged.csv", HERE / "days-judged.csv") if f.exists())])
-    k = k[k.yes == 1]
     assert not k.duplicated(["date", "time"]).any() and k[["a", "b"]].isin(judges.ANSWERS).all(axis=None)
-    return k[["date", "time", "a", "b"]]
+    return k[["date", "time", "yes", "a", "b"]]
 
 
 def draw(raw, out, blind):
-    t, k = pd.read_csv(HERE / "recordings.csv", dtype={"date": str}), reviewed()
-    t["date"], t["time"] = t.begin_utc.str[:10], t.begin_utc.str[11:19]
-    t = t.assign(yes=(t.whale == 1).astype(int), season=t.date.str[:7], odd=0)
-    new = t[(t.yes == 1) & ~pd.Series(list(zip(t.date, t.time))).isin(set(zip(k.date, k.time)))]
+    t = pd.read_csv(HERE / "recordings.csv")
+    t = t.assign(date=t.date_utc, time=t.begin_utc.str[11:19], yes=(t.whale == 1).astype(int), season=t.date_utc.str[:7], odd=0)
+    new = t[(t.yes == 1) & t[MODELS[0]].isna()]
     rest, r = t[(t.yes == 0) & (t.counts == 1) & (t.read_before_for.fillna("") == "")], np.random.default_rng(534)
     odd = (rest.knocks == 1) | (rest.clicks >= pilot.DENSE)
     none = [g.sample(24, random_state=int(r.integers(1 << 30))).assign(odd=n) for n, g in enumerate((rest[(rest.trains == 0) & ~odd], rest[odd]))]
@@ -145,99 +154,124 @@ def draw(raw, out, blind):
 
 def by_day(t, archive):
     """A row for each day of the archive, UTC. A day has an answer if two of its recordings count"""
-    g = t.groupby("date").agg(read=("time", "size"), count=("counts", "sum"), knocking=("state", lambda v: (v == "knocking").sum()), with_a_whale=("whale", "sum"), both_reviewers=("both", "sum"))
-    d = archive[["date", "state"]].merge(g.astype(float).reset_index(), how="left", on="date")
+    yes = (t.whale == 1).astype(int)
+    q = pd.DataFrame(dict(date_utc=t.date_utc, one=1, counted=t.counts, knocking=(t.state == "knocking").astype(int), whale=yes, both=yes * t[list(MODELS)].eq(judges.ANSWERS[0]).all(axis=1)))
+    g = q.groupby("date_utc").agg(recordings_read=("one", "sum"), recordings_counted=("counted", "sum"), knocking=("knocking", "sum"), with_a_whale=("whale", "sum"), with_a_whale_by_both_models_too=("both", "sum"))
+    d = archive.rename(columns=dict(date="date_utc"))[["date_utc", "state"]].merge(g.astype(float).reset_index(), how="left", on="date_utc")
     mine = d.state == "read"
-    d.loc[mine, "state"] = np.where(d["count"][mine] >= 2, "answer", "fewer than two recordings that count")
-    d.loc[d.state != "answer", ["with_a_whale", "both_reviewers"]] = np.nan
-    return d.assign(percent=100 * d.with_a_whale / d["count"])
+    d.loc[mine, "state"] = np.where(d.recordings_counted[mine] >= 2, "answer", "fewer than two recordings that count")
+    d.loc[d.state != "answer", ["with_a_whale", "with_a_whale_by_both_models_too"]] = np.nan
+    day = pd.to_datetime(d.date_utc)
+    minutes = (day - day.dt.to_period("Q").dt.start_time).dt.total_seconds() / 60
+    d.insert(2, "recordings_scheduled", ((minutes + 1440 - 1) // 520 - (minutes - 1) // 520).astype(int))  # how many of the grid fall on this day, sound or not
+    return d.assign(percent_with_a_whale=100 * d.with_a_whale / d.recordings_counted)
 
 
 def by_month(d):
     """Every month from the first to the last, also those without an answer. Three shares that are not the same: of all recordings, of the recordings of a day and then the mean of the days, and of the days with a whale in any recording"""
     k = d[d.state == "answer"]
-    k = k.assign(month=k.date.str[:7], any=(k.with_a_whale > 0).astype(float))
-    m = k.groupby("month").agg(
-        days=("date", "size"), recordings=("count", "sum"), with_a_whale=("with_a_whale", "sum"), knocking=("knocking", "sum"), days_with_a_whale=("any", "sum"), both_reviewers=("both_reviewers", "sum"), percent_mean_of_the_days=("percent", "mean")
-    )
-    m["percent_of_recordings"], m["percent_of_days"] = 100 * m.with_a_whale / m.recordings, 100 * m.days_with_a_whale / m.days
-    m = m.reindex(sorted(set(d.date.str[:7]))).rename_axis("month").reset_index()
-    whole = ["days", "recordings", "with_a_whale", "knocking", "days_with_a_whale", "both_reviewers"]
+    k = k.assign(month=k.date_utc.str[:7], days=1, days_with_a_whale=(k.with_a_whale > 0).astype(int))
+    whole = ["days", "recordings_counted", "knocking", "with_a_whale", "with_a_whale_by_both_models_too", "days_with_a_whale"]
+    m = k.groupby("month")[whole].sum()
+    m["percent_mean_of_the_days"] = k.groupby("month").percent_with_a_whale.mean()
+    m["percent_of_recordings"], m["percent_of_days"] = 100 * m.with_a_whale / m.recordings_counted, 100 * m.days_with_a_whale / m.days
+    m = m.reindex(sorted(set(d.date_utc.str[:7]))).rename_axis("month").reset_index()
     m[whole] = m[whole].astype("Int64")
     return m
+
+
+def summaries(t):
+    """days.csv and months.csv from the recordings"""
+    d = by_day(t, pd.read_csv(HERE / "archive.csv"))
+    m = by_month(d)
+    whole = ["recordings_read", "recordings_counted", "knocking", "with_a_whale", "with_a_whale_by_both_models_too"]
+    d[whole] = d[whole].astype("Int64")
+    return d.round(dict(percent_with_a_whale=1)), m.round(1)
+
+
+def trains(t, out):
+    """A row for each train of clicks that passes as a sperm whale, also where the station knocks. The seconds count from the first sample, gaps in the file not added"""
+    rows = []
+    for r in t[t.trains > 0].itertuples():
+        z = np.load(out / f"{r.date}T{r.time[:5].replace(':', '')}.npz")
+        assert z["train"].max() + 1 == r.trains
+        for k in range(r.trains):
+            at = z["sample"][z["train"] == k] / pilot.FS
+            rows.append((r.begin_utc, r.state, k + 1, round(at[0], 2), round(at[-1], 2), len(at), round(float(np.median(np.diff(at))), 3)))
+    return pd.DataFrame(rows, columns=["begin_utc", "state", "train", "first_click_s", "last_click_s", "clicks", "middle_gap_s"])
 
 
 def table(out, buoy):
     q, pins = pd.read_csv(HERE / "grid.csv"), pinned(HERE / "grid.csv")
     rows = [pd.read_csv(out / f"{r.date}T{r.time[:5].replace(':', '')}.csv") for r in q.itertuples()]  # stops if one is missing
     assert all(len(x) == 1 and x.sha256[0] == pins[f] for x, f in zip(rows, q.file)), "a row of OUT is not from the file of the list"
-    t = pd.concat([q[["date", "time"]], pd.concat(rows, ignore_index=True)], axis=1)
+    t = pd.concat([q, pd.concat(rows, ignore_index=True)], axis=1)
     read = t.state != OTHER
     assert t.state.isin(["usable", "knocking", "short", "ping not found", OTHER]).all() and t[read][["train", "knocks", "clicks", "trains", "floor_db"]].notna().all(axis=None), "an answer is missing"
     t["counts"] = t.state.isin(["usable", "knocking"]).astype(int)
     t["whale"] = np.where(t.counts == 1, ((t.state == "usable") & (t.train == 1)).astype(int), np.nan)
-    t = t.merge(reviewed(), how="left", on=["date", "time"])
-    t[["a", "b"]] = t[["a", "b"]].where(t.whale == 1)
-    t["both"] = np.where((t.whale == 1) & t.a.isna(), np.nan, np.where(t.counts == 1, (t.a == judges.ANSWERS[0]) & (t.b == judges.ANSWERS[0]), np.nan))
-    print(f"recordings with a whale: {(t.whale == 1).sum()}, not seen by a reviewer yet: {((t.whale == 1) & t.a.isna()).sum()}, both say sperm whale: {(t.both == 1).sum()}")
+    t["included_in_day"] = t.counts * (t.groupby("date").counts.transform("sum") >= 2)
+    t = t.merge(reviewed(), how="left", on=["date", "time"]).rename(columns=dict(zip("ab", MODELS)))
+    assert (t.yes.isna() | (t.yes == t.whale)).all(), "a model has seen it as something else than what it is now"
     begin = pd.to_datetime(t.date + " " + t.time).dt.tz_localize("UTC")
-    t["begin_utc"], t["oregon_date"] = begin.dt.strftime("%Y-%m-%dT%H:%M:%SZ"), begin.dt.tz_convert("America/Los_Angeles").dt.strftime("%Y-%m-%d")
+    t["begin_utc"], t["date_utc"], t["oregon_date"] = begin.dt.strftime("%Y-%m-%dT%H:%M:%SZ"), t.date, begin.dt.tz_convert("America/Los_Angeles").dt.strftime("%Y-%m-%d")
     t["sun_deg"] = sun(begin).round(1)
-    t["deployment"] = [DEPLOYMENTS[max(s for s in DEPLOYMENTS if s <= d)][0] for d in t.date]
+    t["deployment"], t["hydrophone"] = zip(*(DEPLOYMENTS[max(s for s in DEPLOYMENTS if s <= d)] for d in t.date))
+    middle = pd.DatetimeIndex(begin.dt.tz_localize(None) + pd.Timedelta(seconds=150))
     for name, years in WIND.items():
         w = weather.buoy(buoy, years, name)
-        middle = pd.DatetimeIndex(begin.dt.tz_localize(None) + pd.Timedelta(seconds=150))
         at = w.index.get_indexer(middle, method="nearest", tolerance=pd.Timedelta("30min"))
         t[f"wind_{name}_m_s"] = np.where(at >= 0, w.to_numpy()[at], np.nan)
         t[f"wind_{name}_min"] = np.where(at >= 0, (w.index[at] - middle) / pd.Timedelta("1min"), np.nan)
     t["read_before_for"], t["other_recordings_of_the_day_read_for"] = before(t)
-    t["file"] = q.file
-    whole = ["train", "knocks", "trains", "clicks", "mended", "counts", "whale", "gaps", "back", "clipped"]
-    t[whole] = t[whole].astype("Int64")
-    first = [
-        "begin_utc",
-        "oregon_date",
-        "sun_deg",
-        "deployment",
-        "state",
-        "counts",
-        "whale",
-        "a",
-        "b",
-        "knocks",
-        "trains",
-        "loudest_db",
-        "longest_s",
-        "clicks",
-        "floor_db",
-        "wind_46050_m_s",
-        "wind_46050_min",
-        "wind_46098_m_s",
-        "wind_46098_min",
-        "seconds",
-        "gaps",
-        "gap_s",
-        "back",
-        "clipped",
-        "ping_s",
-        "ping_in",
-        "mended",
-    ]
-    save(t[[*first, "read_before_for", "other_recordings_of_the_day_read_for", "file", "sha256"]].rename(columns={"back": "packets_out_of_time", "a": "gpt_6_3_astra", "b": "claude_fable_5_2"}), "recordings.csv")
-    a = pd.read_csv(HERE / "archive.csv")
-    d = by_day(t, a)
-    shown = d.assign(percent=d.percent.round(1))
-    whole = ["read", "count", "knocking", "with_a_whale", "both_reviewers"]
-    shown[whole] = shown[whole].astype("Int64")
-    save(shown, "days.csv")
-    save(by_month(d).round(1), "months.csv")
-    print(t.state.value_counts().to_string())
-    print(d.state.value_counts().to_string())
+    t[WHOLE] = t[WHOLE].astype("Int64")
+    save(trains(t, out), "trains.csv")
+    t = t.rename(columns={"back": "packets_out_of_time"})[COLUMNS]
+    save(t, "recordings.csv")
+    for name, k in zip(("days.csv", "months.csv"), summaries(t)):
+        save(k, name)
+    said(t)
     for name in ("slots", "winter"):  # the same recordings, read twice
-        old = pd.read_csv(HERE.parent / "oregon-seasons" / f"{name}-files.csv").merge(t, on=["date", "time"], suffixes=("_then", ""))
-        print(f"{name}: {len(old)} recordings of the grid were read in this count, another answer now in {int(((old.train_then * (1 - old.knocks_then)) != old.whale.fillna(-1)).sum())}")
+        old = pd.read_csv(HERE.parent / "oregon-seasons" / f"{name}-files.csv").assign(begin_utc=lambda v: v.date + "T" + v.time + "Z").merge(t, on="begin_utc", suffixes=("_then", ""))
+        print(f"{name}: {len(old)} recordings of the grid were read in this count, another answer now in {int(((old.train * (1 - old.knocks_then)) != old.whale.fillna(-1)).sum())}")
+
+
+def said(t):
+    """What the page says of the recordings and of the two models"""
+    print(t.state.value_counts().to_string())
+    word = judges.ANSWERS[0]
+    odd = (t.knocks == 1) | (t.clicks >= pilot.DENSE)
+    for name, k in (("with a whale by the rule", t.whale == 1), ("without one, no train and few clicks", (t.whale == 0) & ~odd), ("without one, although there is knocking or many clicks", (t.whale == 0) & odd)):
+        a, b = (t[m][k & t[m].notna()] == word for m in MODELS)
+        print(f"{name}: {k.sum()} recordings, seen by both models {len(a)}, both say sperm whale {(a & b).sum()}, one of them {(a ^ b).sum()}")
+
+
+def again():
+    """The two summaries once more, from the table that is here"""
+    t = pd.read_csv(HERE / "recordings.csv")
+    assert not t.begin_utc.duplicated().any() and t[list(MODELS)][t.whale == 1].isin(judges.ANSWERS).all(axis=None), "a recording stands there twice, or a whale has not been seen by both models"
+    for name, k in zip(("days.csv", "months.csv"), summaries(t)):
+        assert k.to_csv(index=False) == (HERE / name).read_text(), f"{name} is not what recordings.csv gives"
+        print(name, "is what recordings.csv gives:", len(k), "rows")
+    print(pd.read_csv(HERE / "days.csv").state.value_counts().to_string())
+    said(t)
+    k = pd.read_csv(HERE / "trains.csv").groupby("begin_utc").size()
+    assert (t.set_index("begin_utc").trains.fillna(0).sub(k, fill_value=0) == 0).all(), "trains.csv has another number of trains"
+
+
+def wind(buoy):
+    """NOAA's files, each held against its SHA-256 when it is read"""
+    import urllib.request
+
+    outside(buoy).mkdir(parents=True, exist_ok=True)
+    for name, years in WIND.items():
+        for year in years:
+            file = f"{name}h{year}.txt.gz"
+            if not (buoy / file).exists():
+                urllib.request.urlretrieve(f"https://www.ndbc.noaa.gov/data/historical/stdmet/{file}", buoy / file)
+            print(file)
 
 
 if __name__ == "__main__":
-    todo = {"run": lambda raw, out, k=0, n=1: run(raw, out, str(k), str(n)), "table": table, "draw": draw, "judged": lambda out, a, b: judges.answers(out, a, b, "key-days.csv", "days-judged.csv")}
+    todo = {"again": again, "wind": wind, "run": lambda raw, out, k=0, n=1: run(raw, out, str(k), str(n)), "table": table, "draw": draw, "judged": lambda out, a, b: judges.answers(out, a, b, "key-days.csv", "days-judged.csv")}
     todo[sys.argv[1]](*map(pathlib.Path, sys.argv[2:]))

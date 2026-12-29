@@ -34,6 +34,7 @@ def main(files, late):
         shut |= (day.index >= a) & (day.index <= b)
     good = (day.five_minute_files >= LEAST) & (day.on_the_grid >= 2) & ~shut
     day["state"] = "too few whole files"
+    day.loc[day.five_minute_files >= LEAST, "state"] = "fewer than two files on the grid"
     day.loc[day.listed == 0, "state"] = "no files"
     day.loc[good, "state"] = "read"
     day.loc[shut, "state"] = "kept closed by T-1778"
