@@ -77,7 +77,7 @@ def date_row(lines, day):
     require(0 <= same_joint <= same and 0 <= joint - right - same_joint <= ties,
             f"{day} inconsistent joint credits")
     robust = one(lines, lambda row: row[:2] == [day, "A-either-origin"])
-    stable_right, stable_swap, abstain = map(int, robust[2:5])
+    stable_right, stable_swap, abstain = map(int, robust[6:9])
     require(stable_right + stable_swap + abstain == n, f"{day} invalid clock partition")
     grid = one(lines, lambda row: row[:5] == [day, "A", "either", "origin", "right/wrong"])
     steps = RADII_STEPS[day]
@@ -87,7 +87,7 @@ def date_row(lines, day):
         "n": n, "pace": pace, "joint": joint,
         "same": same, "ties": ties, "first_same": first_same,
         "nominal": policy_row(n, pace, right, swapped, divided_pace),
-        "clock": policy_row(n, pace, stable_right, stable_swap, Fraction(robust[5])),
+        "clock": policy_row(n, pace, stable_right, stable_swap, Fraction(robust[9])),
     }
 
 

@@ -52,7 +52,7 @@ def score(day, text):
         rf"^{day} A (\d+) (\d+) (\d+) (\d+) (\d+|-) ([\d.]+) ([\d.]+)$", text
     )
     cr, cs, ca, cp = unique(
-        rf"^{day} A-either-origin (\d+) (\d+) (\d+) ([\d.]+)$", text
+        rf"^{day} A-either-origin right swap abstain pace-credit (\d+) (\d+) (\d+) ([\d.]+)$", text
     )
     right, swap, same, ties, cr, cs, ca = map(int, (right, swap, same, ties, cr, cs, ca))
     assert n == pw + pl + pt == right + swap + same + ties == cr + cs + ca
