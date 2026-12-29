@@ -1,6 +1,9 @@
 """Check case membership from individual marks and refit by ridge normal equations."""
 
+from bisect import bisect_left
 from collections import defaultdict
+from decimal import Decimal
+import json
 from math import log, log1p
 from pathlib import Path
 import sys
@@ -68,7 +71,7 @@ def reconstruct(tags):
                 log1p(before.odba), log1p(before.strokes / before.length),
                 log1p(buzz.odba), log1p(buzz.strokes / buzz.length),
             )
-            rows.append(score.Case(tag, buzz.start, max(gap, score.Decimal(0)), features))
+            rows.append(score.Case(tag, buzz.start, max(gap, Decimal(0)), features))
     return sorted(rows, key=lambda row: (row.tag, row.start))
 
 
@@ -93,6 +96,39 @@ def refit(cases):
             weights = np.linalg.solve(fitting.T @ fitting + penalty, fitting.T @ responses[~hold])
             predictions[hold, index] = design[hold] @ weights
     return predictions
+
+
+def gap_extrapolation(tags, cases, worst_date):
+    preceding = {}
+    for tag, marks in tags.items():
+        rows = sorted({
+            mark for mark in marks
+            if mark.start is not None
+            and not (mark.clicks == 0 and mark.length is not None and 0 <= mark.length <= score.EPS)
+        }, key=lambda mark: mark.start)
+        preceding[tag] = ([row.start for row in rows], rows)
+    training, held = [], []
+    for case in cases:
+        starts, rows = preceding[case.tag]
+        previous = rows[bisect_left(starts, case.start) - 1]
+        gap = max(Decimal(0), case.start - previous.end)
+        (held if case.date == worst_date else training).append(gap)
+    log_gap = np.array([log1p(value) for value in training])
+    spread = float(log_gap.std())
+    return {
+        "date": worst_date,
+        "train_n": len(training),
+        "train_exact_zeros": training.count(0),
+        "train_distinct": len(set(training)),
+        "train_max_seconds": str(max(training)),
+        "train_log_gap_sd": spread,
+        "held_n": len(held),
+        "held_max_seconds": str(max(held)),
+        "held_max_abs_standardized": (
+            max(abs(log1p(value) - log_gap.mean()) for value in held) / spread if spread else None
+        ),
+    }
+
 
 
 def check():
@@ -122,20 +158,27 @@ def check():
     panels = (rows, [row for row in rows if row.gap >= 1], [row for row in rows if row.date != largest])
     error = 0.0
     scaled_error = 0.0
-    for panel in panels:
+    main['independent_comparison'] = {}
+    for name, panel in zip(("primary", "positive_gap", "without_largest"), panels):
         if len(panel) < 100 or len({row.date for row in panel}) < 6:
             continue
         _, estimates, _, _ = score.forecast(panel)
         independent = refit(panel)
         difference = np.abs(independent - estimates)
         scale = np.maximum(1.0, np.maximum(np.abs(estimates), np.abs(independent)))
-        error = max(error, float(np.max(difference)))
-        scaled_error = max(scaled_error, float(np.max(difference / scale)))
+        max_diff = float(np.max(difference))
+        max_scaled = float(np.max(difference / scale))
+        main["independent_comparison"][name] = {"absolute": max_diff, "scaled": max_scaled}
+        error = max(error, max_diff)
+        if name == "primary":
+            worst = max(main[name]["date_mse"], key=lambda date: main[name]["date_mse"][date][0])
+            main["preceding_gap_extrapolation"] = gap_extrapolation(tags, rows, worst)
+        scaled_error = max(scaled_error, max_scaled)
     if scaled_error > 1e-9:
         raise AssertionError(f"Independent forecast mismatch: {scaled_error:.3g} after scaling")
     print(f"CHECK_PASS n={len(rows)} dates={len({row.date for row in rows})} "
           f"max_prediction_diff={error:.3g} scaled_diff={scaled_error:.3g}")
-    print(score.json.dumps(main, indent=2, sort_keys=True))
+    print(json.dumps(main, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

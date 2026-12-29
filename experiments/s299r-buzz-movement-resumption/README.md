@@ -10,3 +10,5 @@ python -I experiments/s299r-buzz-movement-resumption/check.py PATH_TO_SUPPLEMENT
 ```
 
 On 2026-12-29 before opening the data, we implemented the largest-date check as a refit after removal, with ties at the largest count resolved by the first date group in tag order. Gaps greater than zero and less than one second remain fractional. Only negative gaps within the stated tolerance are clipped to zero. Unknown durations prevent follow-up across their starts even when a preceding buzz itself is usable. Anchor counts include distinct starts inside barriers, and anchors at or after the censor are counted separately until the sonar cutoff. Date bootstrap intervals describe the variation in held-date scores.
+
+The checker starts with `CHECK_PASS n=451 dates=11`. It emits coverage and held-date scores, then the exact-decimal gap audit for the date with highest baseline error. The [result](../../theories/failed/s299r-buzz-movement-resumption.md) describes the unstable primary forecast, the prespecified ≥1 s comparison and the checker tolerance update after the first score.
