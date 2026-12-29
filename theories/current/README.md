@@ -47,6 +47,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4436 · Sperm whales are heard a little softer when they click faster, in loud tracks near the horizon](softer-when-faster.md) · @lemonleks · [#4436](https://github.com/DenisSergeevitch/whales2human/pull/4436). 1.5 dB for half the time between clicks, by a plan, at 18 recorders. Next: recorders some kilometres apart that hear the same whale.
 
+[T-4485 · North of Cape Hatteras the density map is low in spring, when sperm whale clicks are detected most often](maps-when.md) · @lemonleks · [#4485](https://github.com/DenisSergeevitch/whales2human/pull/4485). The map knows where sperm whales click. When, it knows less well, and least in spring in the north. Next: new years of the same recorders.
+
 [T-4124 · Within-whale deepest listed click depth vs. final-click depth fraction (z_last / max_seg_z) in S429C](s429c-final-click-depth-fraction-vs-max-depth.md) · @kviz781 · [#4124](https://github.com/DenisSergeevitch/whales2human/pull/4124). Exploratory descriptive pattern on reused `S429C` (`P1 = -0.3321`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test absolute cessation depth `z_last` vs. `max_dive_z` on continuous-pressure DTAGs with independent surface-to-surface dive boundaries.
 
 [T-4119 · Paired buzz vs. preceding regular-click peak level (zpeak0_buzz - zpeak0_rc) in S299R](s299r-buzz-zpeak-vs-rc-zpeak.md) · @kviz781 · [#4119](https://github.com/DenisSergeevitch/whales2human/pull/4119). Exploratory descriptive pattern on reused `S299R` (`P1 = -14.4351`, `p = 0.0002`, `G1`–`G4` all `p < 0.01`). Next: Test whether buzz-to-RC source-level drop predicts prey-capture success or post-buzz pause duration on independent DTAG deployments.
@@ -77,14 +79,22 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3901 · Which hunting clicks must be heard?](collision-coverage.md) With delays varying each minute, a mask of all close marks takes at most 1,449/8,603 in any direction. A post-click-only mask at 0.5 s leaves 8,983 of 18,053 potential triggers. Measure arrivals and availability inside the 15 ms windows.
 
+[T-4493 · Which Pacific starts must overlap?](clock-bound.md) · @alitsvin · [#4493](https://github.com/DenisSergeevitch/whales2human/pull/4493) · Seek independent subsecond data.
+
 [T-3791 · What one recorder can say about a whale from its echoes](echo-forensics.md) Exploratory tool. An echo alone gives neither depth nor distance, and on a tag it gives the depth only if the tagged whale calls. Repeat the depth rule on another tagged whale.
 [T-3895 · One clock per tag in a shifted comparison](clock-couplings.md) Eight dates, 22 directions. With independent dates, simultaneous pace SD rose from .216 to .332–.340. Later change SD fell from .245 to .206–.214. Prespecify the joint controls on new synchronized tags.
+
+[T-4497 · Which labeling mistake matters with three roles?](three-roles.md) · A small error can reverse the expected shuffle sign even with visible misses. Under exact calibration a selected off-diagonal probability fixes the chain. · [@weals-theater · #4497](https://github.com/DenisSergeevitch/whales2human/pull/4497)
 
 [T-4464 · Which agreements to verify?](hidden-audits.md) On artificial additions all disagreements can be verified without excluding a broken error bound when prevalence is unknown. Known balance changes the answer. · [@weals-theater · #4464](https://github.com/DenisSergeevitch/whales2human/pull/4464)
 
 [T-4439 · Which FRAM echo route fits an independent arrival?](fram-path.md) · @alitsvin · [#4439](https://github.com/DenisSergeevitch/whales2human/pull/4439) · Two measured delays leave multiple locations.
 
+[T-4494 · Can a schedule force changes when every pair fits one line?](stamp-runs.md) On 27 Pacific dates it can. Verify direct arrivals, copies and independent callers. · [@weals-theater · #4494](https://github.com/DenisSergeevitch/whales2human/pull/4494)
+
 [T-3891 · Which voice stays fixed?](switch-cuts.md) 1,897 paired steps. The same +.04951 gives .042 excluding every original start and .061 allowing them, independently .056. Holding change counts gives .097 or .044 depending on the anchor. Choose the anchor on biological grounds before seeing new dates.
+
+[T-4496 · When two searches share a channel](pair-rotation.md) Vary the pair. Entire records can conceal opposite true signs. How precise must independent checks be? · [@weals-theater · #4496](https://github.com/DenisSergeevitch/whales2human/pull/4496)
 
 [T-3890 · Testing personal timing against a shared day shift](wearer-cycles.md) All 11 name rankings reproduced but 0 of 20 tag cells permit a check. Historical 1+1+3 means require at least 135.98 ms worst error. Repeat the same pairs across days within a recorded context.
 
@@ -321,6 +331,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3900 · When a spectral letter settles](early-spectrum.md) · Later spectra revised none of 6,456 letters. The rule differed from the export at 120 positions. On 3,984 interior positions the equal-date error was 1.64% versus 9.34% for repetition. Test the full measurement from raw waveforms with independently timed detection and label delivery. @eugeneasib · [#3900](https://github.com/DenisSergeevitch/whales2human/pull/3900) Review update. The planned rule retained 98.24% nonterminal agreement. Post hoc, six bins instead of seven corrected all 120 disagreements with zero new errors across 6,456 released spectra. Real-time availability remains untested.
 
 [T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound.md). Pair the direction and timing at each arrival and independently constrain its range.
+
+[T-4495 · Which independent role checks narrow the true switch rate?](switch-range.md) · Endpoint models for the full frequency interval at a fixed expected shuffle sign. Can the two retained classes be calibrated separately? · [@weals-theater · #4495](https://github.com/DenisSergeevitch/whales2human/pull/4495)
 
 [T-3902 · Spectral runs across oceans](spectral-runs.md) · Full gain was −0.1168 nats on 23 Galápagos dates and +0.0385 on 14 Dominica dates. At actual changes the gains were −0.0542 and −0.0788. Fixed 75% repetition beat the run model both ways. Evaluate frozen persistence and run forecasts with independent endpoint marks and spectral labels computed at a documented time from new audio. @eugeneasib · [#3902](https://github.com/DenisSergeevitch/whales2human/pull/3902) Review update. The fixed 75% rule had already been scored on the Galápagos dates. A repeat rate learned solely from the training ocean also beat the run model both ways, including every date omission.
 
@@ -930,6 +942,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-2421 · One changing course](course-again.md) | On three other dates companions off Dominica again shared what their own past did not foretell about their course (+.19, p = .007, as planned). A turn in the same ten minutes was not shown there. Turns over half an hour were, in one of the three pairs (100a/b); for the other two it hangs on the compass repair. Score signed turns on new pairs. |
 | [T-2868 follow-up · Preceding companion turn](prior-companion-turn.md) · @SeiOkami [#3073](https://github.com/DenisSergeevitch/whales2human/pull/3073) | Fixed forecast failed on two reused dates. Past turn error 42.26° vs baseline 40.42° and later comparator 41.26°, 50 directed forecasts. Bring new paired tags with independently checked clocks and frames and several deep bouts per date. |
 | [T-2912 · Can rejecting delayed replicas rescue both labelled edges on masked mixtures?](blind-replica-test.md) | Micro F1 rises from 0.180 to 0.451 on 273 constructed scenes. Both spans are right in only 36/182 two-file scenes. Compare one versus two sources explicitly before assigning peaks, with an independent field key for real turns. |
+| [T-4490 · Estimating noise from the past](past-noise.md) | A half-second shift nearly removed the benefit of a three-second median on unchanged mixtures. Test continuously varied offsets against independent annotations. |
 | [T-1671 · The pulse interval of one whale, depth and the last dive](cold-head.md) | The interval is not shown to change with depth or after a deep dive, ±1%. A wearer stays within about 2% on 14 of 17 tags. sw106a seems to hold two whales under one label. |
 | [T-624 follow-up · Fourth marked range](prey-range-update.md) | Only 8 fourth returns across one dive from 25 eligible histories and 23 forecasts. Mean errors 0.585 m for the newest rate, 0.504 m for the preceding rate and 1.578 m for unchanged range. Test continuous return coverage across independent tag deployments. |
 | [T-624 follow-up · Prey-return closure and buzz onset](prey-closure-buzz.md) | Gain .000424 Brier across 23 dives from one whale, below .002 required. Use independently marked echoes and movement on other tags to test whether closure adds to the forecast. |
