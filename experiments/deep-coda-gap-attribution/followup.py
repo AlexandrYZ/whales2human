@@ -57,6 +57,37 @@ def spaced(rows):
     return kept
 
 
+def review_clock_and_rounding(codas, records, by_date):
+    date = "2015-04-10"
+    print("Post hoc intermediate offsets on 2015-04-10")
+    for adjustment in (-1.6, -1.5, -1.4):
+        _, windows = score.screens(codas, records, 0, offset_adjustments={date: adjustment})
+        result = score.scores(windows, floor=True)
+        day_values = [v for (day, _), v in result.items() if day == date]
+        closer_values = [v for v in day_values if v[3] >= 10]
+        both = sum(v[0] >= 10 for v in closer_values)
+        recorded_caller = sum(v[1] >= 10 for v in closer_values)
+        witness = result[(date, 2872)]
+        print(f"  offset={2751 + adjustment:.1f} observed_closers={len(closer_values)}/{len(day_values)}"
+              f" both_continue={both}/{len(closer_values)}"
+              f" caller_recorded={recorded_caller}/{len(closer_values)}"
+              f" witness_caller_recorded={witness[1]:.3f}"
+              f" minimum_caller_recorded={min(v[1] for v in closer_values):.3f}")
+
+    # Recompute presentation values directly from nominal endpoint samples.
+    prior_date_means = []
+    for rows in by_date.values():
+        prior_date_means.append(score.mean(
+            abs(c.sample(tc - 60) - r.sample(tr - 60)) - abs(c.sample(tc) - r.sample(tr))
+            for _, _, c, tc, r, tr in rows
+        ))
+    observed = [endpoints(row, 60)[0] for row in by_date[date]]
+    prior_mean = score.mean(prior_date_means)
+    observed_mean = score.mean(v for v in observed if v >= 10)
+    print(f"Direct table rounding: {prior_mean:.6f} -> {prior_mean:.2f};"
+          f" {observed_mean:.6f} -> {observed_mean:.2f}")
+
+
 def main(csv_path, s06_folder):
     score.require_pin(csv_path, score.cfg.S19A)
     codas, _ = score.read_codas(csv_path)
@@ -77,6 +108,7 @@ def main(csv_path, s06_folder):
         tally(kept, 60)
     print("All dates, spaced")
     tally(retained, 60)
+    review_clock_and_rounding(codas, records, by_date)
 
 
 if __name__ == "__main__":

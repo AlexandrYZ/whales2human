@@ -3,6 +3,7 @@
 from collections import Counter
 import csv
 from dataclasses import dataclass
+from decimal import Decimal
 import hashlib
 import math
 from pathlib import Path
@@ -121,12 +122,27 @@ def covered(tag, record, decision):
     return bool(np.isfinite(record.depth[indices]).all())
 
 
-def screens(codas, records, shift, masked=True):
+def conflicting_ids(a_codas, b_codas, offset):
+    offset = Decimal(str(offset))
+    conflicts = set()
+    for a in a_codas:
+        start_a = Decimal(str(a.start))
+        for b in b_codas:
+            if same_intervals(a, b):
+                start_b_on_a = Decimal(str(b.start)) + offset
+                if abs(start_a - start_b_on_a) <= 2:
+                    conflicts.update((a.row, b.row))
+    return conflicts
+
+
+def screens(codas, records, shift, masked=True, offset_adjustments=None):
     eligible = {}
     counts = {}
+    offset_adjustments = offset_adjustments or {}
     for date, tag_a, tag_b, nominal, edge in cfg.PAIRS:
         counts[date] = Counter()
-        offset = nominal + edge * shift
+        offset = nominal + edge * shift + offset_adjustments.get(date, 0)
+        conflicts = conflicting_ids(codas[tag_a], codas[tag_b], offset)
         for caller, other, delta in ((tag_a, tag_b, -offset), (tag_b, tag_a, offset)):
             c_record, r_record = records[caller], records[other]
             for cue in codas[caller]:
@@ -135,11 +151,10 @@ def screens(codas, records, shift, masked=True):
                 if masked and cue.row in cfg.FLAGS:
                     continue
                 gates["unmasked"] += 1
-                start = cue.start + delta
-                if any(abs(copy.start - start) <= 2.0 and same_intervals(cue, copy)
-                       for copy in codas[other]):
+                if cue.row in conflicts:
                     continue
                 gates["no_conflict"] += 1
+                start = cue.start + delta
                 t_c, t_r = cue.end, cue.end + delta
                 if not 0 <= start <= t_r <= r_record.last:
                     continue

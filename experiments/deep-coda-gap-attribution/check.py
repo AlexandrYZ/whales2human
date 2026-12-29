@@ -2,6 +2,7 @@
 
 from collections import Counter
 import csv
+from fractions import Fraction
 import hashlib
 import math
 from pathlib import Path
@@ -103,8 +104,8 @@ def clips_to_none(candidates, records, masked, timing):
                     continue
                 if max(abs(x - y) for x, y in zip(a_gaps, b_gaps)) <= 0.002:
                     contour_matches += 1
-                    if (abs(b_start - (a_start - shift)) <= 2.0
-                            or abs(a_start - (b_start + shift)) <= 2.0):
+                    start_difference = Fraction(str(a_start)) - Fraction(str(b_start))
+                    if abs(start_difference - Fraction(str(shift))) <= 2:
                         conflicts.update((a_id, b_id))
         for caller, row, start, end, _ in a_rows + b_rows:
             dates_gates["listed"] += 1
@@ -171,7 +172,33 @@ def require_equal(actual, expected, label):
         raise AssertionError(f"Mismatch in {label}")
 
 
+def check_duplicate_boundary():
+    _, a, b, a_minus_b, _ = cfg.PAIRS[0]
+    record = score.Record(np.zeros(2), 10.0)
+    records = {tag: record for tag in cfg.WEAR}
+    trace = np.zeros(2)
+    counted_records = {tag: (trace, 10.0, np.zeros(3)) for tag in cfg.WEAR}
+    for start_a, want in [(13000.01, 0), (13000.010001, 2)]:
+        start_b = 100.01
+        # The old directional checks disagreed at the inclusive boundary.
+        if want == 0:
+            old_veto_a = abs(start_b - (start_a - a_minus_b)) <= 2.0
+            old_veto_b = abs(start_a - (start_b + a_minus_b)) <= 2.0
+            require_equal((old_veto_a, old_veto_b), (False, True), "old asymmetric veto")
+        codas = {tag: [] for tag in cfg.WEAR}
+        candidates = []
+        for tag, row, start in [(a, 2, start_a), (b, 3, start_b)]:
+            codas[tag].append(score.Coda(row, start, start + 0.2, (0.2,)))
+            candidates.append((tag, row, start, start + 0.2, (0.2,)))
+        scorer, _ = score.screens(codas, records, 0)
+        checker, _, _ = clips_to_none(candidates, counted_records, True, 0)
+        date = cfg.PAIRS[0][0]
+        require_equal(scorer[date]["no_conflict"], want, "scorer duplicate boundary")
+        require_equal(checker[date]["no_conflict"], want, "checker duplicate boundary")
+
+
 def check_synthetic():
+    check_duplicate_boundary()
     crossing = np.array([[19, 20, 6], [4, 5, 18]], dtype=float)
     expected = (0.0, 15.0, 12.0, 3.0, 3.0, 0.0, 0.0, True)
     require_equal(gap_table(crossing, True), expected, "synthetic matrix calculation")

@@ -29,10 +29,10 @@ We compared observed and continued pressure endpoints in all four combinations. 
 | All 57 | 2014-04-24 | −6.71 | −1.73 | 11.74 | 16.73 | 4.99 | 18.46 | −21.06 |
 | All 57 | 2015-04-10 | 61.79 | 62.45 | 72.45 | 73.10 | 0.65 | 10.65 | 104.22 |
 | All 57 | Equal cue weights | 41.61 | 44.20 | 54.30 | 56.89 | 2.59 | 12.69 | 66.35 |
-| All 57 | Equal date weights | 43.63 | 58.03 | 51.35 | 65.75 | 14.40 | 7.72 | 52.99 |
+| All 57 | Equal date weights | 43.63 | 58.03 | 51.35 | 65.75 | 14.40 | 7.72 | 52.98 |
 | 41 closers | 2014-04-16 | 75.80 | 113.37 | 69.86 | 107.43 | 37.57 | −5.94 | 75.80 |
 | 41 closers | 2014-04-24 | 106.78 | 122.74 | 105.82 | 121.79 | 15.97 | −0.95 | 106.78 |
-| 41 closers | 2015-04-10 | 89.61 | 91.36 | 102.69 | 104.45 | 1.75 | 13.08 | 93.87 |
+| 41 closers | 2015-04-10 | 89.61 | 91.36 | 102.69 | 104.44 | 1.75 | 13.08 | 93.87 |
 | 41 closers | Equal cue weights | 92.62 | 98.02 | 102.50 | 107.90 | 5.40 | 9.88 | 95.95 |
 | 41 closers | Equal date weights | 90.73 | 109.16 | 92.79 | 111.22 | 18.43 | 2.06 | 92.15 |
 
@@ -57,6 +57,26 @@ Run the supplement with the same inputs as the replay below. Its five count colu
 ```sh
 python -I -B experiments/deep-coda-gap-attribution/followup.py RETAG_CSV S06_DIR
 ```
+
+## Intermediate clock offsets and a duplicate-screen correction
+
+2026-12-29 · Post hoc review by [@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/4662#issuecomment-8177787092) and [@vivogf](https://github.com/DenisSergeevitch/whales2human/pull/4662#issuecomment-8177844643).
+
+The nominal and two camera-edge panels above test three specific alignments. The reviewers identified an intermediate-offset exception to the recorded-caller comparison for 10 April 2015. At each tested offset below, there are 39 eligible windows and 32 observed 10 m closures. Continuing both wearers reaches 10 m in all 32.
+
+| A minus B offset (s) | Both continued | Caller recorded and other continued | Lowest caller-recorded closure among observed closers (m) |
+| ---: | ---: | ---: | ---: |
+| 2749.4 | 32/32 | 31/32 | 9.739 |
+| 2749.5 | 32/32 | 31/32 | 9.923 |
+| 2749.6 | 32/32 | 32/32 | 10.197 |
+
+The same cue accounts for both exceptions (S19A row 2872, header at 1). The three planned panels stand. These intermediate offsets show that the recorded-caller result can miss the threshold within the tested clock range while the continuation of both wearers still clears it at those offsets.
+
+Two table cells above were corrected to round directly from the computed means. The equal-date pre-cue mean over all windows is 52.98 m (52.984748 m). The recorded closure mean for the 10 April observed closers is 104.44 m (104.444902 m).
+
+The original scorer also mapped duplicate onsets in each direction separately. At the inclusive 2 s boundary, the example starts 13000.01 s and 100.01 s with A minus B of 12898 s and identical 0.2 s intervals vetoed B only because of floating-point rounding. The corrected scorer and checker compare both starts on the A clock using decimal timestamp values and veto both credits together. The checker reproduces the original asymmetry and requires both credits to be vetoed at 2 s and neither at 2.000001 s. The real inputs contain zero matching cross-tag Focal interval shapes even before the onset comparison. The correction leaves the three planned panels and all 230 independently checked endpoint comparisons unchanged. The frozen plan is preserved.
+
+The supplement command above prints the intermediate-offset and table-rounding results. The checker in the replay below runs the boundary regression.
 
 ## Replay
 
