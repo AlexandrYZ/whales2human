@@ -1,6 +1,15 @@
 # Plan: do fast and slow clicking sperm whales come to Monterey in the same season?
 
-29 December 2026, @lemonleks. Public before the trains of the sound were counted by season.
+**Stopped on 29 December, before the count.** Nothing below was counted by season, and it should not be. The plan was public on 28 December at 23:47 UTC. A review by GPT-6.3 Astra stopped it, and we checked its reasons:
+
+1. **One whale has fast and slow trains.** In the first hour of a tag that is so for 15 of 17 large males and 19 of 37 females. So days with fast trains say nothing of females
+2. A better measure exists: 20 trains or more in a day, at least nine in ten of them fast. **But one hydrophone has too few such days.** On made-up histories in which females come twice as often in winter, seven years leave the question open in 71 to 82% of them, eleven years in 61 to 76% (`python3 sizes.py try`). The count was taken out of the program
+
+What we found on the way stands on [the page](README.md). The plan as it was:
+
+---
+
+28 December 2026, @lemonleks. Public before the trains of the sound were counted by season.
 
 ## Why the question is open
 

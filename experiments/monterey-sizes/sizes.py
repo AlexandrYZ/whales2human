@@ -1,11 +1,14 @@
-"""Do fast and slow clicking sperm whales come to Monterey in the same season? The plan is in plan.md
+"""Can the click pace of a day tell females from large males off Monterey, and would it tell whether both come in the same season?
 
-    python3 sizes.py plant TABLES IN OUT.csv [PROCESSES]   trains laid into every day: are they found as well in winter as in summer? Looks at no train of the sound
-    python3 sizes.py count TABLES IN [PROCESSES]           the count, once. Writes days.csv
+    python3 sizes.py tags CLICKS                on tagged whales of known size and sex
+    python3 sizes.py lay CLICKS TABLES IN       the same whales laid into days of Monterey without whales, some clicks lost
+    python3 sizes.py plant TABLES [PROCESSES]   single trains laid into every day: found as well in winter as in summer?
+    python3 sizes.py try CLICKS                 made-up histories of seven and of eleven years: how often would the days tell the truth?
 
-TABLES is the folder data/BLED of github.com/woestreich/cachalot_seasonal, commit 3b83f194c4, IN the folder with their presence.csv
+It looks at no train of the sound itself. CLICKS is clall.txt of S429C, every click of tagged whales, by Tiago A. Marques and the tag teams. It has no licence, so nothing of it is here but numbers for whole groups. TABLES is the folder data/BLED of github.com/woestreich/cachalot_seasonal, commit 3b83f194c4, IN the folder with their presence.csv
 """
 
+import csv
 import pathlib
 import sys
 from multiprocessing import Pool
@@ -17,124 +20,171 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import monterey_pace as m  # noqa: E402  the finder of trains of T-1651, unchanged
 
-FAST, SLOW = 0.6, 0.8  # s, the borders of the paper: females and juveniles below, adult males above
+FAST, SLOW = 0.6, 0.8  # s, the borders of the paper
+LEAST = 20  # trains: a day with fewer is not judged
+FEMALE, MALE = 0.9, 0.5  # like a female if at least so many trains are fast, like a large male if at most so many
 WINTER = (11, 12, 1, 2, 3, 4)
-PLANTS, CLICKS, STEP, LOST = 4, 30, 0.025, 0.05  # trains of each kind for a day, their clicks, change of the distance from click to click, clicks lost
+STEP = 0.025  # change of the distance from one laid click to the next
+HOP = 0.001625  # s, the step of the authors' detector
 
 
-def days(folder, all_years=False):
-    """Every table but those of 2016, which were made with other settings"""
-    return [f for f in sorted(folder.rglob("MARS-*.txt")) if all_years or f.name[5:9] != "2016"]
-
-
-def name(f):
-    return f"{f.name[5:9]}-{f.name[9:11]}-{f.name[11:13]}"
+def ticks(t):
+    """Seconds as whole steps of the authors' detector, in the ticks of the finder"""
+    return np.unique(np.rint(np.rint(np.asarray(t) / HOP) * HOP * m.TICK).astype(np.int64))
 
 
 def found(t):
     """Trains that count: 20 clicks or more, even, alone, and no machine. Begin, end and median distance"""
+    if len(t) < 20:
+        return np.empty((0, 3))
     r = m.table(t, m.trains(t))
     return r[m.good(r) & ~m.machines(r)][:, [0, 1, 3]]
 
 
-def one_count(f):
-    r = found(m.load(f))
-    fast, slow = int((r[:, 2] < FAST).sum()), int((r[:, 2] > SLOW).sum())
-    return name(f), fast, len(r) - fast - slow, slow
+def kind(fast, n):
+    """1 like a female, 2 like a large male, 3 neither, 0 too few trains"""
+    share = np.asarray(fast) / np.maximum(n, 1)
+    return np.where(np.asarray(n) < LEAST, 0, np.where(share >= FEMALE, 1, np.where(share <= MALE, 2, 3)))
+
+
+def tagged(clicks):
+    """For each tag its group and all its clicks. Groups as in T-4256: large males have 11 m or more, the small whales less, their sex is mostly unknown"""
+    with open(HERE.parent / "pace-of-males/windows.csv") as f:
+        group = {r["tag"]: r["group"].split(",")[0] for r in csv.DictReader(f) if r["group"] != "male, Norway, more"}
+    times = {k: [] for k, g in group.items() if g in ("female", "male", "small")}
+    for part in pd.read_csv(clicks, sep=" ", header=None, skiprows=1, names=["row", "t", "tag", "z"], usecols=["t", "tag"], chunksize=1000000):
+        for k, v in part.groupby("tag").t:
+            if k in times:
+                times[k].append(v.to_numpy(copy=True))
+    out = []
+    for k, v in times.items():
+        t = np.unique(np.concatenate(v))
+        out.append((group[k], t - t[0]))
+    return out
+
+
+def tags(clicks):
+    whales = [(g, t[-1], found(ticks(t))) for g, t in tagged(clicks)]
+    for g in ("female", "male", "small"):
+        pace = [r[:, 2] for k, _, r in whales if k == g]
+        print(
+            f"{g}: {len(pace)} tags, fast {100 * np.mean([(x < FAST).mean() for x in pace]):.0f}% of the trains, between {100 * np.mean([((x >= FAST) & (x <= SLOW)).mean() for x in pace]):.0f}%, slow {100 * np.mean([(x > SLOW).mean() for x in pace]):.0f}%"
+        )
+        hour = [r[r[:, 1] <= 3600][:, 2] for k, long, r in whales if k == g and long >= 3600]
+        print(f"   first hour: fast and slow trains in {sum((x < FAST).any() and (x > SLOW).any() for x in hour)} of {len(hour)} tags")
+        for n in (LEAST, 50):
+            c = [np.r_[0, np.cumsum(x < FAST)] for x in pace if len(x) >= n]
+            s = np.mean([np.bincount(kind(x[n:] - x[:-n], n), minlength=4)[1:] / (len(x) - n) for x in c], axis=0)
+            print(f"   {n} trains in a row, {len(c)} tags: like a female {100 * s[0]:.0f}%, like a large male {100 * s[1]:.0f}%, neither {100 * s[2]:.0f}%")
+
+
+def tables(folder):
+    """Every day but those of 2016, which were made with other settings"""
+    return [f for f in sorted(folder.rglob("MARS-*.txt")) if f.name[5:9] != "2016"]
+
+
+def lay(clicks, folder, inputs):
+    """Two hours of each tag in 6 winter and 6 summer days that have no whales as published"""
+    p = pd.read_csv(inputs / "presence.csv")
+    empty = set(p.date[p.yn == 0].str.replace("-", ""))
+    days = [f for f in tables(folder) if f.name[5:13] in empty]
+    halves = [[f for f in days if (int(f.name[9:11]) in WINTER) == w] for w in (True, False)]
+    whales = tagged(clicks)
+    for lost in (0.05, 0.15, 0.3):
+        r = np.random.default_rng(1224)
+        out = []
+        for g, t in whales:
+            for w in (0, 1):
+                for i in r.integers(0, len(halves[w]), 6):
+                    a = r.uniform(0, max(0, t[-1] - 7200))
+                    x = t[(t >= a) & (t < a + 7200)] - a
+                    x = ticks(x[r.random(len(x)) >= lost] + r.uniform(0, 79000))
+                    if len(x):
+                        here = m.load(halves[w][i])
+                        x = np.unique(np.r_[here[(here >= x[0] - 60 * m.TICK) & (here <= x[-1] + 60 * m.TICK)], x])
+                    c = found(x)[:, 2]
+                    out.append((g, w, int(kind((c < FAST).sum(), len(c)))))
+        print(f"{100 * lost:.0f}% of the clicks lost")
+        for (g, w), x in pd.DataFrame(out, columns=["group", "summer", "kind"]).groupby(["group", "summer"]).kind:
+            n = np.bincount(x, minlength=4)
+            print(f"   {g:6} {('winter', 'summer')[w]}: {n[1:].sum():3} of {len(x)} have {LEAST} trains. Of these like a female {n[1]:3}, like a large male {n[2]:3}, neither {n[3]:3}")
 
 
 def one_plant(f):
-    """One train at a time, so that they do not meet. Found: a train that counts, at the same time and within 5% of the pace"""
+    """Four trains each: fast and slow with 30 clicks, fast and slow of 25 s. One at a time, one click in twenty lost. Found: a train that counts, at this time, within 5% of the pace"""
     t = m.load(f)
     r = np.random.default_rng([1224, int(f.name[5:13])])
-    out = [name(f)]
-    for low, high in ((0.45, FAST), (SLOW, 1.2)):
+    out = [int(f.name[9:11]) in WINTER]
+    for low, high, long in ((0.45, FAST, 0), (SLOW, 1.2, 0), (0.45, FAST, 25), (SLOW, 1.2, 25)):
         seen = 0
-        for _ in range(PLANTS):
+        for _ in range(4):
             pace = r.uniform(low, high)
-            x = r.uniform(0, 86300) + np.cumsum(pace * np.exp(r.normal(0, STEP, CLICKS)))
-            x = np.rint(x[r.random(CLICKS) >= LOST] / 0.001625) * 0.001625
-            a, z = x[0] - 60, x[-1] + 60
-            near = t[(t >= a * m.TICK) & (t <= z * m.TICK)]
-            c = m.table(u := np.unique(np.r_[near, np.rint(x * m.TICK).astype(np.int64)]), m.trains(u))
-            c = c[m.good(c)]
-            seen += bool(((c[:, 0] < x[-1]) & (c[:, 1] > x[0]) & (np.abs(np.log(c[:, 3] / pace)) < 0.05)).any())
-        out.append(seen / PLANTS)
-    return tuple(out)
+            n = int(long / pace) if long else 30
+            x = r.uniform(0, 86300) + np.cumsum(pace * np.exp(r.normal(0, STEP, n)))
+            near = t[(t >= (x[0] - 60) * m.TICK) & (t <= (x[-1] + 60) * m.TICK)]
+            c = found(np.unique(np.r_[near, ticks(x[r.random(n) >= 0.05])]))
+            seen += bool(((c[:, 0] < x[-1]) & (c[:, 1] > x[0]) & (np.abs(np.log(c[:, 2] / pace)) < 0.05)).any())
+        out.append(seen / 4)
+    return out
 
 
-def halves(q, columns, winter=WINTER, summer=range(5, 11)):
-    """The monthly means of winter and those of summer"""
-    month = q.groupby(q.index.str[:7])[columns].mean()
-    k = month.index.str[5:].astype(int)
-    return month[k.isin(winter)], month[k.isin(summer)]
+def made_up(pace, r, females, males, days):
+    """Visits of females and of large males at random, each two to five days long. females, males: share of days in winter and in summer. A day has a stretch of 5 to 100 trains of one tag. For each day: its visit, winter, kind"""
+    winter = np.arange(days) % 365 < 182
+    n, fast = np.zeros(days, int), np.zeros(days, int)
+    for g, share in (("female", females), ("male", males)):
+        d = 0
+        while d < days:
+            long = r.integers(2, 6)
+            if r.random() >= share[0 if winter[d] else 1] / 3.5:  # a visit has 3.5 days on average
+                d += 1
+                continue
+            x = pace[g][r.integers(len(pace[g]))]
+            for i in range(d, min(days, d + long)):
+                k = min(len(x), int(np.exp(r.uniform(np.log(5), np.log(100)))))
+                a = r.integers(0, len(x) - k + 1)
+                n[i], fast[i] = n[i] + k, fast[i] + (x[a : a + k] < FAST).sum()
+            d += long
+    here = np.flatnonzero(n)
+    return np.cumsum(np.r_[True, np.diff(here) > 2]) - 1, winter[here], kind(fast, n)[here], winter.mean()
 
 
-def limits(w, s, r, times=10000):
-    """Winter over summer for each column, and the ratio of the second to the first, with 95% limits from drawing months anew"""
-    a = w.to_numpy()[r.integers(0, len(w), (times, len(w)))].mean(axis=1)
-    b = s.to_numpy()[r.integers(0, len(s), (times, len(s)))].mean(axis=1)
-    q = np.c_[a / b, (a[:, 1] / b[:, 1]) / (a[:, 0] / b[:, 0])]
-    x = w.mean().to_numpy() / s.mean().to_numpy()
-    return np.r_[x, x[1] / x[0]], np.percentile(q, (2.5, 97.5), axis=0)
+def verdict(visit, winter, kinds, share, r, times=1000):
+    """How many times as often do days like a female come in winter, with 95% limits from drawing visits anew"""
+    n = np.zeros((visit.max() + 1, 2))
+    np.add.at(n, (visit[kinds == 1], winter[kinds == 1].astype(int)), 1)
+    x = r.multinomial(len(n), np.full(len(n), 1 / len(n)), times) @ n
+    with np.errstate(divide="ignore", invalid="ignore"):
+        low, high = np.nanpercentile(x[:, 1] / x[:, 0] * (1 - share) / share, (2.5, 97.5))
+    return "more often in winter" if low > 1.05 else "not more often in winter" if high < 1.2 else "open"
 
 
-def verdict(low, high):
-    if low[0] > 1 and low[1] > 1:
-        return "both are heard on more days in winter"
-    if low[1] > 1 and high[0] < 1.2:
-        return "only the slow ones are heard on more days in winter"
-    if low[0] > 1 and high[1] < 1.2:
-        return "only the fast ones are heard on more days in winter"
-    return "open"
-
-
-def tell(heard, title, columns=("fast", "slow"), **season):
-    w, s = halves(heard, list(columns), **season)
-    x, (low, high) = limits(w, s, np.random.default_rng(1224))
-    print(f"\n{title}: {len(heard)} days, {len(w)} winter and {len(s)} summer months")
-    for i, c in enumerate(columns):
-        print(f"   {c}: {100 * w[c].mean():.1f}% of the days in winter, {100 * s[c].mean():.1f}% in summer, {x[i]:.2f} times ({low[i]:.2f} to {high[i]:.2f})")
-    print(f"   {columns[1]} over {columns[0]}: {x[2]:.2f} ({low[2]:.2f} to {high[2]:.2f})")
-    return verdict(low, high)
-
-
-def count(q):
-    heard = q > 0
-    main = heard[heard.index.str[:4] != "2016"]
-    d = pd.to_datetime(main.index)
-    for c in ("fast", "middle", "slow"):
-        on = d[main[c]]
-        print(
-            f"{c}: {int(q.loc[main.index, c].sum()):,} trains on {len(on)} days in {int((np.diff(on) > np.timedelta64(2, 'D')).sum()) + 1} visits, in {main[main[c]].index.str[:7].nunique()} of {main.index.str[:7].nunique()} months"
-        )
-    print("days with fast and slow trains:", int((main.fast & main.slow).sum()))
-    print("BY THE RULE:", tell(main, "Main"))
-    tell(main, "The middle beside the slow", ("middle", "slow"))
-    tell(main, "December to March against June to September", winter=(12, 1, 2, 3), summer=(6, 7, 8, 9))
-    tell(heard, "With 2016 as published")
-    k = main.index.str[5:7].astype(int)
-    year = main.index.str[:4].astype(int) + (k >= 5)  # May to April
-    print("\nMay to April, share of days with fast and slow trains in winter and in summer")
-    for y, g in main.groupby(year):
-        w = g.index.str[5:7].astype(int).isin(WINTER)
-        if w.sum() > 100 and (~w).sum() > 100:
-            print(f"   {y - 1}/{y % 100}: fast {100 * g[w].fast.mean():.0f} and {100 * g[~w].fast.mean():.0f}%, slow {100 * g[w].slow.mean():.0f} and {100 * g[~w].slow.mean():.0f}%")
+def attempt(clicks, times=300):
+    pace = {"female": [], "male": []}
+    for g, t in tagged(clicks):
+        if g in pace and len(x := found(ticks(t))[:, 2]) >= LEAST:
+            pace[g].append(x)
+    for years, days in (("seven", 2293), ("eleven", 3799)):
+        for title, females, males in (
+            ("only males come twice as often in winter", (0.12, 0.12), (0.45, 0.22)),
+            ("females do too", (0.18, 0.09), (0.36, 0.18)),
+            ("females do too, half as many of them", (0.09, 0.045), (0.45, 0.22)),
+        ):
+            r = np.random.default_rng(1224)
+            said = [verdict(*made_up(pace, r, females, males, days), r) for _ in range(times)]
+            print(f"{years} years, {title}: days like a female come", ", ".join(f"{v} {100 * said.count(v) / times:.0f}%" for v in ("more often in winter", "not more often in winter", "open")))
 
 
 if __name__ == "__main__":
-    step, folder, inputs = sys.argv[1], pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])
-    last = sys.argv[-1]
-    with Pool(int(last) if last.isdigit() else 4) as pool:
-        if step == "plant":
-            q = pd.DataFrame(pool.imap(one_plant, days(folder), chunksize=10), columns=["date", "fast", "slow"]).set_index("date")
-            q.to_csv(sys.argv[4])
-            w, s = halves(q, ["fast", "slow"])
-            print(len(q), "days. Laid trains found, winter and summer: fast", w.fast.mean().round(3), s.fast.mean().round(3), "slow", w.slow.mean().round(3), s.slow.mean().round(3))
-            x, (low, high) = limits(w, s, np.random.default_rng(1))
-            print("winter over summer: fast %.3f (%.3f to %.3f), slow %.3f (%.3f to %.3f), slow over fast %.3f (%.3f to %.3f)" % tuple(np.c_[x, low, high].ravel()))
-        else:
-            q = pd.DataFrame(pool.imap(one_count, days(folder, all_years=True), chunksize=10), columns=["date", "fast", "middle", "slow"]).set_index("date")
-            assert set(q.index) == set(pd.read_csv(inputs / "presence.csv").date)
-            q.to_csv(HERE / "days.csv")
-            count(q)
+    step, first = sys.argv[1], pathlib.Path(sys.argv[2])
+    if step == "tags":
+        tags(first)
+    elif step == "lay":
+        lay(first, pathlib.Path(sys.argv[3]), pathlib.Path(sys.argv[4]))
+    elif step == "try":
+        attempt(first)
+    elif step == "plant":
+        with Pool(int(sys.argv[3]) if len(sys.argv) > 3 else 4) as pool:
+            q = pd.DataFrame(pool.imap(one_plant, tables(first), chunksize=10), columns=["winter", "fast, 30 clicks", "slow, 30 clicks", "fast, 25 s", "slow, 25 s"])
+        q = q.groupby("winter").mean()
+        print(pd.DataFrame({"winter": q.loc[True], "summer": q.loc[False], "winter over summer": q.loc[True] / q.loc[False]}).round(3).to_string())

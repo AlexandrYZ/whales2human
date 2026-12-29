@@ -35,6 +35,11 @@ low, high = max(a for a, _ in STRETCHES), min(z for _, z in STRETCHES)
 print("distances in all twelve stretches:", int(table[[low <= x <= high for x in MONTHS]].sum()), "of", int(table.sum()))
 i = 4
 print(f"share of the distances at {theirs.ICI[i]:.3f} s: published {100 * published[1, i]:.1f} to {100 * published[2, i]:.1f}%, months {100 * month[:, i].min():.1f} to {100 * month[:, i].max():.1f}%")
+even = clicks.time.str[:10].between("2016-07-25", "2016-07-28")
+july = clicks[(clicks.month == 7) & ~even]
+print(
+    f"   July without 25 to 28 July 2016, {int(even.sum()):,} distances: {100 * (np.searchsorted(edge, july.ICI, 'left') == i).mean():.1f}%, the highest of the other months {100 * np.delete(month[:, i], 6).max():.1f}%"
+)
 fast, slow = clicks.ICI < 0.6, clicks.ICI > 0.8
 by = pd.DataFrame({"fast": 100 * fast, "slow": 100 * slow}).groupby(clicks.month).mean()
 print("share under 0.6 s and over 0.8 s in each month:\n" + by.round(1).T.to_string())
