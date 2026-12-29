@@ -75,6 +75,8 @@ After minus before has p = .071, and that rule still says "unclear". Scored with
 
 *Corrected 2026-12-22 after [review](https://github.com/DenisSergeevitch/whales2human/pull/1338): the first version gave the clock correction with the wrong sign, as below 4230 s. No count changed.*
 
+[Reading whole samples](../../experiments/sample-readout/README.md) on the same artificial pulses as [#4665](https://github.com/ivanbaluta/whales2human/blob/0914c63727980f2087833eb3d26377a53aa83ba6/experiments/nearest-pulse/README.md) raised the advantage of aligned reads over shifting training alone from 61.00 to 68.34 points at 10 Hz (@ivanbaluta, [#4678](https://github.com/DenisSergeevitch/whales2human/pull/4678)). Even reversing the rounded indices gave 68.08 points. The effect can arise without interpolation and cannot by itself show timing precision within a sample.
+
 ## Limits
 
 - A third whale's clicks are pinned on one of the two tags in about six of ten made-up cases. The order of arrival can expose this only when the timing disagrees.
@@ -99,8 +101,6 @@ When can two sensors decline to choose? In a [three-list test](../failed/third-l
 On these same five dates, [mixing the lists](../../experiments/click-imprint/mixed.md) before choosing windows gave 61.86% recovery of the recorder label against 49.72% after shifting the sensors. The [two separate choices](../../experiments/click-imprint/mixed.md#do-the-two-tags-choose-different-groups) agreed on a division of the groups in only 700 of 1,327 windows. This does not resolve the shared stretches. A [possible release](../../experiments/click-imprint/phase-free.md) supplies an imperfect control, with no independently observed separation.
 
 Better choices can hide a timing error. On 19 March 2015, [fitting a correction per sensor](../failed/mixed-offsets.md) to three mixed lists gained 7.45 points on separate trains without recovering any of 32 imposed offsets within 100 ms. With no added error the correction reduced accuracy on all three dates. Check clocks against independent timing marks before using list choices to judge alignment. See [#4296](https://github.com/DenisSergeevitch/whales2human/pull/4296) by @ivanbaluta.
-
-[Reading whole samples](../../experiments/sample-readout/README.md) on the same artificial pulses as [#4665](https://github.com/ivanbaluta/whales2human/blob/0914c63727980f2087833eb3d26377a53aa83ba6/experiments/nearest-pulse/README.md) raised the advantage of aligned reads over shifting training alone from 61.00 to 68.34 points at 10 Hz (@ivanbaluta, [#4678](https://github.com/DenisSergeevitch/whales2human/pull/4678)). Even reversing the rounded indices gave 68.08 points. The effect can arise without interpolation and cannot by itself show timing precision within a sample.
 
 On [stretches 30 and 31 off Norway](../../experiments/click-imprint/paths.md) the change of delay itself requires B then A under explicit two-wearer, speed and sound-path assumptions. With an outside candidate, either name can change while preserving the two arrival records and every intervening depth. That example leaves the 45/45 agreement with fitted arrival order intact.
 
