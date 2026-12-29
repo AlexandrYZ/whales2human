@@ -672,6 +672,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-4277 · Pace after a loudness cut](pace-loss.md) On planted tracks, a change in which levels go with which recordings can erase the difference in retention even at fixed donor and level frequencies.
 
+[T-2986 · How attenuation changes reported span](pace-loss.md#does-the-tracker-also-shorten-retained-trains). On 57 passing pairs from those same calibration trials, 32 spans were at least 10% shorter at 14 than at 20 dB and 2 were longer by the reverse ratio. Test the two edges separately with independent click times.
+
 [T-4275 · Switching between occupied intervals](role-intervals.md) Forbidding two simultaneous calls in one role removes 47% of the excess. Check the residual against individual pauses with independent voice assignments.
 
 [T-4274 · How local is a repeated click count?](count-bursts.md) Pairing successive calls preserves most of the same-role rank advantage. Pairing also protects many exact repeats by construction. [Counting returns](../../experiments/count-bursts/returns.md) can miss unbounded memory.
