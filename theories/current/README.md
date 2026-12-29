@@ -72,7 +72,6 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4103 · Can two close clicks come from one source?](ray-direction.md) · @weals-theater · [#4103](https://github.com/DenisSergeevitch/whales2human/pull/4103). Which apparent exchanges can a single source and missed paths explain at all four buoys?
 [T-4120 · Selection among constructed mergers](selective-merges.md) · @weals-theater · [#4120](https://github.com/DenisSergeevitch/whales2human/pull/4120). Which marked sevens come from a single source? Check complete lengths before comparing repeated endings.
-[T-4223 · Does a hunt begin where a sperm whale has just called?](caller-hunts.md) · @sergey-nechaev · [#4223](https://github.com/DenisSergeevitch/whales2human/pull/4223). Off Dominica hunting clicks began within 30 s where 19 of 106 own calls out of silence ended, 2.5 are usual. The test at 138 calls of other whales has a public plan and no score yet. Bring faults before 29 December 2026, 12:00 UTC.
 
 [T-651 · Which call finishes first after a slowdown?](bend-order.md) All five changed predictions got worse. Only three dates contributed changes and two-click stops are absent from the catalogue.
 
