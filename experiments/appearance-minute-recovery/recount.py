@@ -1,11 +1,11 @@
 """Independent cohort recount and closed-form ramp comparison."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from csv import DictReader
 from fractions import Fraction
 from gzip import decompress
 from itertools import combinations
-from math import remainder
+from math import isfinite
 from statistics import mean
 from subprocess import check_output
 
@@ -36,12 +36,12 @@ def scan():
         }
         tracks = defaultdict(list)
         for row in read(f"whales/{filename}"):
-            if row["recording"] in seconds and row["first"]:
+            if row["recording"] in seconds and row["first"] and isfinite(float(row["first"])):
                 tracks[row["recording"]].append(row)
         bearing = {
             (r["recording"], r["whale"], int(r["minute"])): float(r["bearing"])
             for r in read(f"minutes/{filename}")
-            if float(r["clicks"] or 0) > 0 and r["bearing"]
+            if float(r["clicks"] or 0) > 0 and r["bearing"] and isfinite(float(r["bearing"]))
         }
         for record, group in tracks.items():
             for old, new in combinations(sorted(group, key=lambda r: float(r["first"])), 2):
@@ -58,19 +58,19 @@ def scan():
                 path = [bearing.get((record, old["whale"], minute + j)) for j in range(-2, 3)]
                 if None in path[1:4] or seconds[record] < 60 * (minute + 2):
                     continue
-                if abs(remainder(path[2] - anchor, 360)) < 15:
+                if abs((path[2] - anchor + 180) % 360 - 180) < 15:
                     continue
                 parent += 1
                 if None in path:
                     missing += 1
                 elif seconds[record] < 60 * (minute + 3):
                     short += 1
-                elif any(not 8 <= abs(remainder(p - anchor, 360)) <= 172 for p in path):
+                elif any(not 8 <= abs((anchor - p + 180) % 360 - 180) <= 172 for p in path):
                     cusp += 1
                 else:
                     kept.append((record[:8], recorder, phase))
     if parent != 3762 or parent != missing + short + cusp + len(kept):
-        raise ValueError("Parent total or cohort accounting differs")
+        raise ValueError(f"Parent total or accounting differs: {parent}, {missing}, {short}, {cusp}, {len(kept)}")
     return kept, (parent, missing, short, cusp)
 
 
@@ -91,6 +91,7 @@ def main():
     records, (parent, missing, short, cusp) = scan()
     print(f"Parent pairs: {parent}")
     print(f"Added exclusions: missing_midpoints={missing}, short_recording={short}, near_cusp={cusp}")
+    print("Listed phases:", dict(sorted(Counter(int(r[2]) for r in records).items())))
     report("Prompt unrounded", records)
     report("15 s delay", records, 15)
     for start, end in ((0, 14), (15, 45), (46, 59)):

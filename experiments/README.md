@@ -63385,6 +63385,8 @@ Expect `published recipe, all 12: slope -0.420 (-0.448 to -0.392)`, `TEST 1: und
 
 [Table versions and verification](whale-minutes/replay-versions.md) for T-3145, T-3234, T-3245 and T-3368. The file hashes changed in #3158. The analytical columns stayed the same.
 
+[T-4566 · Appearance-minute recovery](appearance-minute-recovery/README.md) replays 1,930 pairs from the pinned catalogue. The original score recovers 1.502°/min from a 2°/min ramp and separated slopes recover 2.000°/min.
+
 ## T-3642 The way of the neighbours at other places
 
 [Result](../theories/current/next-way-elsewhere.md) · [plan](next-way-elsewhere/plan.md) · [program](next-way-elsewhere/live.py) · [second program](next-way-elsewhere/second.py) · [looks after the score](next-way-elsewhere/after.py) · [every forecast](next-way-elsewhere/forecasts) · [odd click trains](next-way-elsewhere/odd-trains.csv) · [which of them are double clicks](next-way-elsewhere/double-clicks.csv) · [closed dates left out](next-way-elsewhere/closed-days.csv) · [outputs](next-way-elsewhere/results)

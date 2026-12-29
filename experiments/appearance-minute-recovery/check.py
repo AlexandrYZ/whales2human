@@ -129,8 +129,8 @@ def aggregate(data, offset=0, rounded=False, native=False):
         dates[date].append(deltas)
     if not dates:
         return None
-    return tuple(mean(mean(col) for rows in dates.values() for col in [list(zip(*rows))[i]])
-                 for i in range(3))
+    daily = [tuple(map(mean, zip(*day))) for day in dates.values()]
+    return tuple(map(mean, zip(*daily)))
 
 
 def show(label, data, **options):
@@ -157,6 +157,7 @@ def main():
         print("Inconclusive: coverage floor")
         return
     largest = min(days, key=lambda day: (-days[day], day))
+    print("Listed phases:", dict(sorted(Counter(int(r[2]) for r in data).items())))
     show("Native", data, native=True)
     show("Prompt unrounded", data)
     show("Prompt rounded", data, rounded=True)
@@ -174,10 +175,10 @@ def main():
             offsets.append(30 - phase)
         values = [planted(phase, anchor, bearings, offset)[1] - zero[1] for offset in offsets]
         timing_bounds[date].append((min(values), max(values)))
-    lo, hi = [mean(mean(col) for group in timing_bounds.values()
-                   for col in [list(zip(*group))[i]]) for i in range(2)]
-    print(f"Timestamp rounding: parent [{lo:.6f}, {hi:.6f}], separated 2.000000")
-    print("Bearing rounding worst-case error: ±0.200000 per estimator, ±0.400000 for advantage")
+    daily_bounds = [tuple(map(mean, zip(*day))) for day in timing_bounds.values()]
+    lo, hi = map(mean, zip(*daily_bounds))
+    print(f"Hypothetical +/-0.5 s timestamp jitter: parent [{lo:.6f}, {hi:.6f}], separated 2.000000")
+    print("Bearing rounding worst-case error: +/-0.200000 per estimator, +/-0.400000 for advantage")
     _, aligned, separated = aggregate(data)
     material = math.isclose(separated, 2, abs_tol=1e-9) and separated - aligned >= 0.25
     print(f"Verdict: {'material phase loss' if material else 'below planned loss threshold'}")
