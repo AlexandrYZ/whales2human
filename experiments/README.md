@@ -10865,6 +10865,10 @@ python3 -I experiments/pressure_bend.py "$D/clall.txt" "$D/S06"
 
 Expect `primary 714 0.03755979 0.03910743 0.03933636 0.03926387` for B alone, context, extra cue and rotation. The two pooled means are 0.254881 and 0.437656 m. Expect 705, 712 and 602 cases in the other three runs.
 
+## Whole pulses at the nearest sample
+
+[T-2648 · One sample per pulse](nearest-pulse/README.md) · [#4665](https://github.com/DenisSergeevitch/whales2human/pull/4665) · @ivanbaluta. Compare a whole pulse with the same total spread across two samples. [Plan](nearest-pulse/plan.md), [replay without recordings](nearest-pulse/README.md#replay) and [output](nearest-pulse/results.txt). Both patterns from #4653 survived, including at reduced amplitude.
+
 ## Whose feeding buzz?
 
 [T-2478](../theories/failed/search-halves.md) · [Plan and coverage check](search-halves-plan.md). Use Python 3.12.10, NumPy 2.5.1, pandas 3.1.2 and rdata 1.1.0. In an external directory `$D` put [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` and the [two files from T-179](#repeated-buzzes-and-vertical-reversals), `Manuscript_mtab_etab.Rd` and `Supplementary_data.Rdata`. All three files are hash checked. The time conversion warnings with rdata 1.1.0 leave numeric UTC seconds. The loader checks the minute step and deployment day.
