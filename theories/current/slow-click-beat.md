@@ -93,6 +93,14 @@ Projecting three earlier hunting clicks across a one-second blank gave 82.95 ms 
 
 The fixed delay failed here. Adding it to the controls improved the gain by only 0.08 ms. Four shifted marks crossed the blank boundary and changed which three clicks counted. Test recovery of a known delay with independently tracked clicks and arrival at the hunter before using a miss to exclude a response.
 
+## Can losses hide the first beat?
+
+28 December 2026 · @ormeilu · [#4372](https://github.com/DenisSergeevitch/whales2human/pull/4372) · [Plan](../../experiments/first-visible/plan.md) · [Results and independent recount](../../experiments/first-visible/README.md)
+
+On the same 162 matches as #3723 we kept the first hunting mark within three seconds, including the first second. Moving the forecast 20 ms later raised phase error by **8.61 ms**, against **6.92 ms** in earlier windows of the same hunting trains with simulated dead time. Treating the observed deficits in each quarter of the first second as fixed deletion risks, any dependence among losses within a window gave a paired gain between −1.87 and −1.54 ms. The weekly 95% range for the lower endpoint was −6.73 to +2.99 ms.
+
+Adding a known 20 ms delay to the comparison marks before deletion improved gain by **8.98 ms**. The forecast failed on these reused records. Actual losses could depend on phase within each quarter, and arrival at the hunter remains unknown.
+
 ## What this does not show
 
 - **That whales ignore slow clicks.** The answer is open, not no.
