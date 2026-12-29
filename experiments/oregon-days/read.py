@@ -1,7 +1,7 @@
 """Is a sperm whale in a recording of grid.csv, and could it have been heard? The rule of ../oregon-pair (T-1778) for hydrophone 105 as in ../oregon-seasons
 
 python3 read.py run RAW OUT [K N]       one small table for each recording. Prints no result. RAW as ../oregon-seasons/fetch.py leaves it, OUT a folder outside the repository. With K and N a worker takes the K-th of every N
-python3 read.py table OUT BUOY          recordings.csv, days.csv and months.csv, once every recording is there. BUOY holds the wind of the years 2015 to 2024, see ../oregon-seasons/weather.py for where it comes from
+python3 read.py table OUT BUOY          recordings.csv, days.csv and months.csv, once every recording is there. BUOY holds the wind of the years 2015 to 2024, WIND says of which files
 """
 
 import pathlib
@@ -14,7 +14,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "oregon-seasons"))
 import measure  # noqa: E402
 import pilot  # noqa: E402
-from fetch import outside, pinned, same  # noqa: E402
+from fetch import outside, pinned, same, save  # noqa: E402
 
 pilot.MEND = True  # one sample in 476 is false from 27 January to 10 February 2022, ../oregon-seasons/mend.py
 pilot.PINGS |= {("2015-08-03", "2016-07-21"): 2.1500, ("2018-06-25", "2019-06-19"): 1.8808, ("2024-08-22", "2024-12-31"): 1.8808}  # ../oregon-summers/period.txt and period.txt
@@ -29,6 +29,17 @@ INSTRUMENTS = {  # first day: serial number, by OOI's list of deployments
     "2024-08-22": "ATOSU-58324-00015",
 }
 MOST = 300.01  # seconds of sound in a file
+WIND = {  # NDBC 46050, Stonewall Bank, 46 km away, https://www.ndbc.noaa.gov/data/historical/stdmet/46050hYEAR.txt.gz. The buoy beside the station has no wind before October 2016 and gaps after it
+    2015: "bf9974d21456b45c1af12c42a4cccf014b642026961d367205b1f284e66cb1d8",
+    2016: "233dc196f08f3376a6320fab5668b2e46a602e067e31187de64d6a9b5035763d",
+    2017: "63a615a917df4db51bb84fd133c44d28311a5b9dd078d5eb1934720d49110c58",
+    2018: "b4fc80bb9a833311c1dbf5442986afc9e8e72ca695750817aa805089bf331420",
+    2019: "f5e7b9332f0023142a7c358e3eb9803b234c4cad24db2abe4ae82010a86dafc6",
+    2021: "c1683c3f449da0fc08b2615d7b2ecf93603f48e419e33a19888c2452b8f0877b",
+    2022: "69c48ea8fb00d4f2c5964b0d9d115e7698ebecc0b1d1c961ad356fb4da95ae45",
+    2023: "2c037515dda1c2ce2eccd2495afeeff324943cda5b9880465ebb6e2b8e824f55",
+    2024: "31f64cb2254ee207960676006774259be331a63ee38669d70aa509a73bb5e1fd",
+}
 OTHER = "other or more sound than five minutes of this hydrophone"
 
 
@@ -70,5 +81,90 @@ def run(raw, out, k=0, n=1, name="grid.csv"):
         print(stem, flush=True)
 
 
+def before(q):
+    """Which recordings, and which days, had we or T-1778 read before for whales?"""
+    lists = {
+        "T-5004": "oregon-seasons/slots.csv",
+        "T-5004, winter and summer": "oregon-seasons/winter.csv",
+        "T-5004, test of hearing": "oregon-seasons/tried.csv",
+        "T-5040, five summers": "oregon-summers/files.csv",
+        "March to July": "oregon-days/season.csv",
+        "T-1778": "oregon-pair/files.csv",
+    }
+    same, day = pd.Series("", q.index), pd.Series("", q.index)
+    for name, path in lists.items():
+        k = pd.read_csv(HERE.parent / path)
+        at = set(zip(k.date, k.time.str[:5]))
+        here = pd.Series([v in at for v in zip(q.date, q.time.str[:5])], q.index)
+        same[here] += "; " + name
+        day[q.date.isin(k.date) & ~here] += "; " + name
+    return same.str[2:], day.str[2:]
+
+
+def table(out, buoy):
+    import weather
+
+    q, pins = pd.read_csv(HERE / "grid.csv"), pinned(HERE / "grid.csv")
+    rows = [pd.read_csv(out / f"{r.date}T{r.time[:5].replace(':', '')}.csv") for r in q.itertuples()]  # stops if one is missing
+    assert all(len(x) == 1 and x.sha256[0] == pins[f] for x, f in zip(rows, q.file)), "a row of OUT is not from the file of the list"
+    t = pd.concat([q[["date", "time"]], pd.concat(rows, ignore_index=True)], axis=1)
+    read = t.state != OTHER
+    assert t.state.isin(["usable", "knocking", "short", "ping not found", OTHER]).all() and t[read][["train", "knocks", "clicks", "trains", "floor_db"]].notna().all(axis=None), "an answer is missing"
+    t["counts"] = t.state.isin(["usable", "knocking"]).astype(int)
+    t["whale"] = np.where(t.counts == 1, ((t.state == "usable") & (t.train == 1)).astype(int), np.nan)
+    starts = sorted(INSTRUMENTS)
+    t["instrument"] = [INSTRUMENTS[max(s for s in starts if s <= d)] for d in t.date]
+    wind, middle = weather.buoy(buoy, WIND, 46050), pd.to_datetime(t.date + " " + t.time) + pd.Timedelta(seconds=150)
+    t["wind_m_s"] = wind.reindex(middle, method="nearest", tolerance=pd.Timedelta("60min")).to_numpy()
+    t["read_before_for"], t["other_recordings_of_the_day_read_for"] = before(t)
+    whole = ["train", "knocks", "trains", "clicks", "mended", "counts", "whale"]
+    t[whole] = t[whole].astype("Int64")
+    first = [
+        "date",
+        "time",
+        "state",
+        "counts",
+        "whale",
+        "knocks",
+        "trains",
+        "loudest_db",
+        "longest_s",
+        "clicks",
+        "floor_db",
+        "wind_m_s",
+        "seconds",
+        "ping_s",
+        "ping_in",
+        "mended",
+        "instrument",
+        "streams",
+        "read_before_for",
+        "other_recordings_of_the_day_read_for",
+        "sha256",
+    ]
+    save(t[first], "recordings.csv")
+    a = pd.read_csv(HERE / "archive.csv")
+    g = t.groupby("date").agg(read=("time", "size"), count=("counts", "sum"), knocking=("state", lambda v: (v == "knocking").sum()), with_a_whale=("whale", "sum"))
+    d = a[["date", "state"]].merge(g.reset_index(), how="left", on="date")
+    d.loc[d.state == "read", "state"] = np.where(d["count"][d.state == "read"] >= 2, "answer", "fewer than two recordings that count")
+    d.loc[d.state != "answer", "with_a_whale"] = np.nan
+    d["percent"] = (100 * d.with_a_whale.astype(float) / d["count"].astype(float)).round(1)
+    d[["read", "count", "knocking", "with_a_whale"]] = d[["read", "count", "knocking", "with_a_whale"]].astype("Int64")
+    save(d, "days.csv")
+    k = d[d.state == "answer"].assign(month=lambda v: v.date.str[:7], any=lambda v: 100 * (v.with_a_whale > 0))
+    m = (
+        k.groupby("month")
+        .agg(days=("date", "size"), recordings=("count", "sum"), with_a_whale=("with_a_whale", "sum"), knocking=("knocking", "sum"), percent=("percent", "mean"), days_with_a_whale=("any", "mean"))
+        .round({"percent": 1, "days_with_a_whale": 1})
+        .reset_index()
+    )
+    save(m.rename(columns={"days_with_a_whale": "percent_of_days"}), "months.csv")
+    print(t.state.value_counts().to_string())
+    print(d.state.value_counts().to_string())
+    for name in ("slots", "winter"):  # the same recordings, read twice
+        old = pd.read_csv(HERE.parent / "oregon-seasons" / f"{name}-files.csv").merge(t, on=["date", "time"], suffixes=("_then", ""))
+        print(f"{name}: {len(old)} recordings of the grid were read in this count, another answer now in {int(((old.train_then * (1 - old.knocks_then)) != old.whale.fillna(-1)).sum())}")
+
+
 if __name__ == "__main__":
-    {"run": run}[sys.argv[1]](*map(pathlib.Path, sys.argv[2:4]), *sys.argv[4:])
+    {"run": run, "table": table}[sys.argv[1]](*map(pathlib.Path, sys.argv[2:4]), *sys.argv[4:])
