@@ -141,11 +141,14 @@ def show(label, result):
         eligible = [v for k, v in components.items() if k[0] == area]
         print(f"{area}: {cells} [eligible, same short, other short, both short]; "
               f"{len(eligible)} components; scores {percentages(eligible)}")
-    values = list(components.values())
+    keys = sorted(components)
+    values = [components[k] for k in keys]
     print(f"Scores (same vs other): {percentages(values)}. Ties: {dict(ties)}")
     if len(values) > 1:
         deletions = [mean(a - b for j, (a, b) in enumerate(values) if j != k)
                      for k in range(len(values))]
+        for (area, start), points in zip(keys, deletions):
+            print(f"Omit {area} {start}: {points * 100.0:+.4f} points")
         gain = mean(a - b for a, b in values)
         passes = len(values) >= 6 and gain >= F(1, 20) and min(deletions) > 0
         print(f"Gain {gain * 100.0:+.4f} points; component deletion range "
