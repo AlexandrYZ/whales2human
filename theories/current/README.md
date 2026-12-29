@@ -30,6 +30,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) and [alignment of predicted rises](rise-alignment.md) |
 | Is my comparison with chance fair, and could my test see an effect? | [Chance, ranges and power](chance-summary.md) |
 | Who made this coda, and how far can the caller label be trusted? | [Caller labels](caller-label-summary.md) |
+| Can a coda tell the whale, the family, the clan or the sea? | [Whale, unit, clan or sea](who-from-coda-summary.md) |
 | Does a male's slow click tell anything about other whales, or about his own next move? | [Male slow clicks](slow-click-summary.md) |
 | Is the timing error in a repeated coda fixed in milliseconds or in percent? | [Timing error](timing-error-guide.md) · [#4032](https://github.com/DenisSergeevitch/whales2human/pull/4032) |
 

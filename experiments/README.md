@@ -65490,6 +65490,31 @@ python3 -I tools/check_guide_numbers.py theories/current/caller-label-summary.md
 The table lists 91 pages: 82 read in full and 9 only in part, which the guide does not cite. `state_on_the_page` is one agent's short wording of the verdict that the page gives itself. The pages were chosen by title and by following links from T-748, T-749, T-750, T-914 and the [list of known faults](../tools/known-faults.md), and eleven were added after a second reading, so other pages on the question can be missing.
 
 
+## T-99999 Whale, unit, clan or sea on one page
+
+[T-99999](../theories/current/who-from-coda-summary.md) · [Pages](who-from-coda-guide/pages.csv) · [Rule that found them](who-from-coda-guide/find_pages.py) · [Lookup of the numbers](who-from-coda-guide/lookup.txt). No input outside this repository and no recording.
+
+```sh
+python3 -I experiments/who-from-coda-guide/find_pages.py     # rules, page and title, one line for each page
+python3 -I tools/check_guide_numbers.py theories/current/who-from-coda-summary.md --all --chance
+```
+
+The rule reads `theories/current`, `theories/failed`, `discoveries` and, since a second reading, `experiments`: words for a level beside words of telling in the first 1,500 characters, a clan, dialect or unit named twice there, four phrases such as "which unit" in the first 6,000, the question *identity* in the [failure map](../theories/failure-map.md), or a link to the published study of coda cues ([S24G](../SOURCES.md#s24g-identity-cues)). At `95e18486b` it lists 524 pages, 169 of them in `experiments`. 53 more came by links, one by a reader.
+
+| Mark in the table | Pages |
+| --- | ---: |
+| used on the guide, read in full | 26 |
+| used for one figure: the notes on [published work](../discoveries/published.md) | 1 |
+| read in full, not cited, with the reason | 111 |
+| left out after reading a part | 43 |
+| left out by the main claim | 104 |
+| left out by the first 15 lines and the first table | 119 |
+| left out by the first 15 lines, found by the wider rule or later | 174 |
+
+**A second pass.** 121 pages had first been left out by their title alone. A second reader found that one of them, [T-329](../theories/failed/dialect-turn.md), held the strongest comparison of two seas. All 121 were then opened. T-329 is now cited, [T-1026](../theories/failed/clan-pause.md) is read and not cited, and five more got another reason. None of the others changes the answer. The wider rule brought in [T-486](../theories/current/contact-calls.md), now the first row. Its own follow-up, [#2400](../theories/failed/profile-direction.md), was missed again and found by the second reader. We then listed the 33 pages that link to a cited page and were not in the table, and opened the six others whose titles touch the question. None of the six changes a row, the other 26 were judged by title.
+
+**What the rule misses.** Four of the 27 pages used: #2400, and by links only [T-3956](../theories/current/mediterranean-regional-rhythm.md), [T-1662](table-overlap.md) and [T-3399](pacific-steps/README.md). In `experiments` it leaves out 5,908 of 9,765 pages by their name (plans, prompts and reviews) and lists 169 of the rest. Of 836 result pages there with a name that begins with `id-`, it lists 60. `state_or_reason` is one agent's short wording.
+
 ## Pace on the way up and down
 
 [T-2991 result](../theories/failed/adeon-updown-pace.md) · [plan](adeon-updown-pace/plan.md) · [blind design run](adeon-updown-pace/design.txt) · [output](adeon-updown-pace/output.txt)
