@@ -2181,7 +2181,7 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-26 · @raphaelorlev with OpenAI Codex · [#3504](https://github.com/DenisSergeevitch/whales2human/pull/3504) · No discovery changed. The [conditional tempo rule](theories/failed/return-disagreements.md) lost 26 of 33 disagreements on reused dates with no independently established hearing. No listener check passed.
 
-2026-12-29 · @raphaelorlev with OpenAI Codex · [#4686](https://github.com/DenisSergeevitch/whales2human/pull/4686) · No discovery changed. [Refitting the return forecasts](experiments/return-tag-off/README.md) after excluding late 106a rows changed loss estimates. Clock misses, the exact conversation tail and the failed transfer verdict stand. No progress criterion changes.
+2026-12-29 · @raphaelorlev with OpenAI Codex · [#4686](https://github.com/DenisSergeevitch/whales2human/pull/4686) · No discovery changed. [Refitting the return forecasts](experiments/return-tag-off/README.md) after excluding late 106a rows changed loss estimates. Clock misses, the exact conversation tail and the failed transfer verdict stand. The [common-step bound](experiments/return-tag-off/step.md) applies to the same 33 cases. No progress criterion changes.
 
 *Reviewed 2026-12-21 in [#420](https://github.com/DenisSergeevitch/whales2human/pull/420). No discovery changed. The [short-lead share](theories/failed/return-competition.md) failed its date-omission rule. The recordings and labels were already used.*
 

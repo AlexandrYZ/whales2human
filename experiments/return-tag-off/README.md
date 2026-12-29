@@ -37,6 +37,10 @@ Lower squared probability error is better. Give each contributing date equal wei
 
 **A simpler alternative still wins across all 82.** The earlier [calibration check](../return-disagreements/after.md) always subtracting .10 gives .09260 across dates, against .09633 using elapsed time and .11054 using actual progress. The elapsed threshold moves from .8801000 to .8857802 s, the median of 98 spans. On the 33 alone the three losses are .09121, .08060 and .07920 respectively. The advantage over elapsed time remains small.
 
+## Could a different probability adjustment rescue tempo?
+
+[The review by @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/4686#issuecomment-8179644402) established an upper bound for the original 0.10 adjustment on these 33 cases. [An exact extension](step.md) shows that across the same six dates **every positive common symmetric step still gives tempo the larger mean loss**, even allowing any one baseline per history cell chosen after seeing the outcomes. Including the 49 ties can reverse that bound through date weighting. These are checks on the same observations.
+
 ## Which earlier findings survive?
 
 * At the fifth click and at half a second, 24 starts had passed under each clock, 20 in both, now out of 139. The 106a date has six fast and no slow openings. It cannot enter the mixed-date difference of +7.40 points against +12.45 expected. See the [clock replay](clocks.txt) including the [supplementary guard checks](clock-note.md).

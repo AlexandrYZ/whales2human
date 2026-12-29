@@ -1,6 +1,6 @@
 # The other call's tempo won 7 of 33 disagreements about the next start
 
-> **Correction, 29 December 2026 · [#4686](https://github.com/DenisSergeevitch/whales2human/pull/4686).** [The refit after tag-off](../../experiments/return-tag-off/README.md) uses 100 training examples. All 82 test cases and all 33 disagreements remain. On those 33 the equal-date loss is now .16497 for tempo and .07920 for progress. The prediction still fails. The original results follow for comparison.
+> **Correction, 29 December 2026 · [#4686](https://github.com/DenisSergeevitch/whales2human/pull/4686).** [The refit after tag-off](../../experiments/return-tag-off/README.md) uses 100 training examples. All 82 test cases and all 33 disagreements remain. On those 33 the equal-date loss is now .16497 for tempo and .07920 for progress. The prediction still fails. A [bound after review](../../experiments/return-tag-off/step.md) covers other common adjustments. The original results follow for comparison.
 
 T02 · [#3504](https://github.com/DenisSergeevitch/whales2human/pull/3504) · @raphaelorlev with OpenAI Codex · 26 December 2026 · [Plan before scoring](https://github.com/raphaelorlev/whales2human/blob/8bb2a80a15281298083a06a95ab26acea2e5bd1a/experiments/return-disagreements/plan.md)
 
