@@ -68,7 +68,7 @@ def main():
         first, last = pair
         if endpoints != ((first[0], last[0]) if first is not None else None):
             raise ValueError(f"Different endpoints for {label}: {endpoints}")
-        print(f"Exact agreement: {label} ({len(group)} rows, support ≥ {count})")
+        print(f"Exact agreement: {label} ({len(group)} rows, support >= {count})")
 
 
 if __name__ == "__main__":

@@ -94,7 +94,7 @@ def describe(label, pair, required):
     print(f"{label}: clock [{seconds(lower[0])}, {seconds(upper[0])}] s; "
           f"direct lag [{seconds(left)}, {seconds(right)}] s")
     print(f"  margins inside strict window: {seconds(left - (CENTER - SEARCH))}, "
-          f"{seconds(CENTER + SEARCH - right)} s; ±60 s covered: {-WIDE <= left <= right <= WIDE}")
+          f"{seconds(CENTER + SEARCH - right)} s; +/-60 s covered: {-WIDE <= left <= right <= WIDE}")
     for label, (_, slope, intercept, support) in zip(("lower", "upper"), pair):
         print(f"  {label} witness: b={intercept / 1000}, a={slope / 1000} s/day, "
               f"support={support} (required {required})")
