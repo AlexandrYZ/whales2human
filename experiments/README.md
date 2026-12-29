@@ -68133,6 +68133,18 @@ python3 -IB check.py "$DATA"
 Expect six tests, 777 original pairs, 340 measured windows and 37
 rises with the click run still continuing. Keep `$D` private.
 
+### T-4184 · Edge vs. interior interval ratio in Pacific 5-click codas across REG and SH clans (S02) (NOT_SUPPORTED)
+
+[Result](../theories/failed/s02-5click-edge-vs-interior-ratio.md) · [plan](s02-5click-edge-vs-interior-ratio/plan.md) · [scorer](s02-5click-edge-vs-interior-ratio/score.py) · [stdlib verifier](s02-5click-edge-vs-interior-ratio/check.py). Reuses pinned `S02` (`pacific_coda_data.csv`, SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`) outside the repository.
+
+```bash
+python3 -I experiments/s02-5click-edge-vs-interior-ratio/score.py --self-test
+python3 -I experiments/s02-5click-edge-vs-interior-ratio/score.py --data-dir "$D" --json-out "$D/t4184.json"
+python3 -I experiments/s02-5click-edge-vs-interior-ratio/check.py --data-dir "$D" --score-json "$D/t4184.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.1813`, `p = 0.0001`), and `CHECK_PASS max_diff=8.674e-19`.
+
 ### T-4178 · Within-whale swell state (Swell) vs. median click interval in S299R (NOT_SUPPORTED)
 
 [Result](../theories/failed/s299r-rc-swell-vs-ici-med.md) · [plan](s299r-rc-swell-vs-ici-med/plan.md) · [scorer](s299r-rc-swell-vs-ici-med/score.py) · [stdlib verifier](s299r-rc-swell-vs-ici-med/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
