@@ -448,6 +448,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [T-3775 · The sign of a dive response](../theories/current/dive-sign.md) · [Plan](dive-sign/plan.md) · [Results](dive-sign/result.txt). Run `python3 -I experiments/dive-sign/paths.py` and `python3 -I experiments/dive-sign/check.py` with no inputs. The forward tree and separate risk calculation agree on both horizons. Four mechanisms share all 23,700 recorded probabilities.
 
+## T-4622 Lengths of sperm whales off Monterey
+
+[Page](monterey-lengths/README.md), [plan](monterey-lengths/plan.md), [output](monterey-lengths/told.txt), [every measured whale](monterey-lengths/whales.csv), [every train](monterey-lengths/trains.csv). In `experiments/monterey-lengths`: `lengths.py` fetches the sound of the trains and counts, `original.py` compares with the sound at 256,000 samples a second, `blake.py` tries the program on small whales. Needs numpy, scipy, pandas, numba and matplotlib.
+
 ## T-4610 Do females move with the seasons?
 
 [Page](monterey-sizes/README.md), [stopped plan](monterey-sizes/plan.md), [plan for the pace of 2023 to 2026](monterey-sizes/plan-pace.md). In `experiments/monterey-sizes`: `figure4.py` and `model.py` need only the authors' repository and take seconds, `humps.py` and `pace.py` their daily tables, `between.py` also 0.2 GB of sound, `sizes.py` the clicks of tagged whales. Needs numpy, scipy, pandas, numba and matplotlib.

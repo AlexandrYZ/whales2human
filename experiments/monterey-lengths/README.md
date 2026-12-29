@@ -1,6 +1,6 @@
 # How long are the sperm whales off Monterey? Large males of 15 to 17 m, in winter and in summer
 
-29 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). [The plan](plan.md) was public before the count.
+29 December 2026, @lemonleks, [#4622](https://github.com/DenisSergeevitch/whales2human/pull/4622). [The plan](plan.md) was public before the count.
 
 **From their clicks in the open recordings off Monterey, California, we measured sperm whales of 15 to 17 m on 92 days, in winter and in summer.** Females reach at most 12 m, and males are fully grown at 15.5 to 15.9 m on average ([sources in Posdaljian and others 2024](https://doi.org/10.1371/journal.pone.0285068)). So these lengths fit large males near their full size. A click of a sperm whale is a series of pulses, some thousandths of a second apart. This time grows with the head, and so it tells the length of the body.
 
