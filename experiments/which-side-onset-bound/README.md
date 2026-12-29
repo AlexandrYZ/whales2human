@@ -27,10 +27,33 @@ paths contribute 1.9885 and 3.05 seconds respectively to the difference
 between the two speed estimates per unit acceleration. Dividing a
 signed speed change by that coefficient gives the necessary ramp slope.
 Its absolute value is the smallest possible acceleration cap for that
-change and timing under the model. Adding a constant to the velocity
-sets the earlier speed and translating the trajectory recovers the
+exact change and timing among absolutely continuous velocities with
+an almost-everywhere derivative bounded in magnitude by the cap
+(equivalently, velocities Lipschitz with that constant). Adding a constant
+to the velocity sets the earlier speed. Translating the trajectory recovers the
 reported issue-time vertical gap. The scorer checks those measurements
 against all four published rate intervals and the gap for both paths.
+
+### 29 December 2026 · Clarification after maintainer review
+
+[@DenisSergeevitch's review](https://github.com/DenisSergeevitch/whales2human/pull/4641#pullrequestreview-6541533644)
+reproduced the two coefficients and all nine paired witnesses. The
+frozen plan's “piecewise continuous” velocity condition is too broad for
+its minimum-cap claim. A velocity that jumps from zero to a nonzero
+constant at +1 s has zero derivative almost everywhere. The earlier
+window measures zero and the later window measures that constant, so
+the speed change can be nonzero at a zero derivative cap.
+
+For a cap C, require absolute continuity of velocity throughout the
+measurement interval, including across the ramp boundaries, and
+`abs(dv/dt) ≤ C` almost everywhere. Equivalently, require C-Lipschitz
+velocity. Integrating the derivative gives `abs(v(t) − v(s)) ≤ C abs(t − s)`.
+Using the constant-velocity boundary at −1 s or +1 s then gives the
+pointwise bounds in the plan. Averaging them gives the respective
+1.9885 s and 3.05 s coefficients, and the continuous ramps attain both
+bounds. The original witnesses already satisfy this requirement. The
+replay still finds both timings in 9/9 windows, including all 3/3
+presumed listener wins.
 
 | Assumed cap per tag (m/s²) | Early, all | Late, all | Early, listener wins | Late, listener wins |
 | ---: | ---: | ---: | ---: | ---: |
@@ -65,7 +88,8 @@ Caps in m/s². A is the presumed caller and B the other tagged whale.
 At 2659/2729, for example, the reported recipient change is +.059486 m/s.
 It can be produced by a ramp ending before the mark capped at .029915
 m/s², or by one starting after it capped at .019504 m/s². At
-2687/2757 both paths need more than .05 m/s² on B. All nine printed rows
+2687/2757, with absolutely continuous velocities under the derivative
+cap, either timing requires more than .05 m/s² on B. All nine printed rows
 give feasible rounded rates, with zero audit exclusions. No witness
 claims to reproduce the full pressure trace or the parent history
 classification.
