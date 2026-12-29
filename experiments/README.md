@@ -149,6 +149,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 
 [T-3891 · Which voice stays fixed?](../theories/current/switch-cuts.md) · [Plan](switch-cuts/plan.md) · [Replay](switch-cuts/README.md). Includes an exact four-ring example, uniform cuts conditional on change counts and an independent reconstruction.
 
+[T-3891 · Shared state and switch cuts](switch-cut-shared-clock-phase-control/README.md) · [Plan](switch-cut-shared-clock-phase-control/plan.md) · [Exact checker](switch-cut-shared-clock-phase-control/check.py). Tests global and state-matched cuts on the same artificial shared-clock null.
+
 [T-4496 · Rotating the search pair](pair-rotation/README.md) · [Plan](pair-rotation/plan.md) · [Proof](pair-rotation/proof.md). Check identifiability with two searches per gap and three candidate channels.
 
 [T-3890 · Testing personal timing against a shared day shift](../theories/current/wearer-cycles.md) · [Plan](wearer-cycles/plan.md) · [Replay](wearer-cycles/README.md). Check the design by graph cycles and independently by matrix rank. Bound worst cell errors with exact cycles and by linear programming.

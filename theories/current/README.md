@@ -163,6 +163,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3891 · Which voice stays fixed?](switch-cuts.md) 1,897 paired steps. The same +.04951 gives .042 excluding every original start and .061 allowing them, independently .056. Holding change counts gives .097 or .044 depending on the anchor. Choose the anchor on biological grounds before seeing new dates.
 
+[T-3891 · A shared state can defeat global cuts](../../experiments/switch-cut-shared-clock-phase-control/README.md) On four artificial files, global cuts reject 15/81 independent worlds versus 1/81 when the activity state is matched. On new recordings, measure an independent state marker and check how many cuts still vary.
+
 [T-4496 · When two searches share a channel](pair-rotation.md) Vary the pair. Entire records can conceal opposite true signs. How precise must independent checks be? · [@weals-theater · #4496](https://github.com/DenisSergeevitch/whales2human/pull/4496)
 
 [T-3890 · Testing personal timing against a shared day shift](wearer-cycles.md) All 11 name rankings reproduced but 0 of 20 tag cells permit a check. Historical 1+1+3 means require at least 135.98 ms worst error. Repeat the same pairs across days within a recorded context.
