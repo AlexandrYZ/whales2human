@@ -69135,3 +69135,18 @@ for w in 0 1 2 3 4 5 6 7 8 9; do python3 -I $E/tags.py CODAS.csv clall.txt S06 $
 for w in 1 2 3 6 7 8 9; do python3 -I $E/quieter.py laid $D CODAS.csv clall.txt S06 $w 200 8; done | diff - $E/quieter-laid.txt && echo the same     # a quarter of an hour with 8 processes: question 1 with a stricter silence
 ```
 
+### Mid-water three-ear recovery (`FRAM F5-17`, `T-4438`)
+
+[Plan](midwater-three-ears/plan.md) · [Wave 1 results](midwater-three-ears/results.txt) · [Wave 2 results](midwater-three-ears/results_wave2.txt) · [Decisive SHA-256 pins](midwater-three-ears/decisive_recordings.sha256) · [Report](../theories/current/midwater-three-ears.md). Re-verifies Wave 1 and Wave 2 split integrity, zero filename overlap, `60` shared UTC dates, Wave 1 `<24 h` midnight clusters (`3/24` pri `p=0.125`, `4/24` sec `p=0.0625`), Wave-1-date-excluded paired tests using eligible-donor swaps only (`excl_w1_swap_*`: `11/324` pri on `7/57` active dates `p=7.81e-3`, `16/324` sec on `10/57` dates `p=9.77e-4`), `>= 4.0 h` Wave 2 spacing, straight-ray `(r, z_w)` path closure (`<= 15 m`), window-, file-, and UTC-date-level exact McNemar p-values, LOMO minimums, `Zone B` vs `Zone C` counts, and `23/23` SHA-256 pin coverage offline from CSV manifests (standard library only):
+
+```sh
+python3 -I experiments/midwater-three-ears/recount.py
+```
+
+Expect `WAVE 1: Manifest files=120 | Split check: PASS | Geometry check: 6/6 PASS`, `WAVE 2: Manifest files=420 | Disjoint from W1: PASS (0 overlap) | Min gap: 6.01 h (>=4.0 h PASS) | Split check: PASS | Geometry check: 15/15 PASS`, `DATE OVERLAP: W1=120 dates, W2=161 dates, shared=60 UTC dates`, `SHA-256 PINS: 23 verified entries covering all 23/23 decisive hit files -> PASS`, and `ALL CHECKS PASS`. To re-stream the committed manifests from public NOAA GCS with size and MD5 verification before decoding (`numpy`, `scipy`, `ffmpeg` required; pass `--rebuild-manifest` only to re-query live GCS listings):
+
+```sh
+python3 experiments/midwater-three-ears/score.py
+python3 experiments/midwater-three-ears/score_wave2.py
+```
+
