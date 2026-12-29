@@ -83,3 +83,16 @@ Use independently labeled windows including dual misses, and validate
 timing on the unmodified signal. The artificial intervals here are inherited
 from a [design example](https://github.com/DenisSergeevitch/whales2human/pull/4801).
 They are not a claim about a natural vocabulary.
+
+## Can we cover both sets of gaps?
+
+An [exploratory follow-up](../../experiments/rhythm-fold/extension.md)
+on the same backgrounds combined the two graphs before measuring energy.
+It eliminated the disagreement for both families, but missed both orders
+on most scenes. Paired detection dropped from 2,816 to 1,681 of 4,000
+for W2 (42.025%). P5 reached 1,578/4,000 (39.45%). The rule also gave
+52 false alarms on 4,000 backgrounds. [Replay and counts](../../experiments/rhythm-fold/README.md#cost-of-covering-two-families).
+
+Requiring agreement across more positions can conceal the pulses we
+wanted to keep. This wider screen misses the half-coverage target for
+both families. The primary result and the original P5 failure stand.

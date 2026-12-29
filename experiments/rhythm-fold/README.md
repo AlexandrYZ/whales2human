@@ -79,3 +79,23 @@ two thresholds, score discrepancies, endpoint controls and the eight
 equivalent placements. Both routes use the same waveform generator and
 libraries. The expected last line is `PASS: 36 tables, two cutoffs, score gaps, endpoint controls and 8 placements`.
 No thresholds changed after scoring.
+
+## Cost of covering two families
+
+The [extension](extension.md) was defined after the primary result and
+before scoring this change. It reuses both panels. Run
+`python3 -IB experiments/rhythm-fold/both.py` from the repository root.
+Compare [these six lines](both.txt) separately from the original output.
+The only changed screen takes the union of W2 and P5 moves, then searches
+both forward templates on the shared sums. The code checks equality with
+both reversed searches on the projected data. The graph now has 2,268
+components with sizes up to ten. The separately recalibrated cutoff is
+108.10409483. Background false alarms are 52/4,000. A separate local graph
+traversal and direct-index calculation checked both paired totals and all
+four noise modes using the same generator.
+
+For W2 and P5 respectively the new rule detects both versions on 1,681 and
+1,578 backgrounds, neither on 2,319 and 2,422. There are no one-order hits.
+Even the point estimates fall below one half. This failed sensitivity check
+concerns this enlarged graph and score. It does not show that all order-blind
+screens must lose this much coverage.
