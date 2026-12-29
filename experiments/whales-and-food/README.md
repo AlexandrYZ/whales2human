@@ -2,7 +2,7 @@
 
 28 December 2026, @lemonleks, [#4595](https://github.com/DenisSergeevitch/whales2human/pull/4595). Data for others to use. We have not studied anything with it.
 
-For 386 days a mooring off southern California did three things at once. A recorder listened to whales, an echosounder measured the life in the upper 500 m, and other instruments measured the water. **Simone Baumann-Pickering and colleagues** released the data on 7 November 2026 ([Zenodo](https://doi.org/10.5281/zenodo.24044208), CC BY 4.0) as MATLAB files. We turned the main parts into two plain tables and changed no value beyond rounding:
+For 386 days a mooring off southern California did three things at once. A recorder listened to whales, an echosounder measured the life in the upper 500 m, and other instruments measured the water. **Simone Baumann-Pickering and colleagues** released the data on 7 November 2026 ([Zenodo](https://doi.org/10.5281/zenodo.24044208), CC BY 4.0) as MATLAB files. We turned the main parts into two plain tables. We rounded the values, and left the echo empty where the release marks it as missing (−999), and changed nothing else:
 
 - [`days.csv`](days.csv) has a row for each date from 13 October 2016 to 2 November 2017, with ten kinds of toothed whales and dolphins, the calls of humpback, blue and fin whales, echoes, temperature, salinity and chemistry
 - [`hours.csv.gz`](hours.csv.gz) has a row for each of 9,260 hours, with the echoes in ten layers of 50 m
@@ -21,7 +21,7 @@ Sperm whales were heard for at least one minute on 232 of the 386 dates, and for
 
 - **The echoes are not the food of sperm whales.** The echosounder hangs at 504 m and looks up, and sperm whales often hunt deeper. It shows small fish, krill and other animals that reflect sound at 70 kHz. At most these are the food of their food
 - **The paper is not out yet.** "Water-mass variability synchronizes predator-prey dynamics from surface waters to the deep ocean" is in revision at *Limnology and Oceanography*. It should explain how the clicks were found and checked. Wait for it, or ask the authors, before you build a claim on these data, and credit them
-- **Do not use the common dolphins yet.** The release also gives their minutes for each night, and a night cannot have more than its whole date. On 30 of 385 nights it does: on 30 December 2016 the night has 844 minutes and the date 11.8. We cannot tell which number is wrong, so we left out the nights, and no date of `common_dolphin_min` is safe. Risso's and Pacific white-sided dolphins do not have this problem
+- **Do not use the common dolphins yet.** The release also gives their minutes for each night, and a night cannot have more than its whole date. On [30 of 385 nights](common-dolphin-nights.csv) it does: on 30 December 2016 the night has 844 minutes and the date 11.8. We cannot tell which number is wrong, so we left out the nights, and no date of `common_dolphin_min` is safe. Risso's and Pacific white-sided dolphins do not have this problem
 - **Recording effort is not given.** No date is empty in the whale columns, and the release does not say whether the recorder ever stopped. Read a zero as "not heard"
 - **Dates are in universal time.** A date begins in the late afternoon in California and holds one whole night. The `layer_` columns describe that night
 - **Eight dates have less than one minute of sperm whales,** one of them 0.0015. They may be the ends of encounters that ran over midnight. Minutes are often fractions, so they seem to be sums of encounters and not counts of minutes
@@ -55,4 +55,4 @@ The release has more than this table: echoes for every 5 m, eddies (FSLE), anoma
 
 ## Make it again
 
-`python3 make.py FOLDER check`, with the files of the release in FOLDER ([checksums](inputs.sha256)). Needs numpy, pandas and scipy.
+`python3 make.py FOLDER check`, and `nights` for the common dolphins, with the files of the release in FOLDER ([checksums](inputs.sha256)). Needs numpy, pandas and scipy.

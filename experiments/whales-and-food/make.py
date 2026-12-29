@@ -2,6 +2,7 @@
 
 python3 make.py FOLDER          writes days.csv and hours.csv.gz, FOLDER holds the files of the release
 python3 make.py FOLDER check    makes them again and compares
+python3 make.py FOLDER nights   which dolphins have more minutes in a night than on its whole date? Writes common-dolphin-nights.csv
 """
 
 import gzip
@@ -88,7 +89,24 @@ def hours():
     return t
 
 
+def nights():
+    """The release gives three dolphins for each night, too. A night lies within one date of universal time, so it cannot have more minutes than the date"""
+    d = scipy.io.loadmat(IN / "CCE1_WBAT_HARP_daily.mat")
+    night, end = (dates(d["night"][:, i]).strftime("%Y-%m-%d") for i in (0, 1))
+    assert (night == end).all()
+    for title, name in (("common dolphins", "UO"), ("Risso's dolphins", "Gg"), ("Pacific white-sided dolphins", "Lo")):
+        whole = pd.Series(d[f"{name}_perDay"].ravel(), dates(d["full_day"]).strftime("%Y-%m-%d"))
+        t = pd.DataFrame({"date": night, "night_min": d[f"{name}_night"].ravel()})
+        t["date_min"] = whole.reindex(t.date).to_numpy()
+        more = t[t.night_min > t.date_min + 1e-6]
+        print(f"{title}: {len(more)} of {len(t)} nights have more minutes than the whole date")
+        if name == "UO":
+            more.round(4).to_csv(HERE / "common-dolphin-nights.csv", index=False, lineterminator="\n")
+
+
 if __name__ == "__main__":
+    if sys.argv[2:] == ["nights"]:
+        sys.exit(nights())
     made = {"days.csv": days().to_csv(index=False, lineterminator="\n").encode(), "hours.csv.gz": hours().to_csv(index=False, lineterminator="\n").encode()}
     for name, text in made.items():
         if sys.argv[2:] == ["check"]:
