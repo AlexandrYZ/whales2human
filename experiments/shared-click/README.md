@@ -8,20 +8,20 @@ This checks our records and says nothing new about whales.
 
 ## One click or two?
 
-In lines 11 and 12 (2 March 2015) the fifth clicks lie 0.03 ms apart, with the same pulse interval: one mark in two rows. @NikitaZhidkov found this in 223 of 965 overlapping pairs ([T-2524](../../theories/current/second-voice.md)), after 18 cases by @eugeneasib (T-319). Three more pairs only touch.
+In lines 11 and 12 (2 March 2015) the fifth clicks lie 0.03 ms apart: one mark in two rows. @NikitaZhidkov found this in 223 of 965 overlapping pairs ([T-2524](../../theories/current/second-voice.md)), after 18 cases by @eugeneasib (T-319). Three more pairs only touch.
 
 What the table shows ([program](whose_click.py)):
 
 - **Near marks are missing.** 509 marks of two whales lie 0.1 to 20 ms apart, 768 are expected from the rate at 40 to 80 ms. About as many are shared: 277.
 - **A second tag often has both clicks.** 33 times it logged both codas without sharing the mark. 20 times it lists a click for each, 3.5 to 25 ms apart, 13 times one coda has a click more or fewer. 16 marks are shared on both tags, which tells nothing.
 
-Our reading: many shared marks are two clicks. T-2524 guessed so, and [T-2538](../../theories/current/double-marks.md) argued it from the missing marks. Our first version read the second tag wrongly. Nobody has listened.
+Our reading: many shared marks are two clicks. T-2524 guessed so, and [T-2538](../../theories/current/double-marks.md), which saw the missing marks first, calls it probable. Nobody has listened.
 
 ## Results that depend on it
 
-These are scenarios, none restores the truth. The mark goes to the coda that starts first or to the second, or both codas leave. If both whales clicked, that removes a real click. So we added "both clicked": two clicks 0 to 8 ms apart, drawn at random, only for this table and T-451 ([every version](verdicts.txt)).
+These are scenarios, none restores the truth. The mark goes to the coda that starts first or to the second, or both codas leave. If both whales clicked, that removes a real click. So we added "both clicked": two clicks 0 to 8 ms apart, drawn at random, but only for this table and T-451 ([every version](verdicts.txt)).
 
-| Result | Published | First coda | Second coda | Both clicked, of 20 draws | Without both codas | Other clicks lost, of 20 | Other codas lost, of 20 |
+| Result | Published | Mark to first coda | Mark to second coda | Both clicked, of 20 draws | Without both codas | Other clicks lost, of 20 | Other codas lost, of 20 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [T-747](../../theories/current/pair-voice.md), one of two dates | two voices | **inconclusive** | same | **9 inconclusive** | **inconclusive** | 5 | 4 |
 | [T-39](../../theories/current/fourth-turn.md), main verdict | inconclusive, +.031° | **retired, −.019** | +.011 | **17 retired** | +.041 | 3 | 7 |
@@ -37,7 +37,7 @@ These are scenarios, none restores the truth. The mark goes to the coda that sta
 Draws count if the verdict is another. ¹ T-271 then misses the larger effect, which all four saw. ² Two side predictions change. ³ Two useful, nine lack cases.
 
 - **If both whales clicked, five of the nine keep their verdict in every draw.** Moving about as many clicks of other codas by up to 4 ms changes T-1278 in 12 draws and T-747 in 6, T-39 and T-310 in none.
-- **T-319** asks if overlapping codas keep their clicks apart. 20 of its 27 close pairs are shared marks, as its own audit saw. If each is one click, the shortfall passes both limits of the plan. If each is two, the published number is right (1.2 to 1.7 in the draws), and the second tag speaks more often for that.
+- **T-319** asks if overlapping codas keep their clicks apart. 20 of its 27 close pairs are shared marks, as its own audit saw. If each is one click, the shortfall passes both limits of the plan. If each is two, the published number is right (1.2 to 1.7 in the draws), and the second tag speaks more for that.
 - **T-451** stays inconclusive. Its *p* for a pull, .032, goes from .0013 to .11.
 
 **What stands:** the wearer starts few codas within two seconds of another whale's last click ([T-124](../../theories/current/reply-gap.md)), .49 of the expected number, here .50 to .56. Joint starts (T-2538): 2.54 times chance as listed, 2.41 without the shared clicks, 1.99 without the codas, which is probably too low.
