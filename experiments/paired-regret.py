@@ -37,6 +37,7 @@ if sha256(parent.read_bytes()).hexdigest() != "ba7378ca4764db1dea9c3e9c6a32e3c21
 with redirect_stdout(StringIO()):
     replay = runpy.run_path(str(parent))
 totals = {key: np.zeros((3, 3)) for key in replay["dates"]}
+recoded = {key: np.zeros(2) for key in totals}
 for (key, tag), stream in replay["streams"].items():
     t, rows, y, cue, old, history, _, _, q, qo = np.array(sorted(stream)).T
     x = np.column_stack((np.ones(len(t)), q, qo))
@@ -45,17 +46,23 @@ for (key, tag), stream in replay["streams"].items():
     totals[key][0] += base
     # Independent check of U savings by projecting the mark off the baseline.
     qbasis, _ = np.linalg.qr(x)
-    for result, mark in zip(totals[key][1:], (cue, old)):
+    for i, mark in enumerate((cue, old), start=1):
         full = account(np.c_[x, mark], error)
         residual = mark - qbasis @ (qbasis.T @ mark)
         gain = (residual @ error)**2 / (residual @ residual)
         np.testing.assert_allclose(base[0] - full[0], gain, atol=1e-9, rtol=0)
-        result += full
+        totals[key][i] += full
+
+        # Post hoc check suggested by @abarsegov. Keep both rate columns.
+        centered = account(np.c_[x, mark - x[:, i]], error)
+        np.testing.assert_allclose(centered[0], full[0], atol=1e-9, rtol=0)
+        recoded[key][i-1] += centered[2]
 
 print("Rows adapted, recent, older. Columns U R S")
 for key, matrix in totals.items():
     losses = np.array(replay["losses"][key])
     matrix /= len(losses)
+    recoded[key] /= len(losses)
     np.testing.assert_allclose(matrix[:, 2], losses[:, 1:4].mean(axis=0), atol=1e-12, rtol=0)
     delta = losses[:, 2] - losses[:, 1]
     print(key, matrix, "worst", *replay["locators"][key][delta.argmax()], delta.max())
@@ -64,5 +71,7 @@ for omit in [None, *totals]:
     m = np.mean([v for k, v in totals.items() if k != omit], axis=0)
     if omit is None:
         np.testing.assert_array_equal(np.rint(m[:, 2]*1e6), [110359, 110534, 110614])
+        centered = np.mean(list(recoded.values()), axis=0)
+        print("mark minus rate, sequential savings (%)", 100*(1 - centered / m[0, 2]))
         print("mean", m, "costs R-U S-R", np.diff(m))
     print("omit", omit, "recent and older savings (%)", 100*(1 - m[1:] / m[0]))

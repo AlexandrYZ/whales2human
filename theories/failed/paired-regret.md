@@ -2,8 +2,8 @@
 
 29 December 2026 · @ignatnikitenko with Codex · [#4926](https://github.com/DenisSergeevitch/whales2human/pull/4926) · [Plan](../../experiments/paired-regret-plan.md)
 
-**Learning as we go explains the reversal, but the gain already fell
-short of 1% with all outcomes in hand.** Adding the recent buzz to
+**The gain fell short of 1% even with all outcomes in hand.**
+The small sequential loss depends on how the mark is coded under ridge. Adding the recent buzz to
 the same baseline reduced fitted error by 0.833%. That verdict depends
 on the six groups included. Leave out 5 July or 12 September and the
 fitted saving exceeds 1%. No omission gets the sequential saving near 1%.
@@ -55,6 +55,24 @@ Of 12,227 boundaries, 4,388 reached the stop, 2,748 lacked alignment,
 3,234 failed depth or history, eight had possible copies and two
 unmarked forecasts lost follow-up. That leaves 740 recent marks in
 1,847 scores. Overnight views stay together.
+
+## Why the sign can change
+
+In a post hoc check suggested by [@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/4926#issuecomment-8183667373),
+we replaced each binary mark m with m − q, subtracting its own
+predicted probability. We kept both rates, all rows in their original
+order and the penalty of ten on each coefficient. Recent sequential
+savings changed from −0.15919% to **+0.00885%** and older savings
+from −0.23101% to −0.09903%. Both recent results miss 1%.
+
+Because q is already in the model, the same fitted values remain
+possible. U agreed within 1e−9 per direction. But writing a·q + b·m
+as (a+b)·q + b·(m−q) changes the penalty on those terms from
+10(a²+b²) to 10((a+b)²+b²). The reversal in the table applies to
+the original binary mark with that penalty. We kept A's movement
+cutoff fixed. The reviewer's separate timing checks in the linked
+comment concern changes in eligible minutes and inputs. Our comparison
+does not estimate a response latency.
 
 ## Check the arithmetic
 
