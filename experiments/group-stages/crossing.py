@@ -107,3 +107,110 @@ def replay(rate, votes):
             for j in range(2):
                 if base.decide(m[:, k, :, j], d[:, k, :, j])[0] != "yes":
                     raise ValueError("alignment differs from #4776")
+
+
+def contrasts(FF, FG, GF, GG):
+    """Replace G with F in each order, using paired counts before division."""
+    t0, t1 = FG - GG, FF - GF
+    v0, v1 = GF - GG, FF - FG
+    training, testing = (t0 + t1) / 2, (v0 + v1) / 2
+    np.testing.assert_array_equal(testing - training, GF - FG)
+    np.testing.assert_array_equal(testing + training, FF - GG)
+    return {"GF-FG": GF - FG, "FG-GG": t0, "FF-GF": t1, "GF-GG": v0, "FF-FG": v1,
+            "T": training, "V": testing, "J": FF - FG - GF + GG, "FF-GG": FF - GG}
+
+
+def report(votes, counts, rule, n):
+    # One set of mean credits per run, never classify an average projection.
+    ix = listed(rule)
+    groups = ([0], ix, ix + 1)
+    means = np.stack([counts[:, :, ix].mean(axis=2) for ix in groups], axis=2)
+    m, d = means / n, base.lead(means) / n
+    neutral = True
+    for k, method in enumerate(stages.METHODS):
+        guards = [base.neutral(m[:, k, a].mean(axis=0)) for a in (0, 2)]
+        neutral = neutral and all(guards)
+        print(method, "controls", *guards, "alignment, opposite corners",
+              *base.decide(m[:, k], d[:, k]))
+        for a, label in enumerate(base.ARMS):
+            ties = (votes[:, k, groups[a]] == .5).sum()
+            print(label, "ties", ties, stages.points(m[:, k, a].mean(axis=0).ravel()),
+                  "D", stages.points(base.interval(d[:, k, a])))
+
+    centers = means[:, :, 1, 0, 0]
+    print("center means", stages.points(centers.mean(axis=0) / n),
+          "A", stages.points(base.interval(centers.mean(axis=1) / n)))
+    return means[..., 0, 0], neutral
+
+
+def direction(interval, neutral):
+    if not neutral:
+        return "inconclusive"
+    if interval[1] > 0:
+        return "positive"
+    if interval[2] < 0:
+        return "negative"
+    return "unresolved"
+
+
+def compare(votes):
+    n = votes.shape[-2] * votes.shape[-1]
+    counts = votes.sum(axis=(-2, -1))
+    scores, neutral = {}, {}
+    for rule in RULES:
+        print("placement", rule)
+        scores[rule], neutral[rule] = report(votes, counts, rule, n)
+
+    changes = contrasts(**scores)
+    for label, delta in changes.items():
+        by_method = delta[:, :, 1]
+        ci = base.interval(by_method.mean(axis=1) / n)
+        print("A", label, stages.points(ci), direction(ci, all(neutral.values())))
+        for k, method in enumerate(stages.METHODS):
+            print(method, label, stages.points(base.interval(by_method[:, k] / n)))
+    primary = changes["GF-FG"]
+    for a in (0, 2):
+        print(base.ARMS[a], "GF-FG", stages.points(base.interval(primary[:, :, a].mean(axis=1) / n)))
+
+    gf, fg = listed("GF"), listed("FG")
+    center = counts[..., 0, 0]
+    draws = (center[:, :, gf] - center[:, :, fg]).mean(axis=1) / n
+    x = primary[:, :, 1].mean(axis=1) / n
+    np.testing.assert_allclose(draws.mean(axis=1), x, rtol=0, atol=1e-15)
+    omit = (x.sum() - x) / (len(x) - 1)
+    se = np.sqrt(draws.var(axis=1, ddof=1).sum() / (len(x)**2 * DRAWS))
+    print("GF-FG A by draw", stages.points(draws.mean(axis=0)))
+    print("mask SE", stages.points([se]), "by run", stages.points(x))
+    print("positive zero negative", (x > 0).sum(), (x == 0).sum(), (x < 0).sum(),
+          "omit", stages.points([omit.min(), omit.max()]),
+          "first positive/negative", np.flatnonzero(x > 0)[:1].tolist(), np.flatnonzero(x < 0)[:1].tolist())
+    for k, method in enumerate(stages.METHODS):
+        decisions = votes[:, k, :, 0, 0]
+        diff = decisions[:, gf] - decisions[:, fg]
+        gain, loss = np.argwhere(diff > 0), np.argwhere(diff < 0)
+        print(method, "gains losses unchanged", len(gain), len(loss), (diff == 0).sum(),
+              "first gain/loss", gain[:1].tolist(), loss[:1].tolist())
+
+
+def evaluate(key):
+    return base.credit(record(*key))
+
+
+def output(rate, votes):
+    replay(rate, votes)
+    print("Hz", rate, "#4776 checked. Placement and read codes have training first.")
+    print("Matrices in percent, fit and test 0 -1 +1. Contrasts in points, mean and 95% interval.")
+    for j, op in enumerate(("D2", "I")):
+        print("Hz", rate, op)
+        compare(votes[:, :, :, j])
+
+
+def run():
+    with ProcessPoolExecutor(max_workers=6) as pool:
+        for rate in readout.parent.RATES:
+            runs = pool.map(evaluate, ((rate, rep) for rep in range(base.REPEATS)))
+            output(rate, np.stack(list(runs)))
+
+
+if __name__ == "__main__":
+    run()
