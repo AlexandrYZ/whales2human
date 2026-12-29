@@ -69,11 +69,13 @@ classified some crowded files as empty. That can remove precisely the
 windows with both neighbours and change which pairs, triples and runs
 qualify. Neither of our controls can put those windows back.
 
-[T-4259 subsequently reported](https://github.com/DenisSergeevitch/whales2human/pull/4259#issuecomment-8175725997)
-+0.217 for 448 pairs after rereading 605 of the 608 missed sets. Three
-were unavailable. We did not analyse that version. This audit cannot say
-whether the corrected pooled result or its neighbour contrasts would
-survive these checks.
+For the [correction](shared-course-pacific.md#files-we-had-lost),
+the source team read 605 of the 608 missed sets on all four hydrophones. Three
+were unavailable. [They reported +0.217](https://github.com/DenisSergeevitch/whales2human/pull/4259#issuecomment-8175725997)
+for [448 pairs in 47 runs](../experiments/pacific-boxes/mended.txt).
+The earlier choice of hours still used a similar screen. We did not analyse
+the corrected table. Our comparisons apply only to the tracks retained
+in the first reading.
 
 Barkley in 2021 set the track rules. At the other three sites in 2024,
 197 of 339 possible pairs had four common centres spanning two minutes.
