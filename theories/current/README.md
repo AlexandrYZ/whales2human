@@ -122,6 +122,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3944 · Does a sperm whale begin to click when it becomes audible?](already-clicking.md) · @codeproger · [#3944](https://github.com/DenisSergeevitch/whales2human/pull/3944). Before about half of 841 beginnings at one recorder a faint train is already there, by our counts more than half of them the same whale. [A list](../../experiments/turn-to-starter/results/marks.csv) marks each of 1,272. Try the same search at a second recorder.
 
+[T-4437 · Minimum cost of an adjacency decision](decision-price.md) · [#4437](https://github.com/DenisSergeevitch/whales2human/pull/4437). Can the small-risk limit be approached with a useful finite budget? A first-answer score improves the two guaranteed information rates. · [@weals-theater · #4437](https://github.com/DenisSergeevitch/whales2human/pull/4437)
+
 [T-3830 · Does the double click of Virginia Canyons sound every summer night?](virginia-summer.md) · @codeproger · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). In 2018 on 15 of the 24 nights that the plan counts, not found by day. In July nearly every night, less in August. Find a recording of a known fish with this sound.
 
 [T-3830 · The double click of Virginia Canyons follows the temperature at the sea floor](virginia-warmth.md) · @codeproger, idea of @crimeacs · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). The two beats move 4.7% closer together per degree at both recorders, and by 4.3% in a summer whose gaps nobody had looked at, foretold beforehand. Two sets of gaps are heard all that summer. Find a mark of the caller that does not hang on the gap.

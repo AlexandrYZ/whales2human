@@ -55,6 +55,8 @@
 
 2026-12-28 · @ormeilu · [#4383](https://github.com/DenisSergeevitch/whales2human/pull/4383) · No discovery changed. The [Cabrera releases](experiments/paired-release-check/README.md) share one glider survey. The five filename discrepancies concern archive flags. No listener outcome was scored.
 
+2026-12-28 · @weals-theater · [#4437](https://github.com/DenisSergeevitch/whales2human/pull/4437) · [T-4437](experiments/decision-price/README.md) · No discovery changed. An analytical result on artificial answers links a pair of hidden-switch explanations to the least asymptotic mean work. No recording evidence or listener assignment.
+
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
 
 2026-12-27 · @rocketmandrey · [#4273](https://github.com/DenisSergeevitch/whales2human/pull/4273) · [T-1522](discoveries/group-keeps-course.md) now describes the repeated neighbour contribution in [at least 32 of 432 forecasts](experiments/course-pool/README.md). The [T-2289 limit](experiments/course-pool/README.md#which-course-is-shared) depends on which course is shared. With earlier movement alone as background, the same observation fits a direct share near half. A first-season reconstruction gave +0.131 (+0.069 to +0.230) beyond the pool. Observed scores and planned verdicts stand.
