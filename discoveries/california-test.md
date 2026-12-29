@@ -10,6 +10,7 @@
 - **Distance and ground** had no vote, because nothing here can judge them.
 - **Why finding missed its mark:** a recorder at site A2 ticks 50 times a second. Two recordings of 17 June 2008 hold 1,021 of the 3,164 lines that were not confirmed, and the mend against such ticks let them through. We found this after the count, so the "no" stays.
 - **Version 3 has a fault that we did not know.** More than half of its lines here (1,418 of 2,680) look like the beat of ships and engines and not like echoes.
+- **Our judge is fooled by some ships, too.** About 13 of 100 confirmed lines of the mended version stand on a ship's beat, 4 of 100 of version 3. Without every half-minute with a ship the mended version still finds more, +36 of 100, but only just surely (+2 to +90). Also found after the count.
 
 ![Two panels, one row for each of the eight places. Left, half-minutes with a confirmed echo: the mended version finds many more at sites E, A2 and N, about as many at C, H, G2 and D, and fewer at M. Right, how many of 100 lines are confirmed: under 50 at A2, N, H and D, over 50 at E, C, M and G2](../experiments/california-four/california-test.png)
 
@@ -70,6 +71,24 @@ Two recordings of one recorder at site A2, 17 June 2008, have 688 and 340 lines 
 
 Without these two recordings 2,123 of 4,266 lines are confirmed, 49.8 of 100 (41 to 58). **That, too, is under 50.** So the ticks explain most of the miss, and still the mark is not reached.
 
+## Ships that the judge confirms
+
+This look, too, was made after the count, and nobody had asked for it in the plan.
+
+An engine beats many times a second, but it wanders a little, so our check for ticks does not see it. We read the 97 recordings with a line again and asked for every half-minute with a line whether the times between its sounds stand on a row of equal steps ([program](../experiments/california-four/ship_rows.py), [output](../experiments/california-four/ship_rows.txt)). By lot that happens in 1 of 100. Here it happens in 31 of 100. A whale with echoes makes no such row, on made-up sound the program tells them apart. We call it a ship, though another machine could make it, too. The two ticking recordings are left out:
+
+| Half-minutes with a confirmed line | Version 3 | Mended version 4 | More, of 100 |
+| --- | --- | --- | --- |
+| as counted | 874 | 1,304 | +58 (+18 to +134) |
+| without the lines that stand on such a row | 819 | 1,215 | +56 (+16 to +134) |
+| without every half-minute with such a row | 715 | 975 | **+36 (+2 to +90)** |
+
+*How to read it: the last row is the strictest. It also throws away whales that clicked while a ship went by. At equal reliability it says +36, too.*
+
+Of the confirmed lines of the mended version 337 stand on the row and 53 half a step aside, where only chance puts them. So about 284 of 2,123 are beats, for version 3 about 38 of 953. The mended version is fooled more often because it hears fainter sounds.
+
+**Taking out** keeps its gain without the 16 recordings in which such lines gather: 45 of 100 loud clicks gone instead of 35, +10.3 (+3.4 to +17.1). If every recording goes that has even one such line, by chance or not, 33 are out, among them some of the best, and no gain is left (+.6, −3.3 to +4.5).
+
 ## A look back at the islands
 
 Has version 3 heard ships at our earlier places, too? We asked the same judge about the known lines of T-4607 at the Pacific islands. There only 199 of 4,017 lines of version 3 follow in loudness and have as much at twice the delay, 5 of 100. Here it is 53 of 100. Those pages do not stand on beats.
@@ -87,7 +106,7 @@ The height, only shown beside, comes out at +.60 (chance .0013, in order .0007).
 - **How many whales these are,** or how many are missed. A half-minute with an echo is no whale, and nobody here knows the whales.
 - **How far away they are.** 61 of 100 confirmed lines give a distance over 3 km, and beyond 3 km our distance was never borne out ([T-2975](distil-echoes.md)).
 - **How it does at other times.** The quick look asked for clicks of 18 dB or more, so recordings with faint whales only are not in the test.
-- **That every confirmed line is an echo.** A machine with two pulses that change together would pass.
+- **That every confirmed line is an echo.** Some are the beats of ships (above), and a machine with two pulses that change together would pass, too.
 - **Anything about what whales say or do.**
 
 ## How it was checked
@@ -102,4 +121,4 @@ Every recording has its [SHA-256](../experiments/california-four/new/mended/isla
 
 - **The sound:** Southern California recordings of the Marine Bioacoustics Research Collaborative, Scripps Institution of Oceanography, from NOAA's archive ([S-MBARC-SOCAL](../SOURCES.md#s-mbarc-socal-mbarc-southern-california)). @rskvazh opened it here for [T-3412](dual-viewpoint-ipi.md). The recordings opened there are not in this test, 17 of them were our practice. Weather: ERA5 ([Hersbach and colleagues 2020](https://doi.org/10.1002/qj.3803)).
 - **The question** which sounds the tools should hear is @Tenischev's.
-- **Next:** a mend for the ticks that got through, made on known sound, and then the same test once more on recordings that nobody has opened.
+- **Next:** mends for the ticks and for the ships' beats that got through, made on known sound, and then the same test once more on recordings that nobody has opened.
