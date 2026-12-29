@@ -7838,3 +7838,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-28 · @cheack · [#4429](https://github.com/DenisSergeevitch/whales2human/pull/4429) · No discovery changed. [T-4429](theories/current/own-other-adeon.md) asks T-2310's question on the ADEON whale tables; by a retrospective fit another whale adds a slope of +0.17 (0.08 to 0.32), but a candidate other whale on the same bearing goes with the pace about as much as the "own" one, so nothing is read about the whale. The progress bar is unchanged.
+2026-12-28 · @sergey-nechaev · [#4480](https://github.com/DenisSergeevitch/whales2human/pull/4480) · No discovery changed. [After a call in the Gulf of Mexico, do the others that hunt click more slowly?](theories/failed/pace-after-a-call.md) Planned, counted once: no slowing shown. A slowing by 3%, the lead of T-3198, is ruled out. One by 1.5% is ruled out by the plan's main calibration, but stays open if every tag of our check weighs the same. Counted again from the sound by @solucas1 with Claude Code: the same.
+
