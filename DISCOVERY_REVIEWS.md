@@ -5842,6 +5842,8 @@ Reviewed 2026-12-25 in [#3054](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-22 in [#1583](https://github.com/DenisSergeevitch/whales2human/pull/1583). No discovery changed. [T02 · Stereo separation of rapid joins](theories/current/stereo-bands.md) finds robust whole-call delay differences on one deployment. The planned opening comparison falls short. These measurements do not establish caller identities or a reply.*
 
+*Reviewed 2026-12-22 in [#1777](https://github.com/DenisSergeevitch/whales2human/pull/1777). No discovery changed. [T02 · A hidden interior mark](theories/failed/hidden-pulse.md) shows that later sound changes a synthetic false-alarm test. Neither failed prediction changes the interpretation of a natural recording or advances a progress check.*
+
 2026-12-22 · @SeiOkami · [#1740](https://github.com/DenisSergeevitch/whales2human/pull/1740) · No discovery changed. [Earlier pace agreement](theories/current/wearer-pace-persistence.md) raised error against both baselines, with only 6 of 15 required distinguishing cases on reused tag dates.
 
 *Reviewed 2026-12-22 in [#1593](https://github.com/DenisSergeevitch/whales2human/pull/1593). No discovery changed. [Codas and staying, nine other tags](theories/failed/next-move-again.md) scores the frozen coda forecast of T-1577 on nine tags that did not suggest it. Not repeated (+.0002 bits, p .196; +.0046, p .23 with weights corrected after review), but the test was blind there: a coda in 6 of 48 rests, 0.2 departures expected after a coda, power about 1%. T-1577 is neither supported nor refuted. No progress check moves.*
