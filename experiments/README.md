@@ -55509,6 +55509,20 @@ python3 -I experiments/birth_specificity.py "$HOME/whales2human-inputs" --out /t
 
 Expect `5,727` usable S05 calls (`625` in the delivery window, `723` excluded by the two-minute buffer, `4,379` in other retained phases), `2,746` deduplicated S01 calls across the seven development dates (after removing `270` cross-tag duplicates), `760` comparison rows written to `--out`, and `0` of `40` rules passing the specificity criteria (best supported rule: W03 split five with `177/625` delivery hits, `10.06%` equal-date S01 flag rate, `2.77%` modeled PPV at 1% prevalence).
 
+## Clock rate from ship signals within audio files
+
+[T-1514 follow-up](clock-rate/README.md) · [Plan](clock-rate/plan.md).
+Use Python 3.12, standard library. Put only the [S2648R archive](clock-rate/README.md#replay)
+in D outside the checkout. Run from the repository root.
+
+```sh
+python -I experiments/clock-rate/test_method.py &&
+python -I experiments/clock-rate/rate.py "$D/experiment_clean.RData"
+```
+
+Expect seven tests and `Decision inconclusive`. Dropping the last
+HP6 block leaves seven comparisons, below the required ten.
+
 ## Timing bounds on two different Norwegian whales
 
 [T-1514 follow-up](../theories/failed/two-whale-clock.md) · [Plan](two-whale-clock/plan.md).

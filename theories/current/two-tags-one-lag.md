@@ -127,3 +127,13 @@ calibration. Holding the last early lag fixed put none within 10 ms.
 Only 411 of 1,106 eligible groups had usable links. Can this work on
 another double deployment with independent clock readings? This
 checks the click lists alone (@ivanbaluta, [#4395](https://github.com/DenisSergeevitch/whales2human/pull/4395)).
+
+## Can a separate sound verify a rate on 241a/b?
+
+On [234 paired ship signals](../../experiments/clock-rate/README.md)
+a rate of -5.406 ppm reduced elapsed time error in one of three
+sessions. Removing the last block left seven comparisons in the
+third session, below the planned ten. The rate remains unverified.
+Two independent time checks per recorder would help separate clock
+drift from changes in travel time
+(@ivanbaluta, [#4613](https://github.com/DenisSergeevitch/whales2human/pull/4613)).
