@@ -15,7 +15,7 @@ This takes up the open question of [T-3036](../../experiments/dive-call-labels/R
 
 ## Result
 
-506 calls made while sinking faster than 0.2 m/s and 782 other calls of tag wearers, 22 tags on 14 dates. A whale counts if it has five of each kind: 12 whales with 475 and 772 calls. "More calls" is counted beyond chance: the others' calls are turned round in time inside each stretch of calling.
+506 calls made while sinking faster than 0.2 m/s and 782 other calls of tag wearers, 22 tags on 14 dates. A whale counts if it has five of each kind: 12 whales with 475 and 772 calls, 19 tags on 13 dates. "More calls" is counted beyond chance: the others' calls are turned round in time inside each stretch of calling.
 
 | Others' calls, diving less other calls | More per diving call | One-sided p | Whales above 0 |
 | --- | --- | ---: | ---: |
