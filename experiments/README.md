@@ -952,6 +952,8 @@ the full precision audit including link exclusions, windows and fold fits.
 
 **T-3854 · Missing neighbours on paired tags** · @eugeneasib · [#3854](https://github.com/DenisSergeevitch/whales2human/pull/3854) · Both rules caught 642/642 single deletions on one S19A recorder, rejected 0/738 intact pairs and missed all 642 shared losses. Equal-date gain was zero. [Report and replay](missing-neighbour/README.md) · [Plan](missing-neighbour/plan.md) · [Output](missing-neighbour/result.txt). Review update. The 642 single deletions cover 322 known links. Selection fixes the outcome. Two one-click S01 rows explain the extra order flags. Requiring three clicks removes them. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3854#issuecomment-8121855913).
 
+[T-4936 · Paired rhythm selection](rhythm-selection/README.md) · [Plan](rhythm-selection/plan.md) · [Counts](rhythm-selection/results.txt) · [#4936](https://github.com/DenisSergeevitch/whales2human/pull/4936). From this directory run `python3 -IB rhythm-selection/check.py` for the arithmetic or `python3 -IB rhythm-selection/replay.py` to rebuild both detectors. All signals are synthetic.
+
 ## Paired travel
 
 [T-3509 results](../theories/failed/paired-travel.md) · [Plan](paired-travel-plan.md) · [Source screen](paired-travel-archive.md)
