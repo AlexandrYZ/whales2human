@@ -1,5 +1,15 @@
-45 field periods, 149 sightings. Without a period of the same year and month: 2 of Blainville's beaked whale in 2004, 3 of Cuvier's beaked whale in 2004, 1 of Cuvier's beaked whale in 2022
-Those of 2004 lie in the weeks of the period that has the month 11 and 91 hours of effort. Below they are put there
+The search of the boats: 48,047 points, one every five minutes of search, 2002-04-03 to 2022-10-28
+45 field periods. In 45 the points of the same year and month are as many as stand behind the hours of the table
+   Cuvier's beaked whale: in 45 periods the table counts the sightings that have the same year and month in the list
+   Blainville's beaked whale: in 45 periods the table counts the sightings that have the same year and month in the list
+149 sightings, 143 of them on a day within the period of their own year and month. The other 6, by line of the list:
+   19: 2004-11-21 11:39, Cuvier's beaked whale, month 12. 67 points of search on this day (lines 4528 to 4594), the nearest 4 min away, all with the month 11
+   20: 2004-11-23 07:55, Blainville's beaked whale, month 12. 41 points of search on this day (lines 4620 to 4660), the nearest 3 min away, all with the month 11
+   21: 2004-11-28 10:02, Cuvier's beaked whale, month 12. 107 points of search on this day (lines 4795 to 4901), the nearest 2 min away, all with the month 11
+   22: 2004-11-28 12:22, Cuvier's beaked whale, month 12. 107 points of search on this day (lines 4795 to 4901), the nearest 2 min away, all with the month 11
+   23: 2004-12-09 08:06, Blainville's beaked whale, month 12. 69 points of search on this day (lines 5349 to 5417), the nearest 3 min away, all with the month 11
+   150: 2022-11-13, Cuvier's beaked whale, month 11. No search on this day, the points end on 2022-10-28
+The period 2004, month 11: lines 4326 to 5417 of the search, 1,092 points or 91 hours, 2004-11-18 to 2004-12-09. The table counts 0 Cuvier's beaked whale, 0 Blainville's beaked whale. Below each lost sighting is put into the period of its day
 Without a visual cue, by which the paper chose: Blainville's beaked whale, 9/2002, cue 'Not recorded' 
 
 goose-beaked whale

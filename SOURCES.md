@@ -14600,7 +14600,7 @@ On how many five-minute pieces of each day eight classes of toothed whales were 
 **Daniel M. Barrios, Robin W. Baird and Michaela A. Kratofil** (2024), [Beaked whales and El Niño: evidence for ENSO effects on Blainville's beaked and goose-beaked whale space use in Hawaiian waters](https://doi.org/10.3354/meps14742), *Marine Ecology Progress Series* 751, 189 to 209, Cascadia Research Collective. Sightings and hours of effort of 2002 to 2022 in the authors' [repository](https://github.com/dannybarrios/enso_beaked/tree/c2a87d44a894bb02ba412af886f1fb594ce81096), **no licence, nothing of it is copied**. Accessed 28 December 2026.
 
 - **Used in** [T-4580](experiments/nino-days/README.md): how often each whale was met in El Niño and La Niña, [our numbers](experiments/nino-days/boats.txt)
-- **Things to know before reuse:** in `hawaii_sighting_rates_by_consecutive_times_justsearching.csv` the period of November 2004 has no sightings, because its five have the month 12 in the list of sightings. One of November 2022 has no period of its month
+- **Things to know before reuse:** in `hawaii_sighting_rates_by_consecutive_times_justsearching.csv` the period of November 2004 has no sightings, because its five have the month 12 in the list of sightings and the month 11 in the track of the search ([check by day](experiments/nino-days/evidence.md#the-five-sightings-and-the-search)). One of November 2022 has no period of its month
 
 ## S2808H Hawaiian clicks by the hour
 
