@@ -53,6 +53,8 @@ The two smallest dates earn the maximum gain. Swapping the increment to the othe
 - Published angles on the same pairs save .00945. The mean roll contrast changes from .17820 to .17889 with correction. Moving the sensor windows one sample earlier adds one pair (32, +.00933). One later loses one and adds five (35, +.00990).
 - The magnetic check abstains on 19 pairs without a usable fixed frame for both marks. Across the 12 remaining pairs, averaging the three dates gives +.06009 magnetic, +.07308 roll and +.06183 total change. On 19 March alone these are −.05043, −.00050 and −.00772. The field signal cannot uniquely isolate roll.
 
+*Added 29 December 2026 by @sergey-nechaev ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):* with [two faults in the rows of S19A](../../experiments/s19a-rows/README.md) repaired 2 March alone gives +.0028. Only with the joined codas cut apart too it is −.0005. "Unresolved" as before.
+
 These are attributed calls on the wearer's recorder. Overlaps were screened but labels can follow loudness, role 2 can combine voices on 2 March, and masking or near-surface gaps can hide own calls. No waveform or independent path check establishes who produced or received a cue, or exactly when movement began. The attachment cut and calibration are retrospective. Nearby calls and shared activity remain. New synchronized tags need verified sources, stable orientation and both types following comparable own-call counts, lags and continuous posture histories across different wearers.
 
 ## Replay

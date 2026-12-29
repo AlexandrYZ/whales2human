@@ -122,6 +122,14 @@ With predictions fixed, 9,999 draws of alternate dates give central
 | Cross | −.001594 | −.004394 to +.000698 | −.002425 to −.000351 |
 | Revisit | −.009782 | −.015833 to −.003739 | −.011779 to −.007733 |
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [two faults in the rows of
+S19A](../../experiments/s19a-rows/README.md) repaired the radius row
+still includes zero in both ranges. Only with the joined codas cut apart
+too it is +.0051 (+.00004 to +.0122), and +.0018 to +.0064 without one
+date.
+
 On the original panel the radius gain was .000412 (−.002841 to
 +.002963). Omitting the strongest alternate date, 16 April, reverses
 the alternate gain. On 19 March, S19A lines 1497 and 1499, the

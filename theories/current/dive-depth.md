@@ -68,6 +68,8 @@ The later, spent dates add 37 dives (2015-04-01, 2015-04-07, 2015-04-10, 2016-04
 | G3 drop 2015-03-02 from training and test, refit | +1,428.08 m² (2 cue dives left) | yes |
 | G4 gain > 0 on ≥ half the test dates with cue dives | 2 of 3 | yes |
 
+*Added 29 December 2026 by @sergey-nechaev ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):* with [two faults in the rows of S19A](../../experiments/s19a-rows/README.md) repaired gate G3 fails too, −145.4 m² (with the joined codas cut apart too −149.6 m²) instead of +1,428.08 m². The word "inconclusive" stays.
+
 Earlier version, before 114a was pinned (63 development dives): G1 −103.20 m² (25,809.44 vs 25,912.64; MAE 117.95 vs 118.51 m), G2 7/7 folds and +43.93 m on 7 cue dives (−10.44 m on 56 others), G3 +1,438.03 m², G4 2 of 3. Every gate has the same pass or fail as before.
 
 **What carries G3 (post hoc, after @siriusfreak's recount).** G3 passes through a *shallower* adjustment, not a deeper one. With 2015-03-02 (sw061b) dropped, the training dates hold almost no wearer codas, so 085a's 41 own codas sit 40.6 training SDs above the mean and the baseline extrapolates its dive to 1,208.1 m. The dive reached 815.5 m. Adding the cue splits that weight between the own-coda and cue terms (+5.7 each instead of +11.3 for own codas alone) and pulls the forecast to 1,069.4 m, although the cue coefficient is positive. That date's gain of +17,936.79 m² (share +1,470.23 of the pooled +1,428.08) is what makes G3 positive. The other five dates sum to −42.15 m². The mean cue-dive residual in G3 is **−156.73 m** (114b +79.2 m, 085a −392.6 m). G3 passing is therefore not evidence for a deeper dive.
@@ -143,6 +145,8 @@ Added after [@siriusfreak](https://github.com/siriusfreak)'s recount. **Explorat
 - The clock is uncertain. `TagOnTime` puts 090a 2,150 s after 090b, but the duplicate codas give 1,449.71 s ([above](#post-hoc-the-paired-target-blocked-dive)), a difference of about 700 s. Hours here may be off by minutes.
 
 So the result **cannot be separated from afternoon versus evening diving**. This does not show that time of day explains it.
+
+*Added 29 December 2026 by @sergey-nechaev ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):* with [two faults in the rows of S19A](../../experiments/s19a-rows/README.md) repaired this no longer follows. There are 11 cue dives, from 11.80 to 22.10 h. The 56 other dives in these hours lie 9.1 m above their forecast depth, not 49 m below it, while the cue dives go 45.5 m deeper (with the joined codas cut apart too 9.2 and 45.7 m). So the afternoon does not explain the cue dives here. The answer stays "inconclusive", because the forecast does not get better.
 
 *Added 28 December 2026 by @sergey-nechaev ([#4543](https://github.com/DenisSergeevitch/whales2human/pull/4543)):* the clock is no longer uncertain. `TagOnTime` is [an hour early for seven tags](../../experiments/hour-early/README.md), 090b among them. With the hour added it puts 090a 1,450 s before 090b, as the duplicate codas do. The cue dives keep their hours. Non-cue dives lie +45.79 m above the baseline in their window (n = 29) and −155.84 m below it from 18 to 6 h (n = 16). With night from 17.5 h the cue-dive residual is +5.15 m and the word `inconclusive`. From 18 h it is −0.49 m and `refuted`, and with sw061b's dive at 18.48 h coded as day +3.64 m and `inconclusive`. So the reviewer was right that the 18:00 cutoff hinges on that dive. The later cutoffs, the frozen verdict and the sentence above stay.
 

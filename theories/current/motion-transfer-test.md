@@ -111,6 +111,16 @@ removes one scored date in turn without refitting.
 | Alternate | 3/6 | +.001467 | −.002753 to +.006608 | −.000697 to +.003070 |
 | May | 1/2 | +.001556 | −.001221 to +.004332 | −.001221 to +.004332 |
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [two faults in the rows of
+S19A](../../experiments/s19a-rows/README.md) repaired the omissions on
+the original panel give −.0002 to +.0015, so one of them turns the gain
+(with the joined codas cut apart too as well). On the alternate panel
+they give +.0015 to +.0042, a gain without any one date (with the joined
+codas cut apart too +.0030 to +.0064, with a central range of +.0001 to
++.0106).
+
 The first gap beat the second on only two of six alternate dates.
 The mean advantage over the second was .001560 with a 95% range of
 −.001762 to +.006263. The two May dates fall short of 30 windows

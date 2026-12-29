@@ -126,6 +126,15 @@ A start. It asks if the acoustic pattern tracked earlier movement.
 | Also require complete series | 196 | −2.57% | 68 | −2.17% |
 | Three consecutive annotated starts only | 70 | +14.19% | 36 | −8.34% |
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [two faults in the rows of
+S19A](../../experiments/s19a-rows/README.md) repaired the check with
+similar pulses for A, distinct from B, loses 2.47% on the early dates.
+Only with the joined codas cut apart too it gains 9.0% (+0.3 to +12.0%).
+The planned forecast is not rescued: frozen, it loses 0.78% and 10.2% on
+the later dates (published 3.31%).
+
 - **Break the link.** Rotate D in just the added term within date, REC,
   A role and order. The main effects, motion and call times stay fixed.
   196 early and 55 later endpoints could move. Of 999 rotations, 933
@@ -149,7 +158,8 @@ A start. It asks if the acoustic pattern tracked earlier movement.
 with [every click listed once](../../experiments/s19a-rows/README.md)
 leaving out March 2 (*Check the loss*) gives the same gain on the later
 dates, +1.1%. With the joined codas cut apart too it gives a loss of
-10.8%. The verdict stays.
+10.8%, or a gain of 5.0% if the codas of line 3228 start at the times
+of S01. The verdict stays.
 
 ## Which whales were involved?
 

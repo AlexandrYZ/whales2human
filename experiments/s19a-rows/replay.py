@@ -14,7 +14,7 @@ at its time in S01 (--s01). without = no row that the repair changes. A star in 
 longer the published one, so its own checks are left out. Such a run counts only if the program then still prints the published output
 on the published table.
 Commands run one after another through tools/rerun.py, with its fence on macOS. Python 3.11 or later with the packages of tools/rerun.md."""
-import argparse, ast, csv, hashlib, importlib.machinery, importlib.util, random, re, runpy, shutil, subprocess, sys
+import argparse, ast, csv, functools, hashlib, importlib.machinery, importlib.util, multiprocessing, os, random, re, runpy, shutil, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
@@ -66,6 +66,16 @@ def free(log, hashes, program, *arguments):
     load(top / "tools/rerun.py").child(log, hashes, program, *arguments)
 
 
+STARTS = b"multiprocessing.set_start_method("
+
+
+def again(log, hashes, program, *arguments):
+    """for a program that says itself how its worker processes start: the runner has said so already, and Python allows it once"""
+    real = multiprocessing.set_start_method
+    multiprocessing.set_start_method = lambda method, force=False: real(method, force=True)
+    load(Path.cwd() / "tools/rerun.py").child(log, hashes, program, *arguments)
+
+
 # ---- the tables, the commands
 
 def rows(name):
@@ -101,20 +111,50 @@ def prepare(tool, originals, work):
     (work / "fix/without/S19A.csv").write_text("".join(a for a, b in zip(old, new) if a == b), encoding="utf-8")
     (work / "names/S19A.csv").exists() or (work / "names/S19A.csv").symlink_to(s19a)
     tool.trees(work / "names", {n: work / "fix" / n for n in ("clicks", "both", "exact", "without")}, work)
+    git = subprocess.run(["git", "rev-parse", "--absolute-git-dir"], cwd=HERE.parents[2], capture_output=True, check=True, text=True).stdout.strip()
     for to in (work / "repo", work / "w/repo"):
         to.mkdir(parents=True)
-        subprocess.run(["tar", "-x", "-C", str(to)], input=subprocess.run(["git", "archive", "HEAD"], cwd=HERE.parents[2], capture_output=True, check=True).stdout, check=True)
+        (to / ".git").write_text(f"gitdir: {git}\n")        # some programs read an older file with git show or git cat-file
+        with subprocess.Popen(["git", "archive", "HEAD"], cwd=HERE.parents[2], stdout=subprocess.PIPE) as head:        # 0.9 GB, straight on to tar
+            subprocess.run(["tar", "-x", "-C", str(to)], stdin=head.stdout, check=True)
+        if head.returncode:
+            sys.exit("git archive failed")
     (work / "w/home").mkdir()
     (work / "made-by-replay").write_text("\n".join(sorted(missing)))
     print(f"inputs under {len(rows('names.csv')) - len(missing)} names" + (f", {len(missing)} names lack their file, see {work / 'made-by-replay'}" if missing else ""))
 
 
-def earlier(source, work):
-    commit, path = source.split(":"); to = work / "earlier" / commit / path
-    if not to.exists():
-        to.parent.mkdir(parents=True, exist_ok=True)
-        to.write_bytes(subprocess.run(["git", "show", source], cwd=HERE.parents[2], capture_output=True, check=True).stdout)
-    return to
+@functools.cache
+def files(commit):
+    return sorted(subprocess.run(["git", "ls-tree", "-r", "--name-only", commit], cwd=HERE.parents[2], capture_output=True, check=True, text=True).stdout.splitlines())
+
+
+@functools.cache
+def shown(source):
+    return subprocess.run(["git", "show", source], cwd=HERE.parents[2], capture_output=True, check=True).stdout
+
+
+def earlier(source, work, also=b""):
+    """A file of this repository as it was at a commit. A program brings its folder, and the files and folders that are named in it or in the program it is given to."""
+    commit, path = source.split(":"); top, seen, todo = work / "earlier" / commit, set(), [path]
+    under = lambda q: [f for f in files(commit) if f == q or f.startswith(q + "/")] if "/" in q else []
+    if path.endswith(".py") and path.count("/") > 1:
+        todo += under(path.rsplit("/", 1)[0])
+    while todo:
+        p = todo.pop(); to = top / p
+        if p in seen:
+            continue
+        seen.add(p)
+        if not to.exists():
+            to.parent.mkdir(parents=True, exist_ok=True)
+            to.write_bytes(shown(f"{commit}:{p}"))
+        if p.endswith(".py"):
+            text = (to.read_bytes() + (also if p == path else b"")).decode(errors="replace")
+            joined = [re.sub(r"['\"\s]", "", m) for m in re.findall(r"(?:['\"][\w./-]+['\"]\s*/\s*)+['\"][\w./-]+['\"]", text)]      # "a" / "b.csv"
+            for name in {*re.findall(r"['\"]([\w./-]+)['\"]", text), *joined}:
+                places = [Path(p).parent / name, name] + ([Path(p).parent.parent / name] if "/" in name else [])
+                todo += next((f for q in places if (f := under(os.path.normpath(q)))), [])
+    return top / path
 
 
 def tables():
@@ -125,11 +165,13 @@ def run(tool, work, commands, c, table, limit, past):
     """What the command gives on a table, after the commands whose files or print it needs."""
     shutil.rmtree(work / "w/OUT", ignore_errors=True)
     (work / "w/OUT").mkdir()
-    tool.put = lambda given, root, out, names: [re.sub(r"\{(\w{12}:.+?)\}", lambda m: str(earlier(m[1], work)), a).replace("$D", str(root)).replace("$O", str(out)).replace("{REPO}", str(work / "w/repo")) for a in given]
+    tool.put = lambda given, root, out, names: [re.sub(r"\{(\w{12}:.+?)\}", lambda m: str(earlier(m[1], work, text)), a).replace("$D", str(root)).replace("$O", str(out)).replace("{REPO}", str(work / "w/repo")) for a in given]
     before, printed = [commands[i] for i in c["needs"].split() + c["reads"].split()], ""
     limit = max(limit, 5 * int(c["seconds"] or 60))
     for s in (*before, c):
-        tool.HERE = HERE if past else Path(tool.__file__).resolve()
+        own = (HERE.parents[2] / s["program"]).read_bytes()
+        text = b"\n".join([own] + [shown(m) for m in re.findall(r"\{(\w{12}:[^}]+\.py)\}", s["arguments"])])      # one older program may read what stands beside another
+        tool.HERE = HERE if past or STARTS in own else Path(tool.__file__).resolve()
         step = dict(program=s["program"], given=s["arguments"].split(), stdin="|" if s is c and c["reads"] else None, stdout=f"$O/{s['prints_to']}" if s["prints_to"] else None)
         r, printed = tool.once(step, table, work / "w", work, {}, printed, limit)
     return r
@@ -182,4 +224,7 @@ def main():
 
 
 if __name__ == "__main__":
-    free(*sys.argv[2:]) if sys.argv[1:2] == ["--child"] else main()
+    if sys.argv[1:2] == ["--child"]:
+        (again if STARTS in Path(sys.argv[4]).read_bytes() else free)(*sys.argv[2:])
+    else:
+        main()

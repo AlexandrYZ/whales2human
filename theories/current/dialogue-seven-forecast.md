@@ -30,6 +30,8 @@ The strongest apparent effect is initiation, but its 5 qualifying replies preced
 
 Sensitivity excluding exact REC sw061b00: turn −3.05%, timing +0.70%, content −4.42%, repair −4.05%, ending +7.43%. Initiation 24 cases across 11 dates, unscored because largest-date-heldout training has fewer than 20; adaptation 3/2. These are sensitivity-only gains, no revised decision. Strong rival: history/cadence and common activity explain marked exchanges, while pooling voices, unmarked calls, and annotation censoring distort the apparent cue. No click attributions/recipient arrival verified acoustically.
 
+*Added 29 December 2026 by @sergey-nechaev ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):* with [two faults in the rows of S19A](../../experiments/s19a-rows/README.md) repaired no forecast gains without this recording: turn −7.8%, timing −1.2%, content −3.1%, repair −23.5%, ending −3.86% (with the joined codas cut apart too −11.2, 0, −2.35, −25.2 and −2.06%). Initiation has 25 cases there and can be scored, a loss of 24.5% (24.9%). Every decision stays.
+
 ## What could this study detect?
 
 Conditional synthetic binary targets generated on fixed feature/case geometry with probability shifts of 0, .10 or .20 per clipped standardized cue unit, 100 draws each, full decision gates. Content uses an intentionally simpler binary target, not realistic 23-class power. Results: pass counts out of 100 under the full decision rule, with largest-date omitted in parentheses.

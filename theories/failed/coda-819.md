@@ -137,6 +137,8 @@ For comparison, apply the [voice-marker](../current/voice-marker.md) clock check
 |later|variableClear|H1|16|7|12.3929|14.1492|-0.2009 to +2.8762|
 |later|variableClear|H2|16|7|12.4511|11.4462|-1.2507 to -0.5403|
 
+*Added 29 December 2026 by @sergey-nechaev ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):* with [two faults in the rows of S19A](../../experiments/s19a-rows/README.md) repaired three ranges no longer include zero, and all three are losses: H3 −0.69 to −0.12, H4 −247 to −78 and H1 with variable openings −13.7 to −4.6 (with the joined codas cut apart too −0.67 to −0.10, −242 to −73 and −13.8 to −4.6).
+
 The broader exclusion leaves the direction of both H1 and H2 contrasts unchanged and takes H3 below its floor in the later period. The variableClear rows combine the broad exclusion and actual loss variation. The additional script rechecks each excerpt against the second implementation. It prints every individual score and miss and each excluded date’s paired gain, including the narrower aligned-link exclusion.
 
 [Additional calculations](../../experiments/coda_819_revise.py) use the original input versions. The original plan and scores are preserved.

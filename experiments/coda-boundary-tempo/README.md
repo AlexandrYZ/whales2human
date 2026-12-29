@@ -93,6 +93,13 @@ per bit before clipping. On 80 remaining development cases loss rose from
 0.216706 to 0.226766. On 49 later cases it changed from 0.181622 to
 0.181603. Even the positive change was only 0.011%.
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [two faults in the rows of
+S19A](../../experiments/s19a-rows/README.md) repaired this change is the
+same with every click listed once. With the joined codas cut apart too
+it is a loss of 0.5% (0.185145 to 0.186106), so no variant gains.
+
 ## The two controls ask different questions
 
 Hold the fitted full model fixed and change only the across-call score.

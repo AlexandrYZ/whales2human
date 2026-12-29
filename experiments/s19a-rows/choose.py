@@ -22,6 +22,9 @@ only this table has, through a list of files, or through a program that does one
     another route     a command of a page can open the table (loops over plain words are unrolled)
     no such command   no command of a page can
 
+programs.csv holds more programs in the group "another route". A command hands them the table, or an older program that
+reads it, under a name of its own, and this program does not see that.
+
 The audit used main at c311eadb09. Another commit gives other lists."""
 import collections
 import csv

@@ -120,6 +120,13 @@ in time order within each tag give a later tail of .314 with
 999 draws and the observed statistic included. Shifts break
 alignment with dive state too.
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [two faults in the rows of
+S19A](../../experiments/s19a-rows/README.md) repaired the later range is
+−.0845 to +.0002, and without April 12 it is −.0211, a loss. The numbers
+are the same with the joined codas cut apart too. Fails as before.
+
 ## Denominators and counterexamples
 
 Twelve earlier and nine later tags. Omit sw114a (no cue) and

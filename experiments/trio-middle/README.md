@@ -37,6 +37,13 @@ On S19A's 061b alone that shortcut changed the sign of the best
 gain from −0.001722 to +0.003000. These ranges measure sensitivity.
 They give no sampling confidence or evidence that these errors occurred.
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [two faults in the rows of
+S19A](../../experiments/s19a-rows/README.md) repaired the shortcut
+changes the gain from −0.0030 to +0.0016. With the joined codas cut
+apart too it is −0.0067 to −0.0021, with no change of sign.
+
 ## Two choices can turn on one mark
 
 The following examples were traced **after scoring**. On 10 April
