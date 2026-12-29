@@ -8,7 +8,11 @@
 
 ## A boundary choice changes what we can ask
 
-[T-3378](count-at-entry.md) and [T-4240](copy-weight.md) show that the last completed series can depend on future marks. The original rule uses only visible prefixes for the acoustic features. A's last visible click must be 0.35 to 5 seconds before B. This is a guard, not a known boundary. Three chosen A rows later continue. The retrospective alternative takes the last fully marked A ending in the preceding five seconds. The final strict version abstains if that last complete row fails quality checks. It cannot be used online.
+[T-3378](count-at-entry.md) and [T-4240](copy-weight.md) show that the last completed series can depend on future marks. The original rule uses only visible prefixes for the acoustic features. A's last visible click must be 0.35 to 5 seconds before B. This is a guard, not a known boundary. Of 595 pairs, three have fewer visible clicks than A's declared count (`partial` in cases.csv). Only **two** have a later marked click after B starts. At B line 176, five of the ten clicks on A line 175 were visible. At B line 3229, nine of the 23 clicks on A line 3228 were visible.
+
+The third flag comes from a defective count. A line 1802 declares six clicks but its fifth interval is zero. Its last usable click at 9523.6682423 s precedes B line 1804 at 9527.1981 s. The row provides no evidence of a click after B starts.
+
+The retrospective alternative takes the last fully marked A ending in the preceding five seconds. The final strict version abstains if that last complete row fails quality checks. It cannot be used online.
 
 Each day in turn was held out, including every section from its single selected tag. All 14 days had already been studied. Gains are pooled means of log₂ ratios of probabilities given to the observed class. Brackets give 95% percentile intervals over 10,000 resamples of whole dates with predictions fixed. The same whales may recur. The intervals omit uncertainty from refitting.
 
@@ -82,7 +86,7 @@ done
 python3 -I "$study/check.py" data
 ```
 
-The four modes follow table order. Main log fields are pairs, dates, distinct A, incomplete A, overlap flags, then gain and limits for M1−M0, M2−M1 and M2 minus uniform. The control line ends with the number of draws at least as good and the contrast with the mean replacement. Use cases.csv for every A and B line and probability, groups.csv for date and pause summaries, matched.csv for donor lines and substitution.csv for all draws. Single-date limits in groups.csv are degenerate. The separate checker recomputes selected timestamps from raw intervals, donor restrictions and bit ratios, not the model fits.
+The four modes follow table order. Main log fields are pairs, dates, distinct A, pairs with a visible count different from the declared A count, overlap flags, then gain and limits for M1−M0, M2−M1 and M2 minus uniform. The control line ends with the number of draws at least as good and the contrast with the mean replacement. Use cases.csv for every A and B line and probability, groups.csv for date and pause summaries, matched.csv for donor lines and substitution.csv for all draws. Single-date limits in groups.csv are degenerate. The separate checker recomputes selected timestamps from raw intervals, donor restrictions and bit ratios, not the model fits.
 
 [DSWP field recordings, S19A](../../SOURCES.md#s19a-retagged-deployment) retagged by Assayag, Gero, Paradise and Diamant (2026). [S01](../../SOURCES.md#s01-dominica-dialogues) from Sharma et al., Project CETI and DSWP (2024) restores sections only. Dataset terms unclear, link only. [T-3074](../../tools/coda-pairs.md) links by @lemonleks. [S06](../../SOURCES.md#s06-depth-and-posture) Jacobs et al. (2024), [v2](https://doi.org/10.17632/msvscjgtfp.2), CC BY 4.0, pressure transformed to depth and vertical speed features. The catalogue subset pins 14 files. The fault and release limits are a subset of tools/s06.py at 2e8386fdfa. These views do not add encounters.
 

@@ -12,7 +12,7 @@
 
 These tests copy only the class of A’s clicks visible strictly before B starts. Later clicks change 220 of 339 recent classes. [Testing every fixed weight](../failed/copy-weight.md) puts the best gain at zero on those seven dates and below .000031 bits even without March 2. [Timing and repetition](../failed/copy-weight.md#does-context-rescue-the-forecast) cost .0156 bits per return. Recent agreement rose from 63/339 to 218/339 when later clicks were revealed.
 
-[T-4576](../failed/ordered-rhythm.md) used the last completed nonfocal coda. Adding its ordered interval shares to count, duration and recency cost 0.025 bits per focal onset on 595 pairs across 14 reused dates.
+[T-4576](../failed/ordered-rhythm.md) used the most recent eligible nonfocal prefix. Only clicks before the focal onset counted, with a required gap of 0.35 to 5 seconds since the last visible click. Adding its ordered interval shares to count, duration and recency cost 0.025 bits per focal onset on 595 pairs across 14 reused dates.
 
 A *coda* is a short sequence of clicks. Some studies group codas by count alone. Others distinguish rhythms within a count. A and B are labels in recordings. They can pool animals, and the recorder picking up A does not establish that B heard A. Most tests below ask **which coda B made, given a recorded return**. For whether or when B calls, see [pauses](pause-summary.md) and [joint starts](joining-summary.md).
 
