@@ -24,6 +24,8 @@ class Start:
     a: Fraction
     b: Fraction
     gap: Fraction
+    za: Fraction | None = None
+    zb: Fraction | None = None
 
     @property
     def delay(self):
@@ -211,7 +213,9 @@ def starts(raw, runs):
         i, j = r[0]
         za0, zb0 = Fraction(za[i].decode()), Fraction(zb[j].decode())
         out.append(
-            Start(n, Fraction(ta[i], TICKS), Fraction(tb[j], TICKS) + OFFSET, abs(za0 - zb0))
+            Start(
+                n, Fraction(ta[i], TICKS), Fraction(tb[j], TICKS) + OFFSET, abs(za0 - zb0), za0, zb0
+            )
         )
     return out
 
