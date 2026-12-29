@@ -155,9 +155,14 @@ def collect(marks, pressure, phase):
                         d20, d30, d40 = (
                             abs(target - v) for v in (z[j][-3], z[j][-1], later[-1])
                         )
-                        delta[sign].append((d30 - d40) - (d20 - d30))
+                        # At constant velocity the distance curve can bend
+                        # only when B passes the fixed target depth.
+                        geometry = -2 * max(0, abs(z[j][-1] - z[j][-3]) - d30)
+                        change = (d30 - d40) - (d20 - d30)
+                        assert abs(change - geometry - error) < 1e-10
+                        delta[sign].append((change, geometry, error))
         assert delta[1] and delta[-1]
-        changes.append(np.mean(delta[1]) - np.mean(delta[-1]))
+        changes.append(np.mean(delta[1], axis=0) - np.mean(delta[-1], axis=0))
         if not phase:
             print(a, dict(count))
         total.update(count)
@@ -203,7 +208,7 @@ def main(path, folder):
         results.append(grid(rows, original))
         strata.append(cells(rows))
         print("origin", phase, *results[-1])
-    timing = np.array(timing)
+    timing, geometry, departure = np.moveaxis(timing, 2, 0)
     print(
         "change by date at zero, mean, positive",
         timing[0],
@@ -211,6 +216,10 @@ def main(path, folder):
         (timing > 0).sum(0),
     )
     print("origins with all five positive", np.flatnonzero((timing > 0).all(1)))
+    for label, term in [("geometry", geometry), ("departure", departure)]:
+        print(label, "at zero", term[0], "all positive", np.flatnonzero((term > 0).all(1)))
+        for phase in np.flatnonzero((timing > 0).all(1)):
+            print(label, phase, term[phase])
     out = np.array(results)
     orig, early, failed, regular = out[:, 3:].T
     counts, sums = map(np.array, zip(*strata))

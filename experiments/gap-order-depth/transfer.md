@@ -85,6 +85,12 @@ On the [five original dates](../../theories/failed/gap-order-depth.md), the two 
 
 [Challenge after seeing five increases](https://github.com/H1D/whales2human/blob/67cf6b02f8a1b1eb123732a50f653fb24e9ca3b5/experiments/gap-order-depth/before-plan.md#could-the-five-increases-survive-a-different-start). All five increased together at only **four of 40** whole-second starts (0, 22, 28 and 37 s). In table order the five dates showed increases at 22, 18, 18, 18 and 26 starts. Their mean changes over starts were +0.042, −0.055, −0.071, −0.022 and +0.222 m. These are overlapping views of the same movements. The first grid gave a misleading impression of consistency.
 
+**Could crossing the target depth explain the increase?** [Hold A fixed and let B continue at its previous vertical velocity](https://github.com/H1D/whales2human/blob/79c7d65d18e55a559e098410db78620cffe9d35b/experiments/gap-order-depth/before-plan.md#could-the-apparent-increase-occur-at-constant-vertical-speed). B can pass that depth and start getting farther away without turning. If this happens more in the widening group, the shortening group can look better even at unchanged velocity.
+
+On **1 April**, the observed contrast increased by **0.895 m**. Simply extending B's motion gives **+0.978 m**, leaving **−0.083 m**. In the first four rows above, the corresponding changes from constant motion alone are +0.584, −0.022, +0.396 and 0.000 m. Subtracting them leaves +0.243, +0.110, +0.359 and +0.145 m.
+
+Across 40 starts, constant motion alone gives five positive changes at 1, 2, 3, 34 and 35 s. Departures from constant motion are positive in all five date contrasts at 20, 21 and 22 s. Of the four starts with five observed increases, **only 22 s** keeps all five after subtraction. At 0, 28 and 37 s the counts fall to four, four and three. These are differences between groups of windows, with no verified response time.
+
 Comparing the same windows across intervals still conditions on regular clicks through second 30. The pressure and listed-depth dates also differ in recording conditions and which animals were present. Neither comparison establishes when a response began or attributes a difference to the instrument.
 
 ## What does the last-click measurement miss?
