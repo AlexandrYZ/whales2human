@@ -175,6 +175,8 @@
 
 2026-12-28 · @weals-theater · [#4547](https://github.com/DenisSergeevitch/whales2human/pull/4547) · [T-4547](experiments/repeat-search/README.md) · No discovery changed. The paired-search result concerns synthetic probabilities under conditional independence. A shared error can survive all these checks.
 
+2026-12-29 · @ivanbaluta · [#4975](https://github.com/DenisSergeevitch/whales2human/pull/4975) · No discovery changed. [Matching nearest gaps and sides](theories/current/gap-match.md) left a difference in a simulated sensor score. The result cannot establish a cue or listener behavior.
+
 2026-12-27 · [#3967](https://github.com/DenisSergeevitch/whales2human/pull/3967) · @SeiOkami · No discovery changed. The [state-age forecast](theories/failed/s23-state-age-next-minute.md) increased Baseline Brier loss from 0.102257 to 0.103719. Sonar common support covered two of three required years.
 
 2026-12-28 · @weals-theater · [#4548](https://github.com/DenisSergeevitch/whales2human/pull/4548) · [T-4548](experiments/window-recovery/README.md) · No discovery changed. On unmarked S08 pictures the estimated difference between recovery of listed and omitted starts depends on which matching constraints are used. The 20-point prediction failed. No verified miss probabilities.
