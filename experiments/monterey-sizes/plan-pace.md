@@ -36,6 +36,8 @@ If the new years are like the old ones, we expect about 128 visits. Drawn from t
 - **Not held:** the lead does not repeat. Whether it was chance or the sea has changed, this does not tell
 - In no case does this say how many females there are
 
+*Added on 29 December, before any pace of the new years was looked at: if it holds, only the trains that pass this finder are faster in winter. Whether other whales are there, whether the same ones click otherwise, or whether the finder catches other trains in winter, the test cannot tell.*
+
 ## What we have seen of these days
 
 The noise of every day, and how well whales laid into the sound are found, from [T-2734](../../theories/failed/killer-whales-monterey.md). Its minutes with sperm whales, found by another detector, have not been looked at by month, and they hold no pace.
