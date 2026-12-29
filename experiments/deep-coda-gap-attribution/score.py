@@ -7,6 +7,7 @@ import hashlib
 import math
 from pathlib import Path
 from statistics import mean
+import subprocess
 import sys
 
 import numpy as np
@@ -40,7 +41,10 @@ class Record:
 
 
 def require_pin(path, expected, git_blob=False):
-    data = path.read_bytes()
+    if git_blob and not path.exists():
+        data = subprocess.check_output(["git", "cat-file", "blob", expected], cwd=cfg.ROOT)
+    else:
+        data = path.read_bytes()
     if git_blob:
         data = data.replace(b"\r\n", b"\n")
         digest = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
