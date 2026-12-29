@@ -1,6 +1,6 @@
 # Sperm whale clicks off Oregon fit the size of large males, in summer 2024 and in autumn 2023
 
-29 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). [The plan](plan.md) was public before any train of clicks of the summer and the autumn was measured. Counted once.
+29 December 2026, @lemonleks, [#4927](https://github.com/DenisSergeevitch/whales2human/pull/4927). [The plan](plan.md) was public before any train of clicks of the summer and the autumn was measured. Counted once.
 
 **On 25 of the 30 days with whales in our files of July and August 2024, and on 4 of 22 of October to December 2023, we measured at least one train of clicks with 7 ms or more from pulse to pulse. With one such train a day that makes whales of 15.3 to 17.1 m in both seasons. Females reach at most 12 m. So our first rule held. The second stays open: two to five days later the time from pulse to pulse was not more often the same than ten days later.**
 
