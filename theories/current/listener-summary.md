@@ -84,6 +84,8 @@ hit had already moved 8.87 m deeper in the previous 15 s.
 
 **A limit on comparing strokes after shared hunting clicks.** On one Norwegian pair, drawing comparison trains from the presumed caller gave [9 of 26 close comparisons](caller-controls.md) against 12 required. The second tag recorded 2.22 fewer strokes after shared clicks against 1.11 fewer at comparable times. Accounting for the prior change left 0.33. Even freely choosing the comparison delay within three seconds could not add a tenth case. [Earlier stroke forecast](../failed/shared-effort.md) · [Search activity check](https://github.com/DenisSergeevitch/whales2human/pull/3252)
 
+**How much can better caller labels buy?** On the same Norwegian pair, [T-4855](clock-roles.md) reduced Brier error by 0.02093 in 13 inferred recipient minutes and by 0.000109 across 2,503 wearer-minutes. Two earlier shifts did better locally. For the ten-second rule, even perfect answers at one recipient minute per stretch could save at most 0.004880 over the full grid at 50 ppm drift and 20 ms order allowance. This ceiling changes with coverage and timing.
+
 [A five-second check of T-2069](../failed/after-clicks-stop.md) found 24 breaks after a neighbouring train disappeared and 28 after it continued in 303 matched comparisons. Loss of detections in a direction can reflect movement across a sector edge. A synchronized second view could distinguish this from a true stop.
 
 On the reused T-2911 click records, the retrospective hunt-start flag gave 16 hits against 9.96 expected on 69 long-stay comparisons. Six hits remained, against 5.53 expected, when the recorded bout had to reach click 302 before the focal whale's next listed hunt click. Six of ten lost hits were within 3.5 seconds of the focal whale's first click, at which the focal whale was already about 210–410 m deep. Excluding the last minute in T-2911 left 9 hits against 8.4 expected. These timings give little support for advance warning of surface departure. [T-3103 availability audit](../failed/long-stay-cue-availability.md)
@@ -102,6 +104,8 @@ On 93 cases with both earlier and later matches, the other track helped estimate
 **Which clicks are audible matters.** [T-3901](collision-coverage.md) shows why the [T-2655](../failed/near-collision.md) delay test needs exposure at near-collisions. In all 22 directions, the listener could have access to 70% of nearby partner marks yet none of the potential triggers. Independent losses give a different comparison.
 
 **A close pair at a recorder can be far apart at the animals.** In [T-4535](two-clocks.md) two arrays recorded gaps of 6.75 and 231 ms. Both sources would have received the other click at least 73 ms after their own under the direct-path and calibration assumptions, or 39 ms in the layered check. Keep the clicks in the history and check exposure separately.
+
+[T-4890](turning-ray.md) tightens that layered limit. With a 25 ms allowance the 31 October pair still gives at least 18.825 ms both ways if the bearings bound the shortest paths. The other pair gives only 4.862 ms in one direction. At one of the October peaks two accepted directions differ by 31.3862°. Peak selection remains unresolved. Removing files with possible hum leaves neither example.
 
 **A "no" excludes only what its interval leaves out, or what its page planted and found.** Of 49 failed whale tests on any question, drawn at random, at most about a third (35%) could have found an effect of plausible size ([T-1467](fair-chance.md)). Tests with a known or planted answer:
 
