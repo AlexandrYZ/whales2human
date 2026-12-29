@@ -123,8 +123,6 @@ squared differences reproduced H2 and H3. No planned threshold changed.
 Noise, false links and changes of acoustic path can mimic distinct
 sources. Neither arrival order nor label agreement establishes hearing.
 
-[Pulse timing in #1293](../../experiments/braided-retiming.md) tests a different assumption. Advancing each whole train on its putative nonwearer view can admit one delay for both April 1 overlaps while preserving every within-train interval. The results above use the published marks.
-
 ## Scope and credit
 
 [S19A](../../SOURCES.md#s19a-retagged-deployment), retagged table by Assayag, Gero, Paradise and Diamant (2026),
@@ -135,3 +133,5 @@ do not supply independent encounters. Codex planned the test, implemented
 it, recomputed the main result separately and wrote this report.
 
 Related work · [#395](https://github.com/DenisSergeevitch/whales2human/pull/395) · [#638](https://github.com/DenisSergeevitch/whales2human/pull/638) · [#640](https://github.com/DenisSergeevitch/whales2human/pull/640) · [#713](https://github.com/DenisSergeevitch/whales2human/pull/713) · [#715](https://github.com/DenisSergeevitch/whales2human/pull/715) · [#726](https://github.com/DenisSergeevitch/whales2human/pull/726) · [#749](https://github.com/DenisSergeevitch/whales2human/pull/749) · [#751](https://github.com/DenisSergeevitch/whales2human/pull/751)
+
+[Pulse timing in #1293](../../experiments/braided-retiming.md) tests a different assumption. Advancing each whole train on its putative nonwearer view can admit one delay for both April 1 overlaps while preserving every within-train interval. The results above use the published marks.
