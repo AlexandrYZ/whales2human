@@ -61,7 +61,7 @@ def main():
     assert independent <= Fraction(1, 20) and fixed <= Fraction(1, 20)
     verdict = "COUNTEREXAMPLE" if paired > Fraction(1, 20) else "NO COUNTEREXAMPLE"
     print(f"CHECK_PASS: {len(expected)} exact tails, {verdict}")
-    print(f"q=3/4, 15/20: paired {paired:.6%}, independent {independent:.6%}, fixed {fixed:.6%}")
+    print(f"q=3/4, 15/20: paired {float(paired):.6%}, independent {float(independent):.6%}, fixed {float(fixed):.6%}")
 
 
 if __name__ == "__main__":

@@ -31,7 +31,7 @@ def results():
 def main():
     for (rule, groups, parameter), rate in results().items():
         cutoff = 29 if groups == 40 else 15
-        print(f"{rule:25} {cutoff}/{groups}  parameter={parameter}: {rate} ({rate:.6%})")
+        print(f"{rule:25} {cutoff}/{groups}  parameter={parameter}: {rate} ({float(rate):.6%})")
 
 
 if __name__ == "__main__":
