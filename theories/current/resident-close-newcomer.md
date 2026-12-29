@@ -1,6 +1,6 @@
 # T-4578 · After a track first appears, does a whale already followed close the distance to it?
 
-**Inconclusive.** On the published minute tables, a whale already followed closed the distance to a newly listed track by **+5.9 m** more than it closed the distance to other whales already followed in the same minutes. The planned floor was met. The shift comparison did not beat chance (p = 0.405). One recorder, `BLE2019-705`, went the other way (−25 m).
+**Inconclusive.** Two counts stay visible. The literal plan, without the extra comparison-whale screens, scores 595 pairs, equal-day excess **+3.79 m**, shift p 0.432. The original implementation, which also applies the Virginia-tick and uneven screens to comparison whales, scores 586 pairs, equal-day excess **+5.88 m**, shift p 0.405. Both readings are inconclusive. One recorder, `BLE2019-705`, went the other way on the implementation count (−25 m).
 
 **Corrected after review, 28 December 2026.** The recorder-day means run from −154 m to +182 m. Those are the 2.5th and 97.5th percentiles of the 37 day means. They show how much days differ. They are not an interval for the equal-day mean. An earlier sentence read that spread as uncertainty about the mean and said a 100 m extra closing was not excluded. That reading is withdrawn. @cheack found the misreading in [review](https://github.com/DenisSergeevitch/whales2human/pull/4578#issuecomment-8162543551). A redraw of the 37 days, 20,000 times, seed `20261228`, made after the score, gives a 95% interval for the mean of **−21.9 to +37.9 m** ([posthoc-output.txt](../../experiments/resident-close-newcomer/posthoc-output.txt)). 100 m lies above that interval. The redraw does not include echo error. The planned score and the inconclusive verdict stay.
 
@@ -10,7 +10,7 @@ Owner @a-sido, with Cursor Auto. Exploratory: these tables already served [T-456
 
 [T-4566](https://github.com/DenisSergeevitch/whales2human/pull/4566) asked whether a resident turns towards a track that has just appeared, and found no extra closing of the bearing gap. [T-3175](../../discoveries/newcomer-course.md) asked whether the newcomer heads for the hunters, and found it does not. Neither scored the distance between the resident and the new track. [Come nearer](listener-summary.md) is still hardly tested for a listener.
 
-The clean-beginning turning test was not run. T-3944 required 910 effective listeners and found 447. The published clean rule still leaves 104 beginnings and 110 listener votes at `BLE2018-384`, and no new season has been added to the tables.
+The clean-beginning turning test was not run. T-3944 required 910 effective listeners and found 447. The published clean rule leaves 104 beginnings, 62 of them with at least one listener, and 138 listener votes at `BLE2018-384`. The frozen plan, lines 9 and 33, says 110 listener votes. That 110 is not the sum of the `listeners` column on the clean rows. No new season has been added to the tables.
 
 ## The test
 
@@ -47,7 +47,7 @@ Half the pairs closed on the new track (0.502). The largest day mean is +397 m o
 
 A second program from the plan matches the counts, the primary, the shift p and the verdict. One pair was recomputed by hand: excess −24.677358 m on `BLE2017-501`, `20180206T194331Z`.
 
-**Noted after review, 28 December 2026.** The plan's comparison-whale rule asks for an earlier whale with clicks, depth, range and bearing in minutes `m` and `m + 1`, at least 15 degrees from the resident. It names the Virginia-tick and uneven screens for the new track and the resident, not for comparison whales. `score.py` and `recount.py` also drop a comparison whale that fails those two screens. That rule was found after the score. Without it, and with every other rule unchanged, the count is 595 pairs on 37 recorder-days and 4 recorders, equal-day excess +3.789792 m, shift p 0.4320. The floor is still met and the reading stays inconclusive. The planned score of 586 pairs and +5.883821 m is unchanged.
+**Noted after review, 28 December 2026.** The plan's comparison-whale rule asks for an earlier whale with clicks, depth, range and bearing in minutes `m` and `m + 1`, at least 15 degrees from the resident. It names the Virginia-tick and uneven screens for the new track and the resident, not for comparison whales. `score.py` and `recount.py` also drop a comparison whale that fails those two screens. That rule was found after the score. Without it, and with every other rule unchanged, the count is 595 pairs on 37 recorder-days and 4 recorders, equal-day excess +3.789792 m, shift p 0.4320. The floor is still met and the reading stays inconclusive. The literal plan result is 595 pairs, +3.789792 m and p 0.4320. The original implementation with the extra screens is 586 pairs, +5.883821 m and p 0.4050. Both stay visible. The frozen plan is unchanged. Corrected on 29 December 2026 after the [maintainer review](https://github.com/DenisSergeevitch/whales2human/pull/4578#pullrequestreview-6539457912).
 
 ## Limits
 
