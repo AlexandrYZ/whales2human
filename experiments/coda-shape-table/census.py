@@ -22,7 +22,7 @@ R = collections.defaultdict(list)
 for r in csv.DictReader(open(rep)): R[int(r["pr"])].append(r)
 for r in csv.DictReader(open(old)): R[int(r["pr"])].append(r)
 state = {x["number"]: ("open", x["sha"], "") for x in json.load(open(op))} | {x["number"]: ("merged", x["merge"], "") for x in json.load(open(me))}
-w = csv.writer(open(out, "w", newline="")); w.writerow("pr state commit page title table rows codas score measure_a measure_b published_dates published recounted difference verdict why cell".split()); n = collections.Counter()
+w = csv.writer(open(out, "w", newline=""), lineterminator="\n"); w.writerow("pr state commit page title table rows codas score measure_a measure_b published_dates published recounted difference verdict why cell".split()); n = collections.Counter()
 for pr in sorted(state):
     st, sha, _ = state[pr]; q = list(pathlib.Path(pages if st == "open" else merged).glob(f"{pr}__theories__*.md"))[0]; t = q.read_text(errors="replace").replace("\u2212", "-"); title = t.split("\n")[0].lstrip("# ").split(" · ", 1)[-1]; page = q.name.split("__", 1)[1].replace("__", "/")
     if re.search(r"S429C|S299R|S744A|echolocation|hunting|foraging|[Bb]uzz|search[- ]click|Companion|Transit", title) and pr not in SPEC and pr not in {int(k) for k in R}: n["click trains"] += 1; continue

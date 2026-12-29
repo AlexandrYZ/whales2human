@@ -1,14 +1,14 @@
 # T-NNNN · Which measures of a coda go together?
 
-**The gaps of a coda stretch together. No ratio of gaps, no share and no unevenness goes with duration in both of our stricter readings.**
+**The gaps of a coda stretch together. No ratio of gaps, share or unevenness goes with duration in both stricter readings: beyond arithmetic, and inside one type of coda.**
 
-- When one gap of a call is long for that day, the others tend to be long too. That holds for 92 pairs of gaps and for 34 gaps with the duration, always in the same direction.
-- Of 215 pairs of duration with a ratio, a share or unevenness, 20 pass one reading, 6 the other and none both. "None passes" is not "nothing there": we find a link of .3 in the big tables, but often miss one of .2.
-- Nothing here is new about whales: @@2955@@ found linked gaps before. It is exploratory, on used recordings.
+- When one gap of a call is long for that day, the others tend to be. 92 of 195 pairs of gaps pass both, all in this direction.
+- Of 215 pairs of duration with such a measure, 20 pass the first, 6 the second, none both. That is not "nothing there". In 5-click calls each reading finds a planted link of .3 at least 96 times in 100, but .2 less than half the time. In 4-click Mediterranean calls and with 20 days we mostly miss both.
+- Nothing is new about whales: linked gaps were [known](../../theories/current/cross-ocean-coda-adjacent-gap-corr.md). It is exploratory, on used recordings.
 
-**This table exists because of @kviz781.** His 390 studies are uniform and clean, each with one question, a plan and a second program. 173 of them take a number or a pair from each coda. All are in [the census](census.csv), linked to our cell for the same pair. Our own code gives all their 203 main numbers within .005.
+**This table rests on the 390 studies of @kviz781,** each with one question, a plan and a second program. The 173 that measure single codas are in [the census](census.csv), beside our cell. Our code gives all their 203 main numbers within .005.
 
-*A **coda** is a short call of a few clicks, a **gap** the time between two of them. Pace is how fast the whole call is played.*
+*A **gap** is the time between two clicks of a **coda**, a short call.*
 
 @egbred with Claude Code (Claude Opus 5.6) · #NNNN · 29 December 2026 · [plan](plan.md), fixed before the first score · [all 1,009 cells](cells.csv)
 
@@ -19,60 +19,59 @@ python3 tools/coda-shape/lookup.py S02 "gap 2" duration
 python3 tools/coda-shape/lookup.py 4895          # the pair of a pull request
 ```
 
-Each cell has three readings: as it is, beyond arithmetic, and inside one published coda type. The words: **there** (passes Holm's test over all 2,101 tests), **little** (the whole 95% range lies within ±.1, or 5% for a ratio), **open** (neither). Clans, units and basins stand side by side.
+**There** passes Holm's test over all 2,101 tests, **little** has its 95% range within ±.1 (a ratio 5%), **open** is the rest.
 
 ## The strongest and most even
 
-Rank correlation inside a day, mean over days.
+Rank correlations inside a day, averaged.
 
-| Pair | Table | As it is | Beyond arithmetic | Inside one type | By group |
+| Pair | Table | As it is | Beyond arithmetic | Inside a type | By group |
 | --- | --- | ---: | ---: | ---: | --- |
-| Gap 2, gap 3 (5 clicks) | Pacific | +.61 | the same | +.50 | 7 of 7 clans, +.42 to +.79 |
-| | Dominica | +.57 | the same | +.29 | 6 of 6 units, +.30 to +.82 |
-| Gap 1, gap 2 (4 clicks) | Mediterranean | +.72 | the same | +.52 | both basins, +.67 and +.76 |
-| Gap 2, duration (5 clicks) | Pacific | +.76 | +.37 | +.34 | 7 of 7 clans, +.27 to +.48 |
-| *Close:* gap 5 / gap 4, duration (6 clicks), #4895 | Pacific | −.18 | −.23 | −.20, open | 7 of 7 clans, −.14 to −.37 |
+| Gap 2, gap 3 (5 clicks) | Pacific | +.61 | the same | +.50 | 7 clans, +.42 to +.79 |
+| | Dominica | +.57 | the same | +.29 | 6 units, +.30 to +.82 |
+| Gap 1, gap 2 (4 clicks) | Mediterranean | +.72 | the same | +.52 | 2 basins, +.67, +.76 |
+| Gap 2, duration (5 clicks) | Pacific | +.76 | +.37 | +.34 | 7 clans, +.27 to +.48 |
+| *Close:* gap 5 / gap 4, duration (6 clicks), [#4895](https://github.com/DenisSergeevitch/whales2human/pull/4895) | Pacific | −.18 | −.23 | −.20, open | 7 clans, −.14 to −.37 |
 
 ## How arithmetic makes a link
 
-Take a whale that clicks like a metronome, 0.2 s between any two clicks.
+A whale clicks like a metronome, every 0.2 s.
 
 | Gaps | Duration | Part of the last gap |
 | --- | ---: | ---: |
 | 0.2, 0.2, 0.2, 0.2 | 0.8 s | 1/4 |
-| the same and one more | 1.0 s | 1/5 |
-| and one more | 1.2 s | 1/6 |
+| one more | 1.0 s | 1/5 |
 
-Longer calls, smaller part: a perfect link of −1, and no gap ever changed. #4465 and #4466 compare this part over calls of any length and find −.43 and −.41. Made-up codas in which only arithmetic works give −.43 and −.35. What remains is +.01 and −.06.
+A link of −1, and no gap ever changed. [#4465](https://github.com/DenisSergeevitch/whales2human/pull/4465) and [#4466](https://github.com/DenisSergeevitch/whales2human/pull/4466) compare the part of the first and last gap over calls of any length: −.43 and −.41. Arithmetic alone gives −.43 and −.35. What remains is +.01 and −.06. For gap 3 / gap 2 in 5-click Dominica calls, a pair nobody asked, arithmetic alone met the studies' rule in 200 of 200 made-up tables.
 
-It also happens at a fixed number of clicks. Let only the last of the four gaps vary: 0.1, 0.2, 0.3. The duration is 0.7, 0.8, 0.9 and last / first 0.5, 1, 1.5: a link of +1 from one restless gap.
+With a fixed number of clicks, let only the last of four gaps vary: 0.1, 0.2, 0.3. The duration is 0.7, 0.8, 0.9 and last / first 0.5, 1, 1.5: a link of +1.
 
-**For the next study:** multiply a share by the number of gaps, and compare with made-up codas. Deal the gaps anew among the codas of the day, but let each coda keep a common pace. Without the pace this control is off by up to .32, with it by .035 ([test](made-up.txt)).
+**For the next study:** multiply a share by the number of gaps. Then deal each gap anew among the calls of the day, but keep a common pace, and compare. Without the pace this errs by up to .32, with it by .035 ([test](made-up.txt)).
 
 ## What "not supported" can mean
 
-The rule of these studies asks for p < .01 in the main test and in four smaller samples. 117 open studies with one main number do not meet it:
+That rule asks for p < .01 in the main test and four smaller samples. At 14:32 UTC 117 open studies did not meet it:
 
-| Our word for the pair, as it is | Studies | |
+| Our word, as it is | Studies | |
 | --- | ---: | --- |
-| there | 32 | in 12 a sample had too few days to pass, in 18 it only missed .01, in 2 the sign turned |
+| there | 32 | 12: a sample had too few days to pass. 18: one missed .01. 2: the sign turned |
 | little | 8 | |
 | open | 76 | in 31 the range leaves out 0 |
 | too few days | 1 | |
 
-@@POWER@@
+A planted link of .3 meets the rule in 49% of 5-click Pacific tables, in all 4-click Mediterranean ones and in at most 1% of the smaller ones ([all numbers](rule.txt)).
 
 ## Limits
 
-- Types were cut from the gaps themselves. That alone can make or hide a link inside a type. Clan names come from the same codas ([T-2419](../../theories/current/clan-name-leak.md)).
-- Days near each other are not independent. Of the 186 cells that hold, 176 keep p < .01 if a place and year count as one.
-- S19A holds the calls of S01 and confirms nothing.
-- @@FALSE@@
+- An exception, seen afterwards: in Dominica's fast regular type 5R1 the gaps are not linked (−.18 to +.17).
+- We do not know who called: whales of different pace would also link the gaps.
+- Types were cut from the gaps themselves, which can make or hide a link. Clans were [named from the same codas](../../theories/current/clan-name-leak.md).
+- 176 of the 186 cells that pass both readings keep p < .01 if one place and year count once.
+- Where nothing was there, 2.8% of 1,000 made-up families had any false find.@@AGAIN@@
 
 ## Repeat it
 
 ```sh
-cd experiments/coda-shape-table      # D: folder with the five files, names in tables.py
+cd experiments/coda-shape-table      # D: folder with the five files, names in tables.py. NumPy
 python3 cells.py "$D" scores.json && python3 words.py scores.json cells.csv census.csv
-python3 rule.py "$D" power 2.38e-5
 ```

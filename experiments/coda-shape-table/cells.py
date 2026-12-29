@@ -5,6 +5,7 @@ import numpy as np
 import engine as E, tables as T
 
 B, LEAST, DATES = 400, 6, 8
+ONLY = False                                                                   # rule.py again: only duration with ratios, shares and unevenness, 3 times as fast
 KEEP = None                                                                    # rule.py family: a dict here collects every draw of the controls
 STEP = lambda m: [f"gap {k + 1} / gap {k}" for k in range(1, m)]
 LEVELS = ["last gap / first gap", "edge gaps / inner gaps", "second half / first half"]
@@ -33,6 +34,7 @@ def fixed(G, rng):
     m, n = G.shape; shape = [x for x in STEP(m) + FIXED if fits(x, m)] if m > 2 else ["gap 2 / gap 1", "unevenness"]; out = {}; d = G.sum(0)
     raw = E.rho(d, np.stack([E.measure(x, G) for x in shape])); Y = E.deal(G, B, rng); made = E.rho(Y.sum(-2)[:, None], np.stack([E.measure(x, Y) for x in shape], 1))
     for x, r, a in zip(shape, raw, average(made)): out["rho", "duration", x] = r, a
+    if ONLY: return out
     Y = E.deal(G, B, rng, False); gap = E.rho(Y.sum(-2)[:, None], Y)
     for k, (r, a) in enumerate(zip(E.rho(d, G), average(gap)), 1): out["rho", "duration", f"gap {k}"] = r, a
     if KEEP is not None:
@@ -64,7 +66,7 @@ def anylength(codas, rng, clicks=True, level=True):
     for g in codas:
         if len(g) >= 3: by[len(g)].append(g)
     by = {m: np.array(v).T for m, v in sorted(by.items())}
-    if level and by: out |= levels(by, ANY, rng)
+    if level and by and not ONLY: out |= levels(by, ANY, rng)
     two = {m: G for m, G in by.items() if G.shape[1] >= 4}; Y = {m: E.deal(G, B, rng) for m, G in two.items()}
     for x in LONG:
         q = [m for m in by if fits(x, m)]; q2 = [m for m in two if fits(x, m)]
@@ -75,7 +77,7 @@ def anylength(codas, rng, clicks=True, level=True):
         if KEEP is not None:
             if sum(two[m].shape[1] for m in q2) >= LEAST: KEEP["dealt", "duration", x] = E.rho(*f(Y, q2))
             KEEP["free", "duration", x] = E.rho(E.shuffled(f(by, q)[0][None], B, rng)[:, 0], f(by, q)[1])
-    if clicks and len(by) > 1:
+    if clicks and len(by) > 1 and not ONLY:
         L = {m: np.log(G) for m, G in by.items()}; pace = np.concatenate([a.mean(0) for a in L.values()]); dev = np.concatenate([((a - a.mean(0)) * np.sqrt(m / (m - 1))).T.ravel() for m, a in L.items()])
         P = np.take_along_axis(np.broadcast_to(pace, (B, len(pace))), rng.random((B, len(pace))).argsort(-1), -1); D = np.take_along_axis(np.broadcast_to(dev, (B, len(dev))), rng.random((B, len(dev))).argsort(-1), -1); M = {}; i = j = 0
         for m, a in L.items(): n = a.shape[1]; M[m] = np.exp(P[:, None, i:i + n] + D[:, j:j + n * m].reshape(B, n, m).swapaxes(1, 2)); i += n; j += n * m

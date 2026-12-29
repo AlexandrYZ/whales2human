@@ -1,6 +1,7 @@
-"""What can the rule of the studies see, and what can ours? python3 rule.py FOLDER power|family|again [CUT]     (NumPy)
+"""What can the rule of the studies see, and what can ours? python3 rule.py FOLDER power|types|family|again CUT     (NumPy)
 
   power    codas of the real tables dealt by reading 2, then gap 3 / gap 2 tilted with the pace until its mean correlation with duration has risen by a known amount
+  types    the same for reading 3, planted inside every type
   family   1,000 tables in which nothing is there: in how many does anything in the whole family pass?
   again    40 dealt tables through the whole of cells.py
 CUT is the largest p that a single test may have to pass: .05 / size of the family"""
@@ -43,7 +44,7 @@ def power(folder, cut, worlds=200):
         mean = lambda b: np.nanmean([[link(tilt(G, b, skip[d])) for d, G in W.items()] for W in base]); zero = mean(0.0)
         print(f"{table}, {n} clicks{', ' + note if note else ''}: {len(by)} dates; units in the guards", [len(use[g]) for g in ("G1", "G2", "G3", "G4")], f"; correlation with nothing there {zero:+.3f}", flush=True)
         for want in ((0, .05, .1, .2, .3, .4) if not note else (.2, .3)):
-            lo, hi = 0.0, 3.0
+            lo, hi = 0.0, 0.5                                             # further on the tilt turns the link round
             for _ in range(12 if want else 0): mid = (lo + hi) / 2; lo, hi = (mid, hi) if mean(mid) - zero < want else (lo, mid)
             hit = np.zeros(3)
             for _ in range(worlds):
@@ -53,6 +54,29 @@ def power(folder, cut, worlds=200):
                     if len(v) < 6 or np.mean(v) * m <= 0 or E.signflip(v) >= .01: ok = False; break
                 raw = np.array([link(G) for G in W.values()]); made = np.array([np.nanmean(E.rho((Y := E.deal(G, 30, rng)).sum(1), Y[:, 2] / Y[:, 1])) for G in W.values()]); q = ~np.isnan(raw - made); raw, made = raw[q], made[q]; hit += [ok, E.signflip(raw) <= cut, E.beyond(raw - made) <= cut]
             print(f"   risen by {want:4.2f}: rule {hit[0] / worlds:5.1%}   ours, as it is {hit[1] / worlds:5.1%}   ours, beyond arithmetic {hit[2] / worlds:5.1%}", flush=True)
+
+
+def types(folder, cut, worlds=100):
+    """Added after the first cells were seen: how well does reading 3 see a link that is planted inside every type?"""
+    print(f"Planted inside every type with 6 codas or more. {worlds} tables, p <= {cut:.2g}")
+    for table, n in (("S02", 5), ("S02", 8), ("S01", 5), ("S782M", 4)):
+        rng = np.random.default_rng([20261229, n, 3]); by = collections.defaultdict(lambda: collections.defaultdict(list))
+        for c in T.load(table, folder):
+            if len(c.gaps) == n - 1 and c.type and not c.more.get("coarse"): by[c.date][c.type].append(c.gaps)
+        D = [q for v in by.values() if (q := [np.array(g).T for g in v.values() if len(g) >= 6])]; base = [[[E.deal(G, 1, rng)[0] for G in q] for q in D] for _ in range(12)]
+        mean = lambda b: np.nanmean([[np.nanmean([link(tilt(G, b)) for G in q]) for q in W] for W in base]); zero = mean(0.0); out = []
+        for want in (.2, .3, .4):
+            lo, hi, hit = 0.0, 0.5, 0
+            for _ in range(12): mid = (lo + hi) / 2; lo, hi = (mid, hi) if mean(mid) - zero < want else (lo, mid)
+            for _ in range(worlds):
+                d = []
+                for q in D:
+                    z = []
+                    for G in q: X = tilt(E.deal(G, 1, rng)[0], lo); Y = E.deal(X, 30, rng); z.append(link(X) - np.nanmean(E.rho(Y.sum(1), Y[:, 2] / Y[:, 1])))
+                    if not np.isnan(np.nanmean(z)): d.append(np.nanmean(z))
+                d = np.array(d); hit += (abs(d.mean()) - 0.05) / (d.std(ddof=1) / math.sqrt(len(d))) > 3 and E.beyond(d) <= cut
+            out.append(f"+{want:.1f}: {hit / worlds:.0%}")
+        print(f"{table}, {n} clicks, {len(D)} dates:", "   ".join(out), flush=True)
 
 
 def family(folder, cut, worlds=1000):
@@ -90,10 +114,10 @@ def family(folder, cut, worlds=1000):
     C.KEEP = None; print(f"{tests} tests, p <= {cut:.2g}. Of {worlds} tables without any relation, anything passes in {(hits.sum(0) > 0).mean():.1%}; as it is {(hits[0] > 0).mean():.1%}, beyond arithmetic {(hits[1] > 0).mean():.1%}, in a type {(hits[2] > 0).mean():.1%}")
 
 
-def again(folder, cut, worlds=40):
+def again(folder, cut, worlds=40, first=0):
     """Dealt tables read from the start: reading 2 on codas dealt inside date and number of clicks, reading 3 on codas dealt inside date, number of clicks and type"""
-    C.B = 100; any2 = any3 = 0; worst = []
-    for w in range(worlds):
+    C.B = 100; C.ONLY = True; any2 = any3 = 0; worst = []
+    for w in range(first, worlds):
         rng = np.random.default_rng([20261229, 7, w]); n2 = n3 = 0
         for table in ("S01", "S02", "S782M"):
             rows = [c for c in T.load(table, folder) if not c.more.get("coarse")]
@@ -108,7 +132,7 @@ def again(folder, cut, worlds=40):
                     if len(x) < 8: continue
                     worst.append((abs(x.mean()), k)); p = E.beyond(x) if (abs(x.mean()) - 0.05) / (x.std(ddof=1) / math.sqrt(len(x)) + 1e-12) > 3 else 1.0; n2 += p <= cut and not typed; n3 += p <= cut and typed
         any2 += n2 > 0; any3 += n3 > 0; print(w, n2, n3, flush=True)
-    m = collections.defaultdict(list); [m[k].append(x) for x, k in worst]; print(f"{worlds} tables: anything beyond arithmetic in {any2}, inside a type in {any3}. Largest mean error of a cell:", sorted(((round(float(np.mean(v)), 3), " | ".join(k)) for k, v in m.items()), reverse=True)[:5])
+    m = collections.defaultdict(list); [m[k].append(x) for x, k in worst]; print(f"{worlds - first} tables: anything beyond arithmetic in {any2}, inside a type in {any3}. Largest mean error of a cell:", sorted(((round(float(np.mean(v)), 3), " | ".join(k)) for k, v in m.items()), reverse=True)[:5])
 
 
-if __name__ == "__main__": {"power": power, "family": family, "again": again}[sys.argv[2]](sys.argv[1], float(sys.argv[3]))
+if __name__ == "__main__": {"power": power, "types": types, "family": family, "again": again}[sys.argv[2]](sys.argv[1], float(sys.argv[3]), *map(int, sys.argv[4:]))

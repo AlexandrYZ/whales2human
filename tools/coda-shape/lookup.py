@@ -78,7 +78,7 @@ def main(args):
         print(f"#{mine[0]['pr']} {mine[0]['title']}")
         for p in mine:
             if p["cell"] in by: show(by[p["cell"]], 1, [q for q in census if q["cell"] == p["cell"]])
-            else: print("  no cell:", p["why"] if p["why"].startswith("not in") else (p["cell"] + " has fewer than 8 dates with 6 codas" if p["cell"] else "scored inside date and type, " + p["measure_a"]))
+        for t in dict.fromkeys(p["why"] if p["why"].startswith("not in") else p["cell"] + " has fewer than 8 dates with 6 codas" if p["cell"] else f"it scores inside date and type ({p['measure_a']}{' with ' + p['measure_b'] if p['measure_b'] else ''})" for p in mine if p["cell"] not in by): print("  no cell:", t)
         return 0
     if len(args) < 2 or args[0].upper() not in TABLES: print("Table S01, S02, S03, S19A or S782M, then one or two measures. See --help"); return 2
     clicks = args[3] if len(args) > 3 else ""; hit = find(cells, args[0].upper(), args[1], args[2] if len(args) > 2 else "", clicks)

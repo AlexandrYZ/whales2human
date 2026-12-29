@@ -77,7 +77,7 @@ if __name__ == "__main__":
         for r in csv.DictReader(open(sys.argv[3])):
             if r["cell"]: by[r["cell"]].append(r["pr"])
         for q in rows: q["pull_requests"] = " ".join("#" + x for x in by[" | ".join((q["table"], q["codas"], q["measure_a"], q["measure_b"])).strip(" |")])
-    keys = list(dict.fromkeys(k for q in rows for k in q)); w = csv.DictWriter(open(sys.argv[2], "w", newline=""), keys); w.writeheader(); w.writerows(rows)
+    keys = list(dict.fromkeys(k for q in rows for k in q)); w = csv.DictWriter(open(sys.argv[2], "w", newline=""), keys, lineterminator="\n"); w.writeheader(); w.writerows(rows)
     c = collections.Counter(); print(len(rows), "cells;", N, "tests in the family; largest p that passes Holm:", f"{cut:.2g}")
     for k in ("as_it_is_word", "beyond_word", "in_type_word", "holds", "small", "cannot", "groups_differ", "groups_differ_beyond"):
         for kind in ("relation", "level"): print(f"  {k:22s} {kind:9s}", dict(collections.Counter(q[k] for q in rows if q["kind"] == kind and q["family"] == "yes")))

@@ -109,7 +109,7 @@ def dates(R, spec, least=6, by=lambda r: r.date):
 
 
 if __name__ == "__main__":
-    pub = json.load(open(sys.argv[2])); cache = {}; n = ok = 0; out = csv.writer(open(sys.argv[3], "w", newline="")); out.writerow("pr table rows filter score measure_a measure_b published_dates published ours_dates ours difference".split())
+    pub = json.load(open(sys.argv[2])); cache = {}; n = ok = 0; out = csv.writer(open(sys.argv[3], "w", newline=""), lineterminator="\n"); out.writerow("pr table rows filter score measure_a measure_b published_dates published ours_dates ours difference".split())
     for pr in sorted(SPEC):
         for spec in SPEC[pr]:
             table, kind = spec[:2]; key = table, kind

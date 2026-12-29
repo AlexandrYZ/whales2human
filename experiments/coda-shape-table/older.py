@@ -92,7 +92,7 @@ def main(folder):
 
 
 if __name__ == "__main__":
-    got = main(sys.argv[1]); w = csv.writer(open(sys.argv[2], "w", newline="")); w.writerow("pr table rows filter score measure_a measure_b published_dates published ours_dates ours difference".split()); ok = 0
+    got = main(sys.argv[1]); w = csv.writer(open(sys.argv[2], "w", newline=""), lineterminator="\n"); w.writerow("pr table rows filter score measure_a measure_b published_dates published ours_dates ours difference".split()); ok = 0
     for (n, t), p in sorted(PUBLISHED.items()):
         k, m = got.get((n, t), (0, float("nan"))); ok += abs(m - p) <= .005; a, b = WHAT[n]; w.writerow([n, t, "older cells", "date, group, type, clicks", "rho" if b else "level", a, b, "", p, k, round(m, 4), round(m - p, 4)])
         if not abs(m - p) <= .005: print("DIFFERS", n, t, "published", p, "ours", k, round(m, 4))
