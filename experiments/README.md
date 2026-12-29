@@ -68430,9 +68430,10 @@ Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.
 - [Theory note](../theories/failed/s782m-3click-ratio-vs-duration.md) · [Frozen plan](s782m-3click-ratio-vs-duration/plan.md) · [Score](s782m-3click-ratio-vs-duration/score.py) · [Independent check](s782m-3click-ratio-vs-duration/check.py) · [PR #4779](https://github.com/DenisSergeevitch/whales2human/pull/4779)
 
 ```bash
+D=$(mktemp -d)
 python3 experiments/s782m-3click-ratio-vs-duration/score.py --self-test
-python3 experiments/s782m-3click-ratio-vs-duration/score.py --data-dir "$DATA_DIR" --json-out /tmp/s782m-3click-ratio-vs-duration.json
-python3 experiments/s782m-3click-ratio-vs-duration/check.py --data-dir "$DATA_DIR" --json-in /tmp/s782m-3click-ratio-vs-duration.json
+python3 experiments/s782m-3click-ratio-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-3click-ratio-vs-duration.json"
+python3 experiments/s782m-3click-ratio-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-3click-ratio-vs-duration.json"
 ```
 
-Expect: `NOT_SUPPORTED`, `P1=0.1109` (`p=0.1895`, `20` dates, `292` codas), `CHECK_PASS max_diff=1.388e-17`.
+Expect: `NOT_SUPPORTED`, `P1=0.0904` (`p=0.2651`, `22` units, `336` items), `CHECK_PASS max_diff=0.000e+00`.
