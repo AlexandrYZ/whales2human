@@ -61598,6 +61598,8 @@ Needs the pinned S19A CSV and eight S06 v2 pressure files outside the checkout. 
 
 ## Tilt after a break in search clicks
 
+[T-4911 · One extra omission](one-exception/README.md) · [Plan](one-exception/plan.md) · [Proof](one-exception/proof.md) · [Schedules](one-exception/risk.txt). On 2,829 packets the worst risk rises from 4.9692% to 5.2701% and returns to 4.9599% after recalibration.
+
 [T-429 · #2413](../theories/failed/restart-tilt.md) · [Plan](restart-tilt-plan.md) · [Program](restart_tilt.py)
 
 Use Python 3.11+ with NumPy and SciPy (tested with 3.12.10, 2.5.1 and 1.18.1).
