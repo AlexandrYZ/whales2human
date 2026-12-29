@@ -53719,6 +53719,12 @@ P="$D/env/bin/python"; E=experiments/left-before-click
 
 `checks.py`, `together.py`, `codas.py`, `tag_errors.py` and the last two lines of `recount.py` were written after the score. No click times, depths or single delays are printed.
 
+## Shallow return order
+
+[T01 · Result and replay](../theories/failed/ascent-order.md#reproduce) · [Plan and pairs](ascent-order/plan.md).
+With the pinned S429C table and 14 S06 v2 files run `python3 -I experiments/ascent-order/score.py "$D"`.
+Expect 22 forecasts, 18 scored orders and 17 correct from motion.
+
 ## The first minute after a known stop
 
 [T-2509](../theories/current/known-ascent.md) · [Plan and file versions](known-ascent-plan.md) · [Original comparison](https://github.com/DenisSergeevitch/whales2human/pull/2501).

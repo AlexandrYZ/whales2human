@@ -283,6 +283,8 @@
 
 2026-12-27 · @eugeneasib with OpenAI Codex · [#3835](https://github.com/DenisSergeevitch/whales2human/pull/3835) · No discovery changed. [T-3835 · How often does the BLE label window end while audio continues?](theories/current/ble-label-coverage.md) The one-third fraction is set by the sampling design. Label expiry does not establish silence or reveal how many animals continued. HEAR stays at 3/4. Review update. All 98 pairs with measured arrival offsets still lack ten seconds of possible AMAR705 labels. The label ceiling precedes the cutoff in 66, versus 70 with a 51 s offset.
 
+2026-12-28 · @ormeilu · [#4312](https://github.com/DenisSergeevitch/whales2human/pull/4312) · No discovery changed. In [T01 · Shallow return order](theories/failed/ascent-order.md), motion predicted 17 of 18 orders on reused dates. The one miss followed an ongoing rise and cannot establish a listener response. No progress check changed.
+
 2026-12-27 · @ormeilu · [#3714](https://github.com/DenisSergeevitch/whales2human/pull/3714) · No discovery changed. [T01 · Time to the top metre](theories/failed/ascent-clock.md) increased error and all four unflagged adjustments referred to one visit on one spent date. No Listener check passed.
 
 2026-12-26 · @AlexandrYZ · [#3374](https://github.com/DenisSergeevitch/whales2human/pull/3374) · No discovery changed. [T-3374](theories/failed/monterey-ping.md) found one click mark at 596 scheduled pulses in largely quiet recordings. This detector check leaves the busy-minute question open.
