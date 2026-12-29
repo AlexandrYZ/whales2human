@@ -56,7 +56,7 @@ def side_units(noise, signal, ix, fraction, pos, sides):
         units.append(reads)
     result = np.array(units)
     s, p, n, c = np.moveaxis(result, 2, 0)
-    for absent, first, second in ((sides & 1 == 0, p, n), (sides & 2 == 0, n, p)):
+    for absent, first, second in (((sides & 1) == 0, p, n), ((sides & 2) == 0, n, p)):
         check(s[:, :, absent], first[:, :, absent])
         check(c[:, :, absent], second[:, :, absent])
     return result
@@ -141,3 +141,142 @@ def record(rate, rep):
     states = [terms.changes(partial[:, :, :, k]) for k in range(3)]
     return (terms.changes(values), centers, counts, ties, overlap, moved, shared,
             *states, np.stack(support))
+
+
+def effects(s, p, n, c):
+    """Average each contribution over the two orders of restoration."""
+    e1, e2 = p - s, c - n
+    l1, l2 = n - s, c - p
+    e, l = (e1 + e2)/2, (l1 + l2)/2
+    return {"S": s, "P": p, "N": n, "C": c, "E first": e1, "E second": e2,
+            "L first": l1, "L second": l2, "E": e, "L": l, "E-L": e-l,
+            "H": c-s, "J": (c-n)-(p-s)}
+
+
+def checked_effects(s, p, n, c, support):
+    # Check before averaging over marks, methods, draws or templates.
+    v = effects(s, p, n, c)
+    check(v["E"] + v["L"], c - s)
+    check(v["E-L"], p - n)
+    check(v["J"], v["E second"] - v["E first"])
+    check(v["J"], v["L second"] - v["L first"])
+    for j, mask in enumerate(support):
+        check(v["J"][j, ..., mask != 3], 0)
+    return v
+
+
+def measure(states, overlap, support, reference):
+    # Form J before pooling. Different one-sided reads can have an exact zero
+    # interaction even when subtracting four rounded averages would not.
+    values = checked_effects(*states, support)
+    means = {k: x.mean(axis=3) for k, x in values.items()}
+    changes = {k: neighbors.per_mark(x, overlap) for k, x in means.items()}
+    row = {name: x[0, ..., 2].mean() for name, x in changes.items()}
+    for name in ("E", "L", "H", "E-L", "J"):
+        x = changes[name]
+        row[name + " unrelated"] = x[1, ..., 2].mean()
+        unique = means[name][0].mean(axis=(0, 1))
+        row[name + " once"] = neighbors.per_mark(unique, overlap, once=True)[2]
+        row[name + " early"] = x[0, ..., 2].mean(axis=1)
+        row[name + " method"] = x[0, ..., 2].mean(axis=0)
+    for name in ("S", "P", "N", "C", "E", "L"):
+        row[name + " groups"] = changes[name][0, ..., :2].mean(axis=(0, 1))
+    row["C window"] = reference["listed"]
+    o, b = terms.split(windows(states[0][0]), windows(overlap))
+    row["S window"] = terms.contrasts(o, b)
+    return row
+
+
+def summarize(data):
+    full, _, _, _, overlap, _, _, solo, past, future, support = data
+    reference, size, counts, ties, gain = terms.summarize(data[:7])
+    rows = [measure(x, overlap, support, ref)
+            for x, ref in zip(zip(solo, past, future, full, strict=True), reference, strict=True)]
+    size.extend(np.bincount(support[0].ravel(), minlength=4))
+    return rows, size, counts, ties, gain
+
+
+def direction(values):
+    if not np.isfinite(values).all():
+        return "inconclusive"
+    return parent.direction(base.interval(values), True)
+
+
+def decision(signs):
+    if "inconclusive" in signs:
+        return "inconclusive"
+    if "negative" in signs[:2]:
+        return "contradicted"
+    if all(x == "positive" for x in signs):
+        return "supported"
+    return "unresolved"
+
+
+def report(rows, start, neutral):
+    series = {key: np.stack([r[key] for r in rows]) for key in rows[0]}
+    for name in ("S", "P", "N", "C", "E first", "E second", "L first", "L second",
+                 "E", "L", "E-L", "H", "J"):
+        terms.show(name, series[name])
+        if name + " groups" in series:
+            for label, x in zip(("O", "B"), series[name + " groups"].T, strict=True):
+                terms.show(name + " " + label, x)
+    for name in ("S window", "C window"):
+        for label, x in zip(("O", "B", "sum", "O-B"), series[name].T, strict=True):
+            terms.show(name + " " + label, x)
+    specific = []
+    for name in ("E", "L", "H", "E-L", "J"):
+        x, other = series[name], series[name + " unrelated"]
+        terms.show(name + " unrelated", other)
+        terms.show(name + " net", x - other)
+        raw, net = direction(x), direction(x - other)
+        sign = raw if raw == net else "unresolved"
+        if not neutral or "inconclusive" in (raw, net):
+            sign = "inconclusive"
+        print(name, "listed", raw, "net", net, "specific", sign)
+        specific.append(sign)
+        terms.show(name + " once", series[name + " once"])
+        for key, labels in ((" early", ("F", "G")), (" method", stages.METHODS)):
+            for label, z in zip(labels, series[name + key].T, strict=True):
+                terms.show(name + " " + label, z)
+        if name != "H":
+            neighbors.runs(name, x, start)
+    direct = [direction(series[k]) for k in ("E", "L", "H")]
+    print("both sides positive, listed", decision(direct) if neutral else "inconclusive",
+          "after control", decision(specific[:3]))
+
+
+def output(rate, start, results):
+    rows, size, counts, ties, gain = zip(*results)
+    if start == 3*N:
+        for name, target in zip(("C", "S", "H"), PREVIOUS[rate][:3], strict=True):
+            actual = np.mean([[r[name] for r in record] for record in rows], axis=0)
+            np.testing.assert_allclose(actual, target, atol=1e-7, rtol=0)
+        np.testing.assert_allclose(np.mean(gain, axis=0)*100, PREVIOUS[rate][3], atol=1e-6, rtol=0)
+        print("#4914 replay passed")
+    print("Hz", rate, "runs", start, "through", start + N - 1)
+    totals = np.sum(size, axis=0)
+    print("Marks O B shared, occurrences O B, windows without O B", *totals[:7])
+    print("Fractions O B", terms.fmt(totals[3:5] / totals[3:5].sum()))
+    print("Listed spans neither earlier later both", *totals[7:])
+    print("Mean and 95% interval. E earlier, L later, H total, J interaction.")
+    for j, op in enumerate(("D2", "I")):
+        print("Hz", rate, op, "first", start, "ties", np.sum(ties, axis=0)[j])
+        ok = terms.controls(np.stack(counts)[:, :, j])
+        terms.show("full accuracy points", np.stack(gain)[:, j]*100)
+        report([r[j] for r in rows], start, ok)
+
+
+def evaluate(key):
+    return summarize(record(*key))
+
+
+def run():
+    with ProcessPoolExecutor(max_workers=6) as pool:
+        for rate in readout.parent.RATES:
+            for start in (3*N, 4*N):
+                keys = ((rate, r) for r in range(start, start + N))
+                output(rate, start, pool.map(evaluate, keys))
+
+
+if __name__ == "__main__":
+    run()
