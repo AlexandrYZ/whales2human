@@ -68,7 +68,7 @@ Scales differ from page to page, so compare numbers only within a row. A single 
 **Company: possible for close companions, not separated from food.**
 
 - Two groups in one sea differ by group more than by distance. Whales tagged together in March drift in depth together both under 3 km (+.57) and at 3 to 8 km (+.49, only 10 matches), whales of April at neither (+.09 and +.02). This split was chosen after the score ([far drift](far-drift.md)).
-- Close companions are a little more alike in the *same* dive than in the dives beside it ([T-1566](same-depth-again.md), and in other pairs +0.63 against +0.34, p = .013, [T-2003](day-pace.md)). A slow change that all share cannot make that. A patch of food that lasts for one dive can, or a slope under whales that travel together.
+- Close companions are a little more alike in the *same* dive than in the dives beside it ([T-1566](same-depth-again.md), and in other pairs +0.63 against +0.34, p = .013, [T-2003](day-pace.md)). A shared change lasting hours [can give both results](../../experiments/shared-drift/README.md) without following. Matching the correlations and each whale's persistence took a large shared fraction, at least 75% for T-2003 among the exponential models tried. A patch of food that lasts for one dive can, or a slope under whales that travel together.
 - Over half a day of travel companions are more alike than whales mostly apart in the month before, by +0.27 (+0.05 to +0.54), exploratory ([T-2496](passing-strangers.md)).
 
 **One whale follows the other: looked for on many pages, shown on none.**
@@ -93,7 +93,7 @@ Scales differ from page to page, so compare numbers only within a row. A single 
 ## What would settle it
 
 - **Two groups that meet and part, with positions every hour.** Alike from the first hour speaks for the place. A likeness that grows after they meet, and stays when they move on, speaks for company. So far there are 13 meetings of whales "mostly apart", and one meeting holds 38 of the 66 steps ([T-2496](passing-strangers.md)).
-- **The prey under both whales,** by echo sounder, on the same dives. I found no page that has it.
+- **The prey under both whales,** by echo sounder, on the same dives. At three ADEON sites [none of 894 paired pace histories](../../experiments/layer-footprint/README.md) fit the nominal beam by their minute directions, even with continuous sampling.
 - **Sound and position on both tags,** in the hour in which both turn ([T-1929](shared-turn.md)). By the next hour it is too late.
 - **Whales 5 to 30 km apart at the same hour.** For the click pace there is one test at 10 km in the Gulf of Mexico: +0.16, undecided by its plan ([ten km apart](ten-km.md)). It looks like less than at one place, clearly only within the first hour, but it rests on 9 runs of dates and two unlike recorders. A new season with recorders of one kind would help.
 
