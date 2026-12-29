@@ -2095,6 +2095,10 @@ Expect `P1 max_dive_z | tags=77 dives=743 | adj_tag=+0.2496 (62/77) p_tag=0.0001
 
 **T-3910 · PmBoat recording overlap** · @eugeneasib · [#3910](https://github.com/DenisSergeevitch/whales2human/pull/3910) · The public Dryad listing has no event index. Nineteen of 25 training rows have calendar candidates, unchanged by a one-day buffer. Hatteras and one Norfolk match differ in location by 33.66 and 11.81 km. [Report and replay](pmboat-overlap/README.md) · [Plan](pmboat-overlap/plan.md) · [Output](pmboat-overlap/result.txt). Review update. After @crimeacs’s review we separated deployment calendars (3,335/3,382 matching days) from individual files (28/803). Neither identifies reused events.
 
+## Normalizing by the same noise read
+
+[T-2648 · Do both neighbor effects survive?](../theories/current/pulse-scale.md) · [#4931](https://github.com/DenisSergeevitch/whales2human/pull/4931) · @ivanbaluta. Both contributions increased at 10 Hz after second differences. [Plan](pulse-scale/plan.md), [replay](../theories/current/pulse-scale.md#replay) and [output](pulse-scale/results.txt).
+
 ## Head size and direction
 
 [T-2848](../theories/current/head-and-direction.md). `python3 -I experiments/head-and-direction/check.py`, Python alone, no input, about a second. It recounts the tables from the measured groups, and the failed locked test from `closed_groups.csv.gz`. Expect `other animals ... could pass  487, pass    0` and the lines of [check.txt](head-and-direction/check.txt). `dirs.py`, `score.py`, `read.py`, `run2.py` and `read2.py` are the programs that read the sound. They expect our own folders and are here to be read. [Rule](head-and-direction/rule.md), [plan](head-and-direction/plan.md). [SHA-256 of 18 recordings of other animals](head-and-direction/recheck-sha256.csv), all near misses among them, for a check from the sound.
