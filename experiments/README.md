@@ -65680,4 +65680,4 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 ## Cleaning the sound can erase sperm whale clicks
 
-[T-4428](clean-clicks/README.md) · [plan](clean-clicks/plan.md) · [table](clean-clicks/score.csv). `clean_check.py` tests noisereduce on any recording with click times; the command is on the page.
+[T-4428](clean-clicks/README.md) · [plan](clean-clicks/plan.md) · [plan of the recount](clean-clicks/open-plan.md) · [counts by day](clean-clicks/by_day.csv). `python3 -I experiments/clean-clicks/open_check.py table` rebuilds the [score](clean-clicks/open_score.csv) from the counts; `fetch` and `score` rebuild the counts from pinned open files.

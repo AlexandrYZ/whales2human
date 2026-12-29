@@ -2,6 +2,8 @@
 
 The parts of our plan of 28 December 2026 that concern this question, copied unchanged. The whole plan held seven questions that share .05, hence ranges of 99.3%. It was locked by checksum on our own computer before the score (SHA-256 of the whole file: ac227abc89b8b803655d46cc61b0b61963190095cbf433e33d47bf9db7a990a7). The programs named here need our own folders. `clean_check.py` was written later, in review, and runs on any recording.
 
+*28 December 2026, after the score: the score of this plan is withdrawn as evidence. Part of its sound had made noise around the clips, which this plan does not say. See the [plan of the open recount](open-plan.md) and [what we corrected](README.md#what-we-corrected-on-28-december).*
+
 ## 20. Does cleaning erase or move clicks?
 - **Clicks:** expert marks of the coda library, level A, Dominica, training and setting parts, sealed and final days out: 1,034 codas, 16 days or boat recordings; at most 240 marks a clip. 20 May 2018 holds 56% of the codas; **every day weighs the same**, days with 20 clicks or more.
 - Twice: as it is, and with real sea sound without marked whales laid under (Gray's Reef, Channel Islands) so that the middle click stands 20 dB over the middle level.
