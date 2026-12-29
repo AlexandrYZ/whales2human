@@ -159,6 +159,8 @@ missing quantity is an acoustic start. The movement data give a
 necessary delay for either role while leaving horizontal separation
 unknown. No behavioral forecast is scored.
 
+In a [coverage check on A](https://github.com/DenisSergeevitch/whales2human/pull/4932#issuecomment-8183859260), @abarsegov found that the [combined #91 and #465 request](https://github.com/DenisSergeevitch/whales2human/pull/26#issuecomment-7904809740) would miss all 32 candidate windows if supplied at the listed boundaries on the same annotation clock. We reproduced the [result](https://github.com/abarsegov/whales2human/blob/d17cd35f6fc2ccdbf4814820425e4838e743719a/experiments/window-overlap/README.md). Even allowing different shifts of up to 0.2 s per excerpt leaves no overlap. The nearest of the 30 ends 1.7666 s before required window 18. The actual holdings and coverage on B remain unknown.
+
 ## Replay
 
 Use Python 3.11+ with the standard library. Obtain local copies under
