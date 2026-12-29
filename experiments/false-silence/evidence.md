@@ -80,11 +80,23 @@ From 25 March to 3 April 2014 there are 232, first from Hawaii 16 after its good
 
 **The sound of the empty weeks.** Do short high sounds go on there? **Our control failed, so nothing follows from this count** ([sound.txt](sound.txt), [after.txt](after.txt)).
 
+## Check it without a download
+
+The times of all labels are here: [label-times.csv.gz](label-times.csv.gz) has the start of each of the 284,661 labels in the 328 files, by deployment and class, to the second and in universal time. Class 11 is among them, with 75,973. `python3 proof.py` needs nothing else than this folder and says in a few seconds ([proof.txt](proof.txt)):
+
+- **The eight runs:** for each one the number of labels of any class in it, which is 0, the last label before it and the next one after it. In six runs none comes after
+- **The moved counts:** for each of the 24 columns how many hours with a count have no label, as released and moved back. After moving back it is 0 everywhere, and in the seven moved columns every hour of the table with a label has its count. Two columns that we did not move lack one and eight hours
+
+This tells heard from not heard, not how often: where a recorder rested, the table raises the counts. And 4,831 of the labels lie at hours that the table does not have.
+
+[label-files.csv](label-files.csv) has the size and the SHA-256 of the 328 original files. Every one was fetched whole on 29 December 2026 and also had the MD5 that Zenodo gives. `python3 labels.py sums ORIGINALS` compares a folder with the list, `python3 labels.py times LABELS` makes the times again.
+
 ## Run it
 
 The table is on [Zenodo](https://zenodo.org/records/7450093) ([SHA-256](../sun-clock/inputs.sha256)), the labels [there too](https://zenodo.org/records/6462487). Python 3.12, NumPy, pandas, h5py, SciPy, and ffmpeg for the sound. Each program prints, the files named above hold what it printed.
 
 ```sh
+python3 proof.py                         # nothing to fetch
 python3 labels.py get LABELS             # makes the folder LABELS with the times of the 328 files, some 200 MB of traffic
 python3 columns.py check LABELS TABLES
 python3 columns.py mended LABELS TABLES  # writes hawaii-hours.csv.gz

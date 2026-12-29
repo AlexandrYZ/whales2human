@@ -3,10 +3,13 @@
   python3 labels.py get FOLDER                    fetches the start of every bin with a label, 328 files, from the open copy at https://zenodo.org/records/6462487 (Dryad 10.5061/dryad.8pk0p2npb, CC0)
   python3 labels.py score FOLDER TABLES           the rule of the addendum in plan.md
   python3 labels.py runs FOLDER TABLES           the longest runs of hours without any label, for each deployment
+  python3 labels.py times FOLDER                 writes label-times.csv.gz, the start of every label, for proof.py
+  python3 labels.py sums ORIGINALS               compares whole files from the archive with label-files.csv (SHA-256)
 
 The files hold 2.6 GB. Read are only their times (tInt, days since year 0, universal time), some 200 MB of traffic. Class 11 is noise of ships and echo sounders, and sperm whales."""
 
 import concurrent.futures as cf
+import hashlib
 import io
 import json
 import pathlib
@@ -15,7 +18,7 @@ import sys
 import h5py
 import numpy as np
 import pandas as pd
-from hawaii import DAY, DEPLOYMENTS, rows, stretches, table
+from hawaii import DAY, DEPLOYMENTS, HERE, rows, stretches, table
 from sound import get as web
 
 RECORD = "https://zenodo.org/api/records/6462487"
@@ -135,5 +138,17 @@ def runs(folder, tables):
     print(*(line for _, line in sorted(out, key=lambda q: -q[0])), sep="\n")
 
 
+def times(folder):
+    t = pd.concat([pd.DataFrame({"deployment": name, "class": c, "start": starts(p).sort_values()}) for (name, c), p in sorted(files(folder).items())])
+    t.to_csv(HERE / "label-times.csv.gz", index=False, date_format="%Y-%m-%d %H:%M:%S", compression={"method": "gzip", "mtime": 0})
+    print(len(t), "labels")
+
+
+def sums(folder):
+    for r in pd.read_csv(HERE / "label-files.csv").itertuples():
+        with open(pathlib.Path(folder) / r.file, "rb") as f:
+            print(r.file, "as pinned" if hashlib.file_digest(f, "sha256").hexdigest() == r.sha256 else "DIFFERENT")
+
+
 if __name__ == "__main__":
-    {"get": get, "score": score, "runs": runs}[sys.argv[1]](*sys.argv[2:])
+    {"get": get, "score": score, "runs": runs, "times": times, "sums": sums}[sys.argv[1]](*sys.argv[2:])
