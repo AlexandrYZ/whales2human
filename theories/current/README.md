@@ -22,7 +22,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | When can we trust the first click of a coda? | [Finding the start of a coda](start-detection-guide.md) · [#2883](https://github.com/DenisSergeevitch/whales2human/pull/2883) |
 | Does an interrupted speaker return when addressed? | [Addressing, interruption and return](addressed-incumbent-resumption.md) - [#3994](https://github.com/DenisSergeevitch/whales2human/pull/3994) |
 | Does a whale pause after another whale finishes a coda? | [The pause after a call](pause-summary.md) |
-| Do whales start codas together? | [Joint starts](joining-summary.md) |
+| Do whales start codas together? | [Joint starts](joining-summary.md) · [Close starts on the Dominica codas table](synchronous-whale-responses.md) — a reproduction of T-1408 whose 2-second excess depends on how shared calls are counted: 0.2% of shuffles reach it pooled after within-recording exclusions, 1.7–2.1% under shared-once, 11.8% under one view per day; the S19A `Name` column shows the within-day tags are different whales |
 | Can the pace of clicks tell when a coda will end (W01)? | [The ending forecast](ending-guide.md) |
 | Does the next marked return avoid the latest outside form? | [Recent form audit](recent-form-veto.md) |
 | Does the other call help predict the next click count or type? | [Coda choice](coda-choice-summary.md) |
@@ -37,6 +37,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4486 · Is the depth another whale tells about this moment?](depth-companion-hour.md) A companion takes away 19.5%, a whale of the hour 12.5%, on the same forecasts. The difference is not shown. It needs more days from another array.
+
 [T-4179 · Tempo elasticity of opening vs. closing gaps in Dominica 1+1+3 codas (S01)](s01-113-opening-vs-closing-elasticity.md) · @kviz781 · [#4179](https://github.com/DenisSergeevitch/whales2human/pull/4179). Exploratory fixed-type pattern on reused `S01` (`P1 = 0.3328`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test opening-vs-closing elasticity within single known callers (`IDN`) on independent Caribbean encounters.
 
 [T-4161 · Permutation-referenced lag-1 opening interval (ICI1) persistence across four ocean catalogues](cross-ocean-seq-ici1-lag1-perm.md) · @kviz781 · [#4161](https://github.com/DenisSergeevitch/whales2human/pull/4161). Exploratory cross-ocean lag-1 persistence (`S02` `0.3416`, `S782M` `0.5250`, `S01` `0.5768`, `S03` `0.2181`, all `p < 0.01`). Next: Test lag-1 opening-interval persistence within fixed coda types and across distinct callers on new deployments.
@@ -44,6 +46,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4141 · Within-whale post-buzz pause duration vs. next RC opening interval in S299R](s299r-buzz-pause-vs-next-rc-ici-first.md) · @kviz781 · [#4141](https://github.com/DenisSergeevitch/whales2human/pull/4141). Exploratory descriptive pattern on reused `S299R` (`P1 = 0.3262`, `p = 0.0038`, `G1`–`G4` all `tag-level p < 0.01 (date-grouped p = 0.0156)`). Next: Test post-buzz recovery pause vs. resumption pace on independent DTAG deployments with prey-capture acceleration markers.
 
 [T-3751 · Surface codas and deep search](surface-to-search.md) All 29 projections fell on one dive without receiver annotations. Check arrival and earlier search on new pairs.
+
+[T-4430 · After a coda on its tag, does a male off Norway go down?](norway-coda-dives.md) · @sergekzhr · [#4430](https://github.com/DenisSergeevitch/whales2human/pull/4430). Far more than in the hours around the coda (+.435), but from the same point of a dive without a recorded coda most of it comes too: +.081 is left (−.098 to +.264, 29 codas on 15 days). No difference shown, a weak tie stays open. The data do not say who made the codas. Next, tags whose lists name the caller.
 
 [T-4429 · Is a whale's own earlier pace its own?](own-other-adeon.md) On the ADEON tables another whale's pace adds +0.17 beside the own in a retrospective fit, but a candidate other whale on the same bearing goes with it about as much as the "own" one. Know the whales by something surer than spacing and direction.
 
@@ -1848,6 +1852,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-3775 · The same calls and dives can hide opposite responses](dive-sign.md) | Identical probabilities for 23,700 possible records in four synthetic models. Look for variation in transmission independent of departure among comparable emitted calls. |
 | [T-4043 · Is the steadier last gap of `1+1+3` codas there inside single whales?](one-whale-gaps.md) · @lebedevilya · [#4043](https://github.com/DenisSergeevitch/whales2human/pull/4043) | `UNDECIDED`, exploratory follow-up of [T-2953](cross-ocean-coda-opening-vs-closing-var.md) on the same Dominica codas. Whales mixed -0.3048, one named whale per cell -0.1713 (-0.3748 to +0.0817, 38 cells, 26 dates, 15 whales). Mixed minus single in the same cells -0.1945 (-0.4975 to +0.0198). A planned side check with a fixed gap cut in place of the label gives -0.2233 (-0.3167 to -0.1246), but only because it lets in the fast `5R1` rhythm. Without `5R1` it gives -0.1322 (-0.3171 to +0.1076), undecided too. Next: named whales on other dates, fast and slow `1+1+3` apart. |
 | [T-3799 · Same readings, opposite turns](magnetic-twist.md) | With a 0.010 g change in inferred force, 87/456 rankings can reverse. The quarter target failed. Check the bounds with a gyroscope. |
+| [T-4438 · Can one mid-water hydrophone recover three virtual ears (`direct + surface + bottom`)?](midwater-three-ears.md) · @kirill-developer · [#4438](https://github.com/DenisSergeevitch/whales2human/pull/4438) | Wave 1 (`b2dd7f7ba5`, `120` files) `FAIL/UNDERPOWERED` (`6/84`, `4/26` dates, `3/24` `<24 h` clusters `p=0.125`, `0/50` active Jan-May 2017). Wave 2 (`a68a22891a`, `420` filename-disjoint active-season files, `>=6.01 h` gap, `60` shared UTC dates with W1, `499` active wins): primary `FAIL` (`15/499` vs `0/499` nulls, `p=3.05e-5`; `10/151` files `p=9.77e-4`; `9/93` UTC dates `p=1.95e-3`; excl. W1 dates `11/324` on `7/57` dates `p=7.81e-3`, eligible-donor swap `1e=1/rz=0`; Zone B/C `3/0`, `p=0.217`), secondary `PARTIAL` (`24/499`, `18/151` files, `15/93` dates; excl. W1 dates eligible-donor swap `1e=4/rz=0`, Zone B/C `7/2`, `p=0.233`). `23/23` decisive hit files SHA-256 pinned. Next: target close-range (`r<2 km`) `Aug-Dec` FRAM files or higher-fs mid-water arrays. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
 
@@ -1857,5 +1862,8 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 
 [T-4409 · Forecasts with tied Pacific stamps](pacific-repeats.md) More same-type neighbors than session chance can coexist with a failed recency forecast. Exact bounds cover all nondecreasing weights on four completed stamps.
 
-
 [T-4487 · How far to move a vertical forecast](buzz-direction-bound.md) · A small adjustment helped on two reused pairs. Cue specificity remains open.
+
+[T-4549 · How many same-source lags settle excess switching?](lag-budget.md) For four roles with known shares and the recovered spectrum, true distances one and two suffice for the expected contrast at every block length.
+[T-4554 · Hidden and omitted marks](shared-denominator.md) Timing raises the minimum loss of pair agreements needed to make six recovery differences small from three to nine on a single date.
+
