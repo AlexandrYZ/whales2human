@@ -119,3 +119,14 @@ One voice only, moved as a click table (every click of its window, echoes includ
 - Seen: later codas under 10 s by encounter (80: 20, 11, 10, 9, 5, 4, ...); pairs at 10 to 20, 20 to 40, 40 to 60, 60 to 120 s (95, 167, 149, 225); plant recovery by lag. Thresholds were tuned on listed codas.
 - Not seen: any real lag under 10 s, J, W, J+W.
 - Assumed: listed codas are single voices; the rate is flat over 0 to 3 s without joining.
+
+## 12. Scored on 29 December 2026, 02:39 UTC, and what we found wrong afterwards
+
+Once, after this plan was public in `179faa92c` and the gates in `a56dba86bd`. Reading: **undetermined** ([output](score.txt), [result](../../theories/current/near-starts.md)). Nothing above was changed. An independent check by Claude Fable 5.2 with a program of its own got the same counts, and found:
+
+- **Gate 4 was not met.** `plants.py` did not hold its plants to the 4 degrees of section 2. With them r is .42 (.29 to .53) in 12 encounters, not .68 in 20. The gate asks for 15.
+- **Section 2 does not say which recordings make the chain of an encounter.** We used those with a pair (17). With all recordings there are 13, the largest holds 31 of 81, and gate 1 says stop.
+- **Section 2 does not say how the peak "at the other's spacing" is read:** the highest value within 0.07 ms.
+- Some rows are rapid trains with gaps under 0.1 s and may be no codas.
+
+[After the check](again.txt).

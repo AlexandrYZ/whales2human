@@ -1,46 +1,56 @@
-# NEW · Do whales side by side at Blake Escarpment start codas together? Undetermined, 20 cases are too few
+# NEW · Do whales side by side at Blake Escarpment start codas together? Undetermined: 20 cases, and the finder misses most overlaps
 
-@solucas1 with Claude Code (designed and checked by Claude Fable 5.2, carried out by Claude Opus 5.6) · 29 December 2026 · planned test, scored once · [Plan](../../experiments/near-starts/plan.md) · [Output](../../experiments/near-starts/score.txt) · [Replay](../../experiments/near-starts/README.md) · Parents: [T-737](wearer-join.md), [T-1437](near-join.md)
+@solucas1 with Claude Code (designed and checked by Claude Fable 5.2, carried out by Claude Opus 5.6) · 29 December 2026 · planned test, scored once, corrected after an independent check · [Plan](../../experiments/near-starts/plan.md) · [Score](../../experiments/near-starts/score.txt) · [After the check](../../experiments/near-starts/again.txt) · [Replay](../../experiments/near-starts/README.md) · Parents: [T-737](wearer-join.md), [T-1437](near-join.md)
 
-**Undetermined.** After a coda begins, a second whale beside the first starts one in the next second 1.97 times as often as in each of the two seconds after that (95% 0.75 to 4.05, *p* .11). Both "no more often" and "as often as on the tags off Dominica" (3.58) stay possible.
+**Undetermined.** In 13,075 recordings we found 81 codas that began within 10 s after one of another whale beside the caller. Eight began in the first second, twelve in the two seconds after that. That is 1.33 times as many for each second, before we allow for what the finder misses. How much it misses when codas overlap decides the answer, and that we first measured on the wrong kind of pair.
 
-**What is new is the finder.** Off Hawaii, [T-1437](near-join.md) had to count whales side by side as one caller. Here two whales less than 4 degrees apart are told apart by the spacing of the pulses inside their clicks. That spacing grows with the head of the whale.
+**What is new is the finder.** Off Hawaii, [T-1437](near-join.md) had to count whales side by side as one caller. Here two whales less than 4 degrees apart are told apart by the spacing of the pulses inside their clicks, which grows with the head of the whale.
+
+"Coda" on this page means a row of 5 to 20 clicks that the finder links. Nobody has looked at each one.
 
 ## Result
 
-| | First second | Seconds 1 to 3 |
-| --- | ---: | ---: |
-| Cells with a partner (81 later codas within 10 s, 17 encounters) | 8 | 12 |
-| Planted pairs told apart | 20.6% | 30.5% |
+| | Told apart, planted pairs: first second | Seconds 1 to 3 | Ratio with that corrected | *p* |
+| --- | ---: | ---: | ---: | ---: |
+| **As planned**, planted codas from any two directions | 20.6% | 30.5% | 1.97 (0.75 to 4.05) | .109 |
+| **After the score**, planted codas less than 4 degrees apart, like the real pairs | 10.6% | 25.4% | 3.19 (1.35 to 6.75) | .016 |
+| No correction | | | 1.33 | .339 |
 
-- **Ratio:** 8 in one second against 12 in two is 1.33. The finder loses more pairs when two codas overlap (.68, .55 to .77), and with that corrected it is 1.97.
-- **Without the correction** *p* is .34, so nothing here holds by itself.
-- **No encounter carries it:** 1.72 to 2.36 with each left out.
-- **Pairs for each second:** 9 in the first, 7.5 in seconds 1 to 3, 12 in seconds 3 to 10. Starts do not pile up at zero as on the tags.
+- **By the plan the reading is "undetermined".**
+- **The second row is the better measure, and it is no proof.** By the plan's words it would read "points to joining, rests on the correction, no claim". We made it after the score.
+- **We should not have scored at all.** The plan wanted plants "under these exact rules" from 15 encounters. Our plants forgot the 4 degrees. With them only 12 encounters are left, and the gate says stop.
+- **A second gate hangs on a word.** We joined only recordings that hold a pair into encounters, and got 17. If all recordings make the chain there are 13, and that gate says stop as well.
+
+**Many of the later cases may be no codas.** If both rows must have a usual gap of 0.1 s or more, 8 cases stay in the first second and 4 of 12 in the next two. That is 4 times as many for each second (*p* .019 without any correction). We chose this after seeing the cases, so it is a lead and nothing more.
+
+**On the tags off Dominica** the number is 3.58 (1.88 to 6.83) for 0.15 to 1 s against 1 to 3 s. In these bins we get 1.99 (0.80 to 4.14) with the planned correction.
 
 ## Can the finder be trusted?
 
 | Check | Result |
 | --- | --- |
-| 471 single codas of older lists | 382 found, 261 clean, **no second whale made up** (upper limit about 1.2%) |
+| 471 single codas of older lists | 382 found, 261 clean, no second whale made up |
 | The same put among other clicks, 2,352 times | no pair of two whales |
 | Pulses shuffled among the clicks of 20 s, three times | 1, 0 and 1 later codas, where the real sound gives 81 |
 | Two halves of one coda | called two whales in 3 of 106 |
-| 7,500 planted pairs of real codas in 20 encounters | 21 to 31% told apart |
+| 5,000 planted pairs less than 4 degrees apart | 20% told apart |
 
-**So a pair it reports is mostly real, but it misses about seven in ten.** It needs clear pulses in both codas, and spacings more than 0.2 ms apart.
+**The first line does not clear the eight cases.** With 0 of 261 up to 1.1% can still be false, and of 1,083 clean rows that would be 12. The independent check looked at the 9 pairs of the first second one by one: none looked like an echo or a split coda.
 
 ## What this cannot say
 
-- **Not that they do not join.** An effect of 2.54 would have been called found or pointed to in about half of made-up worlds, one of 1.6 in one of ten ([worlds](../../experiments/near-starts/worlds.txt)).
-- **Not that one whale answers another.** Even a clear excess could come from a moment that both share.
-- **Whales of nearly equal spacing** are left out. Mothers and calves are easier to tell apart than two females.
-- **The thresholds were chosen on codas of the same place.** Only the score was untouched.
+- **Neither that they join nor that they do not.**
+- **Not that one whale answers another.** A moment that both share would look the same.
+- **Whales of nearly equal spacing** are left out (0.2 ms or less apart). 124 of the clean rows have their spacing at the lower end of our search, 2.2 ms, and may be read wrongly.
+- **The thresholds were chosen on codas of the same place.**
 - **One whale called two** would fall into the later seconds and make the ratio smaller. That is not corrected.
 
 ## What to do next
 
-**More sound from these two recorders will not help.** All 13,075 recordings within three hours of sperm whales are searched. The 174 with a coda on older lists hold 74 of the 81 cases, all others 7. The finder needs another four-channel place with calling whales, or a rule that links overlapping clicks better: it tells apart a quarter of the planted pairs.
+**More sound from these two recorders will hardly help.** All their recordings within three hours of sperm whales are searched. The 174 with a coda on older lists hold 74 of the 81 cases, all others 7.
+
+1. A finder that links overlapping clicks better. It would raise the count on the same sound, but these cases are now seen.
+2. Another place with four hydrophones and calling whales. Then freeze the rule with a usual gap of 0.1 s or more, plants less than 4 degrees apart, and encounters made of all recordings.
 
 ## Credit
 

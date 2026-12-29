@@ -1,6 +1,6 @@
 """Real codas of one encounter put, click by click, into the sound after another whale's coda. How often are the two told apart, by the seconds between them?
 
-    python3 plants.py plant CLICKS SOUND PLANTS.csv.gz JOBS NUMBER   SOUND: a folder for the recordings with listed codas
+    python3 plants.py plant CLICKS SOUND PLANTS.csv.gz JOBS NUMBER [NEAR]   SOUND: a folder for the recordings with listed codas
     python3 plants.py single CLICKS SINGLE.txt JOBS                  listed codas alone, one voice each: does the finder make a second one?
     python3 plants.py read PLANTS.csv.gz
     python3 plants.py after CLICKS CASES.csv                         after the score: one coda cut into halves, and which recordings the cases come from"""
@@ -70,6 +70,11 @@ def listed(clicks):
     return out
 
 
+def angle(a, b):
+    a, b = (c["alone"]["u"].mean(0) for c in (a, b))
+    return np.degrees(np.arccos(np.clip(a @ b / np.linalg.norm(a) / np.linalg.norm(b), -1, 1)))
+
+
 def found(some, t):
     k = [n for n, r in enumerate(some) if np.mean(np.abs(t[:, None] - r["t"][None]).min(1) < 0.004) >= 0.5]
     return max(k, key=lambda n: len(some[n]["t"])) if k else None
@@ -106,7 +111,8 @@ def plant_one(job):
     return out
 
 
-def plant(clicks, folder, out, jobs, number):
+def plant(clicks, folder, out, jobs, number, near=None):
+    """near: only codas whose directions lie less than so many degrees apart, as the pair rule asks. Added after the score, the plan's plants forgot it"""
     import inputs
     import lander
 
@@ -115,7 +121,7 @@ def plant(clicks, folder, out, jobs, number):
     choice = collections.defaultdict(list)
     for a in codas:
         for b in codas:
-            if a is not b and of[a["key"][1]] == of[b["key"][1]] and voices.two(a, b):
+            if a is not b and of[a["key"][1]] == of[b["key"][1]] and voices.two(a, b) and (near is None or angle(a, b) < float(near)):
                 choice[of[a["key"][1]]].append((a, b))
     need = {c["key"] for v in choice.values() for p in v for c in p}
     pathlib.Path(folder).mkdir(parents=True, exist_ok=True)
@@ -249,4 +255,4 @@ def after(clicks, cases):
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
     steps = {"plant": (plant, 5), "single": (single, 3), "read": (read, 1), "after": (after, 2)}
-    steps[step][0](*rest) if step in steps and len(rest) == steps[step][1] else sys.exit(__doc__)
+    steps[step][0](*rest) if step in steps and len(rest) - steps[step][1] in ((0, 1) if step == "plant" else (0,)) else sys.exit(__doc__)

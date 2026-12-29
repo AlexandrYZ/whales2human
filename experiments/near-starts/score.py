@@ -3,7 +3,8 @@
     python3 score.py find CLICKS FOUND.pkl JOBS         all rows and pairs, nothing about the seconds is printed
     python3 score.py blind CLICKS FOUND.pkl JOBS        gates 1, 2 and 5: numbers of cases within 10 s, and "pass" or "stop"
     python3 score.py score FOUND.pkl PLANTS.csv.gz CASES.csv   once
-    python3 score.py worlds PLANTS.csv.gz               made-up cases with a known answer: does the program find it?"""
+    python3 score.py worlds PLANTS.csv.gz               made-up cases with a known answer: does the program find it?
+    python3 score.py again FOUND.pkl PLANTS-NEAR.csv.gz   after the score: what an independent check asked for"""
 
 import collections
 import csv
@@ -152,7 +153,31 @@ def worlds(planted):
         print(f"true ratio {true}:", ", ".join(f"{100 * n / 400:.0f}% {k}" for k, n in words.most_common()), flush=True)
 
 
+def again(found, near):
+    """After the score. The plan's plants were not held to the 4 degrees that every pair must keep. These are"""
+    got, x = pickle.loads(pathlib.Path(found).read_bytes()), plants.load(near)
+    rng, some = np.random.default_rng(SEED), cases(got)
+
+    def line(name, these):
+        a, b = cells(these)
+        print(name, f"{a.sum():.0f} and {b.sum():.0f} cells, as counted {2 * a.sum() / b.sum():.2f}, corrected", show(result(a, b, x, rng)).replace("p 0.000", "p below 0.001"))
+
+    lo, hi = np.percentile(plants.draws(x, DRAWS, rng), [2.5, 97.5])
+    print(f"recovery of planted pairs less than 4 degrees apart: {plants.recovery(x):.2f} ({lo:.2f} to {hi:.2f}), {len(np.unique(x[:, 0]))} encounters")
+    print(f"of all these plants told apart: {x[:, 4].mean():.0%}")
+    line("all pairs:", some)
+    pace = lambda r: np.median(np.diff(r["t"]))
+    calm = cases(got, use=lambda a, b: min(pace(a), pace(b)) >= 0.1)
+    line("both rows with a usual gap of 0.1 s or more:", calm)
+    of = plants.encounters([k[1] for k, *_ in got])
+    n = sorted(collections.Counter(of[c[2]] for c in {c[1:4]: (0, *c[1:4]) for c in some}.values()).values(), reverse=True)
+    print(f"encounters if every recording read makes the chain, not only those with a pair: {len(n)}, {n}")
+    edge = sum(r["clean"] and r["spacing"] < 2.25 for _, s, _ in got for r in s)
+    print(f"clean rows with a spacing at the lower end of the search, under 2.25 ms: {edge}")
+    print(f"false second voices, 0 of 261: upper limit {100 * (1 - 0.05 ** (1 / 261)):.1f}% (one-sided 95%), of {sum(r['clean'] for _, s, _ in got for r in s)} clean rows {sum(r['clean'] for _, s, _ in got for r in s) * (1 - 0.05 ** (1 / 261)):.0f}")
+
+
 if __name__ == "__main__":
     step, *rest = sys.argv[1:] or [""]
-    steps = {"find": (find, 3), "blind": (blind, 3), "score": (score, 3), "worlds": (worlds, 1)}
+    steps = {"find": (find, 3), "blind": (blind, 3), "score": (score, 3), "worlds": (worlds, 1), "again": (again, 2)}
     steps[step][0](*rest) if step in steps and len(rest) == steps[step][1] else sys.exit(__doc__)
