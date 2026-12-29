@@ -12,6 +12,7 @@ import collections
 import csv
 import datetime as dt
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -74,6 +75,34 @@ def load_s19a_second_lines(coda_pairs_path: pathlib.Path = CODA_PAIRS_CSV) -> se
     return second
 
 
+def load_s19a_dual_focal_lines(
+    csv_path: pathlib.Path,
+    coda_pairs_path: pathlib.Path = CODA_PAIRS_CSV,
+) -> tuple[set[int], int]:
+    """Return (all 1-indexed lines in S19A pairs where BOTH rows have Focal == 1, pair count)."""
+    focal_lines: set[int] = set()
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
+        for line_no, row in enumerate(csv.DictReader(f), start=2):
+            try:
+                if float(row["Focal"]) == 1.0:
+                    focal_lines.add(line_no)
+            except (ValueError, TypeError):
+                continue
+    dual_lines: set[int] = set()
+    n_pairs = 0
+    with coda_pairs_path.open("r", encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            if row["table"] != "S19A":
+                continue
+            la = int(row["line"])
+            lb = int(row["other_line"])
+            if la in focal_lines and lb in focal_lines:
+                n_pairs += 1
+                dual_lines.add(la)
+                dual_lines.add(lb)
+    return dual_lines, n_pairs
+
+
 def parse_ici_tuple(row: dict[str, str], nclicks: int, max_cols: int) -> tuple[float, ...]:
     vals: list[float] = []
     limit = min(nclicks - 1, max_cols)
@@ -90,9 +119,14 @@ def parse_ici_tuple(row: dict[str, str], nclicks: int, max_cols: int) -> tuple[f
 def load_s19a_sequences(
     csv_path: pathlib.Path,
     gap_threshold_s: float = 10.0,
+    drop_dual_focal: bool = False,
 ) -> tuple[list[tuple[str, list[int]]], dict[str, int]]:
     """Load S19A focal codas, deduplicate cross-tag & single-tag, segment bouts."""
     second_lines = load_s19a_second_lines()
+    dual_focal_lines: set[int] = set()
+    n_dual_pairs = 0
+    if drop_dual_focal:
+        dual_focal_lines, n_dual_pairs = load_s19a_dual_focal_lines(csv_path)
     stats = {
         "raw_rows": 0,
         "dropped_non_focal": 0,
@@ -101,6 +135,9 @@ def load_s19a_sequences(
         "dropped_single_tag_dup": 0,
         "kept_rows": 0,
     }
+    if drop_dual_focal:
+        stats["dropped_dual_focal_first_copy"] = 0
+        stats["n_dual_focal_pairs"] = n_dual_pairs
     by_tag: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
     with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
@@ -116,6 +153,9 @@ def load_s19a_sequences(
                 continue
             if line_no in second_lines:
                 stats["dropped_cross_tag_dup"] += 1
+                continue
+            if drop_dual_focal and line_no in dual_focal_lines:
+                stats["dropped_dual_focal_first_copy"] += 1
                 continue
             try:
                 nclicks = int(float(row["nClicks"]))
@@ -519,6 +559,107 @@ def simulate_bout_null_sums(
     return sums, use_mcmc, (tot_c1 / n_perms, tot_c2 / n_perms, tot_c3p / n_perms)
 
 
+def simulate_bout_null_sums_robust(
+    chain: list[int],
+    n_perms: int,
+    rng: random.Random,
+    max_tries: int = 500,
+    burn_mult: int = 40,
+    thin_mult: int = 8,
+    n_restarts: int = 4,
+) -> tuple[list[int], bool, tuple[float, float, float]]:
+    """Post-hoc robust null sampler: up to 500 rejection tries per draw (never switching the
+    remaining bout on one failure) when an initial 50-try probe succeeds; otherwise 4 independent
+    restarts with 40*L burn-in and 8*L thinning per draw."""
+    L = len(chain)
+    if L == 2:
+        s = abs(chain[1] - chain[0])
+        c1, c2, c3p = step_size_counts(chain)
+        return [s] * n_perms, False, (float(c1), float(c2), float(c3p))
+
+    work = list(chain)
+    probe_ok = False
+    for _ in range(REJECTION_TRIES):
+        rng.shuffle(work)
+        if has_no_adjacent_equal(work):
+            probe_ok = True
+            break
+
+    sums: list[int] = [0] * n_perms
+    tot_c1 = tot_c2 = tot_c3p = 0
+    used_mcmc = False
+
+    if probe_ok:
+        sums[0] = sum_abs_steps(work)
+        c1, c2, c3p = step_size_counts(work)
+        tot_c1 += c1
+        tot_c2 += c2
+        tot_c3p += c3p
+        for m in range(1, n_perms):
+            found = False
+            for _ in range(max_tries):
+                rng.shuffle(work)
+                if has_no_adjacent_equal(work):
+                    found = True
+                    break
+            if not found:
+                # Per-draw fallback with independent burn-in; never permanently switches remaining draws.
+                used_mcmc = True
+                state = list(chain)
+                for _ in range(burn_mult * L):
+                    mcmc_step_valid_jump_chain(state, rng)
+                work[:] = state
+            sums[m] = sum_abs_steps(work)
+            c1, c2, c3p = step_size_counts(work)
+            tot_c1 += c1
+            tot_c2 += c2
+            tot_c3p += c3p
+    else:
+        used_mcmc = True
+        per_restart = n_perms // n_restarts
+        rem = n_perms % n_restarts
+        idx = 0
+        burn_steps = burn_mult * L
+        thin_steps = thin_mult * L
+        for r in range(n_restarts):
+            draws = per_restart + (1 if r < rem else 0)
+            state = list(chain)
+            for _ in range(burn_steps):
+                mcmc_step_valid_jump_chain(state, rng)
+            for _ in range(draws):
+                for _ in range(thin_steps):
+                    mcmc_step_valid_jump_chain(state, rng)
+                sums[idx] = sum_abs_steps(state)
+                c1, c2, c3p = step_size_counts(state)
+                tot_c1 += c1
+                tot_c2 += c2
+                tot_c3p += c3p
+                idx += 1
+
+    return sums, used_mcmc, (tot_c1 / n_perms, tot_c2 / n_perms, tot_c3p / n_perms)
+
+
+def exact_bout_null_mean(chain: list[int]) -> float:
+    """Exact mean sum(|step|) over all valid permutations of a short bout (L <= 9)."""
+    L = len(chain)
+    if L == 2:
+        return float(abs(chain[1] - chain[0]))
+    if L > 9:
+        raise ValueError(f"Exact enumeration only supported for L <= 9, got {L}")
+    tot_valid = 0
+    tot_sum = 0
+    for perm in itertools.permutations(chain):
+        valid = True
+        for i in range(L - 1):
+            if perm[i] == perm[i + 1]:
+                valid = False
+                break
+        if valid:
+            tot_valid += 1
+            tot_sum += sum(abs(perm[i + 1] - perm[i]) for i in range(L - 1))
+    return tot_sum / tot_valid
+
+
 def percentile(sorted_vals: list[float], p: float) -> float:
     if not sorted_vals:
         return float("nan")
@@ -578,6 +719,7 @@ def analyze_corpus(
     seed: int = SEED,
     n_perms: int = N_PERMS,
     n_boot: int = N_BOOT,
+    null_sampler: str = "original_approx",
 ) -> dict[str, Any]:
     rng = random.Random(seed)
 
@@ -616,7 +758,14 @@ def analyze_corpus(
     null_c1 = null_c2 = null_c3p = 0.0
 
     for b in bouts:
-        b_sums, used_mcmc, (mc1, mc2, mc3p) = simulate_bout_null_sums(b["chain"], n_perms, rng)
+        if null_sampler == "robust_restarts":
+            b_sums, used_mcmc, (mc1, mc2, mc3p) = simulate_bout_null_sums_robust(
+                b["chain"], n_perms, rng
+            )
+        else:
+            b_sums, used_mcmc, (mc1, mc2, mc3p) = simulate_bout_null_sums(
+                b["chain"], n_perms, rng
+            )
         if used_mcmc:
             n_mcmc_bouts += 1
         b["null_s_mean"] = sum(b_sums) / n_perms
@@ -816,6 +965,78 @@ def run_self_test() -> None:
     print("SELF_TEST_PASS")
 
 
+def analyze_exact_null(
+    name: str,
+    sequences: list[tuple[str, list[int]]],
+    load_stats: dict[str, int],
+    seed: int = SEED + 230,
+    n_boot: int = 10000,
+) -> dict[str, Any]:
+    """Post-hoc exact valid-permutation expectation for short bouts (max L <= 9) + date bootstrap."""
+    rng = random.Random(seed)
+    bouts: list[dict[str, Any]] = []
+    for date_key, raw_seq in sequences:
+        chain = run_collapse(raw_seq)
+        if len(chain) < 2:
+            continue
+        jumps = len(chain) - 1
+        obs_s = sum_abs_steps(chain)
+        null_s = exact_bout_null_mean(chain)
+        bouts.append({"date": date_key, "jumps": jumps, "obs_s": obs_s, "null_s": null_s})
+
+    total_jumps = sum(b["jumps"] for b in bouts)
+    obs_mean = sum(b["obs_s"] for b in bouts) / total_jumps
+    null_mean = sum(b["null_s"] for b in bouts) / total_jumps
+    delta_step = obs_mean - null_mean
+
+    date_agg: dict[str, dict[str, float]] = {}
+    for b in bouts:
+        d = b["date"]
+        if d not in date_agg:
+            date_agg[d] = {"jumps": 0.0, "obs_s": 0.0, "null_s": 0.0}
+        date_agg[d]["jumps"] += b["jumps"]
+        date_agg[d]["obs_s"] += b["obs_s"]
+        date_agg[d]["null_s"] += b["null_s"]
+
+    dates = sorted(date_agg.keys())
+    n_dates = len(dates)
+    agg_list = [date_agg[d] for d in dates]
+    boot_delta: list[float] = []
+    for _ in range(n_boot):
+        sj = so = sn = 0.0
+        for _ in range(n_dates):
+            it = agg_list[rng.randrange(n_dates)]
+            sj += it["jumps"]
+            so += it["obs_s"]
+            sn += it["null_s"]
+        boot_delta.append((so - sn) / sj)
+    boot_delta.sort()
+    delta_ci95 = [percentile(boot_delta, 0.025), percentile(boot_delta, 0.975)]
+
+    tot_obs = sum(date_agg[d]["obs_s"] for d in dates)
+    tot_null = sum(date_agg[d]["null_s"] for d in dates)
+    lodo_deltas = [
+        ((tot_obs - date_agg[d]["obs_s"]) - (tot_null - date_agg[d]["null_s"]))
+        / (total_jumps - date_agg[d]["jumps"])
+        for d in dates
+    ]
+    return {
+        "name": name,
+        "method": "exact_valid_permutation_enumeration",
+        "n_boot": n_boot,
+        "load_stats": load_stats,
+        "n_dates": n_dates,
+        "n_eligible_sequences": len(bouts),
+        "n_jumps": total_jumps,
+        "obs_mean_abs_step": obs_mean,
+        "exact_null_mean_abs_step": null_mean,
+        "delta_step": delta_step,
+        "delta_step_ci95": delta_ci95,
+        "delta_step_lodo": [min(lodo_deltas), max(lodo_deltas)],
+        "ci95_excludes_zero": bool(delta_ci95[1] < 0.0),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Score coda click-count jump transitions across oceans.")
     parser.add_argument(
@@ -876,6 +1097,46 @@ def main() -> None:
 
     verdict, destination = evaluate_verdict(s19a_res, s782m_res)
 
+    # Post-hoc sensitivities (added after review; pre-registered primary/secondary/sensitivity above are untouched)
+    s19a_drop_dual_seqs, s19a_drop_dual_stats = load_s19a_sequences(
+        s19a_path, gap_threshold_s=10.0, drop_dual_focal=True
+    )
+    s19a_drop_dual_res = analyze_corpus(
+        "S19A_drop_dual_focal", s19a_drop_dual_seqs, s19a_drop_dual_stats, seed=SEED + 100
+    )
+    s19a_exact_res = analyze_exact_null(
+        "S19A_exact_null", s19a_seqs, s19a_stats, seed=SEED + 230, n_boot=10000
+    )
+    s19a_robust_res = analyze_corpus(
+        "S19A_robust_null",
+        s19a_seqs,
+        s19a_stats,
+        seed=SEED + 200,
+        n_boot=10000,
+        null_sampler="robust_restarts",
+    )
+    s782m_robust_res = analyze_corpus(
+        "S782M_robust_null",
+        s782m_seqs,
+        s782m_stats,
+        seed=SEED + 210,
+        null_sampler="robust_restarts",
+    )
+    s782m_bal_robust_res = analyze_corpus(
+        "S782M_BAL_robust_null",
+        s782m_bal_seqs,
+        s782m_bal_stats,
+        seed=SEED + 211,
+        null_sampler="robust_restarts",
+    )
+    s782m_hel_robust_res = analyze_corpus(
+        "S782M_HEL_robust_null",
+        s782m_hel_seqs,
+        s782m_hel_stats,
+        seed=SEED + 212,
+        null_sampler="robust_restarts",
+    )
+
     payload = {
         "schema_version": 1,
         "seed": SEED,
@@ -885,6 +1146,15 @@ def main() -> None:
         "inputs_sha256": hashes,
         "verdict": verdict,
         "destination": destination,
+        "null_sampler_note": (
+            "Primary/secondary/sensitivity blocks use the original approximate Markov-chain fallback "
+            "(one 50-try rejection failure switches the remaining draws of that bout to a single "
+            "4*L-step MH chain initialized at the observed order). Post-hoc sensitivities below test "
+            "(a) exact permutation enumeration on S19A (max L=9, B=10000), (b) 500 rejection tries "
+            "per draw without permanent bout switching plus 4 independent restarts with 40*L burn-in "
+            "and 8*L thinning on S19A (B=10000) and S782M (pooled/BAL/HEL), and (c) dropping both "
+            "rows of the 51 S19A cross-tag pairs credited to both wearers (Focal == 1 on both rows)."
+        ),
         "primary": {
             "S19A": s19a_res,
             "S782M": s782m_res,
@@ -899,6 +1169,14 @@ def main() -> None:
             "S782M_HEL": s782m_hel_res,
             "S782M_codamax_ge_080": s782m_cm80_res,
         },
+        "posthoc_sensitivities": {
+            "S19A_drop_dual_focal": s19a_drop_dual_res,
+            "S19A_exact_null": s19a_exact_res,
+            "S19A_robust_null": s19a_robust_res,
+            "S782M_robust_null": s782m_robust_res,
+            "S782M_BAL_robust_null": s782m_bal_robust_res,
+            "S782M_HEL_robust_null": s782m_hel_robust_res,
+        },
     }
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -911,12 +1189,22 @@ def main() -> None:
         ("S782M_HEL", s782m_hel_res),
         ("S782M_codamax>=0.80", s782m_cm80_res),
         ("S02 (secondary)", s02_res),
+        ("PH:S19A_drop_dual", s19a_drop_dual_res),
+        ("PH:S19A_robust_null", s19a_robust_res),
+        ("PH:S782M_robust_null", s782m_robust_res),
+        ("PH:BAL_robust_null", s782m_bal_robust_res),
+        ("PH:HEL_robust_null", s782m_hel_robust_res),
     ]:
         print(
             f"  {key:20s}: jumps={block['n_jumps']:5d} dates={block['n_dates']:3d} "
             f"Delta_step={block['delta_step']:+.4f} (CI [{block['delta_step_ci95'][0]:+.4f}, {block['delta_step_ci95'][1]:+.4f}], p={block['p_step_two_sided']:.4g}) "
             f"A_up={block['a_up']:+.4f} (CI [{block['a_up_ci95'][0]:+.4f}, {block['a_up_ci95'][1]:+.4f}], p_rev={block['p_rev']:.4g} [{block['p_rev_method']}])"
         )
+    print(
+        f"  {'PH:S19A_exact_null':20s}: jumps={s19a_exact_res['n_jumps']:5d} dates={s19a_exact_res['n_dates']:3d} "
+        f"Delta_step={s19a_exact_res['delta_step']:+.4f} (exact_null={s19a_exact_res['exact_null_mean_abs_step']:.4f}, "
+        f"CI [{s19a_exact_res['delta_step_ci95'][0]:+.4f}, {s19a_exact_res['delta_step_ci95'][1]:+.4f}])"
+    )
 
 
 if __name__ == "__main__":

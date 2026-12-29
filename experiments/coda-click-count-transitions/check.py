@@ -13,6 +13,7 @@ import collections
 import csv
 import datetime as dt
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -63,6 +64,26 @@ def read_s19a_excluded_lines() -> set[int]:
     return drop
 
 
+def read_s19a_dual_focal_lines(csv_file: pathlib.Path) -> set[int]:
+    foc: set[int] = set()
+    with csv_file.open("r", encoding="utf-8-sig", newline="") as fh:
+        for ln, rec in enumerate(csv.DictReader(fh), start=2):
+            try:
+                if float(rec["Focal"]) == 1.0:
+                    foc.add(ln)
+            except (ValueError, TypeError):
+                continue
+    both: set[int] = set()
+    with PAIRS_FILE.open("r", encoding="utf-8", newline="") as fh:
+        for rec in csv.DictReader(fh):
+            if rec["table"] == "S19A":
+                la, lb = int(rec["line"]), int(rec["other_line"])
+                if la in foc and lb in foc:
+                    both.add(la)
+                    both.add(lb)
+    return both
+
+
 def extract_icis(rec: dict[str, str], n: int, cap: int) -> tuple[float, ...]:
     out = []
     for k in range(1, min(n - 1, cap) + 1):
@@ -77,8 +98,14 @@ def extract_icis(rec: dict[str, str], n: int, cap: int) -> tuple[float, ...]:
     return tuple(out)
 
 
-def build_s19a(csv_file: pathlib.Path, gap_s: float) -> tuple[list[tuple[str, list[int]]], int, int]:
+def build_s19a(
+    csv_file: pathlib.Path,
+    gap_s: float,
+    drop_dual_focal: bool = False,
+) -> tuple[list[tuple[str, list[int]]], int, int]:
     excluded = read_s19a_excluded_lines()
+    if drop_dual_focal:
+        excluded = excluded | read_s19a_dual_focal_lines(csv_file)
     per_tag: dict[str, list[tuple[float, int, int, tuple[float, ...]]]] = collections.defaultdict(list)
     raw = 0
     with csv_file.open("r", encoding="utf-8-sig", newline="") as fh:
@@ -245,22 +272,51 @@ def mh_move(arr: list[int], rng: random.Random) -> None:
     n = len(arr)
     kind = rng.randrange(3)
     if kind == 0:
-        a, b = rng.sample(range(n), 2)
-        arr[a], arr[b] = arr[b], arr[a]
-        if not valid_chain(arr):
-            arr[a], arr[b] = arr[b], arr[a]
+        a = rng.randrange(n)
+        b = rng.randrange(n - 1)
+        if b >= a:
+            b += 1
+        if a > b:
+            a, b = b, a
+        va, vb = arr[a], arr[b]
+        if va == vb:
+            return
+        if b == a + 1:
+            if (a > 0 and arr[a - 1] == vb) or (b + 1 < n and arr[b + 1] == va):
+                return
+        else:
+            if (
+                (a > 0 and arr[a - 1] == vb)
+                or arr[a + 1] == vb
+                or arr[b - 1] == va
+                or (b + 1 < n and arr[b + 1] == va)
+            ):
+                return
+        arr[a], arr[b] = vb, va
     elif kind == 1:
-        a, b = sorted(rng.sample(range(n), 2))
+        a = rng.randrange(n)
+        b = rng.randrange(n - 1)
+        if b >= a:
+            b += 1
+        if a > b:
+            a, b = b, a
         if (a > 0 and arr[a - 1] == arr[b]) or (b + 1 < n and arr[b + 1] == arr[a]):
             return
         arr[a : b + 1] = arr[a : b + 1][::-1]
     else:
-        a, b = rng.sample(range(n), 2)
-        val = arr.pop(a)
+        a = rng.randrange(n)
+        b = rng.randrange(n - 1)
+        if b >= a:
+            b += 1
+        if 0 < a < n - 1 and arr[a - 1] == arr[a + 1]:
+            return
+        val = arr[a]
+        left = (arr[b - 1] if b - 1 < a else arr[b]) if b > 0 else None
+        right = (arr[b] if b < a else arr[b + 1]) if b < n - 1 else None
+        if left == val or right == val:
+            return
+        arr.pop(a)
         arr.insert(b, val)
-        if not valid_chain(arr):
-            arr.pop(b)
-            arr.insert(a, val)
 
 
 def quant(sorted_xs: list[float], q: float) -> float:
@@ -504,6 +560,97 @@ def verify_block(
     return max_exact_diff
 
 
+def verify_exact_block(
+    label: str,
+    reported: dict[str, Any],
+    seqs: list[tuple[str, list[int]]],
+    raw_rows: int,
+    kept_rows: int,
+    rng: random.Random,
+) -> float:
+    max_exact_diff = 0.0
+    if reported["load_stats"]["raw_rows"] != raw_rows or reported["load_stats"]["kept_rows"] != kept_rows:
+        raise AssertionError(f"{label}: row counts mismatch")
+    bouts = []
+    for dk, seq in seqs:
+        c = collapse(seq)
+        if len(c) >= 2:
+            bouts.append((dk, c))
+    if reported["n_eligible_sequences"] != len(bouts):
+        raise AssertionError(f"{label}: n_eligible_sequences mismatch")
+    total_jumps = sum(len(c) - 1 for _, c in bouts)
+    if reported["n_jumps"] != total_jumps:
+        raise AssertionError(f"{label}: n_jumps mismatch")
+
+    obs_sum = 0.0
+    null_sum = 0.0
+    by_date: dict[str, list[float]] = {}
+    for dk, c in bouts:
+        L = len(c)
+        j = L - 1
+        os_ = sum(abs(c[i + 1] - c[i]) for i in range(j))
+        if L == 2:
+            ns_ = float(os_)
+        else:
+            v_cnt = 0
+            v_sum = 0
+            for perm in itertools.permutations(c):
+                if all(perm[i] != perm[i + 1] for i in range(j)):
+                    v_cnt += 1
+                    v_sum += sum(abs(perm[i + 1] - perm[i]) for i in range(j))
+            ns_ = v_sum / v_cnt
+        obs_sum += os_
+        null_sum += ns_
+        if dk not in by_date:
+            by_date[dk] = [0.0, 0.0, 0.0]
+        by_date[dk][0] += j
+        by_date[dk][1] += os_
+        by_date[dk][2] += ns_
+
+    obs_mean = obs_sum / total_jumps
+    null_mean = null_sum / total_jumps
+    delta = obs_mean - null_mean
+    for field, got, exp in [
+        ("obs_mean_abs_step", reported["obs_mean_abs_step"], obs_mean),
+        ("exact_null_mean_abs_step", reported["exact_null_mean_abs_step"], null_mean),
+        ("delta_step", reported["delta_step"], delta),
+    ]:
+        diff = abs(got - exp)
+        max_exact_diff = max(max_exact_diff, diff)
+        if diff > 1e-12:
+            raise AssertionError(f"{label}.{field}: |{got} - {exp}| = {diff} > 1e-12")
+
+    dates = sorted(by_date)
+    lodo = [
+        ((obs_sum - by_date[d][1]) - (null_sum - by_date[d][2])) / (total_jumps - by_date[d][0])
+        for d in dates
+    ]
+    for idx, exp in enumerate([min(lodo), max(lodo)]):
+        diff = abs(reported["delta_step_lodo"][idx] - exp)
+        max_exact_diff = max(max_exact_diff, diff)
+        if diff > 1e-12:
+            raise AssertionError(f"{label}.lodo[{idx}]: diff={diff}")
+
+    vals = [by_date[d] for d in dates]
+    nd = len(vals)
+    bd = []
+    for _ in range(IND_BOOT):
+        sj = so = sn = 0.0
+        for _ in range(nd):
+            j, o, n_ = vals[rng.randrange(nd)]
+            sj += j
+            so += o
+            sn += n_
+        bd.append((so - sn) / sj)
+    bd.sort()
+    ci = [quant(bd, 0.025), quant(bd, 0.975)]
+    if abs(reported["delta_step_ci95"][0] - ci[0]) > 0.08 or abs(reported["delta_step_ci95"][1] - ci[1]) > 0.08:
+        raise AssertionError(f"{label}.ci95 mismatch: reported={reported['delta_step_ci95']} vs {ci}")
+    if reported["ci95_excludes_zero"] != (reported["delta_step_ci95"][1] < 0.0):
+        raise AssertionError(f"{label}.ci95_excludes_zero mismatch")
+    return max_exact_diff
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Independent verifier for coda click-count transitions.")
     ap.add_argument(
@@ -532,20 +679,45 @@ def main() -> None:
     rng = random.Random(IND_SEED)
     max_diff = 0.0
 
+    s19a_10 = build_s19a(p_s19a, 10.0)
+    s782m_all = build_s782m(p_s782m)
+    s782m_bal = build_s782m(p_s782m, loc_only="BAL")
+    s782m_hel = build_s782m(p_s782m, loc_only="HEL")
+
     checks = [
-        ("S19A", res["primary"]["S19A"], build_s19a(p_s19a, 10.0)),
+        ("S19A", res["primary"]["S19A"], s19a_10),
         ("S19A_gap5s", res["sensitivity"]["S19A_gap5s"], build_s19a(p_s19a, 5.0)),
         ("S19A_gap20s", res["sensitivity"]["S19A_gap20s"], build_s19a(p_s19a, 20.0)),
-        ("S782M", res["primary"]["S782M"], build_s782m(p_s782m)),
-        ("S782M_BAL", res["sensitivity"]["S782M_BAL"], build_s782m(p_s782m, loc_only="BAL")),
-        ("S782M_HEL", res["sensitivity"]["S782M_HEL"], build_s782m(p_s782m, loc_only="HEL")),
+        ("S782M", res["primary"]["S782M"], s782m_all),
+        ("S782M_BAL", res["sensitivity"]["S782M_BAL"], s782m_bal),
+        ("S782M_HEL", res["sensitivity"]["S782M_HEL"], s782m_hel),
         ("S782M_codamax_ge_080", res["sensitivity"]["S782M_codamax_ge_080"], build_s782m(p_s782m, min_cmax=0.80)),
         ("S02", res["secondary"]["S02"], build_s02(p_s02)),
     ]
 
+    if "posthoc_sensitivities" in res:
+        ph = res["posthoc_sensitivities"]
+        checks.extend(
+            [
+                ("PH:S19A_drop_dual_focal", ph["S19A_drop_dual_focal"], build_s19a(p_s19a, 10.0, drop_dual_focal=True)),
+                ("PH:S19A_robust_null", ph["S19A_robust_null"], s19a_10),
+                ("PH:S782M_robust_null", ph["S782M_robust_null"], s782m_all),
+                ("PH:S782M_BAL_robust_null", ph["S782M_BAL_robust_null"], s782m_bal),
+                ("PH:S782M_HEL_robust_null", ph["S782M_HEL_robust_null"], s782m_hel),
+            ]
+        )
+
     for label, rep_block, (seqs, raw_n, kept_n) in checks:
         d = verify_block(label, rep_block, seqs, raw_n, kept_n, rng)
         max_diff = max(max_diff, d)
+
+    n_blocks = len(checks)
+    if "posthoc_sensitivities" in res and "S19A_exact_null" in res["posthoc_sensitivities"]:
+        d_ex = verify_exact_block(
+            "PH:S19A_exact_null", res["posthoc_sensitivities"]["S19A_exact_null"], s19a_10[0], s19a_10[1], s19a_10[2], rng
+        )
+        max_diff = max(max_diff, d_ex)
+        n_blocks += 1
 
     # Re-verify overall verdict & destination
     s19a_ok = res["primary"]["S19A"]["locality_replicated"]
@@ -565,7 +737,7 @@ def main() -> None:
     if res["verdict"] != exp_v or res["destination"] != exp_d:
         raise AssertionError(f"Verdict/destination mismatch: got ({res['verdict']}, {res['destination']}), expected ({exp_v}, {exp_d})")
 
-    print(f"CHECK_PASS verdict={res['verdict']} max_exact_diff={max_diff:.3e} blocks={len(checks)}")
+    print(f"CHECK_PASS verdict={res['verdict']} max_exact_diff={max_diff:.3e} blocks={n_blocks}")
 
 
 if __name__ == "__main__":
