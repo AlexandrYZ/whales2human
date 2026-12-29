@@ -73,13 +73,45 @@ between the lowest and highest sub-bands. Directional radiation,
 unequal frequency response, interference or a wrong path assignment
 could matter. Choosing the closer prediction would hide a failed test.
 
+## What else is audible in this minute?
+
+After [an independent recount by @YevgeniyMovsesov with Claude Code](https://github.com/DenisSergeevitch/whales2human/pull/5032#pullrequestreview-6549980175)
+we checked for repeated weak sounds on both sides of each pulse.
+Both families have much stronger peaks **after** the marks. Here
+are our delays in ms for the strongest interior peak in each median
+level trace, using the earliest selection.
+
+| Family | Phone 1 | 5 | 3 | 4 |
+| --- | ---: | ---: | ---: | ---: |
+| A | 5.1 | 24.7 | 31.8 | 39.1 |
+| B | 7.3 | 36.2 | 48.3 | 61.7 |
+
+These eight delays agree with the review to within 1 ms. The level
+estimates differ. Our peaks are 1.9–12.2 dB below the marks, versus
+19.5–30.2 dB below for earlier peaks. On 3 and 4 for B the 3 ms
+search edge is louder still. [How we chose peaks](../../experiments/same-receivers/README.md#companion-check-after-review)
+matters here.
+
+**If B's later peaks trace its surface reflection**, the one fixed
+source would put that reflection and A on the same interphone delay
+pattern. On 4 relative to 1 they differ by **35.85 ms**. This weighs
+against assigning A to that path. Two direct trains with their own
+reflections could explain the ordering. The peaks were selected
+separately on each phone. Other paths, overlapping clicks and weak
+or missing arrivals remain possible. We have no independent path
+labels. The timing equality concerns only the selected arrivals and
+the level failures concern only the specified geometries.
+
 **What could settle these specific cases?** Measure the cable shape
 and the incoming direction of an A pulse independently. At phone 4
 the competing bearings in three dimensions differ by 99.84° on mid
 and 69.37° on spread. A calibrated direction with uncertainty small
 enough to exclude one ray could reject that assignment. If it excludes
 both, discard the geometry. A mere increase in timing precision leaves
-the constructed equality intact.
+the constructed equality intact. Even a hypothetical fifth phone
+halfway along the chord from 1 to 5 would separate the predictions by
+only 1.03 ms on mid and 0.67 ms on spread. The actual channel 2 is
+zero throughout this minute.
 
 This is a limit on inferring speakers from tracks, relevant to
 [#750](https://github.com/DenisSergeevitch/whales2human/pull/750).

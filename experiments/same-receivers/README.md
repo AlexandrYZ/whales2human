@@ -147,3 +147,48 @@ deletions without shifts. `worst` adds shifts to both sets of checks.
 These are sensitivity ranges on one selected episode, without
 population error bars. Weak early companions, directional sources,
 other propagation paths and uncertain geometry remain open.
+
+## Companion check after review
+
+Run [companions.py](companions.py) with the same input directory as
+the audio replay. The hash and all 60 seconds of channel 2 are checked.
+
+```sh
+python3 -IB companions.py /path/to/wav-directory
+```
+
+This retrospective check follows [the review of 075af46](https://github.com/DenisSergeevitch/whales2human/pull/5032#pullrequestreview-6549980175).
+We knew the reported lags before writing our implementation. Use the
+earliest mark in each cluster, nine A and eight B. Filter [42,49) s
+at 288 kHz with the fourth-order Butterworth bandpass design at
+2–20 kHz applied forward and backward. At each offset take mean square
+over 289 samples centered there, divide by the value at the mark and
+take 10 log10. Take the median in dB across each train at each lag.
+Search 3–70 ms before and after, in 0.1 ms steps rounded to samples.
+
+We first maximized over the closed interval. Two winners were at the
+3 ms boundary after B, −9.1 dB on phone 3 and −7.5 dB on 4. We then
+required a local maximum interior to the grid on both sides for all
+phones. This changed those two picks. The endpoints are still printed.
+Here are the retained peaks as signed delay in ms and level in dB.
+
+| Phone | A before | A after | B before | B after |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | −63.5 / −19.5 | 5.1 / −1.9 | −55.6 / −23.0 | 7.3 / −4.2 |
+| 5 | −8.2 / −23.1 | 24.7 / −3.7 | −29.1 / −29.3 | 36.2 / −7.8 |
+| 3 | −24.3 / −24.1 | 31.8 / −4.0 | −24.8 / −28.5 | 48.3 / −9.6 |
+| 4 | −23.5 / −22.7 | 39.1 / −5.9 | −45.1 / −30.2 | 61.7 / −12.2 |
+
+For each phone i take the median of tᵢ − t₁ separately for B and A.
+Subtract A from B and add the difference between the B companion
+lags at i and 1. Before rounding the inputs this gives 0, 23.493,
+31.660 and 35.854 ms in phone order 1, 5, 3, 4. Under a static common
+source and the same surface path we would expect zero throughout.
+This pattern combines medians. It does not track a single wavefront
+across phones. The review's polarity, flexible cable fits and random
+source experiment are outside this replay.
+
+At the chord midpoint m between 1 and 5 the two predicted A arrivals
+differ by | |Q−m| − |V−m| − δ | / c in seconds, keeping the fitted
+emission times. We get 1.028 and 0.671 ms, both below the width of
+the original 5 ms residual interval. This is a hypothetical position.
