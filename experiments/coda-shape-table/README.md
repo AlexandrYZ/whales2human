@@ -59,7 +59,7 @@ At one length too: gaps 0.2, 0.2, 0.2 and then 0.1, 0.2 or 0.3 give durations 0.
 
 ## What "not supported" can mean
 
-The rule of the studies asks for p < .01 in the main test and four checks, with one sign. At 17:34 UTC 114 open ones did not:
+The rule of the studies asks for p < .01 in the main test and four checks, one sign. At 19:03 UTC 114 open ones did not:
 
 | Our word, as it is | Studies | |
 | --- | ---: | --- |
