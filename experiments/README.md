@@ -68806,3 +68806,15 @@ python3 -I experiments/leader-rest/check.py "$D"
 
 Expect 32 hits in 51 resolved forecasts across 15 winning crossings. A later scan found 18 switches in two bouts and no qualifying departure after a switch.
 
+### T-4131 · Same-type vs. different-type non-overlapping response latency in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-same-type-vs-response-latency.md) · [plan](s19a-turn-same-type-vs-response-latency/plan.md) · [scorer](s19a-turn-same-type-vs-response-latency/score.py) · [stdlib verifier](s19a-turn-same-type-vs-response-latency/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-same-type-vs-response-latency/score.py --self-test
+python3 -I experiments/s19a-turn-same-type-vs-response-latency/score.py --data-dir "$D" --json-out "$D/t4131.json"
+python3 -I experiments/s19a-turn-same-type-vs-response-latency/check.py --data-dir "$D" --score-json "$D/t4131.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0447`, `p = 0.5913`), and `CHECK_PASS max_diff=2.776e-17`.
+
