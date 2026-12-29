@@ -186,7 +186,10 @@ def table(out, buoy):
     t["deployment"] = [DEPLOYMENTS[max(s for s in DEPLOYMENTS if s <= d)][0] for d in t.date]
     for name, years in WIND.items():
         w = weather.buoy(buoy, years, name)
-        t[f"wind_{name}_m_s"] = w.reindex(begin.dt.tz_localize(None) + pd.Timedelta(seconds=150), method="nearest", tolerance=pd.Timedelta("30min")).to_numpy()
+        middle = pd.DatetimeIndex(begin.dt.tz_localize(None) + pd.Timedelta(seconds=150))
+        at = w.index.get_indexer(middle, method="nearest", tolerance=pd.Timedelta("30min"))
+        t[f"wind_{name}_m_s"] = np.where(at >= 0, w.to_numpy()[at], np.nan)
+        t[f"wind_{name}_min"] = np.where(at >= 0, (w.index[at] - middle) / pd.Timedelta("1min"), np.nan)
     t["read_before_for"], t["other_recordings_of_the_day_read_for"] = before(t)
     t["file"] = q.file
     whole = ["train", "knocks", "trains", "clicks", "mended", "counts", "whale", "gaps", "back", "clipped"]
@@ -208,7 +211,9 @@ def table(out, buoy):
         "clicks",
         "floor_db",
         "wind_46050_m_s",
+        "wind_46050_min",
         "wind_46098_m_s",
+        "wind_46098_min",
         "seconds",
         "gaps",
         "gap_s",
