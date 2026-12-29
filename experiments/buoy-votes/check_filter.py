@@ -75,7 +75,7 @@ if __name__=='__main__':
     p.add_argument('cache',type=Path)
     p.add_argument('--only',nargs='*')
     args=p.parse_args()
-    if args.part=='top' and not (HERE/'predictions.sha256').exists():
+    if args.part=='top' and not (HERE/'predictions.lock').exists():
         p.error('Lock the estimates first')
     for r in manifest():
         if args.only and r['file'][:10] not in args.only:

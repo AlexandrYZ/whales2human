@@ -166,7 +166,7 @@ if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     p.add_argument('folder',nargs='?',type=Path,default=HERE)
     args=p.parse_args()
-    for line in (HERE/'predictions.sha256').read_text().splitlines():
+    for line in (HERE/'predictions.lock').read_text().splitlines():
         pin,name=line.split()
         if hashlib.sha256((HERE/name).read_bytes()).hexdigest()!=pin:
             raise ValueError('Check prediction version')

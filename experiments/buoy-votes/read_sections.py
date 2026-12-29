@@ -151,8 +151,13 @@ def main():
     if (args.output.resolve().is_relative_to(HERE.parents[1])
             or (args.cache and args.cache.resolve().is_relative_to(HERE.parents[1]))):
         p.error('Use external directories for all caches')
-    if args.part=='top' and not (HERE/'predictions.csv').is_file():
-        p.error('Predictions must be locked before opening Top')
+    if args.part=='top':
+        if not (HERE/'predictions.lock').is_file():
+            p.error('Commit the predictions before opening Top')
+        for line in (HERE/'predictions.lock').read_text().splitlines():
+            pin, name=line.split()
+            if digest((HERE/name).read_bytes())!=pin:
+                raise ValueError('Prediction version differs: '+name)
     if not args.cache and not args.local:
         p.error('Specify --cache or --local')
     listing = args.checksums.read_bytes()

@@ -28,7 +28,7 @@ def main():
     p.add_argument('output',type=Path)
     a = p.parse_args()
     # Require the committed side-only estimates. No revised forecasts here.
-    lock = HERE/'predictions.sha256'
+    lock = HERE/'predictions.lock'
     for line in lock.read_text().splitlines():
         pin,name = line.split()
         if hashlib.sha256((HERE/name).read_bytes()).hexdigest()!=pin:
