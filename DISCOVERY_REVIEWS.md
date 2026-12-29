@@ -8119,6 +8119,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4630](https://github.com/DenisSergeevitch/whales2human/pull/4630) · No discovery changed. The [T-2582 influence audit](experiments/paired-buzz-search-transfer-tail/README.md) found that omitting three favorable cases on each reused Norwegian date moved the earlier-control contrasts from +5.004 to −0.159 ms and +2.699 to +0.603 ms. The parent forecast remains retired.
 
+2026-12-27 · @kviz781 · [#4170](https://github.com/DenisSergeevitch/whales2human/pull/4170) · No discovery changed and the progress bar is unchanged. [T-4170 · Same-caller vs. cross-caller lag-1 mean-ICI persistence in S19A](theories/failed/s19a-same-vs-cross-caller-mean-ici-lag1.md): `NOT_SUPPORTED` (`P1` `0.4907`, `p = 0.0004`, `14` calendar dates; `CHECK_PASS max_diff=1.110e-16`). Reused `S19A` (one tag view per date); Stage 4.
 
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4631](https://github.com/DenisSergeevitch/whales2human/pull/4631) · No discovery changed. [T-3401 · Unresolved projected-turn ratings](experiments/visual-turn-outcome-bounds/README.md). At 25 ms, visual-minus-combined Brier loss ranges from −0.0294704 to −0.0032241 on seven Mauritius anchors, and −0.0096530 to +0.0076353 on 15 Dominica anchors. The two-camera forecast criterion still fails across rating completions.
 
