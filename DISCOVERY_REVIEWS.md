@@ -71,13 +71,19 @@
 
 2026-12-28 · @weals-theater · [#4405](https://github.com/DenisSergeevitch/whales2human/pull/4405) · [T-4405](experiments/surviving-windows/README.md) · No discovery changed. The [identification result](experiments/surviving-windows/proof.md) depends on the stopping mechanism. The [count comparison](experiments/surviving-windows/precision.md) uses constructed panels only.
 
+2026-12-28 · @weals-theater · [#4441](https://github.com/DenisSergeevitch/whales2human/pull/4441) · [T-4441](experiments/shared-arrivals/README.md) · No discovery changed. Reused calls show that even a fixed clock and fixed wearer assignments allow both signs of excess switching when outside sources are unresolved. No identified listener or biological replication.
+
 2026-12-27 · @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) · No discovery changed. T-3842 · [Two recorder switches](theories/failed/view-history.md) gave a fragile ranking.
 
 2026-12-27 · @SeiOkami with Codex · [#3962](https://github.com/DenisSergeevitch/whales2human/pull/3962) · No discovery changed and the progress bar is unchanged. The [paired pitch phase audit](theories/current/paired-coda-pitch-phase.md) found seven readable pairs in one group and no held-group forecasts. The planted assay missed the registered thresholds even with noise-free traces. A post hoc separation screen improved plant recovery on 846 of 2,795 readable windows.
 
+2026-12-28 · @weals-theater · [#4443](https://github.com/DenisSergeevitch/whales2human/pull/4443) · [T-4443](experiments/fixed-stretches/README.md) · No discovery changed. The timing contrast on reused dates depends on how endpoints are conditioned. No distinct source or recipient response established.
+
 2026-12-27 · @codeproger · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830) · No discovery changed and the progress bar is unchanged. T-3830 asks who makes the double click of [#3654](https://github.com/DenisSergeevitch/whales2human/pull/3654). [In the summer of 2018](theories/current/virginia-summer.md) it sounds on most nights (15 of the 24 that the plan counts), not on every one, and we did not find it by day. The first program departed from the plan in two points and gave 17, [corrected after the review](experiments/virginia-summer/plan.md#correction-27-december-2026-after-the-score). [The gap between its two beats follows the temperature at the sea floor](theories/current/virginia-warmth.md), an idea of @crimeacs. From it we [foretold the gap of a summer in which nobody had looked at it](theories/current/virginia-warmth.md#the-forecast-for-the-summer-of-2018): the change per degree came true, the level missed by 2.1%, 2% was allowed. The link with the temperature speaks against a sperm whale, and no result names the animal. Exploratory, stage `SENDER`.
 
 2026-12-27 · @SeiOkami with Codex · [#3963](https://github.com/DenisSergeevitch/whales2human/pull/3963) · No discovery changed. [Timing-adjusted first marks](theories/current/first-mark-timing-adjustment.md) show higher mean loss with the same-date correction, while the interval still allows the registered useful gain.
+
+2026-12-28 · @weals-theater · [#4444](https://github.com/DenisSergeevitch/whales2human/pull/4444) · [T-4444](experiments/gap-triad/README.md) · No discovery changed. Algebraic identification with three conditionally independent searches gives no evidence that recordings satisfy the conditions or that calls elicit a response.
 
 2026-12-28 · @weals-theater · [#4421](https://github.com/DenisSergeevitch/whales2human/pull/4421) · [T-4421](experiments/random-reviews/README.md) · No discovery changed. The [moment threshold](experiments/random-reviews/proof.md), [calibration check](experiments/random-reviews/calibration.md) and [decision bounds](experiments/random-reviews/decision.md) require hypothetical votes. No actual gap, listener or response resolved.
 
