@@ -1,0 +1,23 @@
+0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8
+17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856
+S28V rows of 2014 to 2016: 3943, with a tag name in REC: 3801. S19A rows: 3933
+matched: 3767 on 23 tags. Without time, whale or bout: 0. Calls that share a start time on one tag: 14
+
+S28V, rows as listed
+  steps inside a tag: 3744, back in time: 222, to an earlier bout: 15
+  steps inside a bout: 3469, same whale: 3222 (92.9%), other whale: 247
+  inside a bout, back in time: 0 within one whale, 207 between whales
+  inside a bout, to a lower whale number: 0
+
+The same calls by the clock of S19A
+  steps inside a tag: 3744, back in time: 0, to an earlier bout: 0
+  steps inside a bout: 3500, same whale: 1380 (39.4%), other whale: 2120
+  inside a bout, back in time: 0 within one whale, 0 between whales
+  inside a bout, to a lower whale number: 1047
+
+Whole bouts, rows as listed: 267 bouts in 298 runs of rows, 164 with two or more whales
+  bouts where the whale number ever goes down: 21. Steps back in time among all calls of one whale in one bout: 31
+
+The same calls shuffled inside each bout: same whale 49.2%
+Steps of the S28V list that lead to the next matched call by the clock: 1484 of 3744
+Steps of the S28V list that go back in S01's key codaNUM2018: 15 of 3744

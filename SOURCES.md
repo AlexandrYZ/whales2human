@@ -7479,7 +7479,7 @@ six-click codas in 23 groups of clans EC1 and EC2. Group means only.
 
 ### S28V Caribbean codas
 
-**Order warning.** Rows of 2005 to 2010 in sheet `FULL` are sorted by number of clicks inside recordings (49 of 52 days with 20 calls) and are not in time order. See [T-1459](theories/failed/session-trend.md).
+**Order warning.** Rows of 2005 to 2010 in sheet `FULL` are sorted by number of clicks inside recordings (49 of 52 days with 20 calls) and are not in time order. Rows of 2014 to 2016 are not in time order either. Inside a bout they list the calls of one whale, then those of the next, and time often jumps back in between. Neighbors inside a bout are by the same whale in 92.9% of cases, against 39.4% by the clock of [S19A](#s19a-retagged-deployment) (3,767 matched calls). See [T-1459](theories/failed/session-trend.md#this-test-cannot-rule-out-a-list-sorted-by-whale).
 
 The Royal Society, figshare v1, 9 May 2022.
 Credit the authors and Caribbean field and annotation teams including

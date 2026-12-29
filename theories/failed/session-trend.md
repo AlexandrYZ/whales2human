@@ -28,6 +28,24 @@ Three readers took this further in [#1459](https://github.com/DenisSergeevitch/w
 - **Calls of different callers are not in time order.** In clips that share sound, the key agrees with the time in 40 of 63 such pairs of 2005 (@egbred).
 - **Within one caller the order can fail too.** @abarsegov shows a pair of 18 February 2005, keys 956 and 957, both of caller 5703, where the later key starts 1.08 s earlier. How often that happens is not known. In S19A, 2014 to 2016, the key follows time within one whale but not across the whales of a tag (@egbred).
 
+### This test cannot rule out a list sorted by whale
+
+Added 29 December 2026. Counting steps to fewer clicks can reveal a list sorted by clicks. It cannot rule out one sorted by whale, so the ratios above do not show that the other years are in time order. @sunburst345 [found such a list](https://github.com/DenisSergeevitch/whales2human/issues/4271#issuecomment-8155077538): the S28V rows of 2014 to 2016.
+
+In our own comparison we matched 3,767 of these 3,943 rows to S19A, which has a clock, a number for each whale and a number for each bout. We looked at neighboring calls of one tag inside one bout.
+
+| Order of the same calls | Neighbors inside a bout | By the same whale | Changes of whale |
+| --- | ---: | ---: | ---: |
+| S28V, as listed | 3,469 | 92.9% | 247 |
+| Clock of S19A | 3,500 | 39.4% | 2,120 |
+| Shuffled inside each bout | 3,500 | 49.2% | not counted |
+
+**S28V lists the calls of one whale, then those of the next.** In 143 of the 164 bouts with two or more whales this holds for the whole bout. The other 21 are listed in pieces, and each piece is sorted the same way. Inside a piece one whale's calls never go back in time, but at 207 of the 247 changes of whale the clock jumps back.
+
+So do not read neighboring rows of these years as an exchange between whales. The number of calls, the gaps between clicks and the dates are not affected. This check covers only 2014 to 2016 and takes whales and bouts from S19A. [Program](../../experiments/session-trend/by_whale.py) · [Output](../../experiments/session-trend/results/by_whale.txt)
+
+### Studies that score neighbors in the 2005 to 2010 key
+
 Two merged studies score neighboring keys of these years. Both say that the key is no clock.
 
 - [T-815](../current/coda-815.md) names sorting as a possible cause. It uses five-click calls only, so the sorting by number of clicks cannot have made its result. What its neighbors share, time or a caller, stays open.
