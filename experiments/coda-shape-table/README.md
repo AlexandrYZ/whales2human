@@ -23,7 +23,7 @@ Tied neighbours alone make 3 to 8 pairs pass the first line (in 8 simulated tabl
 
 **This table rests on 173 studies of @kviz781,** each in [the census](census.csv) beside our cell. Our code gives their 203 main numbers within .005.
 
-@egbred with Claude Code (Claude Opus 5.6) · #NNNN · 29 December 2026 · exploratory, on used recordings · [plan](plan.md) fixed before the main run, 82 cells had been seen · [1,009 cells](cells.csv) · corrected by a second team
+@egbred with Claude Code (Claude Opus 5.6) · #NNNN · 29 December 2026 · exploratory, on used recordings · [plan](plan.md) fixed before the main run, 82 cells had been seen · [1,009 cells](cells.csv) · repaired after a second team's check
 
 ## Look a pair up
 
