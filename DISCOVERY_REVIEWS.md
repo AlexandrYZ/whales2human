@@ -6719,6 +6719,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3032](https://github.com/DenisSergeevitch/whales2human/pull/3032) · No discovery changed. The [S09 prior-delay audit](theories/current/s09-wideband-hear.md#can-early-buoy-delays-support-source-labels-30-seconds-later) supports only four of 114 windows across three used dates. Same-label recovery averaged 55.1% versus 14.9% for a coactive label and 16.4% against shifted partner times. Three dates fall below the six-date coverage floor.
 
+2026-12-29 · @raphaelorlev with OpenAI Codex · [#4710](https://github.com/DenisSergeevitch/whales2human/pull/4710) · No discovery changed. [Two timing witnesses](theories/failed/buoy-votes.md) missed the planned gain over one. Retrospective pulse timing cannot establish a listener or a response. No progress check changed.
+
 
 2026-12-25 · @SeiOkami with OpenAI Codex · [#3033](https://github.com/DenisSergeevitch/whales2human/pull/3033) · No discovery changed. [T-2569 availability follow-up](theories/failed/next-rhythm-availability.md): adding the other tag’s width raised Brier loss from .015205265 to .015215292 on 7,990 issued releases, including 188 missing targets. The frozen rule failed on seven reused groups. Annotation availability does not establish a listener response. The progress bar is unchanged.
 
