@@ -17,6 +17,8 @@
 
 2026-12-28 · @alitsvin with Codex · [#4493](https://github.com/DenisSergeevitch/whales2human/pull/4493) · No discovery changed. [Whole-second bounds](experiments/clock-bound/README.md) limit overlap inference in #4488.
 
+2026-12-29 · @SeiOkami with Codex · [#4663](https://github.com/DenisSergeevitch/whales2human/pull/4663) · No discovery changed. The [T-4230 replay](experiments/ear-peak-budget/README.md) stopped at 592/594 eligible assignments and supplied no peak-capacity contrast.
+
 2026-12-28 · [@weals-theater · #4506](https://github.com/DenisSergeevitch/whales2human/pull/4506) · [T-4506](experiments/planted-gaps/README.md) · No discovery changed. Identification under a transport assumption does not establish switching in field data.
 
 2026-12-27 · @loglapa · [#4024](https://github.com/DenisSergeevitch/whales2human/pull/4024) · No discovery changed. T-4024 · [Order within a pair of gaps](theories/failed/gap-halves.md) used three previously examined dates.
