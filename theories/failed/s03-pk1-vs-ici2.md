@@ -16,6 +16,7 @@ Across `S03` Galapagos codas (`>= 3` clicks, positive `ICI2`, finite `mean_pk1`)
 
 ## Interpretation & Scope
 - `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) is scored across recording dates with density (`G1`), low-mismatch (`G2`), and structural (`G3`/`G4`) guards matching `plan.md` 1-for-1.
+- Guard definitions: `G3` filters by vowel assignment (`autovbycoda in {'a', 'i'}`) and `G4` filters by click count (`>= 4` clicks).
 - No discovery or translation check changed. This is a within-coda spectral/timing measurement on a reused catalogue with no caller-identity or listener-response claim.
 
 ## Strongest Limitation & Next Decisive Test
@@ -23,9 +24,10 @@ Across `S03` Galapagos codas (`>= 3` clicks, positive `ICI2`, finite `mean_pk1`)
 - Next decisive test: measure spectral-peak vs. timing structure on new individually attributed multi-tag recordings with pre-call listener baselines.
 
 ## Reproduction
-- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=2.776e-17`).
+- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=2.776e-17).
 ```bash
+D=$(mktemp -d)
 python3 experiments/s03-pk1-vs-ici2/score.py --self-test
-python3 experiments/s03-pk1-vs-ici2/score.py --data-dir "$DATA_DIR" --json-out /tmp/s03-pk1-vs-ici2.json
-python3 experiments/s03-pk1-vs-ici2/check.py --data-dir "$DATA_DIR" --json-in /tmp/s03-pk1-vs-ici2.json
+python3 experiments/s03-pk1-vs-ici2/score.py --data-dir "$DATA_DIR" --json-out "$D/s03-pk1-vs-ici2.json"
+python3 experiments/s03-pk1-vs-ici2/check.py --data-dir "$DATA_DIR" --json-in "$D/s03-pk1-vs-ici2.json"
 ```
