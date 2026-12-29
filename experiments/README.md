@@ -69071,3 +69071,16 @@ for w in 0 1 2 3 4 5 6 7 8 9; do python3 -I $E/tags.py CODAS.csv clall.txt S06 $
 for w in 1 2 3 6 7 8 9; do python3 -I $E/quieter.py laid $D CODAS.csv clall.txt S06 $w 200 8; done | diff - $E/quieter-laid.txt && echo the same     # a quarter of an hour with 8 processes: question 1 with a stricter silence
 ```
 
+### T-NEW · Coda duration vs. click-count allometry across five multi-ocean catalogues (Exploratory)
+[Result](../theories/current/coda-duration-allometry.md) · [plan](coda-duration-allometry/plan.md) · [report](coda-duration-allometry/report.md) · [scorer](coda-duration-allometry/score.py) · [independent verifier](coda-duration-allometry/check.py) · [doc generator](coda-duration-allometry/render_docs.py). Reuses pinned `S02`, `S782M`, `S01` (`DominicaCodas.csv`), `S03`, and `S19A` outside the repository (`$WHALES_DATA_DIR`, defaulting to `~/whales2human-inputs`), with `tools/coda-pairs.csv` deduplication for `S01`/`S19A` and exact deduplication across all catalogues.
+
+```sh
+python3 -I experiments/coda-duration-allometry/score.py --self-test
+python3 -I experiments/coda-duration-allometry/score.py
+python3 -I experiments/coda-duration-allometry/check.py
+python3 -I experiments/coda-duration-allometry/render_docs.py --check
+```
+
+Expect `SELF-TEST PASS`, `verdict=SUBLINEAR_COMPRESSION` (`alpha_RE=0.5059`, `delta_RE=-0.4941`, 95% CI `[-0.7256, -0.2626]`, `p_RE=2.876e-05`, `I2=98.1%`, `10/12` cohorts `< 1.0`, `S19A_FOCAL=-0.3409` exact `p=7.324e-04`), `CHECK PASS`, and `RENDER CHECK PASS`.
+
+
