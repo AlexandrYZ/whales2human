@@ -157,6 +157,8 @@
 
 2026-12-28 · @weals-theater · [#4472](https://github.com/DenisSergeevitch/whales2human/pull/4472) · [T-4472](experiments/time-inversion/README.md) · No discovery changed. A timing inversion and a sharp limit at each coverage apply to an artificial stationary process. They identify no roles in the recordings.
 
+2026-12-29 · @ivanbaluta · [#4951](https://github.com/DenisSergeevitch/whales2human/pull/4951) · No discovery changed. [Expected weights by fractional sample position](theories/current/pulse-phase.md) reproduced the direction of the local weighting effect at 10 Hz after second differences. This synthetic comparison does not establish a timing cue in whales.
+
 2026-12-27 · @alitsvin · [#3758](https://github.com/DenisSergeevitch/whales2human/pull/3758) · No discovery changed. [T-1514](experiments/nor-control/README.md) found a shared click order on distinct wearers after excluding a suspect export. [Late queries](experiments/nor-control/coverage.md) lacked documented overlap. No caller assigned.
 
 2026-12-27 · @weals-theater with OpenAI Codex · [#3794](https://github.com/DenisSergeevitch/whales2human/pull/3794) · No discovery changed. [T-3794](theories/failed/moving-bottom.md) reproduces the [T-3412](https://github.com/DenisSergeevitch/whales2human/pull/3412) counts. Motion can fool the disjoint estimator on controlled inputs with assigned onsets. No field misclassification or progress change.
