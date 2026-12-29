@@ -122,6 +122,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4513 · Do the outer tracks close in after faster clicks in the middle?](outer-depth.md) Six later runs against eight required, closure error rose 4.03%. · [@weals-theater · #4513](https://github.com/DenisSergeevitch/whales2human/pull/4513)
 
+[T-4513 · Do both outer tracks approach the middle point in space?](outer-depth.md#depth-signs-and-spatial-approach) A distance grew in 13 of 22 depth-positive trios in the same catalogue. Localization robustness is unresolved.
+
 [T-4230 · Will another recorder agree?](ear-vote.md) The fourth channel beat counting by 5.60 points but lost to the fitted triple by 1.06. Check loudness on a new day.
 
 [T-3903 · Could one know the pitch from the sensor prefix?](prior-orientation.md) No. Using 52 windows on three dates, six 20° suffix rotations give at least one harmonic reversal in 26. A second implementation matches. Post hoc, at 15° axis uncertainty 558 of 1,304 outcomes admit both signs. Measure mounting orientation before the call and after slips.
