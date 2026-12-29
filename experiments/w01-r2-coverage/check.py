@@ -1,5 +1,7 @@
 """Audit Reader 2's observation windows without opening any field audio."""
 
+from __future__ import annotations
+
 import ast
 from bisect import bisect_right
 from collections import Counter, defaultdict
