@@ -3,7 +3,7 @@
   power    codas of the real tables dealt by reading 2, then gap 3 / gap 2 tilted with the pace until its mean correlation with duration has risen by a known amount
   types    the same for reading 3, planted inside every type
   family   1,000 tables in which nothing is there: in how many does anything in the whole family pass?
-  again    40 dealt tables through the whole of cells.py
+  again    dealt tables through the whole of cells.py (two more numbers: up to which table, from which)
 CUT is the largest p that a single test may have to pass: .05 / size of the family"""
 import collections, math, sys, warnings
 import numpy as np
@@ -130,9 +130,10 @@ def again(folder, cut, worlds=40, first=0):
                     if k[2] != "rho" or "duration" not in k[3:4] or k[4].startswith("gap ") and "/" not in k[4]: continue
                     A = np.array(list(v["d"].values())); x = A[:, 2] - A[:, 3] if typed else A[:, 0] - A[:, 1]; x = x[~np.isnan(x)]
                     if len(x) < 8: continue
-                    worst.append((abs(x.mean()), k)); p = E.beyond(x) if (abs(x.mean()) - 0.05) / (x.std(ddof=1) / math.sqrt(len(x)) + 1e-12) > 3 else 1.0; n2 += p <= cut and not typed; n3 += p <= cut and typed
+                    worst.append((x.mean(), len(x), k, typed)); p = E.beyond(x) if (abs(x.mean()) - 0.05) / (x.std(ddof=1) / math.sqrt(len(x)) + 1e-12) > 3 else 1.0; n2 += p <= cut and not typed; n3 += p <= cut and typed
         any2 += n2 > 0; any3 += n3 > 0; print(w, n2, n3, flush=True)
-    m = collections.defaultdict(list); [m[k].append(x) for x, k in worst]; print(f"{worlds - first} tables: anything beyond arithmetic in {any2}, inside a type in {any3}. Largest mean error of a cell:", sorted(((round(float(np.mean(v)), 3), " | ".join(k)) for k, v in m.items()), reverse=True)[:5])
+    m = collections.defaultdict(list); [m[k, typed].append(x) for x, n, k, typed in worst if n >= 20]; e = np.array([np.mean(v) for v in m.values()])
+    print(f"{worlds - first} tables: anything beyond arithmetic in {any2}, inside a type in {any3}. Mean of {len(e)} cells with 20 dates or more over the tables, should be 0: middle {np.median(e):+.3f}, 95% of them within {np.quantile(abs(e), .95):.3f}, furthest", max(((round(float(np.mean(v)), 3), " | ".join(k), "in a type" if t else "") for (k, t), v in m.items()), key=lambda z: abs(z[0])))
 
 
 if __name__ == "__main__": {"power": power, "types": types, "family": family, "again": again}[sys.argv[2]](sys.argv[1], float(sys.argv[3]), *map(int, sys.argv[4:]))
