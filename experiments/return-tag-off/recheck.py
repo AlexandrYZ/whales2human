@@ -129,13 +129,31 @@ def earlier(name, bouts, src, groups, trials, labels, train):
     bouts['prior_check'](src,groups,trials,cases,labels)
 
 
+def export(train, test, late, path):
+    """Minimal grouped counts for a source-free re-fit of both principal losses."""
+    counts=Counter()
+    for sample, records in [('train',train),('test',test)]:
+        for x in records:
+            key=(sample,x.day,int(x.day=='106a' and bool(late.intersection(x.rows))),
+                 *map(int,x.cell),int(x.early),int(x.tempo),int(x.progress))
+            counts[key]+=1
+    with path.open('w',newline='') as f:
+        out=csv.writer(f,lineterminator='\n')
+        out.writerow('sample tag after_cut young sparse early tempo progress n'.split())
+        for k,n in sorted(counts.items()):
+            out.writerow([*k,n])
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('folder',type=Path)
     p.add_argument('--rows',action='store_true')
+    p.add_argument('--export',type=Path,help='write grouped tallies for the offline check')
     a=p.parse_args()
     clock, bouts, transfer = archive()
     src, groups, trials, labels, train, test, unsplit, late, own = audit(a.folder,clock,bouts,transfer)
+    if a.export:
+        export(train,test,late,a.export)
     print('Test days and counts unchanged:',sorted(Counter(x.day for x in test).items()))
     sets = {}
     for name,mask in [('published',set()),('cut',late),('veto25',own),('omit106a',None)]:
