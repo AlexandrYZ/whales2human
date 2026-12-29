@@ -1956,6 +1956,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 [T-4397 · A Gulf call in reversed time](echo-mirror.md) · [#4397](https://github.com/DenisSergeevitch/whales2human/pull/4397). The forward improvement of 4.61% and reverse improvement of 3.61% did not separate under paired date resampling.
 [T-4411 · Triples on unsynchronized buoys](relay-clocks.md) · [#4411](https://github.com/DenisSergeevitch/whales2human/pull/4411). Of 6,360 triples, 36 require three sources under primary assumptions and six permit the two links only separately. None meet both conditions.
 [T-4482 · Borrowing the other vertical step](buzz-step-alignment.md) increased error on both reused encounters. Check independent arrivals on new pairs.
+- [T-4134 · Partner closing interval (ICI_last) vs. recipient response latency in S19A](s19a-turn-partner-last-ici-vs-response-latency.md) · @kviz781 · [#4134](https://github.com/DenisSergeevitch/whales2human/pull/4134) (`P1 = -0.1664`, `p = 0.0257`, `NOT_SUPPORTED`, reused `S19A`).
 
 - [T-4109 · Within-date duration ratio of 'a'-vowel vs. 'i'-vowel codas in S03](s03-a-vs-i-coda-duration.md) · @kviz781 · [#4109](https://github.com/DenisSergeevitch/whales2human/pull/4109) (`P1 = -0.0938`, `p = 0.4004`, `NOT_SUPPORTED`, reused `S03`).
 - [T-4110 · Partner coda duration vs. recipient next-turn duration change in S19A](s19a-turn-duration-change-from-partner.md) · @kviz781 · [#4110](https://github.com/DenisSergeevitch/whales2human/pull/4110) (`P1 = 0.2706`, `p = 0.0006`, `NOT_SUPPORTED`, reused `S19A`).
