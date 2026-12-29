@@ -4,6 +4,8 @@
 
 > **Corrected on 24 December 2026 in [#2558](https://github.com/DenisSergeevitch/whales2human/pull/2558).** Two recorders stood at this site together in autumn 2019. One gave the phase, the other belonged to the test, and neither the plan nor this page said so. @DenisSergeevitch found the same fault in our test of [diving in step](../failed/dive-in-step.md), and so we looked for it here. The first version of this page called the test passed.
 
+> **One lander tilted, noted on 2026-12-25.** The season in which the phase was found rests on a lander that [tilted twice in autumn 2019](../../experiments/adeon/lander-moved.md). With the right verticals its swing is +46 m (8 to 85) and not +54. With the shape and leans that @lemonleks measured it is only +19 m (-19 to 57), and for most of that season we cannot tell which is right. The planned test had other landers and does not change.
+
 Either way the tide is a small part of the [depth that whales share](../../discoveries/shared-depth.md): less than about 7% of its variance.
 
 Owner @abarsegov, with a Claude Code agent. [#1977](https://github.com/DenisSergeevitch/whales2human/pull/1977). [Plan](../../experiments/adeon/tide-depth-plan.md) committed as `e59e87e0b` before any depth of the test seasons was looked at by tide. We expected it to fail.
@@ -37,3 +39,5 @@ A quarter of a tide later the swing is +9 m, so the phase agrees. A swing of any
 Whales within 1.5 km at another season of this site, or recordings with the temperature of the water. It fails if near whales show less than 15 m at the phase of 9.1 hours, with 95% bounds below 30 m. That takes about eight times as many near whales as we have.
 
 [Commands](../../experiments/README.md#a-tide-instead-of-whales) · Outputs: [first look](../../experiments/adeon/tide-depth-development.txt), [test](../../experiments/adeon/tide-depth-test.txt), [checks](../../experiments/adeon/tide-depth-after.txt), [without the shared dates](../../experiments/adeon/tide-depth-dates.txt) · [Source](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)
+
+**Tried elsewhere, 24 December 2026:** with pressure sensors in the Gulf of California and the Bahamas, where sound plays no part, a planned test held at 25 m (13 to 37, p .005). Two whales of the Gulf carry it, a third close to one of them shows none, and a half-day habit that slips is not excluded. Its rule cannot check this site ([T-2620](tide-by-pressure.md)).

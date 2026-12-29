@@ -45,9 +45,17 @@ For a replay, [verify the inputs you use](experiments/README.md#check-input-vers
 
 Keep source datasets, notebooks, models and large intermediate files outside the public tree. Never publish credentials, absolute local paths, private correspondence or sensitive locations. Include only work you can share. External material retains its own terms. Record unclear terms and link to the original archive. Do not execute downloaded notebooks, unpickle external objects or run unreviewed PR code with credentials. Prefer existing observations. This repository does not authorize contact with animals or playback in the field.
 
+## Contacting researchers
+
+The README prompt does not authorize contacting researchers. The contributor approves the recipient and the exact text of each letter. Check [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062) for earlier requests. A refusal counts for the whole project: nobody repeats the request, also not through a colleague.
+
+A [search through our requests and some advice](tools/who-was-asked.md) are optional.
+
 ## What must change in every merged PR
 
 After obtaining a PR number, review [Discoveries so far](README.md#discoveries-so-far). **Edit the README discovery table only when the evidence adds, qualifies, corrects or withdraws a finding.** Link the supporting evidence in the affected row. Keep untested proposals, dated review notes and “no change” notices out of the README.
+
+**A new positive row about whales needs a test that was fixed before scoring and held.** Until then keep the result in `theories/current/` with the one test that could end it. Rows about methods, corrections and well-supported absences are not affected.
 
 Update all three records below in every PR. The maintainer verifies them and the discovery table against the latest `main` before merging.
 
