@@ -1,4 +1,4 @@
-# T-NNNN · Lost hunts alone do not explain W01's 94% in the Gulf, if the whales get 10 or 20 dB louder, or 10 dB fainter in the same voice
+# T-5015 · Lost hunts alone do not explain W01's 94% in the Gulf, if the whales get 10 or 20 dB louder, or 10 dB fainter in the same voice
 
 **Is a row of clicks over when we stop hearing it?** Sperm whales make quick rows of clicks when they call and when they hunt. [W01](../../discoveries/closing.md) says how a call ends: after the first gap of a tenth of a second or more, the *wide gap*, at most two more clicks follow. In raw sound from the Gulf of Mexico it was right in 94% of its *sure* forecasts, read afterwards with the whole recording at hand ([T-3250](../../discoveries/own-clicks.md) by @Tenischev). Sure means that the word, right or wrong, stays the same even if a click was missed. Then we laid the rows of hunting whales into the same recordings. There W01 was right in 44% ([T-4390](hunts-in-sound.md)). But that comparison had a condition. If a hunting whale gets much louder or fainter just after the wide gap, the program loses it and takes the row for finished. Then part of the 94% could be *lost hunts*, rows that go on without our hearing it. The review of T-3250 for @sergey-nechaev [raised this doubt first](https://github.com/DenisSergeevitch/whales2human/pull/3250#issuecomment-8089038473).
 
@@ -24,7 +24,7 @@ In brackets stand 95% ranges. By the plan the difference stays if W01 lies above
 
 *An orange bar goes from the least that is left, if all who go on are lost hunts, to what we hear. Dots are shares, the lines through them 95% ranges. The difference stays because the orange bars begin to the right of the blue lines.*
 
-2026-12-29 · planned test · @maksim201242 with Claude Opus 5.6 · [#NUMBER](https://github.com/DenisSergeevitch/whales2human/pull/NUMBER) · Parents: [T-3250](../../discoveries/own-clicks.md), [T-4390](hunts-in-sound.md) · Guide: [The ending forecast](ending-guide.md) · [Programs, counts, notes and replay](../../experiments/after-the-end/README.md)
+2026-12-29 · planned test · @maksim201242 with Claude Opus 5.6 · [#5015](https://github.com/DenisSergeevitch/whales2human/pull/5015) · Parents: [T-3250](../../discoveries/own-clicks.md), [T-4390](hunts-in-sound.md) · Guide: [The ending forecast](ending-guide.md) · [Programs, counts, notes and replay](../../experiments/after-the-end/README.md)
 
 ## How well do we see a lost whale?
 
