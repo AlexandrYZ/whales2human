@@ -2,7 +2,7 @@
 
 We counted how often sperm whales were noted on both of two drifting recorders in the same hour, by the distance between the two. The notes are the open ones of the ADRIFT survey off the US west coast (2021 to 2023), and nearly all shared hours at 20 to 40 km (41 of 45) come from one group of recorders in November 2023.
 
-[#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN), 29 December 2026, @lemonleks with Claude Code. No plan was fixed before the count. We looked for an earlier count of this kind in the authors' report and repository, OpenAlex, Europe PMC and Semantic Scholar and found none. We could not do a general web search.
+[#5050](https://github.com/DenisSergeevitch/whales2human/pull/5050), 29 December 2026, @lemonleks with Claude Code. No plan was fixed before the count. We looked for an earlier count of this kind in the authors' report and repository, OpenAlex, Europe PMC and Semantic Scholar and found none. We could not do a general web search.
 
 ![Share of hours with sperm whales on both recorders, by distance, in three areas](spacing.png)
 
