@@ -37,7 +37,7 @@ Written on 29 December 2026 after the outcome above and before the sound of this
 
 **The four recorders have no sperm whale that we can be sure of. "64 have a sperm whale by the rule" above is a count of clicks, and the rule was too easy.** It asked for low, loud clicks and not for their rhythm. This is what the clicks are:
 
-- 10 November (20 of the 64 recordings, seven of the 19 recording times): the clicks repeat every 5.00 s, and in the 75 minutes of the practice recordings the differences of arrival at 1N, 2E and 3S stay the same to a few ms (1.29, 1.52 and .23 s). A source that does not move and keeps a clock is no whale. The recorders had just been put out. Whether somebody measured their places that evening we do not know.
+- 10 November (21 of the 64 recordings, seven of the 19 recording times): the clicks repeat every 5.00 s, and in the 75 minutes of the practice recordings the differences of arrival at 1N, 2E and 3S stay the same to a few ms (1.29, 1.52 and .23 s). A source that does not move and keeps a clock is no whale. The recorders had just been put out. Whether somebody measured their places that evening we do not know.
 - Most other days: clicks at exact quarter, half or whole seconds.
 - 27 November, a practice recording, too: rows .158 s apart that swell and fade within half an hour. That looks like a ship.
 - [rhythm.py](rhythm.py) looks for a whale's steady but not exact row. It was made after this was seen. It still lets 13 of the 64 pass ([rhythm.txt](rhythm.txt)), among them recordings of the 5 s machine, whose two rows mix. So it is a help and no proof.
