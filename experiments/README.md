@@ -67604,6 +67604,10 @@ reference-weight products and weighted marginal differences instead of
 enumerating orders. All eight gains, three contributions and their
 date values and worst two-date current means agreed within 1e−10 m.
 
+## Cleaning the sound can erase sperm whale clicks
+
+[T-4428](clean-clicks/README.md) · [plan](clean-clicks/plan.md) · [plan of the recount](clean-clicks/open-plan.md) · [counts by day](clean-clicks/by_day.csv). `python3 -I experiments/clean-clicks/open_check.py table` rebuilds the [score](clean-clicks/open_score.csv) from the counts; `fetch` and `score` rebuild the counts from pinned open files.
+
 ## Averaging borrowed calls
 
 [T-3772 plan](donor-order/plan.md) · [Report](../theories/failed/donor-order.md) · [Tables](donor-order/results/)
@@ -67695,9 +67699,19 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 [T-3937 plan](net-rise/plan.md) · [Replay](net-rise/README.md) · [Report](../theories/failed/net-rise.md). Rescore the paths of #3772 for net rise.
 
-## Cleaning the sound can erase sperm whale clicks
+## Companion against a whale of the hour, for depth
 
-[T-4428](clean-clicks/README.md) · [plan](clean-clicks/plan.md) · [plan of the recount](clean-clicks/open-plan.md) · [counts by day](clean-clicks/by_day.csv). `python3 -I experiments/clean-clicks/open_check.py table` rebuilds the [score](clean-clicks/open_score.csv) from the counts; `fetch` and `score` rebuild the counts from pinned open files.
+[Page](../theories/current/depth-companion-hour.md), [plan](depth-companion-hour/plan.md). From the committed [minute tables](forecast/), under a minute with Python 3 and numpy:
+
+```sh
+cd experiments/depth-companion-hour
+python3 hour.py score > score.txt
+python3 second.py > second.txt     # written again from the plan
+python3 after.py > after.txt       # after the score
+```
+
+Expected: the files as committed.
+
 ## Own and another whale's pace on the ADEON recorders
 
 [Page](../theories/current/own-other-adeon.md), [plan](own-other-adeon/plan.md). From the committed [whale tables](../tools/whale-minutes.md) alone, a few minutes with Python 3 and numpy:
@@ -68582,6 +68596,8 @@ python3 -I experiments/s429c-bottom-regular-ici-vs-duration/check.py --data-dir 
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0827`, `p = 0.0760`), and `CHECK_PASS max_diff=2.776e-17`.
 
+
+[T-4476 · Do two whales start codas together on the Dominica codas table?](../theories/current/synchronous-whale-responses.md) · @stghoul with OpenCode · [#4476](https://github.com/DenisSergeevitch/whales2human/pull/4476) · [Programs](join-starts-s01/README.md) · [Expected output](join-starts-s01/expected-output.txt). Standard-library recount of [S01](../SOURCES.md#s01-dominica-dialogues) as a check of [T-1408](../theories/current/joining-summary.md): 79 of 316 label pairs under 100 ms. Five nulls/sensitivities bracket it: a 5–30 s shift of one whale gives 34.6 mean (25–46); a uniform-within-2 s-bin shuffle preserving busy periods gives 54.5 (44–65) against the observed 79; @sergey-nechaev's both-sides control, which removes the 25 shared-click double entries (the [T-2524](../theories/current/second-voice.md) fault) from **both** sides, leaves 60 against 45.0 (35–55) with 2 of 1,000 shuffles reaching it at 2 s resolution; @sergey-nechaev's shared-once control (`once.py`, using [tools/coda-pairs.csv](../tools/coda-pairs.csv), T-3074), which counts every coda listed on two tags of one day once on both sides, gives 52 against 41.1 (32–51) with 17 of 1,000 (50 against 40.3 with 21 when the shared coda leaves the larger tag); and @DenisSergeevitch's single-view sensitivity (`single-view.py`, observed 43 reproduced exactly by @stghoul), keeping only the largest tag per day, gives 43 against 37.081 (29–46) with 118 of 1,000 — **the 2-second excess ranges between 0.2% and 11.8% of shuffles reaching it across the counting choices, and the S19A `Name` column shows the within-day tags are different whales, so the view question is how to count co-recorded calls, not which whale to keep**. @sergey-nechaev's chance.py, both-sides.py and once.py run verbatim reproduce his numbers byte-identically.
 ### T-4109 · Within-date duration ratio of 'a'-vowel vs. 'i'-vowel codas in S03 (NOT_SUPPORTED)
 [Result](../theories/failed/s03-a-vs-i-coda-duration.md) · [plan](s03-a-vs-i-coda-duration/plan.md) · [scorer](s03-a-vs-i-coda-duration/score.py) · [stdlib verifier](s03-a-vs-i-coda-duration/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
 ```bash
@@ -68981,6 +68997,8 @@ cmp beside.txt experiments/hour-early/beside.txt
 `changes.sh` runs 17 programs twice, side by side, in about a minute. [beside.py](hour-early/beside.py) counts how often a second tagged whale goes down beside the wearer's codas on the way down ([rule and result](hour-early/README.md#the-usual-share)). Fixed seeds, no manual step.
 
 
+[T-4549 · Same-source lags](lag-budget/README.md) · [Plan](lag-budget/plan.md) · [Proof](lag-budget/proof.md) · [Mixed comparison](lag-budget/mixture.md). Worst-case counts of distinct lag probabilities and examples with over 99% label accuracy.
+[T-4554 · Hidden and omitted marks](shared-denominator/README.md) · [Plan](shared-denominator/plan.md). [Integer bounds](shared-denominator/method.md), [alignment sensitivity](shared-denominator/tradeoff-plan.md) and [counts alone](shared-denominator/relaxation-plan.md).
 ## Slowdown against a counting rival in two other seas
 
 [Result](../theories/failed/slowdown-heldout.md) · [Plan](slowdown-heldout/plan.md) (committed before any fit and left as it was; its title and its list of earlier uses are [corrected on the result page](../theories/failed/slowdown-heldout.md#corrections-26-december-2026)) · [Recorded outputs](slowdown-heldout/outputs.md), also saved unedited as `.txt` files beside it. Put [S02](../SOURCES.md#s02-pacific-codas) `pacific_coda_data.csv` at the top of a data folder `D`, [S28V](../SOURCES.md#s28v-caribbean-repertoires) `rsos211737_si_002.xlsx` in `D/S28V` and [S782M](../SOURCES.md#s782m-mediterranean-dialects) `mediterranean_codas.csv` in `D/S782M`. Each script checks the three SHA-256 digests first.
@@ -69152,4 +69170,16 @@ Expect `WAVE 1: Manifest files=120 | Split check: PASS | Geometry check: 6/6 PAS
 python3 experiments/midwater-three-ears/score.py
 python3 experiments/midwater-three-ears/score_wave2.py
 ```
+
+### Response latency under vocal type matching vs. switching (S19A, Exploratory)
+
+[Result](../theories/failed/match-response-latency.md) · [plan](match-response-latency/plan.md) · [report](match-response-latency/report.md) · [scorer](match-response-latency/score.py) · [stdlib verifier](match-response-latency/check.py). Reuses pinned `S19A` (`dswp-2014-2016-retagged-maor-2025.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, 454 two-tag duplicates excluded via `tools/coda-pairs.csv`) and `S01` companion tables (`tools/no_answer.py`, 20 `turned` + 20 `family` null worlds) outside the repository.
+
+```bash
+python3 -I experiments/match-response-latency/score.py --self-test
+python3 -I experiments/match-response-latency/score.py --data-dir "$D" --json-out experiments/match-response-latency/results.json
+python3 -I experiments/match-response-latency/check.py --data-dir "$D" --results-json experiments/match-response-latency/results.json
+```
+
+Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT` (`E3b=-0.1816`, `CI95=[-0.4161, 0.2107]`, `p=0.2609`, `turned_FA=0/20`, `family_FA=2/20`), and `CHECK_PASS`.
 
