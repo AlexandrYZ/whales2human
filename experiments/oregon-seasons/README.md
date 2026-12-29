@@ -1,6 +1,6 @@
 # From autumn to spring sperm whale detection rates rose off Oregon and fell off Monterey, in three pairs of seasons
 
-29 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). [The plan](plan.md) was public before the count. It is a second version, because the first failed its own test of hearing, and so the count is no blind confirmation. Counted once.
+29 December 2026, @lemonleks, [#5004](https://github.com/DenisSergeevitch/whales2human/pull/5004). [The plan](plan.md) was public before the count. It is a second version, because the first failed its own test of hearing, and so the count is no blind confirmation. Counted once.
 
 **In three pairs of seasons a program found sperm whale clicks off Oregon in more recordings of April to June (31 to 47%) than of the October to December before (7 to 19%). On the same 333 days the detections off Monterey, 880 km further south, went the other way: whales on 55 to 60% of the autumn days and on 20 to 47% of the spring days.** This is exploratory. Most of the half of Monterey was known before.
 
