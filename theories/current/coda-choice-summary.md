@@ -24,6 +24,8 @@ At a later decision point, [T-3148](sixth-after-six.md) asks whether B continues
 
 [Conditioning on recording and previous count](sixth-context.md) leaves only five groups in which the number of joint sixths can change.
 
+A different cue is [entry during the first five clicks](../failed/fifth-window.md), not the previous call’s count. On the remote and birth sheets the matched contrast can have either sign. Fix the exposure window at five: in the birth encounter alone, enough entries come **after** the sixth mark to reverse the raw comparison.
+
 | Prediction | What the comparison showed | What limits the answer |
 | --- | --- | --- |
 | B copies the opening | In [T-15](../failed/count-copy.md), B repeated its own count in 28 of 38 disagreements and matched A in six. | Only the first half-second counted. Whole calls could match even when their openings differed. |
