@@ -7666,6 +7666,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @ivanbaluta · [#4365](https://github.com/DenisSergeevitch/whales2human/pull/4365) · No discovery changed. [An early coda fit](theories/current/coda-clock-transfer.md) predicted later arrival differences on one reused date. The apparent rate can include path changes and gives no new source or listener assignment.
 
+2026-12-28 · @ivanbaluta · [#4385](https://github.com/DenisSergeevitch/whales2human/pull/4385) · No discovery changed. [Moving the companion readout](theories/failed/coda-rate.md) with a coda clock left 193/382 rhythm choices correct on one reused date. This leaves the listing-tag result and the caller question unchanged.
+
 2026-12-28 · @weals-theater · [#4241](https://github.com/DenisSergeevitch/whales2human/pull/4241) · No discovery changed. A [bound on comparable quiet times](theories/current/quiet-support.md) rules out a grid rescue for #4219 on these recordings. The listener question remains inconclusive.
 
 2026-12-28 · @ivanbaluta · [#4388](https://github.com/DenisSergeevitch/whales2human/pull/4388) · No discovery changed. [Gulf click coincidences](theories/failed/gulf-triangle.md) could not distinguish the proposed alignments from arbitrary local shifts. The same encounter lacks enough late opportunities for this test. The timing of responses remains unresolved.
