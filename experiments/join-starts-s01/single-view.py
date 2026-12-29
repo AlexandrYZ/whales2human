@@ -1,15 +1,16 @@
 # Method after @DenisSergeevitch's review of #4476 (2026-12-29): the day total of both-sides.py
-# sums every tag of a day independently, and the same call may contribute twice when two tags of one
-# day are views of the same whale. This program keeps, per day, only the tag with the most original
-# S01 rows, then runs both-sides.py's 2-second busy-bin shuffle (seed 4476, 1000 draws).
+# sums every tag of a day independently, and @DenisSergeevitch's concern was that a shared call may
+# contribute twice: two different recorders can hear the same call. This program keeps, per day, only
+# the tag with the most original S01 rows, then runs both-sides.py's 2-second busy-bin shuffle
+# (seed 4476, 1000 draws).
 # @stghoul ran it on 2026-12-29 against the pinned S01 CSV: observed 43, exactly @DenisSergeevitch's
 # figure; chance-level mean 37.081 (29-46) with 118 of 1000 reaching it, against his 37.051 and 121 —
 # the gap is the order in which the draws consume the random stream, not the signal.
 """Single-view sensitivity for #4476, after @DenisSergeevitch's review of 2026-12-28 (mail 09):
-the day total of both-sides.py sums the views of every tag of a day independently, and the same call
-may contribute twice when two tags of one day are views of the same whale. For each day (rec[:5] is the
-tag day-of-year) keep only the tag with the most original S01 rows, then run the same busy-bin shuffle
-as both-sides.py at 2-second blocks, seed 4476, 1000 draws.
+the day total of both-sides.py sums the views of every tag of a day independently, and @DenisSergeevitch's
+concern was that a shared call may contribute twice — different wearers can record the same call. For
+each day (rec[:5] is the tag day-of-year) keep only the tag with the most original S01 rows, then run
+the same busy-bin shuffle as both-sides.py at 2-second blocks, seed 4476, 1000 draws.
 
     python3 -I single-view.py sperm-whale-dialogues.csv
 """

@@ -102,3 +102,9 @@ a shared coda leaves the tag with fewer rows: 52 pairs, by chance 41.1 (32 to 51
     without sw133: 46 pairs, by chance 38.5 (30 to 48), as many or more in 58 of 1000
     without sw134: 51 pairs, by chance 40.5 (31 to 50), as many or more in 20 of 1000
 a shared coda leaves the tag with more rows: 50 pairs, by chance 40.3 (31 to 49), as many or more in 21 of 1000
+
+$ python3 -I experiments/join-starts-s01/kept-rows.py sperm-whale-dialogues.csv tools/coda-pairs.csv
+pooled after within-REC exclusions: 3621
+shared-once, shared coda leaves the tag with fewer rows: 3193
+shared-once, shared coda leaves the tag with more rows: 3192
+single-view after within-REC cleaning: 2916
