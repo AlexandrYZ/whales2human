@@ -68430,9 +68430,10 @@ Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.
 - [Theory note](../theories/failed/s19a-ipi-mean-vs-nclicks.md) · [Frozen plan](s19a-ipi-mean-vs-nclicks/plan.md) · [Score](s19a-ipi-mean-vs-nclicks/score.py) · [Independent check](s19a-ipi-mean-vs-nclicks/check.py) · [PR #4870](https://github.com/DenisSergeevitch/whales2human/pull/4870)
 
 ```bash
+D=$(mktemp -d)
 python3 experiments/s19a-ipi-mean-vs-nclicks/score.py --self-test
-python3 experiments/s19a-ipi-mean-vs-nclicks/score.py --data-dir "$DATA_DIR" --json-out /tmp/s19a-ipi-mean-vs-nclicks.json
-python3 experiments/s19a-ipi-mean-vs-nclicks/check.py --data-dir "$DATA_DIR" --json-in /tmp/s19a-ipi-mean-vs-nclicks.json
+python3 experiments/s19a-ipi-mean-vs-nclicks/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-ipi-mean-vs-nclicks.json"
+python3 experiments/s19a-ipi-mean-vs-nclicks/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-ipi-mean-vs-nclicks.json"
 ```
 
-Expect: `NOT_SUPPORTED`, `P1=0.0516` (`p=0.2816`, `14` dates, `3185` codas), `CHECK_PASS max_diff=6.939e-18`.
+Expect: `NOT_SUPPORTED`, `P1=0.0393` (`p=0.4019`, `14` units, `3082` items), `CHECK_PASS max_diff=2.776e-17`.
