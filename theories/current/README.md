@@ -359,6 +359,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4625 · Equal-encounter rates](pooled-group-rates.md) · [#4625](https://github.com/DenisSergeevitch/whales2human/pull/4625) · What group summary fixes the mean when the pooled rate and group sizes leave its direction open?
 
+[T-4574 · Paired reply occupancy](paired-reply-occupancy.md) · Spontaneous activity reproduces all four paired cells for a synthetic 10% response once the high-state rate reaches 53/80. Calibrate pre-cue activity independently. @SeiOkami · [#4925](https://github.com/DenisSergeevitch/whales2human/pull/4925)
+
 [T-3583 · Two empty repertoires block a full photo-group comparison](photo-forms.md). Resolve the two empty groups and obtain independent field keys before comparing archives.
 
 [T-3872 · First loss of a planted triple](interval-loss.md) · 280 of 281 primary misses lacked at least one peak within tolerance. With a rival present, 60/290 and 52/290 trials on channels 4 and 5 produced unique wrong assignments. Repeat with off-axis pulse shapes and independently timed arrivals across other installations. @eugeneasib · [#3872](https://github.com/DenisSergeevitch/whales2human/pull/3872) Review update. On five S06 backgrounds at power factor 80 without a rival, reducing peak distance from 960 to 96 samples cut missing triples from 280 to 51 of 580. Unique correct triples rose from 299 to 524. This is a post hoc diagnostic. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3872#issuecomment-8122845098).
@@ -703,6 +705,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 [T-4225 · What can initial angles distinguish?](contraction-test.md) On 292 histories a common nonexpanding rotation cannot match the planted change. Real movement breaks the restriction even before the cue. Check the motion reference first.
 
 [T-4247 · Does agreement between location fits settle travel time?](travel-window.md) On 51 of 140 previously accepted windows both answers fit the summary cutoff. Twelve also support both answers with each previous mark within 1 ms.
+
+[T-1469 · Exact four-buoy roots](s09-tdoa-branches.md) Of the same 140 accepted windows, 3 straddle four seconds at exact delay equality and 55 have no exact pair.
 
 [T-4245 · Can two opposite switching regimes be separated?](regime-audits.md) Two linked gap checks can fail at any record length. With at most two visible switching values, three suffice in the population law. Check power before use.
 
