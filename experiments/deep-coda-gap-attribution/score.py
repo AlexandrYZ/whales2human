@@ -231,6 +231,9 @@ def report_means(by_date):
             if subsets[sample]:
                 date_means[date] = average(subsets[sample])
                 print(f"  {name} {date} {format_values(date_means[date])}")
+        pooled = [row for subsets in by_date.values() for row in subsets[sample]]
+        if pooled:
+            print(f"  {name} cue_pooled {format_values(average(pooled))}")
         for omitted in (None, *by_date):
             retained = [m for date, m in date_means.items() if date != omitted]
             if retained:
