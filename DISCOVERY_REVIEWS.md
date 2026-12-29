@@ -673,6 +673,8 @@ Reviewed 2026-12-26 in [#3297](https://github.com/DenisSergeevitch/whales2human/
 2026-12-27 · @weals-theater · [#3674](https://github.com/DenisSergeevitch/whales2human/pull/3674) · No discovery changed. [T-3674](theories/current/lag-memory.md) improves a conditional lag score on previously linked rows. The same test can pass under regular alternation. No new source or recipient identification.
 2026-12-27 · @weals-theater · [#4120](https://github.com/DenisSergeevitch/whales2human/pull/4120) · No discovery changed. [T-4120 · Selection among constructed mergers](theories/current/selective-merges.md) tests deliberate selection on previously studied W04 endings. Original continuation counts and the [random merger comparison](discoveries/fourth-click-tails.md) stand. No independent audio or progress change.
 
+2026-12-28 · @weals-theater · [#4508](https://github.com/DenisSergeevitch/whales2human/pull/4508) · [T-4508](experiments/pooled-runs/README.md) · No discovery changed. This resolves an expected shuffle comparison under a three-source model. No actual sources or listener responses are verified.
+
 2026-12-27 · @weals-theater · [#3816](https://github.com/DenisSergeevitch/whales2human/pull/3816) · No discovery changed. [T-3816](theories/current/lag-parity.md) finds a small delay prediction gain dependent on start marks. One scored date has just one target. No caller or listener inference.
 
 2026-12-27 · @weals-theater with OpenAI Codex · [#4014](https://github.com/DenisSergeevitch/whales2human/pull/4014) · No discovery changed. [T-4014](theories/failed/earlier-tag.md) missed a paired timing and vibration prediction. No source or listener claim, no progress change.
