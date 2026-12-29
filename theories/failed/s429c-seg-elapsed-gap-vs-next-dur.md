@@ -12,10 +12,10 @@ Across consecutive qualifying deep segments (`z >= 200 m` per click, `>= 30` cli
 | `G1` | 43 | 701 | -0.0475 | [-0.1525, 0.0534] | 0.3677 | 20/43 |
 | `G2` | 78 | 841 | 0.0215 | [-0.0615, 0.1037] | 0.6064 | 42/78 |
 | `G3` | 23 | 278 | 0.1267 | [0.0104, 0.2379] | 0.0507 | 19/23 |
-| `G4` | 63 | 746 | 0.0036 | [-0.0990, 0.1006] | 0.9458 | 32/63 |
+| `G4` | 36 | 341 | 0.0909 | [-0.0400, 0.2173] | 0.1815 | 21/36 |
 
 ## Interpretation & Scope
-- `S429C` (`clall.txt` SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`, `ListOfTagsUsed.txt` SHA-256 `4756564011fa6dbadb4ede563cff1a285bfb3eccf4001f0fda25c4308ad58eb6`) filters every click strictly to `z >= 200 m` (`z >= 400 m` in `G2`) before segmenting at gaps `>= 300 s` and retaining segments with `>= 30` clicks and `>= 300 s` duration.
+- `S429C` (`clall.txt` SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`, `ListOfTagsUsed.txt` SHA-256 `4756564011fa6dbadb4ede563cff1a285bfb3eccf4001f0fda25c4308ad58eb6`) filters every click strictly to `z >= 200 m` (`z >= 400 m` in `G2`, and `G4` restricted strictly to documented non-Azores tags in `ListOfTagsUsed.txt`) before segmenting at gaps `>= 300 s` and retaining segments with `>= 30` clicks and `>= 300 s` duration.
 - No discovery or translation check changed. This is a single-tag foraging-click measurement with no listener-response claim.
 
 ## Strongest Limitation & Next Decisive Test
@@ -23,9 +23,10 @@ Across consecutive qualifying deep segments (`z >= 200 m` per click, `>= 30` cli
 - Next decisive test: measure whether deep-segment click patterns predict an independently tagged neighbor's foraging or dive change after controlling for the neighbor's prior trajectory.
 
 ## Reproduction
-- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=2.776e-17`).
+- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=2.776e-17).
 ```bash
+D=$(mktemp -d)
 python3 experiments/s429c-seg-elapsed-gap-vs-next-dur/score.py --self-test
-python3 experiments/s429c-seg-elapsed-gap-vs-next-dur/score.py --data-dir "$DATA_DIR" --json-out /tmp/s429c-seg-elapsed-gap-vs-next-dur.json
-python3 experiments/s429c-seg-elapsed-gap-vs-next-dur/check.py --data-dir "$DATA_DIR" --json-in /tmp/s429c-seg-elapsed-gap-vs-next-dur.json
+python3 experiments/s429c-seg-elapsed-gap-vs-next-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-elapsed-gap-vs-next-dur.json"
+python3 experiments/s429c-seg-elapsed-gap-vs-next-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-elapsed-gap-vs-next-dur.json"
 ```
