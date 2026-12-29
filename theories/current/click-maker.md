@@ -77,6 +77,7 @@ After minus before has p = .071, and that rule still says "unclear". Scored with
 
 ## Limits
 
+- [Training at the listed click times](../../experiments/training-time/README.md) helps recover the order of later gaps, but cannot identify the producer (@ivanbaluta, [#4645](https://github.com/DenisSergeevitch/whales2human/pull/4645)). Against training 30 seconds earlier or later the gain by date was 12.78 points on acceleration and 19.13 on the magnetic channel. Moving both late alternatives 17 seconds either way removed the average advantage.
 - A third whale's clicks are pinned on one of the two tags in about six of ten made-up cases. The order of arrival can expose this only when the timing disagrees.
 - The cue needs a stretch of 12 clicks and a clean edge. When both lists pause together, or both go on, it says nothing.
 - It names the maker of a shared stretch. It does not recover when the other whale really began its dive.
