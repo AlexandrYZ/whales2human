@@ -6888,6 +6888,8 @@ python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR PATH_TO_CLALL_TXT
 
 [T-1850 · The side of rolling killer whales](orca-side/README.md)
 
+See the [T-1869 matched-dive buzz follow-up](../theories/current/orca-buzz-catch.md#replay) for the S1850K table replay and independent recount.
+
 [T-1838 · Hunting whales roll over by the left side](right-handed/README.md)
 
 
@@ -10361,6 +10363,17 @@ Expect 136 scoreable codas on 13 days in 10 components. The new model gives 93.7
 
 On a second environment with the documented Python, NumPy and SciPy versions, five per-date `new intercept` training errors differed from the frozen JSON by at most 2.5 × 10⁻¹⁴ ms. The strict comparison therefore stopped before scoring. As a diagnostic only, passing that environment's regenerated S01 output with `--training-lock` reproduced the expected score report and aggregate CSV byte for byte. This does not establish an exact match to the original training lock. The archived lock and strict check remain unchanged.
 
+## Balearic coda pace across releases
+
+[Report](balearic-extension/report.md) · [Plan](balearic-extension/plan.md) · [#2378](https://github.com/DenisSergeevitch/whales2human/pull/2378). Save [S19 IDcall v2](https://osf.io/download/y5nrv/?version=2) and the [S782M analyzed CSV](https://osf.io/download/hvj6k/) outside the checkout as shown. Python 3.11 or newer, standard library. From the repository root, set `D` to their directory.
+
+```sh
+python -I -X utf8 experiments/balearic-extension/run.py "$D/IDcallR_SpermWhaleCodas.csv" "$D/S782M.csv"
+python -I -X utf8 experiments/balearic-extension/check.py "$D/IDcallR_SpermWhaleCodas.csv" "$D/S782M.csv"
+```
+
+Expect 1,749 keyed same-date links, zero in each vector rotation and 76 separated codas on 15 dates in six years. Mean errors are 56.03 ms for the early mean and 56.25 ms for the Dominica median. The verifier reports gain +0.227 ms, unresolved. To preserve individual misses locally, append `--private-audit "$D/pace-misses.csv"` to the first command.
+
 ## Second look inside the Gulf
 
 [Page](../discoveries/gulf-second-look.md). Plans: [course](aeon/again-plan.md), [pace](aeon/again-pace-plan.md), [earlier course of another whale](who/way-again-plan.md). **Without the audio**, three minutes with Python 3.11, numpy, scipy and matplotlib:
@@ -11746,6 +11759,10 @@ observed log movement, baseline, update and squared-error saving.
 Offsets in samples label the earlier-motion and clock controls.
 
 ## Pulse spacing and turns
+
+[Stereo decay follow-up](stereo-ringdown/README.md) tests an early-tail
+forecast on one reused S07 deployment. The recorded flag excess is
+inconclusive after only 10/348 short and 9/349 long plant recoveries.
 
 Start with the [two-recorder check](../discoveries/pulse-views.md).
 Python 3.11+ and the [Assayag et al. annotations](../SOURCES.md#s19a-retagged-deployment)
@@ -55661,6 +55678,8 @@ Expect 897 pairs, p = .222, then 192/200 in the original random-loss replay. In 
 The [review check](content-loss-review.txt) needs only the same input CSV. It compares two projection rules, counts short and excess windows on the original 1,400 draws, then repeats three planted contrasts without 2 March on 4,000 fresh draws (indices 20000–23999). Expect 863.953 pairs before deletion on all dates, 493.9575 without 2 March and no windows above request. See the [comparison with the independent recount](../theories/failed/content-loss.md#independent-recount-and-follow-up) for the limits of the replay.
 
 ## T-1533 content test
+
+[Map Task denial target follow-up](maptask-denial-target/report.md) gives the eligibility counts and independent replay for the competing landmark choices.
 
 [Result](../theories/failed/content-test.md) · [Plan](content-test-plan.md) · Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment), [S04](../SOURCES.md#s04-may-recordings), [Map Task](../SOURCES.md#s1533m-map-task-dialogues), [ICSI](../SOURCES.md#s1533i-icsi-meetings), [AMI](../SOURCES.md#s1533a-ami-meetings).
 
