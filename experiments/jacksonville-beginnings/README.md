@@ -1,6 +1,6 @@
 # Faint trains before beginnings at Jacksonville
 
-[Page](../../theories/current/beginnings-jacksonville.md) · [plan](plan.md) at `554fdffcfe` · runner and scorers committed in `bb5e5f9dbc`, before any result was read. Python 3 with NumPy, SciPy, Numba, PyArrow and SoundFile. Start in the root of the repository. `CLICKS` holds `JAX2020-495.parquet` from the [T-2986 release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes), SHA-256 in [inputs.sha256](inputs.sha256). `WORK` and `OUT` are empty folders outside the repository.
+[Page](../../theories/current/beginnings-jacksonville.md) · [#4981](https://github.com/DenisSergeevitch/whales2human/pull/4981) · [plan](plan.md) at `554fdffcfe` · runner and scorers committed in `bb5e5f9dbc`, before any result was read. Python 3 with NumPy, SciPy, Numba, PyArrow and SoundFile. Start in the root of the repository. `CLICKS` holds `JAX2020-495.parquet` from the [T-2986 release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes), SHA-256 in [inputs.sha256](inputs.sha256). `WORK` and `OUT` are empty folders outside the repository.
 
 ```sh
 python3 experiments/jacksonville-beginnings/run.py check CLICKS
