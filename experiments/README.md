@@ -23097,6 +23097,8 @@ can weight any other table: give it a CSV with the columns date, estimate and se
 
 [Counting each stretch of posture once](posture-once/README.md) rebuilds the five-click comparisons and checks every largest set of disjoint windows. The report gives both replay commands and a counterexample.
 
+[T-4034 · Shared posture backgrounds](../theories/failed/overlap-background.md) · [Plan](overlap-background/plan.md) · [Replay](overlap-background/README.md). Two implementations recover both signs 8048/10000 times on shared traces versus 9321 with independent backgrounds.
+
 ## Alike codas, alike moves
 
 [T-1079](../theories/failed/same-call.md) · [plan and definitions](same-call/plan.md) ·
