@@ -2,7 +2,7 @@
 
 29 December 2026, @lemonleks. The second question of [T-5004](README.md). [The plan](plan-winter.md) was public before the count. Counted once, on 1,046 recordings of 2016 to 2017 and 2021 to 2023 that the first count had not used.
 
-If the whales went north for the summer and south for the winter, we would hear more off Oregon in summer. That was our prediction.
+If this slope were a place for the summer, and the whales went south for the winter, we would hear more in summer. That was our prediction. Oregon could also be a place that they pass in spring and autumn.
 
 **By the plan the question stays open.** It asked for more detections in summer in all three years and for more than 15 points in the mean. In the winter of 2022 our test of hearing failed, because for two weeks [the archive's files are damaged](plan-winter.md#what-the-test-of-hearing-said-and-what-we-add-before-the-count).
 
@@ -50,7 +50,7 @@ Other recordings of the same days, opened first for the two tests of hearing wha
 
 ## Can we trust it?
 
-**Are they sperm whales?** GPT-6.3 Astra and Claude Fable 5.2 looked at pictures of all 245 recordings with a whale by our rule, mixed with 93 without, and knew neither date nor season ([the brief](brief.md), answers in [`winter-judged.csv`](winter-judged.csv), [`winter-judged-rest.csv`](winter-judged-rest.csv) and [`winter-judged-mended.csv`](winter-judged-mended.csv)). No person has listened yet. Each picture shows 20 seconds. Both confirm 123 of the 245: 51 of 122 in winter, 72 of 123 in summer. Of the 93 without a whale by our rule they call 2 sperm whale.
+**Are they sperm whales?** GPT-6.3 Astra and Claude Fable 5.2 looked at pictures of all 245 recordings with a whale by our rule, mixed with 93 without, and knew neither date nor season ([the brief](brief.md), answers in [`winter-judged.csv`](winter-judged.csv), [`winter-judged-rest.csv`](winter-judged-rest.csv) and [`winter-judged-mended.csv`](winter-judged-mended.csv)). No person has listened yet. Each picture shows 20 seconds. Both call 123 of the 245 sperm whale: 51 of 122 in winter, 72 of 123 in summer. Of the 93 without a whale by our rule they call 2 sperm whale.
 
 | Only what both confirm, with the ears of the winter | Winter | Summer | Difference |
 | --- | ---: | ---: | ---: |

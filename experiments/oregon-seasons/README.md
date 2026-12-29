@@ -49,7 +49,7 @@ The mean is above 0 in every draw. These ranges speak of other days in these thr
 
 ## Can we trust it?
 
-**Are they sperm whales?** GPT-6.3 Astra (at low effort) and Claude Fable 5.2 (at medium effort) looked at 289 pictures of 20 seconds each, mixed, without date, season or our answer: first at 99 as planned ([their answers](judged.csv)), then at the other 142 with a whale and 48 without ([answers](judged-rest.csv), [the brief](brief.md)). No person has listened yet.
+**Are they sperm whales?** GPT-6.3 Astra (at low effort) and Claude Fable 5.2 (at medium effort) looked at 289 pictures of 20 seconds each, mixed, without date, season or our answer: first at 99 as planned ([their answers](judged.csv)), then at the other 142 with a whale and 48 without ([answers](judged-rest.csv), [the brief](brief.md)). No person has listened yet. "Confirmed" on this page means that both models called the picture sperm whale. They were told that ships give no rows of clicks, and that is not so: a propeller can. So a ship may have passed as a whale here and there.
 
 | | Pictures | Both say sperm whale |
 | --- | ---: | ---: |
@@ -70,7 +70,7 @@ The trains that both confirm are mostly loud and long. The others are 4 dB faint
 | 2021 and 2022 | 94 | 91 |
 | 2022 and 2023 | 89 | 97 |
 
-By the plan we lowered the shares of spring by 3 to 8%, by how often these trains were found in autumn and in spring. The differences are then 21.8, 39.1 and 10.7 points. This tests a few loud trains and not real whales. No level that we tried was found nine times in ten in every season.
+By the plan we lowered the shares of spring by 3 to 8%, by how often these trains were found in autumn and in spring. The differences are then 21.8, 39.1 and 10.7 points. This tests a few loud trains and not real whales, and it says nothing on how far sound carries in spring and in autumn. No level that we tried was found nine times in ten in every season.
 
 **The first version of this test failed,** and we saw then that the springs have more sounds. In spring 2022 it found only 25% of the loudest trains. Two likely reasons: it laid them into recordings that were already dense with clicks, and it missed the station's ping. We changed both at once before the count, so we cannot say which it was. [The plan](plan.md#what-the-first-version-gave-and-why-there-is-a-second) tells it in full, and [here is its first version](https://github.com/lemonleks/whales2human/blob/f48cf2ce0b/experiments/oregon-seasons/plan.md).
 
