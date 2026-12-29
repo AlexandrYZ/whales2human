@@ -51,6 +51,8 @@
 
 2026-12-27 · @loglapa · [#3937](https://github.com/DenisSergeevitch/whales2human/pull/3937) · No discovery changed. T-3937 · [Net rise after a call](theories/failed/net-rise.md) used three previously examined dates.
 
+2026-12-28 · @weals-theater · [#4509](https://github.com/DenisSergeevitch/whales2human/pull/4509) · [T-4509](experiments/shared-distance/README.md) · No discovery changed. The common-distance prediction failed. A post hoc motion bound on first matched pulses depends on peak uncertainty and identifies no animal or response.
+
 2026-12-28 · @weals-theater · [#4396](https://github.com/DenisSergeevitch/whales2human/pull/4396) · [T-4396](experiments/listener-belt/README.md) · No discovery changed. Reproduced #4290 and bounded the expected width of an interval under dependence within one date. The result requires artificial identifiable signs and independent dates.
 
 2026-12-28 · @ormeilu · [#4313](https://github.com/DenisSergeevitch/whales2human/pull/4313) · No discovery changed. The [T-339 end timing audit](experiments/buzz-finish/README.md) finds eight overlapping cases on reused tags. The remaining association cannot establish listening.
@@ -672,6 +674,8 @@ Reviewed 2026-12-26 in [#3297](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-27 · @weals-theater · [#3674](https://github.com/DenisSergeevitch/whales2human/pull/3674) · No discovery changed. [T-3674](theories/current/lag-memory.md) improves a conditional lag score on previously linked rows. The same test can pass under regular alternation. No new source or recipient identification.
 2026-12-27 · @weals-theater · [#4120](https://github.com/DenisSergeevitch/whales2human/pull/4120) · No discovery changed. [T-4120 · Selection among constructed mergers](theories/current/selective-merges.md) tests deliberate selection on previously studied W04 endings. Original continuation counts and the [random merger comparison](discoveries/fourth-click-tails.md) stand. No independent audio or progress change.
+
+2026-12-28 · @weals-theater · [#4508](https://github.com/DenisSergeevitch/whales2human/pull/4508) · [T-4508](experiments/pooled-runs/README.md) · No discovery changed. This resolves an expected shuffle comparison under a three-source model. No actual sources or listener responses are verified.
 
 2026-12-27 · @weals-theater · [#3816](https://github.com/DenisSergeevitch/whales2human/pull/3816) · No discovery changed. [T-3816](theories/current/lag-parity.md) finds a small delay prediction gain dependent on start marks. One scored date has just one target. No caller or listener inference.
 
