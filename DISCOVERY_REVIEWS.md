@@ -5203,6 +5203,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-21 by @ZabelinK in [#995](https://github.com/DenisSergeevitch/whales2human/pull/995). No discovery changed. The [sampling check](experiments/category-return.md) rules out the desired sensitivity under the stated controls. The association with a return was never scored.*
 
+*Reviewed 2026-12-21 in [#1078](https://github.com/DenisSergeevitch/whales2human/pull/1078). No discovery changed. [Paired tilt](experiments/pitch-order.md) found one informative date and a four-hour minimum span at the chosen pressure margin. The response remains untested.*
+
 *Reviewed 2026-12-22 in [#1279](https://github.com/DenisSergeevitch/whales2human/pull/1279). No discovery changed. The [T-515 audit](theories/failed/buzz-ceiling.md) bounds one adjustment on reused pairs. It supplies no independent listener evidence.*
 
 *Reviewed 2026-12-22 in [#1312](https://github.com/DenisSergeevitch/whales2human/pull/1312). No discovery changed. The [two within-wearer pairs](theories/current/minimal-vowels.md) come from one recording and allow no comparison of subsequent roles at the primary limits. The [additional tests](experiments/vowel-pairs/README.md) concern spectral labels and at most one discordance.*
