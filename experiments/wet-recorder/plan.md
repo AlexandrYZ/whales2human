@@ -144,3 +144,15 @@ ticks and bouts preclude treating the reference simulation as a field
 test. No power claim or new listener rule. An actual response test needs
 new synchronized, independently identified pairs and audited listening
 coverage. No progress-bar change.
+
+### Implementation note, 29 December, still before scoring
+
+For #4928 also show the primary comparison after removing all 078 and
+091 pair rows together (the 078b spike above 200 m, the 078c cut and
+the 091a gap). As a separate check keep only ticks where both tags'
+[t−60,t] samples are in the same attached segment, as defined in section 2
+on the rounded historical axis. These are exclusions, not a new fit
+of the Gulf coefficients. For the forward older control require the
+earlier end to be in the same A segment, flag incomplete history.
+The A shift changes only the A map. Use both local and A time scales
+when checking fault overlap with [t−60,t−1].
