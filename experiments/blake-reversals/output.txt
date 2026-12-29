@@ -49,7 +49,7 @@ Block     cue % calm % diff pp
 Median +0.74 pp, interval ranks 4, 13: -14.39 to +12.50 pp
 Mean dropping each block: -1.95 to +3.88 pp
 Strictly over +10 pp: 4/16, upper tail 0.989365
-setting   matched missed runs dates blocks   cue % calm % diff pp
+setting   matched no match runs dates blocks cue % calm % diff pp
 primary       538    224  263    24     16    35.28  34.77   +0.51
 toward        246     95  163    20     16    36.71  33.21   +3.50
 away          292    129  188    22     14    37.45  39.84   -2.39
@@ -61,3 +61,8 @@ week          538    224  263    24     10    28.60  31.57   -2.96
 same file      10    752    6     5      5    36.67  26.67  +10.00
 silent        765     29  340    25     17    34.84  32.19   +2.65
 Consistency prediction failed
+Follow-up: unmatched reversals 57 / 224
+Missing calm rate, cue %, calm %, difference pp, blocks over +10 pp
+                1    30.10  68.90  -38.80   1/20
+                0    30.10  17.62  +12.48   10/20
+Required 15

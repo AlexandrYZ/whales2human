@@ -17,7 +17,7 @@ def read(name, digest):
     path = ROOT / name
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError(f"Unexpected file: {name}")
-    with path.open(newline="") as source:
+    with path.open(encoding="utf-8", newline="") as source:
         return list(csv.DictReader(source))
 
 
@@ -96,11 +96,16 @@ def blocks(dates, gap):
     return result
 
 
+def rates(pairs):
+    """Mean of each arm with equal weight per input pair."""
+    return tuple(map(mean, zip(*pairs)))
+
+
 def average(values, key):
     groups = defaultdict(list)
     for i, pair in values.items():
         groups[key(i)].append(pair)
-    return {k: tuple(map(mean, zip(*group))) for k, group in groups.items()}
+    return {k: rates(group) for k, group in groups.items()}
 
 
 def report(pair):
@@ -113,7 +118,6 @@ def tail(n, k):
 
 
 def detail(prior, pairs, hits, day_scores, block_scores, block, show_rows):
-    control = {j for js in pairs.values() for j in js}
     cues = [r for r in prior.values() if r["cue"] == "buzz"]
     print("Available rapid runs, files, dates:", *(len({r[k] for r in cues})
                                                 for k in ("run", "file", "day")))
@@ -124,7 +128,7 @@ def detail(prior, pairs, hits, day_scores, block_scores, block, show_rows):
           f"{reuse.total()} links, maximum uses per control {max(reuse.values())}")
     print(f"Primary: {sum(hits[i] for i in pairs)} reversals,",
           f"{len(pairs)} matched, {sum(len(js)>1 for js in pairs.values())} ties,",
-          f"{sum(hits[j] for j in control)}/{len(control)} distinct calm rows reversed.")
+          f"{sum(hits[j] for j in reuse)}/{len(reuse)} distinct calm rows reversed.")
     signature = hashlib.sha256()
     examples = {}
     for i, js in pairs.items():
@@ -159,13 +163,31 @@ def detail(prior, pairs, hits, day_scores, block_scores, block, show_rows):
     return n, tail(n, wins), robust
 
 
+def missing(prior, hits, obs, block):
+    """Post-score selection check. Keep every observed target and all known matches."""
+    all_cues = [i for i, r in prior.items() if r["cue"] == "buzz"]
+    print("Follow-up: unmatched reversals",
+          sum(hits[i] for i in all_cues if i not in obs), "/", len(all_cues) - len(obs))
+    print("Missing calm rate, cue %, calm %, difference pp, blocks over +10 pp")
+    for value in (1, 0):
+        restored = {i: obs.get(i, (F(hits[i]), F(value))) for i in all_cues}
+        runs = average(restored, lambda i: (prior[i]["day"], prior[i]["run"]))
+        days = average(runs, lambda k: k[0])
+        full = average(days, block.get)
+        wins = sum(x-y > F(1, 10) for x, y in full.values())
+        print(f"{value:17}   {report(rates(full.values()))}   {wins}/{len(full)}")
+    n = len(full)
+    print("Required", next((k for k in range(n+1) if tail(n, k) <= F(1, 20)), "unattainable"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rows", action="store_true", help="print each primary match")
     args = parser.parse_args()
     prior, after, dates = inputs()
     results = {}
-    n = 0
+    n, p, robust = 0, 1, False
+    primary = None
     for v in ("primary", "toward", "away", "strict", "first", "firm", "no hum",
               "week", "same file", "silent"):
         pairs, skipped = match(prior, v)
@@ -180,9 +202,10 @@ def main():
         block = blocks(dates, 7 if v == "week" else 1)
         scored = average(days, block.get)
         if v == "primary":
+            primary = hits, obs, block
             n, p, robust = detail(prior, pairs, hits, days, scored, block, args.rows)
-            print("setting   matched missed runs dates blocks   cue % calm % diff pp")
-        pair = average(scored, lambda _: 0)[0]
+            print("setting   matched no match runs dates blocks cue % calm % diff pp")
+        pair = rates(scored.values())
         results[v] = pair[0] - pair[1]
         print(f"{v:10} {len(pairs):6} {skipped:6} {len(runs):4} {len(days):5} {len(scored):6}  ",
               report(pair))
@@ -192,6 +215,8 @@ def main():
         print("Consistent excess in this table")
     else:
         print("Consistency prediction failed")
+    if primary:
+        missing(prior, *primary)
 
 
 if __name__ == "__main__":

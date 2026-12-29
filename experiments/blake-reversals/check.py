@@ -1,7 +1,7 @@
 """Independent primary recount. SQLite matches integer slopes before labels are read."""
 import csv
 import sqlite3
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, timedelta
 from fractions import Fraction
 from hashlib import sha256
@@ -63,6 +63,7 @@ def main():
     # Drop the row weight at each level by averaging each arm separately.
     within = defaultdict(lambda: defaultdict(lambda: ([], [])))
     digest = sha256()
+    matched_rates = {}
     hits = tied = count = 0
     for i, group in groupby(pairs, key=lambda p: p[0]):
         controls = [j for _, j in group]
@@ -73,6 +74,7 @@ def main():
         observed, baseline = within[day][row["buzz"]]
         observed.append(Fraction(flags[i]))
         baseline.append(Fraction(sum(flags[j] for j in controls), len(controls)))
+        matched_rates[i] = baseline[-1]
         count += 1
         hits += flags[i]
         tied += len(controls) > 1
@@ -103,6 +105,28 @@ def main():
     tail = Fraction(sum(comb(n, i) for i in range(wins, n + 1)), 2**n)
     print(f"Equal blocks {float(a):.6f}   {float(b):.6f}   {float(a-b):+.6f}")
     print(f"Wins {wins}/{n}, upper tail {tail}")
+
+    # Additional check after the primary score. Accumulate the two extremes
+    # with each row's exact weight instead of re-averaging the hierarchy.
+    targets = list(db.execute("SELECT id, day FROM slopes WHERE arm='buzz'"))
+    neighbours = Counter(rows[i-1]["buzz"] for i, d in targets)
+    runs = Counter({d: len({rows[i-1]["buzz"] for i, t in targets if t == d})
+                    for d in {day for _, day in targets}})
+    start_of = {}
+    for day in sorted(dates):
+        previous = day - timedelta(days=1)
+        start_of[day.strftime("%Y%m%d")] = start_of.get(previous.strftime("%Y%m%d"), day)
+    days_in = Counter(start_of[d] for d in runs)
+    extra = sum(flags[i] for i, d in targets if i not in matched_rates)
+    print("All targets", len(targets), "unmatched hits", extra)
+    for fallback in (1, 0):
+        sums = defaultdict(Fraction)
+        for i, d in targets:
+            block = start_of[d]
+            weight = Fraction(1, neighbours[rows[i-1]["buzz"]] * runs[d] * days_in[block])
+            sums[block] += weight * (flags[i] - matched_rates.get(i, fallback))
+        wins = sum(v > Fraction(1, 10) for v in sums.values())
+        print(f"Missing calm {fallback}, mean {float(mean(sums.values())):+.6f}, wins {wins}/{len(sums)}")
 
 
 if __name__ == "__main__":
