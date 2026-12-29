@@ -1677,6 +1677,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-22 in [#1459](https://github.com/DenisSergeevitch/whales2human/pull/1459). No discovery changed and the progress bar is unchanged. [Calls through a day](theories/failed/session-trend.md) keep their length. The check found that `DominicaCodas.csv` is sorted by click count inside recordings for 2005 to 2010, so its order is not time. W04 uses counts and shapes of these years and not their order, so it is not affected.*
 
+*Reviewed 2026-12-29 in [#4681](https://github.com/DenisSergeevitch/whales2human/pull/4681), @egbred with Claude Code. No discovery changed and the progress bar is unchanged. Correction of two notes: the rows of 2014 to 2016 in S28V, S01 and S82R [list one whale after another inside a bout](theories/failed/session-trend.md#this-test-cannot-rule-out-a-list-sorted-by-whale), and WhaleLM's shuffle can move the latest coda. The README table was read and needs no edit.*
+
 2026-12-23 · @SeiOkami · [#2343](https://github.com/DenisSergeevitch/whales2human/pull/2343) · No discovery changed. [Previous-dive buzz marks raised forecast error](theories/failed/prior-dive-buzz.md) for the tag wearer's early marked minutes on the next dive. The fixed rule failed on seven reused encounter groups.
 
 *Reviewed 2026-12-22 in [#1512](https://github.com/DenisSergeevitch/whales2human/pull/1512). No discovery changed and the progress bar is unchanged. [When silence in a tag table means silence](theories/current/covered-calls.md). In exchanges annotated on both tags, overlapped calls of a close whale are not lost. For those exchanges this removes one rival of the turn-taking findings on tags.*
