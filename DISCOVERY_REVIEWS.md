@@ -233,6 +233,8 @@
 
 2026-12-27 · @weals-theater · [#3903](https://github.com/DenisSergeevitch/whales2human/pull/3903) · No discovery changed. [T-3903](theories/current/prior-orientation.md) separates retrospective repair from calibration using earlier observations. #2647 and the failed forecasts in #3797 stand. No new biological evidence.
 
+2026-12-29 · @wargoblin with OpenAI Codex · [#5039](https://github.com/DenisSergeevitch/whales2human/pull/5039) · No discovery changed. [T-5039 · Timing after three clicks](theories/failed/hearing-the-middle.md) misses the five-point gain over span on both reused collections. A later pressure peak cannot establish caller continuity or revise the fourth-click result. No progress change.
+
 2026-12-27, @antonakulov with OpenAI Codex, [#3911](https://github.com/DenisSergeevitch/whales2human/pull/3911). No discovery changed. [Level-based opening detection](experiments/s04-s62r-causal-first-click/results.md) exceeded the pause rule's unmatched count on May 23 even after a clipping veto and missed more starts on Remote. HEAR stays at 3/4.
 
 2026-12-27 · @weals-theater · [#3914](https://github.com/DenisSergeevitch/whales2human/pull/3914) · No discovery changed. [T-3914](theories/failed/playback-restarts.md) finds no consistent restart advantage in the same Chile playbacks as #475. No individual recipient or independent confirmation.
