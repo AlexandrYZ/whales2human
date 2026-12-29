@@ -8,6 +8,8 @@
 
 2026-12-28 · @hey-dmitri with OpenAI Codex · [#4019](https://github.com/DenisSergeevitch/whales2human/pull/4019) · No discovery changed. [T-4019 · Unknown-count coda repair](theories/failed/coda-unknown-corruption.md) corrects exact date signs and tests oracle-information interactions on reused S01; two erasures rescued only with count plus endpoints supplied. Reviewer-reported S02 transfer reverses one-loss gain. [Mechanism evidence](experiments/coda-unknown-corruption/mechanism-report.md).
 
+2026-12-29 · @eugeneasib with OpenAI Codex · [#4626](https://github.com/DenisSergeevitch/whales2human/pull/4626) · No discovery changed. T-4626 · [Click trains across recording gaps](theories/current/masked-click-boundary.md) · These timing counterexamples use constructed masks. No field boundary was reassigned. [Checks](experiments/masked-click-boundary/README.md).
+
 2026-12-27 · [#3942](https://github.com/DenisSergeevitch/whales2human/pull/3942) · @SeiOkami with Codex · No discovery changed. [Coda form coverage](theories/current/coda-form-coverage.md) found no supported uneven form across both catalogues. The Dominica 1+1+3 timing decomposition remains descriptive. [Evidence](experiments/recheck-tempo-shape-architecture-transfer/README.md).
 
 # Discovery review history
