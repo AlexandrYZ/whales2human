@@ -341,6 +341,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3882 · Blake lander motion](lander-shift.md) · Across four settings equal weighting of five shared cells gave 41 to 58 false shifts and 55 to 68 detections per 100. All angles with equal track weights gave zero false shifts and 98 to 100 detections. Check independent position and orientation records before applying any correction across 5 November 2019. @eugeneasib · [#3882](https://github.com/DenisSergeevitch/whales2human/pull/3882) Review update. Shared directions with ordinary weights gave 0 false shifts and 95–100 detections per 100. Equal cell weights caused the failure. With both recorders noisy the 705-only fit failed even under ordinary weights.
 
+[T-4555 · Which click has no counterpart?](hidden-click.md) · @weals-theater · [#4555](https://github.com/DenisSergeevitch/whales2human/pull/4555). A unique unmatched position can be a missing click or a false mark. Five of eight natural discrepancies are at the ends.
+
 [T-3556 · Narrowband pulse spacing matches 33 of 64 within-track pairs and 13 of 28 rivals](ipi-bandlimit.md). Use independently assigned sources and run detection separately at both rates.
 
 [T-3885 · Forecasting alternating paths](alternating-forecast.md) · Zero false splits and zero misses at 2 ms in every shared-mask cell. Full alternation left 142/512 misses at 0.5 ms and 512/512 at equal periods. Repeat with estimated path labels and uncertain calibration before using a timing veto. @eugeneasib · [#3885](https://github.com/DenisSergeevitch/whales2human/pull/3885) Review update. The planned screen passed only within its assumed drift range. In a post hoc full-alternation control, 0.50 ms/cycle drift from one emitter gave 357/512 false splits. Synthetic data only.
@@ -568,7 +570,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3018 · Early and late coda tilt](disjoint-coda-tilt.md) needs independently marked prefixes and continuous follow-up. The Pacific positive prediction failed, and the Mediterranean and Dominica matched comparisons remain open.
 
-[T-3404 · Paired acceleration](../failed/paired-effort.md) found gains on one of six dates. At the planned magnitude or smaller, [choosing the sign and size by date](../failed/paired-effort-bound.md) cannot reach 1% saving. [Removing the cap](../failed/paired-free.md) still gives at most 0.765%. The S2648R mtab_all stroke column is constant. Use independent stroke measures.
+[T-3404 · Paired acceleration](../failed/paired-effort.md) found gains on one of six dates. At the planned magnitude or smaller, [choosing the sign and size by date](../failed/paired-effort-bound.md) cannot reach 1% saving. [Removing the cap](../failed/paired-free.md) still gives at most 0.765%. The S2648R mtab_all stroke column is constant. Use independent stroke measures. [Updating by direction from earlier minutes](../failed/paired-online.md) left the recent mark helpful on one of six dates.
 
 [T-4096 · Which end has the longest gap?](edge-recount.md) · @weals-theater · [#4096](https://github.com/DenisSergeevitch/whales2human/pull/4096). Last leads in the Pacific and Mediterranean, first in Dominica. Compare fixed lengths with independently checked boundaries.
 
@@ -1545,7 +1547,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-2208 · One exchanged label pair affected more decisions after refitting](id-labelswap.md) | Over 37 eligible pairs, gallery-only changes averaged 1.84% versus 3.39% with refitting, with the same direction after every date omission. Test whether training-only information identifies influential pairs before manual review. |
 | [T-1508 · Transferring waveform search to one stereo tag](id-transfer.md) | Only 10/116 annotated interleavings survived search. All three rules matched 9/321 alerts versus 105/109 with supplied times. Test detection on continuous recordings with extra peaks independently adjudicated. |
 | [T-1155 · Spectrum at matched depths](matched-phase.md) | Inconclusive. Only two disjoint pairs from a single ATWOOD dive proxy on 2 March 2015 qualified. All four calls were a under both label sets. The plan required 20 pairs across four dates and ten discordances. Collect verified calls on both legs across dates with independent channel measurements. |
-| [T-2162 · Assigning four ungrouped marks to two prefixes](id-interleaveaudit.md) | Remote spectra assigned all four correctly on 85/93 pairs versus 75/93 by level. Both got 25/30 order reversals. Remove the known balance and include interrupted tracks. |
+| [T-2162 · Assigning four ungrouped marks to two prefixes](id-interleaveaudit.md) | Remote spectra assigned all four correctly on 85/93 pairs versus 75/93 by level. Both got 25/30 order reversals. [T-2165](../../experiments/id-partialstream.md) removed the balance constraint. [Check which intervals remain](../../experiments/id-partialstream.md#which-marks-need-a-second-look). |
 | [T-1561 · Joining six annotated marks](id-stitch.md) | 123/132 full proposals matched among 449 positives. F1 was 42.34% versus 27.27% without shape. Repeat on disjoint marks from unseen recording groups with independent source labels. |
 | [T-2236 · Fragmentation recurred for the same inserted train across backgrounds](id-donortransfer.md) | For 81 held hosts, mixing the same template history with five neighbors reduced Brier loss from 0.205 to 0.089. Evaluate prediction on previously unseen donor recordings. |
 | [T-2209 · Reviewing reference pairs by gallery weight](id-pairaudit.md) | Gallery weights caught 2.735 new mistakes and 3.678 lost hits in expectation versus 2.520 and 2.939 under random review. Evaluate real reviewer decisions before adopting any queue. |
@@ -1823,3 +1825,5 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 
 
 [T-4487 · How far to move a vertical forecast](buzz-direction-bound.md) · A small adjustment helped on two reused pairs. Cue specificity remains open.
+
+[T-4890 · Timing with a delayed first path](turning-ray.md) One of the two layered Blake exclusions survives 25 ms extra delay under the original directional assumptions. · [@weals-theater · #4890](https://github.com/DenisSergeevitch/whales2human/pull/4890)
