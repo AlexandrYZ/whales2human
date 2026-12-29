@@ -146,6 +146,8 @@ Pool starts within date and direction, then apply the original weights. Removing
 
 [Yes in a conditional sensitivity check](../../experiments/gap-order-depth/sensitivity.md). We added a half-metre signal to the answers in 16 constructed configurations. In the initial construction five passed all primary tests and none also passed both clock shifts with the addition tied to the scored original blocks. Other constructions allowed up to three of 16 through under the original caller timing. These constructed errors measure a limitation of the decision rule. They cannot estimate how often a whale responds.
 
+[Changing pressure directly](../../experiments/gap-order-depth/sensitivity.md#what-if-we-change-the-pressure-record-itself) also updates the next block for 152 of the 714 endpoints. With the half-metre correction imposed on the observed movement, the forecast passes every test except −2 s. At that setting it still loses by 0.108 m² even when the imposed displacement is identical at all three clock readings. The observed comparison above uses untouched pressure.
+
 ## Could an extra mark change the conclusion?
 
 **The cue is fragile.** In 250 of 714 directions, removing one click from the middle bin could switch which half was faster while both trains still passed all screens. That is 213 of 357 paired blocks. [Post-result audit](https://github.com/H1D/whales2human/blob/3a96b056e6e0baa922d04a11d064b4adfd6b13ca/experiments/gap-order-depth/review-plan.md#could-one-extra-mark-change-the-verdict-against-history) · [Replay](../../experiments/gap-order-depth/README.md#single-mark-deletions)

@@ -16,6 +16,10 @@ WORLDS = np.array(list(product((-1, 1), repeat=4)))
 
 def prepare(data, tags, offset, strict):
     rows = score.cases(data, tags, offset, strict, verbose=False)
+    return from_rows(rows, offset, strict, verbose=True)
+
+
+def from_rows(rows, offset=0, strict=False, verbose=False):
     day, side, t, x, h, s, y = map(np.array, zip(*rows))
     group = score.GROUP[day]
     counts = np.bincount(day * 2 + side, minlength=10)
@@ -38,7 +42,8 @@ def prepare(data, tags, offset, strict):
     change = check.predict(day, x, np.zeros_like(y), s)
     np.testing.assert_allclose(fitted(y + s) - f, change, rtol=0, atol=1e-10)
     retained = weights @ (s * (s - change)) / (weights @ (s * s))
-    print(len(y), "signed increment retained", retained)
+    if verbose:
+        print(len(y), "signed increment retained", retained)
 
     def decisions(target):
         pred = fitted(target)

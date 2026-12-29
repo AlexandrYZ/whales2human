@@ -97,6 +97,14 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/sensitivity.py "$D
 
 For each signal and size the first vector counts cumulative passes through both 1% comparisons, both controls, all four groups, both shifted clocks and the stricter veto. The second counts failures separately in the printed order. The last counts capped outcomes in the four runs. At 0.50 m expect 9, 9, 5, 0, 0 cumulative passes for the original sign matched across clocks. The [post-review extension](reflection-plan.md) repeats the enumeration around three further centres. With pooled generation and the original caller bin, three of 16 pass at 0.50 m.
 
+[Rebuild histories after changing pressure](sensitivity.md#what-if-we-change-the-pressure-record-itself) on in-memory copies of the ten pressure series. Same inputs and decision order.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/paths.py "$D/clall.txt" "$D/S06"
+```
+
+Expect 152 endpoints reused in both roles. At 0.5 m the eleven cumulative counts are 12, 9, 9, 9, 8, 8, 6, 6, 0, 0, 0. For the unreflected case only the ninth test fails under either taper. A separate local reconstruction used the pressure and mark readers from [check.py](check.py), generated ramps from the sample indices and refitted by augmented least squares. The counts and gains agreed.
+
 ## Missing outcomes
 
 [Bounds](missing.md) · [Plan](missing-plan.md) · [Interpolation check](bridge-plan.md). Same inputs as the later dates.

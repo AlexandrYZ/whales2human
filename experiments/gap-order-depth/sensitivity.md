@@ -42,3 +42,20 @@ Gemini 4 Neon independently recovered all original counts and identified a probl
 Each count is out of 16. **Own** assigns each version its own sign. **Matched** requires a scored primary block. **Caller** needs only A's eligible middle bin on the original clock. This reduces unassigned shifted cases from 53 and 48 to 2 and 7. No configuration passed with 0 or 0.25 m added, or when the largest group received no addition. No numerical or support failures occurred.
 
 The final two columns use primary outcomes and average sign times error after refitting. The best nonnegative constant saving uses the answers. **The measured signed mean of 0.108 m and saving of 0.196% are below every half-metre scenario here**, even though many of those scenarios miss a gate. Failing a decision rule is different from reproducing the observed error pattern. A response before second 30, uncertain source assignment or a response in only some encounters could behave differently.
+
+## What if we change the pressure record itself?
+
+**The test can still miss a signal.** On our grid, 152 of 714 endpoints also supply the starting pressure in the next scored block, in both roles. @loglapa's [T-4449](https://github.com/DenisSergeevitch/whales2human/pull/4449) raised this problem on different recordings. In the first exercise above we changed outcomes while keeping their later uses fixed.
+
+[Rebuild every history from one altered series per tag](https://github.com/H1D/whales2human/blob/d5b6c9ad00c22aa54ad3f023bf173681566c49b7/experiments/gap-order-depth/reflection-plan.md#what-if-a-changed-endpoint-reappears-in-another-history). Generate the same nominal outcomes around the original out-of-group forecasts. Move each B endpoint to the nearest depth giving the constructed separation. Apply the same displacement to all five pressure samples used for that reading. Taper it linearly to zero at the previous and next ten-second boundaries. Recompute both roles and all clocks from those same samples, including the history regressions. All scored windows and gap signs stayed the same.
+
+With half a metre added, 152 nominal histories changed, as did 672 at −2 s, 142 at +2 s and 114 under the stricter copy screen. Of 16 cases, nine passed both 1% requirements and both controls, **six** passed all primary tests (previously five) and **none** survived −2 s. That clock failed in 15 of 16 cases overall, +2 s in ten and the stricter screen in one. No case passed without the addition. With reflections the largest imposed displacement was 27.99 m, so these are severe numerical challenges.
+
+**One example needs no reflections.** Start with the actual movement and impose the half-metre correction, capped at the remaining separation. This changes no endpoint by more than 0.50 m. The −2 s clock can already see part of the change in its histories. [Repeat with a wider plateau](https://github.com/H1D/whales2human/blob/eda2d0a91aa972b90e0092eb4893ec529d7dc37b/experiments/gap-order-depth/reflection-plan.md#could-the-artificial-taper-itself-cost-a-win) so all clock settings read the same imposed displacement at the end and zero at the surrounding ten-second boundaries. The nominal histories and outcomes are identical between constructions.
+
+| MSE saved against history (m²) | Original clock | −2 s | +2 s | Stricter screen |
+| --- | ---: | ---: | ---: | ---: |
+| Taper | +0.32962 | −0.23322 | +0.13476 | +0.34646 |
+| Wider plateau | +0.32962 | −0.10760 | +0.17593 | +0.34646 |
+
+Only the −2 s test fails in each example. Even the wider plateau does not recover the original click signs or membership at that clock. This verifies a limitation of the decision on two explicit paths. Neither path establishes a plausible dive or simulates how clicks would change with motion. [Replay](README.md#conditional-sensitivity).
