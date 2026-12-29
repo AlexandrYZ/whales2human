@@ -44,7 +44,9 @@ Expect identical decisions and peaks and eight passing tests. The waveform score
 
 ## Rebuild the times and refit the bearings
 
-The following additional step needs the [two click tables and two coda files](https://github.com/raphaelorlev/whales2human/blob/255472e3ea5a2411b1b1efec79215c314d8b3556/experiments/coda-two-recorders/README.md#rebuild-from-published-detections) in `TABLES` and `STUDY` as described there. Use a separate, new `READER` folder. Review the [T-4679 reader](https://github.com/raphaelorlev/whales2human/blob/255472e3ea5a2411b1b1efec79215c314d8b3556/experiments/coda-two-recorders/replay.py) and [timing rules](https://github.com/raphaelorlev/whales2human/blob/255472e3ea5a2411b1b1efec79215c314d8b3556/experiments/coda-two-recorders/link.py) before running. The programs verify [their versions](reader.sha256) and use them locally. The coda inventory of @sergey-nechaev and @lemonleks stays pinned at ecd59266d2.
+The following additional step needs the [two click tables and two coda files](https://github.com/raphaelorlev/whales2human/blob/255472e3ea5a2411b1b1efec79215c314d8b3556/experiments/coda-two-recorders/README.md#rebuild-from-published-detections) in `TABLES` and `STUDY` as described there. Use a separate, new `READER` folder. Review the [T-4679 reader](https://github.com/raphaelorlev/whales2human/blob/255472e3ea5a2411b1b1efec79215c314d8b3556/experiments/coda-two-recorders/replay.py) and [timing rules](https://github.com/raphaelorlev/whales2human/blob/255472e3ea5a2411b1b1efec79215c314d8b3556/experiments/coda-two-recorders/link.py) before running. The programs verify [their versions](project-files.lock) and use them locally. The coda inventory of @sergey-nechaev and @lemonleks stays pinned at ecd59266d2.
+
+These SHA-256 values identify files from earlier project revisions. The lock keeps the original checksums and is checked before importing the readers. Separate input manifests cover the source data.
 
 ```sh
 mkdir -p "$READER"

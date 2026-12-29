@@ -16,7 +16,7 @@ FS = 16000
 
 def parent(folder):
     # Use the four T-4679 files in the specified versions. No downloads.
-    for line in (HERE/'reader.sha256').read_text().splitlines():
+    for line in (HERE/'project-files.lock').read_text().splitlines():
         digest, name = line.split()
         file = (ROOT if name.startswith('experiments/') else folder)/name
         with file.open('rb') as f:
