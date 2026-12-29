@@ -65512,6 +65512,17 @@ Expect `inner lunges 49 of the mother, 38 of the calf`, `real share 0.115, shift
 
 [T-2853 follow-up result](../theories/failed/named-hunt-pace.md) · [Plan](recheck-named-hunt-pace/plan.md) · [Aggregate output](recheck-named-hunt-pace/score.txt). Run the two commands in the [result's replay section](../theories/failed/named-hunt-pace.md#replay) with pinned S429C, S19A and the derived S06 wear table outside the repository. Expect 41 three-way forecasts and date-equal errors of 0.032899 for context, 0.037529 for the same wearer and 0.038500 for wrong wearers.
 
+## Boat recordings from other days
+
+[T-2648 · Timing before date checks](other-days/README.md) · @ivanbaluta · [#4619](https://github.com/DenisSergeevitch/whales2human/pull/4619)
+
+Ten of 45 other-day files in 2016 matched at least 60% of their marks.
+None cleared both margins at 30 ms. One passed with a shift alone.
+[Further controls](other-days/README.md#a-different-year-passes-the-main-test)
+gave a main pass on 1/41 files from 2015 and 2/115 short blocks.
+The date check caught all three. [Plan](other-days/plan.md) · [Inputs and replay](other-days/README.md#replay)
+· [Program](other-days/check.py) · [Tests](other-days/test_check.py)
+
 ## Pace on one day off Dominica
 
 [T-2768](../theories/current/pace-one-day.md) · [plan](pace-dominica/plan.md) · [program](pace-dominica/pace_day.py), [power](pace-dominica/power.txt), [score](pace-dominica/score.txt) · [second program](pace-dominica/second.py), [output](pace-dominica/second.txt) · [checks after the score](pace-dominica/after.py), [output](pace-dominica/after.txt)

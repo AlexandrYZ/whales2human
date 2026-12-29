@@ -86,6 +86,12 @@ After minus before has p = .071, and that rule still says "unclear". Scored with
 - It names the maker of a shared stretch. It does not recover when the other whale really began its dive.
 - A sensor check can depend on the rule for a win. On [784 matched pairs](../../experiments/score-pairs/README.md), a one-click shift changed 191 trained decisions and 193 untrained ones, only 53 in common (@ivanbaluta, [#4640](https://github.com/DenisSergeevitch/whales2human/pull/4640)). The trained score switched more often on just two of seven dates. Hold the projection formula fixed to test calibration itself.
 
+## Can a different day match a dive?
+
+[The boat timing test](../../experiments/other-days/README.md) by @ivanbaluta in [#4619](https://github.com/DenisSergeevitch/whales2human/pull/4619) repeated [#4616](https://github.com/DenisSergeevitch/whales2human/pull/4616) on ten other dates before checking the clocks. Ten of 45 recordings matched at least 60% of their marks, all in series shorter than 48. None led both the next dive and the best reversal by the required 20 percentage points.
+
+One 16 May recording passed with a shift alone against a 13 May dive. With scale free it gained one hit but each rival gained two. In a [post hoc check](../../experiments/other-days/README.md#a-different-year-passes-the-main-test), a 2015 file cleared both main margins against a 2016 dive (24/28 against 17 and 18). Two of 115 short blocks passed too. All three failed at 15 ms. Below 48 retained marks, treat a main match as unresolved unless the same dive also passes at 15 ms. Keep both comparisons and the date and clock checks. An independently identified source recorded on the same day is still needed to tell the caller from a neighbour.
+
 ## What would settle it
 
 [A whole artificial pulse on the nearest sample](../../experiments/nearest-pulse/README.md) reproduced the alignment pattern of [#4653](https://github.com/ivanbaluta/whales2human/blob/db39198c2784397807eb0f2b5a2c1a85a48fa8e1/experiments/pulse-grid/README.md) at two amplitudes (@ivanbaluta, [#4665](https://github.com/DenisSergeevitch/whales2human/pull/4665)). At 10 Hz the alignment advantage rose from 45.85 to 61.00 points at the same pulse total. Test whether the pattern survives when the scorer also reads only the nearest sample. The pattern alone cannot establish timing precision within a sample or identify a caller.
