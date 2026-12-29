@@ -5,7 +5,7 @@
 **A microphone near the sea floor hears a whale's click twice: straight, and again as an echo from the surface. Our tools find whales by the line that these echoes make, take the echoes out of the sound, and read the distance and the sea from them. The version so far, version 3, listened only to clicks 18 dB over the noise. @Tenischev asked why, and there was no reason. Version 4 listens to everything from 6 dB on. We locked it in public and only then read 392 recordings that no echo tool of ours had met, with the old and the new version side by side.**
 
 - **Taking echoes out holds in both regions.** Off the United States 43 of 100 loud echoes go instead of 30. Of the clicks known as straight 203 of 13,970 go with them, 191 before. That is within what the plan allowed. The islands have no such known clicks.
-- **Finding holds at the Pacific islands and not off the United States.** At the islands there are twice as many lines, and fewer are left when the sound is shaken. No microphone there can say how many of the lines are true. Off the United States it finds whales in 45 of 100 whale-minutes instead of 32, and of faint whales in 39 instead of 15. But we had also asked for more at the same reliability, and there the gain of 13 could be chance (−9 to +21).
+- **Finding holds at the Pacific islands and not off the United States.** At the islands there are more lines, and fewer are left when the sound is shaken. But 1,906 of them stand in six recordings flagged for a steady tick, and many are second lines in the same half-minute (found on 29 December, see below): half-minutes with a line are 16 of 100 more, not twice as many. No microphone there can say how many of the lines are true. Off the United States it finds whales in 45 of 100 whale-minutes instead of 32, and of faint whales in 39 instead of 15. But we had also asked for more at the same reliability, and there the gain of 13 could be chance (−9 to +21).
 - **The distance and the waves do not hold.** The new way to reckon the distance is no better than always saying 2.31 km. The tail of the echo does not follow the height of the waves in both regions.
 - **Three faults came to light.** The new finder threw away one of the best whales because its echo was too strong, it took an echosounder for whales, and it had no way to look back from a loud echo to a faint click. Three mends for this, made on the same sound, bring it to 48 of 100 whale-minutes off the United States. At the islands they change next to nothing. **That is practice and no proof.**
 
@@ -50,6 +50,18 @@
 The program had put backed lines first among lines of one score and could stop in the middle of them. Then it counted the minutes with all of them. Now a limit is tried only where a score ends, in every draw. This changed 1,800 of 10,000 draws. And it had drawn the first range 4,000 times and the second 2,000 times, where the plan says 10,000.
 
 **What the shaken sound says and what not.** We shake the times of all sounds, so echoes should no longer make a line. Fewer lines left means that fewer come from chance. But a strong echo can survive the shaking, and a machine or a wrong delay is not noticed by it. So these numbers are no count of false detections. How many of the lines at the islands are false stays open.
+
+**Found by us on 29 December, after the test: ticking recorders.** Six of the 187 island recordings are flagged for periodicity: taken together, the delays of version 4's lines in each of them lie close to steps of 20 ms. These six recordings hold 1,906 of its 8,756 lines. **That is a count of all lines in flagged recordings, not of ticks.** A single line there need not follow the clock: one at Saipan in July 2012 has a corrected delay of 289.4 ms, about midway between 280 and 300. How many of the 1,906 come from the recorder is open. In four of the six the sound itself, in the two short pieces that we looked at, has a tick 50 times a second, 6 to 8 dB over the noise. That is a device, most likely the recorder. Version 3 never hears it, because it starts at 18 dB. Version 4 can take such a row of ticks for echoes, and shaking the sounds does not give it away. We looked for this after the count, so the rule that flags a recording was made with the numbers known ([program](../experiments/mended-finder/ticks.py), [output](../experiments/mended-finder/ticks.txt), [the sound](../experiments/mended-finder/ticks_sound.txt)).
+
+| Islands | Version 3 | Version 4 | Version 4 more by |
+| --- | --- | --- | --- |
+| lines, 187 recordings | 4,069 | 8,756 | +136 of 100 (+83 to +219) |
+| lines, without the six recordings | 4,017 | 6,850 | +86 (+69 to +107) |
+| half-minutes with a line, 187 recordings | 3,600 | 4,158 | +16 (+4 to +30) |
+| the same, without the six | 3,559 | 4,011 | +13 (+2 to +26) |
+| loud clicks at a line gone, without the six | 4,207 of 24,902 | 5,299 | +4.0 less chance (+0.4 to +7.2) |
+
+*How to read it: the first two rows count every line, less those left in shaken sound for the last column. One whale can get several lines at once, so the rows with half-minutes say better how much more is heard.* The rules of the plan hold in every row, so no verdict changes. But "twice the lines" said too much. The mended version has the same fault: 1,909 of its 8,999 lines stand in the same six flagged recordings.
 
 ## Better and worse, both
 
@@ -97,7 +109,7 @@ Nothing else changed. The weights and the limit of version 4 stay as they were l
 - **Off the United States they help a little.** Nearly half of the gain is the one recording at Savannah. If the mended version is made as reliable as version 3, it finds 48.3 instead of 32.3, and here the range stays above zero (+3.8 to +24.7, counted the corrected way). The locked version had missed exactly this question. But the mends had seen this sound, so it does not turn the "no" into a "yes".
 - **At the islands they do nothing for a recording that we had not looked at.** All of the 243 additional lines come from the recordings on which the mends were chosen.
 - **What got worse:** 23 more straight clicks are lost. At Pearl and Hermes A 18 of 557 lines are left when the sound is shaken (1 of 477 before, by the milder shaking).
-- **Shaking by 20 ms had been too hard on version 3.** By 40 ms 4.3 of 100 of its lines at the islands are left, not 9.9. Its smeared strong echoes had been counted with the chance lines. The verdict of the test does not hang on it: version 4 has twice the lines.
+- **Shaking by 20 ms had been too hard on version 3.** By 40 ms 4.3 of 100 of its lines at the islands are left, not 9.9. Its smeared strong echoes had been counted with the chance lines. The verdict of the test does not hang on it.
 - **Distance and waves stay open** with every version.
 
 ## Correction to T-4255
