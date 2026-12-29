@@ -68425,3 +68425,14 @@ python3 -I experiments/s01-5r1-rubato-shape-lag1-perm/check.py --data-dir "$D" -
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
 
+### T-4815 · Elapsed time between qualifying deep segments vs. next-segment duration (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-elapsed-gap-vs-next-dur.md) · [Frozen plan](s429c-seg-elapsed-gap-vs-next-dur/plan.md) · [Score](s429c-seg-elapsed-gap-vs-next-dur/score.py) · [Independent check](s429c-seg-elapsed-gap-vs-next-dur/check.py) · [PR #4815](https://github.com/DenisSergeevitch/whales2human/pull/4815)
+
+```bash
+python3 experiments/s429c-seg-elapsed-gap-vs-next-dur/score.py --self-test
+python3 experiments/s429c-seg-elapsed-gap-vs-next-dur/score.py --data-dir "$DATA_DIR" --json-out /tmp/s429c-seg-elapsed-gap-vs-next-dur.json
+python3 experiments/s429c-seg-elapsed-gap-vs-next-dur/check.py --data-dir "$DATA_DIR" --json-in /tmp/s429c-seg-elapsed-gap-vs-next-dur.json
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0366` (`p=0.3725`, `86` tags, `1024` segments), `CHECK_PASS max_diff=2.776e-17`.
