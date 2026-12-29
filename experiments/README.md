@@ -14118,6 +14118,34 @@ gain. Expect 12 and 3 distinct late controls. Under fixed totals
 and independent doubled odds the chance of both gains being
 positive is .39096.
 
+## A beat in the ADEON sound
+
+[Page](../discoveries/sounder-beat.md) · [Plan](sounder-beat/plan.md) · Output: [the count](sounder-beat/count.txt), [a second program](sounder-beat/second.txt), [a line for each recorder](sounder-beat/after.txt), [the recordings of the rule](sounder-beat/practice.txt), [the effect on echo lines](sounder-beat/effect.txt) · Tables with SHA-256: [the test](sounder-beat/heard.csv), [the rule](sounder-beat/practice_heard.csv), [the Gulf of Maine](sounder-beat/maine.csv), [settings of the sounder](sounder-beat/sounder.csv) · [The first pass](sounder-beat/first), before the review of [#4601](https://github.com/DenisSergeevitch/whales2human/pull/4601)
+
+**The counts need no sound,** only Python 3.12 and NumPy (seconds):
+
+```sh
+cd experiments/sounder-beat; D=$(mktemp -d)
+python3 count.py test.csv heard.csv > "$D/count.txt"
+python3 count.py practice.csv practice_heard.csv > "$D/practice.txt"
+python3 after.py > "$D/after.txt"
+python3 test_pings.py > "$D/test_pings.txt"             # a made train with a known period
+for f in count.txt practice.txt after.txt test_pings.txt; do cmp "$D/$f" $f && echo "$f is the same"; done
+```
+
+Expected: 4 lines that end in "is the same". `python3 test_pings.py first/pings.py` tests the program of the first pass: 4 lines with WRONG.
+
+**From the sound,** with soundfile, too. `$OUT` is an empty folder outside the repository. The 425 recordings took us three minutes on four processor cores, the search one more.
+
+```sh
+python3 pings.py test.csv "$OUT/test"; python3 pings.py beats "$OUT/test" "$OUT/heard.csv"; cmp "$OUT/heard.csv" heard.csv
+python3 second.py "$OUT/test" heard.csv | cmp - second.txt
+python3 pings.py practice.csv "$OUT/rule"; python3 pings.py beats "$OUT/rule" "$OUT/practice_heard.csv"; cmp "$OUT/practice_heard.csv" practice_heard.csv
+python3 maine.py maine_list.csv "$OUT/maine" | cmp - maine.csv
+```
+
+`effect.py` reads tables of two public branches: `known/lines.csv` and `new/lines.csv` of [one-against-four](https://github.com/Tenischev/whales2human/tree/one-against-four/experiments/one-against-four), and `new/atlantic-lines.csv.gz` of [echo-version-4](https://github.com/Tenischev/whales2human/tree/echo-version-4/experiments/echo-version-4). `figure.py` draws the picture and needs Matplotlib.
+
 ## Paired swing
 
 [Evidence](../theories/failed/paired-swing.md) · [Plan and recorded decisions](paired-swing-plan.md)

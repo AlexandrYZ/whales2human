@@ -3565,6 +3565,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-21 in [#1036](https://github.com/DenisSergeevitch/whales2human/pull/1036). No discovery changed. [T-1036](theories/current/sign-ceiling.md) tests a statistical protocol on synthetic panels and three previously reported magnitudes. No new recipient evidence.*
 
+*Reviewed 2026-12-28 in [#4601](https://github.com/DenisSergeevitch/whales2human/pull/4601) by @Tenischev. A finding about machines added, none about whales, the progress bar unchanged. [A beat in the ADEON sound](discoveries/sounder-beat.md): three pulses every 3 s in the first recording of an hour are very likely the echosounder on the recorder's own frame. A planned test found them in 40 of 40 recordings where they had to be and in 0 of 381 others, but missed the time of the last ping (34 of 40, 36 needed). They made 4 to 6 of 100 echo lines of T-4255. Corrected on 29 December after the review: the program lost 1 ms every 30 s, so the period is 2.99999 s and not 2.99989 s, and lines after the last ping are no longer put down to the beat. The planned test comes out the same.*
+
 *Reviewed 2026-12-23 in [#2134](https://github.com/DenisSergeevitch/whales2human/pull/2134). No discovery changed. [T-2134](theories/failed/id-protocolshift.md) Three of four panels missed the transfer target.*
 
 *Reviewed 2026-12-24 in [#2535](https://github.com/DenisSergeevitch/whales2human/pull/2535). No discovery changed. [T-2535](theories/failed/id-audiochannel.md) Channel invariance fails. True sources are unverified.*
