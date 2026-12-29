@@ -1163,6 +1163,8 @@ main case order, fits, tag and omitted-date gains and the ten maxima
 at each rotation. Use global_id across files and cycle within each.
 
 
+[T-4427 · When a fourth pulse predicts a second peak](secondary-arrivals/README.md) · @wargoblin · [#4427](https://github.com/DenisSergeevitch/whales2human/pull/4427) · [Recount offline or replay the sound](secondary-arrivals/README.md#replay). On 56 selected MBARC dates, 286/657 short forecasts matched vs 4 and 4 at ±1.5 ms. [A rapid train](secondary-arrivals/example.txt) also fits two predicted peaks. [Open question](../theories/current/secondary-arrivals.md).
+
 **T-3875 · Early pairs and late echoes** · @eugeneasib · [#3875](https://github.com/DenisSergeevitch/whales2human/pull/3875) · The filter found 210/348 copies and rejected 18/348 distinct trains as echoes. Correlation found 60 copies and rejected 50 distinct trains. No tested condition met both limits. [Report and replay](echo-filter/README.md) · [Plan](echo-filter/plan.md) · [Output](echo-filter/result.txt). Review update. No planned condition reached 80% recall. The primary filter found 210/348 copies and called 18/348 distinct trains echoes. Interleaving frequencies post hoc raised recall to 256/348 (73.6%), still short. Post hoc review by [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3875#pullrequestreview-6521544270).
 
 ## Directional timing corrections
@@ -1508,6 +1510,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 
 [T-3797 · Signed pitch at the third click](../theories/failed/pitch-clock.md) · [Replay and sources](pitch-clock/README.md) · [Plan](pitch-clock/plan.md). Compare a cycle fitted before a call to recent movement, then add gap order. Change training and testing selection separately. Move all sensor times while keeping cases fixed.
 
+[T-4421 · Random review depth](random-reviews/README.md) · [Plan](random-reviews/plan.md) · [Calibration check](random-reviews/calibration.md) · [#4421](https://github.com/DenisSergeevitch/whales2human/pull/4421). How often must a search ask for more votes to estimate true adjacency at finite variance?
+
 [T-3808 · Moving source at fixed radius](axis-tolerance/README.md) · [Plan](axis-tolerance/plan.md) · [Result](../theories/current/axis-tolerance.md). Verify posture error bounds and continuous motion with all 226 paired arrivals.
 
 [T-3540 · Role changes on the tempo roster](role-jump/README.md) · [Plan](role-jump/plan.md)
@@ -1570,6 +1574,8 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 ```
 
 [T-3111 · Negative control](multi-timing/README.md) · [Report](../theories/failed/multi-timing.md)
+
+[T-3495 · How close can the source be?](translation-floor/README.md) · [Plan](translation-floor/plan.md) · [Proof](translation-floor/separation.md) · [Replay](translation-floor/README.md#replay). Four inputs, seven reports and 40 tests. Compare a 5 µs clock shift and a disputed first arrival.
 
 [T-3495 · Posture check](body-axis/README.md) · [Plan](body-axis/plan.md)
 
@@ -22679,6 +22685,20 @@ curl -o "$D/srtm15plus-goc.csv" 'https://coastwatch.pfeg.noaa.gov/erddap/griddap
 
 Expect follow +0.45 (p 0.0198), agreement +0.57, +0.47 with the floor out and the verdict NOT THE SEA FLOOR. Up to a minute each. Without the third argument `checks.py` leaves out the second chart.
 `review.py` holds the checks asked for in review: expect 1% taken out without 28 March, 44% without 29 March and 53% on 28 March alone, and "NOT THE SEA FLOOR" in 62% and 80% of the made-up seas where the floor is half and the chart is wrong by 100 and 150 m. It takes about a minute on six cores, most of it for the made-up seas.
+
+## A tide later
+
+[Fourth test of T-1401](../theories/failed/tide-return.md) · [plan and definitions](tide-return/plan.md) · expected output: [made-up seas](tide-return/power.txt), [score](tide-return/output.txt), [checks](tide-return/checks.txt), [second program](tide-return/recount.txt).
+Needs the two files of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) in `$D/GOC`, as for the two tests above, checked by hash. No chart and no other input. Python 3.11 or newer with NumPy 2.5.5 (`P`). The second program needs no packages. No manual steps.
+
+```sh
+"$P" -I experiments/tide-return/tide_return.py "$D/GOC" --plan
+"$P" -I experiments/tide-return/tide_return.py "$D/GOC"
+"$P" -I experiments/tide-return/checks.py "$D/GOC"
+"$P" -I experiments/tide-return/recount.py "$D/GOC"
+```
+
+Expect agreement +0.57 at the same time, -0.07 one to four tides later (36 pairs, 699 matches), a share of -0.13 and the verdict LESS THAN HALF IS THE TIDE. The first command reads the times of the hunts and no depth, and prints the limits of the rule from 2,000 made-up seas of each kind. Each command takes under a minute on six cores. The second program prints +0.5697, -0.0745 and a share of -0.131.
 
 ## Sonar onset
 
