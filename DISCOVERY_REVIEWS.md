@@ -135,6 +135,8 @@
 
 2026-12-27 · [#3967](https://github.com/DenisSergeevitch/whales2human/pull/3967) · @SeiOkami · No discovery changed. The [state-age forecast](theories/failed/s23-state-age-next-minute.md) increased Baseline Brier loss from 0.102257 to 0.103719. Sonar common support covered two of three required years.
 
+2026-12-29 · @SeiOkami with Codex · [#4920](https://github.com/DenisSergeevitch/whales2human/pull/4920) · No discovery changed. The [May timing audit](experiments/may-pending-wait-source-allocation/README.md) leaves a positive contrast under its waveform assignment screen, with one dominant sheet and no independently localized source.
+
 2026-12-28 · @weals-theater · [#4475](https://github.com/DenisSergeevitch/whales2human/pull/4475) · [T-4475](experiments/before-dive/README.md) · No discovery changed. Neither the Norwegian timing contrast nor the main forecast met its planned criterion. Same records, uncertain sources and no listener assignment.
 
 2026-12-28 · @weals-theater · [#4494](https://github.com/DenisSergeevitch/whales2human/pull/4494) · [T-4494](experiments/stamp-runs/README.md) · No discovery changed. A joint clock bound on reused Pacific marks establishes no physical caller identity, copying or listener behavior.
