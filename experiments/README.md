@@ -63837,6 +63837,15 @@ python3 -I experiments/slow-phase/score.py
 python3 -I experiments/slow-phase/check.py
 ```
 
+## T-2827 first visible hunting click
+
+[#4372](https://github.com/DenisSergeevitch/whales2human/pull/4372) · [Plan and hashes](first-visible/plan.md) · [Results](first-visible/README.md) · [Weekly output](first-visible/output.txt). Python 3.11+ standard library with the three checked-in T-2827 exports. Expect 162 pairs, paired gain from −1.8707 to −1.5438 ms at fixed loss risks, and a gain change of +8.9836 ms after shifting the control marks.
+
+```sh
+python3 -I experiments/first-visible/score.py
+python3 -I experiments/first-visible/check.py
+```
+
 ## T-2827 detection loss by slow-tick provenance
 
 [#3218](https://github.com/DenisSergeevitch/whales2human/pull/3218) · [Result](../theories/current/slow-click-beat.md#does-the-detection-loss-depend-on-which-slow-ticks-are-backed-by-marks) · [Plan](recheck-slow-click-recorder-loss/plan.md) · [Expected output](recheck-slow-click-recorder-loss/score.json)
