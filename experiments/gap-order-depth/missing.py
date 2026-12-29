@@ -42,15 +42,24 @@ def gaps(data, name, keys, y):
     return np.array(edges).T
 
 
-def bridge(edges, cap, signs, rms, margins):
+def bridge(edges, cap, signs, rms, margins, width):
     target, before, dt, after, wait = edges
+    assert np.all(dt > 1.5) and np.isfinite(wait).all()
+    mid_depth = (before + after) / 2
 
     def interval(v):
-        low = np.maximum(before - v * dt, after - v * wait)
-        high = np.minimum(before + v * dt, after + v * wait)
+        # Each leg must fit its longest time, and both must fit the whole gap.
+        radius = v * (dt + wait) / 2
+        low = np.maximum.reduce(
+            [before - v * dt, after - v * (wait + width), mid_depth - radius]
+        )
+        high = np.minimum.reduce(
+            [before + v * dt, after + v * (wait + width), mid_depth + radius]
+        )
         far = np.maximum(abs(target - low), abs(target - high))
         near = np.maximum(0, np.maximum(low - target, target - high))
-        return np.all(low <= high), cap - far, cap - near
+        possible = np.all(abs(before - after) <= 2 * radius) and np.all(low <= high)
+        return possible, cap - far, cap - near
 
     def tests(v):
         possible, low, high = interval(v)
@@ -77,18 +86,27 @@ def bridge(edges, cap, signs, rms, margins):
     dist = cap - signs * rms
 
     def feasible(z, v):
-        return (abs(z - before) <= v * dt) & (abs(z - after) <= v * wait)
+        # Time in seconds before 40. Intersect the two legs' time constraints.
+        earliest = np.minimum(width, dt - abs(z - before) / v)
+        latest = np.maximum(0, abs(z - after) / v - wait)
+        return latest <= earliest
 
     for v, expected in [(speeds[2] + 1e-6, True), (speeds[2] - 1e-6, False)]:
         assert (
             np.all(feasible(target + dist, v) | feasible(target - dist, v)) == expected
         )
     _, low, high = interval(speeds[1])
+    witness = np.clip(50 * signs, low, high)
+    dist = cap - witness
+    v = speeds[1] + 1e-7
+    assert np.all(feasible(target + dist, v) | feasible(target - dist, v))
     print(
+        "width",
+        width,
         "speeds: bridge, history, min RMS",
         speeds,
         "margins",
-        margins(np.clip(50 * signs, low, high)),
+        margins(witness),
     )
 
 
@@ -137,7 +155,9 @@ def bounds(rows, data, name):
     lower_sq = (wm @ (optimum**2) - lam * margins(optimum)[0]) / wm.sum()
     np.testing.assert_allclose(np.sqrt(lower_sq), lo, rtol=0, atol=1e-10)
     print("RMS bounds", lo, hi, "multiplier", lam, "margins", m)
-    bridge(gaps(data, name, keys, y), cap, s[missing], lo, margins)
+    edges = gaps(data, name, keys, y)
+    for width in (0, 1.5):
+        bridge(edges, cap, s[missing], lo, margins, width)
 
 
 def main(path, folder):
