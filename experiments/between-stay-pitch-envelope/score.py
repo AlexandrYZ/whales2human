@@ -158,7 +158,7 @@ def main():
     print(f"Witnesses: {total_hits}/{denominators.total()} retained gaps on "
           f"{len(retained_tags)} tags and {len(denominators)} dates")
     if omitted:
-        print(f"Leave-one-date-out witnesses: {min(omitted)}–{max(omitted)}")
+        print(f"Leave-one-date-out witnesses: {min(omitted)}-{max(omitted)}")
 
 
 if __name__ == "__main__":
