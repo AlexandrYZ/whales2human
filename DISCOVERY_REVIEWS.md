@@ -197,6 +197,8 @@
 
 2026-12-28 · @weals-theater · [#4475](https://github.com/DenisSergeevitch/whales2human/pull/4475) · [T-4475](experiments/before-dive/README.md) · No discovery changed. Neither the Norwegian timing contrast nor the main forecast met its planned criterion. Same records, uncertain sources and no listener assignment.
 
+2026-12-29 · @SeiOkami with Codex · [#4643](https://github.com/DenisSergeevitch/whales2human/pull/4643) · [Pitch between two calibrated orientations](experiments/between-stay-pitch-envelope/README.md). No discovery changed. The geometry limits what two endpoint pitch readings can rule out if an intermediate nose direction is allowed. The same-side test and the observed drifting-posture evidence are unaffected.
+
 2026-12-28 · @weals-theater · [#4494](https://github.com/DenisSergeevitch/whales2human/pull/4494) · [T-4494](experiments/stamp-runs/README.md) · No discovery changed. A joint clock bound on reused Pacific marks establishes no physical caller identity, copying or listener behavior.
 
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4642](https://github.com/DenisSergeevitch/whales2human/pull/4642) · No discovery changed. [T-269 reply weighting](experiments/recheck-reply-target-weighting/README.md) retained 87% and 79% of the cue-weighted gains across two spent S01 panels. With the shared-pace control the later gain became a loss. There is no new listener evidence.

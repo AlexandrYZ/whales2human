@@ -25128,6 +25128,8 @@ Use `acc` instead of `mag` to blame the accelerometer. Expect .4548, *p* .0158, 
 
 ## Posture that drifts
 
+The [short-arc pitch bound audit](between-stay-pitch-envelope/README.md) uses the pinned derived stay and gap tables with Python 3.11+ and Git. Its two commands reproduce and independently verify the geometry without tag recordings.
+
 [Ten tags whose posture drifts](../discoveries/drifting-posture.md) needs Python 3.12, NumPy and SciPy. `D/S06` holds the 27 `prh` files of [S06](../SOURCES.md#s06-depth-and-posture) v2 ([checksums](nose-axis/inputs.sha256)), for example from the [archive](https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2). `CODAS.csv` is the [S19A](../SOURCES.md#s19a-retagged-deployment) table. Each takes less than a minute.
 
 ```sh
