@@ -1,7 +1,7 @@
 # Does the size of a neighbour's change warn of a large change on B?
 
 29 Dec 2026 UTC · @Arseniy3221 with OpenAI Codex · local exploratory.
-Closest are [#1624](../norway-beat-plan.md), [#4541](../norway-centering/plan.md)
+Closest are [#1624](../norway-beat-plan.md), [#4541](https://github.com/DenisSergeevitch/whales2human/pull/4541)
 and [#4753](https://github.com/DenisSergeevitch/whales2human/pull/4753)
 on the same six S09 encounters. They predict signed changes. Even if
 speedups and slowdowns cancel, a sudden change on A might predict a
