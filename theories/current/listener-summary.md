@@ -84,6 +84,8 @@ hit had already moved 8.87 m deeper in the previous 15 s.
 
 **A limit on comparing strokes after shared hunting clicks.** On one Norwegian pair, drawing comparison trains from the presumed caller gave [9 of 26 close comparisons](caller-controls.md) against 12 required. The second tag recorded 2.22 fewer strokes after shared clicks against 1.11 fewer at comparable times. Accounting for the prior change left 0.33. Even freely choosing the comparison delay within three seconds could not add a tenth case. [Earlier stroke forecast](../failed/shared-effort.md) · [Search activity check](https://github.com/DenisSergeevitch/whales2human/pull/3252)
 
+**How much can better caller labels buy?** On the same Norwegian pair, [T-4855](clock-roles.md) reduced Brier error by 0.02093 in 13 inferred recipient minutes and by 0.000109 across 2,503 wearer-minutes. Two earlier shifts did better locally. For the ten-second rule, even perfect answers at one recipient minute per stretch could save at most 0.004880 over the full grid at 50 ppm drift and 20 ms order allowance. This ceiling changes with coverage and timing.
+
 [A five-second check of T-2069](../failed/after-clicks-stop.md) found 24 breaks after a neighbouring train disappeared and 28 after it continued in 303 matched comparisons. Loss of detections in a direction can reflect movement across a sector edge. A synchronized second view could distinguish this from a true stop.
 
 On the reused T-2911 click records, the retrospective hunt-start flag gave 16 hits against 9.96 expected on 69 long-stay comparisons. Six hits remained, against 5.53 expected, when the recorded bout had to reach click 302 before the focal whale's next listed hunt click. Six of ten lost hits were within 3.5 seconds of the focal whale's first click, at which the focal whale was already about 210–410 m deep. Excluding the last minute in T-2911 left 9 hits against 8.4 expected. These timings give little support for advance warning of surface departure. [T-3103 availability audit](../failed/long-stay-cue-availability.md)
@@ -103,6 +105,8 @@ On 93 cases with both earlier and later matches, the other track helped estimate
 
 **A close pair at a recorder can be far apart at the animals.** In [T-4535](two-clocks.md) two arrays recorded gaps of 6.75 and 231 ms. Both sources would have received the other click at least 73 ms after their own under the direct-path and calibration assumptions, or 39 ms in the layered check. Keep the clicks in the history and check exposure separately.
 
+[T-4890](turning-ray.md) tightens that layered limit. With a 25 ms allowance the 31 October pair still gives at least 18.825 ms both ways if the bearings bound the shortest paths. The other pair gives only 4.862 ms in one direction. At one of the October peaks two accepted directions differ by 31.3862°. Peak selection remains unresolved. Removing files with possible hum leaves neither example.
+
 **A "no" excludes only what its interval leaves out, or what its page planted and found.** Of 49 failed whale tests on any question, drawn at random, at most about a third (35%) could have found an effect of plausible size ([T-1467](fair-chance.md)). Tests with a known or planted answer:
 
 | Found | Missed |
@@ -119,6 +123,8 @@ On 93 cases with both earlier and later matches, the other track helped estimate
 **Could the whole group pause together?** In a [separate test of joint gaps](../../experiments/group-hush/README.md) ([#3691](https://github.com/DenisSergeevitch/whales2human/pull/3691)), two tracks broke together once in 85 calls, against one expected. A third track kept clicking in that example. The rule passed in 12 of 100 trials with a shared draw per encounter and 10 with independent draws per track and call. This survey still cannot distinguish those habits.
 
 **A third direction cannot exclude selective loss.** In a [two-recorder calibration at Blake](../failed/joint-gap-witness.md), another train continued through 51 of 133 planted joint pauses and through the same 51 selective losses. The second recorder exposed all selective losses but could itself miss both tracks. Only one natural forecast had a match.
+
+**A nearby direction can carry the same rhythm.** In [two gaps at Blake](coda-two-recorders.md), the expected sector of the second recorder had at most one mark. Looking 15° to the side found six in each, including a triplet at the prior pace. Only seven directions had a unique pre-call link.
 
 **A control where hearing is certain.** *Added 25 December 2026 in [#2814](https://github.com/DenisSergeevitch/whales2human/pull/2814):* for hunting beaked whales the companions were counted on the listener's own tag. One more of them foretells less than 0.15 SD of change in the listener's depth in the next minute. For its pauses that holds only just, and its click level is undecided ([T-2814](../failed/heard-company.md)).
 
@@ -164,6 +170,7 @@ In the [first-start check](../failed/buzz-entry.md), 27 of 81 positive targets w
 - **When can you tell the call is isolated?** In [T-3797](../failed/pitch-clock.md) phase increased squared error by 4.63% overall. With isolation checked through click three it saved 7.41%, or only 1.07% when training on all eligible cases. Shift the sensor clock without changing membership.
 - **The whale's own last move forecasts as well.** Beat that first.
 - **A forecast can point the wrong way about cause.** In [T-3775](dive-sign.md), the exact same call and dive records are compatible with a short hold, no effect or a short acceleration. Look for independent changes in transmission among verified emissions. A recorder missing a label cannot provide that comparison.
+- **Which side filled a gap?** [In 33 coda cases](../failed/side-of-gap.md), the side predicted by drift alone accounted for 10 disappearing gaps, the other side alone for 9. In 14 either side sufficed. Timing on two instruments gave no reliable directional advantage across dates.
 - **A cue that works before it exists.** In 90 dives a companion's *next* hunt told more than the one just heard ([T-1369](../failed/companion-depth.md)). Try the event after the decision too.
 - **Deleting shared clicks can make two apparent pauses.** In [T-2679](../failed/s429c-paired-pause-synchrony.md), 129 of 8,235 forecasts where both measures changed supplied 69% of a small gain. In the [T-3149 audit](../../experiments/shared-gap-accounting/README.md), the earlier pause on the other tag raised error by 0.118% on 7,649 rows with unchanged pause measures.
 - **A missing beat can precede the warning.** In [Blake case 7](../../experiments/ble-pause-clock/README.md), restoring one peak 6.5 ms before the cue reset the clock used to predict a pause.
@@ -178,6 +185,7 @@ In the [first-start check](../failed/buzz-entry.md), 27 of 81 positive targets w
 - **One train can look like a newcomer.** A constant-delay screen accepted four of nine drifting copies in a short forecast rule. Checking changing delays rejected all four on the same examples ([T-3719](../failed/early-neighbour.md)).
 - **One date carries the result.** Leave out the largest date and the strongest whale together.
 - **One displacement must work in both directions if the control represents a shared alignment.** In [T-3895](clock-couplings.md), using opposite shifts for the two views of each pair and closing the triangle of tags increased the spread of [T-429's](../failed/next-click.md) simultaneous pace comparison but decreased it for changes ten seconds apart. Each direction kept its original shifts. The response verdict stands.
+- **Check when the other receiver heard the pulse.** In [T-4710](../failed/buoy-votes.md) only 117 of 308 accurate transfers had every required witness mark before the target. Even those could need time to rule out another match. A second witness mostly filled missing estimates.
 
 A [third-listener check](../failed/third-listener.md) adds an example outside the original review. In a Norwegian foraging trio an apparent contrast after two overlapping buzzes was already visible before the pair. In the separate Dominica coda test most vocal comparisons came from one date.
 
