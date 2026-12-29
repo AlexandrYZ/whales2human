@@ -8,6 +8,8 @@
 
 [T-4240 · Every positive fixed copying weight lost on seven reused dates](copy-weight.md)
 
+[T-4240 · Estimating the first coda’s ending helped less than weighting five for the other role](unfinished-count.md)
+
 [Row repair sensitivity](../../experiments/count-repair/README.md) · [#4604](https://github.com/DenisSergeevitch/whales2human/pull/4604) · Smaller loss, same zero optimum.
 
 [T-4576 · Ordered intervals failed to improve count forecasts on 14 reused dates](ordered-rhythm.md)

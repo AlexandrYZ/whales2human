@@ -12,6 +12,8 @@
 
 These tests copy only the class of A’s clicks visible strictly before B starts. Later clicks change 220 of 339 recent classes. [Testing every fixed weight](../failed/copy-weight.md) puts the best gain at zero on those seven dates and below .000031 bits even without March 2. [Timing and repetition](../failed/copy-weight.md#does-context-rescue-the-forecast) cost .0156 bits per return. Recent agreement rose from 63/339 to 218/339 when later clicks were revealed.
 
+[Estimating the ending before B’s first click](../failed/unfinished-count.md) improved the estimate of A’s own count. For B’s count it gained .0094 bits per return over B’s recent history. Giving the same weight to five on those same cued returns gained .0293. Both scores average over all 991 returns by date.
+
 [Row repair sensitivity](../../experiments/count-repair/README.md) · On the same seven dates, the proposed S19A repairs leave the best constant copying weight at zero and reduce the context loss to .00229 bits with S01 starts.
 
 [T-4576](../failed/ordered-rhythm.md) used the most recent eligible nonfocal prefix. Only clicks before the focal onset counted, with a required gap of 0.35 to 5 seconds since the last visible click. Adding its ordered interval shares to count, duration and recency cost 0.025 bits per focal onset on 595 pairs across 14 reused dates.

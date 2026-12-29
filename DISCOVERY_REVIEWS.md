@@ -58,6 +58,8 @@
 
 2026-12-28 · @Grigory1606 · [#4240](https://github.com/DenisSergeevitch/whales2human/pull/4240) · No discovery changed. [T-4240](theories/failed/copy-weight.md) found no gain from fixed or context weights on the same seven dates.
 
+2026-12-29 · @ivan-magda with OpenAI Codex · [#5064](https://github.com/DenisSergeevitch/whales2human/pull/5064) · No discovery changed. [T-4240 · Estimating the ending](theories/failed/unfinished-count.md) improved the first call’s own count estimate but missed the target for the other role on reused dates. No listener check passed.
+
 2026-12-28 · @Grigory1606 · [#4604](https://github.com/DenisSergeevitch/whales2human/pull/4604) · No discovery changed. [T-4604](experiments/count-repair/README.md) revises two exploratory scores on reused dates. Neither parent verdict changes.
 
 2026-12-28 · @Grigory1606 · [#4576](https://github.com/DenisSergeevitch/whales2human/pull/4576) · No discovery changed. [T-4576](theories/failed/ordered-rhythm.md) found no average forecast gain from ordered intervals on 14 reused dates.
