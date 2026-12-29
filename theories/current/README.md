@@ -63,11 +63,15 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4057 · After a companion's coda, does the listener close the depth gap?](companion-coda-depth.md) On four spent Dominica pairs, 12 companion Focal codas had both whales at least 5 m deep and at least 10 m apart. None had 8 matched quiet controls. The floor asked for 20 scored cues. New paired dates with frequent like moments are needed.
 
+[T-4515 · Strictly causal 6-channel S08 test of W01](s08-causal-6ch-w01.md) · @kirill-developer · [#4515](https://github.com/DenisSergeevitch/whales2human/pull/4515). Pre-registered strictly causal 3-hydrophone bearing-locked test across `556` untouched `S08` minutes (`43,661` detected 6-ch clicks, `18` encounters; `v2` `DEV` calibration passed: `6/6` truncation, `91.6% / 98.1%` recovery, null `-0.0685 / -0.1643`). Gate 0 `UNDERPOWERED`: `5` eligible trains in `Stratum A` (`r1` `2/4`, `r2` `2/5`, `0` matched peers), `0` in `Stratum B` (`T-1539` confirms only `1` W01 opening inside the `556` min). Seek fresh multi-channel rapid-coda arrays outside Hawaii.
+
 [T-3972 · Can two recorders rescue a seven-click test?](timing-curvature.md) Compare the two halves across independently picked recordings of the same call. The halves share one click.
 
 [T-3922 · A Gulf tag recorded a played coda](gulf-playback.md) 65 reported dives, 14 unbracketed runs. Two date codes fit only by extending beyond the listed clicks. No bracketed fit. Look for the dated stimulus and aligned audio, then compare ordinary surfacings.
 
 [T-3915, pitch at the first buzz mark](s299r-buzz-opening-pitch.md). The extra 5.96° divides into 2.96° at the opening and 3.00° between the opening and the mean. Resolve the timing with continuous pitch and pressure on unused dives.
+
+[T-4513 · Do the outer tracks close in after faster clicks in the middle?](outer-depth.md) Six later runs against eight required, closure error rose 4.03%. · [@weals-theater · #4513](https://github.com/DenisSergeevitch/whales2human/pull/4513)
 
 [T-4230 · Will another recorder agree?](ear-vote.md) The fourth channel beat counting by 5.60 points but lost to the fitted triple by 1.06. Check loudness on a new day.
 
@@ -77,14 +81,24 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3901 · Which hunting clicks must be heard?](collision-coverage.md) With delays varying each minute, a mask of all close marks takes at most 1,449/8,603 in any direction. A post-click-only mask at 0.5 s leaves 8,983 of 18,053 potential triggers. Measure arrivals and availability inside the 15 ms windows.
 
+[T-4493 · Which Pacific starts must overlap?](clock-bound.md) · @alitsvin · [#4493](https://github.com/DenisSergeevitch/whales2human/pull/4493) · Seek independent subsecond data.
+
 [T-3791 · What one recorder can say about a whale from its echoes](echo-forensics.md) Exploratory tool. An echo alone gives neither depth nor distance, and on a tag it gives the depth only if the tagged whale calls. Repeat the depth rule on another tagged whale.
 [T-3895 · One clock per tag in a shifted comparison](clock-couplings.md) Eight dates, 22 directions. With independent dates, simultaneous pace SD rose from .216 to .332–.340. Later change SD fell from .245 to .206–.214. Prespecify the joint controls on new synchronized tags.
+
+[T-4516 · Can pulse loss be independently verified?](pulse-loss.md) Under direct propagation even equally long lists can require losses on both sides. Verify on independently localized trains. · [@weals-theater · #4516](https://github.com/DenisSergeevitch/whales2human/pull/4516)
+
+[T-4497 · Which labeling mistake matters with three roles?](three-roles.md) · A small error can reverse the expected shuffle sign even with visible misses. Under exact calibration a selected off-diagonal probability fixes the chain. · [@weals-theater · #4497](https://github.com/DenisSergeevitch/whales2human/pull/4497)
 
 [T-4464 · Which agreements to verify?](hidden-audits.md) On artificial additions all disagreements can be verified without excluding a broken error bound when prevalence is unknown. Known balance changes the answer. · [@weals-theater · #4464](https://github.com/DenisSergeevitch/whales2human/pull/4464)
 
 [T-4439 · Which FRAM echo route fits an independent arrival?](fram-path.md) · @alitsvin · [#4439](https://github.com/DenisSergeevitch/whales2human/pull/4439) · Two measured delays leave multiple locations.
 
+[T-4494 · Can a schedule force changes when every pair fits one line?](stamp-runs.md) On 27 Pacific dates it can. Verify direct arrivals, copies and independent callers. · [@weals-theater · #4494](https://github.com/DenisSergeevitch/whales2human/pull/4494)
+
 [T-3891 · Which voice stays fixed?](switch-cuts.md) 1,897 paired steps. The same +.04951 gives .042 excluding every original start and .061 allowing them, independently .056. Holding change counts gives .097 or .044 depending on the anchor. Choose the anchor on biological grounds before seeing new dates.
+
+[T-4496 · When two searches share a channel](pair-rotation.md) Vary the pair. Entire records can conceal opposite true signs. How precise must independent checks be? · [@weals-theater · #4496](https://github.com/DenisSergeevitch/whales2human/pull/4496)
 
 [T-3890 · Testing personal timing against a shared day shift](wearer-cycles.md) All 11 name rankings reproduced but 0 of 20 tag cells permit a check. Historical 1+1+3 means require at least 135.98 ms worst error. Repeat the same pairs across days within a recorded context.
 
@@ -162,6 +176,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4051 · Which caller role is worth checking?](role-check.md) For two hidden roles, a check of one endpoint linked to its own mark can recover the true switching fraction with a separate gap audit. Test calibration by context before using the method.
 
+[T-4498 · Continuity across the call](pace-source-change.md) · In 74 artificial cases, a switch between steady trains and a 3% interval increase on one train gave the same +0.02956 log change with 20 clicks per side. This demonstrates ambiguity after detection. Its frequency in the Gulf is unknown. @eugeneasib · [#4498](https://github.com/DenisSergeevitch/whales2human/pull/4498)
+
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
 
 [T-4098 · Which click could have moved?](click-differences.md) · @weals-theater · [#4098](https://github.com/DenisSergeevitch/whales2human/pull/4098). Two records can constrain differential marking variance. Test separate annotation and between-click error dependence on new calls.
@@ -192,6 +208,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3317 · Direction from BLE delay differences](ble-vector-bounds.md) · @eugeneasib · [#3317](https://github.com/DenisSergeevitch/whales2human/pull/3317). Nominally 259.4 m at 59.7° from north. Held dates give 21.66 ms mean error versus 177.21 ms reversed. At up to 14 m height difference the angular bound reaches 30.8°. Check independent clock and ranging references across the change in tilt.
 
+[T-4504 · Unequal errors in a plane test](plane-intervals.md) · Study 192 ruled out a plane in 221/244 separate synthetic paths versus 210/244 with three checks. Understating errors rejected 488/488 true side and surface images. No field result or whale count. This assumes aligned paths and valid error bounds. @eugeneasib · [#4504](https://github.com/DenisSergeevitch/whales2human/pull/4504)
+
 [T-3852 · Which partner row survives](history-links.md) · 106/1,527 last rows change on five reused dates, 102 under individual switches. Length eligibility changes at zero starts. Removing all duplicates instead of preserving local histories loses 40/193 eligible starts. Keep recorder histories intact and test hidden intervening calls against a second tag. @eugeneasib · [#3852](https://github.com/DenisSergeevitch/whales2human/pull/3852) Review update. Disputed cuts change 106/1,527 last partner rows and leave 96 with none. Eligibility changes at zero starts for ten calls, eight for eleven. File order determines which tag loses most. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3852#issuecomment-8121854764).
 
 [T-3573 · Removing center samples leaves much of a planted spectral prediction](coda-background.md). [One tag read high on 16/16 openings](../../experiments/opening-transfer/README.md). Check both classes and direct paths on new encounters.
@@ -210,6 +228,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3570 · The spectral prefix beats pace across oceans but loses to a simple repeat rule](spectrum-export.md). Freeze both rules on fresh recordings and verify when each label becomes available.
 
+[T-4499 · Linked control draws](linked-draws.md) · With nine of ten control keys shared, reversing tag order changed an exact synthetic upper tail from 0.01 to 0.10. A symmetric coupling preserved both margins in 630/630 settings. A post-selection example gives no estimate of partial overlap or impact on real tags. @eugeneasib · [#4499](https://github.com/DenisSergeevitch/whales2human/pull/4499)
+
 [T-3857 · Motion on the sample grid](motion-phase.md) · 605/1,082 correct on 541 paired windows. Equal-date accuracy was 56.30% against 50.17% for grid-preserving shifts and 54.79% for equal synthetic impulses. Compare independently attributed clicks on new recordings with different sample rates. @eugeneasib · [#3857](https://github.com/DenisSergeevitch/whales2human/pull/3857) Review update. Four dates leave the 1.51-point lead over equal impulses undecided (approximate paired 95% interval −26.2 to +29.3 points). Neither control comparison excludes zero. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3857#issuecomment-8122503296).
 
 [T-3538 · All 3,939 EM710 survey records predate the release by nearly a week](survey-repeats.md). Check repeat swath coverage and resolution in EK80 before scoring any targets.
@@ -224,6 +244,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3863 · Resolution after rematching](coda-resolution.md) · Best worst-case detection was 73/222 (32.9%) at 1.05–1.30 s, with at most 10/222 null rejections. No tested lag passed. Obtain independently timed direct paths and caller labels for overlapping codas. @eugeneasib · [#3863](https://github.com/DenisSergeevitch/whales2human/pull/3863) Review update. Refusals cap worst-case detection at 62.2%. At +1.05 s lag and +110 ms offset, the three sessions contribute 0, 44 and 29 hits among 26, 44 and 38 answers. The denominator stays 222. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3863#issuecomment-8122508351).
 
+[T-4505 · Forecast sample timing](pace-eligibility.md) · In a synthetic replay a later gap excluded one otherwise eligible call. Adding a sixth eligible call removed the first from the draw. This concerns retrospective selection only. No effect size or outcome leakage is inferred. @eugeneasib · [#4505](https://github.com/DenisSergeevitch/whales2human/pull/4505)
+
 [T-3568 · Array timing separates mixtures and also splits a single copied train](path-overlap.md). Test verified overlapping sources and measured echo filters on a withheld receiver.
 
 [Forecast credit on two routes](../../experiments/echo-reply/README.md) · A one-whale comparison depends on a single receiver.
@@ -237,6 +259,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3567 · Only one of 60 files is stereo and its second channel looks like a copy](stereo-copy.md). Verify channel routing and repeat on documented spaced receivers.
 
 [T-3567 · Two delays in PAMGuard](stereo-copy.md#can-resampling-make-one-channel-look-like-two) · A deliberate switch between copies preserves the split in all 11 later histories. Require independently documented routing.
+
+[T-4500 · Shared timing within encounters](shared-hunt-phase.md) · With ten independent synthetic encounters and four files apiece, one event passing both questions has probability 10.74% at fully shared phase, versus 0.0133% under independent files. This is a constructed lower bound for passing, with no field error rate implied. @eugeneasib · [#4500](https://github.com/DenisSergeevitch/whales2human/pull/4500)
 
 [T-3583 · Two empty repertoires block a full photo-group comparison](photo-forms.md). Resolve the two empty groups and obtain independent field keys before comparing archives.
 
@@ -304,6 +328,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3598 · A fitted delay cannot reliably assign competing click lists to tags](tag-motion-clicks.md). Repeat with independent source labels and new encounters.
 
+[T-4501 · Which call gets the credit?](single-credit.md) · @weals-theater · [#4501](https://github.com/DenisSergeevitch/whales2human/pull/4501). With fixed endpoints, crediting the earliest or latest cue changes the sign of a ten-second contrast.
+
 [T-3898 · Background and unit coverage](background-unit.md) · 409 supported clips supply 151 A, zero D and 258 F. The stricter residual screen leaves 23, zero and 47. No three-unit fold qualifies. Obtain independently linked clips from separate dates for all three units and check residual peaks before classification. @eugeneasib · [#3898](https://github.com/DenisSergeevitch/whales2human/pull/3898) Review update. The alternative map contained no D row before audio checks. No D clip was tested. Even outside the format warning no date holds two units.
 
 [T-3552 · Previous delay wins on one date and shifted predictions beat both fits](autec-echo.md). Seek independent direct and reflected arrival labels before range inference.
@@ -320,9 +346,15 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3900 · When a spectral letter settles](early-spectrum.md) · Later spectra revised none of 6,456 letters. The rule differed from the export at 120 positions. On 3,984 interior positions the equal-date error was 1.64% versus 9.34% for repetition. Test the full measurement from raw waveforms with independently timed detection and label delivery. @eugeneasib · [#3900](https://github.com/DenisSergeevitch/whales2human/pull/3900) Review update. The planned rule retained 98.24% nonterminal agreement. Post hoc, six bins instead of seven corrected all 120 disagreements with zero new errors across 6,456 released spectra. Real-time availability remains untested.
 
+[T-4506 · Planting a missed start](planted-gaps.md) Keep the hidden label with the answer. Can reference timing verify equal search sensitivity on naturally missed starts? · [@weals-theater · #4506](https://github.com/DenisSergeevitch/whales2human/pull/4506)
+
 [T-3547 · Same-end curvature can change the two-train contrast by at most one path maximum](curvature-bound.md). Pair the direction and timing at each arrival and independently constrain its range.
 
+[T-4495 · Which independent role checks narrow the true switch rate?](switch-range.md) · Endpoint models for the full frequency interval at a fixed expected shuffle sign. Can the two retained classes be calibrated separately? · [@weals-theater · #4495](https://github.com/DenisSergeevitch/whales2human/pull/4495)
+
 [T-3902 · Spectral runs across oceans](spectral-runs.md) · Full gain was −0.1168 nats on 23 Galápagos dates and +0.0385 on 14 Dominica dates. At actual changes the gains were −0.0542 and −0.0788. Fixed 75% repetition beat the run model both ways. Evaluate frozen persistence and run forecasts with independent endpoint marks and spectral labels computed at a documented time from new audio. @eugeneasib · [#3902](https://github.com/DenisSergeevitch/whales2human/pull/3902) Review update. The fixed 75% rule had already been scored on the Galápagos dates. A repeat rate learned solely from the training ocean also beat the run model both ways, including every date omission.
+
+[T-4508 · Can two outside calls separated by one wearer call resolve the shuffle comparison?](pooled-runs.md) · The true change rate alone may not determine the expected shuffle sign. Compare the ends of two different three-start patterns. · [@weals-theater · #4508](https://github.com/DenisSergeevitch/whales2human/pull/4508)
 
 [T-3600 · A range rule overpredicts preserved intervals on hidden array channels](audible-listeners.md). Calibrate channels and test verified codas over new paths before counting listeners.
 
@@ -411,6 +443,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3214 · A pressure dip and recovery during descent](descent-pause-resumption.md) found earlier same-excursion comparisons for 13 of 43 eligible marked openings. Six pairs supported the placebo. Seek better-covered pressure and independently assigned arrivals.
 
 [Pauses underway before the opening](pause-age.md) yielded one match at the same pause age and no recoveries on either side. Require histories within continuous recording coverage.
+
+[T-4514 · One reflected trajectory](shared-track.md) · @weals-theater · [#4514](https://github.com/DenisSergeevitch/whales2human/pull/4514). Four measurements can rule out a fixed reflection that passes every triple.
 
 [T-3422 · Testing an early BLE AMAR384 north on the next recording](ble-departure-heading.md) · @eugeneasib · [#3422](https://github.com/DenisSergeevitch/whales2human/pull/3422). 45 calibration blocks gave a test median error of 0.87° on 107 blocks. The earlier published north did even better at 0.38°. Large centre or tilt changes can reverse the pass. Repeat the heading check on another approach with measured source and receiver positions.
 
@@ -930,6 +964,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-2421 · One changing course](course-again.md) | On three other dates companions off Dominica again shared what their own past did not foretell about their course (+.19, p = .007, as planned). A turn in the same ten minutes was not shown there. Turns over half an hour were, in one of the three pairs (100a/b); for the other two it hangs on the compass repair. Score signed turns on new pairs. |
 | [T-2868 follow-up · Preceding companion turn](prior-companion-turn.md) · @SeiOkami [#3073](https://github.com/DenisSergeevitch/whales2human/pull/3073) | Fixed forecast failed on two reused dates. Past turn error 42.26° vs baseline 40.42° and later comparator 41.26°, 50 directed forecasts. Bring new paired tags with independently checked clocks and frames and several deep bouts per date. |
 | [T-2912 · Can rejecting delayed replicas rescue both labelled edges on masked mixtures?](blind-replica-test.md) | Micro F1 rises from 0.180 to 0.451 on 273 constructed scenes. Both spans are right in only 36/182 two-file scenes. Compare one versus two sources explicitly before assigning peaks, with an independent field key for real turns. |
+| [T-4490 · Estimating noise from the past](past-noise.md) | A half-second shift nearly removed the benefit of a three-second median on unchanged mixtures. Test continuously varied offsets against independent annotations. |
 | [T-1671 · The pulse interval of one whale, depth and the last dive](cold-head.md) | The interval is not shown to change with depth or after a deep dive, ±1%. A wearer stays within about 2% on 14 of 17 tags. sw106a seems to hold two whales under one label. |
 | [T-624 follow-up · Fourth marked range](prey-range-update.md) | Only 8 fourth returns across one dive from 25 eligible histories and 23 forecasts. Mean errors 0.585 m for the newest rate, 0.504 m for the preceding rate and 1.578 m for unchanged range. Test continuous return coverage across independent tag deployments. |
 | [T-624 follow-up · Prey-return closure and buzz onset](prey-closure-buzz.md) | Gain .000424 Brier across 23 dives from one whale, below .002 required. Use independently marked echoes and movement on other tags to test whether closure adds to the forecast. |
