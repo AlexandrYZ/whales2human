@@ -91,10 +91,19 @@ def read(cache, row):
 def main(cache, folder):
     assert not cache.is_relative_to(HERE.parents[1])
     cache.mkdir(parents=True, exist_ok=True)
+    # The independent checker must know which inputs produced the local tables.
+    inputs = manifest(folder)
+    pinned = (folder / "slices.csv").read_text(encoding="ascii")
+    target = cache / "slices.csv"
+    if target.exists():
+        if target.read_text(encoding="ascii") != pinned:
+            raise ValueError("Different panel in cache. Use a separate directory.")
+    else:
+        target.write_text(pinned, encoding="ascii", newline="\n")
     recordings = catalog(cache)
     previous = {s.split()[1]: s.split()[0] for s in
                 (HERE.parent / "s09-wideband-slices.sha256").read_text().splitlines()}
-    for row in manifest(folder):
+    for row in inputs:
         assert recordings["Recordings/"+row["file"]] == row["source"]
         path = path_for(cache, row)
         if not path.exists():

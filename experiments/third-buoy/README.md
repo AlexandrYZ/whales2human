@@ -13,8 +13,8 @@ over A, B and C.
 
 ## Recount without downloading recordings
 
-Run from the repository root using Python 3.10+ with NumPy. The synthetic
-test and audio replay also need SciPy. Reference run on Python 3.12.10,
+Run from the repository root using Python 3.10+ with NumPy and SciPy.
+The score command needs only NumPy. Reference run on Python 3.12.10,
 NumPy 2.5.3, SciPy 1.18.1, one BLAS thread. Keep assertions enabled.
 
 ```sh
@@ -28,9 +28,8 @@ The first three commands use these small tables and the [existing buoy
 tracks](../s09-wideband-rows/README.md). Expect 38/41 vs 23 at best,
 two tied D comparisons in gaps, 50/53 vs 11 joint matches on visible
 middles and two flagged visible links to one D mark. The last command
-creates a weak pulse
-with known delays, moves the D mark against the prediction, removes it,
-then supplies two competing D brackets.
+creates a weak pulse with known delays, moves the D mark against the
+prediction, removes it, then supplies two competing D brackets.
 
 * [pairs.csv](pairs.csv) counts six directions per date. Anchors and
   trains repeat for the two targets. `unique` precedes collapsing witnesses.
@@ -79,9 +78,11 @@ python -I experiments/third-buoy/visible.py CACHE experiments/third-buoy
 python -I experiments/third-buoy/separation.py CACHE
 ```
 
-The first command verifies the archive catalogue, original slices,
-conversion and [code inputs](inputs.sha256). See [slices.csv](slices.csv)
-for file start offsets, official whole-file hashes and both sample hashes.
+The first command checks the archive catalogue and [code inputs](inputs.sha256)
+and records the panel in CACHE. For missing arrays it fetches and checks
+the original samples and converts them. It verifies the converted samples
+on every run. See [slices.csv](slices.csv) for file start offsets, official
+whole-file hashes and both sample hashes.
 `raw` covers Top, A, B, C at 100 kHz in Pa. `converted` covers A, B, C,
 Top at 16 kHz scaled by 1/512. Both hash contiguous little-endian float32
 rows without a file header. A different floating-point build may fail
