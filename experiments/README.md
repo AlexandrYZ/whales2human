@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+**T-3751 · Surface calls and deep search.** [Replay and inputs](../theories/current/surface-to-search.md#replay) · [Plan](surface-to-search/plan.md) · [Counts](surface-to-search/output.txt) · [Recount](surface-to-search/recount.txt). Expect 29 projections on one dive, with no depth-matched control.
+
 [T-4515 · Strictly causal 6-channel S08 test of W01](../theories/current/s08-causal-6ch-w01.md) ([#4515](https://github.com/DenisSergeevitch/whales2human/pull/4515)) · [Plan](s08-causal-6ch-w01/plan.md) · [Replay](s08-causal-6ch-w01/README.md) · [Results](s08-causal-6ch-w01/results.txt). Run `python3 -I experiments/s08-causal-6ch-w01/recount.py` offline (`ALL CHECKS PASS`; `5` eligible trains in `Stratum A`, `0` in `Stratum B`, `0` matched peers, Gate 0 `UNDERPOWERED`).
 
 [T-4383 · Two Cabrera releases](paired-release-check/README.md) · [Plan](paired-release-check/plan.md). Run `python3 -I experiments/paired-release-check/check.py` with network access. Expect 6,147 FLAC fingerprint matches, no shared basenames and five flagged endpoint discrepancies.
@@ -90,6 +92,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 [T-3914 · Did a clan match restart calling in Chile?](../theories/failed/playback-restarts.md) · [Plan](playback-restarts/plan.md) · [Replay](playback-restarts/README.md). Includes private transcription format, scan verification, a second SQL implementation and exact overlap checks.
 
 [T01 · Fork at the same dive stage](../theories/failed/fork-swap.md) · [Plan](fork-swap/plan.md) · [Inputs and replay](fork-swap/README.md). Check 55 matches and the single remaining two-tag comparison.
+
+[T-426 · Two late peaks](../theories/failed/peak-delay.md) · [Plan](peak-delay/plan.md) · [Replay](peak-delay/README.md#replay) · [Independent count](peak-delay/check.py). Insert delays and detection errors in 211 measured histories and check the exact recovery ceiling.
 
 [T-3903 · Could one know the pitch from the sensor prefix?](../theories/current/prior-orientation.md) · [Plan](prior-orientation/plan.md) · [Replay](prior-orientation/README.md). Includes a prior-only estimator, paired suffix perturbations, independent dive refits and a geometric sign test.
 
@@ -565,6 +569,9 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 
 [T-1362 · Two disputed starts](two-start-clocks/README.md) · [Plan](two-start-clocks/plan.md) · [Output](two-start-clocks/output.txt) · [Independent count](two-start-clocks/check.txt). On pinned S429C expect 56 and 21 earlier matches, one conflict and an April lead of 0.8297 s after one second of travel.
+
+
+[T-3719 · Early neighbour](../theories/failed/early-neighbour.md) · [Replay and inputs](early-neighbour/README.md). Two short windows recovered 1/9 new pairs and accepted 4/9 drifting copies.
 
 
 [T-297 · Which side adds inward speed?](../theories/failed/which-side.md#replay) · [Plan](which-side/plan.md) · [Scores](which-side/output.txt). On the two April 1 tags expect 3/9 for the listener, 1/9 for the caller, 6/9 for history and 3/9 before the cue.
@@ -1519,6 +1526,8 @@ python3 -ISB experiments/two-clocks/quick.py
 [T-3378 · Count visible at entry](../theories/failed/count-at-entry.md#replay-and-limits) · [Plan](count-at-entry/plan.md). Expect 225 changes in 991 choices and −0.01720 bits from copying with 10% weight.
 
 [T-2862 · Forecast from 50 m](../theories/failed/descent-click-forecast.md#limits-and-replay) · [Plan](descent-click-forecast/plan.md) · [Output](descent-click-forecast/output.txt). Verify 86 descents on S06 and S429C. Expected Brier gains −.005902 raw and −.001910 after removing matches.
+
+[T-1930 · Matched descent partners](../theories/current/descent-partners.md#limits-and-replay) · [Plan](descent-partners/plan.md) · [Output](descent-partners/output.txt) · [Recount](descent-partners/check.txt). Offline exact comparison using the forecast counts above. Expect at most two groups and 432/1225 recovery with randomized ties for fourfold odds.
 
 [T-1889 · Cross-view search gaps](recheck-shared-search-gap/README.md#replay) · [Frozen plan](recheck-shared-search-gap/plan.md). Expect two bridges in three linked gaps versus 0/24 displaced middles, with 3,131/3,131 planted one-view omissions recovered versus 0/3,131 after deletion in both views.
 
@@ -16224,6 +16233,8 @@ predicted IDs and credit for both models.
 
 [T-3847](../theories/current/norway-heading.md) · [#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847) · [Table, programs and commands](tagged-course/norway/README.md) · [Plan of the test](tagged-course/norway/plan.md) · [Score](tagged-course/norway/score.txt).
 
+[T-3847 · Relative turns after a buzz](../theories/failed/relative-swimmer-turn.md) · [Plan](relative-swimmer-turn/plan.md) · [Two page ranges and replay](relative-swimmer-turn/README.md) · [Counts and controls](relative-swimmer-turn/results.txt).
+
 ## Two more tagged whales and their companions
 
 [Page](../discoveries/tagged-companions-course.md), [plan](tagged-course/third/plan.md). Python 3.11, NumPy and SciPy. `D` holds the `prh` files of [S06](../SOURCES.md#s06-depth-and-posture) v2 and, for `after.py`, the table `s19a.csv` as in [the first test](#do-tagged-whales-share-a-course).
@@ -20687,6 +20698,12 @@ runs have verified the inputs. It rebuilds cases and both forecasts from
 those inputs without importing the scorer. Expect exclusions 2383, 2550,
 2554 and `matched 461` with maximum discrepancy below 10⁻⁸.
 
+## T-3720 First sustained rise
+
+[Plan](trio-rise/plan.md) · [Sources, commands and results](../theories/failed/trio-rise.md#replay).
+On S148M and S160W expect 51 and 45 marked votes. The
+[recount](trio-rise/check.py) verifies all 429 forecasts.
+
 ## T-372 Trio activity
 
 [Plan](trio-effort-plan.md) · [Results](../theories/failed/trio-effort.md)
@@ -23075,6 +23092,8 @@ can weight any other table: give it a CSV with the columns date, estimate and se
 
 [Counting each stretch of posture once](posture-once/README.md) rebuilds the five-click comparisons and checks every largest set of disjoint windows. The report gives both replay commands and a counterexample.
 
+[T-4034 · Shared posture backgrounds](../theories/failed/overlap-background.md) · [Plan](overlap-background/plan.md) · [Replay](overlap-background/README.md). Two implementations recover both signs 8048/10000 times on shared traces versus 9321 with independent backgrounds.
+
 ## Alike codas, alike moves
 
 [T-1079](../theories/failed/same-call.md) · [plan and definitions](same-call/plan.md) ·
@@ -23462,6 +23481,8 @@ Expected output:
 The checker prints the same values. No manual steps.
 
 ## Sudden movement after a coda
+
+The [two-tag clock audit](jerk-order/README.md#coverage-and-replay) compares 43 paired last clicks with jerk crossings. One sample changed order with a fixed offset. The same 20 windows remained positive.
 
 The [cross-sensor follow-up](coda-jerk-corroboration/README.md#replay) compares acceleration excursions with persistent magnetic changes and includes implanted-signal controls.
 
@@ -24436,6 +24457,8 @@ eligible cues vs 5/8,997 grid moments.
 ## Stroke pause after a coda
 
 [Shared moments](stroke-turnover/README.md) compares the original and revised pitch readings in the same training and test rows. Both gains were negative on 81 shared cues and 12,369 controls. The replay includes an independent refit.
+
+[T-426 · Previous descents](descent-coast/README.md#repeat) · [Plan](descent-coast/plan.md) · [Score](descent-coast/score.py) · [Recount](descent-coast/check.py). On sw061b expect 49 eligible marks on seven dives, three comparisons by movement and two also matching recent calls.
 
 [Two-cycle period audit](recheck-stroke-period/README.md) follows this test on seven reused dates. It compares period recovery with wider-band motion and checks earlier opportunities in the same dive.
 
@@ -53696,6 +53719,12 @@ P="$D/env/bin/python"; E=experiments/left-before-click
 
 `checks.py`, `together.py`, `codas.py`, `tag_errors.py` and the last two lines of `recount.py` were written after the score. No click times, depths or single delays are printed.
 
+## Shallow return order
+
+[T01 · Result and replay](../theories/failed/ascent-order.md#reproduce) · [Plan and pairs](ascent-order/plan.md).
+With the pinned S429C table and 14 S06 v2 files run `python3 -I experiments/ascent-order/score.py "$D"`.
+Expect 22 forecasts, 18 scored orders and 17 correct from motion.
+
 ## The first minute after a known stop
 
 [T-2509](../theories/current/known-ascent.md) · [Plan and file versions](known-ascent-plan.md) · [Original comparison](https://github.com/DenisSergeevitch/whales2human/pull/2501).
@@ -63197,6 +63226,8 @@ Expected: [check](surely-other/check.txt), [gates](surely-other/gates.txt), [sco
 
 ## Depth scale of the Azores tag
 
+[T-4284](../theories/current/echo-toolbox.md). `python3 -I experiments/echo-toolbox/check.py` recounts the comparison of the new echo commands and the four ships, standard library only, 1 second. Expect `scored rule 19, found again 18, new 2` and `heard 2, passed 0: NO VERDICT`.
+
 [T-3791](../theories/current/echo-forensics.md). `python3 -I experiments/echo-forensics/check.py` recounts the calls with an echo, standard library only, 2 seconds. Expect `calls tested: 11774 with an echo by the plan's rule: 19`. `replay.py` repeats every score with the program. The program in Rust is in [tool/](echo-forensics/tool/README.md).
 
 [T-2753](../theories/current/azores-depth-scale.md). `python -I experiments/azores-depth-scale/check.py INPUT_DIR` with three files of [S-AZORES-ECHO](../SOURCES.md#s-azores-echo-surface-returns-and-pressure), numpy and scipy, about 5 seconds. Expect `Echo depth / tag depth: 1.098`. [Rules](azores-depth-scale/plan.md).
@@ -68122,6 +68153,138 @@ python3 -IB check.py "$DATA"
 Expect six tests, 777 original pairs, 340 measured windows and 37
 rises with the click run still continuing. Keep `$D` private.
 
+### T-4212 · Depth-matched, buzz-free (>0.50 s) last vs. first click-bout pace in S429C (NOT_SUPPORTED)
+
+[Result](../theories/failed/s429c-depth-matched-first-vs-last-bout-gt05.md) · [plan](s429c-depth-matched-first-vs-last-bout-gt05/plan.md) · [scorer](s429c-depth-matched-first-vs-last-bout-gt05/score.py) · [stdlib verifier](s429c-depth-matched-first-vs-last-bout-gt05/check.py). Reuses pinned `S429C` (`clall.txt`, `ListOfTagsUsed.txt`, SHA-256 verified) outside the repository; no separate license identified; local analysis only.
+
+```bash
+python3 -I experiments/s429c-depth-matched-first-vs-last-bout-gt05/score.py --self-test
+python3 -I experiments/s429c-depth-matched-first-vs-last-bout-gt05/score.py --data-dir "$D" --json-out "$D/t4212.json"
+python3 -I experiments/s429c-depth-matched-first-vs-last-bout-gt05/check.py --data-dir "$D" --score-json "$D/t4212.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0049`, `p = 1.0000`), and `CHECK_PASS max_diff=1.735e-18`.
+
+### T-4211 · Depth-matched [200, 400] m ascent vs. descent regular click pace (>0.50 s) in S429C (NOT_SUPPORTED)
+
+[Result](../theories/failed/s429c-descent-vs-ascent-regular-ici-200-400m.md) · [plan](s429c-descent-vs-ascent-regular-ici-200-400m/plan.md) · [scorer](s429c-descent-vs-ascent-regular-ici-200-400m/score.py) · [stdlib verifier](s429c-descent-vs-ascent-regular-ici-200-400m/check.py). Reuses pinned `S429C` (`clall.txt`, `ListOfTagsUsed.txt`, SHA-256 verified) outside the repository; no separate license identified; local analysis only.
+
+```bash
+python3 -I experiments/s429c-descent-vs-ascent-regular-ici-200-400m/score.py --self-test
+python3 -I experiments/s429c-descent-vs-ascent-regular-ici-200-400m/score.py --data-dir "$D" --json-out "$D/t4211.json"
+python3 -I experiments/s429c-descent-vs-ascent-regular-ici-200-400m/check.py --data-dir "$D" --score-json "$D/t4211.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0758`, `p = 0.0120`), and `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4192 · Within-date click count vs. mean click interval across Mediterranean BAL and HEL (S782M) (NOT_SUPPORTED)
+
+[Result](../theories/failed/s782m-nclicks-vs-mean-ici.md) · [plan](s782m-nclicks-vs-mean-ici/plan.md) · [scorer](s782m-nclicks-vs-mean-ici/score.py) · [stdlib verifier](s782m-nclicks-vs-mean-ici/check.py). Reuses pinned `S782M` (`med.csv`, SHA-256 `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`, `clean`, 33 `T-3340` duplicates excluded) outside the repository.
+
+```bash
+python3 -I experiments/s782m-nclicks-vs-mean-ici/score.py --self-test
+python3 -I experiments/s782m-nclicks-vs-mean-ici/score.py --data-dir "$D" --json-out "$D/t4192.json"
+python3 -I experiments/s782m-nclicks-vs-mean-ici/check.py --data-dir "$D" --score-json "$D/t4192.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0411`, `p = 0.4815`), and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4189 · Opening pair ratio ln(ICI2 / ICI1) in Mediterranean 4-click codas across BAL and HEL (S782M) (NOT_SUPPORTED)
+
+[Result](../theories/failed/s782m-4click-gap2-vs-gap1-symmetry.md) · [plan](s782m-4click-gap2-vs-gap1-symmetry/plan.md) · [scorer](s782m-4click-gap2-vs-gap1-symmetry/score.py) · [stdlib verifier](s782m-4click-gap2-vs-gap1-symmetry/check.py). Reuses pinned `S782M` (`med.csv`, SHA-256 `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`, `clean`, 33 `T-3340` duplicates excluded) outside the repository.
+
+```bash
+python3 -I experiments/s782m-4click-gap2-vs-gap1-symmetry/score.py --self-test
+python3 -I experiments/s782m-4click-gap2-vs-gap1-symmetry/score.py --data-dir "$D" --json-out "$D/t4189.json"
+python3 -I experiments/s782m-4click-gap2-vs-gap1-symmetry/check.py --data-dir "$D" --score-json "$D/t4189.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0405`, `p = 0.0024`), and `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4186 · Final vs. opening interval ratio ln(ICI4 / ICI1) in Pacific 5-click codas (S02) (NOT_SUPPORTED)
+
+[Result](../theories/failed/s02-5click-last-vs-first-ici-ratio.md) · [plan](s02-5click-last-vs-first-ici-ratio/plan.md) · [scorer](s02-5click-last-vs-first-ici-ratio/score.py) · [stdlib verifier](s02-5click-last-vs-first-ici-ratio/check.py). Reuses pinned `S02` (`pacific_coda_data.csv`, SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`) outside the repository.
+
+```bash
+python3 -I experiments/s02-5click-last-vs-first-ici-ratio/score.py --self-test
+python3 -I experiments/s02-5click-last-vs-first-ici-ratio/score.py --data-dir "$D" --json-out "$D/t4186.json"
+python3 -I experiments/s02-5click-last-vs-first-ici-ratio/check.py --data-dir "$D" --score-json "$D/t4186.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.5007`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4184 · Edge vs. interior interval ratio in Pacific 5-click codas across REG and SH clans (S02) (NOT_SUPPORTED)
+
+[Result](../theories/failed/s02-5click-edge-vs-interior-ratio.md) · [plan](s02-5click-edge-vs-interior-ratio/plan.md) · [scorer](s02-5click-edge-vs-interior-ratio/score.py) · [stdlib verifier](s02-5click-edge-vs-interior-ratio/check.py). Reuses pinned `S02` (`pacific_coda_data.csv`, SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`) outside the repository.
+
+```bash
+python3 -I experiments/s02-5click-edge-vs-interior-ratio/score.py --self-test
+python3 -I experiments/s02-5click-edge-vs-interior-ratio/score.py --data-dir "$D" --json-out "$D/t4184.json"
+python3 -I experiments/s02-5click-edge-vs-interior-ratio/check.py --data-dir "$D" --score-json "$D/t4184.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.1813`, `p = 0.0001`), and `CHECK_PASS max_diff=8.674e-19`.
+
+### T-4178 · Within-whale swell state (Swell) vs. median click interval in S299R (NOT_SUPPORTED)
+
+[Result](../theories/failed/s299r-rc-swell-vs-ici-med.md) · [plan](s299r-rc-swell-vs-ici-med/plan.md) · [scorer](s299r-rc-swell-vs-ici-med/score.py) · [stdlib verifier](s299r-rc-swell-vs-ici-med/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
+
+```bash
+python3 -I experiments/s299r-rc-swell-vs-ici-med/score.py --self-test
+python3 -I experiments/s299r-rc-swell-vs-ici-med/score.py --data-dir "$D" --json-out "$D/t4178.json"
+python3 -I experiments/s299r-rc-swell-vs-ici-med/check.py --data-dir "$D" --score-json "$D/t4178.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0685`, `p = 0.0868`), and `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4177 · Within-whale 3D whale-to-vessel angle (Angle) vs. peak click level (zpeak0) in S299R (NOT_SUPPORTED)
+
+[Result](../theories/failed/s299r-rc-vessel-angle-vs-zpeak.md) · [plan](s299r-rc-vessel-angle-vs-zpeak/plan.md) · [scorer](s299r-rc-vessel-angle-vs-zpeak/score.py) · [stdlib verifier](s299r-rc-vessel-angle-vs-zpeak/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
+
+```bash
+python3 -I experiments/s299r-rc-vessel-angle-vs-zpeak/score.py --self-test
+python3 -I experiments/s299r-rc-vessel-angle-vs-zpeak/score.py --data-dir "$D" --json-out "$D/t4177.json"
+python3 -I experiments/s299r-rc-vessel-angle-vs-zpeak/check.py --data-dir "$D" --score-json "$D/t4177.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0097`, `p = 0.7896`), and `CHECK_PASS max_diff=6.939e-18`.
+
+### T-4176 · Within-whale 3D whale-to-vessel angle (Angle) vs. median click interval in S299R (NOT_SUPPORTED)
+
+[Result](../theories/failed/s299r-rc-vessel-angle-vs-ici-med.md) · [plan](s299r-rc-vessel-angle-vs-ici-med/plan.md) · [scorer](s299r-rc-vessel-angle-vs-ici-med/score.py) · [stdlib verifier](s299r-rc-vessel-angle-vs-ici-med/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
+
+```bash
+python3 -I experiments/s299r-rc-vessel-angle-vs-ici-med/score.py --self-test
+python3 -I experiments/s299r-rc-vessel-angle-vs-ici-med/score.py --data-dir "$D" --json-out "$D/t4176.json"
+python3 -I experiments/s299r-rc-vessel-angle-vs-ici-med/check.py --data-dir "$D" --score-json "$D/t4176.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0221`, `p = 0.5638`), and `CHECK_PASS max_diff=3.469e-18`.
+
+### T-4175 · Within-whale body pitch (pitch_mean) vs. peak click level (zpeak0) in S299R (NOT_SUPPORTED)
+
+[Result](../theories/failed/s299r-rc-pitch-mean-vs-zpeak.md) · [plan](s299r-rc-pitch-mean-vs-zpeak/plan.md) · [scorer](s299r-rc-pitch-mean-vs-zpeak/score.py) · [stdlib verifier](s299r-rc-pitch-mean-vs-zpeak/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
+
+```bash
+python3 -I experiments/s299r-rc-pitch-mean-vs-zpeak/score.py --self-test
+python3 -I experiments/s299r-rc-pitch-mean-vs-zpeak/score.py --data-dir "$D" --json-out "$D/t4175.json"
+python3 -I experiments/s299r-rc-pitch-mean-vs-zpeak/check.py --data-dir "$D" --score-json "$D/t4175.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0815`, `p = 0.0172`), and `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4174 · Within-whale body pitch (pitch_mean) vs. median click interval in S299R (NOT_SUPPORTED)
+
+[Result](../theories/failed/s299r-rc-pitch-mean-vs-ici-med.md) · [plan](s299r-rc-pitch-mean-vs-ici-med/plan.md) · [scorer](s299r-rc-pitch-mean-vs-ici-med/score.py) · [stdlib verifier](s299r-rc-pitch-mean-vs-ici-med/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
+
+```bash
+python3 -I experiments/s299r-rc-pitch-mean-vs-ici-med/score.py --self-test
+python3 -I experiments/s299r-rc-pitch-mean-vs-ici-med/score.py --data-dir "$D" --json-out "$D/t4174.json"
+python3 -I experiments/s299r-rc-pitch-mean-vs-ici-med/check.py --data-dir "$D" --score-json "$D/t4174.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0460`, `p = 0.3154`), and `CHECK_PASS max_diff=2.776e-17`.
+
 ### T-4075 · Foraging buzz apparent click level (zpeak0) vs. start depth in S299R
 
 [Result](../theories/failed/s299r-buzz-click-level-vs-depth.md) · [plan](s299r-buzz-click-level-vs-depth/plan.md) · [scorer](s299r-buzz-click-level-vs-depth/score.py) · [independent stdlib check](s299r-buzz-click-level-vs-depth/check.py). Reuses pinned `s299r_supplement.csv` (`S299R`) outside the repository (SHA-256 verified).
@@ -68756,6 +68919,7 @@ cmp beside.txt experiments/hour-early/beside.txt
 
 `changes.sh` runs 17 programs twice, side by side, in about a minute. [beside.py](hour-early/beside.py) counts how often a second tagged whale goes down beside the wearer's codas on the way down ([rule and result](hour-early/README.md#the-usual-share)). Fixed seeds, no manual step.
 
+
 ## Slowdown against a counting rival in two other seas
 
 [Result](../theories/failed/slowdown-heldout.md) · [Plan](slowdown-heldout/plan.md) (committed before any fit and left as it was; its title and its list of earlier uses are [corrected on the result page](../theories/failed/slowdown-heldout.md#corrections-26-december-2026)) · [Recorded outputs](slowdown-heldout/outputs.md), also saved unedited as `.txt` files beside it. Put [S02](../SOURCES.md#s02-pacific-codas) `pacific_coda_data.csv` at the top of a data folder `D`, [S28V](../SOURCES.md#s28v-caribbean-repertoires) `rsos211737_si_002.xlsx` in `D/S28V` and [S782M](../SOURCES.md#s782m-mediterranean-dialects) `mediterranean_codas.csv` in `D/S782M`. Each script checks the three SHA-256 digests first.
@@ -68770,6 +68934,148 @@ python3 -I experiments/slowdown-heldout/posthoc_regions.py "$D"   # post hoc, th
 ```
 
 About a minute each. Expect `VERDICT (frozen rule): INCONCLUSIVE`, S28V 2019-20 gain `+0.03873` (CI `+0.01700` to `+0.06191`), S782M gain `-0.12389` (CI `-0.17745` to `-0.06867`), and the same numbers with `recount verdict: INCONCLUSIVE` from the recount. From `posthoc_split.py` expect, for S28V, `part at clicks with S = 0: +0.03523` and `S alone 0.502`; from `posthoc_regions.py`, `BAL 8%, HEL 92%`. Fixed seed 20261225, no manual step.
+
+## T-3799 · How much of a turn do two sensors determine?
+
+[Result](../theories/current/magnetic-twist.md) · [Plan](magnetic-twist/plan.md) · [Proof](magnetic-twist/geometry.md) · [Input and replay guide](magnetic-twist/README.md).
+Use NumPy and SciPy. D holds s.csv from S19A and the S06 folder in the T-429 manifest.
+Expect 87 of 456 comparisons reversible at 0.010 g.
+
+```sh
+python3 -I experiments/magnetic-twist/example.py
+python3 -I experiments/magnetic-twist/score.py "$D"
+python3 -I experiments/magnetic-twist/check.py "$D"
+```
+
+## T-2023 · Does a coda reverse the expected order of departure?
+
+[Plan](leader-rest/plan.md) · [Results and inputs](leader-rest/README.md) · [Question](../theories/current/dive-order.md#can-a-call-overturn-the-expected-order). Python 3.12 with NumPy, SciPy and openpyxl. D holds photos.xlsx (S1645B), retag.csv (S19A) and the 19 S06 v2 MATs under S06/. Keep detailed output private.
+
+```sh
+python3 -I experiments/leader-rest/order.py "$D"
+python3 -I experiments/leader-rest/check.py "$D"
+```
+
+Expect 32 hits in 51 resolved forecasts across 15 winning crossings. A later scan found 18 switches in two bouts and no qualifying departure after a switch.
+
+### T-4131 · Same-type vs. different-type non-overlapping response latency in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-same-type-vs-response-latency.md) · [plan](s19a-turn-same-type-vs-response-latency/plan.md) · [scorer](s19a-turn-same-type-vs-response-latency/score.py) · [stdlib verifier](s19a-turn-same-type-vs-response-latency/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-same-type-vs-response-latency/score.py --self-test
+python3 -I experiments/s19a-turn-same-type-vs-response-latency/score.py --data-dir "$D" --json-out "$D/t4131.json"
+python3 -I experiments/s19a-turn-same-type-vs-response-latency/check.py --data-dir "$D" --score-json "$D/t4131.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0447`, `p = 0.5913`), and `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4132 · Partner coda duration on same-type vs. different-type turns in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-same-type-vs-partner-dur.md) · [plan](s19a-turn-same-type-vs-partner-dur/plan.md) · [scorer](s19a-turn-same-type-vs-partner-dur/score.py) · [stdlib verifier](s19a-turn-same-type-vs-partner-dur/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-same-type-vs-partner-dur/score.py --self-test
+python3 -I experiments/s19a-turn-same-type-vs-partner-dur/score.py --data-dir "$D" --json-out "$D/t4132.json"
+python3 -I experiments/s19a-turn-same-type-vs-partner-dur/check.py --data-dir "$D" --score-json "$D/t4132.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.1632`, `p = 0.2948`), and `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4134 · Partner closing interval (ICI_last) vs. recipient response latency in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-partner-last-ici-vs-response-latency.md) · [plan](s19a-turn-partner-last-ici-vs-response-latency/plan.md) · [scorer](s19a-turn-partner-last-ici-vs-response-latency/score.py) · [stdlib verifier](s19a-turn-partner-last-ici-vs-response-latency/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-partner-last-ici-vs-response-latency/score.py --self-test
+python3 -I experiments/s19a-turn-partner-last-ici-vs-response-latency/score.py --data-dir "$D" --json-out "$D/t4134.json"
+python3 -I experiments/s19a-turn-partner-last-ici-vs-response-latency/check.py --data-dir "$D" --score-json "$D/t4134.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.1664`, `p = 0.0257`), and `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4141 · Within-whale post-buzz pause duration vs. next RC opening interval in S299R (Exploratory)
+
+[Result](../theories/current/s299r-buzz-pause-vs-next-rc-ici-first.md) · [plan](s299r-buzz-pause-vs-next-rc-ici-first/plan.md) · [scorer](s299r-buzz-pause-vs-next-rc-ici-first/score.py) · [stdlib verifier](s299r-buzz-pause-vs-next-rc-ici-first/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
+
+```bash
+python3 -I experiments/s299r-buzz-pause-vs-next-rc-ici-first/score.py --self-test
+python3 -I experiments/s299r-buzz-pause-vs-next-rc-ici-first/score.py --data-dir "$D" --json-out "$D/t4141.json"
+python3 -I experiments/s299r-buzz-pause-vs-next-rc-ici-first/check.py --data-dir "$D" --score-json "$D/t4141.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.3262`, `p = 0.0038`), and `CHECK_PASS max_diff=0.000e+00`.
+
+### T-4161 · Permutation-referenced lag-1 opening interval (ICI1) persistence across four ocean catalogues (Exploratory)
+
+[Result](../theories/current/cross-ocean-seq-ici1-lag1-perm.md) · [plan](cross-ocean-seq-ici1-lag1-perm/plan.md) · [scorer](cross-ocean-seq-ici1-lag1-perm/score.py) · [stdlib verifier](cross-ocean-seq-ici1-lag1-perm/check.py). Reuses pinned `S02`, `S782M` (`clean`, 33 `T-3340` duplicates excluded), `S01`, and `S03` outside the repository.
+
+```bash
+python3 -I experiments/cross-ocean-seq-ici1-lag1-perm/score.py --self-test
+python3 -I experiments/cross-ocean-seq-ici1-lag1-perm/score.py --data-dir "$D" --json-out "$D/t4161.json"
+python3 -I experiments/cross-ocean-seq-ici1-lag1-perm/check.py --data-dir "$D" --score-json "$D/t4161.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"`, and `CHECK_PASS counts_exact=True`.
+
+### T-4179 · Tempo elasticity of opening vs. closing gaps in Dominica 1+1+3 codas (S01) (Exploratory)
+
+[Result](../theories/current/s01-113-opening-vs-closing-elasticity.md) · [plan](s01-113-opening-vs-closing-elasticity/plan.md) · [scorer](s01-113-opening-vs-closing-elasticity/score.py) · [stdlib verifier](s01-113-opening-vs-closing-elasticity/check.py). Reuses pinned `S01` (`DominicaCodas.csv`, SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`) outside the repository.
+
+```bash
+python3 -I experiments/s01-113-opening-vs-closing-elasticity/score.py --self-test
+python3 -I experiments/s01-113-opening-vs-closing-elasticity/score.py --data-dir "$D" --json-out "$D/t4179.json"
+python3 -I experiments/s01-113-opening-vs-closing-elasticity/check.py --data-dir "$D" --score-json "$D/t4179.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.3328`, `p = 0.0001`), and `CHECK_PASS max_diff=1.110e-16`.
+
+## T-4223 Do hunting clicks begin right after a call
+
+[Page](../theories/failed/caller-hunts.md) · [plan](caller-hunts/plan.md) · [the score](caller-hunts/scored/score.txt) and [its table of recordings](caller-hunts/scored/recordings.csv) · [calls](caller-hunts/rows.csv) · [the rules](caller-hunts/steady.py), [the program](caller-hunts/callers.py) and [a second one](caller-hunts/second.py) · [inputs with SHA-256](caller-hunts/inputs.csv) · recorded [gate](caller-hunts/gate.txt), [rehearsal](caller-hunts/rehearsal.txt), [tags](caller-hunts/tags.txt), [tags in the place of the callers](caller-hunts/laid.txt), [hunts taken for calls](caller-hunts/false_rows.txt), [test that nothing later plays a part](caller-hunts/known.txt), [what if the recordings of an encounter are alike](caller-hunts/shared.txt)
+
+**Scored once,** on 29 December 2026 from 12:00 UTC. The first two steps need no download: they start from the table of recordings. The others repeat the score from the clicks. Python 3.9 or later with numpy and duckdb, matplotlib for the picture. 220 MB of click tables are fetched into your folder.
+
+```sh
+E=experiments/caller-hunts; D=your-folder
+python3 -I $E/callers.py again $E/scored/recordings.csv     # both readings from the table alone: 11 of 64, p 0.0982, and 15 of 100, p 0.0548
+python3 -I $E/after.py $E/scored/recordings.csv     # half a minute: what so many calls could have shown, the first 20 lines of after.txt
+python3 -I $E/callers.py fetch $D
+python3 -I $E/callers.py score $D table.csv | diff - $E/scored/score.txt && cmp table.csv $E/scored/recordings.csv && echo the same     # a minute and a half
+python3 -I $E/second.py $D | diff - $E/scored/second.txt && echo the same     # the second program
+python3 -I $E/quieter.py score $D | diff - $E/scored/quieter.txt && echo the same     # with a stricter silence, no vote
+python3 -I $E/figure.py $E/scored/score.txt $E/laid.txt picture.png
+```
+
+The checks from before the score read no click of a recording with a call:
+
+```sh
+E=experiments/caller-hunts; D=your-folder
+python3 -I $E/callers.py calls           # a second: 181 calls, 138 with room, and 243 rows with a forecast, 203 with room. Reads no clicks
+python3 -I $E/test_known.py | diff - $E/known.txt && echo the same     # half a minute, no data: what comes after the moment of a forecast has no say in who gets one
+python3 -I $E/callers.py fetch $D
+python3 -I $E/test_known.py $D | diff - $E/known-real.txt && echo the same     # a minute and a half: the same with clicks of recordings without a call
+python3 -I $E/callers.py gate $D | diff - $E/gate.txt && echo the same     # five minutes, four processes
+python3 -I $E/callers.py rehearse $D 200 | diff - $E/rehearsal.txt && echo the same     # a quarter of an hour: the whole score on recordings without a call
+python3 -I $E/shared.py $D 40 40 | diff - $E/shared.txt && echo the same     # seven minutes with 8 processes: what if all recordings of an encounter are alike
+python3 -I $E/callers.py rehearse $D 1   # one of them, as the score will be printed. Question 1: 2 of 125, usual 0.99
+python3 -I $E/quieter.py usual $D 30 | diff - $E/quieter.txt && echo the same     # a minute and a half: the hunts that are usual, with a stricter silence too
+python3 -I $E/callers.py hosts 0 > hosts.csv && python3 -I $E/second.py $D hosts.csv     # the same one by the second program: the same counts
+```
+
+The score writes a table of every recording. With it `callers.py again TABLE` counts both questions once more without any clicks. `callers.py make LIST` makes `rows.csv` from [the list of T-3198](https://github.com/sergey-nechaev/whales2human/raw/b3a80b1bfc/experiments/coda-answer/rows.csv) (SHA-256 `73699435c8c9e41d2d7f9330e4709eb124294129b98022800c95f878b8f7a15b`).
+
+**The tags** need the table of [S19A](../SOURCES.md#s19a-retagged-deployment), the click list `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and a folder with the depth files of [S06](../SOURCES.md#s06-depth-and-posture), also scipy. [tools/s06.py](../tools/s06.md) mends the depths. Only counts are printed.
+
+```sh
+E=experiments/caller-hunts; D=your-folder
+python3 -I $E/tags.py CODAS.csv clall.txt S06 | diff - $E/tags.txt && echo the same            # a quarter of a minute
+python3 -I $E/second_tags.py CODAS.csv clall.txt | diff - $E/second_tags.txt && echo the same  # a minute and a quarter, no other packages
+python3 -I $E/false_rows.py clall.txt $D | diff - $E/false_rows.txt && echo the same           # two minutes
+python3 -I $E/after.py tags $D CODAS.csv clall.txt S06                                         # half a minute: the last five lines of after.txt
+for w in 0 1 2 3 4 5 6 7 8 9; do python3 -I $E/tags.py CODAS.csv clall.txt S06 $D $w 8; done | diff - $E/laid.txt && echo the same     # two to three hours with 8 processes, 17 hours with one: what the test would say if the callers did as these whales
+for w in 1 2 3 6 7 8 9; do python3 -I $E/quieter.py laid $D CODAS.csv clall.txt S06 $w 200 8; done | diff - $E/quieter-laid.txt && echo the same     # a quarter of an hour with 8 processes: question 1 with a stricter silence
+```
 
 ## Two faults in the rows of S19A
 
@@ -68791,4 +69097,3 @@ python3 $A/replay.py "$D" WORK --page theories/failed/axis-memory.md
 ```
 
 Expect `3933 rows, 77 changed: 24 cut, 27 new` for the first repair and `54 changed` for the second. The three sums begin with `8351d107d0d365eb`, `58f7b080d641f9a0` and `d8b266bf68c2402c`. `check.py` prints the counts of the page. `openers.py` prints a gain of +17.65% for T-2937, and +42.04% for the published table. `WORK` is a new folder outside the checkout and takes about 2 GB. `replay.py` needs a git checkout, because some pages run a program as it stood at an earlier commit. [choose.py](s19a-rows/choose.py) drew the list of programs, in a clean checkout of `c311eadb09`. Fixed seeds. Which sentences no longer hold was decided by reading.
-
