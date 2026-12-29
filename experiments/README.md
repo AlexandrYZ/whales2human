@@ -67373,6 +67373,20 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 [T-3937 plan](net-rise/plan.md) · [Replay](net-rise/README.md) · [Report](../theories/failed/net-rise.md). Rescore the paths of #3772 for net rise.
 
+## Own and another whale's pace on the ADEON recorders
+
+[Page](../theories/current/own-other-adeon.md), [plan](own-other-adeon/plan.md). From the committed [whale tables](../tools/whale-minutes.md) alone, a few minutes with Python 3 and numpy:
+
+```sh
+cd experiments/own-other-adeon
+python3 own.py count > count-after-fix.txt
+OMP_NUM_THREADS=1 python3 own.py power > power-after-fix.txt   # the power again with the corrected links; several minutes
+OMP_NUM_THREADS=1 python3 own.py score > score.txt
+python3 second.py > second.txt                         # the four fits again, without numpy
+```
+
+Expected: the files as committed. `count.txt`, `power.txt` and `score-before-fix.txt` were made before a rounding error was corrected (see the page) and are kept as they were; no command here writes them. `power.txt` is the run the plan's note quotes, made before the score. `power-after-fix.txt` was made later: with an own share of 0.5 and nothing from others rule 3 says "little or nothing" in 52% of worlds and is open in 40%, against 53% and 39% before.
+
 ## Other codas during the forecast
 
 [T-3975 plan](window-codas/plan.md) · [Replay](window-codas/README.md) · [Report](../theories/failed/window-codas.md). Split the scores of #3937 by other marks.
@@ -67905,6 +67919,10 @@ Expect `SELF_TEST_PASS`, `verdict: "SUPPORTED"` (`P1` `+0.5567`, `p_day = 0.0005
 ## T-4392 · Unfinished rows and silence
 
 [Correction and synthetic replay](hunt-issue-cutoff/README.md) · [Two bearings](hunt-issue-cutoff/README.md#a-second-bearing-can-hide-a-steady-train) · [Plan](hunt-issue-cutoff/plan.md) · [Historical patch for 544ffd38](hunt-issue-cutoff/cutoff.patch).
+
+## T-4424 · Pace bearing coverage
+
+[Audit and replay](pace-bearing-scope/README.md) · [Plan](pace-bearing-scope/plan.md) · [Counts](pace-bearing-scope/result.txt).
 
 ## Alignment of predicted rises
 
