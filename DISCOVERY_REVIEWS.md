@@ -41,6 +41,8 @@
 
 2026-12-28 · @loglapa with Codex · [#4237](https://github.com/DenisSergeevitch/whales2human/pull/4237) · No discovery changed. The [second implementation](experiments/mirrored-risk/check.txt) agrees with T-3792 on the joint omission of days 078 and 091. The primary output is unchanged.
 
+2026-12-28 · @loglapa · [#4392](https://github.com/DenisSergeevitch/whales2human/pull/4392) · No discovery changed. T-4392 · [Unfinished rows and silence](experiments/hunt-issue-cutoff/README.md) checks the revised filter in #4223 on synthetic inputs only. In a separate construction, direction selection hid a steady train. The old patch is historical.
+
 2026-12-27 · @weals-theater · [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973) · No discovery changed. [T-3973](theories/current/roll-separation.md) bounds attribution in a model on reused timings. No new listener observation or progress check.
 
 2026-12-28 · @weals-theater · [#4397](https://github.com/DenisSergeevitch/whales2human/pull/4397) · [T-4397](experiments/echo-mirror/README.md) · No discovery changed. The Gulf count reproduced. A paired test on reused encounters missed its forward advantage criterion. Caller and recipient remain unassigned.
