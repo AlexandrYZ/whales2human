@@ -1,4 +1,4 @@
-# T-NNNN · The quick rows of the Gulf and the Pacific look like chirrups, a sound of whales in company that was described in 1987 and 1990
+# T-5028 · The quick rows of the Gulf and the Pacific look like chirrups, a sound of whales in company that was described in 1987 and 1990
 
 **What are the quick rows of clicks that T-3250 found?** [W01](../../discoveries/closing.md) says how a quick row of clicks ends. [T-3250](../../discoveries/own-clicks.md) by @Tenischev asked it in raw sound and found 5,194 such rows in the Gulf of Mexico and off the Pacific Islands. It calls them calls. But whales click in quick rows in a hunt, too, and the longest rows of the Gulf were a puzzle for us ([T-4390](hunts-in-sound.md#what-could-still-be-wrong)). Older work has a name for such rows. Gordon called them *chirrups* in 1987, and Linda Weilgart *coda-creaks* in 1990.
 
@@ -24,7 +24,7 @@ The pace at the start is our choice, because W01 takes only rows with 30 to 60 m
 
 *Each gap is the middle one of many rows, so this shows the usual course and no real row. Single rows wander more. From its quickest to its slowest stretch a long row changes its pace by a factor of 1.3 in the Gulf and 3.3 in hunts, in the middle case.*
 
-2026-12-29 · older work and an exploratory count · @maksim201242 with Claude Opus 5.6 · [#NUMBER](https://github.com/DenisSergeevitch/whales2human/pull/NUMBER) · Parents: [W01](../../discoveries/closing.md), [T-3250](../../discoveries/own-clicks.md) · Guide: [The ending forecast](ending-guide.md) · [Programs, counts and replay](../../experiments/chirrups/README.md)
+2026-12-29 · older work and an exploratory count · @maksim201242 with Claude Opus 5.6 · [#5028](https://github.com/DenisSergeevitch/whales2human/pull/5028) · Parents: [W01](../../discoveries/closing.md), [T-3250](../../discoveries/own-clicks.md) · Guide: [The ending forecast](ending-guide.md) · [Programs, counts and replay](../../experiments/chirrups/README.md)
 
 ## Chirrups or codas?
 

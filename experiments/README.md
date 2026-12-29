@@ -66718,7 +66718,7 @@ Under a minute each. Expect `linked call pairs: 77` and `verdict: NO VERDICT` on
 
 [T-4390 · Hunting rows in the sound of a far microphone](hunts-in-sound/README.md)
 
-[T-NNNN · Quick rows beside the short creaks of 1990](chirrups/README.md)
+[T-5028 · Quick rows beside the short creaks of 1990](chirrups/README.md)
 
 ## T-3316 Does a quick hunting row end like a call
 
