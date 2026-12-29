@@ -105,6 +105,8 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/paths.py "$D/clall
 
 Expect 152 endpoints reused in both roles. At 0.5 m the eleven cumulative counts are 12, 9, 9, 9, 8, 8, 6, 6, 0, 0, 0. For the unreflected case only the ninth test fails under either taper. A separate local reconstruction used the pressure and mark readers from [check.py](check.py), generated ramps from the sample indices and refitted by augmented least squares. The counts and gains agreed.
 
+[Clock accounting](sensitivity.md#why-did-the-two-shifts-disagree) uses the same command. The six gain terms follow the table in order. The omission lines report measured gain with shifted and then restored signs, followed by the same two gains with imposed movement. Zero omits no group. At −2 s expect −0.37861, −0.26134, −0.10760, +0.15808 m². A separate calculation applied the changes sequentially to the squared errors and reduced each direction and date first.
+
 ## Missing outcomes
 
 [Bounds](missing.md) · [Plan](missing-plan.md) · [Interpolation check](bridge-plan.md). Same inputs as the later dates.

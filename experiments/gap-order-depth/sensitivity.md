@@ -59,3 +59,23 @@ With half a metre added, 152 nominal histories changed, as did 672 at −2 s, 14
 | Wider plateau | +0.32962 | −0.10760 | +0.17593 | +0.34646 |
 
 Only the −2 s test fails in each example. Even the wider plateau does not recover the original click signs or membership at that clock. This verifies a limitation of the decision on two explicit paths. Neither path establishes a plausible dive or simulates how clicks would change with motion. [Replay](README.md#conditional-sensitivity).
+
+## Why did the two shifts disagree?
+
+**The two shifts recover almost the same amount of the imposed movement. They start from very different errors.** On the wider plateau above, the added movement improves the step's advantage over history by 0.271 m² at −2 s and 0.287 m² at +2 s. The measured step had already lost by 0.379 and 0.111 m² respectively. Only the second deficit is small enough to overcome.
+
+[Account for both shifts](https://github.com/H1D/whales2human/blob/b3ff24d465043a7e91c187c447279bd5050bc779/experiments/gap-order-depth/reflection-plan.md#why-does-the-clock-check-miss-the-imposed-movement) using all 705 and 712 shifted rows. The entries above the final line add to the final gain before rounding. Positive values favour the half-metre forecast. Each column keeps its own weights throughout.
+
+| Change in squared error saved (m²) | −2 s | +2 s |
+| --- | ---: | ---: |
+| Measured gain before adding movement | −0.37861 | −0.11083 |
+| If every outcome moved half a metre with the shifted sign | +0.50000 | +0.50000 |
+| No matching nominal outcome (53 and 48 rows) | −0.04637 | −0.03803 |
+| Nominal sign opposite to shifted sign (113 and 104 rows) | −0.14899 | −0.15132 |
+| Actual change in separation including the cap | −0.00113 | −0.00159 |
+| Change in fitted history forecast | −0.03249 | −0.02230 |
+| **Gain with imposed movement** | **−0.10760** | **+0.17593** |
+
+With sign s and history error e, the step saves s × e − 0.25 in these rows. An absent addition costs half the row's weight relative to perfect agreement. An opposite addition costs its full weight. The last two adjustments use the measured changes in the synthetic outcome and prediction.
+
+**Change just the forecast sign back** wherever the nominal block was scored, leaving other signs, all pressure readings and history fits alone. At −2 s that turns the synthetic loss into a **+0.15808 m² gain**. Yet on the measured movement the step still loses **0.26134 m²**. At +2 s the synthetic gain becomes +0.32404 m² and the measured loss is 0.11230 m². Omitting any of the four groups from scoring without refitting preserves every win and loss in this comparison. Mixing clocks this way checks the failure mechanism. It cannot tell which alignment was correct.
