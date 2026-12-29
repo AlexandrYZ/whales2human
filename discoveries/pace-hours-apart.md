@@ -86,6 +86,8 @@ In the test neither choice changes a verdict.
 
 Off Dominica the same question is open: 0.01 (0.00 to 0.19) for recordings of one day in 2015 to 2023, with trains too short to say no ([T-2768](../theories/current/pace-one-day.md), @vectorvp, 25 December 2026).
 
+**Off eastern Canada it holds.** At eight deep recorders, 2015 to 2017, trains whose pulse spacing reads differently, 0.5 to 3.1 hours apart, are alike by +0.23 (0.20 to 0.25), more than 1 to 3 days apart by +0.15 (0.12 to 0.17), in a test planned before any pace was compared ([T-4020](pace-hours-canada.md), @cheack, 27 December 2026).
+
 ## Weak points
 
 - "Different" rests on size alone, and [size is read with errors](#are-they-different-whales). Whales of one size are left out, though they may be different too.
