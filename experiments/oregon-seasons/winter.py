@@ -8,7 +8,7 @@ python3 winter.py power                         how often would the rule hold on
 python3 winter.py count                         the rule, once, from winter-files.csv (measure.py run and table with winter.csv)
 python3 winter.py draw RAW OUT BLIND            as judges.py draw, and winter.py answers OUT A.csv B.csv as judges.py tell. OUT is another folder than that of the first plan
 python3 winter.py judged                        the rule after the judges
-python3 winter.py draw-mended RAW OUT3 BLIND    all recordings with a whale among the mended ones and as many without, for the judges, and winter.py tell-mended OUT3 A.csv B.csv writes winter-judged-mended.csv
+python3 winter.py draw-mended RAW OUT3 BLIND    all recordings with a whale among the mended ones and as many without, or five, for the judges, and winter.py tell-mended OUT3 A.csv B.csv writes winter-judged-mended.csv
 python3 winter.py rest RAW OUT BLIND            as judges.py rest: all other recordings with a whale, and winter.py tell-rest OUT A.csv B.csv writes winter-judged-rest.csv
 python3 winter.py seen                          only the recordings that both call sperm whale, of all that have a whale by the rule
 python3 winter.py monterey MONTEREY.csv HOURS.csv    both places on the days that have an answer for Monterey (monterey.py), and on those with 23 recorded hours there (days.py hours IN SCAN winter.csv). Stops if a day with sound has no answer
@@ -158,11 +158,12 @@ def judged():
 def seen():
     """Every recording with a whale looked at by both, not ten of a season, the mended ones too. No verdict"""
     q, w = mended(tell.heard()[1])
-    k = pd.concat([pd.read_csv(HERE / f) for f in (tell.JUDGED, REST, MENDED)])
-    print(f"of {(k.yes == 0).sum()} recordings without a whale both call {((k.yes == 0) & (k.a == 'sperm whale') & (k.b == 'sperm whale')).sum()} sperm whale")
-    whales = q[q.yes == 1]
-    k = k[(k.yes == 1) & pd.Series(list(zip(k.date, k.time)), k.index).isin(set(zip(whales.date, whales.time)))].drop_duplicates(["date", "time"], keep="last")
-    assert set(zip(k.date, k.time)) == set(zip(whales.date, whales.time)), "not every recording with a whale was looked at"
+    old, new = pd.concat([pd.read_csv(HERE / f) for f in (tell.JUDGED, REST)]), pd.read_csv(HERE / MENDED)
+    for name, k in (("recordings", old), ("mended recordings", new)):
+        print(f"of {(k.yes == 0).sum()} {name} without a whale both call {((k.yes == 0) & (k.a == 'sperm whale') & (k.b == 'sperm whale')).sum()} sperm whale")
+    k = pd.concat([old[~old.date.between(*FAULT)], new])  # of a mended recording only what was said of its mended sound
+    k, whales = k[k.yes == 1], q[q.yes == 1]
+    assert sorted(zip(k.date, k.time)) == sorted(zip(whales.date, whales.time)), "not every recording with a whale was looked at once"
     both = k[(k.a == "sperm whale") & (k.b == "sperm whale")]
     print("both call sperm whale:", ", ".join(f"{s} {(both.season == s).sum()} of {n}" for s, n in k.groupby("season").size().items()))
     ok = set(zip(both.date, both.time))
@@ -179,7 +180,7 @@ def seen():
 def monterey(name, hours):
     m, h, q = pd.read_csv(name).set_index("date").yes, pd.read_csv(hours).set_index("date").hours, mended(tell.heard()[1])[0]
     assert m.index.is_unique and m.isin([0, 1]).all() and h.index.is_unique and h.between(0, 24.01).all()
-    late = [d for d in q.date.unique() if h[d] >= 23 and d not in m.index]
+    late = [d for d in q.date.unique() if h[d] > 0 and d not in m.index]
     assert not late, f"{len(late)} days with sound off Monterey have no answer, the first is {late[0]}"
     middle = {b: q[q.season == a].date.min() for a, b in PAIRS}
     part = [s if s not in middle else f"{s}, {'before' if d < middle[s] else 'after'} the winter" for s, d in zip(q.season, q.date)]
@@ -188,7 +189,7 @@ def monterey(name, hours):
         day = k.groupby(["season", "part", "date"]).agg(oregon=("yes", "mean"), monterey=("there", "first")).reset_index()
         t = pd.concat([day.groupby(by).agg(days=("date", "size"), oregon=("oregon", "mean"), monterey=("monterey", "mean")) for by in ("season", "part")]).sort_index()
         print(f"{title}, the faulty files mended: days, percent of the files off Oregon, percent of the days off Monterey")
-        print(t.assign(oregon=(100 * t.oregon).round(1), monterey=(100 * t.monterey).round(1)).drop_duplicates().to_string())
+        print(t.assign(oregon=(100 * t.oregon).round(1), monterey=(100 * t.monterey).round(1))[~t.index.duplicated()].to_string())
 
 
 def runs(r, old, n, part, block, kept=1.0):
