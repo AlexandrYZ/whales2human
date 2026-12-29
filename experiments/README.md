@@ -59377,6 +59377,22 @@ timing, all 20 inversions using 140b clip 25 row 49, 52 and 65 primary
 peaks against 5 and 0 shifted, and a synthetic tie on 140a clip 3.
 No B returns scored.
 
+## Missing prior five in May
+
+[Result](../theories/failed/missing-prior.md) · [Plan](missing-prior/plan.md).
+Use only `sw140b_Coda_25.xls` and `sw140b_Coda_25.flac` in the
+external S04 folder above. Same dependencies and hashes as T-1822.
+
+```sh
+python3 -I experiments/missing-prior/audit.py "$D/S04"
+python3 -I experiments/missing-prior/check.py "$D/S04"
+```
+
+Expect 100 duration triples before screening, none after adding any
+number of prior B fives. Both checks give 12 requiring two insertions
+and 56 requiring three after artificially removing both 47 and 48.
+No manual selection or return lookup.
+
 ## T-1834 Other-voyage sightings after strikes
 
 [Comparison, replay and independent check](whaler-nearby-sightings/README.md) for short-term changes in nearby logs after encounters with and without a recorded strike.
