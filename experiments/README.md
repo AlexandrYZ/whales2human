@@ -452,6 +452,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [Page](../theories/current/maps-when.md). In `maps-when`: `python3 when.py score` counts the planned test from [months.csv](maps-when/months.csv) and [maps.csv](maps-when/maps.csv) with numpy and pandas ([output](maps-when/when.txt)), `python3 when.py spring` prints the look afterwards ([output](maps-when/spring.txt)), `python3 older.py score` the same for older reports on these recorders, for sperm whales and Risso's dolphins ([output](maps-when/older.txt)), `python3 when.py made` tries the rule on made-up coasts. `python3 control.py score` counts the control with two dolphins ([plan](maps-when/control-plan.md), [output](maps-when/control.txt)), `python3 control.py seasons` the look after it ([output](maps-when/control-seasons.txt)). `months` and `maps` make the two tables from the open files that the [plan](maps-when/plan.md) names. With the word `mended` behind it a step leaves out the days for which the table has zeros and no data ([output](maps-when/when-mended.txt), [months](maps-when/months-mended.csv)).
 
+## T-2986 / #4944 · Neighboring-station detection forecast
+
+[Plan](adeon-neighbour-day/plan.md) · [Report](adeon-neighbour-day/README.md) · [Independent check](adeon-neighbour-day/check.py). On 1,322 reused station-days, the local Brier loss of 0.04257722 rose to 0.04260693 with the fresh neighboring detection. Inconclusive because Charleston Bump had 12 positive days, below the minimum of 20. Run `python -I experiments/adeon-neighbour-day/check.py`.
+
 ## T-4016 · Two overlapping rhythms
 
 [Replay and counts](clock-order/README.md) · [First plan](clock-order/plan.md) · [Joint plan](clock-order/joint-plan.md). Start with `python3 -I experiments/clock-order/clock.py ../retag.csv` on S19A. Expect one rigid obstruction in 969 comparisons.
