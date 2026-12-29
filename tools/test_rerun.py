@@ -1,6 +1,7 @@
 """Checks rerun.py on a small made-up repository. Run from anywhere: python3 tools/test_rerun.py [--unfenced]"""
 import csv
 import hashlib
+import os
 import subprocess
 import sys
 import tempfile
@@ -45,12 +46,16 @@ PROGRAMS = {
     "alone.py": "import sys\nprint(open(sys.argv[1]+'/S09/c.txt').read())\n",
     # one folder is the author's own and cannot be filled in
     "own.py": "import os,sys\nprint(open(sys.argv[1]).read(),os.path.exists(sys.argv[2]))\n",
+    # leaves links to a file of the reader: as an output, in the place of a file it could print to, and tries to open it
+    "links.py": "import os,sys\nopen(sys.argv[1]).read()\nos.symlink(sys.argv[2],os.environ['TMPDIR']+'/link.txt')\n"
+                "try: print(open(sys.argv[2]).read())\nexcept OSError: print('closed')\n",
+    "over.py": "import sys\nprint('over',open(sys.argv[1]).read())\n",
     "leak.py": "import sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\ntry: Path(sys.argv[1]).write_text('spoiled'); print('wrote')\nexcept OSError: print('kept')\n",
 }
 PAGE = """# Page
 ```sh
 D=/path/to/inputs
-""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py", "folder.py", "handed.py", "alone.py", "own.py")) + """
+""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py", "folder.py", "handed.py", "alone.py", "own.py", "links.py", "over.py")) + """
 python3 experiments/other.py "$D/b.txt"
 python3 experiments/folder.py S09
 python3 experiments/handed.py experiments/load9.py "$D/a.txt"
@@ -58,12 +63,14 @@ python3 experiments/own.py "$D/a.txt" S09_NEW
 python3 experiments/make.py "$D/a.txt" /tmp/made.txt
 python3 experiments/use.py /tmp/made.txt
 python3 experiments/slow.py "$D/a.txt" | python3 experiments/after.py
+python3 experiments/links.py "$D/a.txt" SECRET
+python3 experiments/over.py "$D/a.txt" > /tmp/link.txt
 ```
 """
 EXPECT = {"mean.py": "differs", "pinned.py": "differs", "pinned2.py": "differs", "sized.py": "differs", "count.py": "same", "other.py": "not read", "chance.py": "same",
           "make.py": "differs", "use.py": "differs", "stops.py": "stops", "pool.py": "differs", "broken.py": "error", "leak.py": "same", "sets.py": "same", "temp.py": "same", "deep.py": "error", "folder.py": "differs",
           "pins.py": "differs", "load9.py": "differs", "bypath.py": "differs", "handed.py": "differs", "own.py": "differs",
-          "slow.py": "too slow", "after.py": "too slow"}
+          "slow.py": "too slow", "after.py": "too slow", "links.py": "same", "over.py": "differs"}
 
 with tempfile.TemporaryDirectory() as t:
     t = Path(t).resolve()
@@ -73,7 +80,10 @@ with tempfile.TemporaryDirectory() as t:
     for n, s in PROGRAMS.items():
         (repo / "experiments" / n).write_text(s)
     (repo / "experiments/pins.sha256").write_text(f"{HASH}  S09/a.txt\n")
-    (repo / "page.md").write_text(PAGE)
+    home = t / "home"                                              # stands for the home of the reader, with a file that no program may see
+    home.mkdir()
+    (home / "secret.txt").write_text("a made-up secret\n")
+    (repo / "page.md").write_text(PAGE.replace("SECRET", str(home / "secret.txt")))
     (inputs / "a.txt").write_text(GOOD)
     (inputs / "b.txt").write_text(OTHER)
     (fixed / "a.txt").write_text(FIXED)
@@ -83,7 +93,7 @@ with tempfile.TemporaryDirectory() as t:
     git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false"]
     for c in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "x"]):
         subprocess.run(git + c, cwd=repo, check=True)
-    run = lambda *a: subprocess.run([sys.executable, str(TOOL), *a], cwd=repo, capture_output=True, text=True)
+    run = lambda *a: subprocess.run([sys.executable, str(TOOL), *a], cwd=repo, capture_output=True, text=True, env={**os.environ, "HOME": str(home)})
     for fix in (f"fixed={fixed}", f"nothing={nothing}"):           # the second is added to the runs of the first
         r = run("run", str(t / "work"), str(inputs), fix, "--jobs", "2", "--limit", "12", *sys.argv[1:])
     assert r.returncode == 0, r.stdout + r.stderr
@@ -97,6 +107,9 @@ with tempfile.TemporaryDirectory() as t:
     null = {x["result"] for x in csv.DictReader(open(t / "n.csv"))}
     assert null == {"same", "not read", "error"}, null
     assert (inputs / "a.txt").read_text() == GOOD and (fixed / "a.txt").read_text() == FIXED
+    assert (home / "secret.txt").read_text() == "a made-up secret\n", "written through a link"
+    if "--unfenced" not in sys.argv:
+        assert not [f.name for f in (t / "work/runs").iterdir() if "a made-up secret" in f.read_text()], "read through a link"
     assert "+mean 2.3" in run("show", str(t / "work"), "fixed", "mean").stdout
     assert now["own.py"]["note"].startswith("partly tested: S09_NEW"), now["own.py"]
     found, _, alone = run("list", "--reads", "S09").stdout.partition("no command in a page")
@@ -106,4 +119,8 @@ with tempfile.TemporaryDirectory() as t:
     bad.mkdir()
     (bad / "typo.txt").write_text("")
     assert "not in INPUTS" in run("run", str(t / "work2"), str(inputs), f"bad={bad}", *sys.argv[1:]).stderr
+    mine = t / "mine/w0/OUT/notes.txt"                             # a folder of the reader with the names that the tool uses
+    mine.parent.mkdir(parents=True)
+    mine.write_text("keep")
+    assert "Take a new folder" in run("run", str(t / "mine"), str(inputs), f"fixed={fixed}", *sys.argv[1:]).stderr and mine.read_text() == "keep"
 print("ok")

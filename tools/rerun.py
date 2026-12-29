@@ -39,6 +39,16 @@ FENCE = ('(version 1)(allow default)(deny network*)(deny file-write*)(allow file
          + "".join(f'(subpath "{HOME}/{x}")' for x in (".ssh", ".aws", ".config", ".claude", "Library/Keychains", "Documents")) + ")")
 
 
+def closed(work):
+    """Rules to add to FENCE: the keychain does not answer, and in the reader's home nothing can be opened but WORK, this tool and the
+    folders of Python. A guard against accidents. What lies outside the home stays open, and so do the names of files."""
+    python = {Path(p).resolve() for p in (sys.prefix, sys.base_prefix, *sys.path) if p and Path(p).exists()}
+    may = {str(p) for p in (Path(work).resolve(), *python) if not Path(HOME).resolve().is_relative_to(p)}
+    return ('(deny mach-lookup (global-name "com.apple.SecurityServer")(global-name "com.apple.securityd.xpc"))'
+            f'(deny file-read-data (subpath "{Path(HOME).resolve()}"))(allow file-read-data (literal "{HERE}")'
+            + "".join(f'(subpath "{p}")' for p in sorted(may)) + ")")
+
+
 # ---- inside the process of a program
 
 def child(log, hashes, program, *arguments):
@@ -288,19 +298,24 @@ def put(given, root, out, names):
 def once(s, name, home, work, names, printed, limit):
     """Run one step on the inputs called `name`. Returns its exit code, text, files and the inputs it opened."""
     out, repo, log, root, start = home / "OUT", home / "repo", home / "log", work / "in" / name, time.time()
+    said, wrong, asked = (work / f"{home.name}.{x}" for x in "oei")    # beside its folder: a program cannot put a link there
+    log.unlink(missing_ok=True)                                        # nor is a link followed that an earlier one has left
     log.write_text("")
     args = put(s["given"], root, out, names)
     stdin = subprocess.DEVNULL
     if s["stdin"]:
-        (home / "in").write_text(printed if s["stdin"] == "|" else Path(put([s["stdin"]], root, out, names)[0]).read_text(errors="replace"))
-        stdin = open(home / "in")
+        given = Path(put([s["stdin"]], root, out, names)[0])
+        if s["stdin"] != "|" and not any(given.resolve().is_relative_to(d.resolve()) for d in (out, root, repo)):
+            raise ValueError(f"{given.name}: not a file of this run")
+        asked.write_text(printed if s["stdin"] == "|" else given.read_text(errors="replace"))
+        stdin = open(asked)
     command = [sys.executable, "-P", "-s", "-B", str(HERE), "--child", str(log), str(work / f"{name}.hashes"), s["program"], *args]
     if sys.platform == "darwin":
-        command = ["/usr/bin/sandbox-exec", "-p", FENCE % home.resolve(), *command]
+        command = ["/usr/bin/sandbox-exec", "-p", FENCE % home.resolve() + closed(work), *command]
     env = dict(PATH="/usr/bin:/bin", HOME=str(home / "home"), TMPDIR=str(out), PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1",
                OPENBLAS_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1", LANG="en_US.UTF-8", MPLBACKEND="Agg",
                PYTHONHASHSEED="0")                                      # a set prints in the same order in every run
-    with open(home / "o", "wb") as o, open(home / "e", "wb") as e:
+    with open(said, "wb") as o, open(wrong, "wb") as e:
         p = subprocess.Popen(command, cwd=repo, env=env, stdin=stdin, stdout=o, stderr=e, start_new_session=True)
         try:
             code = p.wait(limit)
@@ -311,17 +326,18 @@ def once(s, name, home, work, names, printed, limit):
         except (ProcessLookupError, PermissionError):
             pass
         p.wait()
-    printed, files = (home / "o").read_text(errors="replace"), {}
+    printed, files = said.read_text(errors="replace"), {}
     if s["stdout"]:
         to = Path(put([s["stdout"]], root, out, names)[0])
-        if to.is_relative_to(out):
+        if to.parent.resolve().is_relative_to(out.resolve()):
+            to.unlink(missing_ok=True)
             to.write_text(printed)
     for base in (repo, out):
-        for d, _, fs in os.walk(base):
+        for d, _, fs in () if base.is_symlink() else os.walk(base):
             for f in map(Path(d).joinpath, fs):
                 if f.lstat().st_ctime < start - .01:
                     continue
-                if f.stat().st_size < 5e6:
+                if f.is_file() and not f.is_symlink() and f.stat().st_size < 5e6:   # a link can lead to any file of the reader
                     files[str(f.relative_to(base))] = f.read_text(errors="replace")
                 if base == repo:                                   # the next command sees the published file again
                     f.unlink()
@@ -329,9 +345,9 @@ def once(s, name, home, work, names, printed, limit):
                     if first.exists():
                         shutil.copy2(first, f)
     clean = lambda t: t.replace(str(out), "$O").replace(str(home), "W").replace(str(root), "$D").replace(HOME, "~")
-    paths = set(log.read_text(errors="replace").splitlines())
+    paths = set() if log.is_symlink() else set(log.read_text(errors="replace").splitlines())
     opened = sorted(x[len(str(root)) + 1:] for x in paths if x.startswith(f"{root}/"))
-    return dict(code=code, sec=round(time.time() - start, 1), out=clean(printed), err=clean((home / "e").read_text(errors="replace"))[-2000:],
+    return dict(code=code, sec=round(time.time() - start, 1), out=clean(printed), err=clean(wrong.read_text(errors="replace"))[-2000:],
                 files={k: clean(v) for k, v in files.items()}, opened=opened, other="[another program]" in paths, args=clean(" ".join(args))), printed
 
 
@@ -388,14 +404,15 @@ def run_block(home, work, names, all_steps, changed, limit, passes):
 def run(work, inputs, fixes, reads, only, limit, jobs):
     programs, wanted, alone = chosen(reads, only)
     all_blocks, number = blocks(wanted, programs)
-    work.mkdir(parents=True, exist_ok=True)
+    if work.exists() and any(work.iterdir()) and not (work / "runs").is_dir():
+        sys.exit("WORK is not empty and was not made by this tool. Take a new folder.")       # the tool removes folders in it
+    (work / "runs").mkdir(parents=True, exist_ok=True)
     place, changed = trees(inputs, fixes, work)
     old = work / "changed.json"
     old.write_text(json.dumps({**(json.loads(old.read_text()) if old.exists() else {}), **changed}))
     names = {}
     for f in sorted(place["plain"].rglob("*"), key=lambda p: (len(p.parts), p)):
         names.setdefault(f.name, str(f.relative_to(place["plain"])))
-    (work / "runs").mkdir(exist_ok=True)
     if not (work / "repo").exists():
         (work / "repo").mkdir()
         tar = subprocess.run(["git", "archive", "HEAD"], capture_output=True, check=True).stdout

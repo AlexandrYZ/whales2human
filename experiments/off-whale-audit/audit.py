@@ -6,10 +6,13 @@
   python3 audit.py read WORK [part of a name] [cut]  for commands that differ: numbers that change sign or cross .01, .05 or .1, and words
 
 Start it in the root of a checkout. WHOLE holds the inputs under the names that the commands use, CUT is the copy that cut.py makes of
-it, WORK is a new folder outside the checkout. The numbers in commands.csv are those of main at 9973cf3e2. On macOS the programs have
-no network, write only to their own folder and cannot read keys. On other systems nothing stops them: use a container. About six hours
-of run time for everything, spread over half of the cores, and 2 GB of disk for the copies of the repository in WORK. The rules for
-commands and blocks are those of the audit of sensor faults (#2032).
+it, WORK is a new folder outside the checkout. The numbers in commands.csv are those of main at 9973cf3e2. About six hours of
+run time for everything, spread over half of the cores, and 2 GB of disk for the copies of the repository in WORK. The rules for commands
+and blocks are those of the audit of sensor faults (#2032).
+
+CAUTION: this runs programs of many authors. On macOS they have no network and write only to their own folder, but they can open every file
+that you can open, except in six folders of your home (.ssh, .aws, .config, .claude, Library/Keychains, Documents). On other systems nothing
+stops them. Run only commands that you trust, on a machine or in a container without credentials. For a new audit take tools/rerun.py.
 """
 import csv
 import json
@@ -280,6 +283,8 @@ def run(whole, cut, work, part=""):
         for f in sorted(root.rglob("*")):
             found.setdefault(f.name, f)
     wanted = {n for k, n in number.items() if part in k[0]}
+    if work.exists() and any(work.iterdir()) and not (work / "runs").is_dir():
+        sys.exit("WORK is not empty and was not made by this audit. Take a new folder.")      # the audit removes folders in it
     (work / "runs").mkdir(parents=True, exist_ok=True)
     if not (work / "repo").exists():
         (work / "repo").mkdir()
