@@ -99,11 +99,11 @@ The last pair is the weakest. In October 2022 whales are in 34% of the recording
 
 ## Winter and summer
 
-January to March against July to September was [a second question with its own plan](winter.md). **By that plan it stays open,** because the test of hearing failed for the winter of 2022, when files of the archive are damaged. With these mended we did not find the higher summer that we had predicted: −3 points by our rule, +2 with only what both reviewers confirm (−5 to 9).
+Are whales heard more in July to September than in January to March? This was [a second question with its own plan](winter.md). **By that plan it stays open,** because the test of hearing failed for the winter of 2022, when files of the archive are damaged. With these mended the summers do not lie above the winters: −3 points by our rule, +2 with only what both reviewers confirm (−5 to 9 when the days are drawn anew).
 
 ![Month by month from August to July in three years. Off Oregon the share of recordings with sperm whales is low from September to February and high from March to July. Off Monterey the share of days with sperm whales mostly goes the other way](months.png)
 
-**The months may show why: in all three years the detections off Oregon rise from February to March, and in the mean they are 39% from March to July and 11% from September to February.** We saw that after both counts. So it is a lead, and [its test](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/plan-season.md) is planned in three years that we have not looked at.
+**The months may show why: in all three years the detections off Oregon rise from February to March, and in the mean they are 39% from March to July and 11% from September to February.** We saw that after both counts. So it is a lead. It has [a plan of its own](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/plan-season.md) for three other years.
 
 ## Take the data
 
