@@ -69,6 +69,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3915, pitch at the first buzz mark](s299r-buzz-opening-pitch.md). The extra 5.96° divides into 2.96° at the opening and 3.00° between the opening and the mean. Resolve the timing with continuous pitch and pressure on unused dives.
 
+[T-4513 · Do the outer tracks close in after faster clicks in the middle?](outer-depth.md) Six later runs against eight required, closure error rose 4.03%. · [@weals-theater · #4513](https://github.com/DenisSergeevitch/whales2human/pull/4513)
+
 [T-4230 · Will another recorder agree?](ear-vote.md) The fourth channel beat counting by 5.60 points but lost to the fitted triple by 1.06. Check loudness on a new day.
 
 [T-3903 · Could one know the pitch from the sensor prefix?](prior-orientation.md) No. Using 52 windows on three dates, six 20° suffix rotations give at least one harmonic reversal in 26. A second implementation matches. Post hoc, at 15° axis uncertainty 558 of 1,304 outcomes admit both signs. Measure mounting orientation before the call and after slips.
@@ -437,6 +439,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3214 · A pressure dip and recovery during descent](descent-pause-resumption.md) found earlier same-excursion comparisons for 13 of 43 eligible marked openings. Six pairs supported the placebo. Seek better-covered pressure and independently assigned arrivals.
 
 [Pauses underway before the opening](pause-age.md) yielded one match at the same pause age and no recoveries on either side. Require histories within continuous recording coverage.
+
+[T-4514 · One reflected trajectory](shared-track.md) · @weals-theater · [#4514](https://github.com/DenisSergeevitch/whales2human/pull/4514). Four measurements can rule out a fixed reflection that passes every triple.
 
 [T-3422 · Testing an early BLE AMAR384 north on the next recording](ble-departure-heading.md) · @eugeneasib · [#3422](https://github.com/DenisSergeevitch/whales2human/pull/3422). 45 calibration blocks gave a test median error of 0.87° on 107 blocks. The earlier published north did even better at 0.38°. Large centre or tilt changes can reverse the pass. Repeat the heading check on another approach with measured source and receiver positions.
 
