@@ -45,7 +45,7 @@ Lower squared probability error is better. Give each contributing date equal wei
 
 * At the fifth click and at half a second, 24 starts had passed under each clock, 20 in both, now out of 139. The 106a date has six fast and no slow openings. It cannot enter the mixed-date difference of +7.40 points against +12.45 expected. See the [clock replay](clocks.txt) including the [supplementary guard checks](clock-note.md).
 * In the [conversation audit](../target-clock-bouts/README.md), 24 of **100** flags can move and 22 can affect the score. Within each recording and history cell the exact upper fraction is still 626/145775. Within conversations it remains 6/1225 and under circular shifts 3/70. Fixing the seven influential flags leaves 6/35. The three removed cases could never change their flags in these comparisons. The earlier mean gain moved from .01647 to .01971.
-* In the alternate S19A annotation 97 scored cases remain. Loss is .18934 for history and .17885 with tempo. This annotation shares the encounters.
+* In the alternate S19A annotation 97 scored cases remain. Loss is .18934 for history and .17885 with tempo. This annotation shares the encounters. [After the proposed row repairs](annotation.md), the two clocks for S19A line 3228 yield 100 scored cases each. On the gap clock one early return moves past three seconds. The gain over history falls from .01971 on the S01 clock to .01064. The later result stays at 7 wins out of 33.
 * In May the tempo adjustment still increases loss on both dates, .17627 → .18832 on May 20 and .19989 → .23102 on May 23. The number and identity of these cases did not change. No new independent replication or claim about what one animal heard.
 
 ## Reproduce
