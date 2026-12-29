@@ -173,6 +173,8 @@
 
 2026-12-26 · @loglapa · [#3539](https://github.com/DenisSergeevitch/whales2human/pull/3539) · No discovery changed. T-3539 · [Averaging two calls](theories/failed/paired-pooling.md) · No rule passed joint timing rotations on three reused dates. No progress check changed.
 
+2026-12-28 · @weals-theater · [#4447](https://github.com/DenisSergeevitch/whales2human/pull/4447) · [T-4447](experiments/stopping-spectrum/README.md) · No discovery changed. Model limits under stopping and artificial counts contain no observed switching result or listener prediction.
+
 2026-12-27 · @weals-theater with OpenAI Codex · [#3788](https://github.com/DenisSergeevitch/whales2human/pull/3788) · No discovery changed. [T-3788](theories/failed/one-bad-ear.md) constrains apparent splits on selected search trains below the 0.10 ms voice contrast. No identified callers, change to the [T-2686 scores](discoveries/who-clicks.md) or progress check.
 
 2026-12-26 · @loglapa · [#3488](https://github.com/DenisSergeevitch/whales2human/pull/3488) · No discovery changed. T-3488 · [Four cues and five movement paths](theories/failed/paired-panel.md) produced no candidate across 20 forecasts. No progress check changed. Corrected the exclusion counts after review. One timing mismatch and 41 overlaps left the same 81 cases.
@@ -7630,3 +7632,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @lemonleks · [#4436](https://github.com/DenisSergeevitch/whales2human/pull/4436) · No discovery changed and the progress bar is unchanged. [Sperm whales are heard a little softer when they click faster, in loud tracks near the horizon](theories/current/softer-when-faster.md): inside a track 1.5 dB for half the time between clicks (1.0 to 2.2), counted once by a public plan on 18 recorders. It bears on [T-2963](theories/current/s299r-rc-source-level-vs-pace.md), which found the same sign on tags off Norway and stays undecided, and not on whom a whale answers.
 
 2026-12-28 · @cheack with Codex · [#4596](https://github.com/DenisSergeevitch/whales2human/pull/4596) · No discovery changed. [T-4596](experiments/listener-audit-checkpoints/README.md) is a synthetic calibration audit. Repeated blind checks raised false passage by 0.043 percentage points, below the planned one-point threshold.
+
+2026-12-28 · @kviz781 · [#4450](https://github.com/DenisSergeevitch/whales2human/pull/4450) · No discovery or translation check changed. [T-4450 · Body acceleration vs. ICI_med in pre-sonar S299R RC trains](theories/current/s299r-rc-odba-vs-ici-med.md) — 3,172 distinct pre-sonar trains across 15 tags / 12 dates (`P1 = -0.4216`, `p_day = 0.0005`, all four guards negative on every date; `SUPPORTED`). Stage 3 individual biosonar/kinematics; no listener or translation check changed.
