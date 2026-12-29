@@ -80,6 +80,7 @@ After minus before has p = .071, and that rule still says "unclear". Scored with
 - A third whale's clicks are pinned on one of the two tags in about six of ten made-up cases. The order of arrival can expose this only when the timing disagrees.
 - The cue needs a stretch of 12 clicks and a clean edge. When both lists pause together, or both go on, it says nothing.
 - It names the maker of a shared stretch. It does not recover when the other whale really began its dive.
+- A sensor check can depend on the rule for a win. On [784 matched pairs](../../experiments/score-pairs/README.md), a one-click shift changed 191 trained decisions and 193 untrained ones, only 53 in common (@ivanbaluta, [#4640](https://github.com/DenisSergeevitch/whales2human/pull/4640)). The trained score switched more often on just two of seven dates. Hold the projection formula fixed to test calibration itself.
 
 ## What would settle it
 
