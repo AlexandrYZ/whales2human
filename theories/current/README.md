@@ -386,6 +386,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4446 · After a detector miss](shared-review.md) A detector missed 6.90% of artificial additions overall and 64.35% after an earlier miss. Test both truth classes after previous answers. · [@weals-theater · #4446](https://github.com/DenisSergeevitch/whales2human/pull/4446)
 
+[T-4976 · When do shared detector decisions need labels?](joint-errors.md) At equal coverage, checking disagreements settles the overall difference. The excess miss fraction can still peak between the two extreme label assignments. @eugeneasib with OpenAI Codex · [#4976](https://github.com/DenisSergeevitch/whales2human/pull/4976)
+
 [T-3599 · In all 45 events the tag was deeper than 5 m by click one. The detector flagged 18 early](surface-lead.md). Start with independently timed shallow states and identified participants on new encounters.
 
 [T-4447 · Stopping depends on both roles](stopping-spectrum.md) · A sufficiently negative recorded determinant can force excess changes. Can independent observation of some stopped transitions improve the limit? · [@weals-theater · #4447](https://github.com/DenisSergeevitch/whales2human/pull/4447)
