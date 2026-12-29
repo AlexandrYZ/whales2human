@@ -1,6 +1,6 @@
 # A third buoy checks the beat and exposes a one-step mismatch
 
-@Serouce with OpenAI Codex · 29 December 2026 · exploratory measurement audit
+T-4664 · [#4664](https://github.com/DenisSergeevitch/whales2human/pull/4664) · @Serouce with OpenAI Codex · 29 December 2026 · exploratory measurement audit
 
 **Use the other recorder to choose where to inspect a gap. Check travel
 time before trusting the link.** On eleven four-minute excerpts in
