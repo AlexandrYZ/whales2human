@@ -68425,3 +68425,14 @@ python3 -I experiments/s01-5r1-rubato-shape-lag1-perm/check.py --data-dir "$D" -
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
 
+### T-4851 · Edge vs. interior interval ratio in 6-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-6click-edge-vs-interior.md) · [Frozen plan](s782m-6click-edge-vs-interior/plan.md) · [Score](s782m-6click-edge-vs-interior/score.py) · [Independent check](s782m-6click-edge-vs-interior/check.py) · [PR #4851](https://github.com/DenisSergeevitch/whales2human/pull/4851)
+
+```bash
+python3 experiments/s782m-6click-edge-vs-interior/score.py --self-test
+python3 experiments/s782m-6click-edge-vs-interior/score.py --data-dir "$DATA_DIR" --json-out /tmp/s782m-6click-edge-vs-interior.json
+python3 experiments/s782m-6click-edge-vs-interior/check.py --data-dir "$DATA_DIR" --json-in /tmp/s782m-6click-edge-vs-interior.json
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.1767` (`p=0.0002`, `18` dates, `195` codas), `CHECK_PASS max_diff=0.000e+00`.
