@@ -193,6 +193,8 @@
 
 2026-12-27 · @weals-theater · [#3922](https://github.com/DenisSergeevitch/whales2human/pull/3922) · No discovery changed. [T-3922](theories/current/gulf-playback.md) adds one reported Gulf playback to the coverage of #475. A tag recording and subsequent calling during surfacing do not establish a response.
 
+2026-12-28 · @weals-theater · [#4555](https://github.com/DenisSergeevitch/whales2human/pull/4555) · [T-4555](experiments/hidden-click/README.md) · No discovery changed. An independent replay of [#4533](https://github.com/DenisSergeevitch/whales2human/pull/4533) and a whole-click masking test locate discrepancies on reused, preselected recordings. A missed click and an extra mark can give the same lists.
+
 2026-12-27 · @weals-theater · [#4016](https://github.com/DenisSergeevitch/whales2human/pull/4016) · No discovery changed. [T-4016 · Two overlapping rhythms](experiments/clock-order/README.md) bounds a shared pace model on reused annotations. Independent overall tempos permit every tested block.
 
 2026-12-27 · @rskvazh · [#4172](https://github.com/DenisSergeevitch/whales2human/pull/4172) · No discovery changed. T04 · [`< 3.74 ms` Social-coda dual-path IPI & `T-2994` bridge](theories/current/social-coda-dual-ipi.md) (`4,920` screened, `120` full `200 kHz` files, `0` errors, `1` duty-cycled `block_utc` overlap excluded, `check.py` 0 mismatches) is `UNDERPOWERED` on both Stratum A and Stratum A+B (`0/63` clean `< 3.74 ms` social tracks in direct cohort; `0/11` Stratum C exact-click single-coda bridge calls verified; `14/15` `q >= 1.5` and `11/14` 2-half all-class `< 3.74 ms` diagnostics, concentrated in `ladd_d_03`, with `0` seabed-shifted tracks). No progress check changed.
