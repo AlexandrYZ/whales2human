@@ -68430,9 +68430,10 @@ Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.
 - [Theory note](../theories/current/s429c-seg-depth-sd-vs-ici-med.md) · [Frozen plan](s429c-seg-depth-sd-vs-ici-med/plan.md) · [Score](s429c-seg-depth-sd-vs-ici-med/score.py) · [Independent check](s429c-seg-depth-sd-vs-ici-med/check.py) · [PR #4829](https://github.com/DenisSergeevitch/whales2human/pull/4829)
 
 ```bash
+D=$(mktemp -d)
 python3 experiments/s429c-seg-depth-sd-vs-ici-med/score.py --self-test
-python3 experiments/s429c-seg-depth-sd-vs-ici-med/score.py --data-dir "$DATA_DIR" --json-out /tmp/s429c-seg-depth-sd-vs-ici-med.json
-python3 experiments/s429c-seg-depth-sd-vs-ici-med/check.py --data-dir "$DATA_DIR" --json-in /tmp/s429c-seg-depth-sd-vs-ici-med.json
+python3 experiments/s429c-seg-depth-sd-vs-ici-med/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-depth-sd-vs-ici-med.json"
+python3 experiments/s429c-seg-depth-sd-vs-ici-med/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-depth-sd-vs-ici-med.json"
 ```
 
-Expect: `SUPPORTED`, `P1=0.2121` (`p=0.0001`, `96` tags, `1170` segments), `CHECK_PASS max_diff=1.665e-16`.
+Expect: `SUPPORTED`, `P1=0.2121` (`p=0.0001`, `96` units, `1170` items), `CHECK_PASS max_diff=1.665e-16`.
