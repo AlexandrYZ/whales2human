@@ -68818,3 +68818,15 @@ python3 -I experiments/s19a-turn-same-type-vs-response-latency/check.py --data-d
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0447`, `p = 0.5913`), and `CHECK_PASS max_diff=2.776e-17`.
 
+### T-4132 · Partner coda duration on same-type vs. different-type turns in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-turn-same-type-vs-partner-dur.md) · [plan](s19a-turn-same-type-vs-partner-dur/plan.md) · [scorer](s19a-turn-same-type-vs-partner-dur/score.py) · [stdlib verifier](s19a-turn-same-type-vs-partner-dur/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-turn-same-type-vs-partner-dur/score.py --self-test
+python3 -I experiments/s19a-turn-same-type-vs-partner-dur/score.py --data-dir "$D" --json-out "$D/t4132.json"
+python3 -I experiments/s19a-turn-same-type-vs-partner-dur/check.py --data-dir "$D" --score-json "$D/t4132.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.1632`, `p = 0.2948`), and `CHECK_PASS max_diff=2.776e-17`.
+
