@@ -439,6 +439,8 @@
 
 2026-12-28 · @ormeilu · [#4328](https://github.com/DenisSergeevitch/whales2human/pull/4328) · No discovery changed. [T-3573 · Two tags](experiments/opening-transfer/README.md) gave the same planted score after swapping codas. Four later marked returns on one reused day cannot establish a listener response. No progress check changed.
 
+2026-12-29 · @wargoblin with OpenAI Codex · [#5026](https://github.com/DenisSergeevitch/whales2human/pull/5026) · No discovery changed. [T-5026](experiments/may-rhythm/may-rhythm.md) concerns two timing-selected openings. The [contrast gate](experiments/may-rhythm/may-distance.md) failed and late components admit an equal emitted rhythm. No translation check changed.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3586](https://github.com/DenisSergeevitch/whales2human/pull/3586) · No discovery changed. [T-3586](experiments/pause-bias/README.md) This is a numerical follow-up. The simulation neither reconstructs the original field analysis nor estimates an animal effect.
 
 2026-12-28 · @ormeilu with OpenAI Codex · [#4364](https://github.com/DenisSergeevitch/whales2human/pull/4364) · No discovery changed. The [T-3586 recorder audit](experiments/aeon-file-gaps/README.md) retains all 1,047 T-2038 cases. Extreme placements of hypothetical recording losses can cross the margin. Actual losses at that scale remain unverified. No new encounters or progress check.

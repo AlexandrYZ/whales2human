@@ -270,6 +270,8 @@ alone cannot tell which mark is right. Even perfect gap agreement
 with the same B pairs, local cues, indices and halves would give at
 most 3/5 and 23/30 on the two qualifying dates, below 80% on each.
 
+In [two selected May openings](may-rhythm.md), transferring the middle position after matching duration misses by at most 0.104 ms, versus at least 5.069 ms after a swap. The original pairing already favored similar intervals. [Two continuous-velocity examples](../../experiments/may-rhythm/may-rhythm.md#actual-ambiguity-in-arrival-times) give identical arrivals with and without a change at emission when later components are allowed. Check direct arrivals independently before interpreting a small shift.
+
 In search trains, [T-2965](carried-delay.md) found 83.5% of planted quarter-period shifts at a known fourth mark by checking the following gap. One displaced mark triggered the same rule in 7.1% of cases. Two marks displaced together look identical to a lasting shift until a third mark arrives. For a listener test, verify arrival independently and retain the following clicks.
 
 ## Proposed test
