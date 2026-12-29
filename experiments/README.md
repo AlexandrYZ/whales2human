@@ -67508,6 +67508,18 @@ python3 -I experiments/s429c-final-click-depth-fraction-vs-max-depth/check.py --
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `-0.3321`, `p = 0.0001`), and `CHECK_PASS max_diff=5.551e-17`.
 
+### T-4156 · Within-whale sonar exposure vs. baseline regular-click train duration in S299R (NOT_SUPPORTED)
+
+[Result](../theories/failed/s299r-sonar-vs-baseline-rc-duration.md) · [plan](s299r-sonar-vs-baseline-rc-duration/plan.md) · [scorer](s299r-sonar-vs-baseline-rc-duration/score.py) · [stdlib verifier](s299r-sonar-vs-baseline-rc-duration/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
+
+```bash
+python3 -I experiments/s299r-sonar-vs-baseline-rc-duration/score.py --self-test
+python3 -I experiments/s299r-sonar-vs-baseline-rc-duration/score.py --data-dir "$D" --json-out "$D/t4156.json"
+python3 -I experiments/s299r-sonar-vs-baseline-rc-duration/check.py --data-dir "$D" --score-json "$D/t4156.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0564`, `p = 0.5891`), and `CHECK_PASS max_diff=5.551e-17`.
+
 ### T-4155 · Within-whale sonar exposure vs. baseline body acceleration (odba_rms) in S299R (NOT_SUPPORTED)
 
 [Result](../theories/failed/s299r-sonar-vs-baseline-rc-odba.md) · [plan](s299r-sonar-vs-baseline-rc-odba/plan.md) · [scorer](s299r-sonar-vs-baseline-rc-odba/score.py) · [stdlib verifier](s299r-sonar-vs-baseline-rc-odba/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
