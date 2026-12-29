@@ -4,14 +4,13 @@ import hashlib
 import io
 from pathlib import Path
 import sys
-import urllib.request
 
 import numpy as np
 from scipy.signal import resample_poly
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from ranges import Recording, ROOT
+from ranges import Recording, ROOT, request
 
 CATALOG = "d7287c580b60cfe8e07f210d67327cd11735b0e2ad9eb6a4e5183366ac4fa699"
 
@@ -37,8 +36,7 @@ def manifest(folder=HERE):
 def catalog(cache):
     path = cache / "SHA256SUMS.txt"
     if not path.exists():
-        with urllib.request.urlopen(ROOT + path.name, timeout=120) as r:
-            data = r.read(3_000_000)
+        data = request(ROOT + path.name, None, 3_000_000)
         check(data, CATALOG, path.name)
         path.write_bytes(data)
     check(path.read_bytes(), CATALOG, path.name)
@@ -88,7 +86,7 @@ def read(cache, row):
     return x
 
 
-def main(cache, folder):
+def main(cache, folder, only=None):
     assert not cache.is_relative_to(HERE.parents[1])
     cache.mkdir(parents=True, exist_ok=True)
     # The independent checker must know which inputs produced the local tables.
@@ -100,6 +98,9 @@ def main(cache, folder):
             raise ValueError("Different panel in cache. Use a separate directory.")
     else:
         target.write_text(pinned, encoding="ascii", newline="\n")
+    if only is not None:
+        row, = [r for r in inputs if (r["date"], r["device"]) == only]
+        inputs = [row]
     recordings = catalog(cache)
     previous = {s.split()[1]: s.split()[0] for s in
                 (HERE.parent / "s09-wideband-slices.sha256").read_text().splitlines()}

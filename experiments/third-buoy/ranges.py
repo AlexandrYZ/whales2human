@@ -1,4 +1,5 @@
 """Read only the pinned WhaleSonic slices. This handles their specific HDF5 layout only."""
+from http.client import IncompleteRead
 import re
 import struct
 import time
@@ -12,19 +13,23 @@ RATE = 100_000
 
 
 def request(url, start, length):
-    end = start + length - 1
-    req = urllib.request.Request(url, headers={"Range": f"bytes={start}-{end}",
-                                              "Accept-Encoding": "identity"})
+    headers = {"Accept-Encoding": "identity", "User-Agent": "whales2human-acoustic-replay/1"}
+    if start is not None:
+        end = start + length - 1
+        headers["Range"] = f"bytes={start}-{end}"
+    req = urllib.request.Request(url, headers=headers)
     for k in range(5):
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
-                if r.status == 206 and r.headers.get("Content-Range", "").startswith(
+                if start is None and r.status == 200:
+                    return r.read(length)
+                if start is not None and r.status == 206 and r.headers.get("Content-Range", "").startswith(
                         f"bytes {start}-{end}/"):
                     data = r.read(length + 1)
                     if len(data) == length:
                         return data
                 raise OSError("Unexpected byte range")
-        except OSError:
+        except (OSError, IncompleteRead):
             if k == 4:
                 raise
             time.sleep(2**k)
