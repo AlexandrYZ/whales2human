@@ -35,6 +35,8 @@
 
 2026-12-27 · @loglapa · [#4079](https://github.com/DenisSergeevitch/whales2human/pull/4079) · No discovery changed. T-4079 · [Alignment of predicted rises](theories/current/rise-alignment.md) used three previously examined dates.
 
+2026-12-28 · @loglapa · [#4220](https://github.com/DenisSergeevitch/whales2human/pull/4220) · No discovery changed. [T-4220 · S19A calendar patches](experiments/s19a-calendar-patches/README.md) corrects sampling on reused dates. All five adjacent-call and five IPI verdicts survive guard changes. Separately, excluding 17 comparisons with suspect wearer labels preserves the five primary adjacent-call signs. The ten patches now serve only as historical controls.
+
 2026-12-27 · @weals-theater · [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973) · No discovery changed. [T-3973](theories/current/roll-separation.md) bounds attribution in a model on reused timings. No new listener observation or progress check.
 
 2026-12-28 · @weals-theater · [#4397](https://github.com/DenisSergeevitch/whales2human/pull/4397) · [T-4397](experiments/echo-mirror/README.md) · No discovery changed. The Gulf count reproduced. A paired test on reused encounters missed its forward advantage criterion. Caller and recipient remain unassigned.
