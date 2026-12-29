@@ -91,6 +91,8 @@ Against it:
 
 It needs other calls. The list at Blake Escarpment is used up.
 
+*Added on 29 December 2026:* **It has been asked again with other calls, in the Gulf of Mexico, and the slowing did not come back.** In the 15 s after 168 calls in 67 encounters the pace changed by −0.6% (−1.4 to +0.1, minus is faster). A slowing of all listeners by 3% is ruled out there. One by 1.5% is ruled out by that plan's main calibration, but stays open if every tag of its check weighs the same ([T-4480](pace-after-a-call.md#what-this-cannot-tell)). So we no longer count the +3.1% as a lead.
+
 ## What this can and cannot say
 
 - **How much it could see,** in 200 tries each: one listener in ten who falls silent 72%, one in seven 96%. All clicking 10% slower 76%. One in ten by 10 dB 68%. 40 of 100 whales who turn 90%. If whales answer only the first coda of a bout, one in ten who falls silent 16%.
@@ -102,7 +104,7 @@ It needs other calls. The list at Blake Escarpment is used up.
 - **Recordings kept closed for another test.** 102 of the 445 rows lie in recordings that [T-1545](../../experiments/adeon-coupling.md) by @yesetsissenov keeps closed for click timing between whales. We asked in the plan and no objection came. Nothing about that timing, a shift of 2 ms, was looked at.
 - **It does not say that whales ignore codas.** At one place, hunting whales to the side of a caller show no large common change of loudness in the seconds after and none of course in the minute after. For silence and pace not even that is settled.
 
-**What would reopen it:** calls of known sperm whales with other whales hunting, at another place, and there the pace first. Or a way to ask the whales beside the caller. Plan and programs can be used as they are, with a table of clicks with directions and a list of calls.
+**What would reopen it:** calls of known sperm whales with other whales hunting, at another place. For the pace that has been done ([T-4480](pace-after-a-call.md)). Or a way to ask the whales beside the caller. Plan and programs can be used as they are, with a table of clicks with directions and a list of calls.
 
 ## Who did what
 
