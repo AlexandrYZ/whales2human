@@ -106,3 +106,27 @@ global interval admits 10,767 pairs. Of these, 2,687 are too early and
 327 too late, leaving 7,753. This counts grid points, with no estimate
 of their prevalence. Extra timing uncertainty can invalidate exclusions
 right at the boundary. The calibration test above still applies.
+
+## How much of the late exclusion survives extra timing error?
+
+In a second [review](https://github.com/DenisSergeevitch/whales2human/pull/4994#issuecomment-8196788171),
+@eugeneasib pointed out that 325 of the 327 late exclusions sit exactly
+on an open boundary. For n = 4j and k = j + 1, with integer j from −162
+through 162, the earliest middle mark equals the unattained supremum.
+Any positive increase in the per-mark allowance admits these pairs at
+sufficiently large finite range. A shared shift of all three times cancels.
+
+We reproduced the review scenarios on the same 10,767 pairs, retaining
+the 1 km floor. Widening each box to ±0.6 sample shifts both coordinates
+of the lower corner down by 0.1 and both upper coordinates up by 0.1,
+even at the clipped lags. The opposite edge of the middle box moves
+another 0.1 toward feasibility. With no range ceiling, 225 early and
+325 late exclusions return, giving **8,303 feasible pairs**.
+
+With a hypothetical 10 km ceiling and the same ±0.6 allowance, only
+**58 of the original 327 late exclusions** return. For this subset
+the replay replaces the open upper limit by the attained middle time
+at R = 100L and the upper corner. This is a subset count, since a
+ceiling can also remove previously feasible pairs. Both scenarios are
+post-plan sensitivity checks. Calibration needs bounds on differential
+timing errors and source range together.
