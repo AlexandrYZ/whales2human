@@ -95,7 +95,7 @@ For each signal and size the first vector counts cumulative passes through both 
 OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/missing.py "$D/clall.txt" "$D/S06"
 ```
 
-The two readers must agree on every issued key, forecast and available outcome. Expect RMS bounds within 0.0001 m of 2.74126 and 2.97682 m. The second of three speed thresholds is 2.79414 and 2.13875 m/s respectively. Margins compare the adjusted forecast to history, continuation, reversal and rotation in that order.
+The two readers must agree on every issued key, forecast and available outcome. Expect RMS bounds within 0.0001 m of 2.74126 and 2.97682 m. The second of three speed thresholds is 2.79414 and 2.13875 m/s at second 40 and 1.72240 and 2.13875 allowing the final 1.5 s. Expect a fixed rotation margin of −0.27102917 m² for the +2 s Azores alignment. Margins compare the adjusted forecast to history, continuation, reversal and rotation in that order.
 
 ## Selection
 

@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy.optimize import minimize
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_transfer
@@ -64,6 +65,8 @@ def bridge(edges, cap, signs, rms, margins, width):
     def tests(v):
         possible, low, high = interval(v)
         best = np.clip(50 * signs, low, high)
+        if rms is None:
+            return [possible, possible and margins(best)[0] >= 0]
         r = signs * rms
         return [
             possible,
@@ -72,7 +75,7 @@ def bridge(edges, cap, signs, rms, margins, width):
         ]
 
     speeds = []
-    for k in range(3):
+    for k in range(2 if rms is None else 3):
         left, right = 0.0, 1024.0
         assert tests(right)[k]
         for _ in range(40):
@@ -82,8 +85,6 @@ def bridge(edges, cap, signs, rms, margins, width):
             else:
                 left = mid
         speeds.append(right)
-    # Check the two possible endpoints directly, including an exact later mark.
-    dist = cap - signs * rms
 
     def feasible(z, v):
         # Time in seconds before 40. Intersect the two legs' time constraints.
@@ -91,10 +92,13 @@ def bridge(edges, cap, signs, rms, margins, width):
         latest = np.maximum(0, abs(z - after) / v - wait)
         return latest <= earliest
 
-    for v, expected in [(speeds[2] + 1e-6, True), (speeds[2] - 1e-6, False)]:
-        assert (
-            np.all(feasible(target + dist, v) | feasible(target - dist, v)) == expected
-        )
+    if rms is not None:
+        dist = cap - signs * rms
+        for v, expected in [(speeds[2] + 1e-6, True), (speeds[2] - 1e-6, False)]:
+            assert (
+                np.all(feasible(target + dist, v) | feasible(target - dist, v))
+                == expected
+            )
     _, low, high = interval(speeds[1])
     witness = np.clip(50 * signs, low, high)
     dist = cap - witness
@@ -110,7 +114,54 @@ def bridge(edges, cap, signs, rms, margins, width):
     )
 
 
-def bounds(rows, data, name):
+def paths(edges, cap, signs, margins):
+    a, left, dt, right, wait = edges
+    linear = cap - abs(a - (left * wait + right * dt) / (dt + wait))
+    near = np.maximum(
+        0, np.maximum(np.minimum(left, right) - a, a - np.maximum(left, right))
+    )
+    far = np.maximum(abs(a - left), abs(a - right))
+    monotone = np.clip(50 * signs, cap - far, cap - near)
+    print(
+        "linear margins, best monotone history margin",
+        margins(linear),
+        margins(monotone)[0],
+    )
+    longest = np.argmax(dt + wait)
+
+    def fixed(r):
+        r = r.copy()
+        r[longest] = linear[longest]
+        return margins(r)
+
+    print("fix longest gap (s)", (dt + wait)[longest])
+    bridge(edges, cap, signs, None, fixed, 0)
+
+
+def clocks(cap, margins, signs, rotated, w):
+    # A directly checked witness is sufficient. The solver's status is not a proof.
+    fit = minimize(
+        lambda r: w @ (r**2),
+        np.minimum(0, cap),
+        method="SLSQP",
+        bounds=[(None, c) for c in cap],
+        constraints={"type": "ineq", "fun": lambda r: margins(r) - 1e-4},
+        options={"ftol": 1e-12, "maxiter": 500},
+    )
+    if np.all(fit.x <= cap) and min(margins(fit.x)) > 0:
+        print("joint pass", margins(fit.x))
+        return
+
+    # When rotation keeps every missing sign, no completion changes its margin.
+    if np.array_equal(signs, rotated):
+        limit = margins(np.zeros_like(cap))[3]
+        if limit < 0:
+            print("impossible, fixed rotation margin", limit)
+            return
+    print("unresolved")
+
+
+def bounds(rows, data, name, shift):
     keys = sorted(rows)
     s, d, h, f, y = np.array([rows[k] for k in keys]).T
     missing = ~np.isfinite(y)
@@ -139,6 +190,9 @@ def bounds(rows, data, name):
         margins(np.minimum(cap, 0)),
     )
 
+    if shift:
+        return clocks(cap, margins, s[missing], rotated[missing], wm)
+
     # The history comparison alone supplies the sharp lower bound here.
     assert np.all(abs(s[missing]) == 1)
     c = -margins(np.zeros_like(cap))[0] / wm.sum()
@@ -158,6 +212,7 @@ def bounds(rows, data, name):
     edges = gaps(data, name, keys, y)
     for width in (0, 1.5):
         bridge(edges, cap, s[missing], lo, margins, width)
+    paths(edges, cap, s[missing], margins)
 
 
 def main(path, folder):
@@ -168,14 +223,15 @@ def main(path, folder):
     model = transfer.fit_context(train)
     tags, alt = check_transfer.read(path), check_transfer.model(path, folder)
     for name in transfer.TEST:
-        rows = {}
-        transfer.collect(data, name, model, issued=rows)
-        other = dict(check_transfer.recount(tags, name, 0, alt, distance=True))
-        assert rows.keys() == other.keys()
-        np.testing.assert_allclose(
-            list(rows.values()), [other[k] for k in rows], atol=1e-9, rtol=0
-        )
-        bounds(rows, data, name)
+        for shift in (0, -2, 2):
+            rows = {}
+            transfer.collect(data, name, model, shift=shift, issued=rows)
+            other = dict(check_transfer.recount(tags, name, shift, alt, distance=True))
+            assert rows.keys() == other.keys()
+            np.testing.assert_allclose(
+                list(rows.values()), [other[k] for k in rows], atol=1e-9, rtol=0
+            )
+            bounds(rows, data, name, shift)
 
 
 if __name__ == "__main__":

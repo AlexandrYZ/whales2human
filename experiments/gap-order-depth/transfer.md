@@ -43,7 +43,7 @@ All 163 common starts retained the same cue in all three runs. All comparisons m
 
 ## Could missing outcomes change the result?
 
-[Yes under some completions](missing.md). Keeping all observed outcomes, we can construct depths for the 22 missing endpoints that reverse all four nominal comparisons. Fitting these hypothetical depths between surrounding listed marks requires a vertical speed limit of at least 2.79 m/s in 2018 and 2.14 m/s in 2021 under the stated assumptions. The unknown end readings cannot be inferred from these bounds.
+[Yes under some completions](missing.md). Keeping all observed outcomes, we can construct depths for the 22 missing endpoints that reverse all four nominal comparisons. Fitting these hypothetical depths between surrounding listed marks requires a vertical speed limit of at least 2.79 m/s in 2018 and 2.14 m/s in 2021 under the stated assumptions. Allowing any time in the final 1.5 s reduces the 2018 threshold to 1.72 m/s. Linear interpolation fails on both dates. At +2 s on the Azores, no completion can beat rotation. The unknown end readings cannot be inferred from these bounds.
 
 ## How early does the difference appear?
 
