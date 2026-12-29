@@ -68,3 +68,21 @@ change. Repeat with B's own baseline fixed on the forward screen.
 Keep the same scores and split. This can isolate changes on marked
 rows but is post hoc, with only two marked dates on that screen.
 No new decision rule.
+
+## Implementation audit after allocation (29 December)
+
+The forward scores in 9fd43272 are surprisingly poor even without
+the coda. Print the sum of the existing predictions by date for
+frequency, B alone, both tags' movement and movement plus A cue.
+For each date report the largest absolute difference between a term's
+average contribution to the movement logit there and its average
+in training, giving its sign and feature. Keep the original column
+order to break ties. No new fit, exclusions or changes to the score.
+
+Check the cut at 078c both ways. T-1577 trims the high-rate signal
+before converting to seconds, T-2863 trims whole seconds. The last
+available index differs by one. In the independent audit also retain
+the extra historical second and remove it on the forward clock.
+Check whether this affects **any** scored wet pair, predictor, event
+or overall forward count. Include both the mapped interval and the
+actual earlier pressure samples when checking flagged samples.
