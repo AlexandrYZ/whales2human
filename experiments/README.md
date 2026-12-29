@@ -6,6 +6,16 @@
 
 
 [T-4574 · Can a quiet control manufacture an apparent reply?](reply-background/README.md) · [Plan](reply-background/plan.md) · [Output](reply-background/result.txt) · [#4574](https://github.com/DenisSergeevitch/whales2human/pull/4574). From this directory run `python3 -I -B reply-background/check.py`. Standard library only. No recordings.
+
+[T-4578 · Resident closing after a listed appearance](../theories/current/resident-close-newcomer.md) · [Plan](resident-close-newcomer/plan.md) · [score](resident-close-newcomer/score.py) · [recount](resident-close-newcomer/recount.py) · [post hoc](resident-close-newcomer/posthoc.py). Inconclusive: 586 pairs, equal-day excess 5.883821 m, shift p 0.4050.
+
+```sh
+python3 -I experiments/resident-close-newcomer/score.py
+python3 -I experiments/resident-close-newcomer/recount.py
+python3 -I experiments/resident-close-newcomer/posthoc.py
+```
+
+Expect `scored_pairs 586`, `primary 5.883821`, `shift_p 0.4050` and `VERDICT inconclusive`.
 ## Faint trains before beginnings at Savannah Deep
 
 [Page](../theories/current/beginnings-savannah.md) · [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · [Plan](savannah-beginnings/plan.md) · [Replay](savannah-beginnings/README.md)
@@ -483,6 +493,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 ## T-4540 Faults in the open table of clicks off Hawaii
 
 [Page](false-silence/README.md), [evidence](false-silence/evidence.md), [mended table](false-silence/hawaii-hours.csv.gz), [list of empty intervals](false-silence/silences.csv), [plan and outcome](false-silence/plan.md). In `false-silence`: `python3 proof.py` checks the empty intervals and the moved counts against the times of all labels, with nothing to fetch, `python3 labels.py get LABELS` fetches the times of the labels, `python3 columns.py check LABELS FOLDER` sets the table against them, `python3 columns.py mended LABELS FOLDER` writes the mended table, `python3 clicks.py LABELS FOLDER` looks for the clicks in the sound, `python3 labels.py runs LABELS FOLDER` finds the intervals without a label, `python3 gulf.py SPERM.zip DOLPHINS.zip` sets the two Gulf tables against each other, `python3 years.py score FOLDER` and `python3 sound.py score sound FOLDER` are the two planned counts. The page says where the files are.
+
+## T-4580 El Niño and the whales off Hawaii
+
+[Page](nino-days/README.md), [mended file](nino-days/days-mended.csv), [plan and outcome](nino-days/plan.md). In `nino-days`: `python3 mend.py HOURS DAILY` puts the index right, `Rscript run.R control|without|draws|recorders|mended|local|years DAILY` fits the models, `python3 tell.py` counts the other years, `python3 boats.py HOURS NOAA` sets the boats beside the recorder. The page says where the files are.
 
 ## T-4485 Density map and spring
 
@@ -68188,7 +68202,6 @@ python3 -I experiments/s03-a-vs-i-coda-duration/score.py --self-test
 python3 -I experiments/s03-a-vs-i-coda-duration/score.py --data-dir "$D" --json-out "$D/t4109.json"
 python3 -I experiments/s03-a-vs-i-coda-duration/check.py --data-dir "$D" --score-json "$D/t4109.json"
 ```
-
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0938`, `p = 0.4004`), and `CHECK_PASS max_diff=1.388e-17`.
 
 ### T-4110 · Partner coda duration vs. recipient next-turn duration change in S19A (NOT_SUPPORTED)
