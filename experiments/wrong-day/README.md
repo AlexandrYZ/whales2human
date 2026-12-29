@@ -26,6 +26,18 @@ no wrong-day gaps under the main search. The dates printed above
 each result give the deletion order. Output measures are percentages
 and differences in percentage points. The intervals are descriptive.
 
+### Locate the double hit without any packages
+
+Filter [gaps.csv](gaps.csv) to `t=B048705`, `a=2446187`, `b=2461625`
+and `keep=1`. The [split table](views.csv) supplies the UTC dates of
+each witness. From the repository root the following prints both
+witnesses, the delay decision, pulse decision and peak sample. The
+last three values should be `1, 1, 2453907` in each tuple.
+
+```sh
+python -I -c "import csv; rows=csv.DictReader(open('experiments/wrong-day/gaps.csv',encoding='ascii')); print(*[(g['w'],int(g['drift']),int(g['q']),int(g['at_q'])+int(g['offset'])) for g in rows if (g['t'],g['a'],g['b'],g['keep'])==('B048705','2446187','2461625','1')])"
+```
+
 ## Rebuild from the recordings
 
 Tested with Python 3.12.10, NumPy 2.5.3, SciPy 1.18.1, Git and
@@ -43,7 +55,7 @@ does not check out either branch. For partial clones Git may also need
 network access to read the 32 listed blobs.
 
 ```sh
-git fetch --no-tags --filter=blob:none https://github.com/DenisSergeevitch/whales2human.git refs/pull/4624/head refs/pull/4664/head
+git fetch --no-tags https://github.com/DenisSergeevitch/whales2human.git refs/pull/4624/head refs/pull/4664/head
 git cat-file -e '595c455abd7e090590280ac80424a20b46466756^{commit}'
 git cat-file -e '3050db16298255f133a99ce334b471f1ad053875^{commit}'
 python -I experiments/wrong-day/test.py ../wrong-cache
