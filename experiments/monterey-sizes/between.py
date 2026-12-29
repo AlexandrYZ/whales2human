@@ -4,7 +4,7 @@
 
 Takes at most 24 trains a day, evenly by their order, and fetches the sound of those of 1.1 s and slower from MBARI's open archive (16 kHz, CC BY 4.0). In every gap between two clicks it looks for a sound halfway, and at a third and two thirds of the way: the loudest 3 ms there against the loudest 3 ms at six places beside them. A train meets the screen for missed clicks if in more than half of its gaps a sound stands out by 4 dB, halfway or at both thirds. The screen sees sounds at these places, not whose they are. The days are 2015-08-01 to 2018-12-09 if none are given, the sound of the later ones is reserved for tests with a plan. TABLES as in pace.py.
 
-OUT.csv has a row for each train: day, begin and end in seconds, pace, number of gaps, share of the gaps with a sound halfway and at both thirds, the first and last byte of the piece of sound and its SHA-256.
+OUT.csv has a row for each train: day, begin and end in seconds, pace, number of gaps, share of the gaps with a sound halfway and at both thirds, the first and last byte of the piece of sound and its SHA-256. It stops if a piece is not the one of between-trains.csv, or of slow-trains.csv in ../monterey-lengths for the later days.
 """
 
 import hashlib
@@ -22,6 +22,7 @@ import sizes as z
 
 URL = "https://pacific-sound-16khz.s3.us-west-2.amazonaws.com/{0}/{1}/MARS-{0}{1}{2}T000000Z-16kHz.wav"
 BAND = scipy.signal.butter(4, (1400, 4000), "bandpass", fs=16000, output="sos")
+SEEN = {(r.date, r.first_byte, r.last_byte): r.sha256 for f in (pace.HERE / "between-trains.csv", pace.HERE.parent / "monterey-lengths" / "slow-trains.csv") if f.exists() for r in pd.read_csv(f).itertuples()}
 PLACES = np.array([1 / 2, 1 / 3, 2 / 3, 0.18, 0.25, 0.42, 0.58, 0.75, 0.82])
 
 
@@ -38,11 +39,14 @@ def level(date, a, b):
     i, j = max(0, int(a * 16000)), int(b * 16000)
     first, last = at + 8 + 3 * i, at + 7 + 3 * j
     piece = fetch(url, first, last)
+    this = first, first + len(piece) - 1, hashlib.sha256(piece).hexdigest()
+    if SEEN.get((date, *this[:2])) != this[2]:
+        raise SystemExit(f"{date}, bytes {first} to {last}: not a piece of sound of our tables")
     raw = np.frombuffer(piece, np.uint8)
     raw = raw[: len(raw) // 3 * 3].reshape(-1, 3).astype(np.int32)
     x = ((raw[:, 0] | raw[:, 1] << 8 | raw[:, 2] << 16) ^ 0x800000) - 0x800000
     e = np.convolve(scipy.signal.sosfiltfilt(BAND, x.astype(float)) ** 2, np.ones(48) / 48, "same")[::16]
-    return i / 16000 + np.arange(len(e)) / 1000, 10 * np.log10(e + 1e-9), (first, first + len(piece) - 1, hashlib.sha256(piece).hexdigest())
+    return i / 16000 + np.arange(len(e)) / 1000, 10 * np.log10(e + 1e-9), this
 
 
 def slow(f):

@@ -8,7 +8,7 @@
 | --- | --- |
 | **Figure 4:** the times from click to click are spread alike in all months. The lowest and the highest of the monthly curves lie close to their mean | These curves are not months. They are twelve overlapping stretches of five to seven years. [Real months differ](#the-twelve-curves-are-not-months) |
 | **Every month** has short times, of females and young (under 0.6 s), and long ones, of adult males (over 0.8 s) | One whale gives both. In the rows that the study's rule keeps both were there [within an hour of the first click of a tag](#one-whale-clicks-fast-and-slow) on 17 of 17 large males and on 31 of 37 females |
-| **A model** in which only the males move does not fit the recordings. It is 31.9 points off, the favoured one 15.6 | It lets every whale that does not move live in the south. [Small changes turn the order around](#small-changes-turn-the-models-around) |
+| **A model** in which only the males move does not fit the recordings. It is 31.9 points off, the favoured one 15.6 | It lets every whale that does not move live in the south. [Other assumptions turn the order around](#the-order-of-the-models-depends-on-what-one-assumes) |
 | **Off Alaska** too, females, young and males are heard "year-round" | True, but [not alike](#off-alaska-the-seasons-differ). In the study it cites the adult males are heard most in summer, the groups of females in spring or autumn |
 
 *Points: how far the model's share of days with whales lies from the recorded one, over all months and both places (root mean square).*
@@ -68,7 +68,7 @@ The study reads the humps at 0.5, 0.75 and 1 s as three sizes of whales. Its pro
 
 That the rule favours these three paces [was known here](../monterey-accuracy-card.md#what-the-rule-does-to-pace), by @yesetsissenov.
 
-## Small changes turn the models around
+## The order of the models depends on what one assumes
 
 In the model 100 whales swim between two hydrophones, one in the south and one in the north. If only the males move, 50 go north for the summer and 50 stay in the south. So in winter the northern hydrophone hears nobody, while the real one, at Ocean Station PAPA, hears whales all winter.
 
@@ -113,11 +113,11 @@ With places and years put together, both are heard in all twelve months of the c
 
 ## Repeat it
 
-Pictures and tables go into the folder in which you stand. Take a new one outside the repository.
+Pictures and tables go into the folder in which you stand, here a new one outside the repository.
 
 ```sh
 P=/where/you/have/whales2human/experiments/monterey-sizes
-mkdir /tmp/monterey-sizes && cd /tmp/monterey-sizes
+cd "$(mktemp -d)" && export PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR=$PWD/numba   # so nothing is written beside the programs
 git clone https://github.com/woestreich/cachalot_seasonal && git -C cachalot_seasonal checkout 3b83f194c4
 python3 $P/figure4.py cachalot_seasonal/outputs/files/acoustic_outputs figure4.png
 python3 $P/model.py cachalot_seasonal model.png
@@ -125,6 +125,8 @@ python3 $P/humps.py cachalot_seasonal/data/BLED humps.png
 python3 $P/pace.py old cachalot_seasonal/data/BLED pace-days.csv           # cmp pace-days.csv $P/pace-days.csv
 python3 $P/between.py cachalot_seasonal/data/BLED between-trains.csv       # cmp between-trains.csv $P/between-trains.csv
 python3 $P/pace.py power
+# put AllSites_HourlyBinaryData.csv of S2672G and clall.txt of S429C into this folder, addresses below
+shasum -a 256 -c $P/inputs.sha256
 python3 $P/north.py AllSites_HourlyBinaryData.csv
 python3 $P/sizes.py tags clall.txt
 python3 $P/sizes.py try clall.txt
