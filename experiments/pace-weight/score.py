@@ -3,6 +3,7 @@ import csv
 import sys
 from collections import Counter
 from datetime import timedelta
+from itertools import combinations
 from math import copysign, fsum
 from pathlib import Path
 
@@ -99,6 +100,9 @@ def diagnose(rows, sent, options):
         print(f"{label}  n={len(rows)} dates={len(freq)} slope={slopes@mass:+.8f}"
               f" best_w={w:.8f} gain={g:+.8f} gain20={gain(r,d,.2)@mass:+.8f}")
         omit = [np.average(slopes[dates != t], weights=mass[dates != t]) for t in freq]
+        for t, value in zip(freq, omit):
+            if value*(slopes@mass) < 0:
+                print(f"Sign flips without {t}: {value:+.8f}")
         print(f"omit one date slope {min(omit):+.8f} to {max(omit):+.8f}")
     bounds(rows, sent, options)
 
@@ -131,6 +135,50 @@ def test(rows, sent, weight):
           f" 95% [{lo:+.8f}, {hi:+.8f}]")
 
 
+def identity(rows, sent, options, weight):
+    """Post hoc bounds on the later sample. The early fit stays fixed."""
+    cols = sorted({(i.name, w.line) for i in rows for w in options[i]})
+    r = np.full((len(rows), len(cols)), np.nan)
+    for j, i in enumerate(rows):
+        for w in options[i]:
+            r[j, cols.index((i.name, w.line))] = w.log - i.forecasts()[0]
+    d = np.array([i.a.log-i.c for i in rows])[:, None]
+    original = [cols.index((i.name, sent[i][1].line)) for i in rows]
+    ix = np.arange(len(rows))
+
+    def best(w):
+        values = gain(r, d, w)
+        _, choice = linear_sum_assignment(np.where(np.isnan(r), np.inf, -values))
+        return values[ix, choice].mean(), choice
+
+    bends = np.divide(r, d, out=np.zeros_like(r), where=d != 0)
+    weights = np.unique(np.clip(np.r_[0., bends[np.isfinite(bends)], .2], 0, .2))
+    scores = np.array([best(w)[0] for w in weights])
+    optimal = weights[np.flatnonzero(scores >= scores.max()-1e-12)[0]]
+    for w in (weight, optimal):
+        score, choice = best(w)
+        changes = [f"{i.name}/{i.b.line}->{cols[c][1]}"
+                   for i, c, k in zip(rows, choice, original) if c != k]
+        print(f"Max gain w={w:.10f} gain={score:+.10f} changes={len(changes)}", *changes)
+
+    alternatives = [(j, k) for j, k in zip(*np.where(np.isfinite(r))) if k != original[j]]
+    for n in (0, 1, 2):
+        high = -np.inf
+        for swaps in combinations(alternatives, n):
+            if len({j for j, k in swaps}) != n:
+                continue
+            choice = original.copy()
+            for j, k in swaps:
+                choice[j] = k
+            if len(set(choice)) == len(rows):
+                high = max(high, fsum(slope(x, z) for x, z in zip(r[ix, choice], d[:, 0]))/len(rows))
+        print(f"Changes={n} max slope={high:+.8f}")
+
+    g = gain(r[ix, original], d[:, 0], weight)
+    for j in (g.argmin(), g.argmax()):
+        print("Extreme", *rows[j].key, f"gain={g[j]:+.8f}")
+
+
 def main():
     sent, options = rebuild()
     early = [i for i in options if i.t.year == 2022]
@@ -140,6 +188,7 @@ def main():
     for label, rows in [("Training", early), ("Evaluation", later), ("All", list(options))]:
         print(label)
         diagnose(rows, sent, options)
+    identity(later, sent, options, w)
     print("Date issued checked gain_at_frozen_weight (2022 in sample)")
     for t in sorted({i.t.date() for i in sent}):
         daily = [i for i in options if i.t.date() == t]

@@ -15,6 +15,7 @@ slope min +3.30687136 changed B->target 2022/358->366
 slope max +6.40767361 changed B->target 2022/602->609
 Evaluation
 per forecast  n=101 dates=25 slope=-1.30720349 best_w=0.00000000 gain=+0.00000000 gain20=-0.75815133
+Sign flips without 2023-08-13: +0.44902788
 omit one date slope -4.81567154 to +0.44902788
 per date  n=101 dates=25 slope=-2.73036780 best_w=0.00000000 gain=+0.00000000 gain20=-0.73468633
 omit one date slope -4.90500019 to -1.10894107
@@ -22,11 +23,19 @@ slope min -2.38552638 changed B->target 2023/186->192 jordan2023/285->295 jordan
 slope max +0.18180828 changed B->target georges2023/1983->1987 georges2023/1985->1989 jordan2023/437->446
 All
 per forecast  n=165 dates=46 slope=+1.48747659 best_w=0.05865366 gain=+0.06470049 gain20=-0.27280000
+Sign flips without 2022-11-13: -0.06383443
 omit one date slope -0.06383443 to +2.64225684
 per date  n=165 dates=46 slope=+3.43678301 best_w=0.19402919 gain=+0.43410951 gain20=+0.43054445
 omit one date slope +2.32326128 to +4.43859173
 slope min -0.17756605 changed B->target 2022/358->366 2023/186->192 jordan2023/285->295 jordan2023/293->297 jordan2023/448->454
 slope max +2.59668938 changed B->target 2022/602->609 georges2023/1983->1987 georges2023/1985->1989 jordan2023/437->446
+Max gain w=0.1940291925 gain=-0.4353703925 changes=5 2023/687->694 georges2023/1983->1987 georges2023/1985->1989 jordan2023/293->297 jordan2023/437->446
+Max gain w=0.0478682903 gain=+0.0087028514 changes=6 2023/1516->1520 georges2023/1983->1987 georges2023/1985->1989 jordan2023/264->270 jordan2023/275->284 jordan2023/437->446
+Changes=0 max slope=-1.30720349
+Changes=1 max slope=-0.72363095
+Changes=2 max slope=-0.07365014
+Extreme 2023 938 gain=-16.32009450
+Extreme georges2024 697 gain=+9.59684095
 Date issued checked gain_at_frozen_weight (2022 in sample)
 2022-05-01 3 0 -
 2022-05-02 2 1 +9.71471354

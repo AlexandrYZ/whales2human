@@ -61,11 +61,12 @@ def rebuild():
                         and abs(other-p) <= gap):
                     choices[name, j] = 100*(abs(d) if (v-h)*d > 0 else -abs(d))
             assert len(choices) == counts[name, b]
-            yield t.year, r, d, choices
+            residuals = {key: table[key[1]][1] - h for key in choices}
+            yield t.year, r, d, choices, residuals
 
 
 def median(rows):
-    pairs = sorted((r/d, abs(d)) for _, r, d, _ in rows if d)
+    pairs = sorted((r/d, abs(d)) for _, r, d, _, _ in rows if d)
     half = fsum(m for _, m in pairs)/2
     for ratio, mass in pairs:
         half -= mass
@@ -89,8 +90,7 @@ def extrema(graph):
     return min(x for x, _ in outcomes), max(y for _, y in outcomes)
 
 
-def recount(rows, w):
-    todo = [row for _, _, _, row in rows]
+def limits(todo):
     low = high = 0.
     while todo:
         group = [todo.pop()]
@@ -103,9 +103,14 @@ def recount(rows, w):
                     todo.remove(other)
         a, b = extrema(sorted(group, key=len))
         low, high = low+a, high+b
+    return low, high
+
+
+def recount(rows, w):
+    low, high = limits([row[3] for row in rows])
     n = len(rows)
-    gain = 100*fsum(abs(r)-abs(r-w*d) for _, r, d, _ in rows)/n
-    slope = 100*fsum(abs(d) if r*d > 0 else -abs(d) for _, r, d, _ in rows)/n
+    gain = 100*fsum(abs(r)-abs(r-w*d) for _, r, d, _, _ in rows)/n
+    slope = 100*fsum(abs(d) if r*d > 0 else -abs(d) for _, r, d, _, _ in rows)/n
     print(f"{n} best_w={median(rows):.8f} frozen_gain={gain:+.8f}"
           f" slope={slope:+.8f} range=[{low/n:+.8f}, {high/n:+.8f}]")
 
@@ -115,3 +120,19 @@ assert len(rows) == 165
 early = [q for q in rows if q[0] == 2022]
 for part in (early, [q for q in rows if q[0] > 2022], rows):
     recount(part, median(early))
+
+
+def maximum(rows, w):
+    costs = [{k: abs(x)-abs(x-w*d) for k, x in residuals.items()}
+             for _, _, d, _, residuals in rows]
+    return 100*limits(costs)[1]/len(rows)
+
+
+later = [q for q in rows if q[0] > 2022]
+candidates = {0., .2}
+for _, _, d, _, residuals in later:
+    candidates.update(r/d for r in residuals.values() if d and 0 < r/d < .2)
+print(f"Frozen maximum={maximum(later, median(early)):+.10f}")
+scores = {w: maximum(later, w) for w in candidates}
+best = min(w for w in scores if scores[w] >= max(scores.values()) - 1e-12)
+print(f"Joint maximum={scores[best]:+.10f} w={best:.10f}")
