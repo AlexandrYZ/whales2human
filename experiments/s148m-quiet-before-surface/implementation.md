@@ -1,0 +1,3 @@
+# Implementation notes
+
+Written after the draft opened and before scoring. The elapsed-time bins in the [plan](plan.md) are `[0,20)`, `[20,40)`, `[40,60)`, and `[60,+∞)` minutes. A measurement exactly at 20, 40, or 60 minutes goes into the bin starting there. The first eligible prior shallow mark is at least one minute earlier than the landmark. The reader is `rdata` 1.1.0. The second program uses a separate landmark extraction and fits the same nested forecasts with arrays instead of rational counting. A synthetic record tests that the minute starting at the decision instant contributes no acoustic information, and an unknown mark in the ten-minute prefix invalidates the landmark.
