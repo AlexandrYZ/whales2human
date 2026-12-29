@@ -43401,6 +43401,17 @@ scores including uncollapsed copies, all five slots and control.
 
 ## After a call in the Gulf of Mexico
 
+[T-2886 · Does requiring two observations explain the drop in echo strength?](../theories/current/echo-pair-selection.md) · [#5058](https://github.com/DenisSergeevitch/whales2human/pull/5058) · [Plan](echo-pair-selection/plan.md) · [Output and individual pairs](echo-pair-selection/output.txt). From the root with Python 3.12 and the published tables only, run
+
+```sh
+sha256sum -c experiments/echo-pair-selection/inputs.sha256
+python3 -I experiments/echo-pair-selection/audit.py
+python3 -I experiments/echo-pair-selection/check.py
+```
+
+Expect 168 corrected pairs before quiet support, then 167 call pairs and 592 quiet pairs in 48 encounters. The independent SQL check also verifies the quiet selection estimate of −0.02670 and its date-group interval (−0.11266 to +0.06444).
+
+
 [T-2886 · How far can a moving surface bend an echo line?](wave-margin/README.md) · [#4358](https://github.com/DenisSergeevitch/whales2human/pull/4358) · [Plan](wave-margin/plan.md) · [Output](wave-margin/result.txt). With both [Azores inputs](echo-clock.sha256) in `$D`, run `python3 -I experiments/wave-margin/score.py "$D"` and `python3 -I experiments/wave-margin/check.py "$D"` (NumPy and SciPy). Expect 237/247 above the moving-plane allowance, 132/247 with fitted offset spread added, and 541 pressure pairs on a separate tag.
 
 [Page](../theories/failed/after-a-call.md) · [Plan for whales that hunt](after-a-call/plan.md) · [Plan for whales at the surface](gulf-fast-start/plan-after.md) · Output: [whales that hunt](after-a-call/listeners.txt), [the same by a second program](after-a-call/recount.txt), [whales at the surface](after-a-call/surface.txt), [the same by a second program](after-a-call/recount-surface.txt), [when they leave and the lines before a call](after-a-call/when.txt), [how often made-up answers are seen](after-a-call/power.txt) · Tables: [every listener at every moment](after-a-call/listeners.csv), [the made-up answers](after-a-call/planted.csv), [the blind look at the calls](after-a-call/looks.csv), [whales that leave and the forecast](after-a-call/after.csv), [the second of every departure](after-a-call/departures.csv), [lines that come up](after-a-call/arrivals.csv), [the blind look at whales that leave](after-a-call/surface/words.txt) · Programs: [following an echo line](after-a-call/follow.py), [listeners and their count](after-a-call/listeners.py), [second program](after-a-call/recount_listeners.py), [whales that leave and their count](gulf-fast-start/after.py), [its second program](gulf-fast-start/recount_after.py), [when they leave](after-a-call/when.py), [figure](after-a-call/figure.py)
