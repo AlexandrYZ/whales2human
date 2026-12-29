@@ -1,6 +1,6 @@
 # For two weeks of 2022 OOI's hydrophone files hold packet headers among the sound, and they can be mended
 
-29 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). A fault in open data and a program that mends it. No result on whales.
+29 December 2026, @lemonleks, [#5038](https://github.com/DenisSergeevitch/whales2human/pull/5038). A fault in open data and a program that mends it. No result on whales.
 
 **From 27 January to 10 February 2022, 135 of the 64,000 samples of each second are no sound in the files of all five broadband hydrophones of the Ocean Observatories Initiative (OOI) that recorded then.** They fit the headers of data packets, read as if they were samples. Sound levels come out far too high, and a detector can go blind. The samples between them are ordinary sound, so the files can be mended ([`mend.py`](mend.py)).
 
