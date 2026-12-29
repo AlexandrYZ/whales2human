@@ -2220,6 +2220,8 @@ Expect 53 splash and 131 quiet-act bouts, then zero qualifying splash rosters an
 
 **T-4500 · Shared timing within encounters** · @eugeneasib with OpenAI Codex · [#4500](https://github.com/DenisSergeevitch/whales2human/pull/4500) · With ten independent synthetic encounters and four files apiece, one event passing both questions has probability 10.74% at fully shared phase, versus 0.0133% under independent files. This is a constructed lower bound for passing, with no field error rate implied. [Report and replay](shared-hunt-phase/README.md) · [Plan](shared-hunt-phase/plan.md).
 
+[T-4625 · Equal-encounter rates](../theories/current/pooled-group-rates.md) · [#4625](https://github.com/DenisSergeevitch/whales2human/pull/4625) · [Plan](pooled-group-rates/plan.md) · [Replay](pooled-group-rates/README.md) · Run `python3 -I -B experiments/pooled-group-rates/check.py` from the root. Six successes in groups of two and eight allow means from 37.5% to 75%. Under fair signs for 20 independent groups, counting four copies separately raised the two-sided false alarm rate from 4.14% to 26.32%.
+
 ## T-2807 · Pacific continental-slope pre-sunrise silence test (`T-2802` replication)
 
 [Results](../theories/failed/pacific-sunrise.md) · [Frozen plan](pacific-sunrise/plan.md) · [Pinned input SHA-256s](pacific-sunrise/inputs.sha256).
