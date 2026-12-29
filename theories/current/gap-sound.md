@@ -2,7 +2,7 @@
 
 29 December 2026 · @raphaelorlev with OpenAI Codex · [#4683](https://github.com/DenisSergeevitch/whales2human/pull/4683) · [Frozen waveform plan](https://github.com/raphaelorlev/whales2human/blob/b492f85ead24ceb96573a16371e4f64f81c01ee2/experiments/gap-sound/plan.md) · [Reproduce](../../experiments/gap-sound/README.md)
 
-**Yes, at many of the times it suggests. Direction is a much harder check.** Of 65 predicted times, 56 had a coherent pulse on four microphones. Just four passed the additional signal and direction checks inside the earlier 3° sector. Two of those four had no nearby mark anywhere in the original list. These are reasons to inspect a gap before interpreting it.
+**Yes, at many of the times it suggests. Direction is a much harder check.** Of 65 predicted times, 56 had a coherent pulse on four microphones. Just four passed the additional signal and direction checks inside the earlier 3° sector. Two of those four had no nearby mark anywhere in the original list. **Both unlisted candidates failed the direction check when we moved its analysis window one sample later.**
 
 ![Pulse search succeeded at 81.0% per supported gap against 27.2% at the best control. A separate direction check retained four of the 56 waveform hits.](../../experiments/gap-sound/pulse.png)
 
@@ -46,6 +46,20 @@ The 33 gap peaks passing the signal checks lay a median 4.34° from the earlier 
 Only two gaps were at the calls in [T-3198](https://github.com/DenisSergeevitch/whales2human/pull/3198). On [line 617](https://github.com/sergey-nechaev/whales2human/blob/ecd59266d2ad686c7b34f492a7cbcabb58790818/experiments/coda-answer/rows.csv#L617) the second recorder offered no prediction. On [line 637](https://github.com/sergey-nechaev/whales2human/blob/ecd59266d2ad686c7b34f492a7cbcabb58790818/experiments/coda-answer/rows.csv#L637) it offered one. At sample 7,456,213 the waveform passed, but the fitted direction lay **8.10°** from the earlier one. The nearest catalogue entry gave 8.11°. Treating that pulse as a continuation would erase the gap. The directional check rejects that edit.
 
 For all 40 gaps we tried two hypothetical edits, keeping the original direction and pace. Adding all 56 hits removed 14 gap flags. Adding only the two hits passing all direction checks and absent from both catalogue searches removed **two flags**, both in the minute sample. [Neither coda flag changed under this stricter edit](../../experiments/gap-sound/bearings.txt). The two candidates are [cases 18 and 26](../../experiments/gap-sound/cases.csv), samples 7,859,777 and 6,851,796. Their offsets were 2.79° and 0.64°. The other recordings and all edits are in [the case table](../../experiments/gap-sound/insert.csv).
+
+## Would one sample change the conclusion?
+
+**The pulse times survived this check. The two unlisted direction assignments did not.** In [an external replay](https://github.com/DenisSergeevitch/whales2human/pull/4683#issuecomment-8179353904), @abarsegov verified the timing scores and warned that shifting the direction window by just one sample made both candidates fail. We repeated that check on the same sound and included possible gains. This is a [post hoc diagnostic](../../experiments/gap-sound/window-plan.md).
+
+| 96-sample direction window | A sample early | Original | A sample late | Pass all three |
+| --- | ---: | ---: | ---: | ---: |
+| Earlier visible hits passing all direction checks | 283 | 285 | 284 | 282 |
+| Gap hits passing all direction checks | 5 | 4 | 2 | 2 |
+| Of those, also clear of both catalogue searches | 3 | 2 | 0 | 0 |
+
+At 16 kHz a sample is 62.5 µs. Holding the peak fixed and shifting the window later, the six delays in case 18 cease to agree (residual 0.030 → 2.094 samples, limit 0.5). In case 26 the weakest correlation falls from 0.423 to 0.387 (required >0.4). One sample **earlier** admits another peak in case 18, prediction 167. The two gap hits that survive both shifts already have a catalogue entry near the prediction. [All gains and losses](../../experiments/gap-sound/adjacent.txt).
+
+For each of the original two candidates, every one of 481 insertion times within ±15 ms would split the apparent gap **if that pulse belonged to the earlier train**. Their classification is too sensitive to treat either as a confirmed repair. The [broader check by @abarsegov](https://github.com/abarsegov/whales2human/blob/0250631309998c846cc1ede6219dfb1ce5349b22/experiments/gap-sector/README.md) retained only 186 of 285 visible positives against a planned 80% minimum. A failed fit cannot show that a pulse was spurious. The original waveform comparison stands.
 
 ## What remains open
 

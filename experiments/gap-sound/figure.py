@@ -24,7 +24,7 @@ ink, grey, teal, gold, line = '#152f42','#4b6270','#006e68','#a74b17','#dae2e7'
 plt.rcParams.update({'font.size':11.5,'text.color':ink,'font.family':'DejaVu Sans',
                      'xtick.color':grey, 'ytick.color':ink})
 fig=plt.figure(figsize=(11.6,5.9),facecolor='white')
-fig.text(.039,.921,'Finding a pulse and locating its source are separate checks',weight='bold',size=18)
+fig.text(.039,.921,'Finding a pulse and checking its direction are separate tests',weight='bold',size=18)
 fig.text(.04,.86,'40 four-second gaps on recorder 705. Recorder 384 supplied a search time in 22 of them.',
          size=12,color=grey)
 fig.text(.04,.752,'Which search finds a pulse?',size=13.2,weight='bold')
@@ -59,7 +59,7 @@ for j,(v,label) in enumerate(zip(steps,steps_text)):
     b.text(.17,y,label,va='center',weight='bold' if j in (1,4) else 'normal',size=11.3,color=col)
     if j<4:
         b.hlines(y-.5,.02,.984,color=line,lw=.8)
-fig.text(.04,.105,'The 56 hits include 15 at times without a nearby entry in the full list. Two of those passed the direction check.',
+fig.text(.04,.105,'The two unlisted candidates both fail the direction check if the analysis window moves 62.5 µs later.',
          color=ink,size=11.25)
 fig.text(.04,.047,'A match cannot identify a whale. Only one prediction came from a gap around a coda.',color=grey,size=10.8)
 fig.savefig(HERE/'pulse.png', dpi=144)

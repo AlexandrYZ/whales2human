@@ -12,7 +12,7 @@ python3 -I "$E/score.py"
 python3 -I "$E/count_directions.py"
 ```
 
-Expect 56 hits in 65 predictions, an advantage of 53.82 percentage points giving each supported gap one vote, and two candidate insertions under the strict rule. [figure.py](figure.py) redraws [pulse.png](pulse.png) with Matplotlib 3.11.2.
+Expect 56 hits in 65 predictions, an advantage of 53.82 percentage points giving each supported gap one vote, and two conditional insertions under the original strict rule. [Neither direction passes at the next sample](adjacent.txt). [figure.py](figure.py) redraws [pulse.png](pulse.png) with Matplotlib 3.11.2.
 
 * [cases.csv](cases.csv) identifies all 40 windows in [T-4679](https://github.com/raphaelorlev/whales2human/blob/255472e3ea5a2411b1b1efec79215c314d8b3556/experiments/coda-two-recorders/README.md), including 18 with no time to test. `index` is the input line for calls and zero-based minute for other windows. `slot` follows the local order of 705 directions. `s`, `period` and `lag` are seconds. The angles are in local degrees.
 * [probes.csv](probes.csv) gives the transfer and local-pace centres at 16 kHz, sample zero at the start of the 705 recording. `listed` asks about any original detection within 15 ms of the prediction. `prediction` in the next two files is the one-based data row, excluding the header.
@@ -64,3 +64,7 @@ python3 -I "$E/count_directions.py" "$OUT"
 ```
 
 A separate implementation started with its own reconstruction of T-4679 and filtered the 35 files independently. All 2,297 search centres, peak samples and stage decisions matched. The extra fit matched for all 372 transfer predictions and both gap decisions in all 40 cases. This checks the calculation on the same physical recordings. No independent source labels are available.
+
+## Check the window sensitivity reported by @abarsegov
+
+Use the same four directories as above. After verifying the input readers run `python3 -I experiments/gap-sound/adjacent.py "$AUDIO" "$TABLES" "$READER" "$STUDY"`. Expect [adjacent.txt](adjacent.txt). This [supplement](window-plan.md) rechecks every hit at the two adjacent placements, including gains. A separate implementation recovered the same retention and gain counts and the three classifications of each original candidate. [External analysis and plans](https://github.com/abarsegov/whales2human/blob/0250631309998c846cc1ede6219dfb1ce5349b22/experiments/gap-sector/README.md).
