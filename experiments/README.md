@@ -69192,3 +69192,11 @@ python3 -I experiments/match-response-latency/check.py --data-dir "$D" --results
 
 Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT` (`E3b=-0.1816`, `CI95=[-0.4161, 0.2107]`, `p=0.2609`, `turned_FA=0/20`, `family_FA=2/20`), and `CHECK_PASS`.
 
+### Partner bout termination after non-focal partner calls (`S19A`)
+[Result](../theories/failed/partner-bout-termination.md) · [plan](partner-bout-termination/plan.md) · [report](partner-bout-termination/report.md) · [scorer](partner-bout-termination/score.py) · [stdlib verifier](partner-bout-termination/check.py). Reuses pinned `S19A` (`dswp-2014-2016-retagged-maor-2025.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, deduplicated via `tools/coda-pairs.csv` + single-tag duplicate check) and `S01` (`sperm-whale-dialogues.csv`, `DominicaCodas.csv`) outside the repository for 40 `tools/no_answer.py` null worlds (`20` `turned`, `20` `family`).
+```bash
+python3 -I experiments/partner-bout-termination/score.py --self-test
+python3 -I experiments/partner-bout-termination/score.py --data-dir "$DATA_DIR" --null-dir /tmp/partner_bout_termination_nulls --json-out experiments/partner-bout-termination/results.json
+python3 -I experiments/partner-bout-termination/check.py --data-dir "$DATA_DIR" --null-dir /tmp/partner_bout_termination_nulls --score-json experiments/partner-bout-termination/results.json
+```
+Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT` (`n = 729`, `17` dates; `ln_dur_partner` `beta = -0.00103`, `p = 0.9700`, `0/20` `turned` / `0/20` `family`; `type_match` `beta = -0.00673`, `p = 0.7333`, `1/20` `turned` / `0/20` `family`), and `CHECK_PASS max_diff=5.690e-16 verdict=NULL_OR_NO_ANSWER_ARTIFACT`.
