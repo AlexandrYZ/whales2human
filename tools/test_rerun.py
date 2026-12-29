@@ -1,6 +1,7 @@
 """Checks rerun.py on a small made-up repository. Run from anywhere: python3 tools/test_rerun.py [--unfenced]"""
 import csv
 import hashlib
+import json
 import os
 import subprocess
 import sys
@@ -50,6 +51,8 @@ PROGRAMS = {
     "links.py": "import os,sys\nopen(sys.argv[1]).read()\nos.symlink(sys.argv[2],os.environ['TMPDIR']+'/link.txt')\n"
                 "try: print(open(sys.argv[2]).read())\nexcept OSError: print('closed')\n",
     "over.py": "import sys\nprint('over',open(sys.argv[1]).read())\n",
+    # asks for the input in capitals, and for its published size: a Mac opens a.txt for that
+    "capitals.py": "import os,sys\nf=sys.argv[1].replace('a.txt','A.TXT')\nassert os.path.getsize(f)==6\nprint(open(f).read())\n",
     "leak.py": "import sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\ntry: Path(sys.argv[1]).write_text('spoiled'); print('wrote')\nexcept OSError: print('kept')\n",
 }
 PAGE = """# Page
@@ -86,6 +89,8 @@ with tempfile.TemporaryDirectory() as t:
     (repo / "page.md").write_text(PAGE.replace("SECRET", str(home / "secret.txt")))
     (inputs / "a.txt").write_text(GOOD)
     (inputs / "b.txt").write_text(OTHER)
+    alike = (inputs / "A.TXT").exists()                            # are names that differ only in capitals one file here?
+    EXPECT["capitals.py"] = "differs" if alike else "error"
     (fixed / "a.txt").write_text(FIXED)
     (nothing / "a.txt").write_text(GOOD)
     for p, text in ((inputs, GOOD), (fixed, FIXED), (nothing, GOOD)):
@@ -104,6 +109,7 @@ with tempfile.TemporaryDirectory() as t:
     assert not wrong, wrong
     assert now["pinned2.py"]["note"] == "p", now["pinned2.py"]
     assert now["mean.py"]["opened"] == "a.txt" and now["use.py"]["opened"] == ""
+    assert now["capitals.py"]["opened"] == ("a.txt" if alike else ""), now["capitals.py"]
     null = {x["result"] for x in csv.DictReader(open(t / "n.csv"))}
     assert null == {"same", "not read", "error"}, null
     assert (inputs / "a.txt").read_text() == GOOD and (fixed / "a.txt").read_text() == FIXED
@@ -112,6 +118,14 @@ with tempfile.TemporaryDirectory() as t:
         assert not [f.name for f in (t / "work/runs").iterdir() if "a made-up secret" in f.read_text()], "read through a link"
     assert "+mean 2.3" in run("show", str(t / "work"), "fixed", "mean").stdout
     assert now["own.py"]["note"].startswith("partly tested: S09_NEW"), now["own.py"]
+    if alike:                                                      # a WORK from before #4618 holds the name as the program asked for it
+        f = t / "work/runs/0000.json"
+        old = json.loads(f.read_text())
+        old["passes"]["plain"][[s["program"].endswith("capitals.py") for s in old["steps"]].index(True)]["opened"] = ["A.TXT"]
+        f.write_text(json.dumps(old))
+        run("run", str(t / "work"), str(inputs), f"later={fixed}", "--jobs", "2", "--limit", "12", *sys.argv[1:])
+        run("table", str(t / "work"), "later", str(t / "l.csv"))
+        assert "differs" in [x["result"] for x in csv.DictReader(open(t / "l.csv")) if x["program"].endswith("capitals.py")]
     found, _, alone = run("list", "--reads", "S09").stdout.partition("no command in a page")
     names = {w for w in PROGRAMS if f"experiments/{w} " in found}
     assert names == {"pins.py", "load9.py", "bypath.py", "handed.py", "folder.py", "own.py"} and "experiments/alone.py" in alone, (names, alone)

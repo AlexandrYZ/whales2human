@@ -77,10 +77,11 @@ def child(log, hashes, program, *arguments):
         for kind in (*KINDS, "new"):
             setattr(hashlib, kind, lambda *a, _real=getattr(hashlib, kind), **k: Hash(_real(*a, **k)))
         real = os.stat
+        sizes = {(r.st_dev, r.st_ino): size for path, size in published.items() if os.path.isabs(path) and os.path.exists(path) for r in [real(path)]}
 
         def stat(path, *a, **k):
             r = real(path, *a, **k)
-            size = None if isinstance(path, int) else published.get(os.path.abspath(os.fsdecode(path)))
+            size = None if isinstance(path, int) else sizes.get((r.st_dev, r.st_ino))
             if size is None:
                 return r
             held = "st_mode st_ino st_dev st_nlink st_uid st_gid st_size".split()  # in the first ten already, and Python 3.14 refuses them twice
@@ -296,6 +297,17 @@ def put(given, root, out, names):
 
 # ---- running them
 
+def listed(root, name):
+    """The name of an opened file as it stands in the folder. A Mac opens S19A.csv for a program that asks for s19a.csv."""
+    at = root
+    for part in Path(name).parts:
+        if not (at / part).exists():
+            return name
+        there = os.listdir(at)
+        at /= part if part in there else next((n for n in there if n.casefold() == part.casefold()), part)
+    return str(at.relative_to(root))
+
+
 def once(s, name, home, work, names, printed, limit):
     """Run one step on the inputs called `name`. Returns its exit code, text, files and the inputs it opened."""
     out, repo, log, root, start = home / "OUT", home / "repo", home / "log", work / "in" / name, time.time()
@@ -347,7 +359,7 @@ def once(s, name, home, work, names, printed, limit):
                         shutil.copy2(first, f)
     clean = lambda t: t.replace(str(out), "$O").replace(str(home), "W").replace(str(root), "$D").replace(HOME, "~")
     paths = set() if log.is_symlink() else set(log.read_text(errors="replace").splitlines())
-    opened = sorted(x[len(str(root)) + 1:] for x in paths if x.startswith(f"{root}/"))
+    opened = sorted({listed(root, x[len(str(root)) + 1:]) for x in paths if x.startswith(f"{root}/")})
     return dict(code=code, sec=round(time.time() - start, 1), out=clean(printed), err=clean(wrong.read_text(errors="replace"))[-2000:],
                 files={k: clean(v) for k, v in files.items()}, opened=opened, other="[another program]" in paths, args=clean(" ".join(args))), printed
 
@@ -425,6 +437,8 @@ def run(work, inputs, fixes, reads, only, limit, jobs):
         before = json.loads(f.read_text()) if f.exists() else dict(page=page, line=line, done=[], passes={})
         if (before["page"], before["line"]) != (page, line):
             sys.exit("WORK holds runs of another revision or another --reads or --only. Take a new folder.")
+        for r in before["passes"].get("plain", []):                # until #4618 a name stood here as the program had asked for it
+            r["opened"] = sorted({listed(place["plain"], x) for x in r["opened"]})
         if set(corrected) - set(before["done"]):                   # a correction can be added later
             todo.put((n, all_steps, before))
     print(f"{len(number)} commands in {len(all_blocks)} blocks, {todo.qsize()} blocks to run", flush=True)
