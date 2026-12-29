@@ -7,6 +7,7 @@
   a whale, every click with a second pulse and two echoes: 2.9
 1 HALF-MINUTES with a line, without the two ticking recordings: 3681; a row from strength 4.41 on: 1152 = 31 of 100, by lot 1; in 64 of 95 recordings
   3696 half-minutes have a line. 15 of them have under 30 sounds in 30 s, so they could not be asked and count as without a row; 0 have a line of version 3, 10 a confirmed one of the mended version
+  the step is 10 or 20 ms (within .1) in 208 of the 1152 with a row = 18 of 100, by the 50 ticks a second of a recorder; in p_socal29_a2_20081025_025730: 46 of 77
 2 LINES in half-minutes with a row: on the row, and half a step aside
   version 3, confirmed: 953 lines, 175 with a row, on it 61, aside 23; more on it than aside 38 = 4 of 100 of all
   version 3, not confirmed: 1727 lines, 853 with a row, on it 277, aside 26; more on it than aside 251 = 15 of 100 of all
