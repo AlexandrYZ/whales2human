@@ -65558,7 +65558,7 @@ In zsh write `${=A}` for `$A`. Under a minute in all. Expect `both  7, expected 
 
 ## Four studies without the faults found since
 
-[T-4990](faults-since/README.md) · [plan](faults-since/plan.md) · [program](faults-since/faults.py), [output](faults-since/output.txt) · [checks after each score](faults-since/after.txt). Runs the published programs of T-2862, T-2890, T-2892 and T-2966 on mended tables. The commands are on its page.
+[T-4990](faults-since/README.md) · [plan](faults-since/plan.md) · [program](faults-since/faults.py), [output](faults-since/output.txt) · [checks after each score](faults-since/after.txt), [after review](faults-since/review.txt). Runs the published programs of T-2862, T-2890, T-2892 and T-2966 on mended tables. The commands are on its page.
 
 ## Untagged listeners
 

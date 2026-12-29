@@ -1,6 +1,7 @@
 """Four merged studies of ours again, without the faults that others found since. Rules: plan.md beside this file.
 
 python3 -I faults.py PHOTOGRAPHS S19A CLALL DIVES DEPLOYMENTS          every run, a table. Needs numpy, two minutes
+python3 -I faults.py review PHOTOGRAPHS S19A CLALL DIVES DEPLOYMENTS   checks added after review, see README.md. Two minutes
 python3 -I faults.py run late+two PROGRAM ARGUMENTS ...                 one published program on mended tables, its whole output
 The programs are not changed. The rows are mended while csv.DictReader reads them, the workbook in a temporary copy.
 """
@@ -10,6 +11,8 @@ from concurrent.futures import ThreadPoolExecutor
 E = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PAIRS = {"sw119b": ("sw119a", 1870), "sw090b": ("sw090a", 1450), "sw091b": ("sw091a", 2000)}      # second tag: first tag, seconds between their starts
 SKIP = {"091a": (6432, 11.23), "078c": (16346, 13)}                                               # the record skips so many seconds here
+CLOCK = {}                                                                                        # added in review: tag, seconds by which its whole clock is moved
+UNKNOWN = {"quiet106": ("106b", 17197), "quiet119": ("119a", 31202)}                              # added in review: dives beside a companion's dive without a listed click
 BOOK = "10b03068bc973250912de0b312e4845053d4be6cf3f2c62ac65d247fe7d1a30f"
 NEXT = csv.DictReader.__next__
 own = lambda r: r["Focal"] not in ("", "0", "0.0")
@@ -34,7 +37,7 @@ def mend(kinds, codas):
     both = on_both(codas) if "two" in kinds else set()
 
     def later(tag, v):
-        at, by = SKIP.get(tag, (1e9, 0)); return str(float(v) + by) if float(v) > at else v
+        at, by = SKIP.get(tag, (1e9, 0)); by = (by if float(v) > at else 0) + CLOCK.get(tag, 0); return str(float(v) + by) if by else v
 
     def new(self):
         while True:
@@ -46,7 +49,9 @@ def mend(kinds, codas):
                     r["TsTo"] = later(r["Tag"][2:], r["TsTo"])
             elif "max_depth_m" in r:                                              # dives
                 t, a, b = r["tag"].split("_")[1], float(r["start_s"]), float(r["end_s"])
-                if ("dives" in kinds and t == "119a" and a in (14864, 18252)) or ("clicks" in kinds and t == "078c" and b > 16346):
+                if ("dives" in kinds and t == "119a" and a in (14864, 18252)) or ("clicks" in kinds and t == "078c" and (a if "span" in kinds else b) > 16346):
+                    continue
+                if any(k in kinds and (t, a) == q for k, q in UNKNOWN.items()):
                     continue
                 if "skip" in kinds or ("clicks" in kinds and t == "091a"):
                     r["start_s"], r["end_s"] = later(t, r["start_s"]), later(t, r["end_s"])
@@ -55,7 +60,7 @@ def mend(kinds, codas):
                 if "clicks" in kinds and t == "078c":
                     r["off_whale_s"] = "16346"
                 elif "skip" in kinds or ("clicks" in kinds and t == "091a"):
-                    r["off_whale_s"] = later(t, r["off_whale_s"])
+                    r["on_whale_s"], r["off_whale_s"] = later(t, r["on_whale_s"]), later(t, r["off_whale_s"])
             return r
     csv.DictReader.__next__ = new
 
@@ -91,7 +96,9 @@ def run(kinds, program, args):
     kinds = set(kinds.split("+")) - {"none"}; sys.argv = [program] + args; tmp = None
     for k in [k for k in kinds if re.fullmatch(r"skip\d+", k)]:                  # skip9 to skip17: another length for the uncertain skip of 078c
         SKIP["078c"] = (16346, int(k[4:])); kinds = kinds - {k} | {"skip"}
-    assert kinds <= {"late", "two", "skip", "clicks", "dives", "clusters", "night"}, kinds
+    for k in [k for k in kinds if k.startswith("clock:")]:                       # clock:078c:-5 moves the whole clock of a tag, with skip only
+        CLOCK[k.split(":")[1]] = int(k.split(":")[2]); kinds = kinds - {k}
+    assert kinds <= {"late", "two", "skip", "clicks", "dives", "clusters", "night", "span", *UNKNOWN}, kinds
     if kinds & {"clusters", "night"}:
         tmp = tempfile.mkdtemp(); book = os.path.join(tmp, "photographs.xlsx"); workbook(kinds, args[0], book); sys.argv[1] = book
         real, mine = hashlib.sha256, hashlib.sha256(open(book, "rb").read()).hexdigest()
@@ -147,8 +154,38 @@ def main(photographs, codas, clicks, dives, deployments):
     print(f"\nverdicts that change: {changed}")
 
 
+def review(photographs, codas, clicks, dives, deployments):
+    """Added after the review of 29 December 2026. Nothing here was planned."""
+    four = [photographs, codas, dives, deployments]; three = [clicks, dives, deployments]
+
+    def go(j):
+        kinds, program, args = j; r = subprocess.run([sys.executable, "-I", "-B", os.path.abspath(__file__), "run", kinds, os.path.join(E, program), *args], capture_output=True, text=True, encoding="utf-8")
+        assert r.returncode == 0, r.stderr[-400:]; return r.stdout.splitlines()
+
+    def minute(k):
+        x = next(y for y in go((k, "leaving-along/along.py", four + ["--score"])) if y.startswith("  together within 1 min")); return re.search(r"p ([\d.]+)", x)[1]
+    skips, moves = range(9, 18), range(-5, 6)
+    tags = ["106a", "106b", "114a", "114b", "119a", "119b", "061b", "078a", "078b", "085a", "090a", "090b", "091a", "091b", "097a", "100a", "100b", "133a", "133b", "134a"]
+    beside = [("clicks+dives", "all mends"), ("clicks+dives+span", "and the dive of 078c that begins before the break kept"), ("clicks+dives+quiet106", "without the dive of 106b at 17,197 s"),
+              ("clicks+dives+quiet119", "without the dive of 119a at 31,202 s"), ("clicks+dives+quiet106+quiet119", "without both")]
+    with ThreadPoolExecutor(7) as ex:
+        grid = list(ex.map(minute, [f"late+two+skip{k}+clock:078c:{m}" for m in moves for k in skips])); alone = list(ex.map(minute, [f"late+two+skip+clock:{t}:{m}" for t in tags for m in (-5, 5)]))
+        start = list(ex.map(go, [(k, "start-clicking/" + p, a) for k, _ in beside for p, a in (("start_clicking.py", three + ["--score"]), ("second.py", three))]))
+    print("T-2966, together within 1 minute: p if the clock of 078c skipped so many seconds (across) and all of it has to be moved by so many (down)\n     " + "".join(f"{k:>7d}" for k in skips))
+    for i, m in enumerate(moves):
+        print(f"{m:+5d}" + "".join(f"{p:>7s}" for p in grid[i * len(skips):(i + 1) * len(skips)]))
+    names = [f"{t} {m:+d} s" for t in tags for m in (-5, 5)]; usual = max(set(alone), key=alone.count)
+    print(f"the clock of one of the {len(tags)} other tags 5 s back or on, skip 13 s: p {usual} in {alone.count(usual)} of {len(alone)}; " + ", ".join(f"{n} p {p}" for n, p in zip(names, alone) if p != usual))
+    print("\nT-2862, dives with the companion clicking and silent, by the list as it is | without clicks that both tags have")
+    for i, (_, name) in enumerate(beside):
+        a, b = start[2 * i:2 * i + 2]; one = lambda x, w: re.sub(r"\s+", " ", next(y for y in x if y.startswith(w))).strip()
+        print(f"{name}\n    {one(a, '  PLANNED')} {one(a, 'VERDICT')}\n    second program: {one(b, '  as planned')}")
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "run":
+    if sys.argv[1] == "review":
+        review(*sys.argv[2:7])
+    elif sys.argv[1] == "run":
         run(sys.argv[2], sys.argv[3], sys.argv[4:])
     else:
         main(*sys.argv[1:6])
