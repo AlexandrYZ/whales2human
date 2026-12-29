@@ -1,6 +1,7 @@
 """python3 -I tools/test_shared_clicks.py: made-up rows, and the counts of the list"""
 import pathlib
 import sys
+import tempfile
 import unittest
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -33,6 +34,16 @@ class Test(unittest.TestCase):
         self.assertEqual(first[3:9] + first[9:], ["10.2", "0.7", "3", "0.3", "0.4", "0.0", "3.1", "3.2", "3.3", "0.0"])
         self.assertEqual(last[3:9], ["10.0", "0.5", "3", "0.2", "0.3", "0.0"])
         self.assertEqual(inner[3:9] + inner[9:], ["10.0", "0.9", "3", "0.2", "0.7", "0.0", "3.0", "3.1", "3.3", "0.0"])
+
+    def test_other_version(self):
+        rows = [row(1, 10.0, .2, .2, .2), row(2, 10.4, .3, .3), row(2, 30.0, .2, .2, .2)]
+        with tempfile.TemporaryDirectory() as d:
+            got = []
+            for n, version in enumerate((rows, rows[1:] + rows[:1])):  # the repaired row stands at the end: the total stays, the lines move
+                f = pathlib.Path(d, f"{n}.csv")
+                f.write_text("\n".join(",".join(r) for r in [HEAD, *version]) + "\n")
+                got.append(sc.rows_of(f))
+        self.assertEqual(got, [{2, 3}, {2, 4}])
 
     def test_list(self):
         self.assertEqual((len(sc.rows("S19A")), len(sc.rows("dialogues"))), (446, 440))

@@ -8,6 +8,8 @@ probably two clicks: experiments/shared-click/README.md.
                   shared_clicks.clicks("S19A")    {line: {click: [(line, click) of the other whale, ...]}}, clicks count from 1
   With pandas:    d = d[~(d.index + 2).isin(shared_clicks.rows("S19A"))]          right after read_csv, before any sorting
                   The columns past_codas, codas_history and *overlap_pair keep the old row numbers: use d.loc and not d.iloc with them
+  Another version of a table, such as S19A with rows repaired (#4592): the list does not fit, even if its totals do. Count from the file:
+                  shared_clicks.rows_of("repaired.csv")   {line, ...} by the marks of this file, both whales of a pair
   The list again: python3 -I tools/shared_clicks.py find S19A.csv DIALOGUES.csv > tools/shared-clicks.csv
 
 To time one voice against another, KEEP the rows: they all are overlaps, so without them overlaps are lost first (T-2538). Give the result as
@@ -16,6 +18,7 @@ For the rhythm, the clicks or the pulse interval of single codas leave the rows 
 the mix of calls.
 
 "S19A" is dswp-2014-2016-retagged-maor-2025.csv, "dialogues" is sperm-whale-dialogues.csv of S01. The lines belong to these versions of the files.
+In the repaired table of #4592 four rows move while 446 rows and 226 pairs stay (found by @vivogf in #5019), so do not compare totals only.
 Python 3.11 or later, standard library only."""
 
 import csv
@@ -90,6 +93,12 @@ def rows(table="S19A"):
     return set(clicks(table))
 
 
+def rows_of(file):
+    """The rows that share a mark in this file, counted from its own marks. For any version of S19A or of the dialogues"""
+    head, r, _ = read(pathlib.Path(file).read_bytes())
+    return {n + 2 for m, _, k, _, _ in shared(head, r)[0] for n in (m, k)}
+
+
 def main(what, *files):
     if what != "find" or not files:
         sys.exit(__doc__)
@@ -98,7 +107,7 @@ def main(what, *files):
     w.writerow(COLUMNS)
     for f in files:
         raw = pathlib.Path(f).read_bytes()
-        name = FILES.get(hashlib.sha256(raw).hexdigest()) or sys.exit(f"{f} is not one of the two files that this list was made for")
+        name = FILES.get(hashlib.sha256(raw).hexdigest()) or sys.exit(f"{f} is not one of the two files that this list was made for. In a program: shared_clicks.rows_of(file)")
         head, r, _ = read(raw)
         tag = head.index("Tag") if "Tag" in head else head.index("REC")
         found, pairs = shared(head, r)

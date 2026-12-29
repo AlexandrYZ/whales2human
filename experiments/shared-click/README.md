@@ -44,6 +44,7 @@ The first eight depend on the mark. ¹ T-271 then misses the larger effect. ² T
 
 1. To time one voice against another, keep the rows. Give the result as published, with the mark on either coda, and with two clicks a little apart (`apart` below). Without the rows overlaps go first (T-2538).
 2. For the rhythm or pulse interval of single codas leave out the [rows that share a mark](../../tools/shared-clicks.csv) ([how](../../tools/shared_clicks.py)), give both results, and look whether leaving them out changes the mix of calls.
+3. The list fits the published file only. In a repaired table ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592), still open) four of the rows move while both totals stay, as @vivogf found. Count again from the file: `shared_clicks.rows_of(path)`.
 
 ## Repeat it
 
