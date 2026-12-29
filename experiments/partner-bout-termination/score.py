@@ -15,6 +15,7 @@ import math
 import os
 import pathlib
 import random
+import statistics
 import subprocess
 import sys
 
@@ -32,15 +33,56 @@ INVALID_TYPES = {"", "NA", "N/A", "NAN", "NONE", "NOISE"}
 
 PRIMARY_T_STOP = 30.0
 PARTNER_WINDOW_MAX = 10.0
+SW106A_DETACH_CUTOFF_S = 30625.0  # tools/s06.py:31 ("sw14_106a": 30625)
 N_BOOT = 1000
 N_PERM = 1000
 BONFERRONI_ALPHA = 0.025
 MAX_NULL_FALSE_ALARMS = 2
 
+MONTH_MAP = {
+    "ינו": 1, "ינואר": 1, "JAN": 1,
+    "פבר": 2, "פברואר": 2, "FEB": 2,
+    "מרץ": 3, "מרס": 3, "MAR": 3,
+    "אפר": 4, "אפריל": 4, "APR": 4,
+    "מאי": 5, "MAY": 5,
+    "יונ": 6, "יוני": 6, "JUN": 6,
+    "יול": 7, "יולי": 7, "JUL": 7,
+    "אוג": 8, "אוגוסט": 8, "AUG": 8,
+    "ספט": 9, "ספטמבר": 9, "SEP": 9,
+    "אוק": 10, "אוקטובר": 10, "OCT": 10,
+    "נוב": 11, "נובמבר": 11, "NOV": 11,
+    "דצמ": 12, "דצמבר": 12, "DEC": 12,
+}
+
 SEEDS = {
     "ln_dur_partner": {"boot": 202612281, "perm": 202612282},
     "type_match": {"boot": 202612283, "perm": 202612284},
 }
+
+
+def normalize_date(raw: str) -> str:
+    """Normalize S19A Date strings (including Hebrew month labels like מרץ/מאי) to ISO YYYY-MM-DD."""
+    s = (raw or "").strip()
+    if not s:
+        return ""
+    parts = s.split("-")
+    if len(parts) != 3:
+        raise ValueError(f"Unrecognized Date format: {raw!r}")
+    if len(parts[0]) == 4 and parts[0].isdigit():
+        yy, mm, dd = int(parts[0]), int(parts[1]), int(parts[2])
+        return f"{yy:04d}-{mm:02d}-{dd:02d}"
+    dd = int(parts[0])
+    mm_tok = parts[1].strip()
+    if mm_tok.isdigit():
+        mm = int(mm_tok)
+    elif mm_tok in MONTH_MAP:
+        mm = MONTH_MAP[mm_tok]
+    elif mm_tok.upper() in MONTH_MAP:
+        mm = MONTH_MAP[mm_tok.upper()]
+    else:
+        raise ValueError(f"Unrecognized month token in Date: {raw!r}")
+    yy = int(parts[2])
+    return f"{yy:04d}-{mm:02d}-{dd:02d}"
 
 
 def sha256_file(path: pathlib.Path) -> str:
@@ -102,8 +144,9 @@ def load_s19a_rows(
     csv_path: pathlib.Path,
     second_lines: set[int] | None = None,
     drop_cross_tag_before_timeline: bool = False,
+    normalize_dates: bool = True,
 ) -> tuple[list[dict], dict[str, int], set[tuple[str, float, float, int]]]:
-    """Load S19A rows, remove single-tag duplicates, and optionally collect cross-tag focal keys."""
+    """Load S19A rows, normalize dates, remove single-tag duplicates, and optionally collect cross-tag focal keys."""
     raw_by_tag: dict[str, list[dict]] = collections.defaultdict(list)
     stats = {
         "total_csv_rows": 0,
@@ -118,13 +161,14 @@ def load_s19a_rows(
         for line_no, row in enumerate(reader, start=2):
             stats["total_csv_rows"] += 1
             tag = (row.get("Tag") or "").strip()
-            date = (row.get("Date") or "").strip()
+            raw_date = (row.get("Date") or "").strip()
             tsto = parse_float(row.get("TsTo", ""))
             dur = parse_float(row.get("Duration", ""))
             focal = parse_focal(row.get("Focal", ""))
             n_clicks_f = parse_float(row.get("nClicks", ""))
-            if not tag or not date or tsto is None or dur is None or dur <= 0.0 or focal is None or n_clicks_f is None:
+            if not tag or not raw_date or tsto is None or dur is None or dur <= 0.0 or focal is None or n_clicks_f is None:
                 continue
+            date = normalize_date(raw_date) if normalize_dates else raw_date
             n_clicks = int(round(n_clicks_f))
             is_second = bool(second_lines is not None and line_no in second_lines)
             if is_second and focal == 1:
@@ -199,6 +243,10 @@ def build_events(
         "n_focal_with_partner": 0,
         "n_focal_excluded_cross_tag": 0,
         "n_events_final": 0,
+        "n_stops_total": 0,
+        "n_stops_final_annotation_inf_gap": 0,
+        "n_next_focal_precedes_partner_end": 0,
+        "n_sw106a_post_detachment": 0,
     }
 
     for tag in sorted(by_tag):
@@ -237,6 +285,15 @@ def build_events(
             if f["fkey"] in cross_tag_focal_keys:
                 counts["n_focal_excluded_cross_tag"] += 1
                 continue
+
+            if stop == 1:
+                counts["n_stops_total"] += 1
+                if math.isinf(t_next):
+                    counts["n_stops_final_annotation_inf_gap"] += 1
+            if t_next < partner["tsto"] + partner["dur"]:
+                counts["n_next_focal_precedes_partner_end"] += 1
+            if tag == "sw106a" and (t_i >= SW106A_DETACH_CUTOFF_S or partner["tsto"] >= SW106A_DETACH_CUTOFF_S):
+                counts["n_sw106a_post_detachment"] += 1
 
             ln_pos = math.log(pos_in_bout)
             events.append(
@@ -679,6 +736,13 @@ def run_self_test() -> None:
     log_sig = fit_ridge_logistic_irls(recs_sig)
     assert log_sig["converged"] and log_sig["beta_logit"] > 0.5, f"Logistic failed: {log_sig}"
 
+    # 4. Date normalization & even-length median sanity
+    assert normalize_date("02-03-2015") == "2015-03-02"
+    assert normalize_date("02-מרץ-2015") == "2015-03-02"
+    assert normalize_date("12-מאי-2016") == "2016-05-12"
+    assert normalize_date("2015-03-02") == "2015-03-02"
+    assert abs(statistics.median([1.0, 2.0, 3.0, 4.0]) - 2.5) < 1e-12
+
     print("SELF_TEST_PASS")
 
 
@@ -725,7 +789,9 @@ def main() -> None:
             sys.exit(f"SHA-256 mismatch for {k}: got {actual_hashes[k]}, expected {exp}")
 
     second_lines = load_coda_pairs_second(CODA_PAIRS_PATH)
-    real_rows, real_load_stats, cross_tag_focal_keys = load_s19a_rows(s19a_path, second_lines=second_lines)
+    real_rows, real_load_stats, cross_tag_focal_keys = load_s19a_rows(
+        s19a_path, second_lines=second_lines, normalize_dates=True
+    )
 
     # Step 1: Pre-calibrate on 40 tools/no_answer.py null worlds BEFORE unblinding real data
     ensure_null_worlds(data_dir, args.null_dir)
@@ -759,11 +825,11 @@ def main() -> None:
             for pred in ("ln_dur_partner", "type_match")
         }
         null_calibration[world]["median_beta"] = {
-            pred: sorted(w["predictors"][pred]["beta"] for w in null_calibration[world]["worlds"])[10]
+            pred: statistics.median(w["predictors"][pred]["beta"] for w in null_calibration[world]["worlds"])
             for pred in ("ln_dur_partner", "type_match")
         }
 
-    # Step 2: Unblind on real S19A
+    # Step 2: Unblind on real S19A (canonical ISO calendar dates)
     real_events, real_ev_counts = build_events(real_rows, cross_tag_focal_keys, t_stop=PRIMARY_T_STOP)
     real_primary: dict[str, dict] = {}
     for pred in ("ln_dur_partner", "type_match"):
@@ -825,7 +891,7 @@ def main() -> None:
 
     # Pre-timeline cross-tag deduplication
     pre_rows, pre_load_stats, _ = load_s19a_rows(
-        s19a_path, second_lines=second_lines, drop_cross_tag_before_timeline=True
+        s19a_path, second_lines=second_lines, drop_cross_tag_before_timeline=True, normalize_dates=True
     )
     pre_events, pre_ev_counts = build_events(pre_rows, set(), t_stop=PRIMARY_T_STOP)
     sensitivities["pre_timeline_cross_tag_dedup"] = {
@@ -834,6 +900,45 @@ def main() -> None:
         "predictors": {
             pred: evaluate_fe_ols(
                 make_predictor_records(pre_events, pred, type_source="guy", extra_controls=False),
+                seed_boot=SEEDS[pred]["boot"],
+                seed_perm=SEEDS[pred]["perm"],
+                n_boot=N_BOOT,
+                n_perm=N_PERM,
+            )
+            for pred in ("ln_dur_partner", "type_match")
+        },
+    }
+
+    # Post-hoc attached-whale sensitivity: exclude sw106a rows at/after detachment cutoff (30625 s, tools/s06.py:31)
+    att_rows = [
+        r for r in real_rows if not (r["tag"] == "sw106a" and r["tsto"] >= SW106A_DETACH_CUTOFF_S)
+    ]
+    att_events, att_ev_counts = build_events(att_rows, cross_tag_focal_keys, t_stop=PRIMARY_T_STOP)
+    sensitivities["sw106a_attachment_cutoff_30625s"] = {
+        "cutoff_s": SW106A_DETACH_CUTOFF_S,
+        "rows_excluded": len(real_rows) - len(att_rows),
+        "event_counts": att_ev_counts,
+        "predictors": {
+            pred: evaluate_fe_ols(
+                make_predictor_records(att_events, pred, type_source="guy", extra_controls=False),
+                seed_boot=SEEDS[pred]["boot"],
+                seed_perm=SEEDS[pred]["perm"],
+                n_boot=N_BOOT,
+                n_perm=N_PERM,
+            )
+            for pred in ("ln_dur_partner", "type_match")
+        },
+    }
+
+    # Provenance: original unnormalized raw Date strings (17 raw labels / 20 raw strata)
+    raw_rows, _, _ = load_s19a_rows(s19a_path, second_lines=second_lines, normalize_dates=False)
+    raw_events, raw_ev_counts = build_events(raw_rows, cross_tag_focal_keys, t_stop=PRIMARY_T_STOP)
+    provenance_raw_date_strings = {
+        "note": "Original pre-review unnormalized Date strings (17 raw labels across 14 calendar dates; retained for provenance only).",
+        "event_counts": raw_ev_counts,
+        "predictors": {
+            pred: evaluate_fe_ols(
+                make_predictor_records(raw_events, pred, type_source="guy", extra_controls=False),
                 seed_boot=SEEDS[pred]["boot"],
                 seed_perm=SEEDS[pred]["perm"],
                 n_boot=N_BOOT,
@@ -870,6 +975,8 @@ def main() -> None:
         "config": {
             "primary_t_stop_s": PRIMARY_T_STOP,
             "partner_window_max_s": PARTNER_WINDOW_MAX,
+            "sw106a_detach_cutoff_s": SW106A_DETACH_CUTOFF_S,
+            "date_normalization": "canonical_iso_calendar_dates",
             "n_boot": N_BOOT,
             "n_perm": N_PERM,
             "bonferroni_alpha": BONFERRONI_ALPHA,
@@ -883,6 +990,7 @@ def main() -> None:
         "null_calibration": null_calibration,
         "real_primary": real_primary,
         "sensitivities": sensitivities,
+        "provenance_raw_date_strings": provenance_raw_date_strings,
         "gates": gates,
         "verdict": verdict,
     }

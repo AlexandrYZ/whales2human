@@ -25,6 +25,43 @@ DEFAULT_JSON = ROOT / "experiments" / "partner-bout-termination" / "results.json
 DEFAULT_NULL_DIR = pathlib.Path("/tmp/partner_bout_termination_nulls")
 
 BAD_TYPES = frozenset({"", "NA", "N/A", "NAN", "NONE", "NOISE"})
+SW106A_CUTOFF_S = 30625.0  # tools/s06.py:31
+
+_MONTH_NUM = {
+    "ינו": 1, "ינואר": 1, "JAN": 1,
+    "פבר": 2, "פברואר": 2, "FEB": 2,
+    "מרץ": 3, "מרס": 3, "MAR": 3,
+    "אפר": 4, "אפריל": 4, "APR": 4,
+    "מאי": 5, "MAY": 5,
+    "יונ": 6, "יוני": 6, "JUN": 6,
+    "יול": 7, "יולי": 7, "JUL": 7,
+    "אוג": 8, "אוגוסט": 8, "AUG": 8,
+    "ספט": 9, "ספטמבר": 9, "SEP": 9,
+    "אוק": 10, "אוקטובר": 10, "OCT": 10,
+    "נוב": 11, "נובמבר": 11, "NOV": 11,
+    "דצמ": 12, "דצמבר": 12, "DEC": 12,
+}
+
+
+def canonical_iso_date(raw: str) -> str:
+    s = (raw or "").strip()
+    if not s:
+        return ""
+    toks = s.split("-")
+    if len(toks) != 3:
+        raise ValueError(f"Bad date: {raw!r}")
+    if len(toks[0]) == 4 and toks[0].isdigit():
+        return f"{int(toks[0]):04d}-{int(toks[1]):02d}-{int(toks[2]):02d}"
+    d_val = int(toks[0])
+    m_raw = toks[1].strip()
+    if m_raw.isdigit():
+        m_val = int(m_raw)
+    else:
+        m_val = _MONTH_NUM.get(m_raw) or _MONTH_NUM.get(m_raw.upper()) or 0
+        if not m_val:
+            raise ValueError(f"Unknown month: {raw!r}")
+    y_val = int(toks[2])
+    return f"{y_val:04d}-{m_val:02d}-{d_val:02d}"
 
 
 def find_data_dir(explicit: pathlib.Path | None) -> pathlib.Path:
@@ -108,6 +145,7 @@ def read_and_clean(
     csv_path: pathlib.Path,
     second_lines: set[int] | None = None,
     drop_second_early: bool = False,
+    normalize_dates: bool = True,
 ) -> tuple[list[dict], dict[str, int], set[tuple[str, float, float, int]]]:
     grouped: dict[str, list[dict]] = collections.defaultdict(list)
     total = 0
@@ -119,13 +157,14 @@ def read_and_clean(
         for idx, row in enumerate(csv.DictReader(fh), start=2):
             total += 1
             tag = (row.get("Tag") or "").strip()
-            date = (row.get("Date") or "").strip()
+            raw_date = (row.get("Date") or "").strip()
             t0 = to_float(row.get("TsTo"))
             dur = to_float(row.get("Duration"))
             foc_f = to_float(row.get("Focal"))
             nc_f = to_float(row.get("nClicks"))
-            if not tag or not date or t0 is None or dur is None or dur <= 0.0 or foc_f not in (0.0, 1.0) or nc_f is None:
+            if not tag or not raw_date or t0 is None or dur is None or dur <= 0.0 or foc_f not in (0.0, 1.0) or nc_f is None:
                 continue
+            date = canonical_iso_date(raw_date) if normalize_dates else raw_date
             foc = int(foc_f)
             nc = int(round(nc_f))
             in_sec = bool(second_lines is not None and idx in second_lines)
@@ -201,6 +240,10 @@ def extract_events(
     c_foc = 0
     c_part = 0
     c_excl = 0
+    c_stops = 0
+    c_inf_stops = 0
+    c_overlap = 0
+    c_sw106a_post = 0
 
     for tag in sorted(by_tag):
         trows = by_tag[tag]
@@ -233,6 +276,14 @@ def extract_events(
             if f["key"] in focal_second_keys:
                 c_excl += 1
                 continue
+            if stop == 1:
+                c_stops += 1
+                if math.isinf(t_next):
+                    c_inf_stops += 1
+            if t_next < partner["t0"] + partner["dur"]:
+                c_overlap += 1
+            if tag == "sw106a" and (f["t0"] >= SW106A_CUTOFF_S or partner["t0"] >= SW106A_CUTOFF_S):
+                c_sw106a_post += 1
             lp = math.log(pos)
             out.append(
                 {
@@ -255,6 +306,10 @@ def extract_events(
         "n_focal_with_partner": c_part,
         "n_focal_excluded_cross_tag": c_excl,
         "n_events_final": len(out),
+        "n_stops_total": c_stops,
+        "n_stops_final_annotation_inf_gap": c_inf_stops,
+        "n_next_focal_precedes_partner_end": c_overlap,
+        "n_sw106a_post_detachment": c_sw106a_post,
     }
 
 
