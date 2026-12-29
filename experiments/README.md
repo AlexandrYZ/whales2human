@@ -17622,6 +17622,8 @@ python3 -m venv "$D/pulse-env"
 
 The [plan](boundary-plan.md) fixes the windows and thresholds. Expect 12 eligible calls, eight abstentions, four annotation hits. At .70 expect zero triples in the four forecast windows, recovery of 2/3 marked triples in the matched set and 5/6 in the broader set. The sets overlap. Read each line as time in ms from the anchor and second-highest absolute normalized waveform match. An asterisk means a mark from another row within 2 ms. Row numbers include the header. Search uses the same two-pass fourth-order Butterworth bandpass on templates and candidates, no hand corrections. A separate computation with explicit sample windows and dot products matched all 19 searches and 19 shifted windows.
 
+[T03 · May peak competition](may-control/README.md) ([#4833](https://github.com/DenisSergeevitch/whales2human/pull/4833)) checks the two misses above. At click five across all covered rows, 30 of 42 annotated triples are recovered and at most 31 are feasible. The [second-recorder check](may-control/plan.md) has no eligible triple.
+
 ## The other voice's own timing
 
 **[T02 · First returns across the recording boundary](../theories/failed/first-return-mask.md)** ·
