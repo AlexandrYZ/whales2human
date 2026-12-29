@@ -157,12 +157,13 @@ def compare(votes):
                for name, i in ARMS.items()}
     measures = {"D": base.lead(counts), "E": base.lead(counts.swapaxes(-2, -1)),
                 "center": counts[..., 0, 0], "shifted": counts[..., 1:, 0].mean(axis=-1)}
+    old, new = ARMS["original"], ARMS["swapped"]
     for k, method in enumerate(stages.METHODS):
         print(method, "swapped minus original")
         for label in ("D", "center"):
             y = measures[label][:, k]
-            print(label, stages.points(base.interval((y[:, 3] - y[:, 1]) / n)))
-        diff = votes[:, k, 3, 0, 0] - votes[:, k, 1, 0, 0]
+            print(label, stages.points(base.interval((y[:, new] - y[:, old]) / n)))
+        diff = votes[:, k, new, 0, 0] - votes[:, k, old, 0, 0]
         gain, loss = np.argwhere(diff > 0), np.argwhere(diff < 0)
         print("center gains losses unchanged", len(gain), len(loss), (diff == 0).sum(),
               "first gain/loss", gain[:1].tolist(), loss[:1].tolist())
@@ -179,6 +180,11 @@ def compare(votes):
                 print("positive zero negative", (x > 0).sum(), (x == 0).sum(), (x < 0).sum(),
                       "omit", stages.points((omit.min(), omit.max())),
                       "first positive", np.flatnonzero(x > 0)[:1].tolist())
+
+    # Added after scoring to compare the two swap rules directly.
+    d = measures["D"]
+    change = gap(d[:, :, new] - d[:, :, ARMS["free"]])
+    print("Post hoc swapped minus free D H", stages.points(base.interval(change / n)))
 
 
 def run():
