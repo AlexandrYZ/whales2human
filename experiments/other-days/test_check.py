@@ -30,6 +30,27 @@ class OtherDays(unittest.TestCase):
         partial = match.train([*marks[5:], 49])
         self.assertFalse(check.shared_windows({1: first, 2: partial}))
 
+    def test_nonoverlapping_blocks_keep_indices_and_discard_tail(self):
+        # The first block spans 12 s. The second just meets the 20 s minimum.
+        raw = np.r_[np.arange(25) / 2, 12.1, 13 + np.arange(25) * 20 / 24, 34, 35]
+        boat = match.train(raw, boat=True)
+        blocks = list(check.blocks(boat))
+        self.assertEqual([i for i, _ in blocks], [1, 2])
+        self.assertEqual([match.eligible(b) for _, b in blocks], [False, True])
+        second = blocks[1][1]
+        self.assertEqual((len(second[0]), second[0][0], second[1][0], second[2][0]),
+                         (25, 13000, 13, 26))
+
+    def test_reference_files_cannot_enter_either_control(self):
+        dates = {("reference", 1): date(2016, 5, 12), ("other", 1): date(2016, 5, 2),
+                 ("2015", 1): date(2015, 4, 10)}
+        times = np.r_[np.arange(25) / 2, 13 + np.arange(25)]
+        samples, totals = check.control_samples(dates, {k: match.train(times) for k in dates})
+        self.assertEqual(totals, {2015: 2, 2016: 2})
+        self.assertEqual([x[2] for x in samples["2015"]], [date(2015, 4, 10)])
+        self.assertCountEqual([(x[1], x[2]) for x in samples["block"]],
+                              [(2, date(2015, 4, 10)), (2, date(2016, 5, 2))])
+
     def test_integer_boundaries_and_two_rivals(self):
         def passes(n, h, a, r):
             return Score(1, date.min, n, h, a, r, False).timing
@@ -39,6 +60,8 @@ class OtherDays(unittest.TestCase):
         self.assertFalse(passes(20, 12, 8, 9))
         self.assertFalse(passes(33, 23, 17, 17))
         self.assertTrue(passes(33, 22, 15, 15))
+        self.assertTrue(passes(25, 19, 14, 14))
+        self.assertFalse(passes(25, 16, 12, 11))
 
     def test_changing_day_cannot_change_timing(self):
         # Exact match in one dive, distant alternative with no similar pattern.
@@ -47,7 +70,7 @@ class OtherDays(unittest.TestCase):
         boat = match.train(times, boat=True)
         dives = {("sw16_133a", 0): match.train(times),
                  ("sw16_134a", 0): match.train(np.arange(22) * 3)}
-        for days in (0, 4):
+        for days in (0, 4, -365):
             dt = origin + timedelta(days=days)
             for _, score, key, _, _ in check.search(1, dt, boat, dives):
                 self.assertEqual(key, ("sw16_133a", 0))

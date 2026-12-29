@@ -85,7 +85,7 @@ After minus before has p = .071, and that rule still says "unclear". Scored with
 
 [The boat timing test](../../experiments/other-days/README.md) by @ivanbaluta in [#4619](https://github.com/DenisSergeevitch/whales2human/pull/4619) repeated [#4616](https://github.com/DenisSergeevitch/whales2human/pull/4616) on ten other dates before checking the clocks. Ten of 45 recordings matched at least 60% of their marks, all in series shorter than 48. None led both the next dive and the best reversal by the required 20 percentage points.
 
-One 16 May recording passed with a shift alone against a 13 May dive. With scale free it gained one hit but each rival gained two. Keep both comparisons and check the date. An independently identified source recorded on the same day is still needed to tell the caller from a neighbour.
+One 16 May recording passed with a shift alone against a 13 May dive. With scale free it gained one hit but each rival gained two. In a [post hoc check](../../experiments/other-days/README.md#a-different-year-passes-the-main-test), a 2015 file cleared both main margins against a 2016 dive (24/28 against 17 and 18). Two of 115 short blocks passed too. All three failed at 15 ms. Below 48 retained marks, treat a main match as unresolved unless the same dive also passes at 15 ms. Keep both comparisons and the date and clock checks. An independently identified source recorded on the same day is still needed to tell the caller from a neighbour.
 
 ## What would settle it
 

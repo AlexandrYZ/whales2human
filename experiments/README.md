@@ -64457,9 +64457,11 @@ Expect `inner lunges 49 of the mother, 38 of the calf`, `real share 0.115, shift
 
 [T-2648 · Timing before date checks](other-days/README.md) · @ivanbaluta · [#4619](https://github.com/DenisSergeevitch/whales2human/pull/4619)
 
-Ten of 45 recordings from other days matched at least 60% of their marks.
-None cleared both margins with the main search. One did with a time shift
-alone. [Plan](other-days/plan.md) · [Inputs and replay](other-days/README.md#replay)
+Ten of 45 other-day files in 2016 matched at least 60% of their marks.
+None cleared both margins at 30 ms. One passed with a shift alone.
+[Further controls](other-days/README.md#a-different-year-passes-the-main-test)
+gave a main pass on 1/41 files from 2015 and 2/115 short blocks.
+The date check caught all three. [Plan](other-days/plan.md) · [Inputs and replay](other-days/README.md#replay)
 · [Program](other-days/check.py) · [Tests](other-days/test_check.py)
 
 ## Pace on one day off Dominica

@@ -33,10 +33,11 @@ def shared_windows(trains):
     return {pair for keys in owners.values() for pair in combinations(sorted(keys), 2)}
 
 
-def recordings(root):
+def recordings(root, year=2016):
     arrivals, days = defaultdict(list), defaultdict(set)
+    year_cell = str(year)
     for _, row in match.rows(root / "S120/IPI_dataset.xlsx"):
-        if row.get("A") == "2016" and row.get("B", "").startswith("1"):
+        if row.get("A") == year_cell and row.get("B", "").startswith("1"):
             name = row["D"].strip()
             days[name].add(row.get("C"))
             t = float(row.get("E", "nan"))
@@ -46,17 +47,25 @@ def recordings(root):
     reference = {dt.date() for dt, _ in match.CAMERA.values()}
     numbers, stamps, trains, flags = Counter(), {}, {}, defaultdict(set)
     for dt, name in sorted((match.start(f), f) for f in days):
-        group = "reference" if dt.date() in reference else "other"
+        if year == 2015:
+            group = "2015"
+        else:
+            group = "reference" if dt.date() in reference else "other"
         numbers[group] += 1
         key = (group, numbers[group])
-        stamps[key] = dt
+        # Use the same nominal 2015 clock correction as #4620.
+        start = stamps[key] = dt - timedelta(hours=3) if year == 2015 else dt
         train = trains[key] = match.train(arrivals[name], boat=True)
         if not all(same_day(c, dt.date()) for c in days[name]):
             flags[key].add("date")
-        if len(train[1]) and (dt + timedelta(seconds=train[1][0] + 180)).date() != dt.date():
+        if start.date() != dt.date() or (len(train[1]) and
+                (start + timedelta(seconds=train[1][0] + 180)).date() != dt.date()):
             flags[key].add("midnight")
     dates = Counter(group for group, day in {(k[0], dt.date()) for k, dt in stamps.items()})
-    if numbers != {"reference": 13, "other": 46} or dates != {"reference": 2, "other": 10}:
+    if year == 2015:
+        if numbers != {"2015": 46} or dates != {"2015": 17}:
+            raise ValueError("expected 46 files on 17 dates in 2015")
+    elif numbers != {"reference": 13, "other": 46} or dates != {"reference": 2, "other": 10}:
         raise ValueError("expected the same 13 files on two days and 46 on ten others")
     pairs = shared_windows(trains)
     for a, b in pairs:
@@ -109,7 +118,7 @@ def search(index, dt, boat, dives):
         yield mode, score, key, fits[key], run
 
 
-def summarize(rows, days):
+def summarize(rows, days, *, whole_files=True):
     rates = []
     for day in sorted(days):
         sample = [r for r in rows if r.day == day]
@@ -130,12 +139,64 @@ def summarize(rows, days):
         print(label, "eligible, hit threshold, timing, full", len(subset),
               sum(r.hit_only for r in subset), sum(r.timing for r in subset), sum(r.full for r in subset))
     misses = [r for r in rows if not r.timing]
-    if misses:
+    if misses and whole_files:
         closest = max(misses, key=lambda r: (r.surplus, -r.index))
         print("closest miss", closest.index, "surplus pp", float(100 * closest.surplus))
     if any(rates):
         return "other-day pass"
     return "none observed" if len(rates) == len(days) and rates else "coverage incomplete"
+
+
+def blocks(boat):
+    """Fixed blocks of retained marks. Preserve times and original indices for run checks."""
+    size = 25
+    for i in range(len(boat[0]) // size):
+        yield i + 1, tuple(column[i * size:(i + 1) * size] for column in boat)
+
+
+def follow_up(root, dives, stamps, trains, flags):
+    print("Post hoc controls: 2015 files and 25-mark blocks")
+    earlier, boats, issues = recordings(root, year=2015)
+    combined = trains | boats
+    if shared_windows(combined) or any(flags.values()) or any(issues.values()):
+        raise ValueError("review the date and overlap flags before pooling controls")
+
+    samples, totals = control_samples(earlier | stamps, combined)
+    print("complete blocks before span check", dict(totals))
+    print("sample file block day mode N H A R tag start k offset timing full kept_run raw_run")
+    for label, sample in samples.items():
+        scores = defaultdict(list)
+        for index, number, dt, boat in sample:
+            for mode, s, dive, fit, run in search(index, dt, boat, dives):
+                scores[mode].append(s)
+                print(label, index, number, s.day, mode, s.size, s.hits, s.rival, s.reverse,
+                      *dive, *fit[1:], int(s.timing), int(s.full), *run)
+        print(label, "contributing files", len({(dt.year, i) for i, _, dt, _ in sample}))
+        days = {dt.date() for _, _, dt, _ in sample}
+        for mode, rows in scores.items():
+            print(label, mode)
+            summarize(rows, days, whole_files=label != "block")
+
+
+def control_samples(stamps, trains):
+    samples, totals = defaultdict(list), Counter()
+    for key, dt in stamps.items():
+        group, index = key
+        if group == "reference":
+            continue
+        boat = trains[key]
+        if not match.eligible(boat):
+            if group == "2015":
+                t = boat[0]
+                print("excluded 2015", index, dt.date(), len(t), t[-1] - t[0] if len(t) else 0)
+            continue
+        if group == "2015":
+            samples["2015"].append((index, 0, dt, boat))
+        for number, piece in blocks(boat):
+            totals[dt.year] += 1
+            if match.eligible(piece):
+                samples["block"].append((index, number, dt, piece))
+    return samples, totals
 
 
 def main(root):
@@ -177,6 +238,7 @@ def main(root):
             verdict = summarize(clean, days)
             if group == "other" and mode == "main":
                 print("Decision:", verdict)
+    follow_up(root, dives, stamps, trains, flags)
 
 
 if __name__ == "__main__":
