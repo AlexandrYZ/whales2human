@@ -35302,6 +35302,8 @@ Shape, energy and delayed windows each recovered 10/22 exact orders on two recei
 
 [T-767](../theories/current/unit-memory.md) · [Plan](unit-memory-plan.md)
 
+[Four-click archive-group follow-up](idcall-opening-group/README.md) uses S19 IDcall v2. Run `python -I experiments/idcall-opening-group/check.py IDcallR_SpermWhaleCodas.csv`; expect 338 eligible calls from eight components and 89.5978% versus 92.5934%.
+
 [Disjoint named-roster follow-up](disjoint-roster-repertoire/README.md) uses the S01 CSV only and provides its own replay and independent check.
 
 Python 3.11+, openpyxl 3.1.5. Set `D` to a directory outside the repository.
