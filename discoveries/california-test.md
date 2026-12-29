@@ -75,7 +75,7 @@ Without these two recordings 2,123 of 4,266 lines are confirmed, 49.8 of 100 (41
 
 This look, too, was made after the count, and nobody had asked for it in the plan.
 
-An engine beats many times a second, but it wanders a little, so our check for ticks does not see it. We read the 97 recordings with a line again and asked for every half-minute with a line whether the times between its sounds stand on a row of equal steps ([program](../experiments/california-four/ship_rows.py), [output](../experiments/california-four/ship_rows.txt)). By lot that happens in 1 of 100. Here it happens in 31 of 100. A whale with echoes makes no such row, on made-up sound the program tells them apart. We call it a ship, though another machine could make it, too. The two ticking recordings are left out:
+An engine beats many times a second, but it wanders a little, so our check for ticks does not see it. We read the 97 recordings with a line again and asked for every half-minute with a line whether the times between its sounds stand on a row of equal steps ([program](../experiments/california-four/ship_rows.py), [output](../experiments/california-four/ship_rows.txt)). By lot that happens in 1 of 100. Here it happens in 31 of 100. A whale with echoes makes no such row, on made-up sound the program tells them apart. We call it a ship, though another machine could make it, too. In 18 of 100 of these half-minutes it most likely is one: the step is 10 or 20 ms, as in recorders that tick 50 times a second. The table only asks for a row, so its numbers stay the same. The two ticking recordings are left out:
 
 | Half-minutes with a confirmed line | Version 3 | Mended version 4 | More, of 100 |
 | --- | --- | --- | --- |
