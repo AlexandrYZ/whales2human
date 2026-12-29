@@ -1,7 +1,7 @@
 """How much hangs on small things? Added after the count, most of it asked for by a reviewer (GPT-6.3 Astra). It changes no verdict
 
 python3 after.py                 from the tables in this folder
-python3 after.py rhythm OUT      strict.csv: files whose trains hold eight gaps in a row that differ by less than 0.5 ms, as a machine's do. OUT is what measure.py run has written
+python3 after.py rhythm OUT      strict.csv: every stretch of a train with eight gaps in a row or more that differ by less than 0.5 ms, as a machine's do. OUT is what measure.py run has written
 """
 
 import pathlib
@@ -32,13 +32,17 @@ def rhythm(out):
     for r in tell.heard()[1].query("yes == 1").itertuples():
         z = np.load(pathlib.Path(out) / f"{r.date}T{r.time[:5].replace(':', '')}.npz")
         for k in range(z["train"].max() + 1):
-            gap = np.diff(z["sample"][z["train"] == k]) / pilot.FS
-            if len(gap) >= 8:
-                g = np.lib.stride_tricks.sliding_window_view(gap, 8)
-                even = np.ptp(g, axis=1) < 0.0005
-                if even.any():
-                    rows.append((r.season, r.date, r.time, r.trains, round(float(g[even][0].mean()), 4)))
-    save(pd.DataFrame(rows, columns=["season", "date", "time", "trains", "gap_s"]), "strict.csv")
+            at = z["sample"][z["train"] == k] / pilot.FS
+            gap, first = np.diff(at), 0
+            while first + 8 <= len(gap):
+                last = first + 8
+                while last <= len(gap) and np.ptp(gap[first:last]) < 0.0005:
+                    last += 1
+                n = last - 1 - first  # the longest stretch from here on
+                if n >= 8:
+                    rows.append((r.season, r.date, r.time, k, round(float(at[first]), 1), n, round(float(gap[first : first + n].mean()), 4)))
+                first += n if n >= 8 else 1
+    save(pd.DataFrame(rows, columns=["season", "date", "time", "train", "from_s", "gaps", "gap_s"]), "strict.csv")
 
 
 def pictures(every):
@@ -86,7 +90,9 @@ def main():
     odd = pd.Series(list(zip(q.date, q.time))).isin(set(zip(strict.date, strict.time))).to_numpy()
     fewer = q.assign(yes=q.yes * ~odd)
     said(f"without a whale in the {strict.groupby(['date', 'time']).ngroups} files of {len(q[q.yes == 1])} with a rhythm like a machine's, as counted", points(fewer, alone))
-    said("the same, after both", points(fewer, w, part))
+    said("the same, after both, the judges' share of each season kept", points(fewer, w, part))
+    other = k[~pd.Series(list(zip(k.date, k.time)), k.index).isin(set(zip(strict.date, strict.time)))].groupby("season").both.mean()
+    said(f"the same, but these files are left out of the judges' share too ({len(k) - len(k[~pd.Series(list(zip(k.date, k.time)), k.index).isin(set(zip(strict.date, strict.time)))])} of their pictures)", points(fewer, w, other))
     for name, d in (("as counted", points(q, alone)), ("after both", points(q, w, part))):
         print(f"without one pair of seasons, {name}: mean", ", ".join(f"{np.delete(d, i).mean():.1f}" for i in range(3)))
     m = pd.read_csv(HERE / "monterey.csv").set_index("date").yes

@@ -53,7 +53,7 @@
 
 The trains that both confirm are mostly loud and long. The others are 7 dB fainter in the middle, and there the reviewers often cannot tell. The dashed line in the picture is an estimate: the share of each season times the part of its pictures that both accept, without the correction for hearing. It is 1 to 10% in autumn and 16 to 28% in spring.
 
-**Some trains hold a rhythm like a machine's.** In four of the 201 recordings with a whale by our rule, all of spring 2022, eight gaps in a row or more differ by less than 0.5 ms, at about 2.2501 s ([`strict.csv`](strict.csv)). It is not the ping that we take away, and we do not know what it is. If none of the four had a whale, the difference of that pair would be 37.0 points and not 40.4, and the last step of the plan 14.87.
+**Some trains hold a rhythm like a machine's.** In four of the 201 recordings with a whale by our rule, all of spring 2022 and all begun on a full hour, 10 to 14 gaps in a row differ by less than 0.5 ms: at about 2.2501 s, and in two of them a minute later also at about 2.0070 s ([`strict.csv`](strict.csv)). It is not the ping that we take away, and we do not know what it is. If none of the four had a whale, the difference of that pair would be 37.0 points and not 40.4. The last step of the plan would be 14.87 if we keep the reviewers' share of that season. One of the four was among their pictures, and if it is left out there too, it would be 15.82.
 
 **Does the station hear as well in autumn as in spring?** We laid eight loud trains of clicks, all from the spring of 2024, at four levels into 24 recordings of each season in which the rule hears no whale:
 
