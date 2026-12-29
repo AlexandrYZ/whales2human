@@ -53,8 +53,9 @@ def verify(events, minutes):
         if any(next_a < b for (_, b), (next_a, _) in zip(relevant, relevant[1:])):
             results[row] = "buzz collision"
             continue
-        bins = sorted((a, count) for a, count in minutes
-                      if a is not None and a < stop and a + MINUTE > start)
+        bins = sorted(((a, count) for a, count in minutes
+                       if a is not None and a < stop and a + MINUTE > start),
+                      key=lambda row: row[0])
         if (not bins or not bins[0][0] <= start < bins[0][0] + MINUTE
                 or bins[-1][0] + MINUTE < stop
                 or any(b != a + MINUTE for (a, _), (b, _) in zip(bins, bins[1:]))):

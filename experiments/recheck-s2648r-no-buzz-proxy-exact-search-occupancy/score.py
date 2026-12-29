@@ -123,7 +123,7 @@ def outcomes(events, minutes):
               default=float("inf"))
     search = sorted((start, start + length) for _, label, start, length, _ in events
                     if label == "RC" and length is not None and length > 0)
-    minute_rows = sorted((s, n) for s, n in minutes if s is not None)
+    minute_rows = sorted(((s, n) for s, n in minutes if s is not None), key=lambda row: row[0])
     grid = [start for start, _ in minute_rows]
     duplicates = {start for start, count in Counter(grid).items() if count > 1}
     for start, row, length in buzz:
