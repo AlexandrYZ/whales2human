@@ -1,9 +1,9 @@
-"""Are the trains that we call large sperm whales? Pictures for two reviewers who know neither date nor answer. Added after the count, no verdict
+"""Are the trains that we call large each one sperm whale, and do its pulses stand where we say? Pictures for two reviewers who know neither date nor answer. Added after the count, no verdict
 
 python3 look.py draw RAW OUT BLIND        each large train of trains.csv, and as many recordings of the same summers without a whale, each as BLIND/NN.png with its number in it. The key goes to OUT/key.csv
-python3 look.py answers OUT A.csv B.csv   A and B: number, answer ("sperm whale", "not", "cannot tell"). Writes looked.csv beside the other temporary files
+python3 look.py answers OUT A.csv B.csv   A and B: number, answer ("sperm whale", "not", "cannot tell") and ms, the distance of the next pulse that they see. Writes looked.csv beside the other temporary files
 
-RAW holds the sound as summers.py measure fetches it. The brief for the reviewers is ../oregon-seasons/brief.md
+RAW holds the sound as summers.py measure fetches it. The brief for the reviewers is look-brief.md
 """
 
 import pathlib
@@ -23,7 +23,7 @@ HERE = summers.HERE
 
 def sample():
     f, t = pd.read_csv(HERE / "files.csv"), pd.read_csv(HERE / "trains.csv")
-    big, r = t[lengths.large(t)][["date", "time", "train"]].assign(yes=1), np.random.default_rng(531)
+    big, r = t[lengths.large(t)][["date", "time", "train"]].assign(yes=1, ms=t.all_ms.round(2)), np.random.default_rng(531)
     none = f[~f.heard & (f.seconds >= pilot.WHOLE)].sample(len(big), random_state=int(r.integers(1 << 30)))[["date", "time"]].assign(train=-1, yes=0)
     q = pd.concat([big, none]).merge(pd.read_csv(HERE / "summers.csv")[["date", "time", "file"]], on=["date", "time"]).merge(f[["date", "time", "sha256"]], on=["date", "time"])
     assert len(q) == 2 * len(big)
@@ -36,7 +36,7 @@ def draw(raw, out, blind):
     out.mkdir(parents=True, exist_ok=True)
     blind.mkdir(parents=True)
     q = sample()
-    q[["number", "date", "time", "train", "yes"]].to_csv(out / "key.csv", index=False)
+    q[["number", "date", "time", "train", "yes", "ms"]].to_csv(out / "key.csv", index=False)
     for s in q.itertuples():
         x, _ = pilot.read(same(raw / s.file.replace(":", ""), s.sha256))
         if s.yes:
@@ -47,22 +47,26 @@ def draw(raw, out, blind):
             clicks = c[(c >= start * pilot.FS) & (c < (start + judges.PIECE) * pilot.FS)]
         else:
             clicks, start = judges.shown(x, s, out)
-        judges.picture(x, clicks, start, blind / f"{s.number:02d}.png")
+        judges.picture(x, clicks, start, blind / f"{s.number:02d}.png", mark=True)
         print(s.number, "of", len(q), flush=True)
 
 
 def answers(out, a, b):
     key = pd.read_csv(out / "key.csv")
     for n, f in (("a", a), ("b", b)):
-        v = pd.read_csv(f).set_index("number").answer.str.strip()
-        assert v.index.is_unique and set(v.index) == set(key.number) and v.isin(judges.ANSWERS).all(), "an answer is missing"
-        key[n] = key.number.map(v)
+        v = pd.read_csv(f).set_index("number")
+        v["answer"] = v.answer.str.strip()
+        assert v.index.is_unique and set(v.index) == set(key.number) and v.answer.isin(judges.ANSWERS).all(), "an answer is missing"
+        key[n], key[f"{n}_ms"] = key.number.map(v.answer), key.number.map(pd.to_numeric(v.ms))
     save(key, "looked.csv")
-    both = (key.a == judges.ANSWERS[0]) & (key.b == judges.ANSWERS[0])
+    whale = {n: key[n] == judges.ANSWERS[0] for n in "ab"}
+    near = {n: (key[f"{n}_ms"] - key.ms).abs() <= 1 for n in "ab"}
     for name, k in (("large trains", key.yes == 1), ("recordings without a whale", key.yes == 0)):
-        print(f"{name}: both say sperm whale of {(both & k).sum()} of {k.sum()}, the first of {(key.a[k] == judges.ANSWERS[0]).sum()}, the second of {(key.b[k] == judges.ANSWERS[0]).sum()}")
-    day = key[both & (key.yes == 1)].groupby(key.date.str[:4]).date.nunique()
-    print("days with a large train that both confirm:", day.to_dict(), "of", key[key.yes == 1].groupby(key.date.str[:4]).date.nunique().to_dict())
+        print(f"{name}: both say one sperm whale of {(whale['a'] & whale['b'] & k).sum()} of {k.sum()}, the first of {(whale['a'] & k).sum()}, the second of {(whale['b'] & k).sum()}")
+    k = key.yes == 1
+    print(f"the next pulse within 1 ms of the program's: both {(near['a'] & near['b'] & k).sum()} of {k.sum()}, the first {(near['a'] & k).sum()}, the second {(near['b'] & k).sum()}")
+    sure = key[k & whale["a"] & whale["b"]]
+    print("days with a large train that both call one sperm whale:", sure.groupby(sure.date.str[:4]).date.nunique().to_dict(), "of", key[k].groupby(key.date.str[:4]).date.nunique().to_dict())
 
 
 if __name__ == "__main__":
