@@ -49,3 +49,22 @@ outcome windows. No claim of a listener response from these checks.
 Verify optimization with another solver. Also print how many rows
 carry each outcome and exposure in each date × A-depth cell. No
 changes to the frozen descriptive test.
+
+## After the date check, before allocating its gains
+
+At a1f90abc the forward cue adds 9.338 bits against the two-tag
+movement fit, but that movement fit lost 97.053 bits against B's own
+model. 8.868 bits come from day 133 with **no** eligible A cue.
+This must be a change to the other coefficients. Keep all those scores.
+Separate gains on marked and unmarked ticks and list contributions
+by B tag. Print maximum risk and maximum one-row log loss per day
+to check for unstable forecasts. Compare against always using the
+other dates' deep frequency (Jeffreys half counts, (events+0.5)/(n+1)).
+
+As a diagnostic hold the movement fits fixed. On the training dates
+only, add one log-odds term for the recent A cue, same unit penalty
+and no intercept change. On held-out dates only marked rows can
+change. Repeat with B's own baseline fixed on the forward screen.
+Keep the same scores and split. This can isolate changes on marked
+rows but is post hoc, with only two marked dates on that screen.
+No new decision rule.
