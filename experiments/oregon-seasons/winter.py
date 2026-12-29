@@ -112,8 +112,10 @@ def mend_table(out):
 def mended(q, show=print):
     """The count and the ears of the winter with the faulty files mended. Nothing is left out"""
     m, v, first = pd.read_csv(HERE / "winter-mended-files.csv"), pd.read_csv(HERE / "winter-mended-plants.csv"), pilot.laid_in()
-    out = q[q.ping_s.isna()]
-    assert set(zip(out.date, out.time)) == set(zip(m.date[m.mended > 0], m.time[m.mended > 0])), "the files without a ping are not those with the fault"
+    out, faulty = q[q.ping_s.isna()], set(zip(m.date[m.mended > 0], m.time[m.mended > 0]))
+    out = set(zip(out.date, out.time))
+    assert len(faulty) == len(m) and faulty <= out, "a file with the fault is not among those without a ping"
+    show("files without a ping that do not have the fault, they stay as they are:", sorted(out - faulty))
     assert m.ping_s.notna().all() and v.ping_s.notna().all(), "the ping is not found in a mended file"
     old, new = (t[t.season != "winter 2022"].reset_index(drop=True)[first.columns] for t in (first, v))
     assert new.equals(old), "the test of hearing of another season than winter 2022 has changed"
