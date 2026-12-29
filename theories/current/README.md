@@ -591,6 +591,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3359 · Shared hunting clicks and strokes](caller-controls.md) has nine close comparisons, even with flexible timing. New pairs need verified arrivals and stroke times during comparable searches.
 
+[T-4855 · Two clocks and a stroke forecast](clock-roles.md) puts a 0.004880 ceiling on recording-wide Brier gain for 44 shared trains under stated timing assumptions. Test the recipient rule with independent clock references and verified callers on new pairs.
+
 [T02 · Which shared clicks were visible before a return?](return-screen.md) All 47 lost warnings depended on the returning coda. Test source assignment with synchronized receivers before B starts.
 
 [T-3453 · Shared omissions let one source pass two grouping checks in 358 of 512 synthetic minutes](echo-dependence.md). Measure the waveform screen on independently labelled reflections.

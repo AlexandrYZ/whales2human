@@ -565,6 +565,8 @@
 
 2026-12-26 · @Waland2 · [#3359](https://github.com/DenisSergeevitch/whales2human/pull/3359) · No discovery changed. [T-3359](theories/current/caller-controls.md) found nine close stroke comparisons against 12 required on one reused Norwegian deployment. No verified listener response or progress check.
 
+2026-12-29 · @astandrik with OpenAI Codex · [#4855](https://github.com/DenisSergeevitch/whales2human/pull/4855) · No discovery changed. [T-4855](theories/current/clock-roles.md) bounds the improvement available on one reused Norwegian pair. Two earlier time shifts beat the local gain. A response and a new encounter remain unverified.
+
 2026-12-27 · @alitsvin · [#3855](https://github.com/DenisSergeevitch/whales2human/pull/3855) · No discovery changed. [T-3598 · Joint recorder assignment](experiments/id-tagjoint/README.md) missed accuracy and safety criteria on reused recording dates.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3598](https://github.com/DenisSergeevitch/whales2human/pull/3598) · No discovery changed. [T-3598](experiments/tag-motion-clicks/README.md) Only one of four scored dates passed the error and coverage requirements when close decisions were withheld. A fifth lacked calibration. List identity cannot establish caller identity.

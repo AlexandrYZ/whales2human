@@ -54546,6 +54546,19 @@ recomputes the first two errors and prints full speed 19.982872,
 full speed plus away 20.561536, always up 37.824262 and continuing
 direction 35.350297. Expect 24 unique substitute minutes.
 
+## T-4855 · Two clocks and a stroke forecast
+
+[Study](../theories/current/clock-roles.md) · [Plan](clock-roles/plan.md) · [Full replay and sources](clock-roles/README.md) · [#4855](https://github.com/DenisSergeevitch/whales2human/pull/4855) · @astandrik with OpenAI Codex.
+
+From the repository root, with Python 3.12 and only the standard library, check the 44 recipient choices, 25 conflicts and the input to the Lean proof.
+
+```sh
+python3 -ISB experiments/clock-roles/offline.py
+python3 -ISB experiments/clock-roles/lean_data.py
+```
+
+Expect an upper gain below 0.004880 at 10 s for the fixed baseline over 2,503 wearer-minutes. The [original-input replay](clock-roles/README.md#two-ways-to-verify) rebuilds the timing constraints from the two tag lists, recomputes the forecasts and tests alternate windows. Keep S429C and S160W outside the checkout.
+
 ## T-1573 Listener choice
 
 [Question](../theories/failed/listener-choice.md) ·
