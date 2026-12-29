@@ -57712,6 +57712,11 @@ scalar medians and augmented least squares. Expect the same 319, 472,
 471, 433 and 286 windows by chronological date, predictions within
 1e−10. This checks implementation on the same recordings.
 
+## Independent sources for search clicks
+
+[T-2648 · Can we identify the producer of 48 search clicks?](caller-evidence/README.md) · [Plan](caller-evidence/plan.md) · [Replay](caller-evidence/README.md#replay) · [#4615](https://github.com/DenisSergeevitch/whales2human/pull/4615)
+
+
 ## Turns after shared search clicks
 
 [T-610](../theories/current/shared-search.md) · [plan](shared-search/plan.md)
