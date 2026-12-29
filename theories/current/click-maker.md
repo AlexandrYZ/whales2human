@@ -81,6 +81,12 @@ After minus before has p = .071, and that rule still says "unclear". Scored with
 - The cue needs a stretch of 12 clicks and a clean edge. When both lists pause together, or both go on, it says nothing.
 - It names the maker of a shared stretch. It does not recover when the other whale really began its dive.
 
+## Can a different day match a dive?
+
+[The boat timing test](../../experiments/other-days/README.md) by @ivanbaluta in [#4619](https://github.com/DenisSergeevitch/whales2human/pull/4619) repeated [#4616](https://github.com/DenisSergeevitch/whales2human/pull/4616) on ten other dates before checking the clocks. Ten of 45 recordings matched at least 60% of their marks, all in series shorter than 48. None led both the next dive and the best reversal by the required 20 percentage points.
+
+One 16 May recording passed with a shift alone against a 13 May dive. With scale free it gained one hit but each rival gained two. Keep both comparisons and check the date. An independently identified source recorded on the same day is still needed to tell the caller from a neighbour.
+
 ## What would settle it
 
 Sound from one close pair, 090 or 091 of April 2015. On the maker's own tag its clicks should be far louder and arrive from a fixed direction. Score the named stretches blind to the cue.
