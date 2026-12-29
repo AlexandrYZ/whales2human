@@ -38,6 +38,9 @@ def check():
     reported = json.loads(subprocess.check_output([
         sys.executable, "-I", str(Path(__file__).with_name("score.py"))
     ]))
+    saved = json.loads(Path(__file__).with_name("result.json").read_text(encoding="utf-8"))
+    assert saved["waves"] == reported["waves"]
+    assert set(saved["rows"]) == set(reported["rows"])
     windows = parse_windows(data)
     images = {-808, 3392, -3392, 5008}
     excluded = {"W1": [], "W2": []}
@@ -62,10 +65,13 @@ def check():
         checked[wave] += 1
         seen.add(label)
         row = reported["rows"][label]
+        saved_row = saved["rows"][label]
+        assert saved_row["passes"] == row["passes"], label
         for family, centers in enumerate(extras):
             blockers = anchor_lags | extras[1 - family]
             margin = max(min(abs(center - point) for point in blockers) for center in centers)
-            assert abs(margin - D(str(row["margin_ms"][family]))) <= D("0.000002"), label
+            for result in (row, saved_row):
+                assert abs(margin - D(str(result["margin_ms"][family]))) <= D("0.000002"), label
             for metres in ("7.5", "15", "30"):
                 halfwidth = D(metres) / D("1.475") + D("0.000002")
                 passed = any(disjoint(center, blockers, halfwidth) for center in centers)
