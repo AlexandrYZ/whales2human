@@ -68133,6 +68133,18 @@ python3 -IB check.py "$DATA"
 Expect six tests, 777 original pairs, 340 measured windows and 37
 rises with the click run still continuing. Keep `$D` private.
 
+### T-4176 · Within-whale 3D whale-to-vessel angle (Angle) vs. median click interval in S299R (NOT_SUPPORTED)
+
+[Result](../theories/failed/s299r-rc-vessel-angle-vs-ici-med.md) · [plan](s299r-rc-vessel-angle-vs-ici-med/plan.md) · [scorer](s299r-rc-vessel-angle-vs-ici-med/score.py) · [stdlib verifier](s299r-rc-vessel-angle-vs-ici-med/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
+
+```bash
+python3 -I experiments/s299r-rc-vessel-angle-vs-ici-med/score.py --self-test
+python3 -I experiments/s299r-rc-vessel-angle-vs-ici-med/score.py --data-dir "$D" --json-out "$D/t4176.json"
+python3 -I experiments/s299r-rc-vessel-angle-vs-ici-med/check.py --data-dir "$D" --score-json "$D/t4176.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0221`, `p = 0.5638`), and `CHECK_PASS max_diff=3.469e-18`.
+
 ### T-4175 · Within-whale body pitch (pitch_mean) vs. peak click level (zpeak0) in S299R (NOT_SUPPORTED)
 
 [Result](../theories/failed/s299r-rc-pitch-mean-vs-zpeak.md) · [plan](s299r-rc-pitch-mean-vs-zpeak/plan.md) · [scorer](s299r-rc-pitch-mean-vs-zpeak/score.py) · [stdlib verifier](s299r-rc-pitch-mean-vs-zpeak/check.py). Reuses pinned `S299R` (`s299r_supplement.csv`, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`) outside the repository.
