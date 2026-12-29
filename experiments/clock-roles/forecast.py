@@ -36,7 +36,7 @@ def covariates(tag, j):
     return features, median
 
 
-def sample_at(series, marks, wearer, k):
+def sample_at(series, marks, wearer, k, origin=ORIGIN):
     own, other = series[wearer], series[1 - wearer]
     if k < 3:
         return None
@@ -46,7 +46,7 @@ def sample_at(series, marks, wearer, k):
         return None
     a, median = covariates(own, k - 1)
     b, _ = covariates(other, j)
-    edges = np.array([t - 125, t - 65, t - 5]) - ORIGIN
+    edges = np.array([t - 125, t - 65, t - 5]) - origin
     activity = tuple(
         int(v) / 100
         for m in (marks[wearer], marks[1 - wearer])
@@ -82,11 +82,13 @@ def fit_past(x, y):
     return result
 
 
-def scheduled(series, marks):
+def scheduled(series, marks, origin=ORIGIN):
     records_by_tag = []
     predictions = {key: [] for key in ("own", "pair", "activity")}
     for tag, grid in enumerate(series):
-        rows = [s for k in range(3, len(grid.times)) if (s := sample_at(series, marks, tag, k))]
+        rows = [
+            s for k in range(3, len(grid.times)) if (s := sample_at(series, marks, tag, k, origin))
+        ]
         require(all(s.time + 60 <= t.time for s, t in zip(rows, rows[1:])), "future outcome")
         x = np.array([s.features for s in rows])
         y = np.array([s.y for s in rows])
@@ -97,7 +99,7 @@ def scheduled(series, marks):
     return records_by_tag, {k: np.array(v) for k, v in predictions.items()}
 
 
-def signals(raw, marks, rows, seeds, delayed=0, certifier=None):
+def signals(raw, marks, rows, seeds, delayed=0, certifier=None, origin=ORIGIN):
     """Prefix search at every decision. Clocks and names never see stroke labels."""
     x, y = marks
     # A seed becomes observable when both fifth marks are inside the cutoff.
@@ -107,7 +109,7 @@ def signals(raw, marks, rows, seeds, delayed=0, certifier=None):
     signals = []
     checks = 0
     for n, row in sorted(enumerate(rows), key=lambda v: v[1].time):
-        issue = row.time - ORIGIN
+        issue = row.time - origin
         cut = issue - 5
         if cursor < len(ready) and ready[cursor][0] <= cut:
             while cursor < len(ready) and ready[cursor][0] <= cut:
