@@ -246,4 +246,27 @@ supplement, keeping the panels separate.
   disjoint cases and after each date deletion. Otherwise call it failed
   with enough comparisons, inconclusive with fewer. No inference from
   visible cases to the probability a gap is a pause or to the correctness
-  of a proposed insertion.
+of a proposed insertion.
+
+## 29 December 2026 · inspect a clock slip before the supplement
+
+The visible control gave 50/53 joint matches against 11/53 at best.
+After seeing that result I ran the same path check on the visible
+triples, substituting the observed T time for a waveform peak. Two of
+the three misses reuse one D mark on Dec 19. The A and B middles are
+827.0625 ms apart with only 132.58 m between sensors. Even the flanks
+violate the bound in both transfer directions. This is a post-result
+counterexample. Keep both rows, every miss and all earlier decisions.
+
+Before any supplementary scoring, extend the descriptive path check to
+all retained visible and gap cases in both panels. For the supplement
+use x,y,z at 1 Hz from the same HDF5 intervals, linear interpolation and
+the same 1468 m/s and 20 m allowance. Use the ordinary T middle when
+visible, otherwise the selected peak for q hits only. Report how many
+cases exceed the allowance on any W/T flank, on any of the three paired
+flanks when D links, and separately on middles. Show the paired gap
+scores and the visible joint comparison keeping only cases within the
+allowance on all available flanks **before consulting middles**. This
+is a flag on fixed links. Resolving collisions anew or changing which
+witness wins would be a different experiment. No new success threshold.
+Keep all counts even if no more such cases occur.
