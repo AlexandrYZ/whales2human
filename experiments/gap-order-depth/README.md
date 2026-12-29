@@ -4,7 +4,7 @@
 
 From repository root, use an external directory `$D`. Tested with Python 3.12.13, NumPy 2.2.6, SciPy 1.15.3 and pandas 2.2.3. No random draws. Run without Python optimization so hash and regression checks remain active.
 
-* Follow [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) to the “Related Files” link in Tiago A. Marques's [2024 supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd). Save the original `clall.txt` as `$D/clall.txt`, preserving CRLF. Credit the Dominica Sperm Whale Project and tag annotation teams. Separate terms unclear, local analysis only. The shared reader inventories extra tags. Only the ten in the plan enter selection or scoring.
+* Follow [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) to the “Related Files” link in Tiago A. Marques's [2024 supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd). Save the original `clall.txt` as `$D/clall.txt`, preserving CRLF. Credit the Dominica Sperm Whale Project and tag annotation teams. Separate terms unclear, local analysis only. The shared reader inventories extra tags. Only the ten in the primary plan enter its selection or scoring. Follow-ups name their additional inputs below.
 * [S06](../../SOURCES.md#s06-depth-and-posture), Jacobs, Gero, Malinka, Tønnesen, Beedholm, DeRuiter and Madsen (2024), [v2](https://doi.org/10.17632/msvscjgtfp.2), CC BY 4.0. Download the ten pressure files below. The [S1821W](../../SOURCES.md#s1821w-wear-estimates) wear table by @yesetsissenov (separate terms unclear) and [fault list](../pressure-faults/faults.csv) by @sergey-nechaev are already in this checkout. No input rows redistributed.
 
 ```sh
@@ -49,7 +49,7 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/shape.py "$D/clall
 OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/check_shape.py "$D/clall.txt" "$D/S06"
 ```
 
-The first command reports the 40 origins, their individual counts and bounds, four group omissions and a smaller model. Expect 28,091 overlapping rows and 5.9694711 m² history MSE. The second recounts raw cases and checks the common increasing curve through zero, free increasing and decreasing curves, and separate anchored curves. Expected ceilings in percent are 0.0542803, 0.0712138, 0.0892909 and 0.9954929. Run `python3 -I experiments/gap-order-depth/test_shape.py` without any data to compare both solvers to exhaustive enumeration on small weighted examples with ties, equal gaps and reversed order.
+The first command reports the 40 origins, their individual counts and bounds, four group omissions and a smaller model. Expect 28,091 overlapping rows and 5.9694711 m² history MSE. The second recounts raw cases and checks the common increasing curve through zero, free increasing and decreasing curves, and separate anchored curves. Expected ceilings in percent are 0.0542803, 0.0712138, 0.0892909 and 0.9954929. The expanded check also verifies every other cell of the results table and the four group omissions. Run `python3 -I experiments/gap-order-depth/test_shape.py` without any data to compare both solvers to exhaustive enumeration on small weighted examples with ties, equal gaps and reversed order.
 
 ## Three camera pairs
 
@@ -62,3 +62,13 @@ OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/check_camera.py "$
 ```
 
 Expect 55, 144 and 32 nominal forecasts and 35, 104 and 22 common to all shifts. The warnings for 106a depth and low counts are expected. Add `--misses` to the first scorer for 55 losses by date, zero-based B index, A start (seconds), sign, fitted correction, observed movement and the two forecasts. The second calculation rebuilds the nominal rows and uses the max-min formula for the monotone fit. It checks all six weighted MSEs, including 4.27459363 for history and 4.55843498 for the curve.
+
+## Conditional sensitivity
+
+[Design audit](sensitivity.md) · [Plan](sensitivity-plan.md). Same inputs as the primary run. Enumerate all four group signs, no sampling.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/gap-order-depth/sensitivity.py "$D/clall.txt" "$D/S06"
+```
+
+For each signal and size the first vector counts cumulative passes through both 1% comparisons, both controls, all four groups, both shifted clocks and the stricter veto. The second counts failures separately in the printed order. The last counts capped outcomes in the four runs. At 0.50 m expect 9, 9, 5, 0, 0 cumulative passes for the original sign matched across clocks.

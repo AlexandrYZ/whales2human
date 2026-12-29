@@ -87,6 +87,12 @@ def curves(q, w, r):
     for mask, direction in ((levels < 1, -1), (levels > 1, 1)):
         z = increasing(y[mask], weight[mask])
         anchored[mask] = direction * np.maximum(direction * z, 0)
+        # Reflect the lower arm. Every suffix ray is feasible on a positive arm.
+        arm = direction * anchored[mask][::direction]
+        residual = (weight[mask] * (direction * y[mask] - direction * anchored[mask]))[::direction]
+        suffix = np.cumsum(residual[::-1])[::-1]
+        assert np.all(suffix <= 1e-10)
+        assert np.all(abs(suffix[np.diff(arm, prepend=0) > 0]) < 1e-10)
     fits = [anchored, increasing(y, weight), -increasing(-y, weight)]
     return levels, index, weight, fits
 

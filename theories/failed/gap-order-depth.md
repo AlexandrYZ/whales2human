@@ -56,6 +56,10 @@ One shortening on 1 April lost pressure follow-up at −2 s. No other refit lost
 * At the original start, the two directions disagree on four dates. Reading B on the first then second tag, the five signed means in date order are (+0.339, +0.234), (−0.461, +0.268), (+0.547, −0.093), (+0.187, −0.066) and (−0.325, +0.262) m. Group means are +0.287, −0.097, +0.227 and +0.014 m. Their sample SD divided by two is 0.090 m. Shared training limits this descriptive estimate. March 19 has 56 rows but carries a quarter of the weight. Rotating signs by 1 through 20 scored starts gives means from −0.184 to +0.120 m, spanning the observed +0.108.
 * The full regression loses to continuation on three dates. Dropping A's 21 bin features while retaining its target depth improves overall history MSE to 5.812 m². Adding the step still increases it to 5.961. The original model can capture trends across adjacent bins, so this tests the incremental sign of the middle contrast only.
 
+## Could the test miss its own signal?
+
+[Yes in a conditional sensitivity check](../../experiments/gap-order-depth/sensitivity.md). We added a half-metre signal to the answers in 16 constructed configurations. Five passed all primary tests. With the signal fixed to the original blocks, none also passed both clock shifts. These constructed errors measure a limitation of the decision rule. They cannot estimate how often a whale responds.
+
 ## What remains open
 
 [Marques and the Dominica tag teams' click lists](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and [Jacobs et al.'s pressure records](../../SOURCES.md#s06-depth-and-posture) give two movement records during [estimated wear](../../SOURCES.md#s1821w-wear-estimates). Even after rejecting concentrated cross-tag delays, a listed click could be a copy, echo or third animal. Missing marks can change gap order. Neither a direct arrival at B nor the time of any response is established. Shared prey, dive phase or a turn already under way could account for apparent following. The failed forecast cannot show that whales ignore one another.
