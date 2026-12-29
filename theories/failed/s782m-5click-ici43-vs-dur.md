@@ -8,14 +8,14 @@ In clean 5-click Mediterranean codas (`nclicks == 5`, `len(icis) == 4`) in `S782
 ## Results
 | Spec | Units | Codas | Mean stat | 95% CI | Two-sided sign-flip `p` | Positive units |
 | --- | ---: | ---: | ---: | --- | ---: | ---: |
-| `P1` | 29 | 450 | -0.2307 | [-0.3411, -0.1180] | 0.0006 | 8/29 |
-| `G1` | 9 | 246 | -0.2052 | [-0.3993, 0.0048] | 0.1170 | 3/9 |
-| `G2` | 29 | 450 | -0.2307 | [-0.3402, -0.1175] | 0.0004 | 8/29 |
-| `G3` | 0 | 0 | NA | NA | NA | 0/0 |
-| `G4` | 0 | 0 | NA | NA | NA | 0/0 |
+| `P1` | 29 | 444 | -0.2313 | [-0.3411, -0.1191] | 0.0006 | 8/29 |
+| `G1` | 9 | 240 | -0.2071 | [-0.3993, 0.0007] | 0.1008 | 3/9 |
+| `G2` | 30 | 444 | -0.2347 | [-0.3390, -0.1265] | 0.0005 | 8/30 |
+| `G3` | 6 | 83 | -0.0262 | [-0.2459, 0.1908] | 0.8132 | 3/6 |
+| `G4` | 24 | 361 | -0.2869 | [-0.4012, -0.1751] | 0.0002 | 5/24 |
 
 ## Interpretation & Scope
-- `S782M` (`med.csv`, SHA-256 `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`) is filtered to `codacontam == 'clean'`, excludes `MED_DUPS`, and enforces `nclicks == len(icis) + 1`.
+- `S782M` (`med.csv`, SHA-256 `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`) is filtered to `codacontam == 'clean'`, excludes the 33 documented duplicate `codanum` rows (`SOURCES.md#s782m-mediterranean-dialects`) and reads basin from `loc` (`BAL` vs. `HEL`), and enforces `nclicks == len(icis) + 1`.
 - Pooled dates in `P1`/`G1` combine `BAL` and `HEL` on `2006-07-23` and `2006-07-24`; `G2` separates `(basin, date)` explicitly, and `G3`/`G4` test `BAL` and `HEL` separately.
 - No discovery or translation check changed. This is a within-coda structural measurement on a reused catalogue with no caller-identity or listener-response claim.
 
@@ -24,9 +24,10 @@ In clean 5-click Mediterranean codas (`nclicks == 5`, `len(icis) == 4`) in `S782
 - Next decisive test: measure the same interval pattern on newly collected, individually attributed Mediterranean multi-tag recordings with pre-call listener baselines.
 
 ## Reproduction
-- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=2.776e-17`).
+- `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=2.776e-17).
 ```bash
+D=$(mktemp -d)
 python3 experiments/s782m-5click-ici43-vs-dur/score.py --self-test
-python3 experiments/s782m-5click-ici43-vs-dur/score.py --data-dir "$DATA_DIR" --json-out /tmp/s782m-5click-ici43-vs-dur.json
-python3 experiments/s782m-5click-ici43-vs-dur/check.py --data-dir "$DATA_DIR" --json-in /tmp/s782m-5click-ici43-vs-dur.json
+python3 experiments/s782m-5click-ici43-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-5click-ici43-vs-dur.json"
+python3 experiments/s782m-5click-ici43-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-5click-ici43-vs-dur.json"
 ```
