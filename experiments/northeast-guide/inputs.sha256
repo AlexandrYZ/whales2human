@@ -7,7 +7,8 @@ ca6657c6a5d71dbb1005b5665b8e6f069385dffe7f197704e23754b346c724b5  slots-files.cs
 88241212c0e2f27dbb3b61a08a4a2d07494864f98905ef5b188d26828483c1cc  hours.csv
 # goa_perc.csv: https://github.com/woestreich/cachalot_seasonal/blob/3b83f194c4cbd3851865e5a922436273975a0b54/data/goa_perc.csv
 # presence.csv: https://github.com/woestreich/cachalot_seasonal/blob/3b83f194c4cbd3851865e5a922436273975a0b54/outputs/files/acoustic_outputs/presence.csv
-# AllSites_HourlyBinaryData.csv: doi 10.5061/dryad.4tmpg4fg2
-# 2016.csv: https://github.com/lemonleks/whales2human/blob/research/monterey-2016/experiments/monterey-2016/2016.csv, pull request 4915
+# AllSites_HourlyBinaryData.csv: https://datadryad.org/downloads/file_stream/3230368 of doi 10.5061/dryad.4tmpg4fg2. Dryad may ask you to log in
+# 2016.csv: https://github.com/lemonleks/whales2human/blob/08c12c814afea2dd531d563c4fe45c76f77a5bc0/experiments/monterey-2016/2016.csv, pull request 4915
 # days.csv: ../whales-and-food/days.csv
-# slots-files.csv and hours.csv: ../oregon-seasons, pull request 5004
+# slots-files.csv: https://github.com/lemonleks/whales2human/blob/4de7ccb9013cb01f45d29f6b569640573f0896d1/experiments/oregon-seasons/slots-files.csv, pull request 5004
+# hours.csv: https://github.com/lemonleks/whales2human/blob/4de7ccb9013cb01f45d29f6b569640573f0896d1/experiments/oregon-seasons/hours.csv, pull request 5004

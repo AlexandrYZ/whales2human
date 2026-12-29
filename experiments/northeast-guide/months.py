@@ -1,10 +1,13 @@
 """When are sperm whales heard, month by month, from the Gulf of Alaska to southern California? From open tables, one line for each place and month
 
-python3 months.py table IN      months.csv from the tables in IN (inputs.sha256 says what they are and where they come from)
-python3 months.py picture OUT.png    the picture of the guide, from months.csv
+python3 months.py table IN OUT.csv      months.csv from the seven tables in IN (inputs.sha256 says what they are and where they come from)
+python3 months.py picture IN OUT.png    the picture of the guide, from the same tables
+
+OUT is a file outside the repository. The column samples counts days, for the hours of the slope hours, and for the two series of the open sea months. Off Oregon each day gives the share of its two or three recordings.
 """
 
 import hashlib
+import io
 import pathlib
 import sys
 
@@ -20,7 +23,13 @@ def read(folder, name, **how):
     raw = (folder / name).read_bytes()
     if hashlib.sha256(raw).hexdigest() != pins[name]:
         raise SystemExit(f"{name} is not the table that we read")
-    return pd.read_csv(folder / name, **how)
+    return pd.read_csv(io.BytesIO(raw), **how)
+
+
+def outside(path):
+    if HERE.parents[1] in path.resolve().parents:
+        raise SystemExit("OUT is a file outside the repository")
+    return path
 
 
 def by_month(yes, date, samples_a_day=1):
@@ -31,7 +40,7 @@ def by_month(yes, date, samples_a_day=1):
     return g.groupby("month").agg(percent=("mean", lambda v: 100 * v.mean()), years=("year", "nunique"), samples=("size", "sum")).reset_index()
 
 
-def table(folder):
+def months(folder):
     out = []
 
     def add(place, lat, lon, group, unit, first, last, source, m):
@@ -46,7 +55,7 @@ def table(folder):
     h = h[(h.Site == "CB") & (h.Effort_Bin > 0)]
     when = pd.to_datetime(h.tbin)
     k = h.assign(day=when.dt.normalize(), hour=when.dt.hour).groupby("day").agg(max=("PreAbs", "max"), hours=("hour", "nunique"))
-    k = k[k.hours == 24]  # a day counts if all its hours were recorded. On three days of March one hour stands there twice and another is missing
+    k = k[k.hours == 24]  # a day counts if there is some sound in each of its hours. On three days of March one hour stands there twice and another is missing
     add("Gulf of Alaska, slope", 58.67, -148.03, "all", "percent of days", k.index.year.min(), k.index.year.max(), "Posdaljian and others 2024", by_month(k["max"], k.index.to_series()))
     for group, column in (("all", "PreAbs"), ("presumed adult males", "PreAbsM"), ("presumed middle sizes", "PreAbsJ"), ("presumed females and young", "PreAbsF")):
         add("Gulf of Alaska, slope", 58.67, -148.03, group, "percent of hours", when.dt.year.min(), when.dt.year.max(), "Posdaljian and others 2024", by_month(h[column], when, 24))
@@ -65,12 +74,17 @@ def table(folder):
     add("Off southern California", 33.48, -122.53, "all", "percent of days", 2016, 2017, "Baumann-Pickering and others 2026 (T-4595)", by_month(c.sperm_whale_min >= 1, pd.to_datetime(c.date)))
     q = pd.concat(out)[["place", "latitude", "longitude", "first", "last", "group", "unit", "month", "percent", "years", "samples", "source"]]
     q["percent"] = q.percent.round(1)
-    q.to_csv(HERE / "months.csv", index=False)
+    return q
+
+
+def table(folder, out):
+    q = months(folder)
+    q.to_csv(outside(out), index=False)
     print(q[q.group == "all"].pivot_table(index=["place", "unit"], columns="month", values="percent", sort=False).to_string())
     print(q[q.group != "all"].pivot_table(index="group", columns="month", values="percent", sort=False).to_string())
 
 
-def picture(out):
+def picture(folder, out):
     import matplotlib
 
     matplotlib.use("Agg")
@@ -78,7 +92,7 @@ def picture(out):
 
     ink, colour = "#334155", "#1f5fa8"
     plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False, "text.color": ink, "axes.edgecolor": "#94a3b8", "xtick.color": ink, "ytick.color": ink})
-    q = pd.read_csv(HERE / "months.csv")
+    q = months(folder)
     q = q[(q.group == "all") & (q.unit != "percent of hours")]
     places = q.drop_duplicates("place").sort_values("latitude", ascending=False, kind="stable")
     fig, axes = plt.subplots(len(places), 1, figsize=(9, 1.75 * len(places)), sharex=True)
@@ -94,8 +108,8 @@ def picture(out):
         a.set_title(f"{r.place}, {r.latitude:.0f}° north, {years}: {r.unit}", loc="left", fontsize=11, color=ink)
     axes[-1].set_xticks(range(1, 13), ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])
     fig.tight_layout(h_pad=1.2)
-    fig.savefig(out, dpi=110)
+    fig.savefig(outside(out), dpi=110)
 
 
 if __name__ == "__main__":
-    {"table": table, "picture": picture}[sys.argv[1]](pathlib.Path(sys.argv[2]))
+    {"table": table, "picture": picture}[sys.argv[1]](*map(pathlib.Path, sys.argv[2:4]))
