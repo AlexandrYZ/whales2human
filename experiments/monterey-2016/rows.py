@@ -130,7 +130,9 @@ for y, g in pair.groupby(pair.day_other.str[:4]):
 print("\nThe other way round: days of other years with the settings of 2016")
 for name, g in (("the hydrophone of 2016", [x for x in lists["other"] if x < "2017-06-13"]), ("its successor", [x for x in lists["other"] if x > "2017-06-13"])):
     x, y = yes[g] > 0, day.intervals_other_settings[g] > 0
-    print(f"   {name}: {len(g)} days, whales on {x.sum()} as published and on {y.sum()} with the settings of 2016, from no to yes {(~x & y).sum()}, from yes to no {(x & ~y).sum()}")
+    print(
+        f"   {name}: {len(g)} days ({', '.join(f'{sum(d[:4] == y for d in g)} of {y}' for y in sorted({d[:4] for d in g}))}), whales on {x.sum()} as published and on {y.sum()} with the settings of 2016, from no to yes {(~x & y).sum()}, from yes to no {(x & ~y).sum()}"
+    )
 
 both = [x for x in lists["other"] if x[:4] == "2018" and f"2016{x[4:]}" in new.index]
 then = [f"2016{x[4:]}" for x in both]
@@ -148,6 +150,11 @@ for name, k, s in (("from yes to no", lost, A), ("from no to yes", won, B), ("ye
             f"   {name}: {len(g)} days. Rows a day, median {r.median():.0f}, one row only on {(r == 1).sum()} days, longest row of a day, median {g[f'longest_{s}'].median():.0f} distances, only half-second rows on {(g[f'half_second_rows_{s}'] == r).sum()} days, all rows on a clock on {(on == r).sum()} days"
         )
 print("   lost:", ", ".join(new.index[lost]))
+few = row.loc[new.index[lost], f"rows_{A}"]
+print(
+    f"   of the lost {(few == 1).sum()} with one row, {(few <= 2).sum()} with at most two, most {few.max()} on {few.idxmax()}. Heard by the authors and lost: "
+    + ", ".join(f"{x} with {few[x]} row, the longest of {row[f'longest_{A}'][x]} distances" for x in EARS if x in few.index)
+)
 print("   won:", ", ".join(new.index[won]))
 print(
     "   25 to 28 July:",
@@ -172,6 +179,9 @@ print(pd.concat([was[0].days, was[0].yes, now[0].yes, was[1].yes, now[1].yes], a
 k = yes[year != "2016"].groupby(yes.index[year != "2016"].str[:7]).mean().mul(100)
 k = k.groupby(k.index.str[5:]).mean()
 print(f"\nSeason without 2016: January {k['01']:.0f}%, July {k['07']:.0f}%")
+for y, v in (("2016", alike), ("2018", yes)):
+    k = (v > 0) & (minutes > 0) & (year == y)
+    print(f"   {y}: the harder way takes {k.sum()} days with whales away, on {(on[k] > 0).sum()} of them a row keeps such a beat")
 m = pd.DataFrame({"published": yes, "alike": alike}).groupby(yes.index.str[:7]).mean().mul(100)
 m = m.groupby(m.index.str[5:]).mean()
 print(f"\nSeason, mean of the years: January {m.published['01']:.0f}% as published and {m.alike['01']:.0f}% with 2016 counted alike, July {m.published['07']:.0f}% and {m.alike['07']:.0f}%")

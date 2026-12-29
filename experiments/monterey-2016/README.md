@@ -2,7 +2,7 @@
 
 29 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). [The plan](plan.md) was public before the sound of 2016 was counted again. Counted once.
 
-**With the settings of the other years the detector finds sperm whales on 190 of the 347 days of 2016 (55%), and not on 220 (63%). By our rule 2016 keeps the largest share. But 2018 follows with 50%, and without October both years have 52%.**
+**With the settings of the other years the detector finds sperm whales on 190 of the 347 recorded days of 2016 (55%). 220 (63%) were published. By our rule 2016 keeps the largest share. But 2018 follows with 50%, and without October both years have 52%.**
 
 ![Share of recorded days with sperm whales in each year: 45% in 2015 from August on, 55% in 2016 where 63% were published, 48% in 2017, 50% in 2018, 47% in 2019, 43% in 2020, 41% in 2021, 39% in 2022](years.png)
 
@@ -18,12 +18,12 @@ In these tables **all 347 days of 2016, and no others, have longer steps** from 
 | Finds on a day, median | 14,899 | 3,072 to 6,969 by year |
 | Days with whales, as published | 63% | 39 to 50% |
 
-The steps and lengths fit another spectrogram in 2016: windows of 256 samples that overlap by half, and not of 512 that overlap by 95%, with the same settings of the detector itself. We worked this out from the tables, and with it our copy gives the authors' finds. Below "the settings of 2016" and "those of the other years" mean these two. The paper names only the second. Why 2016 is different only the authors can say. [Our guess](plan.md#amended-before-the-count-28-december-2234-utc): older versions of Raven Pro took shorter windows if nobody had set them.
+The steps and lengths fit another spectrogram in 2016: windows of 256 samples that overlap by half, and not of 512 that overlap by 95%. The settings of the detector can be those of the paper's Table S3 in all years. We worked this out from the tables, and with it our copy gives the authors' finds. The authors have not confirmed it. Below "the settings of 2016" and "those of the other years" mean these two. The paper names only the second. Why 2016 is different only the authors can say. [Our guess](plan.md#amended-before-the-count-28-december-2234-utc): older versions of Raven Pro took shorter windows if nobody had set them.
 
 ## How we counted
 
-- **The detector.** The authors used Raven Pro. We wrote [a copy](detector.py) that reads MBARI's public sound. With the authors' settings of each day it gives 10,360,001 of their 10,360,061 finds of 2016, 1,408,018 of 1,408,093 on 125 days of other years, and the same yes or no on all of these 472 days ([every day](days.csv))
-- **The count.** All the sound there is of the 347 days of 2016, 8,015 hours (83 of the days have less than 24), with the settings of the other years. Then the authors' own rule: a day has whales if six distances between finds in a row are alike
+- **The detector.** The authors used Raven Pro. We wrote [a copy](detector.py) that reads MBARI's public sound. With the settings that we read from the authors' tables it gives 10,360,001 of their 10,360,061 finds of 2016, 1,408,018 of 1,408,093 on 125 days of other years, and the same yes or no on all of these 472 days ([every day](days.csv))
+- **The count.** All the sound there is of the 347 days of 2016, 8,015 hours (83 of the days have less than 24), with the settings of the other years. Then the authors' own rule: a day has whales if six distances or more in a row between two finds are the same, rounded to a quarter of a second, and lie between 0.5 and 2 seconds
 - **The rule** was public before: with 177 days or more 2016 keeps the largest share, with 170 or fewer it does not. Between them it is too close to call. These three days of margin are our choice
 
 ## What came out
@@ -65,7 +65,7 @@ In brackets the middle 95% of the differences if the recorded days are drawn aga
 
 ## Take the data
 
-- **[`monterey-2016-tables.zip`](https://github.com/lemonleks/whales2human/releases/tag/monterey-2016)** (56 MB, SHA-256 `9d94e548f91057ae46ebaf3c4cf36b9155b847b92853b4ec97fe5c95432128b1`): 347 tables of 2016 with the settings of the other years, in the form that the authors' `presence.R` reads. Their last column, the occupancy, is empty. The unchanged `presence.R` gives the same yes or no with them as our program, on all 347 days
+- **[`monterey-2016-tables.zip`](https://github.com/lemonleks/whales2human/releases/tag/monterey-2016)** (56 MB, SHA-256 `c96c1cf16fc98d4f8a5fafbd9aec89b3eca3e653d3d43bf7b5c2932b1ac2f613`): 347 tables of 2016 with the settings of the other years, in the form that the authors' `presence.R` reads. Their last column, the occupancy, is empty. The unchanged `presence.R` gives the same yes or no with them as our program, on all 347 days
 - [`2016.csv`](2016.csv): each day of 2016 as published and counted alike, with the number of alike distances (more than 0 is a yes)
 - [`days.csv`](days.csv): all 472 days that we heard, the authors' finds beside ours, and the rule under both settings
 - [`rows-2016.csv`](rows-2016.csv): how many rows of alike distances each day has, how long they are, and how many keep the beat of a clock
@@ -75,7 +75,7 @@ In brackets the middle 95% of the differences if the recorded days are drawn aga
 ## Run it
 
 ```sh
-python3 rows.py                                 # the counts of days, all comparisons and the picture, from the tables here, no download
+python3 rows.py                                 # the counts of days, the comparisons and the picture, from the tables here, no download
 
 python3 scan.py DAYS.txt OUT                    # the sound, 4 GB for a day: days-proof.txt, days-2016.txt and days-other.txt, one after the other
 python3 count.py proof OUT TABLES.zip
@@ -85,6 +85,6 @@ python3 tables.py OUT FOLDER days-2016.txt      # tables for the authors' presen
 Rscript paper.R DATA A.csv B.csv                # their models of the months and of the front: A is their presence.csv, B the one that their presence.R writes with the new tables
 ```
 
-TABLES.zip is [Zenodo 7860426](https://doi.org/10.5281/zenodo.7860426), IN holds files of [the authors' repository](https://github.com/woestreich/cachalot_seasonal), commit 3b83f194c4. numpy, scipy, pandas, matplotlib.
+TABLES.zip is [Zenodo 7860426](https://doi.org/10.5281/zenodo.7860426). From [the authors' repository](https://github.com/woestreich/cachalot_seasonal), commit 3b83f194c4: IN holds `outputs/files/acoustic_outputs/presence.csv`, `data/NPTZ_monthly_new.csv` and `data/recording_time.mat`, DATA is its folder `data`. For B.csv take a copy of that repository with the tables of Zenodo in `data/BLED`, put the folder `2016` of our archive in the place of theirs, and run `Rscript code/1_processing/presence.R` in it. numpy, scipy, pandas, matplotlib. R with mgcv.
 
 *Sound: MBARI's [Pacific Ocean Sound Recordings](https://registry.opendata.aws/pacific-sound/), CC BY 4.0. Tables and rule: William Oestreich and others, MIT.*
