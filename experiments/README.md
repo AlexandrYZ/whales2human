@@ -68425,3 +68425,14 @@ python3 -I experiments/s01-5r1-rubato-shape-lag1-perm/check.py --data-dir "$D" -
 
 Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.0001`), and `CHECK_PASS counts_exact=True`.
 
+### T-4763 · Final-listed-click vs. first-listed-click depth difference in deep segments (S429C) (SUPPORTED)
+
+- [Theory note](../theories/current/s429c-seg-opening-vs-closing-depth.md) · [Frozen plan](s429c-seg-opening-vs-closing-depth/plan.md) · [Score](s429c-seg-opening-vs-closing-depth/score.py) · [Independent check](s429c-seg-opening-vs-closing-depth/check.py) · [PR #4763](https://github.com/DenisSergeevitch/whales2human/pull/4763)
+
+```bash
+python3 experiments/s429c-seg-opening-vs-closing-depth/score.py --self-test
+python3 experiments/s429c-seg-opening-vs-closing-depth/score.py --data-dir "$DATA_DIR" --json-out /tmp/s429c-seg-opening-vs-closing-depth.json
+python3 experiments/s429c-seg-opening-vs-closing-depth/check.py --data-dir "$DATA_DIR" --json-in /tmp/s429c-seg-opening-vs-closing-depth.json
+```
+
+Expect: `SUPPORTED`, `P1=201.7018` (`p=0.0001`, `96` tags, `1170` segments), `CHECK_PASS max_diff=5.684e-14`.
