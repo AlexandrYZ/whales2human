@@ -1,4 +1,4 @@
-# From autumn to spring sperm whale detection rates rose off Oregon and fell off Monterey, in three pairs of seasons
+# From autumn to spring a program marked more recordings off Oregon, and sperm whale detections fell off Monterey, in three pairs of seasons
 
 29 December 2026, @lemonleks, [#5004](https://github.com/DenisSergeevitch/whales2human/pull/5004). [The plan](plan.md) was public before the count. It is a second version, because the first failed its own test of hearing, and so the count is no blind confirmation. Counted once.
 
