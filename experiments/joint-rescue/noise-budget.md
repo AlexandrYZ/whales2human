@@ -168,3 +168,27 @@ For the exact count, take the union of upper rectangles rooted at the weak hits 
 Run `python -IB noise_bound.py DIR` after the development step. The script checks the score digest, reproduces the four development totals, prints the 16 cells and verifies both axis orders. It checks every budget on 85 small examples by exhaustive enumeration. A separate local recount constructed unions by appending one new rectangle at a time. All 6,336 values (16 cells × 36 pairs × 11 total caps, weak cap five) agreed. A separate scalar count also reproduced the 576 individual bounds.
 
 There is no sampling interval for this finite optimization. Repeated views remain dependent. The result says nothing about a new score, three or more inputs, a nonmonotone classifier, a new sample or field sensitivity. It does show why a different positive weighting of two existing scores cannot meet this particular target on these scenes.
+
+## What if all nine scores can vote?
+
+30 December 2026 · [Plan for the extension](https://github.com/eugeneasib/whales2human/blob/0ccfe9c45e94d490b255768f80928833b1f77a07/experiments/joint-rescue/noise-matching-plan.md) · [Code](noise_matching.py) · [Counts per cell](noise-matching.txt)
+
+**Any deterministic rule that is nondecreasing in all nine existing scores must miss at least 7,045 of the 8,000 development views.** It could recover at most 955, well short of the required 2,448. This upper bound need not be attainable. It allows a different combination in every cell, drops strong-target constraints and keeps the original alarm caps. The largest possible relative decrease against C's 7,932 misses is bounded above by 11.1826% (887 / 7,932, rounded up).
+
+Here is a direct way to check the exclusion. In each cell we matched weak targets to distinct backgrounds scoring at least as high in **every** coordinate. Any hit on such a target forces its matched background to alarm. Matching found 6,924 such pairs across the 16 cells. Even if all 1,076 unmatched targets were found, the ten-alarm cap in each cell permits only 160 further hits. That gives a first upper bound of **1,236**. No independence assumption or tuning is needed.
+
+For a tighter count, allow each background to support up to r assignments. Each target is still used at most once. If M of a cell's 500 targets are assigned, a detector with at most A alarms in that pool can find at most 500 − M + rA targets. For example, in N Free at offset zero, 453 targets were assigned with four slots per background. The ten-alarm cap then permits at most 47 + 40 = 87 hits. Taking the smallest valid bound in each cell over r = 1, 2, 4, 8, 16 and both pools gives the last column below.
+
+| Mode | Weak views | Distinct matches, all backgrounds | First upper bound | Tighter upper bound |
+| --- | ---: | ---: | ---: | ---: |
+| N Free | 2,000 | 1,582 | 458 | 365 |
+| N Double | 2,000 | 1,691 | 349 | 257 |
+| V Free | 2,000 | 1,781 | 259 | 185 |
+| V Double | 2,000 | 1,870 | 170 | 148 |
+| Total | 8,000 | 6,924 | 1,236 | 955 |
+
+The all-background pool allows ten alarms among 1,000 windows, the weak-pair subset five among 500. Multiple slots do not add windows or relax either limit. The calculation uses inclusive comparisons for dominance, including tied coordinates. It does not change the detector's strict alarm thresholds.
+
+Run `python -IB noise_matching.py DIR` after the development step. In the text output the first five match counts use all backgrounds and the next five use the weak-pair subset. The last two columns give the distinct all-background bound and the tightest bound. A separate local maximum-flow calculation with a single vertex per background and capacities on its outgoing edge reproduced all 160 counts. The calculation also checks assignments, exhaustive small cases and agreement with the lower limits implied by the feasible pair optima.
+
+This extension used the same development array after the earlier comparisons were known. It does not retest the final sample. No sampling interval applies to this finite counting argument. The earlier two-score optimum of 652 and this upper bound of 955 do not establish that adding scores helps. A rule using different input information or a nonmonotone response falls outside the exclusion.
