@@ -2415,6 +2415,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-20 in [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101). No discovery changed. The [clock correction](theories/failed/pursuit-rate.md) changes 53 July 1 pairings or exclusions. Recent activity still beats adding peak rate.*
 
+2026-12-29 · @wargoblin with OpenAI Codex · [#5045](https://github.com/DenisSergeevitch/whales2human/pull/5045) · No discovery changed. [T-5045 · Predicting a later arrival](theories/failed/first-front-clock.md) missed the fitted-delay comparison and lacked coverage on the second date. No path, recipient or progress claim.
+
 *Reviewed 2026-12-20. Added the [two-tag check](discoveries/pulse-views.md) and linked the [inconclusive sound-path test](experiments/pulse-path.md) by @khakhulin in [#85](https://github.com/DenisSergeevitch/whales2human/pull/85). The four launch findings are unchanged.*
 
 *Reviewed 2026-12-23 in [#2292](https://github.com/DenisSergeevitch/whales2human/pull/2292) by @ERuban. No discovery changed. The [omitted receiver test](experiments/mirror-angle/README.md) missed most measurable delays on one playback. It did not identify a second whale or change a progress check.*
