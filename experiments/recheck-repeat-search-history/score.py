@@ -34,7 +34,13 @@ def parent(directory):
     for name in PARENT_FILES:
         dest = Path(directory) / name
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(blob(name))
+        content = blob(name)
+        if name == PARENT_FILES[0]:
+            # UTC tenths exceed the native 32-bit int in NumPy 1.x on Windows.
+            old = b"t = np.rint(ticks).astype(int)"
+            assert content.count(old) == 1
+            content = content.replace(old, b"t = np.rint(ticks).astype(np.int64)")
+        dest.write_bytes(content)
     return runpy.run_path(str(Path(directory) / PARENT_FILES[0]))
 
 
