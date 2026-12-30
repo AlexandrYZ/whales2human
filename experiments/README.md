@@ -59660,6 +59660,17 @@ python3 -I experiments/onset-level/recount.py --own-seeds --jobs 6     # its own
 python3 -I experiments/onset-level/recount.py --beside-2023 --jobs 6   # R and U made of 2023
 ~~~
 
+## Onset bench, flipping the sign of whole weeks for H2
+
+[T-5183](../tools/onset-flip.md) tests flipping the sign of whole weeks (F, 19,999 sign sets) for H2 across 16 worlds — the same eight worlds on 2022 with 2024 (~55 weeks) and on 2023 (~25 weeks) — with 35,000 fresh studies a world with nothing there (disjoint seeds, 99.5% Wilson limits) and 5,000 a world for each of two made-up silences, with J beside it for reference. [Plan](onset-flip/plan.md). The program [`flip.py`](onset-flip/flip.py) imports `level.py` (T-5134), `lean.py` (T-5080), `planted.py` (T-5027), `state.py` (T-4582) and [`tools/onset_bench.py`](../tools/onset_bench.py), and reads the nine tables of [`slow-listeners/`](slow-listeners/), each checked by SHA-256. Before making any new study it checks the published counts, Student's t, the eight fitted state strengths, and 15 kept study counts plus real-table H2 of T-5134 at 999 sign sets. Expect [its output](onset-flip/output.txt): 117 lines; F keeps its level in all 16 worlds (1,688 to 1,852 of 35,000 on 2022 with 2024, 1,704 to 1,786 on 2023; J generous in 4 and 8 worlds), keeps its sight across all 16 fitted-end cells (U: 39.0% and 89.8% on 2022 with 2024, 22.5% and 61.4% on 2023), and all five expectations come out. Counted after the run, the eight worlds of 2022 with 2024 together give 14,313 of 280,000 (5.11%), so the pass world by world does not show that F sits at 5.00% there.
+
+~~~sh
+python3 -I -B experiments/onset-flip/test_flip.py                                              # 19 tests on made-up numbers
+python3 -I -B experiments/onset-flip/flip.py --design                                          # worlds, seeds, counts and rules; nothing computed
+python3 -I -B experiments/onset-flip/flip.py --quick --jobs 8                                  # trial run (1% null, 2% sight; no Check 3, no reference reading)
+python3 -I -B experiments/onset-flip/flip.py --jobs 8 | diff experiments/onset-flip/output.txt - # 720,000 new studies + Check 3, ~10 minutes on eight cores
+~~~
+
 ## Which clicks could have arrived?
 
 [T02 · Timing at a potential listener](../theories/failed/arrival-time.md) · [Plan](arrival-time-plan.md) · [Fixed geometry](arrival-time-fixed.md) · [Sharp boundary](arrival-time-boundary.md)
