@@ -28,7 +28,7 @@ For each group take the mean of the four differences, increasing minus decreasin
 | A | 1/8 | 3/16 | 1/16 | +6.25 to +31.25 pp | Yes |
 | B | 1/8 | 1/16 | 3/16 | −6.25 to +18.75 pp | No |
 
-The width stays 25 points. Where the interval lies changes the decision. For example, filling only the unknown decreasing outcome with a 1 gives +1/16 in A and −1/16 in B. A holder can supply C and the two missing masses without identifying individual groups. If the total missing weight is already known, just **one** additional side-specific mass suffices.
+The width stays 25 points. Where the interval lies changes the decision. For example, filling only the unknown decreasing outcome with a 1 gives +1/16 in A and −1/16 in B. The calculation needs C and the two missing masses. It needs no group identifiers. Distinct weights can still reveal which group lost an outcome, as in this example. Any release requires separate permission and a disclosure review. If the total missing weight is already known, just **one** additional side-specific mass suffices.
 
 ## Stress tests
 
