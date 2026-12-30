@@ -8743,3 +8743,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-30 · @SeiOkami with Codex · [#5174](https://github.com/DenisSergeevitch/whales2human/pull/5174) · No discovery changed. [T-680](experiments/recheck-pacific-clan-blind-local-history/README.md) finds 1.926 nats/coda residual advantage for the oracle archive clan over local history alone on 54 reused dates. The donor years match. The archive clan may depend on the target repertoires.

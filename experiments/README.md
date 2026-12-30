@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-680 · Area-only form prediction on shared earlier years](recheck-pacific-clan-blind-local-history/README.md) · [#5174](https://github.com/DenisSergeevitch/whales2human/pull/5174) · [Plan](recheck-pacific-clan-blind-local-history/plan.md). The pinned S02 replay expects +1.926029 nats/coda for area-only loss minus oracle loss on 54 dates. [Independent check](recheck-pacific-clan-blind-local-history/check.py).
+
 [T-4994 · Slope quarter-delay bound](../theories/current/slope-quarter.md) · [Plan](slope-quarter/plan.md). Run `python3 -I experiments/slope-quarter/check.py` with standard Python 3.8 or newer.
 
 [T-5035 · Pace or loudness across two minutes](../theories/failed/track-ranks.md#replay) · [Plan](track-ranks/plan.md) · Run `python3 -I experiments/track-ranks/score.py` for [150 and 12 matches attempted](track-ranks/score.txt). Add `--cases` for the decisions.

@@ -115,3 +115,7 @@ The first attempted run mistakenly included unclassified `#N/A` labels and is in
 ## Why the coarse-grid audit changed the shuffle tail
 
 A [crossed reanalysis](../../experiments/s02-crossclan-coarse-target-vs-donor-permutation/README.md) finds that removing coarse donor rows removed two area-years from the eligible shuffle because their local other-clan library emptied. The exact upper tail rose from 64/3,456 on the natural five-block roster to 35/288 on the three-block roster. With the three blocks held fixed it moved from 33/288 to 35/288, and deleting target rows alone left it unchanged. The comparison still needs independently assigned clans and comparable recording precision at sites with local reference libraries.
+
+## With the local history opened to all clans
+
+In [#5174](https://github.com/DenisSergeevitch/whales2human/pull/5174), @SeiOkami with Codex gave the area-only forecast all eligible earlier local calls, including calls with a missing clan label. On 54 reused S02 dates with identical earlier donor years for all forecasts, area alone lost 6.486 nats/coda, local other-clan history lost 6.524, and same-clan cross-area history lost 4.560. The archive-clan gain over area alone was 1.926 (95% area-year interval 0.989 to 2.997). The advance test on independently named groups remains open. [Plan and results](../../experiments/recheck-pacific-clan-blind-local-history/README.md).
