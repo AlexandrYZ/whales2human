@@ -153,3 +153,11 @@ A good call has an independent reference entirely beyond the guard in its predic
 The output gives coverage and exact lower and upper fractions of bad calls. `full`, `control` and `added` use the respective calls as denominators. `per_input` uses N for the full rule. `delta` is the paired difference and `separate` the comparison ignoring shared outcomes. Undefined means no denominator. Treat unknowns as potentially bad when assessing failure. Even zero known errors with no unresolved calls gives no population guarantee.
 
 Keep private checks with their owners. Use only author-approved, already published nonidentifying aggregates for external comparisons. Suppress small or reconstructible cells, including differences between releases. Do not submit records, event rows, timestamps or withheld outcomes.
+
+## Same readings, opposite order
+
+Run `python3 -I -B experiments/clock-jump-order/midpoint.py --pairs` with Python 3.11+ and assertions from the root. No input files or network. [Plan](midpoint-plan.md#can-the-marks-certify-the-sign-of-a-pick-error) · [counts and example](../../discoveries/clock-jump-order.md#when-an-early-pick-looks-like-a-delay).
+
+CONTROL prints inputs, calls, refusals and bad calls for the direct and delayed catalogue. Each EARLY row gives the channel, inputs, matches, opposite orders, then opposite orders with a call. WITNESS prints the early channel, four normalized marks, 16 times the movement reading, L sign, then the early and allowed histories. Each history gives metres, 1024 times the cosine, 16 times the normalized direct arrival at zero and the affected channel (−1 for direct). The shifts are −4 on the early side and +4 on the delayed side. The movement gap is the reading minus that direct arrival.
+
+An integer square root fixes the rounding bin because the remaining numerator is integral. A separate distance comparison verifies the examples. For a fixed mark vector, the smallest and largest allowed origins suffice to test for an opposite order. The discrete gaps avoid the guard. A second Codex enumeration agreed on the counts using the same frozen L scorer. A separate set lookup reproduced the matches and opposite orders without using the extreme origins. This is a software check only. Earlier commands are unchanged.

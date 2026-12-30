@@ -287,6 +287,29 @@ For C positive it is smallest at (i,j) = (u,0) and largest at (0,v). Both endpoi
 
 Two Codex calculations agreed on the enumeration for sizes 1 through 12. Of 50387 count tables, 48568 defined both rates. Sharing the reference tightened 31824 comparisons. In 6110 the separate ranges admitted a positive difference that no joint completion allowed. Across all tables, 5291 reached 10% coverage with at least one checked call and no known failures yet could conceal a failure. Each table counts once. These numbers give neither field frequencies nor confidence intervals. The audit cannot establish calibration, source identity or hearing.
 
+## When an early pick looks like a delay
+
+**Even with perfect clocks, a check of the four marks and the movement reading cannot catch every harmful early pick while retaining all delay-only calls.** Consider the same line and known range 1050 m in two synthetic histories. Both give marks (0, −83, −243, −313) and movement reading −1/4 sample. Channels are numbered from zero.
+
+| History | Direction cosine | Direct arrival at zero | Path error | Movement minus direct arrival |
+| --- | ---: | ---: | --- | ---: |
+| Allowed by L | −537/1024 | 7/16 | +4 at channel 3 | −11/16 |
+| Hidden early pick | −529/1024 | −7/16 | −4 at channel 2 | +3/16 |
+
+L calls movement earlier. The second history reverses the order. The range, clocks and all five readings agree. The directions differ. Both gaps clear the guard. Rejecting that input is safe but costs a valid decision in the first history. The calculation does not assert that every early error is undetectable.
+
+We [fixed the catalogue](https://github.com/eugeneasib/whales2human/commit/76616aef45c6fe9b5a9c851274c094dd20826380) after seeing the earlier failures on I/J. Each row below has 300000 early inputs, including six movement readings. Counts are nested. A match shares all readings with at least one direct or delayed history. The third column of counts also requires an opposite physical order. The final column requires L to call on that match.
+
+| Early channel | Inputs | Match | Opposite | Opposite and L calls |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 300000 | 35202 | 20284 | 11734 |
+| 1 | 300000 | 40074 | 13801 | 5430 |
+| 2 | 300000 | 40254 | 9657 | 62 |
+| 3 | 300000 | 35490 | 13626 | 45 |
+| Total | 1200000 | 151020 | 57368 | 17271 |
+
+On 1500000 direct or delayed controls L made 961444 calls, 538556 refusals and zero wrong or protected calls. On each of the 17271 decisive matches it is correct on the allowed history and wrong on the early one. This count is a lower bound on errors on these early inputs. It is not the number of unique readings, the total number of early errors or a field frequency. The catalogue is finite and correlated. The [replay](../experiments/clock-jump-order/README.md#same-readings-opposite-order) checks one exact pair per channel. When the sign of a pick error is unknown the delay-only guarantee cannot be used.
+
 ## What to check next
 
 For a [timing comparison](../theories/current/shared-rhythm.md), seek published simultaneous bounds on signed relative offsets at alignment and on subsequent changes over each relevant time span. Require four working acoustic channels and an independent movement reference. Include clock segments, unrecoverable cases and independently timed order errors and deferrals. Endpoint agreement alone cannot supply those bounds.

@@ -578,9 +578,101 @@ def review_counts(values):
     print("Fixed counts only. No independence, clock or field approval inferred.")
 
 
+# The sign of the path error is not an input. Units below are sixteenths.
+PAIR_V = (-32, -16, -4, 4, 16, 32)
+
+
+def catalogue():
+    from math import isqrt
+    for R in (1050, 1400, 2100, 4200, 8400):
+        for sign in (-1, 1):
+            for n in range(384, 1009):
+                q = sign*n
+                # 1024 times the squared distance. With denominator 48000
+                # the remaining terms, including rounding, are integers.
+                t = [isqrt(RATE**2*(1024*(R*R+x*x)+2*R*x*q))-32*R*RATE
+                     for x in LINE]
+                for i in range(-7, 8, 2):
+                    yield R, q, i, tuple((a+3000*(i+8))//48000 for a in t)
+
+
+def pair_marks(m, channel, change):
+    shift = change if channel == 0 else 0
+    return tuple(t+change*(j == channel)-shift for j, t in enumerate(m))
+
+
+@lru_cache(maxsize=131072)
+def pair_signs(m):
+    model = late_fit(m, 32, F(0), F(0))
+    assert model[2]  # Called only for keys in the direct/late catalogue.
+    return tuple(late_call(model, F(v, 16)) for v in PAIR_V)
+
+
+def check_match(m, v, y, early, valid):
+    for (R, n, s, j), change, direction in [(early, -4, -y), (valid, 4, y)]:
+        assert observed(R, F(n, 1024), F(s, 16), 32, F(0), F(0), None,
+                        F(change), j) == m
+        assert direction*F(v-s, 16) > E
+    assert late_call(late_fit(m, 32, F(0), F(0)), F(v, 16)) == y
+
+
+def pairs():
+    late_checks()
+    valid = {}
+    total = calls = 0
+    for R, n, i, marks in catalogue():
+        for j in range(-1, 4):
+            m = pair_marks(marks, j, 4)
+            s = i-64*(j == 0)
+            spec = (R, n, s, j)
+            if m not in valid:
+                valid[m] = [spec, spec]
+            else:
+                if s < valid[m][0][2]:
+                    valid[m][0] = spec
+                if s > valid[m][1][2]:
+                    valid[m][1] = spec
+            for v, y in zip(PAIR_V, pair_signs(m)):
+                total += 1
+                if y:
+                    assert y*(v-s) >= 1  # At least 1/16, strictly beyond E.
+                    calls += 1
+    print("CONTROL", total, calls, total-calls, 0)
+    rows = [[0]*4 for _ in LINE]
+    examples = {}
+    for R, n, i, marks in catalogue():
+        for j, row in enumerate(rows):
+            m = pair_marks(marks, j, -4)
+            row[0] += len(PAIR_V)
+            if m not in valid:
+                continue
+            row[1] += len(PAIR_V)
+            s = i+64*(j == 0)
+            for v, y in zip(PAIR_V, pair_signs(m)):
+                # For earlier motion try the smallest valid origin, for
+                # later motion the largest. All possible gaps avoid the guard.
+                other = valid[m][int(v > s)]
+                if (v-s)*(v-other[2]) >= 0:
+                    continue
+                row[2] += 1
+                if y:
+                    assert y*(v-s) < 0 and y*(v-other[2]) > 0
+                    row[3] += 1
+                    if j not in examples:
+                        example = m, v, y, (R, n, s, j), other
+                        check_match(*example)
+                        examples[j] = example
+    for j, row in enumerate(rows):
+        print("EARLY", j, *row)
+        if j in examples:
+            print("WITNESS", j, *examples[j])
+
+
 if __name__ == "__main__":
     check()
-    if sys.argv[1:] == ["--audit"]:
+    if sys.argv[1:] == ["--pairs"]:
+        pairs()
+    elif sys.argv[1:] == ["--audit"]:
         audit()
     elif sys.argv[1:2] == ["--counts"]:
         review_counts(sys.argv[2:])
