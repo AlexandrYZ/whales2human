@@ -89,3 +89,53 @@ SHA-256 of C-order float32 bytes, with no file header. For calibration use the a
 | L | `a8b90b0080c6e7dd3f8d009890d2d471c4895056e3042fc8e1a93b4351d9f2e5` | `10f182e0a04297c5fb9d6f36595848fb15725a2bf8693b672bb6dd6e4dc34f25` |
 
 The next discriminating check is the same fingerprint and rank report on a build that reproduces the original cutoff, especially the N Silent determining index and its adjacent scores. An independent replay is welcome in [#4995](https://github.com/DenisSergeevitch/whales2human/issues/4995). This does not resolve the [older S/X mismatch on macOS](https://github.com/DenisSergeevitch/whales2human/issues/4995#issuecomment-8188534097). No field or discovery claim.
+
+## Linux dispatch follow-up
+
+30 December 2026 · [Plan before running D](https://github.com/eugeneasib/whales2human/blob/886515b6d3729245372e4da315245d7ff08a38c3/experiments/joint-rescue/cutoff-dispatch-plan.md) · [Code](cutoff_dispatch.py) · [Earlier Windows/Linux result](https://github.com/eugeneasib/whales2human/blob/386ccc817649041fec6714eda828cafaf62fc98d/experiments/joint-rescue/cutoff.md)
+
+**Changing NumPy dispatch on the same Linux guest moved the Variable cutoff again, from 0.720966908502931 to 0.7066350401720968.** This time a different N Silent background determined it. The [earlier Linux value](variable.txt) of 0.71574856522715535 lies between them. Neither setting reproduced it. The two settings also missed the Mix82 control of 0.70195362548203055.
+
+L is the default from the first experiment. D disables NumPy's AVX, F16C, FMA3 and AVX2 paths on this machine using the fixed [S/X setting](dispatch.md). AVX512 was already unavailable. Each run has three letters for the fit and prediction runtime, training feature source, and calibration feature source. Each table row groups four runs with identical cutoffs, alarm masks and scores at ranks 20–22. The eight cell counts follow Free, Linked, Double and Silent, N then V in each. All decisions use strict exceedance. Losses and gains refer to alarms relative to that model's LLL.
+
+| Model | Runs | Cutoff | Alarms per 4,000 in each cell | Total per 32,000 | Shared | Lost | Gained |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Variable | LLL, LLD, DLL, DLD | 0.720966908502931 | 13, 9, 14, 7, 1, 1, 20, 5 | 70 | 70 | 0 | 0 |
+| Variable | LDL, LDD, DDL, DDD | 0.7066350401720968 | 16, 12, 19, 12, 1, 0, 20, 11 | 91 | 62 | 8 | 29 |
+| Mix82 | LLL, LLD, DLL, DLD | 0.7099233647270133 | 20, 12, 16, 8, 1, 1, 9, 3 | 70 | 70 | 0 | 0 |
+| Mix82 | LDL, LDD, DDL, DDD | 0.7091980183845772 | 20, 10, 16, 8, 1, 0, 8, 5 | 68 | 60 | 10 | 8 |
+
+All four training swaps gave a change of −0.014331868330834219 for Variable and −0.0007253463424361506 for Mix82. Runtime alone and background source alone gave zero in all four comparisons for each model. The planned training prediction held on this guest. **The joint replay failed.** DDD minus the published value was −0.00911352505505858 for Variable and +0.007244392902546637 for Mix82 with absolute tolerance 1e-12.
+
+| Model | Training | Determining background | Rank 20 | Rank 21 | Rank 22 |
+| --- | --- | --- | ---: | ---: | ---: |
+| Variable | L | N Silent 80788 | 0.7258976881584472 | 0.720966908502931 | 0.7206376506342806 |
+| Variable | D | N Silent 81997 | 0.7092789486605362 | 0.7066350401720968 | 0.704021789190643 |
+| Mix82 | L | N Free 82453 | 0.7107424318039248 | 0.7099233647270133 | 0.7092275005988464 |
+| Mix82 | D | N Free 82798 | 0.7095104723717355 | 0.7091980183845772 | 0.7074294878671363 |
+
+Every cutoff had one tie. The gaps above and below rank 21 for Variable were 0.004931 and 0.000329 with L training, 0.002644 and 0.002613 with D. For Mix82 the gaps were 0.000819 and 0.000696 with L, 0.000312 and 0.001769 with D. The script writes all eight rank triples per run. It checks sorted ranks with a heap and compares the paired decision sets. A separate local recount using the standard library agreed on all 16 runs.
+
+### What changed inside Linux?
+
+- The 172-column training matrices differed at 6,138,890 of 11,008,000 entries. The calibration matrices differed at 3,086,295 of 5,504,000. The largest absolute differences were about 0.00002253 and 0.00003099 respectively.
+- Changing the training source moved 2,872 bin assignments in 2,734 rows for Variable and 1,284 assignments in 1,262 rows for Mix82. Each changed entry moved by one bin. Changing only the fit runtime moved zero bins.
+- In the first ten training pairs per cell, all 2,621,440 waveform values and 640 commanded delays agreed. On the common inputs both paths had equal phase arguments and **zero** differing complex exponentials out of 1,352,320 and 860,800. Yet 15,436 of 27,520 extracted feature entries changed. Swapping the input waveforms alone changed zero. This contrast therefore shows a second way to change the extracted features on those 160 windows. It does not identify a single responsible instruction or establish equality of all generated waveforms.
+
+The L matrices were reused after both full input digests matched and the first ten training pairs per cell were regenerated. The refitted LLL Variable scores matched the previous bytes. D was fully regenerated. There were no exclusions or abstentions. All runs share synthetic scenes, with repeated indices across arms. This is a fixed comparison, with no sampling interval over machines. No old test windows, field recordings or listener responses were assessed. Other libraries can still use their own optimized code.
+
+### Repeat the Linux contrast
+
+Use the Linux versions and ordered rows above. Run from this directory in a fresh shell with one numerical thread per process. DIR is a private directory for synthetic inputs. Skip the first build only if the previous L matrices are already there.
+
+```sh
+unset NPY_DISABLE_CPU_FEATURES
+python -IB cutoff_cross.py build L --work DIR --jobs 9
+export DISABLE=AVX512_ICL,AVX512_CNL,AVX512_CLX,AVX512_SKX,AVX512F,AVX512CD,AVX2,FMA3,AVX,F16C
+NPY_DISABLE_CPU_FEATURES="$DISABLE" python -IB cutoff_dispatch.py build D --work DIR --jobs 9
+python -IB cutoff_dispatch.py fit L --work DIR
+NPY_DISABLE_CPU_FEATURES="$DISABLE" python -IB cutoff_dispatch.py fit D --work DIR
+python -IB cutoff_dispatch.py check --work DIR
+```
+
+The check writes `dispatch.json` in DIR. The D training and calibration SHA-256 digests, in the same format as above, were `5fd37c86ed5341a77ee8e734ed84437d2a4da4aaed0bbb4a2db5bb1aeeb8cf23` and `dee69b2123860bff9b5104f2b68241aa7794bb4f00486e4039a5894545fdea9e`. This exact replay requires the L input digests above, the original LLL Variable score digest and the stated CPU flags. A different host can fail those checks. Preserve that discrepancy and report the versions and available digests. For an independent [single-machine calibration](https://github.com/DenisSergeevitch/whales2human/issues/4995#issuecomment-8217087679) use the original generator and local fit without changing the historical target. Keep the arrays local.
