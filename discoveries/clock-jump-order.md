@@ -199,6 +199,37 @@ On the previously examined A and B grids, T7 gave 5600 and 5664 decisions on 352
 
 **Why direction matters.** Here is a diagnostic selected after scoring B. With marks (0, −163, −487, −649), v = −157193529/40001536, H = 48, rho = 1/2048 and J = 5/4, the known ray gives an earlier call. Allow the direction to vary. At R = 2675 m with direction cosine −124/125 relative to the negative axis, phase −3 fits the windows for 25, 75 and 100 m. For each x, the delay is 9766/1500 times (√(R² + x² + 2Rx cosine) − R). The [rational check](../experiments/clock-jump-order/triples.py) verifies the bounds by squaring positive distances. Now v + h exceeds −3, vetoing the earlier call. This is a witness inside the conservative windows, without asserting a common physical step can realize every point inside them.
 
+## Using a shared step once
+
+**The clock change across any pair of readings is at most J.** Giving two readings independent margins of J around the reference can allow them to differ by 2J. This matters when comparing movement to acoustic picks on opposite sides of the reset. [Plan](https://github.com/eugeneasib/whales2human/commit/9d7417ea04fc2dc59dca8bd47a795aa20e1120b2) · [replay](../experiments/clock-jump-order/README.md#midpoint-replay)
+
+Let s be the location of the direct reference time on the recorded scale. Let a be the signed step and z(0) indicate whether that reference is after the step, with equality counted as after. Change variables to the midpoint
+
+    p = s + a (1/2 − z(0)).
+
+Each step contribution relative to p is now +a/2 or −a/2, including at the reference and at movement. Its magnitude is at most J/2. Neither p nor a is supplied. T8 fits p by adding J/2 to every acoustic half-width and to the movement margin. It keeps all triple intersections as before. If one arbitrary mark is allowed, at least one triple contains the actual midpoint. The same guard argument applies since the residual step at movement is bounded by J/2 on either side. To enclose s again, expand each midpoint interval by J/2 and apply the reference bin only when its mark belongs to that triple. A narrower interval for the midpoint alone is **not** a narrower interval for s.
+
+For the known direction, subtract the direct offsets. For an order certificate allowing an unknown direction, consider the direct delay t(x) along the receiver line. Distance to the source is convex and t(0) = 0. For 0 ≤ x_i < x_j this gives x_j t(x_i) ≤ x_i t(x_j). If the two windows require l_i ≤ p + t(x_i) and p + t(x_j) < u_j, their joint lower bound is
+
+    p ≥ (x_j l_i − x_i u_j) / (x_j − x_i).
+
+Use this conservative bound and triangle inequalities on **all** possibly feasible triples. Require at least one triple admitting a source on either ray to rule out an empty set. This witness requirement can miss genuinely off-axis cases. It never licenses restricting the other triples to the axis. The procedure does not identify a direction.
+
+### The coverage tradeoff on two new grids
+
+Both generators place the source beyond the positive end of the line. The certificate gets no direction as input. Each grid has 2200 direct and 8800 single-delay cases. In these 11000 cases per grid neither rule made an incorrect or protected call or excluded its true fitted location. All T7 decisions survived, and synchronized results were identical. The table shows decisions / cases.
+
+| Geometry and grid | Direct T7 | Direct T8 | One delayed T7 | One delayed T8 | Minimum T8 coverage across complete in-scope strata |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Known ray E | 350/2200 | 553/2200 | 1405/8800 | 2292/8800 | 510/2112 |
+| Known ray F | 355/2200 | 576/2200 | 1415/8800 | 2356/8800 | 537/2112 |
+| Certificate E | 161/2200 | 511/2200 | 793/8800 | 2050/8800 | 440/2112 |
+| Certificate F | 171/2200 | 534/2200 | 800/8800 | 2083/8800 | 454/2112 |
+
+For one delay the certificate withheld 6750 and 6717 times with T8. Its lowest coverage in a complete direct or single-delay stratum rose from 6.06% to 20.83% on E and 5.97% to 21.50% on F. The proposed floor was 10% per clock arm and pick condition. Both methods withheld on all 8800 missing-channel inputs per grid. Their error rate on those decisions is undefined.
+
+**A second bad pick can make the new rule worse.** On 13200 double delays per grid the known-ray error counts rose from 85/2122 to 662/4275 on E and from 85/2232 to 424/4347 on F. The certificate also failed, with 28/1278 versus 28/2754 on E and 20/1300 versus 20/2976 on F. Verify the one-pick limit separately or withhold. These are dependent artificial cases. They provide no field frequencies, calibration of actual clock jumps or evidence of listener behavior.
+
 ## What to check next
 
 For a [timing comparison](../theories/current/shared-rhythm.md), seek published simultaneous bounds on signed relative offsets at alignment and on subsequent changes over each relevant time span. Require four working acoustic channels and an independent movement reference. Include clock segments, unrecoverable cases and independently timed order errors and deferrals. Endpoint agreement alone cannot supply those bounds.

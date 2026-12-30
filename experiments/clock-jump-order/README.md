@@ -83,3 +83,15 @@ python3 -I -B experiments/clock-jump-order/triples_check.py
 Compare all 192 sorted `ROW` lines. Each key is grid, arm, input and rule. Digits after late or drop index receivers 0–3. The next eleven fields are cases, decisions, missing, empty, ambiguous, errors, protected calls, true phase losses on complete inputs, correct and wrong calls respectively withheld relative to full, and new calls after an empty four-way set. For C and D the last two fields give errors and decisions in the worst group of 88 settings, with ties broken by larger decision count. They are unused zeros on A and B. The first script also prints examples outside the one-pick limit.
 
 The rational calculation intersects every triple. The separate integer implementation sweeps interval endpoints and counts how many receivers support each region. All rows matched. In the first rational run the zero gap used floating division for zero, giving exactly representable dyadic readings. Representing that gap as a fraction left all 192 rows unchanged. Expect T7 to make 1948 and 2059 calls with one delayed pick on C and D and zero errors. With two delays expect 89 and 188 errors. No additional inputs are needed.
+
+## Midpoint replay
+
+[Plan](midpoint-plan.md) · [Derivation and results](../../discoveries/clock-jump-order.md#using-a-shared-step-once)
+
+```sh
+python3 -I -B experiments/clock-jump-order/midpoint.py
+```
+
+This imports the frozen grid helpers from triples.py. Each of the 240 rows names the grid, arm, input, direction test and rule. The eleven counts are cases, decisions, missing, empty or lacking a witness, ambiguous, wrong order, protected calls, true location excluded on complete inputs, decisions gained, dropped and reversed vs T7. True location means reference phase under T7 and midpoint under T8. The lower convexity bound is rounded outward by allowing equality. Using a strict edge when the inner receiver is beyond zero did not change any exclusion count.
+
+For example, on E with a reset and the last pick late, the certificate gains 312 decisions, going from 128 to 440 out of 2112. On F the gain is 328, from 126 to 454. There are no wrong calls in either comparison. A separately implemented local integer replay using the absolute clocks of triples_check.py matched all 240 rows. The supplied rational script is sufficient for reproduction.
