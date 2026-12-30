@@ -70593,3 +70593,15 @@ python3 -I experiments/s19a-solo-vs-exchange-coda-duration/check.py --data-dir "
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0855`, `p = 0.3872`), and `CHECK_PASS max_diff=1.388e-17`.
 
+### Clan acoustic packing vs. expansion across Pacific clans (`S02`)
+
+[Result](../theories/current/clan-acoustic-packing.md) · [plan](clan-acoustic-packing/plan.md) · [report](clan-acoustic-packing/report.md) · [scorer](clan-acoustic-packing/score.py) · [stdlib verifier](clan-acoustic-packing/check.py). Reuses pinned `S02` (`pacific_coda_data.csv`, SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`, 22,013 exact-deduped codas across 7 Pacific clans) outside the repository.
+
+```bash
+python3 -I experiments/clan-acoustic-packing/score.py --self-test
+python3 -I experiments/clan-acoustic-packing/score.py --data-path "$D/pacific_coda_data.csv" --out experiments/clan-acoustic-packing/results.json
+python3 -I experiments/clan-acoustic-packing/check.py --data-path "$D/pacific_coda_data.csv" --results experiments/clan-acoustic-packing/results.json
+```
+
+Expect `SELF_TEST_PASS`, `verdict=EXPANSION` (`rho_NND=-0.2857`, `p2=0.5560`; `rho_Spread=0.7857`, `p2=0.0480`), and `CHECK_PASS verdict=EXPANSION max_diff=0.000e+00`.
+
