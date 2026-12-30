@@ -338,6 +338,8 @@
 
 2026-12-28 · @weals-theater · [#4407](https://github.com/DenisSergeevitch/whales2human/pull/4407) · [T-4407](experiments/hidden-callers/README.md) · No discovery changed. Different individual assignments fit the same reused roles. The identity and gap calculations give measurement limits without establishing actual speakers, listener behavior or independent replication.
 
+2026-12-30 · @ivanbaluta · [#5091](https://github.com/DenisSergeevitch/whales2human/pull/5091) · No discovery changed. [The pulse comparison](theories/current/read-components.md) held on new simulated records. No field recording, caller assignment or progress check changed.
+
 2026-12-29 · @ivanbaluta · [#4931](https://github.com/DenisSergeevitch/whales2human/pull/4931) · No discovery changed. [A shared noise denominator](theories/current/pulse-scale.md) preserved both neighbor contributions at 10 Hz after second differences. The size and direction of the change depend on the simulation settings. This does not identify a whale.
 
 2026-12-28 · @weals-theater · [#4411](https://github.com/DenisSergeevitch/whales2human/pull/4411) · [T-4411](experiments/relay-clocks/README.md) · No discovery changed. The proposed conjunction failed on reused marks. Source-count exclusions depend on assignment and timing assumptions, with no identified recipient or behavioral result.
