@@ -183,3 +183,44 @@ Run `python3 -IB experiments/unread-orders/weighted.py --mixed` with Python 3.11
 | 9/10 | 119444 / 40956 | 7933 / 505 | 0 / 0 | 0 / 0 | 0 / 0 |
 
 The program checks the counts rule against enumeration of movement and order assignments with every possible split of the budget. A separate local recount starting from all 4,096 complete assignments per group also agreed on all 27,884,250 contrast endpoints. We checked the three uniform patterns against the previous method, complemented movements, all movements missing, nested budgets and conflicting reports. The conflicts are extra controls outside the digit grid. The counts describe a constructed grid, with no sampling or field interpretation. The next check is how the bounds change if one shared labelling error can reverse all order reports in a group.
+
+## What if one error reverses a whole group?
+
+30 December 2026 · @eugeneasib with OpenAI Codex · [Plan before scoring](https://github.com/eugeneasib/whales2human/blob/fe35b9617b3fb5c07796e96ceba5fe01ee53d776/experiments/unread-orders/weighted.py#L502) · [Code](../../experiments/unread-orders/weighted.py#L502) · [S5044M](../../SOURCES.md#s5044m)
+
+**With two groups, one spare error can remove any guarantee about the direction of the comparison.** This holds even when every order and movement has a label. It depends on what counts as an error.
+
+Keep the eight artificial pairs above. A single error may now reverse all reported order signs in H or all in L. It leaves movement and missing fields in place. Pay one per reversed group and one per remaining wrong field, all from the same cap. Protection means independent evidence rules out the common reversal for that group. Individual errors remain possible.
+
+### Why two groups are vulnerable
+
+Start with any completion after paying the mandatory cost of like signs. Let the two weighted contributions be x and y. Reversing H's reported signs and its true assignments together preserves the field cost. That option gives y−x. Reversing L instead gives x−y. If both options are available and one error remains, those two values preclude a strictly positive or strictly negative guarantee. The argument does not require independent errors.
+
+For X with coverage **2210 1111**, weights 2/3 and 1/3 and one error, all endpoints below are attainable. The causal columns allow free unobserved potential movements under consistency.
+
+| Common reversal ruled out in | Movement difference | Causal effect |
+| --- | --- | --- |
+| Neither group | −1/3 to 5/6 | −2/3 to 11/12 |
+| H only | −1/3 to 5/6 | −2/3 to 11/12 |
+| L only | 1/12 to 5/6 | −11/24 to 11/12 |
+| Both groups (previous model) | 1/12 to 5/6 | −11/24 to 11/12 |
+
+Here the smaller group L carries the consistent positive differences. With no edits H contributes 0 or 2 twelfths and L contributes 3 or 4 twelfths. Reversing L produces −4 through −1 twelfths. An extra check after scoring found that the full set without protection is **−4 through −1 and 1 through 10**, in twelfths. Zero lies between the endpoints but is absent from the attainable movement differences. A zero causal effect remains possible in every row.
+
+### What an audit would have to distinguish
+
+The useful group to check depends on the evidence. With every pair (1,0) and all signs read, the same weights and cap give minima −1/3, 1/3, −1/3 and 5/6 in the table's order. In that case protecting H suffices. Pooling equal weights also loses information. With four (1,0) pairs and four (0,0) pairs at equal weights and full reading, placing all four (1,0) pairs in H gives −1/2 to 5/8 without protection. Splitting them two per group gives 0 to 5/8.
+
+For one error, the table below counts mixed cases with a minimum strictly above the pilot margin of five percentage points. Each cell has the same denominator of 492,660. The constructed cases are not a sample of group failure rates.
+
+| H weight | Neither | H only | L only | Both |
+| --- | ---: | ---: | ---: | ---: |
+| 1/2 | 0 | 0 | 20,001 | 21,242 |
+| 2/3 | 0 | 505 | 6,939 | 14,461 |
+| 3/4 | 0 | 3,141 | 0 | 7,933 |
+| 4/5 | 0 | 1,626 | 0 | 3,141 |
+| 9/10 | 0 | 505 | 0 | 505 |
+
+Run `python3 -IB experiments/unread-orders/weighted.py --shared` with Python 3.11+ and the standard library. The program pays for each possible set of group reversals before ranking the remaining field changes. It also splits the cap between groups and checks the extrema from pair assignments. A separate local implementation enumerating 4,096 complete assignments per group agreed on all 111,537,000 endpoints (13,942,125 settings × four protection choices × two endpoints). The previous mixed results are unchanged. Identical reported signs still cost one per conflicting pair even after a common reversal. Two such conflicts cannot fit under a cap of one.
+
+This is a sensitivity result for a sign convention shared within each of two known groups. It does not establish how often such errors occur, which source was heard, or whether the order caused a dive. The next design question is how much weight can share a single error when several independent groups contribute. An audit would need safe published counts retaining the grouping of shared errors as well as coverage, movements and weights.

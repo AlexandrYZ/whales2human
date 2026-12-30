@@ -540,7 +540,121 @@ Repeat: python3 -IB experiments/unread-orders/weighted.py --shared
 """
 
 
+POLICIES = ("neither", "H", "L", "both")  # protected against common errors
+
+
+def turn(p):
+    """Reverse the order convention in a whole group and pay one."""
+    paid, down, up, positive, negative = p
+    return paid+1, up, down, negative, positive
+
+
+def envelope(options):
+    return tuple((min(z[0] for z in col if z), max(z[1] for z in col if z))
+                 if any(col) else None for col in zip(*options, strict=True))
+
+
+def exposed(curve):
+    """For the assignment check: a reversal negates every attainable score."""
+    inverted = (None,) + tuple((-z[1], -z[0]) if z else None for z in curve[:-1])
+    return envelope([curve, inverted])
+
+
+@lru_cache(None)
+def shared_curves(H, L, h):
+    """Two routes: pay before ranking edits, or split the cap over groups."""
+    a, b = H[0], L[0]
+    base = checked(H, L, h)
+    flip_h, flip_l = ranked(turn(a), b, h), ranked(a, turn(b), h)
+    both = ranked(turn(a), turn(b), h)
+    curves = (envelope([base, flip_h, flip_l, both]),
+              envelope([base, flip_l]), envelope([base, flip_h]), base)
+    high, low = exposed(H[1]), exposed(L[1])
+    assert curves == (split_budget(high, low, h), split_budget(H[1], low, h),
+                      split_budget(high, L[1], h), split_budget(H[1], L[1], h))
+    mandatory = a[0]+b[0]
+    for cap, (free, keep_h, keep_l, old) in enumerate(zip(*curves)):
+        if cap < mandatory:
+            assert free is keep_h is keep_l is old is None
+            continue
+        for z in (keep_h, keep_l):
+            assert free[0] <= z[0] <= old[0] <= old[1] <= z[1] <= free[1]
+        if cap == mandatory:
+            assert free == keep_h == keep_l == old
+        else:
+            assert free[0] <= 0 <= free[1]
+            for curve in curves:
+                assert curve[cap][0] <= curve[cap-1][0] <= curve[cap-1][1] <= curve[cap][1]
+    return curves
+
+
+def shared_cases():
+    perfect = ("10",)*8
+    results = {}
+    for key, rows, mask, h in (
+        *(("X", mixed_rows("X"), m, F(2, 3)) for m in
+          ("22101111", "21201111", "2p101111", "2m101111", "2pp01111")),
+        ("perfect", perfect, "22222222", F(2, 3)),
+        ("4+0", ("10",)*4+("00",)*4, "22222222", F(1, 2)),
+        ("2+2", ("10", "10", "00", "00")*2, "22222222", F(1, 2)),
+        ("unknown", ("??",)*8, "21201111", F(2, 3)),
+    ):
+        curves = shared_curves(group_data(rows[:4], mask[:4]),
+                               group_data(rows[4:], mask[4:]), h)
+        results[key+" "+mask] = {p: fractions(c, h) for p, c in zip(POLICIES, curves)}
+    return results
+
+
+def shared_run():
+    from collections import Counter
+    from hashlib import sha256
+
+    codes = ["".join(s) for s in product("012", repeat=4)]
+    mixed = [len(set(i+j)) == 3 for i in codes for j in codes]
+    tables = ["".join(s) for s in product("01?", repeat=4)] + ["X", "Y", "J", "K"]
+    counts = {str(h): [[0]*5 for _ in POLICIES] for h in WEIGHTS}
+    digests = {}
+    for key in tables:
+        rows = mixed_rows(key)
+        H = [group_data(rows[:4], m) for m in codes]
+        L = [group_data(rows[4:], m) for m in codes]
+        for h in WEIGHTS:
+            curves = [shared_curves(a, b, h) for a in H for b in L]
+            for item, n in Counter(c for c, keep in zip(curves, mixed) if keep).items():
+                for j, curve in enumerate(item):
+                    for cap, (lo, hi) in enumerate(curve):
+                        if 20*lo > 4*h.denominator:
+                            counts[str(h)][j][cap] += n
+            # H then L mask (lexical), policy, cap, low/high in ticks + 40.
+            pack = {c: bytes(x+40 for curve in c for z in curve for x in z)
+                    for c in set(curves)}
+            digests[f"{key}|{h}"] = sha256(b"".join(map(pack.get, curves))).hexdigest()
+    return dict(cases=shared_cases(), counts=counts, digests=digests,
+                total=len(tables)*len(codes)**2*len(WEIGHTS)*len(BUDGETS),
+                mixed_per_cell=len(tables)*sum(mixed))
+
+
+def show_shared():
+    data = shared_run()
+    if sys.argv[2:] == ["--json"]:
+        print(json.dumps(data, default=str, sort_keys=True))
+        return
+    print("Settings before protection policies", data["total"])
+    print("Lower > 1/20 out of", data["mixed_per_cell"], "mixed cases per weight and cap")
+    print("h protected b=0 1 2 3 4")
+    for h, matrix in data["counts"].items():
+        for policy, counts in zip(POLICIES, matrix):
+            print(h, policy, *counts)
+    print("b=1. RD and consistency-only causal bounds")
+    for name, conditions in data["cases"].items():
+        for policy, curve in conditions.items():
+            print(name, policy, *(curve[1] or ("incompatible",)))
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--shared"]:
+        show_shared()
+        sys.exit(0)
     if sys.argv[1:2] == ["--mixed"]:
         show_mixed()
         sys.exit(0)
