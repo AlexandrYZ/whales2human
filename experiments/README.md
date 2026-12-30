@@ -59529,9 +59529,9 @@ python3 -I experiments/onset-planted-state/recount.py --probe 200               
 [T-5080](../tools/onset-lean.md) reads the difference of after and before against what the listeners' own level before the onset predicts, in the worlds of the section above, and tries two more bands of equally busy moments. [Plan](onset-lean/plan.md), written before any of the four comparisons was run. Inputs: the nine tables of T-2038 in `slow-listeners/`, checked by SHA-256, and the kept output of T-5027, which the program must give again before it prints a verdict. Standard library only. Expect [the output](onset-lean/output.txt).
 
 ~~~sh
-python3 -I experiments/onset-lean/test_lean.py                                                   # 13 tests on made-up records
+python3 -I experiments/onset-lean/test_lean.py                                                   # 15 tests on made-up records
 python3 -I experiments/onset-lean/lean.py --jobs 10 | diff experiments/onset-lean/output.txt -    # 32 cells, 48 minutes on ten cores
-python3 -I experiments/onset-lean/lean.py --quick                                                 # a tenth of the studies, no check on the kept output, nothing read at the end
+python3 -I experiments/onset-lean/lean.py --quick                                                 # a tenth of the studies, no check on the kept output, the level not judged, nothing read at the end
 ~~~
 
 Five counts were made after the first run. Two show why the band of moments away from every beginning fails: how far the score lies from the middle of each band and how wide the band is, and the change at the onsets beside the change at the moments drawn for them. The third gives how much of a silence the fitted line takes with it. The fourth sets the two programs side by side from their kept outputs. The fifth splits the reading of the tables as they are by the length of the recording. Expect [their output](onset-lean/extra.txt).

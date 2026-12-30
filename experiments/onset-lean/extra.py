@@ -49,7 +49,7 @@ def bands_one(seed):
         t, at = u.table, u.marks.at
         for i in at:
             same = t.equally_busy()[t.busy(i)]
-            far = [j for j in same if all(abs(j - k) >= lean.AWAY for k in at)]
+            far = lean.far(t, at, i)
             for key, cand in (("G", same), ("G2", far), ("G3", lean.both(t)[t.busy(i), t.busy(i, 3)])):
                 if cand:
                     lists[key].append([t.change[j] for j in cand])
@@ -86,7 +86,7 @@ def away_one(seed):
     for u in study.units:
         t, at = u.table, u.marks.at
         for i in at:
-            far = [j for j in t.equally_busy()[t.busy(i)] if all(abs(j - k) >= lean.AWAY for k in at)]
+            far = lean.far(t, at, i)
             if not far:
                 continue
             side = "its moments all later" if all(j > i for j in far) else "all earlier" if all(j < i for j in far) else "on both sides"

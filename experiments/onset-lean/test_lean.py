@@ -242,5 +242,26 @@ class Matched(unittest.TestCase):
         self.assertLess(lean.forecast(study)["score H"], before)
 
 
+class Verdicts(unittest.TestCase):
+    def test_what_is_not_judged_is_not_said_to_come_out(self):
+        self.assertIs(lean.verdict([True, True]), True)
+        self.assertIs(lean.verdict([True, None]), None)
+        self.assertIs(lean.verdict([None, None]), None)
+        self.assertIs(lean.verdict([None, False, True]), False)
+        self.assertIs(lean.verdict(c for c in (None, False)), False)
+
+    def test_a_cell_that_is_not_the_kept_one_stops_the_program_and_is_named(self):
+        res = [{k: p <= 0.05 if k.startswith("rule") else p for k in lean.planted.JUDGED} for p in (0.01, 0.05, 0.2)]
+        for label in (None, "silence at 5%"):
+            kept = {("M-", label, k): 2 for k in lean.planted.JUDGED}
+            self.assertIsNone(lean.stop_if_off(res, kept, "M-", label))
+            kept["M-", label, "G+"] = 3
+            self.assertEqual(lean.off_kept(res, kept, "M-", label), ["G+ here 2, kept 3"])
+            with self.assertRaises(SystemExit) as stop:
+                lean.stop_if_off(res, kept, "M-", label)
+            for part in (label or "nothing there", "world M-", "G+ here 2, kept 3"):
+                self.assertIn(part, stop.exception.code)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -182,7 +182,7 @@ On 30 December 2026, Moscow time.
 | 05:05 | The program, thirteen tests and eleven notes on rules settled while coding (`a3e3e99446`), pushed. That commit also held an unfinished copy of the second agent's program, added by mistake from the shared folder and not opened. The next commit took it out. |
 | 05:05 to 05:53 | The first run, 32 cells, on ten cores. |
 | 06:16 | The second agent is done: its program, three runs and a report. |
-| After | `extra.py bands` and `away`, the first page, then `extra.py share` and `agree` with the second count in hand, and this page. Later that day, after a review of the pull request: `extra.py length`, and two of the thirteen tests rewritten, because they never called the program ([note](../experiments/onset-lean/plan.md#notes-after-this-plan)). `lean.py` is as it was run. |
+| After | `extra.py bands` and `away`, the first page, then `extra.py share` and `agree` with the second count in hand, and this page. Later that day, after a review of the pull request: `extra.py length`, and two of the thirteen tests rewritten, because they never called the program ([note](../experiments/onset-lean/plan.md#notes-after-this-plan)). Then three changes to what `lean.py` says and not to what it counts, two more tests, and the full run again: `output.txt` to the byte. |
 
 ## The second count
 
@@ -230,7 +230,7 @@ print(ob.false_alarm(lambda s, rng: lean.forecast(s)["H"], state=("minute", 0.51
 ## Repeat it
 
 ```sh
-python3 -I experiments/onset-lean/test_lean.py                                                  # 13 tests on made-up records
+python3 -I experiments/onset-lean/test_lean.py                                                  # 15 tests on made-up records
 python3 -I experiments/onset-lean/lean.py --jobs 10 | diff experiments/onset-lean/output.txt -   # every cell, 48 minutes on ten cores
 python3 -I experiments/onset-lean/extra.py | diff experiments/onset-lean/extra.txt -             # the counts after the first run, 3 minutes
 python3 -I experiments/onset-lean/recount.py --jobs 8                                           # the second program, 30 minutes
