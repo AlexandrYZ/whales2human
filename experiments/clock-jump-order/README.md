@@ -1,0 +1,29 @@
+# T-5119 · Replay the clock reset test
+
+[Argument and results](../../discoveries/clock-jump-order.md) · [Initial plan](plan.md) · [Required phase replacement](revision.md) · [PR #5119](https://github.com/DenisSergeevitch/whales2human/pull/5119)
+
+From the repository root with Python 3.11 or later, standard library only, assertions enabled, no inputs, network or manual steps, run
+
+```sh
+python3 -I -B experiments/clock-jump-order/test_order.py
+python3 -I -B experiments/clock-jump-order/recount.py
+```
+
+[Fractional calculation](test_order.py) uses the triangle inequality and checks the axis attains the interval. [Integer recount](recount.py) uses 7680 ticks per sample and intersects integer windows. It reports each signed amplitude and the worst gaps in units of 1/256 sample. Its final example uses ticks. Codex implemented these separately. The recount was run before consulting the fractional implementation. Neither is an external review.
+
+Both first reproduce the initial plan's failure and test nine new phases. Expect the following totals from the four modes in each split. E counts wrong signs including a decision at a tie. P counts decisions in the protected band and can overlap E. The scripts show per-mode fractions and fixed-condition collisions.
+
+| Split | Rule | Cases | Decisions | Withheld | E | P |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Primary | T3 | 1056 | 838 | 218 | 218 | 154 |
+| Primary | T4 | 1056 | 432 | 624 | 0 | 0 |
+| Sensitivity | T3 | 1320 | 1072 | 248 | 315 | 210 |
+| Sensitivity | T4 | 1320 | 514 | 806 | 0 | 0 |
+
+For shared steps only, expect 8 and 15 collisions within fixed phase and amplitude strata. The first example has earlier and later gaps −5760 and +5760 ticks, with the same reading −9570 ticks.
+
+## Inputs and credit
+
+[S2634G](../../SOURCES.md#s2634g-gulf-of-mexico-shru-vertical-hydrophone-arrays) · Y.-T. Lin, WHOI, BOEM and NOAA NCEI (2023), spacing and nominal rate via [#5048](https://github.com/DenisSergeevitch/whales2human/pull/5048) at 06a53a1. **S5119R** · Ying-Tsong Lin (2021), [Three-dimensional propagation of seismic airgun signals in the Mississippi Canyon area of the Gulf of Mexico](https://doi.org/10.1121/10.0003451), JASA Express Letters 1, 026001, p. 3, 9765.625 Hz only. Article rights remain with the author, link only. Original synthetic arithmetic, no recordings or event rows.
+
+The [source ledger](../../SOURCES.md#use-log) credits the archive. Its [metadata](https://doi.org/10.25921/5zsb-7z22) are public with citation requested and no warranty. No source material is redistributed. The two rates enter the width formula in the plan as a design choice. No receiver's realized error is inferred from them. The 1500 m/s constant, geometry and rounding convention follow the synthetic model in [#5048](https://github.com/eugeneasib/whales2human/blob/06a53a1ce037fc633b1015f46be2b1172fcf1519/experiments/two-inner-arrivals/exact.md). See the first plan for related version IDs. The clock schedules and signs are constructed here.
