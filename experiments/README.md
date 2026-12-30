@@ -53960,6 +53960,23 @@ It compares each count and maximum for the selected tags, all tags,
 the first two gaps and whole runs, then checks each date omission.
 Expect `Matched 4000 counts and maxima and 14 date omissions`.
 
+## Reply delays and a shared clock
+
+[T-1268 methods](../theories/current/reply-clocks.md) · [Plan](reply-clocks/plan.md) ·
+[Follow-up](reply-clocks/guard-plan.md) · [Replay](reply-clocks/README.md).
+Use Python 3.10+ and the pinned external S19A file as F.
+
+```sh
+python3 -IB experiments/reply-clocks/score.py "$F"
+python3 -IB experiments/reply-clocks/check.py "$F"
+python3 -IB experiments/reply-clocks/guard.py
+python3 -IB experiments/reply-clocks/test.py
+```
+
+Expect 17 complete patterns on eight dates, a first 80% crossing at 79
+in the original synthetic case, a failed sensitivity check in the extension
+and five passing tests. Only the first two commands need S19A.
+
 ## How many short pauses are forced?
 
 [T-1268 follow-up](../theories/current/pause-floor.md) · [Plan](pause-floor-plan.md).
