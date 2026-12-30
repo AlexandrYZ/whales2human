@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| Data | [S-OOI](../../SOURCES.md#s-ooi-oregon-offshore-hydrophones), hydrophone HYDBBA105 at Oregon Offshore, 44.37° north, 124.95° west, 581 m deep |
+| Data | [S-OOI](../../SOURCES.md#s-ooi-oregon-offshore-hydrophones) (what we say of your work: [S5079H](../../SOURCES.md#s5079h-sperm-whales-off-oregon-in-other-work)), hydrophone HYDBBA105 at Oregon Offshore, 44.37° north, 124.95° west, 581 m deep |
 | For | Teams that record deep-diving whales on the Newport Hydrographic Line |
 | They say | "[there are few systematic studies of their occurrence across seasons in northern CCS waters](https://acousticalsociety.org/wp-content/uploads/2023/04/Sydney_program.pdf#page=173)", on beaked and sperm whales (2023) |
 | You can now | Set your hours of sperm whales beside a fourth place on the slope, without a search through 153 GB. You have already described the occurrence at three sites by the hour, and [found sperm whales all year](https://www.birds.cornell.edu/ccb/marine-mammal-biodiversity-off-the-oregon-coast/). This adds a place, not a new season |

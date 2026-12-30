@@ -2,6 +2,8 @@
 
 29 December 2026, @lemonleks. Written before the files that we have not read yet are read.
 
+*Added on 30 December 2026: where this plan speaks of a recording or a day with a sperm whale, or without one, it means a mark of the program, or none. A day with a mark is no day on which a whale is known to have been there. [What a mark is worth](controls.md).*
+
 **What for.** The open hydrophone at Oregon Offshore (44.37° north, on the slope, 581 m deep) has sound since 2015. Whoever wants to know on which days sperm whales are heard there has to fetch tens of thousands of files first. This table is meant to save that work, for example for a comparison with food, currents, ships or a tagged whale. **It is a table and no test.** It answers no question of its own. **One question is asked of a part of these recordings first,** by [a plan of its own](plan-season.md): are whales heard mostly from March to July? The table is made after that count.
 
 ## Which recordings

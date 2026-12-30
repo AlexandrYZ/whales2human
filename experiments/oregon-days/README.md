@@ -61,8 +61,8 @@
 In this folder, with numpy, pandas, scipy, numba and matplotlib, and obspy for the sound:
 
 ```sh
-work=$(mktemp -d)
-export PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR="$work/numba"    # so that nothing is written into the repository
+work="$(mktemp -d)"
+export TMPDIR="$work" PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR="$work/numba" MPLCONFIGDIR="$work/mpl"    # nothing is written into the repository
 python3 read.py one 2024-08-02T03:20:00Z "$work/one"              # one recording for your eyes and ears, as a PNG and a WAV file in $work/one
 python3 read.py again                                             # makes the days and months from recordings.csv and holds all four tables against each other. It stops if they do not fit
 python3 facts.py                                                  # prints the main numbers of this page and of controls.md, as in facts.txt
@@ -70,7 +70,18 @@ python3 season.py count                                           # prints the v
 python3 figure.py "$work/days.png"                                # the picture, from days.csv
 ```
 
-From the sound, 153 GB, in folders outside the repository: `python3 ../oregon-seasons/fetch.py grid.csv RAW`, `python3 read.py run RAW OUT`, `python3 read.py wind BUOY`, `python3 read.py table OUT BUOY`. [`grid-inputs.csv`](grid-inputs.csv) has the names, sizes and SHA-256 of all 3,928 files.
+From the sound, 153 GB, in the same shell. The four tables come to `$work/oregon-seasons`:
+
+```sh
+python3 ../oregon-seasons/fetch.py grid.csv "$work/raw"
+python3 read.py run "$work/raw" "$work/out"
+python3 read.py wind "$work/buoy"
+python3 read.py table "$work/out" "$work/buoy"
+```
+
+[`grid-inputs.csv`](grid-inputs.csv) has the names, sizes and SHA-256 of all 3,928 files.
+
+**Source records,** with terms, hashes and what each file was used for: [the sound](../../SOURCES.md#s-ooi-oregon-offshore-hydrophones), [the wind](../../SOURCES.md#s5004n-wind-off-oregon), [a person's marks for April 2018](../../SOURCES.md#s5004f-a-persons-marks-for-april-2018), the detections off Monterey ([table](../../SOURCES.md#s470o-monterey-catalogue), [sound](../../SOURCES.md#s470m-monterey-recordings)), [ships](../../SOURCES.md#s3158n-ships-near-the-recorders), [whales off Washington](../../SOURCES.md#s5004r-whales-off-washington) and [other work off Oregon](../../SOURCES.md#s5079h-sperm-whales-off-oregon-in-other-work).
 
 *Sound: [Ocean Observatories Initiative](../../SOURCES.md#s-ooi-oregon-offshore-hydrophones), HYDBBA105 at Oregon Offshore. Wind: [Stonewall Bank, 46050](https://www.ndbc.noaa.gov/station_page.php?station=46050), of NOAA's National Data Buoy Center, and [Waldport Offshore, 46098](https://www.ndbc.noaa.gov/station_page.php?station=46098), owned and maintained by the Ocean Observatories Initiative, both from the archive of the National Data Buoy Center. The SHA-256 of the 17 files stand in `read.py` and in [`weather.py`](../oregon-seasons/weather.py). The rule for the trains is by @yesetsissenov (T-1778). The person's marks: Ferguson, Clayton and Sakai 2023, [supplement 1](https://doi.org/10.3389/fmars.2023.1025464), CC BY 4.0. GPT-6.3 Astra said what a biologist would get wrong with the first three versions of this page.*
 

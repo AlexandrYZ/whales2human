@@ -36,7 +36,7 @@
 - **The years differ a lot.** From March to July the program marks 5 to 49% of the recordings of a year. The three years that gave us the idea have the three highest shares
 - **One year can mislead.** A survey that rests on one of these years could draw quite another season than one with the next. Take several years before you call a pattern typical of this place
 - **From September to February it is 4 to 7% in five years and 19% in one.** One hydrophone cannot tell whether fewer whales are there then, or they click less, or are heard less far, or how much of it is whales
-- **The opposite months of Oregon and Monterey did not come again.** In the first three years the months with more marks here had fewer detections off Monterey (r = −0.49 over 33 months, [`mirror.py`](../oregon-seasons/mirror.py)). In the other three it is r = +0.37 over 22 months, and −0.15 when the usual value of each month is taken away. **So we take back that this pattern hints at whales that move between the two places.** Whether they do, it cannot tell
+- **The opposite months of Oregon and Monterey did not come again.** In the first three years the months with more marks here had fewer detections off Monterey (r = −0.49 over 33 months, [`mirror.py`](../oregon-seasons/mirror.py), with the detections of [Oestreich and others](../../SOURCES.md#s470o-monterey-catalogue), our recount of 2016, and [MBARI's sound of 2023](../../SOURCES.md#s470m-monterey-recordings)). In the other three it is r = +0.37 over 22 months, and −0.15 when the usual value of each month is taken away. **So we take back that this pattern hints at whales that move between the two places.** Whether they do, it cannot tell
 
 ## Can we trust it?
 
@@ -60,9 +60,11 @@ Every month, and all that the plan promised beside it: [`season-told.txt`](seaso
 ## Repeat it
 
 ```sh
+work="$(mktemp -d)"
+export TMPDIR="$work" PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR="$work/numba" MPLCONFIGDIR="$work/mpl"
 python3 season.py count                      # the table and the rule, from season.csv, season-files.csv, season-judged.csv and season-pilot-plants.csv
 python3 season.py ranges                     # the days drawn again
-python3 season_figure.py OUT.png             # the picture. OUT.png outside the repository
+python3 season_figure.py "$work/season.png"  # the picture
 ```
 
 From the sound: 43 GB for the 1,096 recordings, and more for the test with the trains. [The commands](plan-season.md#the-commands) stand at the end of the plan.

@@ -2,6 +2,8 @@
 
 29 December 2026, @lemonleks. Written before we looked for whales in any recording of these days. GPT-6.3 Astra stopped two drafts of this plan. Its fourteen points are in.
 
+*Added on 30 December 2026, after the count: "with a whale" and "whales are heard" mean in this plan that the program marks a recording, off Monterey that a detector marks a day. A mark is no proof of a whale. [What it is worth](controls.md).*
+
 **Why.** We had predicted that whales are heard more in July to September than in January to March off Oregon. [We did not find it](../oregon-seasons/winter.md). But month by month both counts of [T-5004](../oregon-seasons/README.md) showed something that we had not asked for. In each of three years the detections rise from February to March, and in the mean they are much higher from March to July than from September to February:
 
 | Recordings with a whale by the rule | September to February | March to July |
@@ -40,7 +42,7 @@ A recording has a whale by the rule of T-1778 for hydrophone 105, as in T-5004, 
 If not, it is open, not proved wrong. Counted once: `python3 season.py count`.
 
 - **The ears.** Into 24 other recordings of each of the six seasons in which the rule hears no whale we lay the same eight trains at four levels as in [T-5004](../oregon-seasons/README.md#can-we-trust-it). They lie an hour or more from every recording that is counted, on the same days ([`season-pilot.csv`](season-pilot.csv) is the order in which they are tried), and must count by the same rule. We take the smallest of these ratios, trains found in September to February over trains found in March to July: that of all levels together, and that of each level at which March to July finds half or more. The shares of March to July are taken times it, at most 1. If fewer than half of the loudest trains are found in one season, there is no ratio and the rule stays open
-- **The reviewers.** Of the 48 recordings without a whale 24 have no train of clicks, and 24 are rejected by the rule although they knock or have many clicks, four of each kind from each season or, if one has fewer, more from the others. The number stands in each picture. First we only look how many of the 48 each reviewer calls sperm whale (`python3 season.py controls`). If one calls more than eight so, all pictures go to a new session of the same model once more, and we say so. If it happens again, part 3 is open
+- **The reviewers.** Of the 48 recordings without a whale 24 have no train of clicks, and 24 are rejected by the rule although they knock or have many clicks, four of each kind from each season or, if one has fewer, more from the others. The number stands in each picture. First we only look how many of the 48 each reviewer calls sperm whale ([`season.py controls`](#the-commands)). If one calls more than eight so, all pictures go to a new session of the same model once more, and we say so. If it happens again, part 3 is open
 - **Nothing missing.** The program stops before it prints anything if an answer is missing or does not fit the others. If a season or a part of a year has no day left, the rule stays open
 
 **How often would it hold?** We filled these days with the days of the three known years, whole months as they were, with one of our six tests of hearing drawn for each year ([`season-power.txt`](season-power.txt)):
@@ -90,12 +92,18 @@ The table of all days is made in each case. It is no second try.
 
 ## The commands
 
+*Written out in full on 30 December 2026.* In this folder. New tables come into the folder `oregon-seasons` of `TMPDIR`, `count` reads those of this folder. Give the names in capitals: `ARCHIVE`, [OOI's list of files](../../SOURCES.md#s-ooi-oregon-offshore-hydrophones), which is not here. `RAW2024`, a folder with the eight files of [`plants.csv`](../oregon-seasons/plants.csv). `A` and `B`, the answers of two reviewers, `number,answer` for every picture. `PRESENCE` and `YEAR2016`, [the two tables of Monterey](../../SOURCES.md#s470o-monterey-catalogue).
+
 ```sh
-python3 season.py files ARCHIVE.csv                      # season.csv and season-pilot.csv
-python3 season.py lay RAW2024 RAW OUT1                   # the test of hearing, and python3 season.py pilot OUT1
-python3 season.py run RAW OUT                            # each recording, prints no result, and python3 season.py table OUT
-python3 season.py draw RAW OUT BLIND                     # the pictures
-python3 season.py controls OUT A.csv B.csv               # only the 48, and python3 season.py answers OUT A.csv B.csv
-python3 season.py count                                  # once
-python3 season.py beside PRESENCE.csv YEAR2016.csv BUOY OUT OUT1/tried.txt
+work="$(mktemp -d)"
+export TMPDIR="$work" PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR="$work/numba" MPLCONFIGDIR="$work/mpl"
+python3 season.py files "$ARCHIVE"                                                                      # season.csv and season-pilot.csv
+python3 season.py lay "$RAW2024" "$work/raw" "$work/pilot" && python3 season.py pilot "$work/pilot"     # the test of hearing
+python3 ../oregon-seasons/fetch.py season.csv "$work/raw"                                               # 43 GB
+python3 season.py run "$work/raw" "$work/out" && python3 season.py table "$work/out"                    # each recording, prints no result
+python3 season.py draw "$work/raw" "$work/out" "$work/blind"                                            # the pictures
+python3 season.py controls "$work/out" "$A" "$B" && python3 season.py answers "$work/out" "$A" "$B"     # first only the 48 without a mark
+python3 season.py count                                                                                 # once
+python3 read.py wind "$work/buoy"
+python3 season.py beside "$PRESENCE" "$YEAR2016" "$work/buoy" "$work/out" "$work/pilot/tried.txt"
 ```
