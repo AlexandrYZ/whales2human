@@ -12,7 +12,9 @@ python3 read.py judged OUT A.csv B.csv  their answers, in days-judged.csv. With 
 python3 read.py alike RAW OUT BLIND     60 marked recordings and 60 others, all cut by the same rule, so that the picture does not hang on the answer of the program. The key goes to OUT/key-alike.csv
 python3 read.py told OUT A.csv B.csv    what the reviewers say of these, in alike.csv
 python3 read.py knocks RAW              can other loud sounds have such a spacing? The 40 loudest of 60 recordings in which the station knocks: knocks.csv
-python3 read.py between RAW OUT         does the sound between the clicks have the spacing, too? Of each train with one, the same measure 60 to 300 ms away from its clicks: between.csv
+python3 read.py between RAW OUT         does the sound between the clicks have the spacing, too? Of each train with one the strongest peak 60 ms before its clicks and 60 to 300 ms after them: between.csv
+
+Each command writes over what it wrote into its folder before.
 """
 
 import io
@@ -302,7 +304,9 @@ def again():
         "a spacing that its readings do not give": (k.spacing_ms.notna() == ((np.ptp(five, axis=1) < pulses.w.AGREE) & (five.peak_all_ms <= pulses.w.HIGH)))[abs(np.ptp(five, axis=1) - pulses.w.AGREE) > 0.002].all()
         and k.spacing_ms.dropna().eq(five.peak_all_ms[k.spacing_ms.notna()]).all(),
         "another answer on the spacing": set(k.begin_utc[(k.marked == 1) & (k.spacing_ms >= pulses.LARGE)]) == set(t.begin_utc[t.with_spacing == 1]),
-        "not one train of a marked recording shown to the models, the loudest": k[k.marked == 1].groupby("begin_utc").shown_to_models.sum().eq(1).all() and k.shown_to_models.sum() == (t.marked == 1).sum(),
+        "not one train of a marked recording shown to the models, the loudest": k[k.marked == 1].groupby("begin_utc").shown_to_models.sum().eq(1).all()
+        and k.shown_to_models.sum() == (t.marked == 1).sum()
+        and (k.level_db >= k.groupby("begin_utc").level_db.transform("max"))[k.shown_to_models == 1].all(),
     }
     assert all(fits.values()), "trains.csv: " + "; ".join(n for n, v in fits.items() if not v)
     print("trains.csv fits:", len(k), "trains of", k.begin_utc.nunique(), "recordings")
@@ -350,7 +354,7 @@ def knocks(raw):
 
 
 def between(raw, out):
-    """A hum with overtones or an echo in the noise would give the same number where no click is. Windows with another loud click are left out, fainter ones and echoes of the click itself are not"""
+    """A hum with overtones would give the same number where no click is. The strongest peak of the mean cepstrum of all windows of one place, odd and even ones not asked to agree. Windows with another loud click are left out, fainter ones and echoes of the click itself are not"""
     t, k, pins = pd.read_csv(HERE / "recordings.csv").set_index("begin_utc"), pd.read_csv(HERE / "trains.csv"), pinned(HERE / "grid.csv")
     rows, w = [], pulses.w
     for b, g in k[(k.marked == 1) & (k.spacing_ms >= pulses.LARGE)].groupby("begin_utc"):

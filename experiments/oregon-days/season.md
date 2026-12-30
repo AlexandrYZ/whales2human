@@ -2,7 +2,7 @@
 
 29 December 2026, @lemonleks. The request follows with [the table of all days](README.md). [The plan](plan-season.md) was public before the count. Counted once.
 
-**Added on 30 December: where this page says whales, read marks of a program, which are no proof of a sperm whale.** Against a person's marks for April 2018 the same rule [missed two of its three aims](../oregon-seasons/analyst.md): it also marks a third of the recordings that the person's table calls empty. So a part of these percentages, and we do not know which, is something else.
+**Added on 30 December: where this page says whales, read marks of a program, which are no proof of a sperm whale.** Against a person's marks for April 2018 the same rule [missed two of its three aims](../oregon-seasons/analyst.md): it also marks a third of the recordings that the person's table calls empty. How many of the marks below are sperm whales is not known. Where the rule and the person disagree, we cannot say who is right.
 
 **A screen that we chose after the count does not rescue it.** Does a train have a repeated spacing of 5 to 10 ms inside its clicks, as the pulses of a sperm whale have ([`pulses.py`](../oregon-seasons/pulses.py))? Of the 920 recordings of this count none of 479 from September to February have one, and 17 of 441 from March to July: 6 of 190, 9 of 184 and 2 of 67 ([`season-pulses.csv`](season-pulses.csv)). But that takes 16 loud clicks, and only 2 of the 479 had a train with so many, against 31 of the 441. So the none says little.
 

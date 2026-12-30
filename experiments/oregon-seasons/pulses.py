@@ -24,7 +24,7 @@ COLUMNS = ["clicks", "loud_clicks", "all_ms", "odd_ms", "even_ms", "first_ms", "
 
 
 def level(win, end=330):
-    """How much louder than the 3 ms before it the sound gets, dB. win: 26 ms, a click 4 ms after the begin"""
+    """How much louder a click is than the sound just before it, dB: the loudest millisecond up to sample `end` over the middle one from 3.5 to 1.2 ms before the click. win: 26 ms, a click 4 ms after the begin"""
     e = np.apply_along_axis(lambda v: np.convolve(v, np.ones(64) / 64, "same"), 1, signal.sosfiltfilt(w.SOS, win, axis=1) ** 2)
     return 10 * np.log10(e[:, 200:end].max(axis=1) / np.median(e[:, 32:180], axis=1))
 

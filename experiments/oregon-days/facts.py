@@ -1,4 +1,4 @@
-"""python3 facts.py: every number that the page takes from the finished tables, from the files here and in the folders beside. Opens no sound, writes nothing. No plan asked for the part on the seasons"""
+"""python3 facts.py: the main numbers and the controls of README.md and controls.md, from the finished tables here and in the folders beside. Those of the planned season are in season.md, those against a person in ../oregon-seasons/analyst.md. Opens no sound, writes nothing. No plan asked for the part on the seasons"""
 
 import pathlib
 
@@ -19,7 +19,7 @@ def main():
     t, k, d = (pd.read_csv(HERE / f"{n}.csv") for n in ("recordings", "trains", "days"))
     t["both"] = ((t.marked == 1) & (t[MODELS] == WORD).all(axis=1)).astype(int)
     c, word = t[t.counts == 1].copy(), t[t[MODELS].notna().all(axis=1)]
-    k = k[k.marked == 1].copy()
+    k_all, k = k, k[k.marked == 1].copy()
     k["spaced"] = k.spacing_ms >= LARGE
 
     print(f"---- how much\nread {len(t)}, count {len(c)}, enter a day {t.included_in_day.sum()}, days with an answer {(d.state == 'answer').sum()}")
@@ -34,9 +34,12 @@ def main():
     print(f"without the knocking recordings two or more are left on {(c[c.knocks == 0].groupby('date_utc').size() >= 2).sum()} days")
     n = k.groupby("begin_utc").agg(trains=("train", "size"), spaced=("spaced", "sum"), shown=("spacing_ms", lambda v: (v[k.shown_to_models[v.index] == 1] >= LARGE).any()))
     j = n.join(t.set_index("begin_utc")[["both"]])
+    print(f"trains {len(k_all)}, marked recordings with more than one {(n.trains > 1).sum()} of {len(n)}. Of the {((j.both == 1) & (j.spaced > 0)).sum()} with both models and a spacing the train in the picture has it in {((j.both == 1) & j.shown).sum()}")
     print(
-        f"trains {len(pd.read_csv(HERE / 'trains.csv'))}, marked recordings with more than one {(n.trains > 1).sum()} of {len(n)}. Of the {((j.both == 1) & (j.spaced > 0)).sum()} with both models and a spacing the train in the picture has it in {((j.both == 1) & j.shown).sum()}"
+        f"0 although a train passes, because of the flag for knocking: {((c.marked == 0) & (c.trains > 0)).sum()}. Recordings with a spacing in trains.csv that are not marked: {len(set(k_all.begin_utc[k_all.spacing_ms >= LARGE]) - set(t.begin_utc[t.with_spacing == 1]))}"
     )
+    dry = c[["wind_46050_m_s", "wind_46098_m_s"]].isna()
+    print(f"of those that count no wind of one buoy or both {dry.any(axis=1).sum()}, of both {dry.all(axis=1).sum()}, not shown to the models {c[MODELS[0]].isna().sum()}")
     begin = pd.to_datetime(t.begin_utc)
     late = (pd.to_datetime(t.file.str.extract(r"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d+)")[0], utc=True) - begin).dt.total_seconds()
     light = (c.sun_deg > 0).groupby(c.date_utc.str[5:7]).mean()
@@ -85,18 +88,20 @@ def main():
     s = pd.read_csv(HERE / "between.csv")
     assert list(zip(s.begin_utc, s.train, s.spacing_ms)) == list(k[k.spaced].sort_values(["begin_utc", "train"])[["begin_utc", "train", "spacing_ms"]].itertuples(index=False, name=None))
     away = s[[c for c in s if c.startswith("peak_")]].to_numpy()
-    again = lambda v: (np.abs(away - np.asarray(v)[:, None]) < AGREE).any(axis=1)  # noqa: E731
-    r = np.random.default_rng(1)
-    mixed = np.mean([again(r.permutation(s.spacing_ms)).mean() for _ in range(1000)])
-    rest = c[c.begin_utc.isin(s.begin_utc[~again(s.spacing_ms)])].half.value_counts().to_dict()
+    match = (np.abs(away[:, None] - s.spacing_ms.to_numpy()[None, :, None]) < AGREE).any(axis=2)  # does train i have the spacing of train j away from its clicks?
+    own, group = pd.Series(np.diag(match)), s.begin_utc.str[:7] + " " + s.begin_utc.map(t.set_index("begin_utc").deployment).astype(str)
+    within = np.mean([match[n, group == g].mean() for n, g in enumerate(group)])
     print(
-        f"the sound between the clicks: of {len(s)} trains with a spacing {again(s.spacing_ms).sum()} ({100 * again(s.spacing_ms).mean():.0f}%) have the same within {AGREE} ms in one of five places or more, with the spacings mixed among the trains {100 * mixed:.0f}%. Recordings with a train that has it in the clicks alone: {rest}"
+        f"the sound between the clicks: of {len(s)} trains with a spacing {own.sum()} ({100 * own.mean():.0f}%) have a peak within {AGREE} ms of it in one of five places or more, with the spacings of all trains mixed {100 * match.mean():.0f}%, of those of one instrument and month {100 * within:.0f}%. In none {(~own).sum()}, of these measured in all five {(~own & ~np.isnan(away).any(axis=1)).sum()}"
     )
+    for name, left in (("with a train that has it in none", set(s.begin_utc[~own])), ("without any train that has it in one", set(s.begin_utc) - set(s.begin_utc[own]))):
+        print(f"   recordings {name}: {c[c.begin_utc.isin(left)].half.value_counts().to_dict()}")
 
     p = pd.read_csv(HERE.parent / "oregon-pair" / "files.csv")
     p = p[p.knocking.notna()]  # both hydrophones were read
     mine = (p.train_105 == 1) & (p.knocking_105 == 0)
-    print(f"two hydrophones (T-1778): marked by one {mine.sum()}, of them by both together {(mine & (p.whale == 1)).sum()}, only by both together {(~mine & (p.whale == 1)).sum()}")
+    more = p[~mine & (p.whale == 1)]
+    print(f"two hydrophones (T-1778), {len(p)} slots: marked by one {mine.sum()}, of them by both together {(mine & (p.whale == 1)).sum()}, by both together alone {len(more)}, of these flagged as knocking by the one {(more.knocking_105 == 1).sum()}")
     q = pd.concat([pd.read_csv(HERE.parent / "oregon-lengths" / f"{n}.csv") for n in ("autumn", "spring", "third")])
     q["at"] = q.date + "T" + q.time + ":00Z"
     two = {b: v[v >= LARGE].to_numpy() for b, v in q.groupby("at").spacing_ms}
