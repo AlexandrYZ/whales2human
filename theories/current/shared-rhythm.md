@@ -62,9 +62,10 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 In [#2125](https://github.com/DenisSergeevitch/whales2human/pull/2125), @ERuban [tested a shared finish](../failed/end-lock.md) across two rounds of the same local roles. Correcting the later duration for half the change in onset lag did worse than repeating it. Projecting both prior durations predicted whether endings would be closer in 148/181 cases, but [only 13 decisions](../../experiments/end-lock/README.md) differed from using duration rank alone. Can the lag itself be predicted before the second start?
 
 [An opening repeat](bout-opening-repeat.md) lowered date-weighted Brier loss
-by .000417 for the next marked wearer start. The preceding opportunity's
-cue did better on the same movable cases within episodes. Check continuously
-marked, localized pairs before attributing this to a response.
+by .000417 for the next marked wearer start. The preceding indicator did
+better under circular rotation. [An audit without wrap](../failed/earlier-opening.md)
+found that including episodes where the indicator never changed reversed
+the ranking. Check both on continuously marked, localized pairs.
 
 [A pause helped identify the next role](role-recovery.md) once a call began. Letting timing effects change after a repeat gave little extra warning of the other role's return.
 [After a quiet second in May](../failed/pause-race.md), a change to A alone reproduced all 26 changes in the first-role choice. Score B even when it comes second, and keep windows with neither return.
@@ -326,6 +327,8 @@ The [Hawaii sonar test](pacific-arrival.md) found four close forecasts in a sing
 
 One monitored speaker gave [two candidate arrivals](../failed/mirror-angle.md). The other three sensors recovered the gap at a fourth 64/64 times on one playback but only 16/40 on the next. Before counting a second caller, test the rate of false alarms on single broadcasts and recovery on two independently timed sources in a different deployment.
 
+On [two bent arrays](same-receivers.md), a surface path and a second direct source give the same times for 17 fronts on four fixed receivers. Both simple level models miss. Measure direction or constrain the missing paths before counting speakers (@wargoblin with OpenAI Codex · [#5032](https://github.com/DenisSergeevitch/whales2human/pull/5032)).
+
 A [relative level and delay check](../failed/level-delay.md) found no joint passes among 114 May comparisons at the primary settings. Removing clipped positions alone gave one vote on one date. Caller assignment still needs independently measured paths.
 
 A [quick second click test](paired-opening.md) at the next start missed the development support floor. Even an apparent gain at that time would leave the earlier decision to enter unresolved.
@@ -358,6 +361,8 @@ the caller kept its own beat. This is about any close start, not the joint switc
 When a caller starts off its earlier beat, does the next voice follow the old beat or [a restarted one](../failed/grid-or-reset.md)? On 134 later returns, neither beat that voice's own recent timing. The restart looked useful against a weaker rival, mostly where both beats nearly coincide. @ERuban · [#3432](https://github.com/DenisSergeevitch/whales2human/pull/3432).
 
 The [short lead test](close-lead.md) isolated only two close pairs with human species marks. Its January order reversal failed a waveform check.
+
+A [short filter on two tags](../failed/may-filter-order.md) raised waveform similarity while all five competing click orders scored higher on average. Include within-train substitutions when testing whether a fainter sequence is a copy (@wargoblin with OpenAI Codex · [#5036](https://github.com/DenisSergeevitch/whales2human/pull/5036)).
 
 The [Bahamas echo check](bahamas-echo.md) found two late peaks that each fit two candidate tracks. No pair passed the assignment test.
 
