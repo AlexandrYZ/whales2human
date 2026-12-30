@@ -84,6 +84,28 @@ python3 experiments/savannah-later/score.py
 python3 -I experiments/savannah-later/recount.py
 ```
 
+## Faint trains before beginnings at Jacksonville
+
+[Page](../theories/current/beginnings-jacksonville.md) · [#4981](https://github.com/DenisSergeevitch/whales2human/pull/4981) · [Plan](jacksonville-beginnings/plan.md) · [Replay](jacksonville-beginnings/README.md)
+
+The unchanged search of T-3944 found 111 of 129 trains planted at 5.8 dB, and 13 of 129 with nothing planted, above the 10% check. The planned votes are not counted. The published tables give a faint train before 105 of 181 beginnings and a corrected share of 53.3%.
+
+```sh
+python3 experiments/jacksonville-beginnings/score.py
+python3 -I experiments/jacksonville-beginnings/recount.py
+```
+
+## Faint trains before beginnings at Cape Hatteras
+
+[Page](../theories/current/beginnings-hatteras.md) · [#4988](https://github.com/DenisSergeevitch/whales2human/pull/4988) · [Plan](hatteras-beginnings/plan.md) · [Replay](hatteras-beginnings/README.md)
+
+The unchanged search of T-3944 found 116 of 150 trains planted at 5.8 dB, short of the 80% check, and 22 of 150 with nothing planted. The planned votes are not counted. The published tables give a faint train before 159 of 214 beginnings and a corrected share of 70.6%.
+
+```sh
+python3 experiments/hatteras-beginnings/score.py
+python3 -I experiments/hatteras-beginnings/recount.py
+```
+
 ## Faint trains before beginnings at Savannah Deep
 
 [Page](../theories/current/beginnings-savannah.md) · [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · [Plan](savannah-beginnings/plan.md) · [Replay](savannah-beginnings/README.md)
@@ -722,6 +744,10 @@ MPLCONFIGDIR="$work/mpl" python3 months.py picture "$work" "$work/months.png"
 [Page](../theories/current/maps-when.md). In `maps-when`: `python3 when.py score` counts the planned test from [months.csv](maps-when/months.csv) and [maps.csv](maps-when/maps.csv) with numpy and pandas ([output](maps-when/when.txt)), `python3 when.py spring` prints the look afterwards ([output](maps-when/spring.txt)), `python3 older.py score` the same for older reports on these recorders, for sperm whales and Risso's dolphins ([output](maps-when/older.txt)), `python3 when.py made` tries the rule on made-up coasts. `python3 control.py score` counts the control with two dolphins ([plan](maps-when/control-plan.md), [output](maps-when/control.txt)), `python3 control.py seasons` the look after it ([output](maps-when/control-seasons.txt)). `months` and `maps` make the two tables from the open files that the [plan](maps-when/plan.md) names. With the word `mended` behind it a step leaves out the days for which the table has zeros and no data ([output](maps-when/when-mended.txt), [months](maps-when/months-mended.csv)).
 
 [T-4485 · Spring detection days and within-day detections](north-atlantic-spring-detection-day-vs-within-day/README.md) · [#4675](https://github.com/DenisSergeevitch/whales2human/pull/4675). [Score](north-atlantic-spring-detection-day-vs-within-day/score.py) and [independent check](north-atlantic-spring-detection-day-vs-within-day/check.py) use the corrected monthly Git blob to recover exact detection counts and compare the two components.
+
+## T-2986 / #4944 · Neighboring-station detection forecast
+
+[Plan](adeon-neighbour-day/plan.md) · [Report](adeon-neighbour-day/README.md) · [Independent check](adeon-neighbour-day/check.py). On 1,322 reused station-days, the UTC day-close replay scored 0.04257906 for local history and 0.04260917 with the fresh neighboring detection. The retrospective frozen replay scored 0.04257722 and 0.04260693. Both were inconclusive with 12 Charleston Bump positive days against the minimum of 20. Run `python -I experiments/adeon-neighbour-day/check.py --completed-only` for the UTC day-close replay.
 
 ## T-4016 · Two overlapping rhythms
 
@@ -1820,6 +1846,9 @@ python3 -ISB experiments/two-parallaxes/run.py
 [T-3942 · Coda form coverage](recheck-tempo-shape-architecture-transfer/README.md) · [Plan](recheck-tempo-shape-architecture-transfer/plan.md) · [Result](../theories/current/coda-form-coverage.md). Replay score.py and check.py with the three pinned CSVs in the order given in the experiment README. No uneven form met common support.
 
 [T-3996 · Recent companion motion and a 20-second forecast](recheck-s06-paired-invariant-motion/README.md) · [Plan](recheck-s06-paired-invariant-motion/plan.md). Run score.py and check.py with the two S06 directories and the wear table as shown in the result. Expect 1,846 directional forecasts and a 0.157% gain.
+
+[T-3996 · Pitch and paired tag motion](paired-jerk-mechanisms/README.md). Run the scorer and independent checker without input files. Both synthetic mechanisms pass on the planted panel with 512 directional forecasts and a 99.886% gain.
+
 [T-1254 · Relative range on ADEON](recheck-adeon-differential-range-persistence/README.md) · [Frozen plan](recheck-adeon-differential-range-persistence/plan.md). Replay score.py and check.py with the three pinned CSVs and a private cases file as described in the result. Seven groups fall below the required eight; projection correction reverses 3/229 resolved comparisons beyond rounding.
 [T-3999 · Coda dispersion across dates](../theories/current/idcall-caller-dispersion.md) · [Frozen plan](recheck-idcall-caller-dispersion/plan.md) · [Replay](recheck-idcall-caller-dispersion/README.md#replay-and-limits). The six-call rule covers 2/16 pairs; use the pinned inputs to replay the descriptive contrast and independent check.
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
@@ -33135,6 +33164,12 @@ Detail rows give mode, earlier and later years, area codes, clan pair,
 type (longest gap position in coarse mode), count, three losses and
 four lists of input lines by year then clan (header = 1). Omit
 `--details` for summaries. No manual exclusions.
+
+### Pacific edge coupling
+
+The [T-659 follow-up](pacific-edge-coupling/README.md) compares local and
+other-area forecasts of within-date coupling between opening and closing
+gap ratios in S02 v2. The independent recount finds one paired target date.
 
 ## Calibrated lag windows
 
