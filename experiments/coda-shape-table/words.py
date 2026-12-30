@@ -15,6 +15,11 @@ def reading(v, slack):
 def own(cid): return cid.startswith("S19A") and " | all | " not in cid                     # gaps of S19A: the calls of S01 again, no part in the family
 
 
+def could(p, i, dates):
+    """Would test i pass Holm's correction with the smallest p that so many dates allow, all other tests staying as they came out? p: the p of its family"""
+    q = np.array(p, float); q[i] = 2.0 ** (1 - dates); return bool(E.holm(q)[i] <= 0.05)
+
+
 def word(r, kind, adj):
     if r is None: return ""
     return "there" if adj <= 0.05 else "little" if -MARGIN[kind] < r["lo"] and r["hi"] < MARGIN[kind] else "open"
@@ -39,6 +44,7 @@ def differ(cells):
 
 
 MODEL = "common pace"
+NAMES = "as_it_is", "beyond", "in_type", "beyond_tied", "in_type_tied", "distance_only", "in_type_distance_only"
 
 
 def model(cid):
@@ -56,8 +62,11 @@ def table(data):
         kind = cid.split(" | ")[2]; D = np.array([[np.nan if x is None else x for x in v] for v in c["d"].values()], float); a = D[:, 2]; dealt = bool(np.nanmax(np.abs(a)) > 0) if (~np.isnan(a)).any() else True; s = SLACK if dealt and kind == "rho" else 0
         two = model(cid) == MODEL; return dealt, [reading(D[:, 0], 0), reading(D[:, 1] - a, s) if dealt else None, reading(D[:, 6] - D[:, 7], s), *(reading(D[:, i] - D[:, j], s) if two else None for i, j in ((1, 4), (6, 9), (1, 3), (6, 8)))], D
     for cid, c in cells.items(): R[cid] = readings(cid, c)
+    least = {}                                                                             # (cell, reading): could it pass at all?
     def family(js):
-        fam = [(c, j) for c in R for j in js if R[c][1][j] and not own(c)]; p = [R[c][1][j]["p"] for c, j in fam]; h = E.holm(p); return dict(zip(fam, h)), max([x for x, a in zip(p, h) if a <= 0.05], default=0), len(fam)
+        fam = [(c, j) for c in R for j in js if R[c][1][j] and not own(c)]; p = [R[c][1][j]["p"] for c, j in fam]; h = E.holm(p)
+        for i, (c, j) in enumerate(fam): least[c, j] = could(p, i, R[c][1][j]["n"])
+        return dict(zip(fam, h)), max([x for x, a in zip(p, h) if a <= 0.05], default=0), len(fam)
     first, cut, N = family((0, 1, 2)); third, cut3, N3 = family((3, 4)); other, cut2, N2 = family((5, 6)); adj = first | third | other; lim = (cut, cut, cut, cut3, cut3, cut2, cut2); lone = {}
     for t in {name(c) for c in R}: q = [(c, j) for c in R for j in range(3) if R[c][1][j] and name(c) == t]; lone |= dict(zip(q, E.holm([R[c][1][j]["p"] for c, j in q])))
     dif = differ(cells); dk = [(c, j) for c in dif for j in (0, 1) if not own(c) and not (j and not R[c][0])]; da = dict(zip(dk, E.holm([dif[c][j] for c, j in dk]))); rows = []
@@ -65,12 +74,12 @@ def table(data):
     for cid, (dealt, r, D) in R.items():
         t, filt, kd, a, b = [x.strip() for x in cid.split(" | ")]; kind = kd; W = [word(r[j], kind, (0 if r[j] and r[j]["p"] <= lim[j] else 1) if own(cid) else adj.get((cid, j), 1)) for j in range(7)]; m = lambda k: float(np.nanmean(D[:, k])) if (~np.isnan(D[:, k])).any() else float("nan")
         two = r[1] or r[0]; w2 = W[1] or W[0]; ok = ~np.isnan(D[:, 2]); q = {"table": t, "codas": filt, "kind": {"rho": "relation", "level": "level"}[kind], "measure_a": a, "measure_b": b, "dates": r[0]["n"], "first_model": model(cid)}
-        for j, k in enumerate(("as_it_is", "beyond", "in_type", "beyond_tied", "in_type_tied", "distance_only", "in_type_distance_only")):
+        for j, k in enumerate(NAMES):
             x = r[j]; q |= {k: f(x["mean"]) if x else "", k + "_low": f(x["lo"]) if x else "", k + "_high": f(x["hi"]) if x else "", k + "_p": f(x["p"], 2) if x else "", k + "_word": W[j]}
         q |= {"same_codas": f(float(D[ok, 1].mean())) if ok.any() else "", "made_up": f(m(2)) if dealt else "0", "made_up_tied": f(m(4)), "made_up_distance_only": f(m(3)), "in_type_dates": r[2]["n"] if r[2] else "", "in_type_as_it_is": f(m(6)), "same_sign_dates": f"{two['same']:.2f}"}
         sign = lambda i, j: r[i] and r[j] and r[i]["mean"] * r[j]["mean"] > 0; q["passes"] = "yes" if w2 == W[2] == "there" and sign(1 if r[1] else 0, 2) else "no" if r[2] else "no types" if t == "S03" else "one type" if filt in ("1+1+3", "5R1") else ""
         q["passes_with_ties"] = "" if not r[3] or q["passes"] not in ("yes", "no") else "yes" if q["passes"] == "yes" and W[3] == W[4] == "there" and sign(1, 3) and sign(1, 4) else "no"
-        q |= {"small": "yes" if any(w == "there" and -MARGIN[kind] < x["lo"] and x["hi"] < MARGIN[kind] for w, x in zip(W[:3], r) if x) else "", "cannot": "yes" if 2.0 ** (1 - r[0]["n"]) > 0.05 / N else "", "there_in_own_table": "/".join("yes" if lone.get((cid, j), 1) <= 0.05 else "no" if r[j] else "-" for j in range(3)), "family": "no" if own(cid) else "yes"}
+        q |= {"small": "yes" if any(w == "there" and -MARGIN[kind] < x["lo"] and x["hi"] < MARGIN[kind] for w, x in zip(W[:3], r) if x) else "", "cannot": " ".join(k for j, k in enumerate(NAMES) if r[j] and not (2.0 ** (1 - r[j]["n"]) <= lim[j] if own(cid) else least[cid, j])), "there_in_own_table": "/".join("yes" if lone.get((cid, j), 1) <= 0.05 else "no" if r[j] else "-" for j in range(3)), "family": "no" if own(cid) else "yes"}
         G = {k: v for k, v in cells[cid]["g"].items() if len(v) >= LEAST}; bw = lambda j: "; ".join(f"{k} {np.mean([x[1] - x[2] if j else x[0] for x in v.values()]):+.2f} ({len(v)})" for k, v in sorted(G.items(), key=lambda z: -len(z[1])))
         q |= {"groups_as_it_is": bw(0), "groups_beyond": bw(1) if dealt else "", "groups_differ_p": f(dif[cid][0], 2) if cid in dif else "", "groups_differ": ("yes" if da.get((cid, 0), 1) <= 0.05 else "not shown") if cid in dif else "",
               "groups_differ_beyond_p": f(dif[cid][1], 2) if cid in dif and dealt else "", "groups_differ_beyond": ("yes" if da.get((cid, 1), 1) <= 0.05 else "not shown") if cid in dif and dealt else ""}
@@ -79,8 +88,9 @@ def table(data):
             if z: y = readings(cid, z)[1]; q |= {k: "/".join(f(x["mean"]) if x else "-" for x in y[:3]), k + "_words": "/".join(word(x, kind, 0 if x["p"] <= cut else 1) if x else "-" for x in y[:3])}
         for j, k in ((None, "blocks_p"), (2, "blocks_in_type_p")):
             z = collections.defaultdict(list)
-            for d, x in cells[cid]["d"].items(): z[data["blocks"][t].get(d, d)].append((x[1] - x[2] if dealt else x[0]) if j is None else x[6] - x[7])
-            e = [np.nanmean(v) for v in z.values() if not np.isnan(np.array(v, float)).all()]; q[k] = f(E.beyond(e, SLACK if dealt and kind == "rho" else 0), 2) if len(e) > 1 else ""; q["blocks" if j is None else "blocks_in_type"] = len(e)
+            for b, x in ([(data["blocks"][t][d], x) for d, x in cells[cid]["d"].items() if data["blocks"][t][d]] + [(b, x) for b, v in cells[cid].get("b", {}).items() for x in v.values()]):
+                x = [np.nan if y is None else y for y in x]; z[b].append((x[1] - x[2] if dealt else x[0]) if j is None else x[6] - x[7])
+            e = [np.nanmean(v) for v in z.values() if not np.isnan(np.array(v, float)).all()]; q[k] = f'{E.beyond(e, SLACK if dealt and kind == "rho" else 0):.3g}' if len(e) > 1 else ""; q["blocks" if j is None else "blocks_in_type"] = len(e)
         rows.append(q)
     return rows, (N, cut, N3, cut3, N2, cut2)
 

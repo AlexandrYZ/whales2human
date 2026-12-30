@@ -53,7 +53,8 @@ def show(c, sign, pulls):
     level = c["kind"] == "level"; unit = "mean of ln" if level and c["measure_a"] != "longest gap" else "rank correlation"
     print(f"\n{c['table']}, {c['codas']}: {c['measure_a']}" + (f" with {c['measure_b']}" if c["measure_b"] else "") + f". {c['dates']} dates, {unit}" + (". You asked for the ratio the other way round: change the sign" if sign < 0 else ""))
     beyond = f"beyond {'a ' if c['first_model'] == 'common pace' else ''}{c['first_model']}"; none = "this is one type" if c["codas"] in ("1+1+3", "5R1") else "no types in this table" if c["table"] == "S03" else "not scored, fewer than 8 dates"
-    line = lambda title, k, more="": print(f"  {title:27s} " + (f"{float(c[k]):+.2f}  ({float(c[k + '_low']):+.2f} to {float(c[k + '_high']):+.2f})  {c[k + '_word']}" if c[k] else none) + more)
+    few = c["cannot"].split(); late = lambda k: ", too few dates to pass" if k in few else ""
+    line = lambda title, k, more="": print(f"  {title:27s} " + (f"{float(c[k]):+.2f}  ({float(c[k + '_low']):+.2f} to {float(c[k + '_high']):+.2f})  {c[k + '_word']}{late(k)}" if c[k] else none) + more)
     line("as it is", "as_it_is")
     if c["made_up"] != "0": line(beyond, "beyond", f". Made-up codas {float(c['made_up']):+.2f}, the same real ones {float(c['same_codas']):+.2f}" if c["beyond"] else "")
     line("the same inside one type", "in_type", f", {c['in_type_dates']} dates" if c["in_type"] else "")
@@ -62,7 +63,7 @@ def show(c, sign, pulls):
     if c["passes"] in ("yes", "no"): print("  passes both readings:", c["passes"] + (f" with a common pace, {c['passes_with_ties']} with neighbours tied as well" if c["passes_with_ties"] else ""))
     g = c["groups_beyond"] or c["groups_as_it_is"]; d = c["groups_differ_beyond"] or c["groups_differ"]
     if ";" in g: print(f"  clans, units or basins (dates): {g}. Difference: {'there' if d == 'yes' else d}")
-    if c["cannot"] == "yes": print("  so few dates that no p could pass our test")
+    if few: print("  too few dates to pass: it could not be \"there\" even if all dates pointed the same way, with all other tests as they came out")
     if c["family"] == "no": print("  the same calls as S01, no second confirmation")
     for p in pulls: print(f"  #{p['pr']} ({p['state']} at {p['read_at'][11:]}): {float(p['published']):+.2f}, \"{p['verdict']}\"" + (f". {p['why']}" if p["why"] else ""))
     if not pulls: print("  no pull request asked this")

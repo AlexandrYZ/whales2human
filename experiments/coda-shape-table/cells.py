@@ -1,5 +1,6 @@
 """Every cell of plan.md. python3 cells.py FOLDER_OF_TABLES scores.json     (about 10 minutes, NumPy)
-scores.json: for each cell and date [as it is, the same on the codas that the made-up tables use, first, second, third model] and the same five inside a type; for each group the first five.
+scores.json: for each cell and date [as it is, the same on the codas that the made-up tables use, first, second, third model] and the same five inside a type; for each group the first five;
+for a date with codas of two places the same of each place alone, without the second and third model, for the check by place and year.
 words.py turns it into cells.csv"""
 import collections, json, sys
 import numpy as np
@@ -171,10 +172,29 @@ def fits_for(sel, rng, typed):
     q = {m: [np.array(v).T for v in g.values() if len(v) >= LEAST] for m, g in by.items()}; return {m: (E.fit_ties(v, rng), E.fit_pace_and_ties(v)) for m, v in sorted(q.items()) if len(v) >= DATES and m > 1}
 
 
-def run(table, rows, rng, groups=True, types=True, fits=None, more=True):
-    """{cell: {"d": {date: [r, r2, a, b, c, and the same inside a type]}, "g": {group: {date: [r, r2, a, b, c]}}}}. fits: a dict that collects the models. more=False: only the first model"""
+def site(c, table):
+    """The place of a coda for the check by place and year: island or region (S02), basin (S782M). The other tables have one place"""
+    return c.more.get("loc", "") if table == "S02" else c.place if table == "S782M" else ""
+
+
+def apart(v, table, filt, todo, typed):
+    """{"place year": {cell: ten numbers}} for one of the dates with codas of several places, each place scored by itself if it has 6 codas or more. Only the first model, the
+    check needs no other. The draws have a seed of their own, so the order of the rows does not matter and all other numbers stay as they are"""
     global FIT
-    out = {}; empty = (np.nan,) * 5
+    out = {}; FIT = {}
+    for s in sorted({site(c, table) for c in v}):
+        w = sorted((c for c in v if site(c, table) == s), key=lambda c: c.line)
+        if len(w) < LEAST: continue
+        rng = np.random.default_rng([20261229, *map(ord, f"{table} {filt} {v[0].date} {s}")]); r = score(w, filt, todo, rng); t = inside(w, filt, todo, rng) if typed else {}
+        out[f"{s} {v[0].date[:4]}"] = {k: [*x, *t.get(k, (np.nan,) * 5)] for k, x in r.items() if not np.isnan(x[0])}
+    return out
+
+
+def run(table, rows, rng, groups=True, types=True, fits=None, more=True):
+    """{cell: {"d": {date: [r, r2, a, b, c, and the same inside a type]}, "g": {group: {date: [r, r2, a, b, c]}}, "b": {place and year: {date: as d}}}}, b only for dates with several places. fits: a dict that collects the models. more=False: only the first model"""
+    global FIT
+    out = {}; empty = (np.nan,) * 5; several = collections.defaultdict(set)
+    for c in rows: several[c.date].add(site(c, table))
     for filt, sel, todo in filters(table, rows):
         by = collections.defaultdict(list); within = types and table != "S03" and filt not in ("1+1+3", "5R1") and filt != "all"
         for c in sel: by[c.date].append(c)
@@ -185,6 +205,9 @@ def run(table, rows, rng, groups=True, types=True, fits=None, more=True):
             FIT = ties; r = score(v, filt, todo, rng); FIT = tight; t = inside(v, filt, todo, rng) if types and table != "S03" and filt not in ("1+1+3", "5R1") else {}
             for k, x in r.items():
                 if not np.isnan(x[0]): out.setdefault((table, filt, *k), {"d": {}, "g": {}})["d"][d] = [*x, *t.get(k, empty)]
+            if groups and len(several[d]) > 1:
+                for b, x in apart(v, table, filt, todo, types and filt not in ("1+1+3", "5R1")).items():
+                    for k, y in x.items(): out.setdefault((table, filt, *k), {"d": {}, "g": {}}).setdefault("b", {}).setdefault(b, {})[d] = y
             if groups and v[0].place:
                 q = collections.defaultdict(list); FIT = ties
                 for c in v: q[c.place].append(c)
@@ -199,7 +222,9 @@ if __name__ == "__main__":
     import time, warnings; warnings.simplefilter("ignore"); out = {}; block = {}; seen = {}
     want = sys.argv[3].split(",") if len(sys.argv) > 3 else list(T.FILES)                              # so that two processes can share the tables
     for table in want:
-        rows = T.load(table, sys.argv[1]); late = {c.date for c in rows if c.more.get("coarse")}; block[table] = {c.date: f"{c.more.get('loc', c.place if table == 'S782M' else '')} {c.date[:4]}" for c in rows}
+        rows = T.load(table, sys.argv[1]); late = {c.date for c in rows if c.more.get("coarse")}; place = collections.defaultdict(set)
+        for c in rows: place[c.date].add(site(c, table))
+        block[table] = {d: f"{min(s)} {d[:4]}" if len(s) == 1 else None for d, s in place.items()}      # None: several places, scored apart
         sets = [(table, [c for c in rows if c.date not in late])] + ([(table + " with the coarse days", rows), (table + " without the coarse rows", [c for c in rows if not c.more["coarse"]])] if table == "S02" else [])
         for name, sel in sets:
             t0 = time.time(); r = run(table, sel, np.random.default_rng([20261229, sum(map(ord, name))]), groups=name == table, fits=seen if name == table else None, more=name == table); print(name, len(sel), "codas", len({c.date for c in sel}), "dates", len(r), "cells", round(time.time() - t0), "s", flush=True)

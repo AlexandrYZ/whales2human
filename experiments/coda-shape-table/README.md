@@ -1,6 +1,6 @@
 # T-5052 · Which measures of a coda go together?
 
-**Many gaps go together. None of the 215 comparisons of shape with duration passes our rule.**
+**Many gaps go together. None of the 215 comparisons of shape with duration passes our rule. 53 of them had too few days to pass it, even if every day had pointed the same way.**
 
 *A **gap** is the time between two clicks of a **coda**, a short call. Its shape is how the gaps compare: a ratio of two, the share of one, how uneven they are.* We read every pair of measures in up to three ways:
 
@@ -8,7 +8,7 @@
 2. **Beyond a model.** From that we subtract the average correlation in simulated calls.
 3. **Inside a type.** The same as 2, but only calls of one published type and one day are compared. We average over the types of a day, then over days.
 
-**Gaps.** 92 of 195 pairs passed 1 and 3, all in the same direction. For 87 of them p stays below .01 when all days of one place and year count as one. In 5-click Pacific calls neighbours have +.61, gaps two apart +.51, three apart +.41.
+**Gaps.** 92 of 195 pairs passed 1 and 3, all in the same direction. 89 of the 92 also keep p < .01 in both readings when all days of one place and year count as one. Of the 103 other pairs 71 had too few days to pass. In 5-click Pacific calls neighbours have +.61, gaps two apart +.51, three apart +.41.
 
 **Shape.** We compared duration with 295 measures of shape on whole days, and 215 of them also inside a type. These passed:
 
@@ -18,11 +18,11 @@
 | **B.** ties that fall with distance, no pace of its own | 0 | 1 | 0 |
 | **C.** one pace, and neighbours tied more closely | 11 | 5 | 2 |
 
-**Our rule:** a pair must pass on whole days and inside a type, against A and against C, all four in one direction. **None does.** (In the files A, B and C are the first, second and third model.)
+**Our rule:** a pair must pass on whole days and inside a type, against A and against C, all four in one direction. **None does.** In 53 of the 215 there are so few days with enough calls of one type that the pair could not have passed even if all of them had pointed the same way, with the other results as they are. For these pairs "does not pass" says little about whether there is a link. (In the files A, B and C are the first, second and third model.)
 
 - Why two models: in 8 simulated tables with one pace and tied neighbours and nothing else, 3 to 8 pairs passed reading 2 against A, none against C ([output](rule.txt)).
 - We added C, and wrote this rule, after we had seen the results of A and B. B keeps the spread of each gap, and so it often missed changes that we had planted. With one pace and more variation in the first gap it erred by .13 and showed a false link in 42% of 60 draws ([output](made-up.txt)). It stands here for comparison.
-- Two pairs pass against C alone, both in 8-click Pacific calls: in long ones the first gap takes a larger share, and last / first gap is smaller. But C fits badly there ([fits](ties.csv)), the Plus-One clan goes the other way, and neither keeps p < .01 by place and year.
+- Two pairs pass against C alone, both in 8-click Pacific calls: in long ones the first gap takes a larger share, and last / first gap is smaller. But C fits badly there ([fits](ties.csv)), the Plus-One clan goes the other way, and neither keeps p < .01 by place and year (counted against A).
 
 **A lead, noticed after looking at the results.** At every number of clicks, duration and the share of the first gap go together more than C expects: in all 17 sets of one table and one number of clicks, by .17 on average. As it is, the link is positive in 15 of them, not in Pacific calls of 4 and 5 clicks ([all measures](signs.txt)). This is weaker than it looks. The sets share days and whales. If slower whales also have longer first gaps, the same picture comes out, though no whale changes its rhythm. In simulated calls two whales with their own pace and rhythm gave +.10, and types cut from the gaps +.12 inside a type. It needs a rule fixed in advance, named whales and new recordings.
 
@@ -30,7 +30,7 @@
 
 **This table rests on 173 studies of @kviz781,** each in [the census](census.csv) beside our cell. With the selection rules of each study our code gives all 203 main numbers within .005.
 
-@egbred with Claude Code (Claude Opus 5.6) · #5052 · 29 December 2026 · exploratory, on used recordings · [plan](plan.md) fixed after a first run of 82 cells and before the main run, later changes are dated · [1,009 cells](cells.csv) · a second agent of ours built it again from the plan with its own programs
+@egbred with Claude Code (Claude Opus 5.6) · #5052 · 29 December 2026, corrected 30 December · exploratory, on used recordings · [plan](plan.md) fixed after a first run of 82 cells and before the main run, later changes are dated · [1,009 cells](cells.csv) · a second agent of ours built it again from the plan with its own programs
 
 ## Look a pair up
 
@@ -42,6 +42,7 @@ python3 tools/coda-shape/lookup.py 4895          # the pair of a pull request
 - **There:** passes Holm's correction for 2,102 tests at 5% (B and C each have a family of their own). Where simulated calls are taken off a correlation, more than .05 must remain.
 - **Little:** does not, and the whole 95% range lies inside ±.1 (for the mean of a ratio: 5%).
 - **Open:** the rest. It does not mean that there is nothing.
+- **Too few dates to pass** stands beside a reading that could not be *there* even if all its dates pointed the same way, with all other tests as they came out. That is so up to 15 dates for *as it is*, *beyond A* and *inside a type, beyond A*.
 
 | Example | Table | As it is | Beyond A | Inside a type, beyond A | By group, as it is |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -63,7 +64,7 @@ A whale clicks every 0.2 s. With four gaps the call lasts 0.8 s and the last gap
 
 ## What "not supported" can mean
 
-The rule of the studies asks for p < .01 in the main test and in four checks, one sign. Of 114 open studies that did not meet it at 19:03 UTC, 30 are *there* in our table as it is, 8 *little*, 75 *open*, and one has too few days. Of the 30, 12 had a check with too few days or units to pass, 16 a check that missed .01, and in 2 the sign turned.
+The rule of the studies asks for p < .01 in the main test and in four checks, one sign. Of 114 open studies that did not meet it at 19:03 UTC, 30 are *there* in our table as it is, 8 *little*, 75 *open* (17 of these had too few dates to pass), and one has no cell. Of the 30, 12 had a check with too few days or units to pass, 16 a check that missed .01, and in 2 the sign turned.
 
 We raised the link of gap 3 / gap 2 with duration by .3 in simulated tables. The rule found it in about half of the 5-click Pacific tables, in all 4-click Mediterranean ones and in none of four other sets. Our reading 2 against A found it in 100%, 20% and 0.5 to 96% ([output](rule.txt)). The two ask different things. In Dominica's 5-click calls the link went from −.22 to +.08: the rule looks for a distance from 0, ours for a distance from the model.
 

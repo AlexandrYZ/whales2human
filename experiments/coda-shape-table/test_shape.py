@@ -64,6 +64,25 @@ class Rows(unittest.TestCase):
         rows = [row(f"{n} clicks", "+0.2" if n < 12 else "-0.1") for n in range(3, 13)] + [row("4+ clicks", "+0.5"), row("5 clicks", "+0.5", "level")]
         got = signs.sets(rows); self.assertEqual(len(got["share of first gap"]), 10); up, n, mean, low, high = signs.count(got["share of first gap"], "beyond_tied"); self.assertEqual((up, n, low, high), (9, 10, -0.1, 0.2)); self.assertAlmostEqual(mean, 0.17)
 
+    def test_a_date_with_two_places(self):
+        """Each place is ranked by itself, whatever the order of the rows. All other numbers do not move. Under 6 codas a place has no score"""
+        self.addCleanup(setattr, C, "B", C.B); rng = np.random.default_rng(4); C.B = 20; rows = []
+        for d in range(1, 11):
+            for p, n in (("BAL", 9), ("HEL", 7 if d == 3 else 4 if d == 4 else 0)):
+                for i in range(n):
+                    for m in (3, 4) if p == "BAL" else (3,): rows.append(T.Coda(len(rows) + 2, f"2006-07-{d:02d}", p, "4R", tuple(np.exp(rng.normal(size=m) * .2 + (-1 if p == "BAL" else -2))), {}))
+        run = lambda q: C.run("S782M", q, np.random.default_rng(1)); A, Z = run(rows), run(rows[::-1]); k = "S782M", "4 clicks", "rho", "gap 1", "gap 2"
+        self.assertEqual({b: sorted(v) for b, v in A[k]["b"].items()}, {"BAL 2006": ["2006-07-03", "2006-07-04"], "HEL 2006": ["2006-07-03"]}); self.assertEqual({x: v["b"] for x, v in A.items() if x[2] == "rho" and x[3] == "gap 1"}.keys(), {x: v["b"] for x, v in Z.items() if x[2] == "rho" and x[3] == "gap 1"}.keys())
+        for x in A: np.testing.assert_array_equal(*(np.array([y[s][d] for s in sorted(y) for d in sorted(y[s])], float) for y in (A[x]["b"], Z[x]["b"])))        # every filter, as it is and with made-up codas
+        five = A["S782M", "5 clicks", "rho", "gap 1", "gap 2"]; self.assertEqual({b: sorted(v) for b, v in five["b"].items()}, {"BAL 2006": ["2006-07-03", "2006-07-04"]}); self.assertEqual(five["b"]["BAL 2006"]["2006-07-03"][:2], five["d"]["2006-07-03"][:2])  # one place has all codas of 5 clicks
+        g = np.array([c.gaps for c in rows if c.date == "2006-07-03" and c.place == "HEL"]).T; self.assertAlmostEqual(A[k]["b"]["HEL 2006"]["2006-07-03"][0], float(E.rho(g[0], g[1])))
+        both = np.array([c.gaps for c in rows if c.date == "2006-07-03" and len(c.gaps) == 3]).T; self.assertAlmostEqual(A[k]["d"]["2006-07-03"][0], float(E.rho(both[0], both[1])))
+
+    def test_which_dates_can_pass(self):
+        """Ten tests at 5%. The smallest p of 8 dates is .0078: it fails as the first of ten (.0050), passes if four others pass before it, and fails if these four fail"""
+        import words as W
+        self.assertFalse(W.could([.5] * 10, 0, 8)); self.assertTrue(W.could([1e-6] * 4 + [.5] * 6, 4, 8)); self.assertFalse(W.could([.006] * 4 + [.5] * 6, 4, 8)); self.assertTrue(W.could([.5] * 10, 0, 9))
+
     def test_one_table_from_start_to_end(self):
         """A made-up table: pace only. Every gap goes with duration beyond the plain deal, no ratio does beyond the pace deal"""
         rng = np.random.default_rng(5); U = np.log([.1, .12, .2, .3]); C.B = 60; rows = [T.Coda(0, f"2001-01-{d:02d}", "A" if d % 2 else "B", "5R", tuple(np.exp(U + .3 * rng.normal() + .08 * rng.normal(size=4))), {}) for d in range(1, 25) for _ in range(20)]

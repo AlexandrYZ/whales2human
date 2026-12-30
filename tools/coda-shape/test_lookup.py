@@ -28,6 +28,12 @@ class Answers(unittest.TestCase):
     def test_a_pull_request(self):
         code, t = say("4844"); self.assertEqual(code, 0); self.assertIn("S02, 7 clicks: duration with last gap / first gap", t); self.assertRegex(t, r"#4844 \((open|merged) at .* UTC\): -0.16"); self.assertIn("beyond a common pace", t); self.assertIn("beyond pace and neighbours", t); self.assertIn("other sign", t)
 
+    def test_sixteen_dates_can_pass(self):
+        """Gap 1 with gap 2 and with duration, 4 clicks, S03: every date has one sign, p = 2 ** -15, and it passes. The first version said that no p could"""
+        for pair in (("gap 1", "gap 2"), ("gap 1", "duration")):
+            t = say("S03", *pair, "4")[1]; self.assertIn("16 dates", t); self.assertRegex(t, r"as it is .*  there\n"); self.assertNotRegex(t, r"as it is .*too few dates")
+        t = say("S03", "gap 1", "gap 2", "5")[1]; self.assertIn("13 dates", t); self.assertRegex(t, r"as it is .*  open, too few dates to pass\n")
+
     def test_turned_ratio(self): self.assertIn("other way round", say("S01", "ICI2/ICI3", "duration", "5")[1])
 
     def test_what_is_not_there(self):
@@ -46,6 +52,18 @@ class Files(unittest.TestCase):
                 if not c[k]: self.assertEqual(c[k + "_word"], ""); continue
                 lo, hi = float(c[k + "_low"]), float(c[k + "_high"]); self.assertLessEqual(lo, float(c[k]) + 1e-9); self.assertLessEqual(float(c[k]), hi + 1e-9)
                 if c[k + "_word"] != "there" and min(abs(abs(lo) - m), abs(abs(hi) - m)) > 0.0006: self.assertEqual(c[k + "_word"], "little" if -m < lo and hi < m else "open")
+
+    def test_too_few_dates(self):
+        """Nothing that is there has too few dates. As it is and inside a type, up to 15 dates are too few and 16 are enough"""
+        names = ("as_it_is", "beyond", "in_type", "beyond_tied", "in_type_tied", "distance_only", "in_type_distance_only"); can, not_ = {}, {}
+        for c in L.rows("cells.csv"):
+            few = c["cannot"].split(); self.assertLessEqual(set(few), set(names))
+            for j, k in enumerate(names):
+                if not c[k]: self.assertNotIn(k, few); continue
+                if c[k + "_word"] == "there": self.assertNotIn(k, few, c)
+                if c["family"] == "yes" and j == 0: (not_ if k in few else can).setdefault(0, set()).add(int(c["dates"]))
+                if c["family"] == "yes" and j == 2: (not_ if k in few else can).setdefault(0, set()).add(int(c["in_type_dates"]))
+        self.assertLess(max(not_[0]), min(can[0])); self.assertEqual(min(can[0]), 16)
 
     def test_passing_follows_from_the_words(self):
         for c in L.rows("cells.csv"):
