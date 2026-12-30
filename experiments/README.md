@@ -69628,6 +69628,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4742 · Second spectral peak (mean_pk2) vs. click count in Galapagos codas (S03) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s03-pk2-vs-nclicks.md) · [Frozen plan](s03-pk2-vs-nclicks/plan.md) · [Score](s03-pk2-vs-nclicks/score.py) · [Independent check](s03-pk2-vs-nclicks/check.py) · [PR #4742](https://github.com/DenisSergeevitch/whales2human/pull/4742)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s03-pk2-vs-nclicks/score.py --self-test
+python3 experiments/s03-pk2-vs-nclicks/score.py --data-dir "$DATA_DIR" --json-out "$D/s03-pk2-vs-nclicks.json"
+python3 experiments/s03-pk2-vs-nclicks/check.py --data-dir "$DATA_DIR" --json-in "$D/s03-pk2-vs-nclicks.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0918` (`p=0.1711`, `23` units, `550` items), `CHECK_PASS max_diff=2.776e-17`.
+
 ### T-4741 · Focal-annotated vs. non-focal-annotated mean ICI on shared single-view S19A dates (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s19a-focal-vs-nonfocal-mean-ici.md) · [Frozen plan](s19a-focal-vs-nonfocal-mean-ici/plan.md) · [Score](s19a-focal-vs-nonfocal-mean-ici/score.py) · [Independent check](s19a-focal-vs-nonfocal-mean-ici/check.py) · [PR #4741](https://github.com/DenisSergeevitch/whales2human/pull/4741)
