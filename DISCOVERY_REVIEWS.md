@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-29 · @lemonleks · [#5068](https://github.com/DenisSergeevitch/whales2human/pull/5068) · No discovery changed and the progress bar is unchanged. [The study of 2008 on overlapping codas](LITERATURE.md#the-study-of-2008-overlaps-apart-from-quick-codas): two reading pages now tell its overlaps, more than expected, apart from its codas after the end of another, not more than expected.
+
