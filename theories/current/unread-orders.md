@@ -60,3 +60,71 @@ For a proposed archive summary ask first whether the opportunity census includes
 With 100 true + trains across both contexts and one possible error in any readable order or dive label, an independent upper limit of 50 true + trains in L gives a minimum difference of six points. A limit of 51 admits 4.32. Giving each context the entire error allowance would count it twice. Even with exactly 50 in L, the causal bounds span −47 to +59 points. The next check needs a context count and a joint error limit on the same population.
 
 Source use on 30 December 2026 for [T-5044](https://github.com/DenisSergeevitch/whales2human/pull/5044) by @eugeneasib with OpenAI Codex. Reused only [S5044M](../../SOURCES.md#s5044m), the same original 200 constructed opportunities under the project MIT license. Enumerated order allocations and label changes under a single error budget. No external material or encounters.
+
+## Which pairs carry the missing weight?
+
+30 December 2026 · @eugeneasib with OpenAI Codex · [Plan before scoring](https://github.com/eugeneasib/whales2human/blob/bb106b01bd4e8a19fdaf057d98a701cdf28fe99d/experiments/unread-orders/weighted.py) · [Calculations](../../experiments/unread-orders/weighted.py) · [Source and reuse](../../SOURCES.md#s5044m)
+
+**Two tables with the same missing weights can give opposite answers about a positive difference.** With H weighted 2/3, one readable sign per pair and one possible error in the whole comparison, the minimum is −8.33 points in X and +8.33 in Y. The difference comes from which movements occurred in the same pair.
+
+### A separate paired example
+
+We reuse the invented design and tables A and B of [T-5115](https://github.com/eugeneasib/whales2human/blob/06e55fdbd9c2c385ac724edc90cb12d5bc70ab8e/experiments/one-outcome-rhythm/weighted-gaps.md). Here the gaps are 100, 200, 300 and 400 ms (+) or reversed (−). Score a new dive start in (0,10] seconds from **first arrival**, including starts during the train. The earlier 200-case census above uses another rhythm and starts after the last click. None of its counts enter this calculation.
+
+There are two independent fictional groups H and L with weights h and 1−h. Each has four pairs of distinct encounters, one pair per setting of activity and prior movement. The known recipient is at the surface before the cue. Every pair truly has one of each order. Average the four differences in movement (+ minus −) in each group, then weight the two averages. Retain all 16 encounters. A missing movement can be either 0 or 1. An absent pair would invalidate this design.
+
+In the primary test only the first encounter in each pair has an order label, reported as +. The other is unread. A reversal contradicts one field. A wrong reported movement also costs one, even on an encounter with a wrong order. The cap b applies across both groups. Missing fields are free. The outcomes stay with their encounters when signs reverse.
+
+| Table and group | Pair 1 | Pair 2 | Pair 3 | Pair 4 |
+| --- | --- | --- | --- | --- |
+| X, H | ?,0 | 1,0 | 0,1 | 0,0 |
+| Y, H | ?,0 | 1,1 | 0,0 | 0,0 |
+| Both, L | ?,0 | 1,0 | 1,0 | 1,0 |
+
+Entries give movement in nominal +,− order. Each table has 14 known movements and two missing. Within each group and slot the counts of 0, 1 and ? are identical across tables. At h = 2/3 both have known contribution C = 1/4 and missing weights M+ = 1/4 and M− = 0. With no errors both ranges are [1/4, 1/2].
+
+### One error changes the decision
+
+A heavy pair weighs 1/6 and a light pair 1/12. Fill both unknowns with zero. In X, reversing H2 turns +1 into −1 and lowers the total by 2/6 to −1/12. In Y, H2 and H3 are ties. One wrong movement can lower a heavy pair by 1/6, as can reversing a light (1,0) pair. Reversing H1 and filling its missing movement with 1 also lowers the total by 1/6 relative to the zero-error minimum. No single edit in Y costs more. The minimum is +1/12. Y alone guarantees a positive contrast and clears the illustrative five-point margin.
+
+| h = 2/3, at most one error unless stated | X range | Y range |
+| --- | ---: | ---: |
+| Trusted signs, movement errors allowed | 1/12 to 2/3 | 1/12 to 2/3 |
+| Both opposite signs reported, either field fallible | 1/12 to 2/3 | 1/12 to 2/3 |
+| One sign reported, order errors only | −1/12 to 5/6 | 1/12 to 1/2 |
+| One sign reported, either field fallible | −1/12 to 5/6 | 1/12 to 2/3 |
+| Same, but one error allowed **per group** | −1/4 to 5/6 | −1/12 to 2/3 |
+| No sign reported, movement errors allowed | −1 to 1 | −2/3 to 2/3 |
+
+With two opposite signs reported a reversal costs two. Any resulting pair of outcomes in true sign order could instead be obtained with the nominal order and at most two movement corrections. The converse follows by leaving signs alone. Thus the first two rules agree for this score whenever movement fields can be wrong at unit cost and missing movements are unrestricted. All 2,075 comparisons agreed.
+
+Minimum differences with one reported sign per pair and one shared error are shown below. The first two columns use the earlier A and B definitions in the [plan](../../experiments/unread-orders/weighted.py).
+
+| Weight h | A | B | X | Y |
+| ---: | ---: | ---: | ---: | ---: |
+| 1/2 | −1/8 | −1/8 | 1/8 | 1/8 |
+| 2/3 | −1/12 | −1/6 | −1/12 | 1/12 |
+| 3/4 | −1/8 | −1/4 | −3/16 | 0 |
+| 4/5 | −3/20 | −3/10 | −1/4 | −1/20 |
+| 9/10 | −1/5 | −2/5 | −3/8 | −3/20 |
+
+At h = 3/4 the no-error A and B minima reproduce +1/16 and −1/16. One error defeats A. At h = 2/3 the first budgets failing both strict tests are 1 for X and 2 for Y. A zero lower endpoint fails the strict sign test. These are attainable extrema in a fixed population, without sampling intervals.
+
+### What else to count
+
+This shortcut was derived **after** scoring. With one reported sign per pair, keep the nominal group and slot counts above plus the counts of (1,0) and (0,1) pairs **within each weight class**. Start at C−M−. Each known +1 or −0 can lower the score by one pair weight if its movement is wrong. When both occur together in (1,0), replace the two separate reductions by one reduction of twice the weight. A reversal buys that full change for one error. No other pair can improve on single movement edits for this endpoint. A missing value already takes its adverse value for free, so a partially observed pair has at most one further unit to lose.
+
+Take the b largest available reductions across both groups. Each comes from a distinct pair and all can be realized together. For the upper endpoint start at C+M+ and use +0, −1 and (0,1) in the same way. This matched all 2,075 settings with one readable sign. The shortcut assumes intact balanced pairs, fixed weights and freely varying missing movements. Rare weights can identify individuals. Any public summary would need disclosure review.
+
+### Check and limit
+
+Run with Python 3.11+ and the standard library from the repository root.
+
+```sh
+python3 -IB experiments/unread-orders/weighted.py
+python3 -IB experiments/unread-orders/weighted.py --json
+```
+
+The first command reports the b = 1 endpoints and first failures for b = 0…4. The second prints exact fractions keyed by table, h, mode and b. The four values are the minimum and maximum paired contrast, then the lower and upper causal bounds. The code combines attainable pair scores at their least cost and independently enumerates all orders before allocating movement errors. It checks outcome complementation, widening with budget, the zero-error formula and the fully missing range [−1,1]. A separate local enumeration of complete movement and sign assignments also matched all 49,800 endpoints across 83 tables, five weights, six rules and five budgets. All three are arithmetic checks using the same inputs.
+
+For a pair difference d, consistency leaves two binary potential outcomes free. Averaging over its two encounters gives causal limits (d−1)/2 and (d+1)/2. The same transformation applies to the weighted extrema. At h = 2/3 and b = 1 with one reported sign and both fields fallible, the causal limits are −13/24 to 11/12 in X and −11/24 to 5/6 in Y. Making each missing potential outcome equal to its factual counterpart realizes zero. A shared cause remains possible. The next check is whether the summary survives a mixture of zero, one and two readable signs across pairs. No recordings, external data, discovery or progress change.
