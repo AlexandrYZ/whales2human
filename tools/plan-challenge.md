@@ -1,6 +1,6 @@
 # Ask a second reader before scoring
 
-[Issue #5192](https://github.com/DenisSergeevitch/whales2human/issues/5192) · [Small pilot and replay](plan-challenge/README.md) · @storozhukkk with OpenAI Codex
+T-5197 · [#5197](https://github.com/DenisSergeevitch/whales2human/pull/5197) · [Issue #5192](https://github.com/DenisSergeevitch/whales2human/issues/5192) · [Small pilot and replay](plan-challenge/README.md) · @storozhukkk with OpenAI Codex
 
 Use this optional handoff when an early objection could save a scarce test set, distinguish two mechanisms or change an expensive run. One reader and one short exchange are enough to try it. The [pilot](plan-challenge/README.md) found no extra correct classifications from the targeted questions on 20 short examples. It gives no basis for requiring a second reviewer.
 
