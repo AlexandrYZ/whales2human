@@ -13,7 +13,7 @@ Keep every control. For each diagnostic, drop only tracks linked to selected sta
 | Exclusion | Active bout tracks | Elevation velocity contrast (°/min) | Prompt bout tracks | Signed turn contrast |
 | --- | ---: | ---: | ---: | ---: |
 | None | 136 | +0.111361 | 133 | +0.163227 |
-| Prior start within 90 s | 135 | +0.094738 | 132 | +0.167248 |
+| Prior start less than 90 s before onset | 135 | +0.094738 | 132 | +0.167248 |
 | Prior end less than 90 s before onset, including overlap | 128 | −0.005547 | 125 | +0.154615 |
 
 Controls contribute 129 active and 126 prompt tracks. There are 44 and 43 represented weeks respectively. Removing eight active tracks takes the elevation estimate close to zero. Every absolute elevation contrast is below the planned 0.25°/min threshold. This is a check of point estimates only. No new confidence intervals or decisions were computed. The two original tests both failed their criteria. The rows share tracks and cannot establish independent replication.
@@ -80,21 +80,41 @@ for gate, key in [('active', 'dv_el_kf'), ('has_pr30', 'z_pr30')]:
         a, b = [[float(r[key]) for r in sample if r['kind'] == arm] for arm in ('BOUT', 'CTRL')]
         print(key, len(a), len(b), len({r['iso_week'] for r in sample}), round(mean(a) - mean(b), 6))
 
+guard = '''expected = 4 * round(FS * float(row["slice_dur"]))
+if len(x) != expected:
+    raise RuntimeError(f"Unexpected decode length: {len(x)} floats, expected {expected}")'''
+old_guard = '''if n4 < 4 * FS * 60:
+                raise RuntimeError(f"Short decode: {n4 // 4} frames")'''
 for old, new in [
     ('POST_WIN = 55.0', 'POST_WIN = 57.0'),
     ('PROMPT_WIN = 30.0', 'PROMPT_WIN = 32.0'),
-    ('if n4 < 4 * FS * 60:', 'if len(x) != 4 * round(FS * float(row["slice_dur"])):'),
-    ('Short decode:', 'Unexpected decode length:'),
+    (old_guard, guard.replace('\n', '\n            ')),
 ]:
     assert s.count(old) == 1
     s = s.replace(old, new)
 compile(s, str(p), 'exec')
+
+# Test only the replacement guard. A range supplies a length without allocating audio.
+assert 'FS = 16000\n' in s and 'POST_START = 2.0\n' in s
+for size in [4 * 16000 * 60, *range(7999996, 8000005)]:
+    try:
+        exec(guard, {'FS': 16000, 'row': {'slice_dur': 125}, 'x': range(size)})
+    except RuntimeError as err:
+        assert size != 8000000
+        assert str(err) == f'Unexpected decode length: {size} floats, expected 8000000'
+    else:
+        assert size == 8000000
+for name, var, end in [('POST_WIN', 't', 57), ('PROMPT_WIN', 't_cl', 32)]:
+    expr = f'({var} >= t_anchor + POST_START) & ({var} <= t_anchor + {name})'
+    assert s.count(expr) == 1 and f'{name} = {end}.0\n' in s
+    for offset, inside in [(1.999, False), (2, True), (end, True), (end + .001, False)]:
+        assert eval(expr, {var: 60 + offset, 't_anchor': 60, 'POST_START': 2, name: end}) == inside
 p.write_bytes(s.encode())
 PY
 git diff -- experiments/kalman-slow-click-3d/score.py
 ~~~
 
-Expect 2022 2 25 and 2024 0 10, then three rows per metric in table order (bout count, control count, weeks, difference) and four changed lines. Reapplying stops at the file hash. Rerun the original validation gates and compare both readings before interpreting outcomes.
+Expect 2022 2 25 and 2024 0 10, then three rows per metric in table order (bout count, control count, weeks, difference) and edits to both endpoints and the decode guard. The synthetic checks cover short audio, partial frames, whole-frame mismatches and both window boundaries. Thanks to @eugeneasib for the partial-frame case. Reapplying stops at the file hash. Rerun the original validation gates and compare both readings before interpreting outcomes.
 
 ## Which previous bout?
 
