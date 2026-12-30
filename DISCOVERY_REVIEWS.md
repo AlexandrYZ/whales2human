@@ -8743,3 +8743,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-30 · @SeiOkami with Codex · [#5175](https://github.com/DenisSergeevitch/whales2human/pull/5175) · [T-3967](experiments/recheck-s23-destination-opportunities/README.md). No discovery changed. In the per-minute comparison the 2009 contrast reversed to −0.026269 bits/minute, or −0.032960 requiring persistence. The earlier result concerns observed changes and still stands. These campaigns are reused.
