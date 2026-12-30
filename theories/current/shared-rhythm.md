@@ -29,6 +29,8 @@ In [two overlapping rhythms](clock-order.md), a shared change of speed fits all 
 
 [Time to the next marked start](../failed/next-marked-start.md) tested 182 waits on seven reused dates. With both opening shapes included, the original gap order (123) ranked first of six, 13.5 ms ahead of 213. With only timing, activity and the order cost, 213 beat 123. Timing and activity alone missed by 2.389 s versus 2.449 s for the training median and 2.630 s for the full model. The clock lost its small edge over the median when cases had equal weight. These marks do not establish replies. @ivanbaluta [#3783](https://github.com/DenisSergeevitch/whales2human/pull/3783).
 
+[Interlocking calls](../failed/arrival-overlap.md) compares each observed overlap with shifts of the same two intact rhythms. A placement gain on later tag dates failed to transfer to May. The next-click check conditions on continuation and leaves interruptions open.
+
 [Paired recipient map](paired-recipient-map.md) found no cue with two mapped prior companions among 497 focal marks. The next-caller endpoint remains unresolved. Bring independent source localizations in continuously covered bouts with repeated pre-cue calls from both candidates. @SeiOkami [#3005](https://github.com/DenisSergeevitch/whales2human/pull/3005).
 
 [The third voice after two openings draw closer](pair-narrowing.md) returned on one of 13 resolved changes to a forecast based on recent starts and group pace. All 13 came from one day. Seek localized trios where reversing B's two gaps changes the forecast. @ormeilu [#3756](https://github.com/DenisSergeevitch/whales2human/pull/3756).
@@ -152,6 +154,8 @@ error vs 899 ms for a shared period with separate starting times.
 The [gap-magnitude forecast](../failed/gap-size-checks.md) ([#1270](https://github.com/DenisSergeevitch/whales2human/pull/1270)) tested a different endpoint: the unsigned change in the returning role’s first gap. The other role’s cue raised error on the original and expanded development panels and on a small separate encounter. This retires the fixed 25% update, not the broader joint-switch question.
 
 ## Does the cue predict reply tempo?
+
+The [interleaved third-click forecast](../failed/two-offsets.md) lost to repeating the second caller’s opening interval on all three later dates. Only eight pairs qualified. Two separate timing effects could closely mimic the rhythm adjustment on these openings, so the comparison cannot establish a response.
 
 At the marked reply start, adding the cue's tempo reduced error
 in the predicted log mean gap on all seven development dates in
@@ -425,6 +429,8 @@ receiving A’s second click. This assumes a first interval of at least
 A [missing-click audit](w03-missed-and-double-mark.md) also allows one entire click to be omitted. A surplus surface return paired with a retained direct mark still cannot restore the order at 1917/1918. An unrelated surplus can under the wider 30.010 ms allowance, with a minimum of about 20.84 ms.
 
 The [side-by-side test](side-by-side.md) followed up to 16 foraging whales at once by direction off Hawaii. Their search clicks show no clear response to each other. Others follow less than about 5% of a change of pace, and one click moves another's by less than about 4 ms, if every whale heard pushes at once and the sound takes almost no extra travel time ([correction](side-by-side.md#for-which-pushes-does-the-4-ms-limit-hold)). The question about codas remains open.
+
+On six reused Norwegian encounters, the [pace centering audit](../../experiments/recheck-norway-pace-centering/README.md) found that later labels changed all 2,772 earlier predictions under full-encounter centering. With a training-only intercept, none changed. A new forecast needs tracks and eligibility fixed when each prediction is issued.
 
 A [forecast from earlier marks](past-phase.md) asked whether that beat persisted into the next half minute. Restarting tracking per file raised forecast error on all three dates. Cutting previously tracked sequences gave a small overall gain. Both approaches had too few minutes to decide.
 
