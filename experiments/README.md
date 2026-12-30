@@ -69628,6 +69628,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4722 · Following pause duration (pausedur) vs. click count (ClickN) in focal pre-sonar S299R RC trains (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s299r-focal-rc-pausedur-vs-clickn.md) · [Frozen plan](s299r-focal-rc-pausedur-vs-clickn/plan.md) · [Score](s299r-focal-rc-pausedur-vs-clickn/score.py) · [Independent check](s299r-focal-rc-pausedur-vs-clickn/check.py) · [PR #4722](https://github.com/DenisSergeevitch/whales2human/pull/4722)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s299r-focal-rc-pausedur-vs-clickn/score.py --self-test
+python3 experiments/s299r-focal-rc-pausedur-vs-clickn/score.py --data-dir "$DATA_DIR" --json-out "$D/s299r-focal-rc-pausedur-vs-clickn.json"
+python3 experiments/s299r-focal-rc-pausedur-vs-clickn/check.py --data-dir "$DATA_DIR" --json-in "$D/s299r-focal-rc-pausedur-vs-clickn.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.2767` (`p=0.0005`, `12` units, `2144` items), `CHECK_PASS max_diff=5.551e-17`.
+
 ### T-4721 · Pre-train tag RMS difference (rms2_25 - rms1_25) vs. ICI_med in focal pre-sonar S299R RC trains (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s299r-focal-rc-rms-band-ratio-vs-ici.md) · [Frozen plan](s299r-focal-rc-rms-band-ratio-vs-ici/plan.md) · [Score](s299r-focal-rc-rms-band-ratio-vs-ici/score.py) · [Independent check](s299r-focal-rc-rms-band-ratio-vs-ici/check.py) · [PR #4721](https://github.com/DenisSergeevitch/whales2human/pull/4721)
