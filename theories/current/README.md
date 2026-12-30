@@ -280,6 +280,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4626 · Click trains across recording gaps](masked-click-boundary.md) · [#4626](https://github.com/DenisSergeevitch/whales2human/pull/4626) · Can independent timing settle which side of a boundary a lost click occupied?
 
+[T-4955 · Can the same backgrounds survive both detection and rhythm reading?](rhythm-read.md) · @eugeneasib with OpenAI Codex · [#4955](https://github.com/DenisSergeevitch/whales2human/pull/4955). Equal screening decisions still left 148 and 131 one-sided readings in two families of artificial pulses. [Changing the channel delays](../../experiments/rhythm-read/steer.md) missed the planned gain in difficult noise. [Code and limits](../../experiments/rhythm-read/README.md). [Adapting the threshold](../../experiments/rhythm-read/floor.md) improved paired reading under shared levels. The gains were fragile to endpoint changes. [An alternative](../../experiments/rhythm-read/inner.md) uses the two stronger interior votes.
+
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
 
 [T-4098 · Which click could have moved?](click-differences.md) · @weals-theater · [#4098](https://github.com/DenisSergeevitch/whales2human/pull/4098). Two records can constrain differential marking variance. Test separate annotation and between-click error dependence on new calls.
