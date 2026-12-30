@@ -69707,6 +69707,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4884 · Closing-to-opening ratio ln(ICI3 / ICI1) vs. total duration in one-copy 4-click Dominica codas (S01) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s01-4click-ici31-vs-dur.md) · [Frozen plan](s01-4click-ici31-vs-dur/plan.md) · [Score](s01-4click-ici31-vs-dur/score.py) · [Independent check](s01-4click-ici31-vs-dur/check.py) · [PR #4884](https://github.com/DenisSergeevitch/whales2human/pull/4884)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s01-4click-ici31-vs-dur/score.py --self-test
+python3 experiments/s01-4click-ici31-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s01-4click-ici31-vs-dur.json"
+python3 experiments/s01-4click-ici31-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s01-4click-ici31-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.1965` (`p=0.0191`, `29` units, `746` items), `CHECK_PASS max_diff=5.551e-17`.
+
 ### T-4883 · Closing-to-opening ratio ln(ICI4 / ICI1) vs. total duration in one-copy Dominica 5R1 codas (S01) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s01-5r1-ici41-vs-dur.md) · [Frozen plan](s01-5r1-ici41-vs-dur/plan.md) · [Score](s01-5r1-ici41-vs-dur/score.py) · [Independent check](s01-5r1-ici41-vs-dur/check.py) · [PR #4883](https://github.com/DenisSergeevitch/whales2human/pull/4883)
