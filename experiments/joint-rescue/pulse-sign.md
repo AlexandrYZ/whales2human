@@ -2,6 +2,22 @@
 
 [T-4992](../../theories/current/joint-rescue.md) · [#5171](https://github.com/DenisSergeevitch/whales2human/pull/5171) · 30 December 2026 · @eugeneasib with OpenAI Codex. Synthetic methods only, project MIT, [S4992M](../../SOURCES.md#s4992m).
 
+## Frozen comparison
+
+**Reject the proposed rule.** Allowing more alarms reduced weak misses by 29/15,974 or **0.182%** (paired 95% interval 0.100–0.269%). The planned 30% required at least 4,793 recoveries net. At the same **39 alarms**, both rules found exactly the same 26 weak targets. The ceiling in the envelope control limits what can be inferred about polarity.
+
+| Rule | Weak hits / 16,000 | Weak misses | Strong hits / 16,000 | Alarms / 32,000 | Weak background / 16,000 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| B, envelope | 26 | 15,974 | 58 | 39 | 26 |
+| H, positive | 55 | 15,945 | 94 | 98 | 55 |
+| R, reversed | 51 | 15,949 | 78 | 83 | 50 |
+
+[Control](pulse-check-control.txt) and [full counts by offset](pulse-check.txt). On weak targets E and P had 26 and 30 votes with one overlap. On backgrounds 39 and 60 votes had one overlap. Against B, H gained 29 weak hits (interval 16–43), 36 strong hits (21–54) and 59 alarms (40–78), losing none. This follows in part from nesting B inside H. There were 87 U ceiling ties on weak targets, 125 on strong targets and 207 on backgrounds.
+
+- All 64,000 windows were scored without refusal. At each N Free offset H found **1/1,000** weak targets and B found none. The worst H alarm counts were 11/2,000 overall in a cell and 8/1,000 on weak backgrounds, both in V Double at offset 0. No cell lost weak or strong hits. B and H stayed under the 1% gates on this split. Silent had 0/298 per panel and offset for each rule after 202 exclusions per panel.
+- At the original cuts H exceeded R by four weak hits (interval −6 to 14). At **83 alarms** H found 48 versus 51 for R, gaining 22 and losing 25. Matching raised only P to 23.99516535472416 against R and to 26.23278152223252 against B. Neither value is a deployable cutoff. No matched-cost advantage was established.
+- The positive lower bound clears one requirement. The size of the gain and the comparison at equal cost both fail. The [development](#development) alarm failure also stands. Do not select another threshold on these views.
+
 ## What changed when the wave was inverted?
 
 Across two synthetic panels, two interference conditions, ten paired indices, two labels and four sampling offsets, all 320 Variable vectors were exactly unchanged. The largest of 55,040 element differences was zero. In **all 320** the new score P moved by more than 10⁻⁶. Scores E and U stayed fixed and P exchanged with J exactly. Direct predecessor slices with each permissible long gap position reproduced 1,920 U/P/J path maxima, including inversions. E matched Variable column 30, which calls the same function. [Identity counts](pulse-identity.txt).
@@ -42,6 +58,10 @@ python -IB pulse_sign.py dev DIR
 python -IB pulse_report.py DIR dev --baseline
 python -IB pulse_report.py DIR dev
 python -IB pulse_recount.py DIR dev
+python -IB pulse_sign.py check DIR
+python -IB pulse_report.py DIR check --baseline
+python -IB pulse_report.py DIR check
+python -IB pulse_recount.py DIR check
 ```
 
 [Score generation](pulse_sign.py) prints SHA-256 digests of the arrays in C order. [Report](pulse_report.py) checks strict cutoffs, shape, coverage, cell identities, thresholds and pairs. [Second implementation](pulse_recount.py) uses heaps, sets and tied frequency counts. Its examples cover sixth-rank ties, no affordable second vote, overlap, parity and unattainable alarm counts. It recounts thresholds, pooled totals, paired changes and matched-cost weak hits from the same scores. It does not independently generate scenes, validate bootstrap intervals or reproduce the run on a second machine.
