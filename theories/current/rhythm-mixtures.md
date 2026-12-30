@@ -185,3 +185,26 @@ All nine W2 cells passed with 364/400 pairs each. Only one P5 cell passed. The +
 The cost at −16 was −59 points at low target level and −39.5 at high. Deleting any one background kept the change between −49.63 and −49.12 points. At +64 the gains were 39.5 and 44.5 points and the deletion range was 41.85 to 42.11. The intervals use 10,000 paired whole-background resamples within level. They are descriptive and the zero-width interval cannot establish zero population risk.
 
 The offset alone can change which peaks are removed and whether the competing fit is ambiguous. Even a known offset leaves a severe tradeoff when the pulses are close. Matching the template in these tables requires identifying the simulation condition. There is no demonstration of automatic clock selection or successful source attribution. The original D2 versus D3 evaluation is unchanged. Before building a selector, check whether any choice shared across a background's complete and incomplete views could attain the coverage and false-report requirements together.
+
+## Can a different template choice rescue the failed cells?
+
+30 December 2026 · [Analysis plan](https://github.com/eugeneasib/whales2human/blob/fbd5517a59e15c649ee8d4fc560b5de2cd0d192e/experiments/rhythm-mixtures/bound-plan.md) · [Code and independent calculation](../../experiments/rhythm-mixtures/README.md#checking-the-shared-choice-bound) · [Counts and limits](../../experiments/rhythm-mixtures/bound-counts.txt)
+
+**At −16 samples, even an oracle could recover at most 119 of the 400 P5 pairs under the 16-error limit.** This is a post hoc bound on the same development decisions as the preceding table. We saw those results before defining the calculation. The oracle can use the answers when choosing which of the three clocks to use for each background. It can also refuse the whole group. Its only restriction is that it must use the same choice for both complete orders and both inputs missing click 4 in that group. We even let it make separate choices by physical displacement and family.
+
+For a fixed group, keep only the clock with the fewest false completions among those that read both complete orders correctly. If none can do so, refusal gives the same zero successes with zero errors. Every remaining group adds exactly one success. Taking the cheapest ones first maximizes the count because replacing a selected group by a cheaper unselected group preserves the number of successes and cannot increase the error count. This gives the exact maximum under the two constraints. More engineering checks can only lower it.
+
+| Actual shift | Family | Success costs 0 errors | Costs 1 | Costs 2 | No clock succeeds | Maximum with 16 errors | Minimum errors for 360 pairs |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | P5 | 137 | 225 | 0 | 38 | 153 | 223 |
+| −16 | P5 | 103 | 263 | 0 | 34 | 119 | 257 |
+| +64 | P5 | 364 | 0 | 0 | 36 | 364 | 0 |
+| Each of 0, −16, +64 | W2 | 364 | 0 | 0 | 36 | 364 | 0 |
+
+At −16 there were 103 groups where the reader could recover the pair without an error on the two fourth omissions. Each additional success costs at least one error. Sixteen more successes reach 119 (29.75%). Reaching 360 would require at least 257/800 false labels (32.125%). At actual zero the corresponding minimum is 223/800 (27.875%). Both exceed the 2% budget. Refusals stay in the denominator. The W2 rows have identical totals across shifts and share the same backgrounds.
+
+The limits above are exact for the saved panel. As a sensitivity check, 10,000 resamples of whole backgrounds within level gave descriptive 95% ranges of 25.75–34.00% for the maximum at −16, 33.75–42.75% at zero and 88.25–93.50% at +64 in P5. With eight errors per level, the P5 maximum at −16 was 39/200 at low level and 80/200 at high level. The intervals describe a resampled bound. They cannot validate a selector on a new population.
+
+### What changes after these checks?
+
+Stop pursuing a better **shared choice among these three clocks** as a sufficient remedy for these cells. A rule allowed to change choices between individual windows, another template family or another reader is outside this bound. A more informative next hypothesis would test whether the channels contain independent evidence for a second arrival at a disputed position before assigning or deleting a peak. Such a test needs a separate model of channel delays and source uncertainty, with matching and indistinguishable paths both represented. It should fail if a fresh comparison cannot retain both orders in at least 90% of pairs with each omission error rate at most 2% and the original direction and safety checks intact. Neither these synthetic results nor any of the oracle choices establish that such evidence exists in the field.
