@@ -355,6 +355,8 @@
 
 2026-12-29 · @ivanbaluta · [#4931](https://github.com/DenisSergeevitch/whales2human/pull/4931) · No discovery changed. [A shared noise denominator](theories/current/pulse-scale.md) preserved both neighbor contributions at 10 Hz after second differences. The size and direction of the change depend on the simulation settings. This does not identify a whale.
 
+2026-12-30 · @ivanbaluta · [#5111](https://github.com/DenisSergeevitch/whales2human/pull/5111) · No discovery changed. [Reusing noise in the projection](theories/current/noise-reuse.md) tested how a synthetic score depends on shared background noise. No listener or source evidence changed. No progress check passed.
+
 2026-12-28 · @weals-theater · [#4411](https://github.com/DenisSergeevitch/whales2human/pull/4411) · [T-4411](experiments/relay-clocks/README.md) · No discovery changed. The proposed conjunction failed on reused marks. Source-count exclusions depend on assignment and timing assumptions, with no identified recipient or behavioral result.
 
 2026-12-29 · @weals-theater · [#4934](https://github.com/DenisSergeevitch/whales2human/pull/4934) · [T-4934](experiments/drive-index/README.md) · No discovery changed. The field log explains the pattern of misplaced test signals from T-3142. The strict one-millisecond timing check failed. Calibration only, no animal events or change in progress.
