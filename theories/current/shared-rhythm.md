@@ -62,9 +62,10 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 In [#2125](https://github.com/DenisSergeevitch/whales2human/pull/2125), @ERuban [tested a shared finish](../failed/end-lock.md) across two rounds of the same local roles. Correcting the later duration for half the change in onset lag did worse than repeating it. Projecting both prior durations predicted whether endings would be closer in 148/181 cases, but [only 13 decisions](../../experiments/end-lock/README.md) differed from using duration rank alone. Can the lag itself be predicted before the second start?
 
 [An opening repeat](bout-opening-repeat.md) lowered date-weighted Brier loss
-by .000417 for the next marked wearer start. The preceding opportunity's
-cue did better on the same movable cases within episodes. Check continuously
-marked, localized pairs before attributing this to a response.
+by .000417 for the next marked wearer start. The preceding indicator did
+better under circular rotation. [An audit without wrap](../failed/earlier-opening.md)
+found that including episodes where the indicator never changed reversed
+the ranking. Check both on continuously marked, localized pairs.
 
 [A pause helped identify the next role](role-recovery.md) once a call began. Letting timing effects change after a repeat gave little extra warning of the other role's return.
 [After a quiet second in May](../failed/pause-race.md), a change to A alone reproduced all 26 changes in the first-role choice. Score B even when it comes second, and keep windows with neither return.
@@ -275,6 +276,8 @@ them. Look for competing pulses and changes of sound path. Timing
 alone cannot tell which mark is right. Even perfect gap agreement
 with the same B pairs, local cues, indices and halves would give at
 most 3/5 and 23/30 on the two qualifying dates, below 80% on each.
+
+In [two selected May openings](may-rhythm.md), transferring the middle position after matching duration misses by at most 0.104 ms, versus at least 5.069 ms after a swap. The original pairing already favored similar intervals. [Two continuous-velocity examples](../../experiments/may-rhythm/may-rhythm.md#actual-ambiguity-in-arrival-times) give identical arrivals with and without a change at emission when later components are allowed. Check direct arrivals independently before interpreting a small shift.
 
 In search trains, [T-2965](carried-delay.md) found 83.5% of planted quarter-period shifts at a known fourth mark by checking the following gap. One displaced mark triggered the same rule in 7.1% of cases. Two marks displaced together look identical to a lasting shift until a third mark arrives. For a listener test, verify arrival independently and retain the following clicks.
 
