@@ -232,3 +232,31 @@ These are exact comparisons on eight reused training blocks. They locate one dif
 All 26 comparisons against D matched exactly, including operands, constants, transforms, products and feature blocks. The outputs in the F vs L column match the previous D vs L counts. Substituting D waves and beams into F left zero differences against D in all 27,520 features. All three self-substitution checks passed. Separate component and sign-bit counts agreed with direct element and byte counts, with no extra signed-zero differences.
 
 Run the [three commands](cutoff-fma-plan.md#single-intervention) after the earlier product diagnostic. The private JSON files record each stage as numeric changes, entry count and extra byte-only changes. This isolates a **NumPy dispatch setting** on one machine. It can affect several kernels together. It does not show that every discrepancy came from one arithmetic operation. The eight blocks alone cannot establish equality after fitting or reproduce the historical calibration.
+
+## Does that setting also reproduce the full calibration?
+
+30 December 2026 · [Full comparison fixed before rebuilding](https://github.com/eugeneasib/whales2human/blob/c16925c46b0789ae745ef4054762df83b5054f38/experiments/joint-rescue/cutoff-fma-fit-plan.md) · [Code](cutoff_fma_fit.py)
+
+**On this Linux guest, removing only FMA3 from NumPy's enabled list reproduced the entire D calibration of Variable.** Starting from the simulator, we rebuilt 64,000 training rows and 32,000 calibration rows with that one setting (F), then refitted all 105 boosting iterations. We checked the L and D inputs, bin and score hashes and both prior endpoints first.
+
+| Comparison with F | Entries | Different from default L | Different from restricted D |
+|---|---:|---:|---:|
+| Training features | 11,008,000 | 6,138,890 | 0 |
+| Calibration features | 5,504,000 | 3,086,295 | 0 |
+| Training bin indices | 11,008,000 | 2,872 in 2,734 rows | 0 |
+| Scores | 32,000 | 32,000 | 0 |
+| Strict decisions | 32,000 | 37 | 0 |
+
+All F and D comparisons were byte-exact. No comparison had extra differences visible only in the bytes. The F cutoff was **0.7066350401720968**, versus **0.720966908502931** for L. F reproduced D's defining N Silent index 81997 and its ranks 20–22 (0.7092789486605362, 0.7066350401720968, 0.704021789190643). One background equalled the cutoff and was counted negative. In Free, Linked, Double and Silent order, N then V, strict alarms were 16, 12, 19, 12, 1, 0, 20 and 11 per 4,000. F retained 62 of L's 70 alarms, lost eight and added 29, giving 91. None changed compared with D.
+
+After the [three single-option checks](cutoff-fma-plan.md#single-intervention), run `NPY_DISABLE_CPU_FEATURES=FMA3 python -IB cutoff_fma_fit.py DIR --jobs 9` on the same guest. The script compares the largest 21st-ranked threshold by sorting and by heaps and checks decisions with sets. A separate local recount using frequency tables, byte comparisons and sets confirmed all ranks, ties, losses and gains.
+
+| F array | SHA-256 of C-order bytes |
+|---|---|
+| train | `5fd37c86ed5341a77ee8e734ed84437d2a4da4aaed0bbb4a2db5bb1aeeb8cf23` |
+| cal | `dee69b2123860bff9b5104f2b68241aa7794bb4f00486e4039a5894545fdea9e` |
+| bins | `611fdf6310a5ee122ac2fddc0889c67dc25f795d996b33deeea116409a4a5239` |
+| scores | `03cca9b59dde39f83710c1599e6791a5a8755c10b29164b6a92dd6812ff1b74d` |
+| decisions | `54aca99b9e12999a892a61c1e6af56dc41f5d537aae3cbb4c8e2ad8d9a2ac981` |
+
+F is sufficient to reproduce D here. This does not establish that it is necessary, name the instruction used or isolate a single changed kernel. Neither endpoint matches the historical 0.71574856522715535 within 1e-12. This is the original synthetic calibration protocol only. No old test or assessment of field sensitivity.
