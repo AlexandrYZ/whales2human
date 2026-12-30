@@ -42,7 +42,7 @@ def lost(q, done):
 
 def squeezed(q):
     """10 m of water are one atmosphere"""
-    print("Octaves for each doubling of the pressure, tracks that go 100 m down or up or more. The curves of the strongest tones in Zimmer and others 2005 rise by 0.43 and 0.48 between 200 and 400 m")
+    print("Octaves for each doubling of the pressure, tracks that go 100 m down or up or more. Between 200 and 400 m the curves of the strongest tones in Zimmer and others 2005 rise by 0.43 and 0.48 for each doubling")
     w, _ = p.count(q)
     for name in p.WAYS:
         v = w[(w.way == name) & (w.told == 1) & (w.deeper.abs() >= p.STEP)]

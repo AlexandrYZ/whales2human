@@ -1,7 +1,7 @@
 What is left: 331 recordings, 2792 tracks. Their half minutes: 19025 with 8 clicks or more, 10973 with 8 clean ones, 10624 with the height of 5 echoes too
   straight: in a regular train 5717, no copy of another track 4540, two readings of the depth within 50 m 2592, nearer than 5 km 2541, loud enough 1794. Tracks with four of them 181, that can be told from the angle 172, with one half minute at each end 85
   by way of the surface: in a regular train 5717, no copy of another track 4540, two readings of the depth within 50 m 2592, nearer than 5 km 2541, 5 clean echoes 50 ms late 1148, loud enough 996. Tracks with four of them 111, that can be told from the angle 111, with one half minute at each end 66
-Octaves for each doubling of the pressure, tracks that go 100 m down or up or more. The curves of the strongest tones in Zimmer and others 2005 rise by 0.43 and 0.48 between 200 and 400 m
+Octaves for each doubling of the pressure, tracks that go 100 m down or up or more. Between 200 and 400 m the curves of the strongest tones in Zimmer and others 2005 rise by 0.43 and 0.48 for each doubling
   straight, all: +0.32 (+0.22 to +0.39), 69 tracks in 15 visits
   straight, that begin above 300 m: +0.31 (+0.19 to +0.41), 45 tracks in 12 visits
   straight, that begin deeper: +0.35 (+0.23 to +0.50), 24 tracks in 9 visits

@@ -18,12 +18,12 @@
 | within 50 m of it | 28 of 55 | +0.02 | 9 of 27 | −0.04 |
 | 100 m higher, or more | 0 of 3 | −0.28 | 0 of 2 | −0.11 |
 
-**A track is no whale that anybody has seen.** It is a row of steady clicks that a program follows from one direction, with their echoes from the surface. Nobody has checked that each is one sperm whale. Two tracks can be the same whale. The tracks of the first line are 4 to 5 minutes long and go some 170 m deeper in the middle.
+**A track is no whale that anybody has seen.** It is a row of steady clicks that a program follows from one direction, with their echoes from the surface. Nobody has checked that each is one sperm whale. Two tracks can be the same whale. The tracks of the first line last 4.5 minutes in the middle straight and 4 by way of the surface, from 2 to 19 minutes, and go 177 and 157 m deeper.
 
 ## What it is good for
 
 - **For those who listen with recorders that hear only low sound,** as those of [IMOS off Perth](https://github.com/DenisSergeevitch/whales2human/pull/5097), which end at 3,000 Hz. Once a track had gone 100 m deeper or more, its clicks reached the lander 4 dB weaker between 450 and 1,000 Hz (1 to 6 dB), and hardly weaker between 1,400 and 3,000 Hz (0.6 dB). By way of the surface it is 4 dB (3 to 6) and 1.4 dB. This can make deep whales harder to hear for a program that lives on this band. We did not test how many clicks such a program misses, nor whether it changes with the season
-- **For those who ask how a click is made.** The edge goes up by 0.32 octaves for each doubling of the pressure (0.22 to 0.39), and by 0.33 by way of the surface (0.20 to 0.48). The two curves of Zimmer and others go up by 0.43 and 0.48 between 200 and 400 m. But they are of the strongest tones, and not of an edge
+- **For those who ask how a click is made.** The edge goes up by 0.32 octaves for each doubling of the pressure (0.22 to 0.39), and by 0.33 by way of the surface (0.20 to 0.48). Between 200 and 400 m the two curves of Zimmer and others go up by 0.43 and 0.48 for each doubling. But they are of the strongest tones, and not of an edge
 - **For others who count:** [tracks.csv](tracks.csv) has a row for each track and way, [half-minutes.csv.gz](half-minutes.csv.gz) each half minute with depth and distance, [spectra.csv.gz](spectra.csv.gz) its spectrum
 
 ![Left: the spectrum of the clicks at six depths. The shallower the track, the more lies under 1,000 Hz. Right: the change in dB when a track has gone 100 m deeper or more, weaker under 1,000 Hz, about the same above 2,000 Hz](spectra.png)
@@ -78,13 +78,13 @@ The plan has [the measure in full](plan.md#the-measure-in-full). In the order of
 
 [tracks.csv](tracks.csv), one row for each track and way, Blake Escarpment first, then Savannah Deep and Wilmington:
 
-- `lander`, `recording` and `whale` name the track. `recording` is the UTC time at which it begins. `whale` is the number of the track in our program, not that of [T-2986](../../tools/whale-minutes.md). `first` and `last` are the seconds at which its first and last half minute begin
+- `lander`, `recording` and `whale` name the track. `recording` is the UTC time at which the recording begins. `whale` is the number of the track in our program, not that of [T-2986](../../tools/whale-minutes.md). `first` and `last` are the seconds at which its first and last half minute begin
 - `way`: `straight`, or `by way of the surface`. `visit`: days in a row have one number
 - `depth` and `distance` in m, `angle` over the horizon and `bearing` in degrees, all in the first third. `bearing` is that of T-2986 less 90 degrees. `readings_apart`: how far the two readings of the depth lie apart
 - Last third less first: `deeper` and `farther` in m, `higher` in degrees of the angle, `louder` in dB, `slower` in octaves of the time between clicks, `noisier` in dB of the noise from 420 to 700 Hz against the click. `raw` and `freed`: octaves of the lower edge, as measured and without the part of the angle. `doublings` of the pressure
 - `clicks`: how many are in it. `told` is 0 if there is no answer for the track
 
-[half-minutes.csv.gz](half-minutes.csv.gz) has all 12,738 half minutes, also those that do not count: `edge`, `middle`, `edge_upper` and `edge_whole` (the longer window) in Hz, `loud` and `hum` in dB, for the clicks straight, for the `echo_` from the surface, and for the `pair_` of the same clicks straight. `usual` is 1 for a regular train, `copy` is the share of clicks that follow another track. In [spectra.csv.gz](spectra.csv.gz) a number is the power for each hertz in tenths of a dB, in arbitrary units, in the sixth of an octave that begins at the frequency in the head of the column. `lander`, `recording`, `whale` and `second` join the three.
+[half-minutes.csv.gz](half-minutes.csv.gz) has all 12,738 half minutes, also those that do not count: `edge`, `middle`, `edge_upper` and `edge_whole` (the longer window) in Hz, `loud` and `hum` in dB, for the clicks straight, for the `echo_` from the surface, and for the `pair_` of the same clicks straight. `usual` is 1 for a regular train, `copy` is the share of clicks that follow another track. In [spectra.csv.gz](spectra.csv.gz) a number is the power for each hertz in tenths of a dB, in arbitrary units, in the sixth of an octave that begins at the frequency in the head of the column. `lander`, `recording`, `whale` and `second` join these two, and the first three of them join the tracks, each way with its own columns.
 
 ## Run it again
 
