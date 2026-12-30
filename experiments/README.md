@@ -11346,6 +11346,10 @@ give a 95% t interval of +7.0 to +14.6 points over nine dates and
 
 [T-2648 · Displaced training times](training-time/README.md) · [#4645](https://github.com/DenisSergeevitch/whales2human/pull/4645) · @ivanbaluta. Keep the same 784 later pairs while fitting 30 seconds early or late. Original training gained 12.78 points by date on acceleration and 19.13 on the magnetic channel. [Plan](training-time/plan.md) and [replay](training-time/README.md#replay).
 
+## Does a neighboring pulse restore recognition five samples away?
+
+[T-2648 · Adjacent pulse in training](../theories/failed/neighbor-recovery.md) · [#4980](https://github.com/DenisSergeevitch/whales2human/pull/4980) · @ivanbaluta. Restoring one pulse added 3.74 points against a five-point target at 10 Hz after second differences. [Plan](neighbor-recovery/plan.md), [replay without recordings](../theories/failed/neighbor-recovery.md#replay) and [output](neighbor-recovery/results.txt).
+
 ## Click timing in acceleration magnitude and direction
 
 [T-2648 · One sample either way](sample-shift/README.md) · [#4652](https://github.com/DenisSergeevitch/whales2human/pull/4652) · @ivanbaluta. Training one sample away reduced the acceleration preference for listed gaps by 11.94 points across dates. Moving both halves together recovered the average. [Plan](sample-shift/plan.md) and [replay](sample-shift/README.md#replay).
