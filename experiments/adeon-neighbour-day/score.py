@@ -1,4 +1,5 @@
-"""Replay the frozen ADEON forecast on public Git blobs."""
+"""Replay the frozen or UTC day-close ADEON forecast on public Git blobs."""
+import argparse
 import csv
 import gzip
 import math
@@ -37,7 +38,7 @@ def table(folder, station):
     return csv.DictReader(StringIO(gzip.decompress(packed).decode("utf-8")))
 
 
-def summaries(station):
+def summaries(station, completed_only=False):
     hours = set()
     effort = Counter()
     for row in table("hours", station):
@@ -53,6 +54,11 @@ def summaries(station):
         stamp = datetime.strptime(row["recording"], "%Y%m%dT%H%M%SZ")
         if stamp.replace(minute=0, second=0) not in hours:
             continue
+        if completed_only:
+            midnight = stamp.replace(hour=0, minute=0, second=0) + timedelta(days=1)
+            seconds = int(row["seconds"] or 0)
+            if seconds <= 0 or stamp + timedelta(seconds=seconds) > midnight:
+                continue
         if row["noise"]:
             noise[stamp.date()].append(float(row["noise"]))
             if float(row["noise"]) <= -40 and row["fit"] and float(row["fit"]) >= 70:
@@ -155,10 +161,10 @@ def measure(forecast):
                 years={str(year): sum(day.year == year for _, day, *_ in forecast) for year in (2018, 2019, 2020)})
 
 
-def run():
+def run(completed_only=False):
     if git("rev-parse", f"{PIN}:experiments/whale-minutes").decode().strip() != TREE:
         raise ValueError("Unexpected input tree")
-    sites = {site: summaries(site) for stations, _, _ in PAIRS for site in stations}
+    sites = {site: summaries(site, completed_only) for stations, _, _ in PAIRS for site in stations}
     panels = [rows(sites, strict) for strict in (False, True)]
     predictions = [forecasts(panel) if panel else [] for panel in panels]
     primary, stricter = [measure(items) for items in predictions]
@@ -174,5 +180,7 @@ def run():
 
 if __name__ == "__main__":
     import json
-    _, _, results, verdict = run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--completed-only", action="store_true", help="use recordings complete by their UTC day close")
+    _, _, results, verdict = run(parser.parse_args().completed_only)
     print(json.dumps(dict(zip(("primary", "strict"), results), verdict=verdict), indent=2))

@@ -524,7 +524,7 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 ## T-2986 / #4944 · Neighboring-station detection forecast
 
-[Plan](adeon-neighbour-day/plan.md) · [Report](adeon-neighbour-day/README.md) · [Independent check](adeon-neighbour-day/check.py). On 1,322 reused station-days, the local Brier loss of 0.04257722 rose to 0.04260693 with the fresh neighboring detection. Inconclusive because Charleston Bump had 12 positive days, below the minimum of 20. Run `python -I experiments/adeon-neighbour-day/check.py`.
+[Plan](adeon-neighbour-day/plan.md) · [Report](adeon-neighbour-day/README.md) · [Independent check](adeon-neighbour-day/check.py). On 1,322 reused station-days, the UTC day-close replay scored 0.04257906 for local history and 0.04260917 with the fresh neighboring detection. The retrospective frozen replay scored 0.04257722 and 0.04260693. Both were inconclusive with 12 Charleston Bump positive days against the minimum of 20. Run `python -I experiments/adeon-neighbour-day/check.py --completed-only` for the UTC day-close replay.
 
 ## T-4016 · Two overlapping rhythms
 

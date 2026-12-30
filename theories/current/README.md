@@ -78,7 +78,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4436 · Sperm whales are heard a little softer when they click faster, in loud tracks near the horizon](softer-when-faster.md) · @lemonleks · [#4436](https://github.com/DenisSergeevitch/whales2human/pull/4436). 1.5 dB for half the time between clicks, by a plan, at 18 recorders. Next: recorders some kilometres apart that hear the same whale.
 
-[T-2986 / #4944 · Neighboring-station forecast](adeon-neighbour-day.md) · @SeiOkami with Codex · [#4944](https://github.com/DenisSergeevitch/whales2human/pull/4944). Inconclusive, 12/661 Charleston Bump days positive. Next: continuously monitored simultaneous deployments with independently reviewed detections.
+[T-2986 / #4944 · Neighboring-station forecast](adeon-neighbour-day.md) · @SeiOkami with Codex · [#4944](https://github.com/DenisSergeevitch/whales2human/pull/4944). Inconclusive in the UTC day-close replay, with 12/661 Charleston Bump days positive. Next: continuously monitored simultaneous deployments with independently reviewed detections.
 
 [T-4485 · North of Cape Hatteras the density map is low in spring, when sperm whale clicks are detected most often](maps-when.md) · @lemonleks · [#4485](https://github.com/DenisSergeevitch/whales2human/pull/4485). The map knows where sperm whales click. When, it knows less well, and least in spring in the north. Next: new years of the same recorders.
 
