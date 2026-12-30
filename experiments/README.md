@@ -621,6 +621,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [T-3775 · The sign of a dive response](../theories/current/dive-sign.md) · [Plan](dive-sign/plan.md) · [Results](dive-sign/result.txt). Run `python3 -I experiments/dive-sign/paths.py` and `python3 -I experiments/dive-sign/check.py` with no inputs. The forward tree and separate risk calculation agree on both horizons. Four mechanisms share all 23,700 recorded probabilities.
 
+## T-5144 At the entrance of the Gulf of Maine short pulse spacings do not clearly repeat in the next hours, so do not read them as small whales
+
+[Page](whale-minutes/spacings.md), [the peaks of 12,574 tracks](whale-minutes/peaks.csv.gz), outputs [spacings.txt](whale-minutes/spacings.txt) and [spacings-5128.txt](whale-minutes/spacings-5128.txt). In `experiments/whale-minutes`, with numpy and pandas: `python3 -B spacings.py tell` gives all numbers in five seconds, expect "its spacing under 3.3 ms: 93 of 93 (80 tracks), the other has the same in 4, by chance 2.1".
+
 ## T-5038 Packet headers in OOI's hydrophone files, and how to take them out
 
 [Page](ooi-false-samples/README.md), [days.csv](ooi-false-samples/days.csv), [weeks.csv](ooi-false-samples/weeks.csv). In `experiments/ooi-false-samples`: `python3 mend.py FILE.mseed OUT` writes a mended copy (numpy, obspy, a few seconds and 0.7 GB of memory for a file). `python3 mend.py try GOOD.mseed` says how well it does. `python3 survey.py days OUT.csv` asks OOI's server again, 1 GB. Expect 158 of 195 files with headers at each of five hydrophones. Nothing is written into the repository.

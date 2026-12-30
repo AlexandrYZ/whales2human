@@ -1,6 +1,6 @@
 # At the entrance of the Gulf of Maine short pulse spacings do not clearly repeat in the next hours, so do not read them as small whales
 
-30 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). A check of our own tables ([T-2986](../../tools/whale-minutes.md)), and a second table with the other peaks that each track has.
+30 December 2026, @lemonleks, [#5144](https://github.com/DenisSergeevitch/whales2human/pull/5144). A check of our own tables ([T-2986](../../tools/whale-minutes.md)), and a second table with the other peaks that each track has.
 
 **Known before:** @abarsegov wrote on 23 December in [the program](../who/who.py) of [T-2310](../../discoveries/own-pace.md) that below 4.3 ms "single peaks do not repeat from one recording to the next", and left them out. We did not carry this over to the tables.
 
