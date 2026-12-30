@@ -31,6 +31,11 @@ The first analysis runs the stages `train`, `trial`, `evaluate` and `check`, als
 
 ## Additional experiments
 
+- [Sampling grid](phase.md) · [Code](phase_probe.py) · [Counts](phase.txt). From this directory run `python3 -IB phase_probe.py --jobs 4`. The diagnostic reuses the [Variable](variable.md) panels, holding the fit fixed over four grid offsets.
+- [Three alert bits](strict-bits.md) · [Code](strict_bits.py) · [Counts](strict_bits.txt). After the main run, `python3 -IB strict_bits.py "$work"` checks the two strict digests and reports the eight pattern counts requested in [#4995](https://github.com/DenisSergeevitch/whales2human/issues/4995#issuecomment-8200640496).
+
+The other panel and group checks use these commands.
+
 ```sh
 python3 -IB run.py panels --work "$work" --jobs 4
 python3 -IB extras.py all --work "$work" --jobs 4 > "$work/extras.json"
