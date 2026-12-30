@@ -64177,6 +64177,8 @@ python3 -I $A/check.py --later                                                  
 
 [T-2800](../theories/current/echo-direction.md). `python -I experiments/echo-direction/check.py INPUT_DIR` with three files of [S-AZORES-ECHO](../SOURCES.md#s-azores-echo-surface-returns-and-pressure), numpy and scipy, about 2 seconds. Expect `down 16 of 16, up 4 of 4` for the surface echo and `down 28 of 28, up 16 of 16` for the bottom echo. `python -I experiments/echo-direction/seabed_route.py` recomputes the earliest seabed route for each recorder, about 4 seconds, no input. [Rules](echo-direction/plan.md).
 
+Far microphones: `python3 -I experiments/echo-direction/far/check.py`, standard library only, one second. Expect `30 of 34` for the Bahamas, `9 of 15` for the landers, and upside-down shares of 0.51, 0.50 and 0.95. [Rules and tables](echo-direction/far/README.md).
+
 [Native trace follow-up](../theories/current/echo-direction.md#what-can-be-read-within-one-marked-trace) · [Plan and input digests](recheck-echo-direction-native-traces/plan.md). With NumPy and SciPy, run both commands below against the three pinned MAT files. Expect 64/64 pooled directions and 38/38 within-trace and cross-trace directions on their common support, with 26 blocks supported only across traces. The reported counts are grouped by echo label, pressure direction and dive. The programs require no network or manual annotation.
 
 ```sh
