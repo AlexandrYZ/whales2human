@@ -69707,6 +69707,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4881 · Log ratio ln(ICI4 / ICI3) vs. total duration in one-copy Dominica 5R1 codas (S01) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s01-5r1-ici43-vs-dur.md) · [Frozen plan](s01-5r1-ici43-vs-dur/plan.md) · [Score](s01-5r1-ici43-vs-dur/score.py) · [Independent check](s01-5r1-ici43-vs-dur/check.py) · [PR #4881](https://github.com/DenisSergeevitch/whales2human/pull/4881)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s01-5r1-ici43-vs-dur/score.py --self-test
+python3 experiments/s01-5r1-ici43-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s01-5r1-ici43-vs-dur.json"
+python3 experiments/s01-5r1-ici43-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s01-5r1-ici43-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0073` (`p=0.8850`, `55` units, `1358` items), `CHECK_PASS max_diff=6.939e-18`.
+
 ### T-4880 · Log ratio ln(ICI4 / ICI3) vs. total duration in 5-click Pacific codas (S02) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s02-5click-ici43-vs-dur.md) · [Frozen plan](s02-5click-ici43-vs-dur/plan.md) · [Score](s02-5click-ici43-vs-dur/score.py) · [Independent check](s02-5click-ici43-vs-dur/check.py) · [PR #4880](https://github.com/DenisSergeevitch/whales2human/pull/4880)
