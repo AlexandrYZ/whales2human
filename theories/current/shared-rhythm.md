@@ -366,6 +366,8 @@ A [short filter on two tags](../failed/may-filter-order.md) raised waveform simi
 
 The [Bahamas echo check](bahamas-echo.md) found two late peaks that each fit two candidate tracks. No pair passed the assignment test.
 
+A [direction and time forecast](../failed/first-front-clock.md) matched some later pulse in 17/88 cases on one date. Only seven matched the first eligible pulse. Require explicit target order before assigning returns (@wargoblin with OpenAI Codex · [#5045](https://github.com/DenisSergeevitch/whales2human/pull/5045)).
+
 Off [Guadeloupe](guadeloupe.md), 74 regular windows yielded no recent pair with disjoint arrivals. A single mark entered five windows.
 
 The [return clock](return-clock.md) tested time until the next marked start. It missed two criteria and leaves the joint pattern question open.
@@ -436,6 +438,8 @@ receiving A’s second click. This assumes a first interval of at least
 200 ms at the recorder. Hearing an overdue beat remains a separate question.
 
 A [missing-click audit](w03-missed-and-double-mark.md) also allows one entire click to be omitted. A surplus surface return paired with a retained direct mark still cannot restore the order at 1917/1918. An unrelated surplus can under the wider 30.010 ms allowance, with a minimum of about 20.84 ms.
+
+For a [Norwegian doublet](surface-depth-gap.md), the first surface path would require at least 10.03 ms at depth where the marks allow less than 9.67 ms, subject to depth, timing and layer assumptions. Check for missed arrivals and seabed paths before counting emitters (@wargoblin with OpenAI Codex · [#5043](https://github.com/DenisSergeevitch/whales2human/pull/5043)).
 
 The [side-by-side test](side-by-side.md) followed up to 16 foraging whales at once by direction off Hawaii. Their search clicks show no clear response to each other. Others follow less than about 5% of a change of pace, and one click moves another's by less than about 4 ms, if every whale heard pushes at once and the sound takes almost no extra travel time ([correction](side-by-side.md#for-which-pushes-does-the-4-ms-limit-hold)). The question about codas remains open.
 
