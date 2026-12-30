@@ -2,6 +2,7 @@
 
 from bisect import bisect_left
 from collections import defaultdict
+from dataclasses import replace
 from decimal import Decimal
 import json
 from math import log, log1p
@@ -98,6 +99,23 @@ def refit(cases):
     return predictions
 
 
+def timing_sensitivity(cases):
+    """Post hoc replay of the reviewer's diagnostic, separate from the frozen fits."""
+    threshold = log1p(1e-9)
+    adjusted = []
+    changed = 0
+    for case in cases:
+        # Feature 5 is log1p of the preceding gap. Keep the return gap as scored.
+        if 0 < case.features[5] < threshold:
+            case = replace(case, features=case.features[:5] + (0.0,) + case.features[6:])
+            changed += 1
+        adjusted.append(case)
+    _, predictions, _, losses = score.forecast(adjusted)
+    np.testing.assert_allclose(predictions, refit(adjusted), rtol=1e-9, atol=1e-9)
+    means = np.mean(list(losses.values()), axis=0)
+    return {"positive_gaps_zeroed": changed, "mean_date_mse": dict(zip(score.MODELS, means.tolist()))}
+
+
 def gap_extrapolation(tags, cases, worst_date):
     preceding = {}
     for tag, marks in tags.items():
@@ -176,6 +194,7 @@ def check():
         scaled_error = max(scaled_error, max_scaled)
     if scaled_error > 1e-9:
         raise AssertionError(f"Independent forecast mismatch: {scaled_error:.3g} after scaling")
+    main["post_hoc_sub_nanosecond_check"] = timing_sensitivity(rows)
     print(f"CHECK_PASS n={len(rows)} dates={len({row.date for row in rows})} "
           f"max_prediction_diff={error:.3g} scaled_diff={scaled_error:.3g}")
     print(json.dumps(main, indent=2, sort_keys=True))
