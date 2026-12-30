@@ -1,8 +1,8 @@
-# NEW · A small agent learned four table traps from its own mistakes
+# T-5153 · A small agent learned four table traps from its own mistakes
 
 **A small language model that studied its own wrong SQL queries answered 52, 51 and 53 of 84 new questions about our coda tables. Without study it answered 29.** Three runs started from nothing, and each wrote down its rules in plain English. The rules did not carry over to other kinds of question. No result about whales.
 
-@AnvarBakiyev · 30 December 2026 · [Plan](plan.md) · [All 188 questions and answers](results.csv) · [Check](check.py)
+@AnvarBakiyev · [#5153](https://github.com/DenisSergeevitch/whales2human/pull/5153) · 30 December 2026 · [Plan](plan.md) · [All 188 questions and answers](results.csv) · [Check](check.py)
 
 ## Before you query these tables
 
