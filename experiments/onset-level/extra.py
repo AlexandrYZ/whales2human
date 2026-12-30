@@ -1,7 +1,7 @@
 """T-5134, counted after the first run, from the kept outputs. Nothing here was in the plan, and no study is made.
 
-    python3 -I experiments/onset-level/extra.py            all parts, a minute on eight cores
-    python3 -I experiments/onset-level/extra.py pooled     one of them: pooled, agree, seeds, other, small
+    python3 -I experiments/onset-level/extra.py            all parts, 3 minutes on eight cores
+    python3 -I experiments/onset-level/extra.py pooled     one of them: pooled, agree, seeds, other, small, equal, shared
 
 pooled    For H and H2 and each way: the fresh studies found with nothing there in the eight worlds together, of 32,000,
           and the same with the old 2,000 a world added, of 48,000. The worlds share their seeds, so this is no test.
@@ -14,6 +14,11 @@ other     The reading of the tables as they are by the ways that the rule did no
 small     The worlds R and U made of the tables of 2023, which have 25 weeks with a beginning where the test set has
           54: the level, and the two silences. The second program ran this first, beside the plan and after its
           reading. Here it is run by the first program with the same seeds, and set beside its counts.
+equal     J and F at one level. In U, each way is cut to the largest p at which at most 5% of the 4,000 fresh studies
+          with nothing there are found, and the studies with the silence at 5% are counted at that cut. With the seeds
+          of the plan and with those of the second program. The second program counted this first, in a scratch script.
+shared    How far the worlds are one world. Of the fresh studies that a way finds for H2 in U with nothing there, those
+          that it also finds with the same seed in each other world. The second program counted this first.
 """
 import math
 import random
@@ -106,8 +111,9 @@ def wilson(k, n, z=2.5758293035489):
 
 def seeds():
     plan, own = runs()[:2]
-    print("\nseeds. Studies found with nothing there: fresh with the seeds of the plan, fresh with those of the second program (3,000,000 onward), each of 4,000,")
-    print("then the four sets of a world together, of 12,000 (the old 2,000 of each program added), in per cent with 99% Wilson limits. * the lower limit is above 5%.")
+    print("\nseeds. Studies found with nothing there: fresh with the seeds of the plan, fresh with those of the second program (3,000,000 onward), each of 4,000")
+    print("('generous' is of the second: 236 or more), then the two fresh sets together, of 8,000, then the four sets of a world together, of 12,000")
+    print("(the old 2,000 of each program added), each in per cent with 99% Wilson limits. * the lower limit is above 5%.")
     for key in KEYS:
         for way in WAYS:
             print(f"\n{key}, {way}")
@@ -115,7 +121,15 @@ def seeds():
                 a, b = plan["fresh", key, way, w][0], own["fresh", key, way, w][0]
                 k = a + b + plan["old", key, way, w][0] + own["old", key, way, w][0]
                 low, high = wilson(k, 12000)
-                print(f"  {w:5s}{a:5d}{b:5d}{'  generous' if wilson(b, 4000)[0] > 0.05 else '          '}{k:7d}  {100 * k / 12000:5.2f}% ({100 * low:4.2f} to {100 * high:4.2f}){' *' if low > 0.05 else ''}")
+                low8, high8 = wilson(a + b, 8000)
+                print(f"  {w:5s}{a:5d}{b:5d}{'  generous' if wilson(b, 4000)[0] > 0.05 else '          '}{a + b:6d}  {100 * (a + b) / 8000:5.2f}% ({100 * low8:4.2f} to {100 * high8:4.2f}){' *' if low8 > 0.05 else '  '}"
+                      f"{k:7d}  {100 * k / 12000:5.2f}% ({100 * low:4.2f} to {100 * high:4.2f}){' *' if low > 0.05 else ''}")
+    print("\nThe eight worlds together, which share their seeds and are no eight checks: fresh of both programs, of 64,000, and all sets, of 96,000")
+    for key in KEYS:
+        for way in WAYS:
+            f8 = sum(plan["fresh", key, way, w][0] + own["fresh", key, way, w][0] for w in WORLDS)
+            all_ = f8 + sum(plan["old", key, way, w][0] + own["old", key, way, w][0] for w in WORLDS)
+            print(f"  {key:3s} {way}: {f8:6d} {100 * f8 / 64000:5.2f}%   {all_:6d} {100 * all_ / 96000:5.2f}%")
     print("\nToo generous with the seeds of the second program, by the rule of the plan (236 or more of 4,000):")
     for key in KEYS:
         for way in WAYS:
@@ -141,7 +155,9 @@ def other():
         one_, two, cases = got["weeks H"]
         for key, num in (("H2", two), ("H", one_)):
             p = level.ways(num, cases, got[key])
-            print(f"  {records:12s} {key:3s} {100 * got['score ' + key]:+.2f} points   " + "   ".join(f"{way} p = {p[way]:.3f}{' found' if level.is_found(p[way], way) else ''}" for way in WAYS))
+            each = level.left_out(num, cases)[0]
+            print(f"  {records:12s} {key:3s} {100 * got['score ' + key]:+.2f} points   " + "   ".join(f"{way} p = {p[way]:.3f}{' found' if level.is_found(p[way], way) else ''}" for way in WAYS)
+                  + f"   with any one week left out: {100 * min(each) / ob.MINUTE:+.2f} to {100 * max(each) / ob.MINUTE:+.2f}")
     print("  The same reading as the program prints it, with F in the place of J, whole and by the length of the recording:")
     print("\n".join("  " + line for line in level.reading("F")[0]))
 
@@ -170,6 +186,7 @@ def small(jobs):
     sets = (("fresh", None, range(4000000, 4004000)), ("fresh 2", None, range(4010000, 4014000)),
             ("silence at 5%", 0.05, range(4100000, 4105000)), ("silence at 10%", 0.10, range(4100000, 4105000)))
     same = total = 0
+    sums = {}
     with Pool(jobs) as pool:
         for kind, share, seeds_ in sets:
             for w, where in (("R", None), ("U", ("minute", 0.0))):
@@ -183,12 +200,59 @@ def small(jobs):
                         total += 1
                         same += k == t
                         mark = " generous" if share is None and wilson(k, len(res))[0] > 0.05 else ""
+                        if share is None:
+                            sums[w, key, way] = sums.get((w, key, way), 0) + k
+                            sums[w, key, way, "below"] = sums.get((w, key, way, "below"), 0) + level.below(res, key, way)
                         line += f"  {key} {way} {k} ({t}){mark}"
                 print(line)
     print(f"  The same count in both programs: {same} of {total}.")
+    print("  With nothing there, the two sets together: of 8,000 in R and in U, of 16,000 in both, per cent with 99% Wilson limits (* lower limit above 5%), and of those found in R the scores below 0")
+    for key in KEYS:
+        for way in WAYS:
+            r, u = sums["R", key, way], sums["U", key, way]
+            cell = lambda k, n: f"{k:5d} {100 * k / n:5.2f}% ({100 * wilson(k, n)[0]:4.2f} to {100 * wilson(k, n)[1]:4.2f}){'*' if wilson(k, n)[0] > 0.05 else ' '}"
+            print(f"    {key:3s} {way}  R {cell(r, 8000)}  U {cell(u, 8000)}  both {cell(r + u, 16000)}  below 0 in R: {sums['R', key, way, 'below']} of {r}")
     plan = runs()[0]
     print("  The silence at 5% in U made of the test set, for the same ways, from the first run of the second program: "
           + ", ".join(f"H2 {way} {plan['silence at 5%', 'H2', way, 'U'][0]}" for way in WAYS))
+
+
+def own_cut(ps):
+    """The largest p at which at most 5% of the studies are found; None if there is none"""
+    best = None
+    for c in sorted(set(ps)):
+        if sum(q <= c + 1e-12 for q in ps) > 0.05 * len(ps):
+            break
+        best = c
+    return best
+
+
+def equal(jobs):
+    level = bench()
+    col = {"P": 0, "J": 1, "F": 2}
+    print("\nequal. U, each way cut to the largest p at which at most 5% of the 4,000 fresh studies with nothing there are found; then the studies with the silence at 5%, of 5,000, at p <= .05 and at that cut.")
+    with Pool(jobs) as pool:
+        for name, fresh, loud in (("seeds of the plan", range(2000000, 2004000), range(10000, 15000)), ("seeds of the second program", range(3000000, 3004000), range(800000, 805000))):
+            none = pool.map(level.one, [(("minute", 0.0), None, None, s) for s in fresh], chunksize=20)
+            resp = pool.map(level.one, [(("minute", 0.0), "silence", 0.05, s) for s in loud], chunksize=20)
+            for k, key in enumerate(KEYS):
+                line = f"  {name:28s} {key:3s}"
+                for way in ("P", "J", "F"):
+                    cut = own_cut([r[k][col[way]] for r in none])
+                    line += f"   {way}: {sum(level.found(resp, key, way)):5d}, at p <= {cut:.4f} {sum(r[k][col[way]] <= cut + 1e-12 for r in resp):5d}"
+                print(line)
+
+
+def shared(jobs):
+    level = bench()
+    places, _ = level.planted.worlds()
+    where = {w: st for w, _, st, _ in places}
+    print("\nshared. H2, nothing there, the 4,000 fresh studies of the plan: of the studies that a way finds in U, those that it also finds with the same seed in another world.")
+    with Pool(jobs) as pool:
+        res = {w: pool.map(level.one, [(where[w], None, None, s) for s in range(2000000, 2004000)], chunksize=20) for w in WORLDS}
+    for way in ("J", "F"):
+        base = level.found(res["U"], "H2", way)
+        print(f"  {way}: in U {sum(base)}; also in " + ", ".join(f"{w} {sum(a and b for a, b in zip(base, level.found(res[w], 'H2', way)))}" for w in WORLDS if w != "U"))
 
 
 def main(argv):
@@ -196,7 +260,7 @@ def main(argv):
     if "--jobs" in argv:
         k = argv.index("--jobs")
         jobs, argv = int(argv[k + 1]), argv[:k] + argv[k + 2:]
-    names = ("pooled", "agree", "seeds", "other", "small")
+    names = ("pooled", "agree", "seeds", "other", "small", "equal", "shared")
     parts = argv or list(names)
     if any(part not in names for part in parts):
         sys.exit("a part is one of " + ", ".join(names))
@@ -211,6 +275,10 @@ def main(argv):
         other()
     if "small" in parts:
         small(jobs)
+    if "equal" in parts:
+        equal(jobs)
+    if "shared" in parts:
+        shared(jobs)
 
 
 if __name__ == "__main__":

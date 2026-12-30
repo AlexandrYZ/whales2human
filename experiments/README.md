@@ -59522,9 +59522,9 @@ python3 -I experiments/onset-lean/recount.py --jobs 8                 # the seed
 python3 -I experiments/onset-lean/recount.py --own-seeds --jobs 8     # its own seeds, 25 minutes
 ~~~
 
-## Onset bench, a p that keeps 5% for the score against the fitted line
+## Onset bench, the level of the p for the score against the fitted line
 
-[T-5134](../tools/onset-level.md) takes the p of H and H2 of the section above in three other ways, judges their level on 4,000 studies a world that were never run, and reads H2 once on the tables as they are. [Plan](onset-level/plan.md). The program [`level.py`](onset-level/level.py) makes H and H2 with the program of the section above and the worlds with [`tools/onset_bench.py`](../tools/onset_bench.py), and reads the nine tables of [`slow-listeners/`](slow-listeners/), each checked by SHA-256. It stops without a table unless the present p gives the 64 counts that T-5080 kept for H and H2. Expect [its output](onset-level/output.txt): 415 lines.
+[T-5134](../tools/onset-level.md) takes the p of H and H2 of the section above in three other ways, judges their level on 4,000 fresh studies a world, and reads H2 once on the tables as they are. [Plan](onset-level/plan.md). The program [`level.py`](onset-level/level.py) makes H and H2 with the program of the section above and the worlds with [`tools/onset_bench.py`](../tools/onset_bench.py), and reads the nine tables of [`slow-listeners/`](slow-listeners/), each checked by SHA-256. It stops without a table unless the present p gives the 64 counts that T-5080 kept for H and H2. Expect [its output](onset-level/output.txt): 415 lines.
 
 ~~~sh
 python3 -I experiments/onset-level/test_level.py                                                  # 22 tests on made-up numbers
@@ -59532,13 +59532,13 @@ python3 -I experiments/onset-level/level.py --jobs 8 | diff experiments/onset-le
 python3 -I experiments/onset-level/level.py --quick                                                # a tenth of the studies, no check on the kept output, nothing read at the end
 ~~~
 
-Five counts were made after the first run. Three read the kept outputs: the studies found with nothing there in the eight worlds together, the two programs side by side, and the level with the seeds of the second program and with all 12,000 studies of a world. One gives the reading of the tables by the ways that the rule did not choose. One makes the worlds R and U of the tables of 2023, which have 25 weeks, with the seeds of the second program, and sets the counts beside its own. Expect [their output](onset-level/extra.txt).
+Seven counts were made after the first run. Three read the kept outputs: the studies found with nothing there in the eight worlds together, the two programs side by side, and the level with the seeds of the second program, with the 8,000 fresh studies of a world and with all 12,000. One gives the reading of the tables by the ways that the rule did not choose, and the score with any one week left out. One makes the worlds R and U of the tables of 2023, which have 25 weeks, with the seeds of the second program, and sets the counts beside its own. One cuts each way to its own 5% and counts the silences again. One counts the studies that a way finds in two worlds with one seed. Expect [their output](onset-level/extra.txt).
 
 ~~~sh
-python3 -I experiments/onset-level/extra.py | diff experiments/onset-level/extra.txt -     # a minute on eight cores
+python3 -I experiments/onset-level/extra.py | diff experiments/onset-level/extra.txt -     # 3 minutes on eight cores
 ~~~
 
-The second program was written from the plans, the tables and the earlier second programs by a second agent of the same model (Claude Code, Fable 5.2). No person recounted. [Its report](onset-level/second-count.md) lists fifteen places where the plan was unclear and nine weaknesses of the design, among them the one that leads the page. [Its output](onset-level/recount.txt) holds three runs, each under its command: the seeds of the plan, seeds of its own, and the worlds made of 2023. With the seeds of the plan it gives the counts of the first program in all 320 places.
+The second program was written from the plans, the tables and the second program of T-5080 by a second agent of the same model (Claude Code, Fable 5.2). No person recounted. [Its report](onset-level/second-count.md) lists fifteen places where the plan was unclear and nine weaknesses of the design, among them the level of the chosen way with few weeks. [Its output](onset-level/recount.txt) holds three runs, each under its command: the seeds of the plan, seeds of its own, and the worlds made of 2023. With the seeds of the plan it gives the counts of the first program in all 320 places.
 
 ~~~sh
 python3 -I experiments/onset-level/recount.py --jobs 6                 # the seeds of the plan, 2 minutes on six cores
