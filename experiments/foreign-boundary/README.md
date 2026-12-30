@@ -15,6 +15,7 @@ comparison. This is a retrospective sensitivity check, with no new test dates.
 | Full repair | 5/163 | 4/5 | 2/76 | 2.617 |
 | Full with S01 start times | 5/163 | 4/5 | 2/76 | 2.617 |
 | Full with both first-part labels hidden | 4/162 | 3/4 | 1/75 | 2.567 |
+| Full with all 104 repaired-row labels hidden | 4/152 | 3/4 | 1/65 | 2.033 |
 | Delete 77 affected original rows | 4/153 | 3/4 | 1/66 | 2.533 |
 
 A is the immediately preceding nonfocal role. B is the focal role.
@@ -93,6 +94,39 @@ Whale code from A. Two such C calls on the same recording started
 Only the latter is an unchanged example of the form in that role.
 The table cannot establish three distinct individuals or who heard whom.
 
+## Two further controls and cross-checks
+
+**Mask every repaired row.** In the full table we blanked the form on
+all 77 modified originals (including rows whose form did not change)
+and all 27 appended parts. Each row keeps its place and time. A blank
+form cannot supply a labelled neighbour, a prior form or a rival.
+The same four original hits remain among 152 eligible returns. With
+a rival, we get 1/65 against 61/30 expected. Deleting the 77 originals
+instead gives 4/153 because deletion can change adjacency.
+
+**Restrict donors to the earlier history on this tag.** Both targets
+use the same 70 eligible original five-click rows on sw061b, across
+roles, starting and ending strictly before A started. The five nearest
+neighbours of each fragment all vote for 1+1+3. This differs from
+the 57 earlier focal five-click rows in the repaired table. Donors
+may share the encounter. We still need independent labels for both
+fragments to confirm their types.
+
+**Cross-check against [#4340](../foreign-history/score.py).** After
+the independent count, the replay checks every eligible pair and hit
+identity in all five versions against the parent implementation.
+Of 158 pairs retained under full repair, 12 have different candidate
+sets. The extra pair has four options. B's two recent forms were 6i
+and 6R. The result file includes the changes by version, label
+distributions and the other-date neighbours' Euclidean distances
+in milliseconds across four gaps.
+
+**Clock check.** For the four parts starting between 7181 and 7185 s
+in the same recording, nearest starts in S01 identify four distinct
+five-click rows with matching role codes. The largest start difference
+is 0.27 ms. All four gaps per row agree. This checks table alignment
+only. These checks are exploratory and use no new recordings.
+
 ## Replay
 
 Python 3.10+ standard library, from the repository root. Obtain
@@ -100,7 +134,8 @@ Python 3.10+ standard library, from the repository root. Obtain
 and [S01 by Sharma et al.](../../SOURCES.md#s01-dominica-dialogues)
 under their source terms. Keep both outside the checkout.
 Use the [pinned repair directory](https://github.com/sergey-nechaev/whales2human/tree/0aaa32bd196cdf968538e404258dceaea8d8c581/experiments/s19a-rows)
-from the unmerged PR. Only mend.py and rows.csv are needed.
+from #4592. Only mend.py and rows.csv are needed from that directory.
+Keep this checkout’s experiments/foreign-history/score.py for the cross-check.
 
 ```sh
 d=experiments/foreign-boundary
@@ -111,6 +146,6 @@ diff -u "$d/result.txt" /tmp/foreign-recount.txt
 
 The program checks all four SHA-256 digests, runs the repairs in a
 temporary directory and independently enumerates the returns without
-importing the original scorer. Expected diff is empty. The omission
+using the original scorer. It then runs the parent cross-check. Expected diff is empty. The omission
 includes line 3608 in addition to the 76 listed rows, following the
 repair's handling of stray intervals.

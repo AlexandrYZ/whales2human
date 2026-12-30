@@ -1,5 +1,9 @@
 """Recount adjacent returns independently. Python 3.10+, standard library."""
 import csv
+import runpy
+from contextlib import redirect_stdout
+from io import StringIO
+from math import dist
 import hashlib
 import subprocess
 import sys
@@ -144,6 +148,78 @@ def follow_up(raw, full):
                   "unchanged row", r in raw)
 
 
+def final_checks(tables, dialogue, omit):
+    """Retrospective checks. Preserve adjacency and identify rows by source line."""
+    raw, full = tables["original"], tables["full"]
+    a, b = full[173:175]
+    changed = {i for i, (x, y) in enumerate(zip(raw, full), 2) if x != y}
+    assert changed == omit
+    appended = set(range(len(raw) + 2, len(full) + 2))
+    hits, summary = count(full, mask=changed | appended)
+    print("mask changed and appended", len(changed), len(appended), *summary,
+          "same hits as original", hits == count(raw)[0])
+
+    start = float(a["TsTo"])
+    earlier = [r for r in raw if r["Tag"] == a["Tag"] and float(r["TsTo"]) < start]
+    donors = list(eligible_fives(earlier))
+    assert all(float(r["TsTo"]) + float(r["Duration"]) < start for r in donors)
+    print("earlier same-tag donors", len(donors))
+    for line, target in [(175, a), (176, b)]:
+        print("same-tag before A", line, votes(earlier, target).most_common())
+
+    # Audit retained option sets as well as numerators and denominators.
+    parent = runpy.run_path(str(Path(__file__).resolve().parents[1]
+                                / "foreign-history" / "score.py"))
+    for name, rows in tables.items():
+        marks = [parent["mark"](i, r) for i, r in enumerate(rows, 2)]
+        with redirect_stdout(StringIO()):
+            cases = list(parent["parent"](marks))
+        options = {(x.rec, x.start, y.start): opts for x, y, _, opts in cases}
+        matches = {(x.rec, x.start, y.start) for x, y, _, _ in cases if x.form == y.form}
+        keys = set()
+        independent, _ = count(rows, pairs=keys)
+        assert len(cases) == len(keys) and options.keys() == keys and matches == independent
+        if name == "original":
+            base = options
+        print("parent", name, "pairs", len(keys), "hits", len(matches),
+              "added", len(keys - base.keys()), "lost", len(base.keys() - keys),
+              "changed options", sum(options[k] != base[k] for k in keys & base.keys()))
+        if name == "full":
+            key = (a["REC"], start, float(b["TsTo"]))
+            history, = [h for x, y, h, _ in cases if (x.rec, x.start, y.start) == key]
+            print("extra pair options", sorted(options[key]), "recent B", [r.form for r in history])
+
+    # Compare four split fragments to the nearest start on the same S01 recording.
+    source = [r for r in read(dialogue) if r["REC"] == a["REC"]]
+    parts = [r for r in full if r["REC"] == a["REC"] and 7181 < float(r["TsTo"]) < 7185]
+    assert len(parts) == 4
+    aligned = [min(source, key=lambda s: abs(float(s["TsTo"]) - float(r["TsTo"])))
+               for r in parts]
+    assert len({s["TsTo"] for s in aligned}) == 4
+    for r, s in zip(parts, aligned):
+        assert r["Whale"] == s["Whale"] and float(r["nClicks"]) == float(s["nClicks"]) == 5
+    print("S01 distinct fragments", len(parts), "largest start difference ms",
+          round(1000 * max(abs(float(r["TsTo"]) - float(s["TsTo"]))
+                           for r, s in zip(parts, aligned)), 4),
+          "largest gap difference s", max(abs(x-y) for r, s in zip(parts, aligned)
+                                          for x, y in zip(gaps(r), gaps(s))))
+
+    pool = [r for r in eligible_fives(raw) if r["Date"] not in {"02-03-2015", "02-מרץ-2015"}]
+    for label, sample in [
+        ("same-day source forms", [r for r in eligible_fives(raw)
+                                   if r["Date"] in {"02-03-2015", "02-מרץ-2015"}]),
+        ("earlier focal five-click forms", [r for r in full if r["Tag"] == a["Tag"]
+            and r["Focal"] == "1.0" and float(r["nClicks"]) == 5
+            and float(r["TsTo"]) + float(r["Duration"]) < start]),
+    ]:
+        print(label, Counter(r["guy_coda_type"] for r in sample).most_common())
+    print("other-date donor forms", Counter(r["guy_coda_type"] for r in pool).most_common())
+    for line, target in [(175, a), (176, b)]:
+        nearest = sorted((dist(gaps(r), gaps(target)), r["Date"].replace("מרץ", "03").replace("מאי", "05"))
+                         for r in pool)[:5]
+        print("other-date neighbours ms", line, [(round(x*1000, 3), day) for x, day in nearest])
+
+
 def main(source, dialogue, repair):
     check(source, "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
     check(dialogue, "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2")
@@ -181,6 +257,7 @@ def main(source, dialogue, repair):
                 print("mask", mask, *s, "same hits as original", h == base)
 
     follow_up(raw, tables["full"])
+    final_checks(tables, dialogue, omit)
 
 
 if __name__ == "__main__":
