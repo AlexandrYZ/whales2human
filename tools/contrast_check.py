@@ -5,6 +5,7 @@ Python 3.9 or later, standard library only.
 """
 import argparse
 import math
+from collections.abc import Mapping
 from copy import deepcopy
 
 
@@ -72,6 +73,7 @@ def _count(value, minimum):
 def median_folds(group_sizes, k):
     """Training counts and constraints for each nonempty leave-one-group-out fold.
 
+    Pass an iterable of counts. For counts keyed by group, use counts.values().
     Assumes the same rows and unweighted median of the first min(k, n)
     neighbors. Changing a feature can only reorder them. Return None for
     missing counts and an empty list when there are no test cases.
@@ -79,6 +81,8 @@ def median_folds(group_sizes, k):
     _count(k, 1)
     if group_sizes is None:
         return None
+    if isinstance(group_sizes, Mapping):
+        raise ValueError("pass counts.values() because iterating over a mapping yields group IDs")
     sizes = list(group_sizes)
     for n in sizes:
         if n is not None:

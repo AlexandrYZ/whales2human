@@ -1,8 +1,10 @@
 """Offline checks for contrast_check.py. Run python3 -I tools/test_contrast_check.py."""
 import math
+from collections import Counter
 from pathlib import Path
 import subprocess
 import sys
+from types import MappingProxyType
 import unittest
 
 HERE = Path(__file__).resolve().parent
@@ -88,6 +90,14 @@ class Support(unittest.TestCase):
         self.assertEqual(c.median_folds([2, 5, 0, 4], 9),
                          [(9, "forced tie"), (6, "forced tie"), (7, "forced tie")])
         self.assertEqual(c.median_folds([3, 10], 9), [(10, "not ruled out"), (3, "forced tie")])
+
+    def test_group_ids_are_not_counts(self):
+        counts = {1: 10, 2: 10, 3: 10}
+        for groups in (counts, Counter(counts), MappingProxyType(counts)):
+            with self.subTest(kind=type(groups).__name__):
+                with self.assertRaisesRegex(ValueError, r"\.values\(\)"):
+                    c.median_folds(groups, 9)
+                self.assertEqual(c.median_folds(groups.values(), 9), [(20, "not ruled out")] * 3)
 
     def test_unsupported_folds(self):
         self.assertIsNone(c.median_folds(None, 9))
