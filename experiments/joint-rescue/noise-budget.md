@@ -1,0 +1,142 @@
+# More weak hits at the fixed cuts, fewer at equal alarm counts
+
+30 December 2026 · [T-4992](../../theories/current/joint-rescue.md) · @eugeneasib with OpenAI Codex · [Plan before scoring](https://github.com/eugeneasib/whales2human/blob/8fd780ab2a0a0aba00db24b22e32299d2f876ec7/experiments/joint-rescue/noise-budget-plan.md) · [S4992M](../../SOURCES.md#s4992m), project MIT
+
+**The proposed pair failed the 30% target.** On fresh synthetic scenes the noise-scaled classifier and pulse rule (H) found 237 of 16,000 weak target views. The two-classifier control (C) found 153. H lost 17 hits and gained 101. Joint misses fell from 15,847 to 15,763, a relative reduction of **0.530%** (paired 95% interval 0.309% to 0.778%). Both passed the preset alarm caps and covered all windows. Across the 16 cells the smallest change in hits was zero for weak targets and +3 for strong targets. H still missed 998 of 1,000 weak targets at offset 1 in V Double.
+
+**Alarm cost changed the conclusion.** H raised 96 alarms and C raised 25 in 32,000 background views. At the same realized cost of 25, H kept 95 of C's hits, lost 58 and gained seven, giving **102 versus 153**. This second comparison uses the evaluation backgrounds retrospectively, so it cannot set a deployment cutoff. Development showed the same reversal at five alarms. We made no change to the rules after development.
+
+Normalizing the original two classifiers alone reduced hits from 153 to 138 at their frozen cuts and saved three alarms. With global scaling the pulse rule contributed zero weak hits at the joint cutoff. With conditional scaling it added 31 hits beyond the classifier's 206. Running those same components at their own cutoffs gave 284 hits at a cost of 179 alarms. A low overlap by itself does not establish a good trade-off. All four phase-contrast intervals on the check include zero. Poor sensitivity limits the interpretation.
+
+These results reject this setting for the proposed rescue. A different experiment would need a source of information that separates weak pulses from rivals at the high-score end, together with a fresh check of the total alarm cost. The [historical Linux cutoff discrepancy](https://github.com/DenisSergeevitch/whales2human/pull/5116) remains open. This comparison uses Windows throughout.
+
+## Why compare the pairs?
+
+[The suggestion by @ivanbaluta](https://github.com/DenisSergeevitch/whales2human/issues/4995#issuecomment-8212223374) compares fixed offsets to a randomized training grid while keeping paired losses and gains. We added two factors. First, use the initial 128 samples to select a quieter or louder reference distribution for each detector. Second, replace the randomized classifier with a fixed four-pulse path rule. This distinguishes a change in score scale from a change in what gets a second vote.
+
+- **C**, the control, combines Variable trained at offset zero (F0) with Variable trained at one random offset per pair (R).
+- **N** keeps the two classifiers and scales each by the noise stratum. A lowercase n marks such a component.
+- **B** combines F0 with a fixed dynamic-programming score E. That score is also one feature available to Variable. These detectors share inputs.
+- **H**, the primary candidate, combines F0 with E using the noise strata.
+
+In every pair the larger standardized score must strictly exceed one cutoff. That cutoff is the highest 11th-ranked score from the 16 calibration cells. This counts an alarm from either detector and collapses duplicates in each window. There were 15,296 quieter and 16,704 louder views in the reference pool. In the separate threshold pool of 32,000 views, C, N, B and H raised 44, 42, 61 and 94 alarms. All 13 rules topped out at 10 per 2,000 in their worst calibration cell. Counting equality would have given 11. The evaluation cap of 1% in each cell includes all backgrounds and a separate check on the weak-pair subset.
+
+Each target is scored once per 256 ms view. Cells across phases and interference conditions reuse the same underlying index. An increase in the number of views is not an increase in independent scenes. There are no independent encounters, dates, callers or recipients in this simulation. It cannot measure alarms per hour or between-window duplicates.
+
+## Frozen check
+
+Each rule faces 16,000 weak and 16,000 strong target views, plus 32,000 background views. Each of the 16 cells contains 1,000 weak targets. The two panels supply 2,000 distinct weak (panel, index) groups in total. Every group contributes eight views. Zero abstentions. The maxima give the worst alarm counts per 2,000 backgrounds and per 1,000 weak-pair backgrounds.
+
+| Rule | Strict cut | Weak hits | Misses | Strong hits | Alarms | Max all / weak | Worst weak hits | Within budget |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| F0 | 7.764256 | 192 | 15808 | 759 | 40 | 8 / 3 | 1 | yes |
+| F1 | 7.707633 | 235 | 15765 | 899 | 47 | 8 / 2 | 2 | yes |
+| F2 | 8.126612 | 174 | 15826 | 649 | 33 | 7 / 2 | 1 | yes |
+| F3 | 8.030405 | 168 | 15832 | 623 | 32 | 6 / 2 | 1 | yes |
+| R | 8.598622 | 139 | 15861 | 511 | 20 | 4 / 2 | 0 | yes |
+| E | 6.271686 | 62 | 15938 | 142 | 149 | 16 / 8 | 2 | yes |
+| F0n | 7.719041 | 206 | 15794 | 801 | 42 | 7 / 3 | 1 | yes |
+| Rn | 8.746912 | 124 | 15876 | 458 | 17 | 4 / 2 | 0 | yes |
+| En | 6.613900 | 78 | 15922 | 103 | 137 | 15 / 8 | 3 | yes |
+| C | 8.598622 | 153 | 15847 | 585 | 25 | 5 / 2 | 1 | yes |
+| N | 8.746912 | 138 | 15862 | 522 | 22 | 5 / 2 | 1 | yes |
+| B | 7.764256 | 192 | 15808 | 759 | 40 | 8 / 3 | 1 | yes |
+| H | 7.719041 | 237 | 15763 | 822 | 96 | 9 / 6 | 2 | yes |
+
+Paired comparisons with C. Loss/gain counts refer to weak hits. Equal-alarm columns describe a retrospective comparison at the largest shared pooled count reachable by raising thresholds. They do not change the frozen decisions.
+
+| Pair | Lost / gained | Strong lost / gained | Alarms lost / gained | Reduction in misses, % (95% interval) | Equal alarms | Lost / gained there |
+| --- | --- | --- | --- | --- | ---: | --- |
+| N | 18 / 3 | 76 / 13 | 4 / 1 | -0.095 (-0.165 to -0.038) | 22 | 10 / 15 |
+| B | 22 / 61 | 67 / 241 | 2 / 17 | 0.246 (0.113 to 0.391) | 25 | 35 / 14 |
+| H | 17 / 101 | 58 / 295 | 3 / 74 | 0.530 (0.309 to 0.778) | 25 | 58 / 7 |
+
+At the joint threshold, the left and right columns count weak targets found by each component, including the overlap. In the last two columns, combining the two separately calibrated votes spends a different budget.
+
+| Pair | Left | Right | Both | Neither | Misses at separate cuts | Alarms at separate cuts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| C | 97 | 139 | 83 | 15847 | 15786 | 42 |
+| N | 98 | 124 | 84 | 15862 | 15784 | 43 |
+| B | 192 | 0 | 0 | 15808 | 15746 | 189 |
+| H | 206 | 31 | 0 | 15763 | 15716 | 179 |
+
+Descriptive 95% intervals conditional on the fitted models and calibration. The last columns count alarms on Silent backgrounds with no replacement. Each qualifying index supplies four views.
+
+| Pair | Miss rate, % | Alarm rate, % | Worst weak recall, % | Silent N | Silent V |
+| --- | --- | --- | --- | ---: | ---: |
+| C | 98.737 to 99.319 | 0.028 to 0.138 | 0.000 to 0.200 | 0/1236 | 0/1164 |
+| N | 98.838 to 99.406 | 0.022 to 0.125 | 0.000 to 0.200 | 0/1236 | 0/1164 |
+| B | 98.469 to 99.112 | 0.056 to 0.206 | 0.000 to 0.300 | 0/1236 | 0/1164 |
+| H | 98.125 to 98.894 | 0.172 to 0.438 | 0.000 to 0.500 | 2/1236 | 0/1164 |
+
+Matched minus mean mismatched fixed-model recall, averaged over test offsets. In percentage points, N Free 0.042 (-0.233 to 0.342), N Double -0.008 (-0.100 to 0.083), V Free -0.033 (-0.125 to 0.050), V Double 0.058 (-0.008 to 0.150). [All cells, paired changes and component counts](noise-check.txt).
+
+## Development
+
+Each rule faces 8,000 weak and 8,000 strong target views, plus 16,000 background views. Each of the 16 cells contains 500 weak targets. The two panels supply 1,000 distinct weak (panel, index) groups in total. Every group contributes eight views. Zero abstentions. The maxima give the worst alarm counts per 1,000 backgrounds and per 500 weak-pair backgrounds.
+
+| Rule | Strict cut | Weak hits | Misses | Strong hits | Alarms | Max all / weak | Worst weak hits | Within budget |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| F0 | 7.764256 | 92 | 7908 | 390 | 14 | 3 / 1 | 0 | yes |
+| F1 | 7.707633 | 113 | 7887 | 427 | 16 | 4 / 2 | 1 | yes |
+| F2 | 8.126612 | 82 | 7918 | 300 | 4 | 1 / 1 | 0 | yes |
+| F3 | 8.030405 | 87 | 7913 | 308 | 4 | 1 / 1 | 0 | yes |
+| R | 8.598622 | 63 | 7937 | 260 | 3 | 1 / 1 | 0 | yes |
+| E | 6.271686 | 38 | 7962 | 54 | 57 | 6 / 5 | 0 | yes |
+| F0n | 7.719041 | 103 | 7897 | 393 | 15 | 4 / 1 | 0 | yes |
+| Rn | 8.746912 | 60 | 7940 | 236 | 2 | 1 / 1 | 0 | yes |
+| En | 6.613900 | 36 | 7964 | 56 | 61 | 8 / 5 | 0 | yes |
+| C | 8.598622 | 68 | 7932 | 291 | 5 | 1 / 1 | 0 | yes |
+| N | 8.746912 | 66 | 7934 | 264 | 4 | 1 / 1 | 0 | yes |
+| B | 7.764256 | 92 | 7908 | 390 | 14 | 3 / 1 | 0 | yes |
+| H | 7.719041 | 121 | 7879 | 409 | 38 | 5 / 2 | 1 | yes |
+
+Paired comparisons with C. Loss/gain counts refer to weak hits. Equal-alarm columns describe a retrospective comparison at the largest shared pooled count reachable by raising thresholds. They do not change the frozen decisions.
+
+| Pair | Lost / gained | Strong lost / gained | Alarms lost / gained | Reduction in misses, % (95% interval) | Equal alarms | Lost / gained there |
+| --- | --- | --- | --- | --- | ---: | --- |
+| N | 4 / 2 | 33 / 6 | 1 / 0 | -0.025 (-0.088 to 0.038) | 4 | 3 / 6 |
+| B | 8 / 32 | 28 / 127 | 0 / 9 | 0.303 (0.102 to 0.517) | 5 | 14 / 12 |
+| H | 4 / 57 | 32 / 150 | 0 / 33 | 0.668 (0.364 to 1.037) | 5 | 33 / 5 |
+
+At the joint threshold, the left and right columns count weak targets found by each component, including the overlap. In the last two columns, combining the two separately calibrated votes spends a different budget.
+
+| Pair | Left | Right | Both | Neither | Misses at separate cuts | Alarms at separate cuts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| C | 43 | 63 | 38 | 7932 | 7900 | 14 |
+| N | 39 | 60 | 33 | 7934 | 7895 | 15 |
+| B | 92 | 0 | 0 | 7908 | 7870 | 71 |
+| H | 103 | 18 | 0 | 7879 | 7861 | 76 |
+
+Descriptive 95% intervals conditional on the fitted models and calibration. The last columns count alarms on Silent backgrounds with no replacement. Each qualifying index supplies four views.
+
+| Pair | Miss rate, % | Alarm rate, % | Worst weak recall, % | Silent N | Silent V |
+| --- | --- | --- | --- | ---: | ---: |
+| C | 98.763 to 99.500 | 0.006 to 0.069 | 0.000 to 0.000 | 0/1308 | 0/1208 |
+| N | 98.787 to 99.525 | 0.000 to 0.063 | 0.000 to 0.000 | 0/1308 | 0/1208 |
+| B | 98.362 to 99.287 | 0.025 to 0.163 | 0.000 to 0.000 | 1/1308 | 0/1208 |
+| H | 97.925 to 99.013 | 0.106 to 0.413 | 0.000 to 0.400 | 1/1308 | 0/1208 |
+
+Matched minus mean mismatched fixed-model recall, averaged over test offsets. In percentage points, N Free -0.150 (-0.600 to 0.283), N Double 0.050 (-0.067 to 0.217), V Free -0.117 (-0.283 to 0.017), V Double -0.017 (-0.100 to 0.050). [All cells, paired changes and component counts](noise-dev.txt).
+
+## Reproduction and limits
+
+Use Windows x64, CPython 3.12.16 (15 December 2026), default NumPy dispatch and the [pinned packages and split](noise-budget-plan.md). From this directory use a private writable DIR in place of the example below. The commands shown are for a shell with UTF-8 output redirection.
+
+```sh
+python -IB noise_budget.py prepare DIR --jobs 6
+python -IB noise_budget.py dev DIR --jobs 6
+python -IB noise_recount.py DIR dev > DIR/dev-recount.json
+python -IB noise_report.py DIR dev
+python -IB noise_budget.py check DIR --jobs 6
+python -IB noise_recount.py DIR check > DIR/check-recount.json
+python -IB noise_report.py DIR check
+```
+
+The three generation commands refit from identical training matrices. From scratch they are computationally expensive. We reused eight training and four calibration feature blocks generated on Windows using the same library versions and CPython 3.12.14. A local launcher checked source hashes and omitted unrelated detector imports. The public driver can generate the features from scratch. It checks all five training input digests at each stage. Preparation also checks the previous score digest on all 4,000 calibration backgrounds per mode and phase. A different build may fail the exact checks. Record that failure before comparing outcomes. We did not open the earlier test in this experiment.
+
+For speed the scoring driver shares the steering transform across its three consumers within one phase. Each worker checks its first computed block against the unmodified calculation. Preparation used cached features and regenerated the waveform prefixes. The previous five-model study used a different calibration rule. Its old test numbers are context only. For a fresh build the block order, scores and versions in [the driver](noise_budget.py) define this calculation.
+
+The [recount](noise_recount.py) starts from the standardized scores. It uses heaps, separate votes, intersections and tie-preserving counts. The [report](noise_report.py) checks every pair's decision digest and margins against that recount. Its intervals use 2,000 resamples of whole indices by panel and strength. Sparse cells can give degenerate intervals. No correction for multiple descriptive comparisons. The frozen primary decision requires a 30% reduction, positive lower bound, sufficient coverage, compliance with all caps, and no loss in any critical cell. A cell with zero sensitivity cannot support robustness.
+
+The score tables round thresholds for display. The programs use full precision. See `frozen.json` in DIR for exact thresholds and calibration counts. In the text tables Lost and New use C as reference except where the header specifies the same model at phase zero. The separate-vote columns use each detector's standalone cut. All rows are generated aggregates. No waveform arrays, trained models or individual observations are distributed. No field or animal response was tested.
