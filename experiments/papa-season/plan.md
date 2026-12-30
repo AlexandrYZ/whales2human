@@ -2,6 +2,8 @@
 
 30 December 2026, @lemonleks. Public before a recording of the summers and winters that are counted was opened.
 
+*Corrections of 30 December, after the count. (1) Nobody of us had looked at anything from these summers and winters before the plan was public at 17:51:05 UTC. But the program had been started twelve seconds before that, by mistake. It was stopped after a minute, the answers for the 17 days that it had finished were deleted unseen, and the reading began anew at 17:52:03. The tables were public at 18:18:40, before the count at 18:21:16. (2) "Every fourth piece" is one of four, by lot. (3) Kohlman and others give a depth of 900 m for their hydrophone at this station, the archive 475 m. That theirs are the same recordings is our reading.*
+
 **The question.** Off Monterey, California, sperm whales are heard more in winter than in summer. In the open Gulf of Alaska it is the other way round. [Oestreich and others 2024](https://doi.org/10.1186/s40462-024-00500-x) set the two side by side and find that whales which follow their food with the seasons fit best. But the series are of different years. Those of the open Gulf ended in 2001 and 2012 ([Mellinger and others 2004](https://doi.org/10.1111/j.1748-7692.2004.tb01140.x), [Diogou and others 2019](https://doi.org/10.1016/j.dsr.2019.05.007)), the one off Monterey began in 2015. Our [page on the whole coast](../../theories/current/northeast-pacific-summary.md#what-would-settle-it) names what is missing: a place further north in the same years.
 
 There is open sound for it. NOAA listens at Ocean Station Papa, 50° north, 145° west, with a hydrophone of its [Ocean Noise Reference Stations](https://doi.org/10.7289/V5M32T0D). The archive holds sound of 13 July 2019 to 30 July 2020 and of 16 August 2020 to 24 August 2022 that the makers call good, up to 2,000 Hz. The clicks of a sperm whale reach lower than that. [Kohlman and others 2024](https://doi.org/10.1029/2023JC020167) write that they ran a program for such clicks over a part of these recordings, but tell no result. We looked for a count of sperm whales in them and found none.
@@ -73,7 +75,7 @@ python3 -B season.py days "$work"                       # monterey.csv, from two
 python3 -B season.py laid
 python3 -B season.py tell "$work/told"                  # told.txt
 python3 -B season.py months                             # months.csv
-mv wide.txt "$work" && python3 -B season.py wide        # some minutes
+python3 -B season.py wide "$work/wide" && cmp wide.txt "$work/wide.txt"        # some minutes
 # The tables, from NOAA's sound. One day, 45 MB, half a minute: its 24 rows are held against those here
 python3 -B read.py whales "$work"                       # the rows that are laid in, 60 MB
 python3 -B read.py read 02 "$work" 20201005 1

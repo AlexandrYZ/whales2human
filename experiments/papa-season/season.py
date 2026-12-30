@@ -3,7 +3,7 @@
 python3 season.py learn                 what spring and autumn teach: marks at each noise, and how alike neighbouring files are
 python3 season.py days FOLDER           monterey.csv: the authors' yes or no for each summer and winter day off Monterey, from two files of theirs in FOLDER
 python3 season.py laid                  are laid rows found alike in summer and in winter at equal noise?
-python3 season.py wide                  wide.txt: how much the limits must be widened, from made-up seas with the real noise of summer and winter. Uses no mark of theirs
+python3 season.py wide [OUT]            wide.txt: how much the limits must be widened, from made-up seas with the real noise of summer and winter. Uses no mark of theirs
 python3 season.py tell OUT              the count, once. Writes OUT.txt, which must not exist
 python3 season.py months                months.csv: every month of the three years, days, pieces, noise, marks and pace. After the count
 """
@@ -247,7 +247,7 @@ def sea(q, p, parts, rng):
     return (z < scipy.stats.norm.ppf(p)).astype(float)
 
 
-def wide(n=500):
+def wide(out=HERE / "wide", n=500):
     """The limits are widened until no more than 5% of the made-up seas without a season are called "more in summer", in either kind of sea. Then the same with new seas, and with seas that have a season"""
     q, _ = pieces(TEST, marks=False)
     past, _ = pieces(LEARN)
@@ -274,7 +274,7 @@ def wide(n=500):
             print(say[-1], flush=True)
     say.append(f'{"fine" if worst <= 0.08 else "NOT FINE, no verdict"}: new seas without a season are called "{MORE}" in {worst:.1%} at the most, 8% are allowed')
     print(say[-1])
-    write(HERE / "wide", say)
+    write(out, say)
 
 
 def widening():

@@ -203,11 +203,18 @@ def table(station, work, months, out):
     for f, x in (("pieces", t.sort_values(["begin", "piece"])), ("laid", pd.DataFrame(laid, columns=["begin", "piece", "noise", "whale", "level", "score", "clicks", "clock", "thump", "own", "arrives"]))):
         x.to_csv(out / f"{f}-{name}.csv.gz", index=False, compression=dict(method="gzip", mtime=0))
     print(f"{name}: {len(t):,} pieces of {len(q):,} files, {len(laid) // len(LEVELS):,} with a laid row")
-    for f in HERE.glob(f"pieces-{station}-*.csv.gz"):  # a day read again is held against the table that is here
-        old, new = pd.read_csv(f).set_index(["begin", "piece"]), pd.read_csv(out / f"pieces-{name}.csv.gz").set_index(["begin", "piece"])
-        both = old.index.intersection(new.index)
-        if len(both) and f.resolve() != (out / f"pieces-{name}.csv.gz").resolve():
-            print(f"{(old.loc[both].compare(new.loc[both]).shape[0])} of {len(both)} pieces have another answer in {f.name}")
+    differ = 0
+    for kind, key in (("pieces", ["begin", "piece"]), ("laid", ["begin", "piece", "level"])):  # what is read again is held against the tables that are here
+        new = pd.read_csv(out / f"{kind}-{name}.csv.gz").set_index(key)
+        for f in HERE.glob(f"{kind}-{station}-*.csv.gz"):
+            old = pd.read_csv(f).set_index(key)
+            both = old.index.intersection(new.index)
+            if len(both) and out != HERE:
+                n = old.loc[both].compare(new.loc[both]).shape[0]
+                differ += n
+                print(f"{n} of {len(both)} rows have another answer in {f.name}")
+    if differ:
+        raise SystemExit("not the same as the tables here")
 
 
 if __name__ == "__main__":

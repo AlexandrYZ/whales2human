@@ -1,11 +1,23 @@
-"""Looked at after the count: how much of the plain difference between summer and winter goes with the noise? python3 after.py > after.txt"""
+"""Looked at after the count
+
+python3 after.py > after.txt          how much smaller is the difference between summer and winter if the noise is matched, and days as the older papers count them
+python3 after.py ship > ship.txt      the pieces that the rule of the thump set aside, against the lines of the seismic ship Marcus G. Langseth in July and August 2021. Fetches one page
+"""
+
+import html
+import re
+import sys
+import urllib.request
 
 import numpy as np
+import pandas as pd
 
 # isort: split
 import season
 
 KEYS = dict(columns={True: "summer", False: "winter"})
+LINES = "https://www.marine-geo.org/tools/events/4478"  # Marine Geoscience Data System, cruise MGL2105 (Queen Charlotte fault), chief scientist Lindsay Worthington
+PAPA, SPEED = (50.2, -145.1), 1.49  # degrees, km/s
 
 
 def main():
@@ -18,7 +30,7 @@ def main():
     t["mean"] = (100 * t["mean"]).round(1)
     print(t.to_string())
 
-    print("\nThe same whales with the other noise: what a season would give with the noise of the other one, from its own share at each dB")
+    print("\nThe shares weighted anew: what the marks of a season would be with the noise of the other one, from its own share at each dB")
     for d, g in q.groupby("deployment"):
         curve = g.groupby(["warm", "c"]).mark.agg(["size", "mean"])
         for warm, name in ((True, "summer"), (False, "winter")):
@@ -32,7 +44,7 @@ def main():
     print(season.text("noise held", (held, held * 0), w))
     part = 100 * (1 - held[:, 3] / plain[:, 3])
     low, high = np.percentile(part[0] + (part[1:] - part[0]) * w, [5, 95])
-    print(f"So {part[0]:.0f}% of the plain difference goes with the noise ({low:.0f} to {high:.0f}%, the same draws of fortnights for both)")
+    print(f"Matched for noise the difference is {part[0]:.0f}% smaller ({low:.0f} to {high:.0f}%, the same draws of fortnights for both). Over 100% it turns round")
 
     print("\nDays, as the older papers count them: a day with six files has at least one mark")
     six = q[q.groupby("day").begin.transform("nunique") == 6]
@@ -44,10 +56,11 @@ def main():
         s = s.groupby([s.index.get_level_values(0).str[:6]]).agg(["size", "mean"]).round(3)
         print(f"four pieces of {low} to {low + 4} dB from each day that has them:", s.T.to_string().replace("\n", " | "))
 
-    print("\nThe rule of the thump set aside 30 pieces, 26 of them from 21 July to 20 August 2021, when airguns were heard. Without this rule:")
     keep, season.THUMP = season.THUMP, np.inf
     r, _ = season.pieces(season.TEST)
     season.THUMP = keep
+    out = r[r.thump >= keep]
+    print(f"\nThe rule of the thump set aside {len(out)} pieces, {int(out.day.between('2021-07-21', '2021-08-20').sum())} of them from 21 July to 20 August 2021, when airguns were heard. Without this rule:")
     print(season.text("summer minus winter at equal noise", season.Count(r).run(r.mark.to_numpy()), w))
 
     print("\nThe middle noise of the season, dB:", q.groupby("season").noise.median().to_dict())
@@ -55,5 +68,31 @@ def main():
     print("Middle height of the clicks of a marked piece, dB over the noise and dB of counts as they arrive:", {KEYS["columns"][w]: (g["over"].median(), g["level"].median()) for w, g in k.groupby("warm")})
 
 
+def ship():
+    """Was a line being shot when the sound of a piece was made? The way from the ship to Papa takes 8 to 12 minutes"""
+    page = urllib.request.urlopen(urllib.request.Request(LINES, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read().decode("utf8", "replace")
+    page = re.sub(r"(\|\s*)+", "|", re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", "|", page))))
+    ends = re.findall(r"\|(Start|Stop)\|([\d.]+)° W ([\d.]+)° N\|(\d{4}-\d\d-\d\dT[\d:]+)", page)
+    lines = pd.DataFrame([(pd.Timestamp(a[3]), pd.Timestamp(b[3]), *map(float, (a[2], a[1], b[2], b[1]))) for a, b in zip(ends[::2], ends[1::2]) if (a[0], b[0]) == ("Start", "Stop")], columns=["begin", "end", "lat1", "lon1", "lat2", "lon2"])
+
+    def far(lat, lon):
+        a, b, c = np.radians(lat), np.radians(PAPA[0]), np.radians(-lon - PAPA[1])
+        return 6371 * np.arccos(np.sin(a) * np.sin(b) + np.cos(a) * np.cos(b) * np.cos(c))
+
+    lines["km"] = (far(lines.lat1, lines.lon1) + far(lines.lat2, lines.lon2)) / 2
+    print(
+        f"{len(lines)} lines from {lines.begin.min()} to {lines.end.max()}, {(lines.end - lines.begin).sum()} of shooting, ends {min(far(lines.lat1, lines.lon1).min(), far(lines.lat2, lines.lon2).min()):.0f} to {max(far(lines.lat1, lines.lon1).max(), far(lines.lat2, lines.lon2).max()):.0f} km from Papa"
+    )
+    season.THUMP = np.inf
+    q, _ = season.pieces(season.TEST)
+    out = q[q.thump >= -4]
+    hit = [bool(((lines.begin <= t - pd.to_timedelta(lines.km / SPEED, unit="s")) & (t - pd.to_timedelta(lines.km / SPEED, unit="s") <= lines.end)).any()) for t in out["at"] + pd.to_timedelta(200 * out.piece + 100, unit="s")]
+    month = out.day.between("2021-07-21", "2021-08-20")
+    print(f"{len(out)} pieces set aside by the rule of the thump, {int(month.sum())} of them from 21 July to 20 August 2021. The middle of {sum(np.array(hit) & month)} of these falls into a line, and of {sum(np.array(hit) & ~month)} of the others")
+    all_ = q[q.day.between("2021-07-21", "2021-08-20")]
+    shot = [bool(((lines.begin <= t - pd.to_timedelta(lines.km / SPEED, unit="s")) & (t - pd.to_timedelta(lines.km / SPEED, unit="s") <= lines.end)).any()) for t in all_["at"] + pd.to_timedelta(200 * all_.piece + 100, unit="s")]
+    print(f"of all {len(all_)} pieces of these days {np.mean(shot):.0%} fall into a line")
+
+
 if __name__ == "__main__":
-    main()
+    ship() if sys.argv[1:] == ["ship"] else main()
