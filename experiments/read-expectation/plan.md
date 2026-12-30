@@ -62,8 +62,10 @@ For both batches keep W at its original positions in its own copy, even if both 
 Require the [#5112 output](https://github.com/ivanbaluta/whales2human/blob/525f5d6dbe0e5452aebfc2c5d4fdc0c39438e40a/experiments/noise-divisor/results.txt) on 1984-2111. Check 6221 R, 18355 W, zero ties, 5957 pairs across all 128 records and group counts 2295, 1691, 1124, 847 in original NN NF FN FF order. Require these record-weighted means in order ZZ JZ ZY JY DZ DY HZ HJ I to 1e-7 absolute.
 
 - L +0.0067674, +0.0002928, +0.0091923, +0.0008319, +0.0064746, +0.0083604, -0.0024250, -0.0005391, -0.0018859.
-- C8 -0.0000418, -0.0000322, -0.0001123, -0.0000448, -0.0000096, -0.0000675, +0.0000705, -0.0000126, +0.0000579.
+- C8 -0.0000418, -0.0000322, -0.0001123, -0.0000448, -0.0000096, -0.0000675, +0.0000705, +0.0000126, +0.0000579.
 - Net8 +0.0068091, +0.0003250, +0.0093046, +0.0008767, +0.0064842, +0.0084279, -0.0024954, -0.0005517, -0.0019437.
+
+Correction, 30 December 2026, before the prediction run. The original plan transcribed the HJ C8 replay target with a minus sign. The linked #5112 output gives +0.0000126, also equal to JZ minus JY at the displayed precision. This fixes that one sign only.
 
 ## Derivation and forecast lock
 
