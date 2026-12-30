@@ -15,3 +15,10 @@
 **What we knew before.** E. Mitchell and V. M. Kozicki (1984), [Reproductive condition of male sperm whales taken off Nova Scotia](https://storage.googleapis.com/nmfs_odp_swfsc/Publications/Files/CR/1984/1984XG.pdf#page=257), sampled 86 of the 109 males that this station took from 1964 to 1972. They write that at least 23 males over 45 feet were caught in late May and June, "possibly males migrating northward". So a part of the answer is in print, in the direction that we expect. One of our readers named the lengths of four whales in its report: three of 32 to 34 feet on 24 June 1972 and one of 35 on 19 September 1972. `power` works with the lengths dealt out by lot. No other length has been looked at by date.
 
 **What we print** ([`catches.py`](catches.py) `count`, once). All males with a length. For each year with males on both sides the mean of August to October less that of the other months, then the mean over the years with the weight a b / (a + b) for a and b males on the two sides, and in how many of the 180 ways it is as low. The same in the 6 ways, with gaps of 5 and 11 days, for males of 35 feet and more, for those of 37 feet and more, which is where the sound begins, for each year alone, and for the males of 1972 that have one of the other side within 50 km. The mean of each month. We expect fewer feet from August to October.
+
+**Added on 30 December, after the comparison.** The words above are left as they were. More exactly:
+
+- Of the 14 groups 13 enter the comparison, with 101 males. The one of 1967 stands alone in its year and is left out
+- Groups are made within a year and within one side, so no group has days of both sides. In each of the 180 ways every year keeps its number of groups on the side of August to October
+- The table names two females, of 52 and 62 feet, both left out here. Mitchell and Kozicki write that only males were taken from 1964 to 1972. We keep what the table says
+- Mitchell and Kozicki could examine nearly all of the 109 males (98%). 86 is the number of those from which they took samples of the testes

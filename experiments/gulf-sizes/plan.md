@@ -65,3 +65,5 @@ No whale was seen, and the sex is not known. Two whales of one length have the s
 ## Correction
 
 **Added on 30 December, after the count.** The words above are left as they were. "The tallest good peak from 4.3 ms on" is taken from the column `peaks` of [peaks.csv.gz](../whale-minutes/peaks.csv.gz), not from the column `pulses` as the text says. The program was right and ran as it stood here. With the column `pulses` from 4.3 ms on the difference is -0.53 ms, and 1.7% of the turns give as little ([output](after.txt)). The season `2023` was recorded until February 2024, its last track with a spacing is of January.
+
+**Which tracks exactly.** Both readings take spacings between 4.3 and 9 ms, the two ends not included. A track without one is left out of that reading, so the two readings have different tracks, and a week needs three tracks in the reading at hand. This is what the program did from the start.

@@ -6,6 +6,7 @@ python3 after.py > after.txt
 import numpy as np
 import pandas as pd
 
+# isort: split
 import sizes
 
 CLASSES = {"under 5 ms": (sizes.spacings.LONG, 5), "5 to 6.5 ms": (5, 6.5), "over 6.5 ms": (6.5, 9)}
@@ -52,6 +53,14 @@ def main():
     print("Without the longest visit of each season (days in a row with tracks)")
     longest = test.groupby(["recorder", "visit"]).size().groupby("recorder").idxmax()
     print(f"  {both(test[~test.visit.isin([v for _, v in longest])])}, left out {', '.join(v for _, v in longest)}")
+    print("Without each single visit in its turn: how many of them leave more than 5% of the turns, by reading")
+    for c, name in sizes.READINGS.items():
+        out = []
+        for v, g in test.dropna(subset=[c]).groupby("visit"):
+            d, low, _ = sizes.together(sizes.read(test[test.visit != v], c))
+            out.append((100 * low, d, pd.Timestamp(int(g.day.min()), unit="D"), pd.Timestamp(int(g.day.max()), unit="D"), len(g)))
+        over = sorted((x for x in out if x[0] > 5), reverse=True)
+        print(f"  {name}: {len(over)} of {len(out)} visits. " + "; ".join(f"without {a:%d %B %Y} to {b:%d %B} ({n} tracks) {d:+.2f} ms, {low:.1f}%" for low, d, a, b, n in over))
     print("The noise, in the same weeks: tallest good peak, weeks with three tracks or more in the quieter and in the louder half")
     for r, g in k.dropna(subset=["tallest"]).groupby("recorder"):
         g = g.assign(week=g.day // 7, loud_half=g.noise > g.drop_duplicates("recording").noise.median())

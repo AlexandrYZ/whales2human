@@ -31,6 +31,9 @@ One value for each recording, the middle of its tracks
   -0.47 ms, 1.4% of the turns | -0.48 ms, 1.8% of the turns
 Without the longest visit of each season (days in a row with tracks)
   -0.61 ms, 1.1% of the turns | -0.63 ms, 0.8% of the turns, left out 2023-21, 2024-12
+Without each single visit in its turn: how many of them leave more than 5% of the turns, by reading
+  the tallest good peak from 4.3 ms on: 0 of 77 visits. 
+  the rule of T-2310: 3 of 69 visits. without 10 November 2024 to 11 November (7 tracks) -0.48 ms, 11.5%; without 27 November 2024 to 28 November (19 tracks) -0.47 ms, 9.2%; without 17 November 2023 to 18 November (5 tracks) -0.48 ms, 6.5%
 The noise, in the same weeks: tallest good peak, weeks with three tracks or more in the quieter and in the louder half
   2022: 10 weeks of August to October and 16 others. Quieter half -0.78 ms, louder half -0.27 ms
   2023: 10 weeks of August to October and 6 others. Quieter half -0.60 ms, louder half +0.19 ms

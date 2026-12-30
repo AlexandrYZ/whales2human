@@ -10,6 +10,7 @@ import sys
 import numpy as np
 import pandas as pd
 
+# isort: split
 import sizes
 
 sys.path.insert(0, str(sizes.HERE.parent / "who"))

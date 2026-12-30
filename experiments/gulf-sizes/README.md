@@ -2,9 +2,9 @@
 
 30 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). Counted once by [a plan](plan.md) that was public before anybody of us looked at 2023 and 2024 by month.
 
-**In 2023 and 2024 the pulses inside a click lay 0.5 ms closer together from August to October than in the other months with whales,** as they had in 2022, the season that gave the question. The longer the head of a sperm whale, the longer this spacing. By the formula of [Growcott and others 2011](https://doi.org/10.1121/1.3578455) 0.5 ms are 0.6 m of whale. Nobody saw these whales, so we speak of spacings, and only of those from 4.3 ms on, some 11 m and longer.
+**In 2023 and 2024 the pulses inside the recorded clicks lay closer together from August to October than in the other months with whales,** by 0.5 ms in the mean of the two seasons, with the middle of each week as its value. In 2022, the season that gave the question, they had done so too. The longer the head of a sperm whale, the longer this spacing. By the formula that [Growcott and others 2011](https://doi.org/10.1121/1.3578455) found for males, 0.5 ms would be 0.6 m of whale. Nobody saw or measured these whales, so we speak of spacings, and only of those over 4.3 ms, by the formula some 11 m and longer.
 
-**What changes is the mix.** The share of spacings over 6.5 ms, some 14 m and longer, is highest in April and May, lowest in October, and up again in November and December:
+**What changes is the mix.** The share of spacings over 6.5 ms, by the formula some 14 m and longer, is lowest in October in each season. It is much higher in April and May, and again in November and December:
 
 | Spacings over 6.5 ms, mean share of the days | April, May | June, July | August, September | October | November, December |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -14,7 +14,7 @@
 
 *A track is a row of steady clicks that a program follows from one direction. One whale can give many, so each day counts once here. We made this table after the count ([output](after.txt)), the plan does not have it.*
 
-![The middle spacing of each week in three seasons, one panel for each. In all three it is near 7 ms in April and May, lower from August on, lowest in October, and higher again in November](weeks.png)
+![The middle spacing of each week in three seasons, one panel for each. In all three it is near 7 ms in April and May, mostly between 5 and 6.5 ms from August to October, and up to 7 ms again in November](weeks.png)
 
 *One dot for each week with three tracks or more, the line holds the middle half of them. Orange: August to October. Right: the length of the whale by the formula.*
 
@@ -22,7 +22,7 @@
 
 ## The count
 
-The recorder of [AEON](https://eos.unh.edu/aeon/data/aeon-data-portal) in the Northeast Channel, 244 m deep, University of New Hampshire and JASCO, the tracks of [T-2986](../../tools/whale-minutes.md) and the [peaks](../whale-minutes/spacings.md) that belong to them. The mean of the weeks of August to October less that of the other weeks, most of them from May to December. Chance: the three months are moved over the calendar, week by week ([output](count.txt)).
+The recorder of [AEON](https://eos.unh.edu/aeon/data/aeon-data-portal) in the Northeast Channel, 239 to 244 m deep, University of New Hampshire and JASCO, the tracks of [T-2986](../../tools/whale-minutes.md) and the [peaks](../whale-minutes/spacings.md) that belong to them. The mean of the weeks of August to October less that of the other weeks, most of them from May to December. Chance: the three months are moved over the calendar, week by week ([output](count.txt)).
 
 | | 2023 | 2024 | Mean | As little by chance |
 | --- | ---: | ---: | ---: | ---: |
@@ -38,22 +38,22 @@ Looked at after the count ([output](after.txt)):
 - **October and November carry the proof.** Without October the difference is −0.29 ms, and 10% of the turns give as little. Without November it is −0.42 and −0.46 ms, and 16 to 18% do. So this is no even low from August to October
 - **The long spacings carry it.** Without all over 6.5 ms nothing is left (−0.03 and −0.14 ms), without all under 5 ms it stays (−0.47 and −0.49)
 - **It is weaker when the sea is loud.** In the quieter half of the recordings it is −0.60 ms in 2023 and −0.28 in 2024, in the louder half of the same weeks +0.19 and −0.17. How far away the whales were we do not know. If large whales are heard from farther in one season than in another, that could make a part of it
-- **Not one visit, and not a few crowded recordings.** Without the longest visit of each season it is −0.61 ms, with one value for each recording −0.47
+- **Some short visits matter.** Without the longest visit of each season (days in a row with tracks) the difference is −0.61 ms, and with one value for each recording −0.47. But by the rule of T-2310 the 5% hang on three short visits in November, of 5 to 19 tracks: without one of them 7 to 12% of the turns give as little. By the other reading they hang on none of 77 visits
 
-An error of the reading that comes with the season, such as an echo that is taken for a pulse, would look the same. The two readings use the same clicks and cannot exclude it.
+An error of the reading that comes with the season, such as an echo that is taken for a pulse, would look the same. The two readings use the same clicks and cannot exclude it. And a whale gives a track only if it clicks steadily and can be followed. If large and small whales differ in this by season, the mix of the tracks changes without a change of the whales.
 
 ## Elsewhere
 
-- **Two other recorders of AEON do not show it.** Jordan Basin (2022 and 2023) and the Eastern Coastal Shelf (2022), by [a second plan](plan-inside.md): +0.23 and +0.16 ms, "not shown" ([output](count-inside.txt)). The test was weak, with few weeks in autumn. In Jordan Basin the middle spacing is long in September and October of both years, 7.8 to 7.9 ms. So long ones were not gone from the region
-- **Whales that were measured do not show it either.** From 1966 to 1972 a station at Blandford, Nova Scotia, took 102 male sperm whales. In the years that can be compared, those of August to October were 0.5 feet longer than the others, and with 35 feet and more only 0.5 feet shorter ([what we said before](plan-catches.md), [output](count-catches.txt)). There are only 14 groups of days, and the ship was at other places in the two halves, so this cannot decide anything. The whales are in [catches.csv](catches.csv), copied by two readers from [the scan of Sutcliffe and Brodie 1977](https://waves-vagues.dfo-mpo.gc.ca/Library/18300.pdf): date, place, length, sex
+- **Two other recorders of AEON do not show it.** Jordan Basin (2022 and 2023) and the Eastern Coastal Shelf (2022), by [a second plan](plan-inside.md): +0.23 ms by the one reading and +0.16 by the other in the mean of the three seasons, "not shown" ([output](count-inside.txt)). The test was weak, with few weeks in autumn. In Jordan Basin the middle spacing is long in September and October of both years, 7.8 to 7.9 ms, so long spacings were still recorded there
+- **Whales that were measured do not show it either.** From 1966 to 1972 a station at Blandford, Nova Scotia, measured 104 sperm whales, 102 of them males by its records. 101 males, of 1970 to 1972, can be compared: those of August to October were 0.5 feet longer than the others, and of those with 35 feet and more 0.5 feet shorter ([what we said before](plan-catches.md), [output](count-catches.txt)). They were taken in only 13 groups of days, and at other places in the two parts of the season, so this cannot decide anything. The whales are in [catches.csv](catches.csv), copied by two readers from [the scan of Sutcliffe and Brodie 1977](https://waves-vagues.dfo-mpo.gc.ca/Library/18300.pdf): date, place, length, sex
 
 [Mitchell and Kozicki 1984](https://storage.googleapis.com/nmfs_odp_swfsc/Publications/Files/CR/1984/1984XG.pdf#page=257) supposed that large males pass Nova Scotia on their way north in late May and June, and could not say whether they do so each year. High shares of long spacings in April and May and again in November and December would fit males that pass twice a year. That is an idea, and nothing here tests it.
 
 ## What it is good for
 
-- **Compare the same months.** Who compares the sizes of whales between places or years by their pulses should know that at one recorder the season alone can make 0.5 ms
-- **For those with photographs, drones or tags there:** are the males of April and May longer than those of October? In our three seasons the middle spacing of October is 1.5 ms or more under that of April and May ([output](after.txt)), nearly two metres by the formula, so a few dozen lengths could tell
-- **The next season exists.** The owners recorded from April 2025 to April 2026 and then gave the place up. When these recordings are open, [`sizes.py`](sizes.py) can count them by the same rule
+- **Compare the same months.** Who compares the sizes of whales between places or years by their pulses should know that at this recorder the spacing differed by 0.5 ms between the parts of a season
+- **For those with photographs, drones or tags there:** are the males of April and May longer than those of October? In our three seasons the middle spacing of all tracks of October is 1.5 to 2.5 ms under that of April and May ([output](after.txt)). By the formula for males that would be 2 to 3 m
+- **The next season exists.** The owners recorded from April 2025 to April 2026 and then gave the place up. When these recordings are open and read as the others were, the same weekly comparison can be made with them
 
 ## Do it again
 
@@ -67,4 +67,4 @@ python3 -B inside.py count | cmp - count-inside.txt
 python3 -B catches.py count | cmp - count-catches.txt
 ```
 
-Each takes a few seconds. `sizes.py power` and `inside.py power` take a minute each, `catches.py seen` and `power` less, `figure.py OUT.png` draws the picture.
+Each takes a few seconds. `sizes.py power` and `inside.py power` take a minute each, `catches.py power` too. `python3 -B figure.py /tmp/weeks.png` draws the picture.

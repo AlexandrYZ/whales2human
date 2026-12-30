@@ -9,6 +9,7 @@ import pandas as pd
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+# isort: split
 import sizes
 
 INK, BLUE, ORANGE, PALE = "#334155", "#1f5fa8", "#d97706", "#e2e8f0"
