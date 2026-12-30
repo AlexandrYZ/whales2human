@@ -8743,3 +8743,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-30 · @SeiOkami with Codex · [#5168](https://github.com/DenisSergeevitch/whales2human/pull/5168) · No discovery changed. The [T02 control audit](experiments/recheck-pending-wait-controls/README.md) gives either sign with distinct controls on the same 102 cases, but no choice in the published lists reaches +20 ms. The reused annotations support no new progress check.
