@@ -6,6 +6,8 @@ Owner: @weals-theater · T-2695 / #2695 · Prepared with OpenAI Codex · 24 Dece
 
 **30 December 2026 · Field scoring on hold.** The [full-history audit](selection.md) found that a control outcome can enter a later matching history. Even with identical restart laws the selected mean rate ratio can be 0.50. The [mask test](selection.md#can-changing-only-the-four-outcomes-change-selection) detects the dependence. The original algorithm and thresholds below are preserved for audit. Neither direction of inference is enabled. Before opening held-out outcomes, require an outcome-blind selection design and full-history calibration that repeats matching, including rejected candidates and unmatched cues. Keep the original error, power, identity and coverage requirements. A simulation of already selected pairs alone is insufficient.
 
+**Further synthetic checks, 30 December.** [Disjoint windows](fixed.md) pass the mask test even when later eligibility selects earlier outcomes in either direction. [Separate records](past.md) avoid this mechanism under the specified laws. A shared state still reproduces the planted result exactly. These diagnostics change neither the original field protocol below nor its hold.
+
 ## Question and prediction
 
 Does an isolated, independently attributed coda predict an increased rate of listener restarts per second at the same elapsed time after the anchor? Predict a higher rate after a real arrival than after a matched control, with a larger increase than for shifted anchors.

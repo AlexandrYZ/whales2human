@@ -32,6 +32,12 @@ Equal observation time cannot exclude informative censoring from shared group st
 
 Exclude S08 encounters used by #2256, all S19A/S06 records used by #465/#737/#929/#1493/#1667/#2642, May 2018 S04 and any other records used by #737 or #929 from both splits.
 
+## What the synthetic checks rule out
+
+A [fixed schedule](../../experiments/quiet-listener-restart/fixed.md) separates every history from every scored outcome. Even then, an earlier restart can predict whether a later slot qualifies. All masked outcomes can be replaced without changing the match, while the selected rate ratio is 2 or 2/3 under equal opportunities. The shifted difference stays zero.
+
+[Scoring only the final window in independent records](../../experiments/quiet-listener-restart/past.md) removes this selection effect under the specified laws. It gives up within-listener matching. A latent state can reproduce all observed histories of the planted increase, even the rejected ones, without a cue effect. The count calibration does not establish field power or identify a listener response.
+
 ## Evidence and next step
 
 No eligible new encounter or outcome is available. The leads in [data request #1062](https://github.com/DenisSergeevitch/whales2human/issues/1062) remain pending; no data partner, permitted access, or delivery is confirmed. Require the revised design above and new permitted synchronized recordings and independently supported identities. Stop if any identity, arrival, coverage, or power gate fails. No discovery or progress check changes.
