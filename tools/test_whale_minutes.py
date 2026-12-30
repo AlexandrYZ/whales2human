@@ -2,9 +2,11 @@
 
 import re
 import sys
+import tempfile
 import unittest
 from contextlib import chdir
 from pathlib import Path
+from unittest import mock
 
 import pandas as pd
 
@@ -58,10 +60,22 @@ class WhaleMinutes(unittest.TestCase):
     def test_every_likely_whale_is_in_a_usable_recording(self):
         heard = self.w[self.w.likely].assign(hour=lambda x: x.recording.str[:11]).groupby(["recorder", "hour"]).recording.nunique()
         h = self.h.set_index(["recorder", "hour"])
-        self.assertTrue(((h.usable - h.poor_fit).reindex(heard.index) >= heard).all())
-        self.assertTrue((h.usable <= h.listened).all())
+        self.assertTrue((h.fits.reindex(heard.index) >= heard).all())
+        self.assertTrue(((h.fits <= h.usable) & (h.usable <= h.listened)).all())
         self.assertFalse((h.usable.gt(0) & ~h.in_water).any())
         self.assertEqual([h.in_water["VAC2019-510", x] for x in ("20200630T17", "20200630T18")], [True, False])
+
+    def test_a_table_with_a_gap_is_refused(self):
+        for file in ("lays.csv", "days.csv"):
+            with tempfile.TemporaryDirectory() as t:
+                for part in wm.DATA.iterdir():
+                    if part.name in (file, "whales", "minutes", "recordings") or part.suffix == ".csv":
+                        (Path(t) / part.name).symlink_to(part)
+                (Path(t) / file).unlink()
+                lines = (wm.DATA / file).read_text(encoding="utf-8").splitlines(keepends=True)
+                (Path(t) / file).write_text("".join(lines[:-1]), encoding="utf-8")
+                with mock.patch.object(wm, "DATA", Path(t)), self.assertRaisesRegex(ValueError, file):
+                    wm.whales()
 
 
 if __name__ == "__main__":

@@ -20,14 +20,15 @@ minutes = wm.minutes()      # such a whale in one minute, a whale-minute. If it 
 pairs = wm.pairs()          # two whales in a minute in which both clicked
 hours = wm.hours()          # the hours in which recordings began, also those without whales
 
-likely = whales[whales.likely]              # the rows to start with: 15,527 of 15,832
-paced = minutes[minutes.paced]              # whales whose pace you can trust
-near = pairs[pairs.likely & (pairs.metres < 500) & (pairs.angle >= 6)]          # near neighbours, each two once. Under 6 degrees they may be one whale
+likely = whales[whales.likely]              # the rows to start with: 15,527 of 15,832. The same for minutes and pairs
+paced = whales[whales.paced]                # those whose pace you can trust: 13,341
+near = pairs[pairs.likely & ~pairs.up_doubt & (pairs.metres < 500) & (pairs.angle >= 6)]          # near neighbours, each two once. Under 6 degrees they may be one whale
 near.merge(whales, left_on="track_a", right_on="track", suffixes=("", "_whale"))          # with all that the table says about the first of the two
 
 heard = likely.assign(hour=likely.recording.str[:11]).groupby(["recorder", "hour"]).size().rename("heard")
 hours = hours.join(heard, on=["recorder", "hour"]).fillna({"heard": 0})
-hours[hours.usable > hours.poor_fit].groupby("recorder").heard.agg(lambda x: (x > 0).mean())       # share with a whale, of hours chosen for their clicks
+for name in ("usable", "fits"):              # share of the hours with a whale, of hours chosen for their clicks. Give both, see the columns below
+    print(name, hours[hours[name] > 0].groupby("recorder").heard.agg(lambda x: (x > 0).mean()))
 ```
 
 [The program](whale_minutes.py) joins the files and writes the most common faults into columns. It leaves no row out. The old columns stay as they are, but for the depths and ranges at one recorder, whose [sea floor was wrong](#one-sea-floor-was-wrong).
@@ -36,15 +37,15 @@ hours[hours.usable > hours.poor_fit].groupby("recorder").heard.agg(lambda x: (x 
 | --- | --- |
 | `likely` | the first screen: no day of other animals, a recording in which the array fits, no double click of Virginia Canyons. In `pairs`: both whales |
 | `paced` | likely, and steady enough for questions about the pace. In `pairs`: both |
-| `compass` | degrees from true north, clockwise, right to within some 0.4 to 3. Empty where [no ship tells where north is](whale-north.md). The four mirrored recorders are turned round here, but not in `bearing`, `turn` and `side` |
+| `compass` | degrees from true north, clockwise. The estimated standard error of north is 0.4 to 3 degrees, but [one ship](../theories/current/ble-departure-bearing.md) stood 20 degrees off. Empty where [no ship tells where north is](whale-north.md). The four mirrored recorders are turned round here, but not in `bearing`, `turn` and `side` |
 | `to_east`, `to_north` in `minutes` | the place of the whale, m from the recorder. Empty without a `compass` or a `range` |
 | `up_doubt` | this recorder leans or may lean, and the tables do not know by how much. Do not trust `height`, `depth` and `range` here ([whales](#which-way-is-up-some-published-directions-were-wrong), [ships](whale-north.md#which-recorders-lean-every-ship-tells-near-or-far)) |
-| `pulses_doubt` | `pulses` may be no size of a sperm whale: another kind of day, or a double click |
+| `pulses_doubt` | `pulses` may be no size of a sperm whale: another kind of day, or a double click. Not marked yet: at `2022`, `2023` and `2024` spacings under 3.3 ms are no reliable size ([#5144](https://github.com/DenisSergeevitch/whales2human/pull/5144), open) |
 | `kind`, `double` | [below](#are-they-all-sperm-whales). `kind` is empty for the 19 days that were `sperm` by the double click alone |
 | `track`, `time`, `day`, `place`, `fit` | a name for the row that is unique in all files, begin of the recording, and what the other files say about it |
 | `track_a`, `track_b` in `pairs` | the `track` of both, to join them with `whales` |
-| `usable` in `hours` | how many of the recordings in `listened` could have a whale: not too loud, in the water, and not from the time when the array of `VAC2018-506` had stopped to fit |
-| `poor_fit` in `hours` | how many of these have a `fit` under 70. None of their whales is `likely`. Ask with them and without, because a whale itself makes the fit better |
+| `usable` in `hours` | how many of the recordings in `listened` could have a whale: not too loud, in the water, and not from the time when the array of `VAC2018-506` had stopped to fit. |
+| `fits` in `hours` | how many of these have a `fit` of 70 or more. Only there a whale can be `likely`. The others have a lower one, or none because fewer than 40 clicks were loud. Of 19,613 hours with a `usable` recording 4,682 have a likely whale, 24%, and of 16,020 with one that `fits` 29%. A whale makes the fit better by itself, so neither share is the true one |
 | `in_water` in `hours` | no if the recorder [stood on deck](#when-was-a-recorder-in-the-water) |
 
 `wm.recorders()` has the array, the place and the days in the water of each recorder. Faults that concern few are not in a column: `python3 -I tools/known_faults.py SADEON` and `S-AEON` [list them](known-faults.md).
@@ -56,7 +57,7 @@ hours[hours.usable > hours.poor_fit].groupby("recorder").heard.agg(lambda x: (x 
 1. **Two whales of one recording need not have been there together.** 4,314 of 17,503 pairs never were. Ask `pairs`. And the same minute [is not the same second](#which-whales-clicked-in-the-same-minute)
 2. **A row knows what came later.** A track needs three minutes, and its middle values use all of it. When the tables were made again without the later clicks, [none of nine forecasts for new tracks was left](../experiments/track-at-issue/README.md). `fit` is of the whole recording. `kind`, `likely`, `paced` and `pulses_doubt` are of [the whole day](../experiments/day-at-start/README.md)
 3. **The begin of a track is not the begin of the clicks.** Before about half of them [a faint train is already there](../theories/current/already-clicking.md). The end is no silence either: a half minute at the end of a recording [is left out](../theories/current/ble-label-coverage.md)
-4. **No row is no silence.** Faint and slow whales [are lost first](#how-faint-may-a-whale-be). So count effort by `usable` and `poor_fit`. In an hour that nobody listened to, a quick look at 45 seconds had found too few clicks
+4. **No row is no silence.** Faint and slow whales [are lost first](#how-faint-may-a-whale-be). So count effort by `usable` and `fits`. In an hour that nobody listened to, a quick look at 45 seconds had found too few clicks
 5. **A bearing is no compass, and a height is no depth** at every recorder. Use `compass`, and look at `up_doubt`. Two recorders that lay side by side [hear the same whale twice](../theories/failed/recorder-turns.md)
 6. **A new number is no new whale.** Numbers mean nothing in another recording, and rows are not independent. Draw blocks of days for a range of error
 
@@ -162,7 +163,7 @@ python3 experiments/whale-minutes/pairs.py      # expect 48633 rows, 13908 of th
 ```
 
 ```python
-together = table("pairs").groupby(["recorder", "recording", "a", "b"]).agg(minutes=("minute", "size"), angle=("angle", "median"), metres=("metres", "median"))
+together = pairs.groupby(["recorder", "recording", "a", "b"]).agg(minutes=("minute", "size"), angle=("angle", "median"), metres=("metres", "median"))
 ```
 
 These are 12,848 pairs in 2,970 recordings, and 4,814 of them have a distance. Another 341 pairs were followed together and are not in it. 275 of them share only a half minute at the end of a track, which `minutes` leaves out, and in the shared minutes of the other 66 one of the two is silent. Nothing is left out because of the day, the recording or the angle. So take those that you trust, for both whales. No angle proves two animals, and in 739 pairs the middle one is under 6 degrees. The same minute is not the same second. And a distance is as rough as the depths and ranges of both ([below](#what-the-tables-cannot-say)).
@@ -279,6 +280,8 @@ It says which whales are lost first, not how many are missing at a place. Most o
 **Taking clicks out of the list and silencing them in the sound gave nearly the same rates.** Of 660 halves of 66 whales, at 10 to 18 dB, 41.7% are found one way and 42.0% the other, a difference of −0.3 points (−2.7 to +2.0). 26.7 and 26.4% pass as slow whales that are good for questions of pace. Of a single half the two ways say different things in 64 and 52 of the 660, so trust the shares and not one line of the table ([rows](../experiments/whale-minutes/halved-check.csv), [output](../experiments/whale-minutes/halved-check.txt)).
 
 ```python
+import pandas as pd
+
 halves = pd.read_csv("experiments/whale-minutes/halved.csv.gz", dtype={"recorder": str})   # two lines for each fast track, one for each half of its clicks
 track = ["recorder", "recording", "whale"]
 halves = halves.merge(likely[track + ["interval"]], on=track, suffixes=("", "_whole"))                       # the same days and recordings as in `paced`

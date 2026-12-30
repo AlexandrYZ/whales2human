@@ -33,10 +33,16 @@ def table(folder, **options):
     return pd.concat((pd.read_csv(f, **options).assign(recorder=f.name[:-7]) for f in files), ignore_index=True)
 
 
+def whole(column, file):
+    if column.isna().any():
+        raise ValueError(f"{file} has gaps")
+
+
 def recorders():
     """One row for each recorder: its array, its place and when it was in the water. Two files, because others pin the old one."""
     old = pd.read_csv(DATA / "recorders.csv", dtype={"north_until": str}).drop(columns=["latitude", "longitude"])
-    r = old.merge(pd.read_csv(DATA / "lays.csv"), on="recorder", validate="one_to_one").set_index("recorder")
+    r = old.merge(pd.read_csv(DATA / "lays.csv"), on="recorder", how="left", validate="one_to_one").set_index("recorder")
+    whole(r.water_from, "lays.csv")
     r.loc[DEEPER, "depth_m"] = 257  # the tables were made with 212, the depth of the lay before
     return r
 
@@ -64,7 +70,9 @@ def whales():
     w = table("whales")
     w["day"] = w.recording.str[:8]
     w = w.merge(days, on=DAY, how="left", validate="many_to_one")
-    w = w.merge(table("recordings", usecols=["recording", "fit"]), on=RECORDING, how="left", validate="many_to_one")
+    w = w.merge(table("recordings", usecols=["recording", "fit", "whales"]), on=RECORDING, how="left", validate="many_to_one")
+    whole(w.kind, "days.csv")
+    whole(w.pop("whales"), "the folder recordings")
     w["track"] = w.recorder + "/" + w.recording + "/" + w.whale.astype(str)
     w["time"] = pd.to_datetime(w.recording, format="%Y%m%dT%H%M%SZ", utc=True)
     w["place"] = w.recorder.map(recorders().place)
@@ -112,7 +120,7 @@ def pairs():
 
 
 def hours():
-    """An hour in which recordings began: 216,901 rows. `usable` of the recordings `listened` to could have shown a whale, but no `likely` one in the `poor_fit` of them.
+    """An hour in which recordings began: 216,901 rows. `usable` of the recordings `listened` to could have shown a whale, and `fits` of these a `likely` one.
 
     An hour that nobody listened to is no silence: a quick look at 45 seconds had found too few clicks.
     """
@@ -121,7 +129,7 @@ def hours():
     # tools/whale-minutes.md#what-the-tables-cannot-say: too loud for any whale, or the array of VAC2018-506 no longer fits
     broken = r.recorder.eq("VAC2018-506") & r.recording.ge("20180626T2130") & ~r.fit.ge(70)
     good = ~r.noise.gt(-40) & ~broken & r.recording.between(r.recorder.map(begin), r.recorder.map(end))
-    for name, some in (("usable", good), ("poor_fit", good & r.fit.lt(70))):
+    for name, some in (("usable", good), ("fits", good & r.fit.ge(70))):
         count = some.groupby([r.recorder, r.recording.str[:11]]).sum()
         h[name] = count.reindex(pd.MultiIndex.from_frame(h[["recorder", "hour"]]), fill_value=0).to_numpy()
     h["in_water"] = h.hour.between(h.recorder.map(begin).str[:11], h.recorder.map(end).str[:11])

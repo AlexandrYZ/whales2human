@@ -33,7 +33,7 @@ WINDOWS = {
     "2023": ("20230212T2301 20230213T0301", ""),
     "2024": ("20240409T0901 20240409T1301", "20250412T0301 20250412T0621"),
     "AE22023-705": ("20230213T1201 20230213T1601", ""),
-    "BLE2017-501": ("20171129T1952 20171130T0004", "20180610T0937 20180610T1143"),
+    "BLE2017-501": ("20171129T1952 20171130T0004", "20180610T0813 20180610T1143"),
     "BLE2018-384": ("20181106T1346 20181106T1746", ""),
     "BLE2018-508": ("20180610T1609 20180610T2009", ""),
     "BLE2019-705": ("20191028T1439 20191028T1839", ""),
@@ -55,7 +55,7 @@ WINDOWS = {
     "SAV2019-679": ("20191025T1628 20191025T2053", ""),
     "VAC2018-506": ("20180620T1700 20180620T2100", "20181112T0820 20181112T1400"),
     "VAC2018-510": ("20181112T1601 20181112T2001", "20190711T0901 20190711T1741"),
-    "VAC2019-510": ("20191021T1901 20191021T2221", "20200630T1202 20200630T1942"),
+    "VAC2019-510": ("20191021T1901 20191021T2241", "20200630T1202 20200630T1942"),
     "WIL2017-511": ("20171125T2333 20171126T0345", "20180615T1439 20180615T2057"),
     "WIL2018-379": ("20180615T2217 20180616T0217", "20181110T0837 20181110T1417"),
     "WIL2018-504": ("20181110T1454 20181110T1854", "20191024T1154 20191024T1750"),
@@ -107,16 +107,22 @@ def chosen(stamps, windows):
         last = t if coarse else last
 
 
-def read(files, out):
+def plan(files):
+    """The files of one recording of each recorder, and all recordings to read."""
     lists, names, stamps = json.loads(pathlib.Path(files).read_text()), {}, collections.defaultdict(set)
     for r, n, paths in lists["take"]:
         names.setdefault(r, [p[0] for p in paths])
     for r, n, *_ in lists["take"] + lists["leave"]:
         stamps[r].add(n.split(".")[1])
+    return names, [(r, s) for r in sorted(stamps) for s in chosen(sorted(stamps[r]), WINDOWS[r])]
+
+
+def read(files, out):
+    names, wanted = plan(files)
     out = pathlib.Path(out)
     out.touch()
     done = {tuple(json.loads(x)[:2]) for x in out.open()}
-    jobs = [(r, s) for r in sorted(stamps) for s in chosen(sorted(stamps[r]), WINDOWS[r]) if (r, s) not in done]
+    jobs = [j for j in wanted if j not in done]
     print(len(jobs), "recordings to read", flush=True)
     with ThreadPoolExecutor(4) as pool, out.open("a") as f:
         for (r, s), v in zip(jobs, pool.map(lambda j: levels([STAMP.sub(j[1], n) for n in names[j[0]]]), jobs)):
@@ -140,12 +146,13 @@ def metadata(names):
 
 
 def table(out, files):
-    by, names = collections.defaultdict(dict), {}
-    for r, n, paths in json.loads(pathlib.Path(files).read_text())["take"]:
-        names.setdefault(r, [p[0] for p in paths])
+    names, wanted = plan(files)
+    by = collections.defaultdict(dict)
     for x in pathlib.Path(out).open():
         r, s, v = json.loads(x)
         by[r][s] = v
+    if sorted((r, s) for r in by for s in by[r]) != wanted:
+        raise SystemExit("these are not all recordings that `read` asks for, or others, no table is written")
     with gzip.GzipFile(HERE / "water.csv.gz", "wb", mtime=0) as f, io.TextIOWrapper(f, newline="") as text:
         w = csv.writer(text, lineterminator="\n")
         w.writerow(["recorder", "recording", *(f"{band}_{k}" for k in range(1, 5) for band in ("low", "mid"))])
