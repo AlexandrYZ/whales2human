@@ -16,6 +16,7 @@ E = HERE.parent
 sys.path.insert(0, str(E / "across-the-gap"))
 import audio as flac
 import links
+sys.path.pop(0)
 
 VIEWS = {r["view"]: r for r in flac.rows(HERE / "views.csv")}
 CAL = {r["recorder"][-3:]: links.calibration(r)
