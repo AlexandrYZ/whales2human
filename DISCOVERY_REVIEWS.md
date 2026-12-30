@@ -7979,6 +7979,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivanbaluta · [#4980](https://github.com/DenisSergeevitch/whales2human/pull/4980) · No discovery changed. [Removing a neighboring pulse in training](theories/failed/neighbor-recovery.md) showed a smaller gain than planned at 10 Hz after second differences. Synthetic signals only, with no new evidence on whales.
 
+2026-12-30 · @ivanbaluta · [#5112](https://github.com/DenisSergeevitch/whales2human/pull/5112) · No discovery changed. [Independent noise in the divisor](theories/current/noise-divisor.md) tested the dependence of an offline interaction score on shared noise. No source or listener evidence changed. No progress check passed.
+
 2026-12-28 · @ivanbaluta · [#4401](https://github.com/DenisSergeevitch/whales2human/pull/4401) · No discovery changed. [The two-whale timing check](theories/failed/two-whale-clock.md) had no early matches. Even the best later fit missed the target. One reused deployment cannot separate clocks, paths and emitter identity.
 
 2026-12-28 · @ivanbaluta · [#4406](https://github.com/DenisSergeevitch/whales2human/pull/4406) · No discovery changed. [Recent depths](experiments/depth-delay/README.md) helped on one reused date under the pressure clock. Other clock assumptions reversed the gain. No caller or response was identified.
