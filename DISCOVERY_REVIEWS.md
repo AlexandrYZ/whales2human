@@ -2485,6 +2485,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-20 in [#143](https://github.com/DenisSergeevitch/whales2human/pull/143). No discovery changed. The check reproduces three existing summaries and tests the guide and source headings. [Evidence](tools/replay-checks.md).*
 
+2026-12-30 · @ivanbaluta · [#5096](https://github.com/DenisSergeevitch/whales2human/pull/5096) · No discovery changed. The [Windows encoding fix](tools/replay-checks.md#check-from-the-repository-root) lets the replay checker read the same guide and ledger on CP1251 systems. All three published summaries are unchanged.
+
 *Reviewed 2026-12-20 in [#127](https://github.com/DenisSergeevitch/whales2human/pull/127). No discovery changed. The [feeding pace adjustment](theories/failed/search-time.md#recording-origins) still raised forecast error on both days after correcting recording times.*
 
 2026-12-26 · @alitsvin · [#3265](https://github.com/DenisSergeevitch/whales2human/pull/3265) · No discovery changed. [T02 · Reef echo and day balance](theories/current/bahamas-echo.md#reef-echo-and-day-balance) · This separate Pacific audit follows [#3247](https://github.com/DenisSergeevitch/whales2human/pull/3247). Neither pulse measure independently identifies the whale. No Bahamian records are reused in this comparison.
