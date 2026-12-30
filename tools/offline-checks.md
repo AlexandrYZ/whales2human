@@ -49,7 +49,9 @@ Run `python3 -I tools/run_checks.py --list` to see exactly what this checkout ru
 
 ## Check from the repository root
 
-Use Python 3.11 or later and Git with support for `git init -b`. Run from a full checkout with a writable temporary directory. For example, `test_answer_faults.py` makes local commits in a temporary repository. Both `test_coda_rows.py` and `test_shared_clicks.py` read tables shipped with the repository. The GitHub calls in `test_post_merge.py` are mocked and need no credentials.
+Use Python 3.11 or later and Git with support for `git init -b` and `git merge-tree --write-tree --name-only` (used by the [ledger tests](test_ledger_pilot.py)). Run from a full checkout with a writable temporary directory.
+
+`test_answer_faults.py` makes local commits in a temporary repository. Both `test_coda_rows.py` and `test_shared_clicks.py` read tables shipped with the repository. The GitHub calls in `test_post_merge.py` are mocked and need no credentials.
 
 ```sh
 python3 -I tools/run_checks.py
