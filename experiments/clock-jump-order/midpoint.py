@@ -797,9 +797,140 @@ def beacons():
         print("BEACON", *key, *row)
 
 
+# Opposite-label witnesses on the two-beacon grid.
+TWIN_CUTS = (45, 165, 296)
+
+
+@cache
+def twin_offsets(site):
+    R, q = site
+    sign = 1 if q > 0 else -1
+    for i, x in enumerate(LINE):
+        for split, cut in enumerate(TWIN_CUTS, 1):
+            # Even the endpoints of the allowed error preserve this split.
+            for error in (-4, 4):
+                after = reached(R, q, x, sign*cut-error)
+                assert after == ((i >= split) if sign > 0 else (i < split))
+    # floor(floor(960 t)/15) = floor(64 t), also for negative t.
+    return tuple(direct_ticks(R, q, x)[0]//15 for x in LINE)
+
+
+@cache
+def twin_witness(site, m, reset):
+    R, q = site
+    sign = 1 if q > 0 else -1
+    lo = [64*k-32-t for k, t in zip(m, twin_offsets(site))]
+    # A shift of p/64 gives the requested integer mark precisely when
+    # lo <= p <= lo+63. An integer pick error shifts the bin by whole samples.
+    for split in range(4, 0 if reset else 3, -1):
+        for j in range(4):
+            for error in range(-4, 5):
+                lower = lo.copy()
+                lower[j] -= 64*error
+                left = max(-416, max(lower[:split]))
+                right = min(416, min(lower[:split])+63)
+                if left > right:
+                    continue
+                if split == 4:
+                    origin, jump, cut = left, 0, None
+                else:
+                    # Prefix uses p, suffix uses p + sign*h, |h| <= 96.
+                    l, h = max(lower[split:]), min(lower[split:])+63
+                    origin = max(left, l-96)
+                    if l > h or origin > min(right, h+96):
+                        continue
+                    jump = sign*(max(l, origin-96)-origin)
+                    cut = sign*TWIN_CUTS[split-1]
+                s, a = F(origin, 64), F(jump, 64)
+                assert abs(a) <= (F(3, 2) if reset else 0)
+                assert observed(R, q, s, 34, F(0), a, cut, error, j) == m
+                return s, a, cut, j, error
+    return None
+
+
+def twin_grid(site, reset):
+    R, q = site
+    for arm, r, u, a, cut in schedules(-1, 1024, F(3, 2), 64):
+        if (arm == "reset") != reset:
+            continue
+        ref = int(cut is not None and cut <= 0)
+        for i in range(-2, 2):
+            s = F(16*i+3, 64)
+            readings = []
+            for n in (0, -1, 1, -64, 64, -384, 384, -896, 896, -1536, 1536):
+                d = n*E
+                v = s+d+u*(34+d/RATE)+a*(int(cut is not None and d >= cut)-ref)
+                assert abs(v) < 8
+                readings.append((d, v))
+            for j in range(-1, 4):
+                for error in ((0,) if j < 0 else (-4, 4)):
+                    pick = "direct" if j < 0 else ("early" if error < 0 else "late")+str(j)
+                    m = observed(R, q, s, 34, r, a, cut, error, j)
+                    yield pick, m, readings, (s, r, u, a, cut, j, error)
+
+
+def twins():
+    counts = defaultdict(lambda: [0]*10)
+    example = False
+    for name, pair in BEACONS.items():
+        for sign in (-1, 1):
+            sites = tuple((R, sign*q) for R, q in pair)
+            for arm in ("sync", "reset"):
+                reset = arm == "reset"
+                rho, jump = (F(1, 1024), F(3, 2)) if reset else (F(0), F(0))
+                margin = 960*(E+rho*(34+E/RATE)+jump/2)
+                grids = [list(twin_grid(site, reset)) for site in sites]
+                keys = [{(m, v) for _, m, readings, _ in grid for _, v in readings}
+                        for grid in grids]
+                for label in (0, 1):
+                    other = sites[1-label]
+                    for pick, m, readings, original in grids[label]:
+                        row = counts[name, sign, label, arm, pick]
+                        alt = twin_witness(other, m, reset)
+                        fits = [beacon_fit(m, sites, rho, jump, b) for b in (False, True)]
+                        for d, v in readings:
+                            g = (m, v) in keys[1-label]
+                            z = g or (alt is not None and alt[1] == 0)
+                            both = g or alt is not None
+                            row[0] += 1
+                            row[1] += g
+                            row[2] += z
+                            row[3] += both
+                            if alt is not None:
+                                s, a, cut, j, error = alt
+                                gap = v-s
+                                assert abs(gap) < 16
+                                assert s+gap+a*(int(cut is not None and gap >= cut)
+                                                -int(cut is not None and cut <= 0)) == v
+                            for b, fit in enumerate(fits):
+                                y, k, pos = beacon_decision(fit, sites, 960*v, margin)
+                                assert not y or y*d > E
+                                row[4+b] += bool(y)
+                                row[6+b] += bool(y and both)
+                                row[8+b] += k is not None
+                                if both:
+                                    assert k is None and (pos is None or sites[0] == sites[1])
+                                    if alt is not None:
+                                        assert not y or y*gap > E
+                                if not example and name == "near" and both and not z and y:
+                                    print("TWIN_EXAMPLE", sign, label, m, v, original, d,
+                                          alt, gap, b, y)
+                                    example = True
+    assert len(counts) == 216
+    for key, row in sorted(counts.items()):
+        n, g, z, j = row[:4]
+        assert 0 <= g <= z <= j <= n
+        assert key[0] != "far" or j == 0
+        assert key[0] != "same" or g == n
+        assert key[3] != "sync" or z == j
+        print("TWIN", *key, *row, n-j)
+
+
 if __name__ == "__main__":
     check()
-    if sys.argv[1:] == ["--beacons"]:
+    if sys.argv[1:] == ["--twins"]:
+        twins()
+    elif sys.argv[1:] == ["--beacons"]:
         beacons()
     elif sys.argv[1:] == ["--pairs"]:
         pairs()

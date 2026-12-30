@@ -333,6 +333,33 @@ Both rules cleared the 10% order floor in each of 216 strata. Of 118800 inputs p
 
 [Replay and checks](../experiments/clock-jump-order/README.md#beacon-replay). The targets are engineering checks on dependent inputs. A failure to distinguish nearby sources here does not by itself prove a limit for every rule. A trusted, exhaustive list is essential. Do not apply these counts to animals, free positions or uncertain geometry.
 
+## How many beacon refusals are unavoidable?
+
+**The 50% source target is impossible in every nearby reset stratum for a rule that must never err across the stated clock and pick bounds.** This does not prevent useful order decisions. In 12885 of 32846 ambiguous reset inputs, the bounded rule still correctly placed movement before or after direct arrival at zero.
+
+We knew the [previous scores](#two-surveyed-beacons) when we [fixed the witness search](https://github.com/eugeneasib/whales2human/commit/9159cf086b5c4a50adaccf9ee0f43170088ef71c). Use the same signed pair of positions, clock arm, four integer marks and exact movement reading. Whenever the other beacon can produce those readings too, choosing a label must be wrong on one of the two admissible histories. With different positions the same argument applies to position. For N inputs and J such matches the largest possible number of uniformly safe assignments is **at most N−J**. A case without a witness can remain ambiguous.
+
+| Nearby inputs | N | Same grid G | Add zero drift and no step Z | Also allow a step J | Assignment ceiling | Strata below 50% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Synchronous | 1584 | 18 | 462 | 462 | 1122/1584 | 4/36 |
+| Drift and reset | 38016 | 0 | 11088 | 32846 | 5170/38016 | 36/36 |
+| Combined grid | 39600 | 18 | 11550 | 33308 | 6292/39600 | 40/72 |
+
+G, Z and J are cumulative. G searches only the scored grid. The other columns admit additional physical histories allowed by the same bounds, including different phases, gaps, integer pick errors within four samples, zero drift and smaller steps. **Without these extra histories G alone puts no stratum below 50%.** Z puts nine below. The result concerns a guarantee across admissible histories, not a classifier promised that the hidden variables take only the exact scoring grid values.
+
+The worst ceilings are 0/44 in sync and 0/1056 with resets. Even the highest reset ceiling is 352/1056. The bound accounts for every one of the bounded rule's 40 missed strata and 40 of the arbitrary-mark rule's 41. The remaining miss is synchronous, positive cosine, second beacon, early pick at zero. These results do not prove either estimator optimal. In the separated control there were no matches in 39600 inputs. At coincident positions all 39600 had a second label already in G, without a second position.
+
+### A different source with the same order
+
+Take the negative-cosine nearby list. Both histories give (−4, −81, −237, −312) and v = −79729617/20000768 samples. Both have a pick four samples early at receiver zero.
+
+| Beacon (R, q) | Origin | Acoustic and movement rates r, u | Step | Cut | Movement gap |
+| --- | ---: | --- | ---: | ---: | ---: |
+| (1800, −1/2) | −29/64 | both −1/1024 | −3/2 | −4883/15 | −7/2 |
+| (1820, −257/512) | −5/64 | both zero | −41/64 | −296 | −78167057/20000768 |
+
+The step is evaluated at the actual pick. Both gaps are negative and outside the guard. On all 33308 nearby J inputs, neither method assigned the beacon or its position. The arbitrary-mark rule still made 13041 correct order calls and the bounded rule made 13162. The counts apply to correlated synthetic opportunities under an exhaustive surveyed list. They provide no field rate or animal identity. [Replay and independent checks](../experiments/clock-jump-order/README.md#beacon-ambiguity-replay).
+
 ## What to check next
 
 For a [timing comparison](../theories/current/shared-rhythm.md), seek published simultaneous bounds on signed relative offsets at alignment and on subsequent changes over each relevant time span. Require four working acoustic channels and an independent movement reference. Include clock segments, unrecoverable cases and independently timed order errors and deferrals. Endpoint agreement alone cannot supply those bounds.
