@@ -144,7 +144,7 @@ This is the same kind of place that the review of the last pull request named ("
 
 Suggested: name the base commit and the kind of file, for example "Of the 120 `.md` files this page linked at `<commit>`, N had changed since `<commit>` and M were linked by passages merged since then", with the two lists in the plan. I could not confirm 26.
 
-### 14. NEEDS CAVEAT — "([counts](…/count.txt), …)" in the new point and in the 27 December point
+### 14. NEEDS CAVEAT — "(counts, …)", the link to `count.txt`, in the new point and in the 27 December point
 
 Guide, new point: "marked 51 as mainly about method, 28 as partly and 33 as not … ([counts](../../experiments/chance-summary/count.txt)". 27 December point (unchanged): "The 124 new pages … marked 32 … 67 … 25 ([counts]…".
 
@@ -168,7 +168,7 @@ Page, `tools/five-questions.md`, "How we counted": "They are **not a random samp
 
 Numbers right (93 = 21+37+11+5+19; 145 of 193; 0.67; 95% and 51%). Two readers coded the comments; they did not recount the works. Without "not a random sample" the 93 of 193 reads as a rate for the archive, which the guide's opening is careful not to give. The first sentence: the check with 95% and 51% is of T-2800 (#4010), told on the page of T-4061, not "in T-4061".
 
-Suggested: "… as [T-4061](…) tells of its authors' own check for upside-down echoes: it found 95% of perfect planted copies and said 51% on real echoes with known delay, the same as a coin. That tool asks five questions, four of them before the score. In 93 of 193 open works that its authors recounted, two agents coding the comments agreed that the main remark was one of the five (they agreed on 145 of 193, kappa 0.67). The 193 are no random sample and give no error rate."
+Suggested: "… as T-4061 (linked) tells of its authors' own check for upside-down echoes: it found 95% of perfect planted copies and said 51% on real echoes with known delay, the same as a coin. That tool asks five questions, four of them before the score. In 93 of 193 open works that its authors recounted, two agents coding the comments agreed that the main remark was one of the five (they agreed on 145 of 193, kappa 0.67). The 193 are no random sample and give no error rate."
 
 ### 17. NEEDS CAVEAT (minor) — second half of the role row, T-4407
 
