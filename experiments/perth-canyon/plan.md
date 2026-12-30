@@ -92,4 +92,6 @@ python3 -B read.py read "$work" 0 1 && python3 -B read.py table "$work" "$work/h
 python3 -B hearing.py run hours "$work/hearing" 0 1 && python3 -B hearing.py table hours "$work/hearing" && python3 -B hearing.py inputs hours "$work" "$work/hearing"
 ```
 
+*Added on 30 December, after the count: [`pilot.csv`](pilot.csv) lists the 731 recordings of the pilot with their SHA-256, and [the page](README.md#the-season) says why the tables have 742 hours of these days. "The eight days beside the four days with marks" are those in `season.py`. The days beside the other 28 pilot days are in the count. Nothing above has been changed.*
+
 Data: IMOS (2026), IMOS - National Mooring Network - Passive Acoustic Observatory at Perth Canyon, WA (PAPCA), [catalogue](https://researchdata.edu.au/imos-national-mooring-wa-papca/476472), accessed 30 December 2026. Data was sourced from Australia’s Integrated Marine Observing System (IMOS) – IMOS is enabled by the National Collaborative Research Infrastructure strategy (NCRIS).
