@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+
+2026-12-30 · @SeiOkami with OpenAI Codex · [#5162](https://github.com/DenisSergeevitch/whales2human/pull/5162) · No discovery changed. [Weak companion clicks at Blake switches](experiments/recheck-blake-weak-company/README.md) finds 14 of 95 changes in detected company with the same companion still listed on the weak side of the cutoff. Excluding the weak positives shifts the matched estimate by −0.99 log points (−3.27 to +0.81) on common date support. The reused estimates leave the effect on pace unresolved.
