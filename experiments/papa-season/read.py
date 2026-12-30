@@ -203,16 +203,14 @@ def table(station, work, months, out):
     for f, x in (("pieces", t.sort_values(["begin", "piece"])), ("laid", pd.DataFrame(laid, columns=["begin", "piece", "noise", "whale", "level", "score", "clicks", "clock", "thump", "own", "arrives"]))):
         x.to_csv(out / f"{f}-{name}.csv.gz", index=False, compression=dict(method="gzip", mtime=0))
     print(f"{name}: {len(t):,} pieces of {len(q):,} files, {len(laid) // len(LEVELS):,} with a laid row")
-    differ = 0
-    for kind, key in (("pieces", ["begin", "piece"]), ("laid", ["begin", "piece", "level"])):  # what is read again is held against the tables that are here
-        new = pd.read_csv(out / f"{kind}-{name}.csv.gz").set_index(key)
-        for f in HERE.glob(f"{kind}-{station}-*.csv.gz"):
-            old = pd.read_csv(f).set_index(key)
-            both = old.index.intersection(new.index)
-            if len(both) and out != HERE:
-                n = old.loc[both].compare(new.loc[both]).shape[0]
-                differ += n
-                print(f"{n} of {len(both)} rows have another answer in {f.name}")
+    differ = False
+    for f in HERE.glob(f"pieces-{station}-*.csv.gz") if out != HERE else ():  # what is read again is held against the tables that are here
+        shared = set(pd.read_csv(f).begin) & set(q.begin)
+        for kind, key in (("pieces", ["begin", "piece"]), ("laid", ["begin", "piece", "level"])) if shared else ():
+            old, new = (x[x.begin.isin(shared)].sort_values(key, ignore_index=True) for x in (pd.read_csv(f.with_name(f.name.replace("pieces", kind))), pd.read_csv(out / f"{kind}-{name}.csv.gz")))
+            same = old.equals(new)
+            differ |= not same
+            print(f"{len(new)} rows {'the same as' if same else 'NOT the same as the ' + str(len(old))} in {f.name.replace('pieces', kind)}")
     if differ:
         raise SystemExit("not the same as the tables here")
 

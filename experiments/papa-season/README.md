@@ -1,6 +1,6 @@
 # Do sperm whales peak in summer at Ocean Station Papa? Not shown: matched for noise, the difference in rows of clicks shrinks from 32 to 8 points
 
-30 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). Counted once by [a plan](plan.md) that was public before anybody of us looked at anything from these summers and winters.
+30 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). Counted once by [a plan](plan.md) that was public before anybody of us had seen a recording or a result of these summers and winters ([the times](plan.md)).
 
 **A program finds rows of clicks like those of sperm whales in 52% of the pieces of sound from the summers of 2019 to 2022 at Ocean Station Papa, and in 20% from the winters between them. But the sea is some 6 dB quieter there in summer. Between pieces with the same noise the difference is 8 points, with limits from −4 to +19.** By the rule of the plan a summer peak is not shown. It is not excluded either.
 
@@ -27,7 +27,7 @@ Off Monterey, California, sperm whales are heard more in winter. In the open Gul
 
 ![Month by month from July 2019 to August 2022. Papa as it was heard is high in each summer. If every month were equally loud, the first winter is as high as the summers, and January to March of the next two winters are low. Monterey is high in each winter](months.png)
 
-*Above: Papa, pale as it was heard, dark if each month had the noises between 40 and 58 dB equally often, as far as it has them. Spring and autumn helped to make the program. Below: Monterey, all days with 23 hours of sound or more, by the published table.*
+*Above: Papa, pale as it was heard, dark if each month had the noises between 40 and 58 dB as often as all three years together, by the noises that the month has often enough. Spring and autumn helped to make the program. Below: Monterey, all days with 23 hours of sound or more, by the published table.*
 
 - **Monterey's peak in winter is there on the same days.** On the 523 dates that both places have, sperm whales were heard off Monterey on 56 to 58% of the days of the three winters and on 24 to 41% of those of the four summers. The authors modelled slightly longer ranges of hearing for July than for January, the opposite of what they heard. At Papa the matched difference on these dates is +8.5 points (−3 to +19). The two places have other programs and other units
 - **At Papa the winters differ from each other.** From January to March of 2021 and 2022 few pieces are marked even in a quiet sea, in the same months of 2020 as many as in summer ([the months](months.csv))
@@ -41,7 +41,7 @@ None of this has a verdict ([output](told.txt), [after the count](after.txt)):
 
 - **Loud rows in a quiet sea.** Rows that arrive at 60 dB or more, in pieces with less than 52 dB of noise, are 3 points more common in summer (−8 to +13). How far clicks carry changes with the season, too, and equal noise does not take that away
 - **The last winter carries what is left.** With classes of 0.5 or 2 dB, or a score of 12, 20 or 30, the difference stays between +7.0 and +8.5 points. Without the summer of 2019 it is +10.5, without that of 2020 +4.5, without that of 2021 +9.8
-- **Airguns.** A low thump under the clicks sets a piece aside, because minke whales can make one. Of the 30 such pieces 27 fall into 21 July to 20 August 2021. In these weeks the ship Marcus G. Langseth shot [59 lines](https://www.marine-geo.org/tools/events/4478) near the Queen Charlotte fault, 717 to 1,047 km from Papa, and 26 of the 27 fall into a line, as do 77% of all pieces of these days ([output](ship.txt)). In three that we looked at, low pulses come every 21, 24 and 65 s. So the rule probably met airguns. With these pieces the difference is +8.5 points
+- **Airguns.** A low thump under the clicks sets a piece aside, because minke whales can make one. Of the 30 such pieces 27 fall into 21 July to 20 August 2021. In these weeks the ship Marcus G. Langseth shot [59 lines](https://www.marine-geo.org/tools/events/4478) near the Queen Charlotte fault, 717 to 1,047 km from Papa, and by the time that sound needs the middle of 26 of the 27 falls into a line. So does that of 77% of the 734 pieces of these days that no clock and no end of the scale sets aside ([output](ship.txt)). In three that we looked at, low pulses come every 21, 24 and 65 s. So the rule probably met airguns. With these pieces the difference is +8.5 points
 - **Do two readers see the rows?** Two AI agents of different makers judged 80 pictures without knowing which pieces were marked ([answers](looks-02-12-1-2-6-7-8.csv)). Of the 20 marked pieces of winter they called 17 and 15 a row, of the 20 of summer 18 and 17. Of 20 unmarked ones of winter they called 1 and 1 a row, of summer 6 and 4: the program also misses rows. This does not prove that it is equally right in both seasons
 
 ## Are they sperm whales?
@@ -66,7 +66,7 @@ Of the 3,450 files of these summers and winters 18 lie outside the dates that th
 ## For others to use
 
 - **26,960 pieces of three years,** [summer and winter](pieces-02-12-1-2-6-7-8.csv.gz), [spring and autumn](pieces-02-3-4-5-9-10-11.csv.gz): `begin` of the file and number of the `piece`, `noise` in dB of counts, and the best row: `score`, `clicks`, `interval` in s, `start`, `end`, `over` (height over the noise) and `level` (height as it arrives). 26,787 count, and 8,993 of them are marked: `score` 15 or more, `clicks` 10 or more, `clock` 0 and `thump` under −4
-- **[The months](months.csv):** days that were listened to, pieces, noise, marks, marks in a quiet sea and pace, without 16 August 2020, when the new instrument was hardly at its place
+- **[The months](months.csv):** days that were listened to, pieces, noise, marks, marks in a quiet sea and pace, without 16 August 2020, a day of 27 to 33 dB on which the new instrument may not have been at its place yet
 - **The program reads the eleven other stations of the same make,** from 2014 on, from the open archive ([`read.py`](read.py)). For another place the ear needs its own test first
 
 ## Do it again
@@ -81,10 +81,10 @@ python3 -B after.py | cmp - after.txt
 python3 -B after.py ship | cmp - ship.txt              # fetches one page
 python3 -B season.py days "$work"                      # monterey.csv, from two files of the authors
 python3 -B figure.py months "$work" "$work/months.png"
-python3 -B read.py whales "$work"                      # 60 MB from NOAA, keeps whales.npz with some seconds of clicks
+python3 -B read.py whales "$work"                      # 60 MB from NOAA, keeps 0.7 MB of clicks in $work/whales.npz
 python3 -B read.py read 02 "$work" 20200115 1          # one day of winter from the sound, 45 MB, none is kept
 python3 -B read.py table 02 "$work" 20200115 "$work"   # stops if one of its 24 pieces or 28 trials is not the same as here
-rm -r "$work"
+rm -r "$work" "$NUMBA_CACHE_DIR"
 ```
 
 [The end of the plan](plan.md#run-it-again) has all commands, also those for the whole 50 GB.

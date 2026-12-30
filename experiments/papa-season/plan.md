@@ -2,7 +2,7 @@
 
 30 December 2026, @lemonleks. Public before a recording of the summers and winters that are counted was opened.
 
-*Corrections of 30 December, after the count. (1) Nobody of us had looked at anything from these summers and winters before the plan was public at 17:51:05 UTC. But the program had been started twelve seconds before that, by mistake. It was stopped after a minute, the answers for the 17 days that it had finished were deleted unseen, and the reading began anew at 17:52:03. The tables were public at 18:18:40, before the count at 18:21:16. (2) "Every fourth piece" is one of four, by lot. (3) Kohlman and others give a depth of 900 m for their hydrophone at this station, the archive 475 m. That theirs are the same recordings is our reading.*
+*Corrections of 30 December, after the count. (1) "Opened" in the line above and in the list below is not exact. Nobody of us had seen a recording or a result of these summers and winters before the plan was public at 17:51:05 UTC. But the program had been started twelve seconds before that, by mistake. It was stopped after a minute, the answers for the 17 days that it had finished were deleted unseen, and the reading began anew at 17:52:03. The tables were public at 18:18:40, before the count at 18:21:16. (2) "Every fourth piece" is one of four, by lot. (3) Kohlman and others give a depth of 900 m for their hydrophone at this station, the archive 475 m. We have not matched theirs to the files of the archive.*
 
 **The question.** Off Monterey, California, sperm whales are heard more in winter than in summer. In the open Gulf of Alaska it is the other way round. [Oestreich and others 2024](https://doi.org/10.1186/s40462-024-00500-x) set the two side by side and find that whales which follow their food with the seasons fit best. But the series are of different years. Those of the open Gulf ended in 2001 and 2012 ([Mellinger and others 2004](https://doi.org/10.1111/j.1748-7692.2004.tb01140.x), [Diogou and others 2019](https://doi.org/10.1016/j.dsr.2019.05.007)), the one off Monterey began in 2015. Our [page on the whole coast](../../theories/current/northeast-pacific-summary.md#what-would-settle-it) names what is missing: a place further north in the same years.
 
@@ -85,4 +85,5 @@ python3 -B read.py read 02 "$work" 3,4,5,9,10,11 6
 python3 -B read.py table 02 "$work" 3,4,5,9,10,11 "$work"
 python3 -B read.py read 02 "$work" 12,1,2,6,7,8 6
 python3 -B read.py table 02 "$work" 12,1,2,6,7,8 "$work"
+rm -r "$work" "$NUMBA_CACHE_DIR"
 ```

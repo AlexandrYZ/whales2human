@@ -60,7 +60,7 @@ def main():
     r, _ = season.pieces(season.TEST)
     season.THUMP = keep
     out = r[r.thump >= keep]
-    print(f"\nThe rule of the thump set aside {len(out)} pieces, {int(out.day.between('2021-07-21', '2021-08-20').sum())} of them from 21 July to 20 August 2021, when airguns were heard. Without this rule:")
+    print(f"\nThe rule of the thump set aside {len(out)} pieces, {int(out.day.between('2021-07-21', '2021-08-20').sum())} of them from 21 July to 20 August 2021, during a seismic survey. Without this rule:")
     print(season.text("summer minus winter at equal noise", season.Count(r).run(r.mark.to_numpy()), w))
 
     print("\nThe middle noise of the season, dB:", q.groupby("season").noise.median().to_dict())
@@ -81,7 +81,7 @@ def ship():
 
     lines["km"] = (far(lines.lat1, lines.lon1) + far(lines.lat2, lines.lon2)) / 2
     print(
-        f"{len(lines)} lines from {lines.begin.min()} to {lines.end.max()}, {(lines.end - lines.begin).sum()} of shooting, ends {min(far(lines.lat1, lines.lon1).min(), far(lines.lat2, lines.lon2).min()):.0f} to {max(far(lines.lat1, lines.lon1).max(), far(lines.lat2, lines.lon2).max()):.0f} km from Papa"
+        f"{len(lines)} lines from {lines.begin.min()} to {lines.end.max()}, {(lines.end - lines.begin).sum()} from begin to end, ends {min(far(lines.lat1, lines.lon1).min(), far(lines.lat2, lines.lon2).min()):.0f} to {max(far(lines.lat1, lines.lon1).max(), far(lines.lat2, lines.lon2).max()):.0f} km from Papa"
     )
     season.THUMP = np.inf
     q, _ = season.pieces(season.TEST)
@@ -91,7 +91,7 @@ def ship():
     print(f"{len(out)} pieces set aside by the rule of the thump, {int(month.sum())} of them from 21 July to 20 August 2021. The middle of {sum(np.array(hit) & month)} of these falls into a line, and of {sum(np.array(hit) & ~month)} of the others")
     all_ = q[q.day.between("2021-07-21", "2021-08-20")]
     shot = [bool(((lines.begin <= t - pd.to_timedelta(lines.km / SPEED, unit="s")) & (t - pd.to_timedelta(lines.km / SPEED, unit="s") <= lines.end)).any()) for t in all_["at"] + pd.to_timedelta(200 * all_.piece + 100, unit="s")]
-    print(f"of all {len(all_)} pieces of these days {np.mean(shot):.0%} fall into a line")
+    print(f"of the {len(all_)} pieces of these days that no clock and no end of the scale sets aside {np.mean(shot):.0%} fall into a line")
 
 
 if __name__ == "__main__":
