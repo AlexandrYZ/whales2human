@@ -1,5 +1,7 @@
 # Failed theories and what survived
 
+[W03 · The fourth-click delay missed the fifth](w03-delay.md) · [#4991](https://github.com/DenisSergeevitch/whales2human/pull/4991)
+
 [T-1171 · Norway pace gain changes sign under date removal](norway-centering.md)
 
 [T-4566 · After a track first appears, no demonstrated extra closing towards it](resident-turn-newcomer.md)
