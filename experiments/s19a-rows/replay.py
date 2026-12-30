@@ -6,13 +6,15 @@
 
 ORIGINALS holds the published input files under any names. names.csv knows them by SHA-256 and says which source they belong to.
 WORK is a new folder outside the checkout. It takes about 2 GB for two copies of the repository, links the inputs, is kept and can be
-used again. Options: --tables clicks,both,exact,without   --most 20 (lines to print for each table)   --limit 60 (seconds for each
+used again. Options: --tables clicks,both,exact,without,linked   --most 20 (lines to print for each table)   --limit 60 (seconds for each
 run, or five times what the run took us if that is more, and 300 where we have no time)
 
 The tables come from mend.py: clicks = every click once. both = the joined codas cut apart too. exact = both, with every cut-off part
-at its time in S01 (--s01). without = no row that the repair changes. A star in commands.csv: the program stops because a count is no
-longer the published one, so its own checks are left out. Such a run counts only if the program then still prints the published output
-on the published table.
+at its time in S01 (--s01). without = no row that the repair changes. linked = both in the order of time, with the columns that point
+from one coda to others worked out again by links.py. commands.csv has no results for linked, README.md says what came of it. A program that
+reads a list by line, such as tools/coda-pairs.csv, finds other rows there.
+A star in commands.csv: the program stops because a count is no longer the published one, so its own checks are left out. Such a run
+counts only if the program then still prints the published output on the published table.
 Commands run one after another through tools/rerun.py, with its fence on macOS. Python 3.11 or later with the packages of tools/rerun.md."""
 import argparse, ast, csv, functools, hashlib, importlib.machinery, importlib.util, multiprocessing, os, random, re, runpy, shutil, subprocess, sys
 from pathlib import Path
@@ -106,11 +108,13 @@ def prepare(tool, originals, work):
     for name, more in dict(clicks=["--clicks"], both=[], exact=["--s01", str(s01)]).items():
         (work / "fix" / name).mkdir(parents=True)
         subprocess.run([sys.executable, "-I", "-B", str(HERE.with_name("mend.py")), str(s19a), str(work / "fix" / name / "S19A.csv"), *more], check=True)
+    (work / "fix/linked").mkdir()
+    subprocess.run([sys.executable, "-I", "-B", str(HERE.with_name("links.py")), str(work / "fix/both/S19A.csv"), str(work / "fix/linked/S19A.csv")], check=True)
     old, new = (Path(p).read_text(encoding="utf-8").splitlines(keepends=True) for p in (s19a, work / "fix/both/S19A.csv"))
     (work / "fix/without").mkdir()
     (work / "fix/without/S19A.csv").write_text("".join(a for a, b in zip(old, new) if a == b), encoding="utf-8")
     (work / "names/S19A.csv").exists() or (work / "names/S19A.csv").symlink_to(s19a)
-    tool.trees(work / "names", {n: work / "fix" / n for n in ("clicks", "both", "exact", "without")}, work)
+    tool.trees(work / "names", {n: work / "fix" / n for n in ("clicks", "both", "exact", "without", "linked")}, work)
     git = subprocess.run(["git", "rev-parse", "--absolute-git-dir"], cwd=HERE.parents[2], capture_output=True, check=True, text=True).stdout.strip()
     for to in (work / "repo", work / "w/repo"):
         to.mkdir(parents=True)
@@ -193,7 +197,7 @@ def main():
     prepare(tool, a.originals.resolve(), work)
     commands, named = {c["id"]: c for c in all_rows}, a.tables.split(",")
     programs = {r["program"].split()[0] for r in rows("sentences.csv") if r["page"] == a.page} if a.page else {a.program}
-    todo = random.Random(a.seed).sample([c for c in all_rows if any(c[t] for t in named)], a.lot) if a.lot else [c for c in all_rows if c["program"] in programs]
+    todo = random.Random(a.seed).sample([c for c in all_rows if any(c.get(t) for t in named)], a.lot) if a.lot else [c for c in all_rows if c["program"] in programs]
     if not todo:
         sys.exit("no such command in commands.csv")
     wrong = 0
@@ -201,15 +205,16 @@ def main():
         plain, first = run(tool, work, commands, c, "plain", a.limit, False), None
         print(f"\n{c['id']}  {c['program']} {c['arguments']}", flush=True)
         for t in named:
-            past = c[t].endswith("*")
+            said = c.get(t, "")
+            past = (said or c["both"]).endswith("*")
             if past and first is None:
                 first = run(tool, work, commands, c, "plain", a.limit, True)
                 if tool.lines(first["out"]) != tool.lines(plain["out"]):
                     print("  without its checks this program prints something else on the published table too")
             b = run(tool, work, commands, c, t, a.limit, past)
             got = result(tool, first if past else plain, b) + "*" * past
-            wrong += bool(c[t]) and got != c[t]
-            print(f"  {t}: {got}" + (f", the list says {c[t]}" if c[t] and got != c[t] else ""), "" if a.lot else b["err"].strip().splitlines()[-1:] if b["code"] else "", flush=True)
+            wrong += bool(said) and got != said
+            print(f"  {t}: {got}" + (f", the list says {said}" if said and got != said else ""), "" if a.lot else b["err"].strip().splitlines()[-1:] if b["code"] else "", flush=True)
             if not a.lot:
                 x, y = tool.lines((first if past else plain)["out"]), tool.lines(b["out"])
                 pairs = [(p, q) for p, q in zip(x, y) if p != q] if len(x) == len(y) else [(l, "") for l in tool.difflib.unified_diff(x, y, n=0, lineterm="")][2:]
