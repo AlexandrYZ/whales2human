@@ -96,3 +96,49 @@ Duration uses D2's fitted endpoints and B's assigned peak times. A span within e
 Unknowns include the realism of the waveforms, level mixture, jitter, competing schedule, echoes and impulsive noise. Even zero observed errors can produce a degenerate empirical interval. No simultaneous bound across regimes is claimed. No listener, behavioral response or communication outcome was studied. An external check would require independent reference timing and source attribution, blinded annotation of both orders and negatives, group-level separation including reused background segments, and published aggregate counts of disagreements, exclusions and refusals. Any modified reader needs a new evaluation sample.
 
 The question remains open. On new development backgrounds, vary the fourth competing pulse time alone at fixed onset, span and signal levels. Test whether removing its proximity to the forward P5 peak reduces erroneous partials at slot 4 without raising false full labels on genuine omissions. A persistent directional loss after separating those centers would count against that mechanism.
+
+## Moving only competing pulse 4
+
+30 December 2026 · [Follow-up plan before scoring](https://github.com/eugeneasib/whales2human/blob/93b0633cd766d8c50d8d52752c5bb2b4d6ac6ac2/experiments/rhythm-mixtures/shift-plan.md) · [Commands and checks](../../experiments/rhythm-mixtures/README.md#moving-only-competing-pulse-4) · [All counts](../../experiments/rhythm-mixtures/shift-counts.txt) · [Rates](../../experiments/rhythm-mixtures/shift-rates.txt) · [Paired contrasts](../../experiments/rhythm-mixtures/shift-effects.txt)
+
+**Separating the fourth pulse recovered some pairs, but moving it slightly earlier produced 468 false completions.** We held the competing onset 4 ms later, the target span at 202 ms, and all other pulses and waveforms fixed within each of 512 new synthetic development backgrounds. Each reader saw only individual shuffled waveforms. The earlier evaluation remains unchanged.
+
+### Primary comparison
+
+Moving the interfering pulse 64 samples (4 ms) later changed B's P5 counts as follows. The proposed joint prediction failed two of three requirements. The intervals are pointwise 95% paired percentiles from 10,000 whole-background resamples within level.
+
+| Outcome | Zero shift | +64 | Effect in percentage points | Proposed requirement |
+| --- | ---: | ---: | ---: | --- |
+| Complete forward inputs marked as missing click 4 | 358/512 | 264/512 | Reduction 18.36 (15.04 to 21.68) | At least 20 with positive lower limit. Point estimate fell short, interval includes 20. |
+| Correct pairs | 134/512 | 222/512 | Gain 17.19 (13.87 to 20.51) | At least 10 with positive lower limit. Met. |
+| Full reports with click 4 missing | 0/1,024 | 1/1,024 | Increase 0.098 (0 to 0.293) | At most 2% and no count increase. The count rose by one. |
+
+B lost two correct pairs and gained 90. Its refusals on complete inputs fell from 411 to 317 of 1,024. It issued 228 forward and 479 reverse full labels at +64. Coverage remained far below 461 pairs, and the directional difference was 251 windows against a limit of 10. The four-sample proximity count among the 264 remaining forward flags was 257. Even with the interfering pulse physically displaced, the algorithm could still assign a peak near the target time to its unchanged competing template.
+
+At low and high levels the reductions in false fourth-slot flags were 27.73 and 8.98 points. Pair gains were 25.39 and 8.98 points. Removing one background at a time gave 18.20–18.59 points for the flag reduction, 17.03–17.42 for pair gain and 0–0.098 for the change in false completions. A single additional error is enough to miss the strict count rule. The data do not establish an increase in the underlying false rate.
+
+### Why the apparent recovery is unsafe
+
+Every P5 row below represents 512 complete pairs, 512 full forward inputs and 1,024 genuine fourth omissions across both directions. The competitor starts at the same time in all five conditions. A4.25 skips B's entire competing-source stage, including the ambiguity veto. It differs from the earlier calibrated A3.75. No candidate was replaced.
+
+| Reader | Pulse shift in samples | Correct pairs | Lost | Gained | Forward labels | Reverse labels | False missing-4 flags forward | False full on omission 4 | False full on swaps |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| B4.25 | 0 | 134 | 0 | 0 | 134 | 479 | 358 | 0 | 0 |
+| B4.25 | -64 | 222 | 2 | 90 | 228 | 479 | 253 | 1 | 0 |
+| B4.25 | -16 | 348 | 2 | 216 | 364 | 479 | 128 | 468 | 0 |
+| B4.25 | 16 | 221 | 3 | 90 | 227 | 479 | 239 | 6 | 0 |
+| B4.25 | 64 | 222 | 2 | 90 | 228 | 479 | 264 | 1 | 0 |
+| A4.25 | 0 | 188 | 0 | 0 | 212 | 207 | 1 | 174 | 4 |
+| A4.25 | -64 | 271 | 0 | 83 | 278 | 373 | 0 | 0 | 1 |
+| A4.25 | -16 | 328 | 2 | 142 | 375 | 372 | 2 | 410 | 0 |
+| A4.25 | 16 | 176 | 16 | 4 | 182 | 195 | 0 | 84 | 4 |
+| A4.25 | 64 | 271 | 0 | 83 | 278 | 373 | 0 | 0 | 1 |
+
+B recovered the most P5 pairs at −16 samples (−1 ms). Its 468 false completions in 1,024 fourth omissions (45.70%, interval 44.43–46.88%) greatly exceed the limit of 20. At +16 the corresponding count was six. At −64 and +64 the paired counts matched, while the numbers of false missing-4 flags differed. B recovered 473 W2 pairs in every condition and passed all five W2 cells. It failed all five P5 cells. A4.25 failed all ten cells. The [full table](../../experiments/rhythm-mixtures/shift-counts.txt) includes refusals, every omission, swaps, sign errors and the shared negatives. These are dependent conditions on the same backgrounds.
+
+Two [descriptive checks](../../experiments/rhythm-mixtures/shift_details.py) followed the planned analysis.
+
+1. All 468 false fourth-omission completions at −16 came from the 512 forward windows. In 465 the reported fourth time lay within four samples of the displaced competitor center. Independent waveform reconstruction and single-window reading reproduced these three counts.
+2. On the 264 complete forward inputs that B marked as missing click 4 at +64, A returned a full forward label 105 times. In all 105 B had assigned that very peak to the competing train. We checked the peak sets on these inputs with a second implementation. This comparison concerns algorithmic assignments. The physical origin of a peak can be ambiguous.
+
+These results limit a simple collision explanation. The temporal displacement changes both peak spacing and agreement with B's internal clock. Changing only the assumed competitor clock while holding a waveform fixed would help separate those effects on a new development sample. Such a supplied clock would be a diagnostic aid unavailable in general use. This study supports no field, behavior or source-identification claim.

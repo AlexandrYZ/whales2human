@@ -42,3 +42,30 @@ Record the output from each invocation. Expect 8, 100, 120 and 400 backgrounds. 
 - The [evaluation partials](test-partials.txt) file separates partial readings of complete targets and omitted targets. A correct slot refers only to the omitted position. Unique counts infinite margins when no second distinct fit remained. The margin measures separation in the finite hypothesis set. It has no probability interpretation. The generated `*-failures.txt` lists every missed limit and `*-rank.txt` the criterion values. The test summary includes both minima, their difference and the two percentile limits.
 
 [verify_report.py](verify_report.py) is an additional post-scoring check of the manuscript totals and descriptive breakdowns. It uses all ordered gap comparisons, counts the missing slots on complete P5 trains, checks uniqueness of every reported peak assignment and literally removes each background for the sensitivity range. We also tallied D2 separately before comparing methods. A fresh replay can omit the two optional local control tables. All the control counts are present in test-counts.txt and test-rates.txt.
+
+## Moving only competing pulse 4
+
+[Follow-up plan](shift-plan.md) · [Code](shift.py) · [Independent assembly and recount](shift_audit.py) · [Results](../../theories/current/rhythm-mixtures.md#moving-only-competing-pulse-4)
+
+Use the same environment and the same frozen files as above. The additional diagnostic needs no previous decision archive. In a clean copy run
+
+```sh
+python -B shift.py check &&
+python -B shift.py dev &&
+python -B shift.py score &&
+python -B shift_details.py
+```
+
+These commands create local shift-check.npz and shift-dev.npz. The program stops on an existing archive, an implementation discrepancy, a change in frozen files or a disagreement between the two tallies. The first run uses eight backgrounds and 1,200 windows. The second uses 512 separate backgrounds and 76,800 windows. Keep the archives local.
+
+- [Counts](shift-counts.txt) use the same definitions as the parent with n = 512. Shift is in samples. Lost and gained compare each method to itself at zero shift. The shared negatives have one opportunity per background per shift. The partial_f and partial_r columns include all partial readings on complete inputs. The suffix 4 restricts them to responses marking position 4 absent. The letters refer to the input direction. A partial response does not give a full order label. The near_f4 column counts forward slot-4 flags with an assigned competing peak within four samples of the true target time. The flags under A have no assigned competitor by construction.
+- [Rates](shift-rates.txt) give per-cell counts and pointwise 95% resampling limits. The false column pools all five omissions for description only. [Paired effects](shift-effects.txt) use percentage points. For B4.25 or A4.25 take the specified shift minus zero within reader. B-A is B minus A at the same shift. Only reduction_f4 reverses these signs, so positive means fewer forward fourth-slot flags. The two levels and the range from removing one entire background are shown separately.
+- A4.25 omits the entire competitor stage, including its ambiguity veto. It is an ablation of B at the same floor. The earlier calibrated A3.75 result is unchanged. The diagnostic uses generated signals only with the same S4955M credit and terms.
+
+### Verification and implementation note
+
+During the first scoring attempt the parent ranking helper indexed 24 cells when the diagnostic passed only two. It stopped before printing a result. We switched the reporting step to the existing per-cell rational check in [audit.py](audit.py), added that file to the code digests, and reran the same commands with unchanged settings, keys and rules. The two archives agreed byte for byte on all arrays of labels, times, missing slots, competing assignments and reference times for the check and development splits. Only version metadata differed. We reproduced the indexing fault separately and compared the 20 cell verdicts plus four boundary cases against the 24-cell helper. This replay contributes no additional backgrounds.
+
+A second implementation rebuilt 2,400 waveforms in the planned assembly check. The single-window reader agreed on 2,400 implementation and 4,096 development decisions across the two methods, including accepted margins within 1e-8. Both counters agreed on all 20 cells. Independent direct resampling, manual linear interpolation and explicit deletion of each background agreed with the weight-matrix calculation for all 21 primary summary values. These computational cross-checks use the same synthetic population.
+
+Expect reductions of 18.359375 points in forward slot-4 flags, a pair gain of 17.1875 points and a rise of 0.09765625 points in fourth-omission completions for B at +64 versus zero. [shift_details.py](shift_details.py) adds two exploratory checks after scoring. Expected counts include 468 forward false completions at −16, of which 465 are close to the displaced center, and 105 coincident peak assignments at +64.
