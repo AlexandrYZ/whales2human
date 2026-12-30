@@ -310,6 +310,8 @@ A [two-buoy test](array-pace.md) on longer sonar trains found little verified co
 
 A [six-receiver check](../failed/hawaii-witness.md) found two regular runs separated by 6.73 s. Four scattered pulses in the other direction did interleave.
 
+In [a different six-channel timing test](hawaii-array.md), a surface echo and a synchronous second point give the same predicted times for both arrivals of three pulses. A further receiver on the same straight line preserves this ambiguity. The [vertical test](../../experiments/hawaii-array/design.md) needs the same late wavefront on independently calibrated receivers away from the line.
+
 A [test of recovering a quieter pulse](../failed/array-shadow.md) failed on digital overlaps. Changing only the near reference created 216 alarms and removed 217 with the target and distant receiver fixed. Require an independent check of recovered arrivals before scoring the next interval.
 
 <a id="one-cut-without-its-counterpart"></a>
