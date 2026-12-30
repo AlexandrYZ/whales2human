@@ -11,10 +11,28 @@ import check
 START = 14180
 EPS = 1e-10
 EARLY = (-38, -21)
+LATE = (21, 38)
 BANDS = ((-13, -7), (-3, 3), (7, 13))
 # Published endpoints from #5081. Reconstruct at full precision on kept marks only.
 FITS = ((211.983194208165, 211.983210421909),
         (211.983411976916, 211.983754137534))
+
+
+def boat_skips(root, boat):
+    times = []
+    for _, row in check.match.rows(root / "S120/IPI_dataset.xlsx"):
+        if (row.get("A") == "2015" and row.get("B", "").startswith("1")
+                and row["D"].strip() == "D15_20150331_170946"):
+            t = float(row.get("E", "nan"))
+            if np.isfinite(t) and t >= 0:
+                times.append(t)
+    raw = np.unique(times)
+    capped = raw[raw <= raw[0] + 180]
+    if len(raw) != 109 or not np.array_equal(check.match.train(capped)[1], boat):
+        raise ValueError("file name and file 27 disagree")
+    skipped = np.setdiff1d(capped, boat, assume_unique=True)
+    print("boat: unique, within cap, kept, skipped", len(raw), len(capped), len(boat), len(skipped))
+    return skipped - boat[0]
 
 
 def inputs(root):
@@ -41,7 +59,7 @@ def inputs(root):
         raise ValueError("tag times do not reproduce the original selection")
     print("tag window: listed, unique, kept, skipped",
           len(times), len(raw), len(keep), len(raw) - len(keep))
-    return boat - boat[0], raw - START, keep
+    return boat - boat[0], raw - START, keep, boat_skips(root, boat)
 
 
 def bounds(d, band):
@@ -66,13 +84,14 @@ def recover(d, published):
     return interval
 
 
-def probes(interval, kept, skipped):
+def probes(interval, kept, skipped, extra):
     """Check boundaries separately, as a closed band may include a single point."""
     a, b = interval
     cuts = [a, b]
-    for d, band in [(kept, EARLY)] + [(skipped, band) for band in BANDS]:
-        for edge in bounds(d, band):
-            cuts.extend(edge[(a < edge) & (edge < b)])
+    for d, bands in ((kept, (EARLY, BANDS[1], LATE)), (skipped, BANDS), (extra, BANDS)):
+        for band in bands:
+            for edge in bounds(d, band):
+                cuts.extend(edge[(a < edge) & (edge < b)])
     cuts = np.unique(cuts)
     return np.sort(np.r_[cuts, (cuts[1:] + cuts[:-1]) / 2])
 
@@ -104,21 +123,31 @@ def counts(rows):
     )))
 
 
+def boat_counts(kept, extra, shift):
+    # Rows are kept tag times. Columns of extra are the skipped boat times.
+    tag, _ = np.nonzero(inside(kept, shift, EARLY))
+    hits = [inside(extra[tag], shift, band).any(axis=1).sum() for band in BANDS]
+    any_core = inside(extra, shift, BANDS[1]).any(axis=0).sum()
+    return tuple(map(int, (len(tag), *hits, any_core)))
+
+
 def verdict(outcomes):
-    if all(2*c <= n for n, _, l, c, r, *_ in outcomes):
+    if all(2*c <= n for n, _, left, c, right, *_ in outcomes):
         return "rejected"
-    if all(2*c > n and c > max(l, r) for n, _, l, c, r, *_ in outcomes):
+    if all(2*c > n and c > max(left, right) for n, _, left, c, right, *_ in outcomes):
         return "possible"
     return "unresolved"
 
 
 def main(root):
-    boat, raw, keep = inputs(root)
+    boat, raw, keep, boat_drops = inputs(root)
     d = raw[:, None] - .99985 * boat
     kept = d[keep]
+    extra = raw[keep, None] - .99985 * boat_drops
     skipped, owners = skipped_rows(d, keep)
     print("N any_skip L C R misses excess C_only_vs_L L_only_vs_C C_only_vs_R R_only_vs_C")
     outcomes = set()
+    boat_results = set()
     for i, published in enumerate(FITS):
         interval = recover(kept, published)
         midpoint = sum(interval) / 2
@@ -131,16 +160,22 @@ def main(root):
             for q in range(4):
                 print("quarter", q + 1, *counts(rows[quarters == q]))
         results = set()
-        for shift in probes(interval, kept, skipped):
+        points = probes(interval, kept, skipped, extra)
+        print("interval", i + 1, "points checked", len(points))
+        for shift in points:
             _, rows = audit(kept, skipped, owners, shift)
             if (len(rows) not in (24, 25) or inside(kept, shift, BANDS[1]).sum() != 46
-                    or inside(kept, shift, (21, 38)).sum() != 2):
+                    or inside(kept, shift, LATE).sum() != 2):
                 raise ValueError("different parent counts")
             results.add(counts(rows))
+            boat_results.add((i + 1, *boat_counts(kept, extra, shift)))
         for result in sorted(results):
             print("interval", i + 1, *result)
         outcomes.update(results)
     print("majority explanation:", verdict(outcomes))
+    print("boat check: interval N L C R skipped_boat_times_with_any_core")
+    for result in sorted(boat_results):
+        print(*result)
 
 
 if __name__ == "__main__":
