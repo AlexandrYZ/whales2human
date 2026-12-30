@@ -77,7 +77,16 @@ A grid has 3200 acoustic combinations, each paired with 13 physical gaps, for 41
 | 4 · T5, widen all nonreference channels | 0 | 0 | 12602 | 28998 | 0 | 0 | 0 |
 | 5 · T5, widen only earlier channels | 0 | 0 | 13555 | 28045 | 0 | 0 | 0 |
 
-Rule 1 made 11/769 and 19/670 wrong calls with drift alone, then 13/9014 and 28/5998 on the nonzero schedules. Thus the full error count cannot be attributed to the step alone. Rule 3 made no errors in the control. After one, two or three marks before the step its errors were 305, 1214 and 1500 on the first grid and 217, 1242 and 1501 on the second, each out of 13,312 cases. Even the smallest positive steps yielded 187/4992 and 320/4992 errors. The largest wrongly ordered gaps under rule 3 were 3/4 and 5/8 sample. The programs report the signed-amplitude breakdown and error fractions.
+Rule 1 missed the drift margin. **Its pooled error rate hides its weakest control.** The [independent recount by Claude Code for @raphaelorlev](https://github.com/DenisSergeevitch/whales2human/pull/5119#issuecomment-8221037715) prompted this breakdown of the original results.
+
+| Grid | Drift alone, errors / decisions | Coverage | Drift and step, errors / decisions | Coverage |
+| --- | ---: | ---: | ---: | ---: |
+| Primary | 11/769 (1.43%) | 769/1664 (46.21%) | 13/9014 (0.144%) | 9014/39936 (22.57%) |
+| Sensitivity | 19/670 (2.84%) | 670/1664 (40.26%) | 28/5998 (0.467%) | 5998/39936 (15.02%) |
+
+At fixed marks and movement reading, increasing the movement margin by the step size can only turn decisions into refusals. That extra margin can mask the missing drift allowance. The step also changes which marks are observed. Empty acoustic intersections rose from 0/128 in both controls to 948/3072 and 1374/3072. Different cases survive, so these fractions do not show that a clock step improves timing. The recount covered the first two experiments on the axis. It did not check the free-direction proof, later label tests or field timing.
+
+Rule 3 made no errors in the control. After one, two or three marks before the step its errors were 305, 1214 and 1500 on the first grid and 217, 1242 and 1501 on the second, each out of 13,312 cases. Even the smallest positive steps yielded 187/4992 and 320/4992 errors. The largest wrongly ordered gaps under rule 3 were 3/4 and 5/8 sample. The programs report the signed-amplitude breakdown and error fractions.
 
 ### Why padding the two sides differs
 
