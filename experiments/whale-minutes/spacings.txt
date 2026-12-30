@@ -1,0 +1,49 @@
+12,947 whales at 19 recorders, 7,452 with a spacing in the table, 12,530 with peaks in peaks.csv.gz
+The spacing of the table is one of the peaks in 7,452
+Left out below: 46 spacings of the double clicks of Virginia Canyons and of days marked other
+
+Does a spacing come back? Of the whales in other recordings within 3 hours, the share within 0.1 ms, and the same 5 and 7 days away. One vote for each whale with company at both times
+  Blake Escarpment, 1.9 to 3.3 ms: 1,272 whales, 553 count | 19.8% (15.2 to 23.1), 5 and 7 days away 15.1% (7.2 to 19.2)
+  Blake Escarpment, 3.3 to 4.3 ms: 315 whales, 94 count | 15.5% (7.9 to 25.9), 5 and 7 days away 2.8% (0.6 to 6.3)
+  Blake Escarpment, 4.3 to 9.0 ms: 381 whales, 90 count | 11.6% (4.9 to 21.7), 5 and 7 days away 0.0% (0.0 to 0.0)
+  Entrance of the Gulf of Maine, 1.9 to 3.3 ms: 571 whales, 443 count | 2.3% (0.9 to 3.5), 5 and 7 days away 2.1% (1.5 to 3.3)
+  Entrance of the Gulf of Maine, 3.3 to 4.3 ms: 248 whales, 202 count | 12.5% (4.3 to 16.8), 5 and 7 days away 1.6% (0.6 to 2.2)
+  Entrance of the Gulf of Maine, 4.3 to 9.0 ms: 2,828 whales, 2,273 count | 20.4% (17.5 to 25.2), 5 and 7 days away 8.1% (7.0 to 9.4)
+  The seven other places, 1.9 to 3.3 ms: 216 whales, 50 count | 12.5% (0.8 to 22.7), 5 and 7 days away 4.2% (0.1 to 11.8)
+  The seven other places, 3.3 to 4.3 ms: 635 whales, 229 count | 35.7% (27.7 to 45.4), 5 and 7 days away 10.9% (7.2 to 14.6)
+  The seven other places, 4.3 to 9.0 ms: 940 whales, 455 count | 43.1% (36.3 to 54.0), 5 and 7 days away 9.9% (5.5 to 17.3)
+
+The same track in the next recording? Alone within 25 degrees in both, by all tracks of the table, and the bearing changes by less than 10
+  Entrance of the Gulf of Maine, 746 pairs. Each of the two tracks is asked in turn, if both have a spacing
+  its spacing under 3.3 ms: 94 of 94 tracks, alike in 4, by chance 2.2
+    the next one then has 5.9 ms in the middle, and 4.3 ms or more in 65
+  the same tracks with their tallest peak from 4.3 ms on: 87 of 94 tracks, alike in 23, by chance 4.1
+  its spacing 4.3 ms or more: 522 of 522 tracks, alike in 242, by chance 31.0
+  The tallest peaks from 4.3 ms on, both of the two passing the rule of T-2310: 183 pairs, alike in 115
+  The tallest peaks from 4.3 ms on, one of the two passing the rule of T-2310: 243 pairs, alike in 89
+  The tallest peaks from 4.3 ms on, none of the two passing the rule of T-2310: 202 pairs, alike in 50
+
+Tracks that show it, one in each of three recordings that follow each other
+  2023 20230720T002138Z: bearing -99, spacing of the table 7.57, tallest peak from 4.3 ms on 7.57
+  2023 20230720T004138Z: bearing -97, spacing of the table 2.11, tallest peak from 4.3 ms on 7.52
+  2023 20230720T010138Z: bearing -94, spacing of the table 7.54, tallest peak from 4.3 ms on 7.54
+  2024 20241111T010124Z: bearing 85, spacing of the table 6.87, tallest peak from 4.3 ms on 6.88
+  2024 20241111T012124Z: bearing 93, spacing of the table 2.25, tallest peak from 4.3 ms on 6.84
+  2024 20241111T014124Z: bearing 100, spacing of the table 6.85, tallest peak from 4.3 ms on 6.85
+
+Long spacings at Blake Escarpment
+  5 ms or more, come back within 3 hours: 107 whales, a click every 0.82 s in the middle
+  5 ms or more, do not within 3 hours: 73 whales, a click every 0.56 s in the middle
+  under 3.3 ms: 1272 whales, a click every 0.55 s
+
+Blake Escarpment, recordings with one short spacing in T-2222 before and after: 12. A whale with it, within 0.15 ms, in the table: 8
+
+Fast whales at the entrance, one a day by lot (T-4256): 24, of 12 m or longer 14
+  8 have a spacing under 4.3 ms. Their tallest peaks from 4.3 ms on: 5.7, 6.0, 6.1, 6.4, 6.4, 6.9, 7.7, 7.9 ms
+  as published: 14 of 24, 58% (39 to 77)
+  without those under 4.3 ms: 14 of 16, 88% (69 to 100)
+  those under 4.3 ms by their tallest peak from 4.3 ms on: 22 of 24, 92% (78 to 100)
+
+Of 417 days marked sperm at the entrance 16 would lose the mark without the spacings under 3.3 ms, with 47 tracks
+
+By the rule of T-2310, whales with a spacing: Blake Escarpment 498 of 4,596, Entrance of the Gulf of Maine 2,411 of 5,549, The seven other places 1,041 of 2,802
