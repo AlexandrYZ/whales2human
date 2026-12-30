@@ -69705,6 +69705,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4786 · Opening pitch (pitch_first) vs. opening depth (depth_first) in focal pre-sonar S299R RC trains (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s299r-focal-rc-pitch-first-vs-depth-first.md) · [Frozen plan](s299r-focal-rc-pitch-first-vs-depth-first/plan.md) · [Score](s299r-focal-rc-pitch-first-vs-depth-first/score.py) · [Independent check](s299r-focal-rc-pitch-first-vs-depth-first/check.py) · [PR #4786](https://github.com/DenisSergeevitch/whales2human/pull/4786)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s299r-focal-rc-pitch-first-vs-depth-first/score.py --self-test
+python3 experiments/s299r-focal-rc-pitch-first-vs-depth-first/score.py --data-dir "$DATA_DIR" --json-out "$D/s299r-focal-rc-pitch-first-vs-depth-first.json"
+python3 experiments/s299r-focal-rc-pitch-first-vs-depth-first/check.py --data-dir "$DATA_DIR" --json-in "$D/s299r-focal-rc-pitch-first-vs-depth-first.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.2779` (`p=0.0005`, `12` units, `3023` items), `CHECK_PASS max_diff=5.551e-17`.
+
 ### T-4785 · Interval CV vs. total duration in one-copy 4-click Dominica codas (S01) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s01-4click-cv-vs-duration.md) · [Frozen plan](s01-4click-cv-vs-duration/plan.md) · [Score](s01-4click-cv-vs-duration/score.py) · [Independent check](s01-4click-cv-vs-duration/check.py) · [PR #4785](https://github.com/DenisSergeevitch/whales2human/pull/4785)
