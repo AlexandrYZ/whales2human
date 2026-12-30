@@ -4,6 +4,8 @@ T-1764 · 30 December 2026 · @SeiOkami with OpenAI Codex · [#5176](https://git
 
 The published gate retained alerts in **140 of 8,986 adjacent minute pairs**, compared with **141.92** expected from an equally selective gate on the same candidates. The excess was **−0.47 pairs per 100 alert minutes** (406 alert minutes). The proposed excess of five pairs per 100 was unsupported. Restoring edges at ten-minute boundaries gave **159 vs 156.50** pairs, or **+0.61 per 100**.
 
+[Retired prediction](../../theories/failed/hawaii-adjacent-alert-excess.md)
+
 The [frozen plan](plan.md) preserves the raw candidate supply in every covered minute, and the number retained in each ten-minute ship, source unit, place and other-species context. A minute alerts if at least one listed candidate passes the original score and endfire gate. Consecutive pairs require the exact 60-second spacing on the same recorder. The planned comparison tests whether retention added clustering over and above the original candidates and those local totals.
 
 | Comparison | Eligible pairs | Both minutes alert | Conditional expectation | Alert minutes | Excess per 100 alert minutes |
