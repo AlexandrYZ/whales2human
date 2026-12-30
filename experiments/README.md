@@ -42,6 +42,8 @@ Expect `scored_pairs 586`, `primary 5.883821`, `shift_p 0.4050` and `VERDICT inc
 
 [T02 · Close arrivals on four buoys](acoustic-frontier/README.md) · [Plan](acoustic-frontier/plan.md) · [#4602](https://github.com/DenisSergeevitch/whales2human/pull/4602). Four-buoy replay with two timing tables. Separate absent marks from near ties and count late successors.
 
+[T-5114 · Ordered rhythm after row repairs](rhythm-repair/README.md) · [Scope](rhythm-repair/plan.md) · [Replay](rhythm-repair/run.sh)
+
 [T-4604 · Recheck #4236 and #4240 after #4592](count-repair/README.md) · [Scope](count-repair/plan.md) · [Replay](count-repair/replay.py)
 
 [T-89 · Matched active and silent pass timing](norway-pass-pretrend/README.md) · [Plan](norway-pass-pretrend/plan.md) · [Independent replay](norway-pass-pretrend/check.py). Run `python -I experiments/norway-pass-pretrend/check.py` from the repository root. Expect 55 candidate starts, seven matched pairs and five recording groups. The upward contrast was +20.542 m after onset versus +11.020 m before onset. The timing result was inconclusive.
