@@ -1,7 +1,7 @@
 """The two pictures of README.md
 
-python3 figure.py changes OUT.png [FOLDER]      the change of the depth and of the pitch, one dot for each track
-python3 figure.py spectra OUT.png               the low part of the clicks at each depth, and what is louder or weaker when a whale has gone 100 m deeper or more
+python3 figure.py changes OUT.png [FOLDER]      the change of the depth and of the lower edge, one dot for each track
+python3 figure.py spectra OUT.png               the low part of the clicks at each depth, and what is louder or weaker when a track has gone 100 m deeper or more
 FOLDER has half-minutes.csv.gz, or it is this one
 """
 
@@ -50,28 +50,29 @@ def changes(out, folder=p.HERE):
                 a.plot([v.deeper.median()] * 2, [low, high], color=ORANGE, lw=2.5, solid_capstyle="round")
                 a.plot(v.deeper.median(), m, "s", color=ORANGE, ms=8)
         a.set_title(f"{title}: {len(w)} tracks in {w.visit.nunique()} visits", loc="left", fontsize=11)
-        a.set(xlabel="How much deeper the whale is at the end, m", xlim=(-320, 420), ylim=(-1.3, 1.3))
+        a.set(xlabel="How much deeper the end of the track lies, m", xlim=(-320, 440), ylim=(-1.3, 1.8))
         a.grid(color=PALE, lw=0.7)
         a.set_axisbelow(True)
-    axes[0].set_ylabel("Change of the pitch, octaves")
+    axes[0].set_ylabel("Change of the lower edge, octaves")
     fig.savefig(out, dpi=110)
 
 
 def spectra(out):
     q = half_minutes(p.HERE)
     fig, (left, right) = plt.subplots(1, 2, figsize=(10.5, 4.8), layout="constrained")
-    for (a, b, n, share, hz), colour in zip(beside.by_depth(q, "straight"), plt.cm.viridis(np.linspace(0, 0.85, len(beside.DEPTHS)))):
+    for (a, b, n, share, _, hz), colour in zip(beside.by_depth(q, "straight"), plt.cm.viridis(np.linspace(0, 0.85, len(beside.DEPTHS)))):
         left.plot(hz, share, color=colour, lw=2, label=f"{a} to {b} m")
-    left.set_title("Clicks of whales at each depth, straight", loc="left", fontsize=11)
+    left.set_title("Tracks at each depth, straight", loc="left", fontsize=11)
     left.set_ylabel("Power in each sixth of an octave, %")
     left.set_ylim(0, None)
     left.legend(frameon=False, loc="upper left", fontsize=10)
     for (way, title), colour in zip(WAYS.items(), (BLUE, ORANGE)):
         w, hz, change, low, high = beside.weaker(q, way)
+        change, low, high = (v[: len(hz)] for v in (change, low, high))
         right.fill_between(hz, low, high, color=colour, alpha=0.15, lw=0)
         right.plot(hz, change, color=colour, lw=2.5, label=f"{title}, {len(w)} tracks")
     right.axhline(0, color="#94a3b8", lw=1)
-    right.set_title("When a whale has gone 100 m deeper or more", loc="left", fontsize=11)
+    right.set_title("When a track has gone 100 m deeper or more", loc="left", fontsize=11)
     right.set_ylabel("Louder or weaker at the lander, dB")
     right.legend(frameon=False, loc="lower right", fontsize=10)
     for a in (left, right):

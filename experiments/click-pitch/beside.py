@@ -42,7 +42,7 @@ def lost(q, done):
 
 def squeezed(q):
     """10 m of water are one atmosphere"""
-    print("Octaves for each doubling of the pressure, tracks that go 100 m down or up or more. The two tones of Zimmer and others 2005 rise by 0.43 and 0.48 from 200 to 400 m")
+    print("Octaves for each doubling of the pressure, tracks that go 100 m down or up or more. The curves of the strongest tones in Zimmer and others 2005 rise by 0.43 and 0.48 between 200 and 400 m")
     w, _ = p.count(q)
     for name in p.WAYS:
         v = w[(w.way == name) & (w.told == 1) & (w.deeper.abs() >= p.STEP)]
@@ -79,6 +79,7 @@ def also(title, q, column="edge"):
 
 
 DEPTHS = ((20, 120), (120, 220), (220, 320), (320, 450), (450, 600), (600, 868))  # m
+BANDS = ((450, 1000), (1400, 3000), p.PART)  # Hz
 
 
 def sixths(q, way):
@@ -90,20 +91,27 @@ def sixths(q, way):
     return t, t[names].to_numpy() / 10 + 10 * np.log10(np.diff(p.EDGES)), np.sqrt(p.EDGES[1:] * p.EDGES[:-1])
 
 
+def between(db, low, high):
+    """Power from `low` to `high` Hz in each half minute. A sixth that lies partly in counts for this part"""
+    over = np.clip(np.minimum(p.EDGES[1:], high) - np.maximum(p.EDGES[:-1], low), 0, None) / np.diff(p.EDGES)
+    return (10 ** (db / 10) * over).sum(-1)
+
+
 def by_depth(q, way):
-    """Share of the power between 420 and 3,000 Hz in each sixth, middle of the tracks at each depth"""
+    """For each depth: the share of the power between 420 and 3,000 Hz in each sixth, and that under 1,000 Hz. The middle of each track, then the middle of the tracks"""
     t, db, hz = sixths(q, way)
-    share = 10 ** (db / 10)
-    share = 100 * share / share[:, hz > p.PART[0]].sum(1, keepdims=True)
+    every = between(db, *p.PART)
+    share = np.column_stack([10 ** (db / 10), between(db, p.PART[0], 1000)]) / every[:, None] * 100
     for a, b in DEPTHS:
         k = ((t.z >= a) & (t.z < b)).to_numpy()
         each = pd.DataFrame(share[k]).groupby([t[c].to_numpy()[k] for c in p.TRACK]).median()
-        yield a, b, len(each), each.median().to_numpy(), hz
+        yield a, b, len(each), each.median().to_numpy()[:-1], each[share.shape[1] - 1].median(), hz
 
 
 def weaker(q, way, n=2000):
-    """How much louder or weaker each sixth is at the end of the tracks that go 100 m deeper or more, in dB, with 95% limits, whole visits drawn"""
+    """How much louder or weaker each sixth and three wide bands are at the end of the tracks that go 100 m deeper or more, in dB, with 95% limits, whole visits drawn"""
     t, db, hz = sixths(q, way)
+    db = np.column_stack([db] + [10 * np.log10(between(db, *band)) for band in BANDS])
     w, _ = p.count(q)
     w = w[(w.way == way) & (w.told == 1) & (w.deeper >= p.STEP)]
     parts, rng, visit = t.groupby(p.TRACK).indices, np.random.default_rng(3), w.visit.to_numpy()
@@ -123,9 +131,18 @@ def after():
         print(
             f"{way}: {len(w)} tracks that go 100 m deeper or more, {w.deeper.median():.0f} m in the middle, {(w['last'] - w['first'] + p.WIDE).median() / 60:.1f} minutes long. Lower edge at the beginning {2 ** np.median(ends[:, 0]):.0f} Hz, at the end {2 ** np.median(ends[:, 1]):.0f} Hz"
         )
-        print("  at the lander, end less beginning in dB: " + ", ".join(f"{f:.0f} Hz {c:+.1f} ({a:+.1f} to {b:+.1f})" for f, c, a, b in zip(hz, change, low, high)))
-        for a, b, n, share, _ in by_depth(q, way):
-            print(f"  {a} to {b} m, {n} tracks: strongest near {hz[share.argmax()]:.0f} Hz, under 1,000 Hz {share[(hz > p.PART[0]) & (hz < 1000)].sum():.0f}% of the power")
+        name = [f"{a:,} to {b:,} Hz" for a, b in BANDS] + [f"{f:.0f} Hz" for f in hz]
+        order = [*range(len(hz), len(change)), *range(len(hz))]
+        print("  at the lander, end less beginning in dB: " + ", ".join(f"{f} {change[k]:+.1f} ({low[k]:+.1f} to {high[k]:+.1f})" for f, k in zip(name, order)))
+        for a, b, n, share, under, _ in by_depth(q, way):
+            print(f"  {a} to {b} m, {n} tracks: strongest near {hz[share.argmax()]:.0f} Hz, {under:.0f}% of the power between 420 and 3,000 Hz lies under 1,000 Hz")
+
+
+def both(q, title):
+    """Tracks that go 100 m deeper or more by both ways: does the pitch go up on both?"""
+    w, _ = p.count(q)
+    w = w[(w.told == 1) & (w.deeper >= p.STEP)].pivot(index=p.TRACK, columns="way", values="freed").dropna()
+    print(f"{title}: {len(w)} tracks that go 100 m deeper or more by both ways, up on both in {(w > 0).all(axis=1).sum()}, on one in {((w > 0).sum(axis=1) == 1).sum()}, on none in {(w <= 0).all(axis=1).sum()}")
 
 
 def main(folder=p.HERE):
@@ -139,7 +156,10 @@ def main(folder=p.HERE):
     also("The longer window, which holds the whole click:", q, "edge_whole")
     also("The middle of the low part in place of its lower edge:", q, "middle")
     same = q[(q.pair_loud >= p.ENOUGH) & (q.echo_loud >= p.SURFACE)]
-    also("The same clicks both ways:", same.assign(clicks=same.pairs, **{c: same["pair_" + c] for c in p.MEASURED}))
+    same = same.assign(clicks=same.pairs, **{c: same["pair_" + c] for c in p.MEASURED})
+    also("The same clicks both ways:", same)
+    both(same, "The same clicks both ways")
+    both(q, "All that count")
     also("The upper hydrophone:", q, "edge_upper")
     also("Without the rules for regular trains and copies:", q.assign(usual=1, copy=0.0))
     visit, least = p.visits(q.recording.str[:8]), {way: [] for way in p.WAYS}
