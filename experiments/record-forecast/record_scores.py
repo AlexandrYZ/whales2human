@@ -380,3 +380,130 @@ def forecasts(records):
 def locked(records, path):
     if forecasts(records)+"\n" != path.read_text(encoding="utf-8"):
         raise ValueError("predictions differ from the published table")
+
+
+BASELINES = ("Fixed", "Random")
+
+
+def losses(f, y):
+    """Record losses in order Own, Fixed, Random and the illustrative first shift."""
+    n = len(f)
+    own, fixed = (y-f)**2, (y-FIXED)**2
+    if n < 2:
+        return np.stack([own, fixed], axis=1), None
+    order = circle(n)
+    donors = np.empty((n, n-1), dtype=int)
+    donors[order] = order[(np.arange(n)[:, None]+np.arange(1, n)) % n]
+    moved = (y[:, None]-f[donors])**2
+    return np.stack([own, fixed, moved.mean(axis=1), moved[:, 0]], axis=1), donors[:, 0]
+
+
+def gains(f, y):
+    """Mean reductions in squared error. Reassignment excludes the diagonal."""
+    fixed = ((y-FIXED)**2-(y-f)**2).mean(axis=0)
+    random = 2*((f-f.mean(axis=0))*(y-y.mean(axis=0))).sum(axis=0)/(len(f)-1)
+    return np.stack([fixed, random])
+
+
+def intervals(f, y):
+    """Recalculate the donor pool inside every delete-one jackknife estimate."""
+    n = len(f)
+    if n < 3:
+        raise ValueError("at least three records for intervals")
+    theta = gains(f, y)
+    dropped = np.array([gains(np.delete(f, i, axis=0), np.delete(y, i, axis=0))
+                        for i in range(n)])
+    se = np.sqrt((n-1)/n*((dropped-dropped.mean(axis=0))**2).sum(axis=0))
+    half = t.ppf(1-.025/4, n-1)*se
+    return np.stack([theta, theta-half, theta+half], axis=-1)[:, [0, 2]]
+
+
+def verdict(ci, missing=0):
+    if missing or ci is None:
+        return "unresolved"
+    if np.all(ci[..., 1] > 0):
+        return "supported"
+    if np.any(ci[..., 2] < 0):
+        return "contradicted"
+    return "unresolved"
+
+
+def decisions(f, y, missing):
+    ci = intervals(f, y) if len(f) >= 3 else None
+    full = verdict(ci, missing)
+    if ci is not None:
+        print("Simultaneous 95%, m=4, gain lower upper")
+        for name, row in zip(BASELINES, ci, strict=True):
+            print(name, verdict(row, missing))
+            for stream, estimate in zip(("L", "Net8"), row, strict=True):
+                print(name, stream, fmt(estimate, 12))
+
+    # Omission of an empty record leaves the data but changes eligibility.
+    omitted = [verdict(ci, missing-1)]*missing if missing else []
+    ranges = [ci]*missing if ci is not None else []
+    for i in range(len(f)):
+        subset = None
+        if len(f) >= 4:
+            subset = intervals(np.delete(f, i, axis=0), np.delete(y, i, axis=0))
+            ranges.append(subset)
+        omitted.append(verdict(subset, missing))
+    print("Joint", full, "stable", omitted.count(full) == len(omitted))
+    for key in sorted(set(omitted)):
+        print("Omissions", key, omitted.count(key))
+    if ranges:
+        x = np.stack(ranges)
+        print("Omissions, min gain, max gain, lowest lower, highest upper")
+        for j, name in enumerate(BASELINES):
+            for k, stream in enumerate(("L", "Net8")):
+                mean, lo, hi = x[:, j, k].T
+                print(name, stream, fmt([mean.min(), mean.max(), lo.min(), hi.max()], 12))
+
+
+def output(predictions, observations):
+    if len(predictions) != SIZE or len(observations) != SIZE:
+        raise ValueError("incomplete batch")
+    r, w, ties = np.sum([row[0] for row in observations], axis=0)
+    pairs = sum(len(row[1]) for row in observations)
+    print("Replay", REPLAY, "through", FIRST-1, "passed")
+    print("Fresh runs", FIRST, "through", FIRST+SIZE-1)
+    print("R W ties pairs unmatched R W", r, w, ties, pairs, r-pairs, w-pairs)
+    print("Original groups NN NF FN FF",
+          *np.bincount(np.concatenate([r[2] for r in observations]), minlength=4))
+    rows, runs, missing = [], [], []
+    for rep, (pred, obs) in enumerate(zip(predictions, observations, strict=True), FIRST):
+        for a, b in zip(pred[:3], obs[:3], strict=True):
+            np.testing.assert_array_equal(a, b)
+        if not len(obs[1]):
+            missing.append(rep)
+            continue
+        runs.append(rep)
+        rows.append([averages(pred)[0], averages(obs)[0]])
+    print("Complete", len(rows), "missing", len(missing), *missing)
+    if not rows:
+        print("Joint unresolved, no pairs")
+        return
+    f, y = np.stack(rows, axis=1)
+    loss, donor = losses(f, y)
+    if not np.isfinite(loss).all():
+        raise ValueError("nonfinite loss")
+    diff = loss[:, 1:3]-loss[:, :1]
+    if donor is not None:
+        close(diff.mean(axis=0), gains(f, y))
+    print("Run R W ties pairs donor1, DY Error GainFixed GainRandom each L C8 Net8")
+    for i, rep in enumerate(runs):
+        counts, matched = observations[rep-FIRST][:2]
+        first = "NA" if donor is None else runs[donor[i]]
+        print(rep, *counts, len(matched), first, fmt(y[i]), fmt(y[i]-f[i]),
+              fmt(diff[i], 12)+(" NA NA NA" if donor is None else ""))
+    print("Means, L C8 Net8")
+    print("Forecast", fmt(f.mean(axis=0)))
+    print("DY", fmt(y.mean(axis=0)))
+    for name, mse in zip(("Own", "Fixed", "Random", "FirstShift"), loss.mean(axis=0)):
+        print("RMSE", name, fmt(np.sqrt(mse)))
+    print("Gains, mean, own better equal worse")
+    for name, delta in zip(BASELINES, diff.swapaxes(0, 1)):
+        for stream, col in zip(STREAMS, delta.T, strict=True):
+            print(name, stream, fmt(col.mean(), 12), *terms.signs(col))
+        i = np.argmin(delta[:, 2])
+        print("Worst Net8", name, runs[i], fmt(delta[i, 2], 12))
+    decisions(f, y, len(missing))

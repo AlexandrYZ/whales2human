@@ -2223,6 +2223,10 @@ ten reruns and verdict retire. Each case precedes its nine forecasts.
 
 [T-2648 · Keeping unchanged pulses together](../theories/current/pulse-groups.md) · [#4776](https://github.com/DenisSergeevitch/whales2human/pull/4776) · @ivanbaluta. Moving whole groups gave no clear gain over placing individual marks. [Plan](pulse-groups/plan.md), [replay without recordings](../theories/current/pulse-groups.md#replay) and [output](pulse-groups/results.txt).
 
+## Forecasts for individual records
+
+[T-2648 · Forecasts for individual records](../theories/current/record-forecast.md) · [#5124](https://github.com/DenisSergeevitch/whales2human/pull/5124) · @ivanbaluta. On 256 new simulations the adjusted RMSE was 0.006680 for the matching forecast, 0.007604 for the fixed mean and 0.008441 under random reassignment. [Plan](record-forecast/plan.md), [predictions](record-forecast/forecast.txt), [replay](../theories/current/record-forecast.md#replay) and [output](record-forecast/results.txt).
+
 ## Completed click gaps before hunt end
 
 [T-3097 report](../theories/failed/hunt-gap-timing.md) · [Plan](recheck-hunt-gap-timing/plan.md) · [Aggregate output](recheck-hunt-gap-timing/output.json). Use the pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt outside the clone. Both replays expect 10,542 forecasts and Brier 0.134281 vs 0.134591.

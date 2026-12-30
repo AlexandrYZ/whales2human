@@ -143,5 +143,84 @@ class RecordTests(unittest.TestCase):
         self.assertEqual(table[-1], "Expected gain Random "+study.fmt([4, 1, 1], 12))
 
 
+class ComparisonTests(unittest.TestCase):
+    def test_random_loss_matches_all_derangements(self):
+        from itertools import permutations
+
+        f = np.array([[1., 3., -2.], [4., 2., 2.], [3., 4., -1.], [8., 2., 6.]])
+        y = f[::-1]+.125
+        loss, donor = study.losses(f, y)
+        shifts = [list(p) for p in permutations(range(4)) if all(i != j for i, j in enumerate(p))]
+        self.assertEqual(len(shifts), 9)
+        expected = np.mean([(y-f[p])**2 for p in shifts], axis=0)
+        study.close(loss[:, 2], expected)
+        self.assertIn(donor.tolist(), shifts)
+        study.close(loss[:, 3], (y-f[donor])**2)
+        study.close(study.gains(f, y), (loss[:, 1:3]-loss[:, :1]).mean(axis=0))
+
+    def test_mean_loss_differs_from_loss_of_the_mean_forecast(self):
+        f = np.array([[0., 0., 0.], [1., 0., 1.], [-1., 0., -1.]])
+        loss, _ = study.losses(f, np.zeros_like(f))
+        study.close(loss[0, 2], [1., 0., 1.])
+
+    def test_exact_forecasts_and_constant_forecasts(self):
+        f = np.arange(15.).reshape(5, 3)
+        expected = np.stack([((f-study.FIXED)**2).mean(axis=0), 2*f.var(axis=0, ddof=1)])
+        study.close(study.gains(f, f), expected)
+        flat = np.tile(study.FIXED, (5, 1))
+        study.close(study.gains(flat, f), np.zeros((2, 3)))
+
+    def test_delete_both_recipient_and_donor(self):
+        from scipy.stats import t
+
+        f = np.random.default_rng(72).standard_normal((6, 3))
+        y = f+np.arange(6)[:, None]*.2
+
+        def direct(which):
+            scores = []
+            for i in which:
+                own = (y[i]-f[i])**2
+                others = np.mean([(y[i]-f[j])**2 for j in which if j != i], axis=0)
+                scores.append(np.stack([(y[i]-study.FIXED)**2-own, others-own]))
+            return np.mean(scores, axis=0)[:, [0, 2]]
+
+        ids = np.arange(len(f))
+        for keep in [ids, ids[1:], ids[:-1]]:
+            n = len(keep)
+            mean = direct(keep)
+            dropped = [direct(keep[keep != i]) for i in keep]
+            half = t.ppf(.99375, n-1)*np.std(dropped, axis=0)*np.sqrt(n-1)
+            study.close(study.intervals(f[keep], y[keep]),
+                        np.stack([mean, mean-half, mean+half], axis=-1))
+
+    def test_strict_boundaries_and_missing_record(self):
+        ci = np.ones((2, 2, 3))
+        self.assertEqual(study.verdict(ci), "supported")
+        self.assertEqual(study.verdict(ci, 1), "unresolved")
+        self.assertEqual(study.verdict(None), "unresolved")
+        ci[1, 1] = [0, -1, 0]
+        self.assertEqual(study.verdict(ci), "unresolved")
+        ci[1, 1] = [-2, -3, -1]
+        self.assertEqual(study.verdict(ci), "contradicted")
+        self.assertEqual(study.verdict(ci[0]), "supported")
+
+    def test_single_record_and_missing_pair(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+
+        f = np.ones((1, 3))
+        self.assertIsNone(study.losses(f, f)[1])
+        with self.assertRaises(ValueError):
+            study.intervals(f, f)
+        missing = (np.array([1, 0, 0]), np.empty((0, 2), int), np.array([], int), None)
+        record = (np.array([1, 1, 0]), np.array([[1, 2]]), np.array([0]),
+                  np.ones((1, 2, 1, 9)))
+        with patch.object(study, "SIZE", 2), redirect_stdout(StringIO()) as out:
+            study.output([record, missing], [record, missing])
+            self.assertIn("Joint unresolved", out.getvalue())
+            with self.assertRaises(AssertionError):
+                study.output([record, missing], [record, record])
+
+
 if __name__ == "__main__":
     unittest.main()
