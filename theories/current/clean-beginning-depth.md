@@ -27,9 +27,28 @@ Paired days: 4. Primary contrast, clean day mean minus already-clicking day mean
 | 2019-10-03 | 1 | 2 | +36.000 |
 | 2019-10-04 | 3 | 3 | +5.333 |
 
-Without 2018-11-29 the contrast is +12.956 m on 3 days, inside the published depth error of these tables. All four paired days fall in even weeks. Odd weeks have no paired day. Shift p = 0.028. Raw absolute-change contrast +36.079 m on 8 paired days, no separate vote.
+Without 2018-11-29 the contrast is +12.956 m on 3 days, inside the published depth error of these tables. All four paired days fall in even weeks. Odd weeks have no paired day. The planned shift p of 0.028 shuffles single listener rows and is kept only as a diagnostic. With whole beginnings kept together it is 0.0625 ([added after review](#grouped-check-added-after-review)). Raw absolute-change contrast +36.079 m on 8 paired days, no separate vote.
 
 A recount from the plan text matches the counts, the contrast, the bootstrap interval and the inconclusive verdict. One case recomputed by hand matches: recording `20181125T050618Z`, begin 264.92 s, whale 1, depths 418 m, 430 m and 394 m, change 36 m, excess 24 m.
+
+## Grouped check, added after review
+
+Added 30 December 2026 after the [maintainer review](https://github.com/DenisSergeevitch/whales2human/pull/5073#pullrequestreview-6555986541), with the outcome and the reviewer's count already known. The frozen [plan](../../experiments/clean-beginning-depth/plan.md), the planned score and the inconclusive verdict are unchanged. The shift p never entered the verdict rule.
+
+**The planned 0.028 is a diagnostic only.** The planned shuffle (`shift p` in [output.txt](../../experiments/clean-beginning-depth/output.txt)) reassigns labels to single listener cases within a day. It can give opposite labels to whales 0 and 3 at the same beginning, `20181129T092618Z` at 155.88 s, although the label belongs to the beginning. It treats listeners of one beginning as independent, so it can overstate the evidence.
+
+**Grouped check: 3 of 48 assignments, p = 0.0625.** The rule is the reviewer's. A beginning is one `recording` and `begin` pair in [cases.csv](../../experiments/clean-beginning-depth/cases.csv). Only excess cases on the four paired days enter. Every listener of a beginning gets the same label. Within each day we list every assignment that keeps the observed number of beginnings and the observed number of excess cases in each arm. We combine the days in every way, compute the planned primary contrast exactly, and count the assignments at least as large as +40.217 m, the observed one included. There is no random draw.
+
+| Paired day | Clean beginnings / cases | Faint beginnings / cases | Assignments |
+| --- | ---: | ---: | ---: |
+| 2018-11-29 | 1 / 2 | 1 / 2 | 2 |
+| 2018-12-18 | 1 / 3 | 3 / 10 | 2 |
+| 2019-10-03 | 1 / 1 | 2 / 2 | 3 |
+| 2019-10-04 | 2 / 3 | 2 / 3 | 4 |
+
+The contrast therefore rests on 13 beginnings and 26 cases. The smallest p this check could give is 1/48 = 0.0208, and the largest contrast among the 48 is +46.883 m. Under another reading, which keeps only the number of beginnings per arm, 12 of 144 assignments are at least as large (0.0833). A [second program](../../experiments/clean-beginning-depth/grouped-check.txt) rebuilds the cases from the source tables and gets the same counts.
+
+On the paired days no listener appears at two beginnings. Two beginnings on 2019-10-04 share one recording, 84 s apart, and the check still treats them as separate. It also treats 2019-10-03 and 2019-10-04 as separate days, although beginnings on both fall within two and a half hours around midnight UTC. Neither p value can make up for the missed floor.
 
 ## What limited the count
 
@@ -48,4 +67,10 @@ Finite depth is missing from more than half of the minute rows at this recorder.
 ```sh
 python3 -I experiments/clean-beginning-depth/score.py
 python3 -I experiments/clean-beginning-depth/recount.py
+python3 -I experiments/clean-beginning-depth/grouped.py
+python3 -I experiments/clean-beginning-depth/grouped_check.py
 ```
+
+Question guide: [movement and hunting](listener-summary.md). A closer earlier result, noted after review and missing from the plan: [T-1760](newcomer.md) by @AndreyBobrov found no average signed depth shift of 10 m in the minute after a newcomer appeared in the depth table, with rules made on the 2018–2019 season.
+
+Sound: [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), University of New Hampshire and JASCO Applied Sciences, kept by NOAA NCEI. Minute tables by @lemonleks ([T-2986](../../tools/whale-minutes.md)), detector work by @abarsegov, beginning marks by @codeproger ([T-3944](already-clicking.md)).
