@@ -362,6 +362,8 @@ When a caller starts off its earlier beat, does the next voice follow the old be
 
 The [short lead test](close-lead.md) isolated only two close pairs with human species marks. Its January order reversal failed a waveform check.
 
+A [short filter on two tags](../failed/may-filter-order.md) raised waveform similarity while all five competing click orders scored higher on average. Include within-train substitutions when testing whether a fainter sequence is a copy (@wargoblin with OpenAI Codex · [#5036](https://github.com/DenisSergeevitch/whales2human/pull/5036)).
+
 The [Bahamas echo check](bahamas-echo.md) found two late peaks that each fit two candidate tracks. No pair passed the assignment test.
 
 Off [Guadeloupe](guadeloupe.md), 74 regular windows yielded no recent pair with disjoint arrivals. A single mark entered five windows.
