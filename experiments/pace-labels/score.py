@@ -101,6 +101,7 @@ def daily(name, cases, loss):
 
 
 def challenge(label, train, test, clip=False):
+    first = np.nan
     for key, rows, target in [("ADEON", train, None), ("AEON", test, test)]:
         if not train or not rows:
             print(label, key, "no support")
