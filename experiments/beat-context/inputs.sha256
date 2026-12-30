@@ -17,3 +17,4 @@ f9a82116cbf49ac6a0b9d146f91ce6dab1e174e9dc062022ab85f0463c82f68c  wrong-day/flow
 f290cc8753e8c6b13ba3278ba2e5d6709c2bbf10cc6236a2b289f1f823feb990  wrong-day/score.py
 03ade32eeeaa704d59389f2df277147e8fca56f2e3596dec1d36fe778a45153e  ble-beat-loss/pcm.sha256
 dfd878c3e373af23e338fe56591aa994475a7f765d92cd00d5b518657af93a6e  ble-missing-middle/cases.csv
+7bbf72e1ddf968b563148d05aed86a9233dc20d081a6b0d6be4f34c89870c6dc  wrong-day/verify.py

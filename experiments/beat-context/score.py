@@ -192,6 +192,23 @@ def decision(values):
     short("nonoverlap", thin(values))
 
 
+def disagreements(values, label):
+    # After scoring, describe the joint outcomes. No rule chooses between methods.
+    def split(flag):
+        rows = [(l,r,a) for l,r,a in values if a[0,2] == a[1,2] == flag]
+        return rows
+    neither, both = split(0), split(1)
+    tied = neither+both
+    print(label,"F22 ties (neither / both)", len(neither),len(both),
+          "E only simultaneous / only other / both / neither",
+          *stats(tied)[0,2:].astype(int), "target dates",len({day(l["t"]) for l,r,a in tied}))
+    if label=="first":
+        print("E alone chooses simultaneous when F22 rejects both",int(stats(neither)[0,2]))
+        misses = [(l["id"],r["w"]) for l,r,a in tied if a[0,0]<a[1,0]]
+        if misses:
+            print("E alone chooses replacement under a tie", *misses)
+
+
 def main(folder):
     compare_old()
     links = {r["id"]:r for r in read(folder/"links.csv")}
@@ -212,6 +229,7 @@ def main(folder):
             for choice in ("first","nearest"):
                 values = [(links[r["id"]],r,scores(r,links[r["id"]])) for r in pairs
                           if r["choice"] in ("both",choice) and common(r)]
+                disagreements(values, choice)
                 if choice=="first":
                     for k, stat in zip(NAMES,stats(values)):
                         print(k,*stat)
