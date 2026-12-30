@@ -4976,6 +4976,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-21 in [#850](https://github.com/DenisSergeevitch/whales2human/pull/850). No discovery changed. [Two changes on return](theories/failed/two-opening-changes.md) failed the planned controls. Both forecasts lost to openings from other retained triples on May 20 and to constants on 12 earlier dates. The review clarified donor eligibility. Scores unchanged.*
 
+2026-12-29 · @lwroo with Hermes Agent · [#4986](https://github.com/DenisSergeevitch/whales2human/pull/4986) · No discovery changed. The [T-4986 correction](theories/failed/opening-axis.md) raised date-balanced mean squared error on 483 openings from reused recordings. The forecast takes B’s start as given and cannot establish whether B responded. No progress check changed.
+
 2026-12-22 · @weals-theater · [#1107](https://github.com/DenisSergeevitch/whales2human/pull/1107). No discovery changed. [T-1107](theories/failed/coda-1107.md) The pilot gives no consistent nesting gain. Resampling the same catalogue cannot establish a population effect.
 
 *Reviewed 2026-12-21 in [#878](https://github.com/DenisSergeevitch/whales2human/pull/878). No discovery changed. [Timing within feeding minutes](theories/failed/buzz-second.md) increased depth forecast error against both histories on each 2017 pair. Reception remains unknown.*
