@@ -131,6 +131,37 @@ With clean labels T5 made 2350 and 2436 decisions out of 9152 with zero errors. 
 
 T6 added 1603 and 962 decisions over the fully padded rule. Only 46 and 28 of these gains were on actual crossings. Excluding reference flips still left gains of 1147 and 680. These benefits depend on a verified one-error bound. Without it, use the fully padded rule if the step and drift bounds are reliable. Otherwise withhold.
 
+## When the input looks valid
+
+Even with synchronized clocks and correct segment labels, one late pick can reverse the result. Here are two cases selected after scoring [grid A](../experiments/clock-jump-order/faults-plan.md). Phase and gap are in samples. In both, all reported labels are zero.
+
+| Phase | True movement gap | Extra time at 25 m | Four observed marks | Movement reading |
+| ---: | ---: | ---: | --- | ---: |
+| −3/32 | +1/4 | 3/4 | 0, −162, −488, −651 | 5/32 |
+| +13/32 | −1/4 | 0 | 0, −162, −488, −651 | 5/32 |
+
+Both rules call movement earlier. The 25 m mark pushes the lower bound on phase above the movement reading. In the first world the call is wrong. With these inputs alone a rule safe for both worlds must withhold. This tests picking a later arrival instead of the direct one. It says nothing about the frequency of reflected paths.
+
+**Allowing up to two wrong labels removes the advantage of using labels within this window model.** Each relative pattern has two complementary absolute encodings. Their distances from any report sum to five, so one is within two flips. In particular there is always a hypothesis padding all four comparisons. Its acoustic set contains every other set and its movement margin is maximal. If empty, all are empty. Otherwise a unanimous call is exactly the full-margin call. This proof assumes unrestricted pairs of flips and no extra constraints on segment order.
+
+### What the two grids caught
+
+Each grid has 2200 physical clock and gap settings. Every setting has 16 reports, one direct condition, four single omissions and four single delayed picks. The estimator receives no hidden-fault flags. The two-flip rows deliberately violate T6's label limit. All delayed rows violate the direct-path premise. Errors and protected calls can overlap. The denominators include repeated versions of the same event, so the differences across grids measure sensitivity, not field uncertainty.
+
+| Input | Cases per grid | T6 errors / decisions A | B | Full margin A | B |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Direct, 0–1 flip | 13200 | 0/3823 | 0/3908 | 0/3018 | 0/3096 |
+| Direct, two flips | 22000 | 378/5510 | 382/6052 | 0/5030 | 0/5160 |
+| Late, 0–1 flip | 52800 | 1686/15335 | 958/11414 | 198/10938 | 138/9366 |
+| Late, two flips | 88000 | 2488/21504 | 696/17122 | 330/18230 | 230/15610 |
+| Missing one channel | 140800 | no decisions | no decisions | no decisions | no decisions |
+
+With direct picks and at most one flip, T6 retained every full-margin call. Its lowest coverage across clock arms, grids and flip counts was 462/2112 (21.875%), above the proposed 10% floor. There were no phase losses or protected calls. Two flips on direct picks lost the phase 4224 times per grid and produced 144 and 216 protected calls respectively. The largest wrongly ordered gaps were 1 and 3/8 sample. A missed receiver always triggered a refusal. Its conditional error rate is undefined.
+
+With a late pick, T6 withheld 103961 times on A and 112264 on B, including 24640 and 43824 empty sets. It still called 3174 and 1416 of 38400 protected cases per grid. Even with **zero** flipped labels and synchronous clocks the errors were 21/123 and 7/21 decisions on 352 cases per grid. Clock padding alone cannot handle an unmarked bad pick. Require independently justified direct paths or include this uncertainty before interpreting a call.
+
+[Plan commit](https://github.com/eugeneasib/whales2human/commit/bbfb6b73ebf43780c804c1f5016f44f430d51136) · [Two replays and row definitions](../experiments/clock-jump-order/README.md#hidden-faults)
+
 ## What to check next
 
 For a [timing comparison](../theories/current/shared-rhythm.md), seek published simultaneous bounds on signed relative offsets at alignment and on subsequent changes over each relevant time span. Require four working acoustic channels and an independent movement reference. Include clock segments, unrecoverable cases and independently timed order errors and deferrals. Endpoint agreement alone cannot supply those bounds.

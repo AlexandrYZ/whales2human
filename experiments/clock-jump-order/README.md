@@ -57,3 +57,16 @@ python3 -I -B experiments/clock-jump-order/labels_check.py
 Compare the 120 numeric `ROW` lines by grid, rule (1–5), flip (0 clean, 1–4 receivers in order, 5 movement) and true crossing (0 or 1). The columns then give cases, decisions, refusals, errors, protected calls, phase losses, empty intervals and largest absolute wrong gap in 1/256 sample. The rational program also prints totals and error fractions, including a recount without reference flips. In the constructed pair expect decisions [−1, −1, −1, 0, 0], where −1 means earlier and 0 means withhold.
 
 An initial rational implementation added a travel time in samples to an age in seconds. The integer replay disagreed. Those invalid T5 error counts were 1552/11839 and 1319/11664. Dividing by 9766 as specified in the plan restored 1552/11631 and 1396/12197. The corrected program checks the margin against distance divided by sound speed and tests the phase interval [−1/2, −123/320) for marks (0, −163, −489, −652) at H = 24 with zero jump. No grid, threshold or scoring rule changed. The replays check arithmetic on dependent cases. Source credits above apply throughout.
+
+## Hidden faults
+
+[Plan](faults-plan.md) · [Results and equal-input pair](../../discoveries/clock-jump-order.md#when-the-input-looks-valid)
+
+```sh
+python3 -I -B experiments/clock-jump-order/faults.py
+python3 -I -B experiments/clock-jump-order/faults_check.py
+```
+
+The first script imports the frozen label rules in this directory. The second runs separate integer clocks from alignment. Compare the 1152 lines starting with `ROW` after sorting. The key is grid, clock arm, input, integer flip mask (bit 0 for the reference, then 25, 75, 100 m and movement), method. Input suffixes 0 to 3 index receivers in that order. The counts are presentations, decisions, missing, empty, ambiguous, errors, protected calls, phase losses on complete inputs, cases requiring refusal by missingness or protected gap, violations of that requirement and largest absolute wrong gap in 1/256 sample. An error includes a decision at a tie. Cases equal decisions plus the three refusal counts. All rows matched in the two Codex implementations.
+
+For example, pooling all flip masks and both clock arms for a late pick at receivers 0, 25, 75 and 100 m, expect T6 errors per decision of 1396/8002, 558/8557, 1194/10441 and 1026/9839 on A. On B expect 408/5512, 478/8496, 0/5874 and 768/8654. Each receiver has 35200 presentations per grid. The first script also prints selected extreme failures. The pair with gaps ±1/4 was selected after scoring, verified in both scripts and adds no cases.
