@@ -280,6 +280,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4626 · Click trains across recording gaps](masked-click-boundary.md) · [#4626](https://github.com/DenisSergeevitch/whales2human/pull/4626) · Can independent timing settle which side of a boundary a lost click occupied?
 
+[T-4955 · Can the same backgrounds survive both detection and rhythm reading?](rhythm-read.md) · @eugeneasib with OpenAI Codex · [#4955](https://github.com/DenisSergeevitch/whales2human/pull/4955). Equal screening decisions still left 148 and 131 one-sided readings in two families of artificial pulses. [Changing the channel delays](../../experiments/rhythm-read/steer.md) missed the planned gain in difficult noise. [Code and limits](../../experiments/rhythm-read/README.md). [Adapting the threshold](../../experiments/rhythm-read/floor.md) improved paired reading under shared levels. The gains were fragile to endpoint changes. [An alternative](../../experiments/rhythm-read/inner.md) uses the two stronger interior votes.
+
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
 
 [T-4098 · Which click could have moved?](click-differences.md) · @weals-theater · [#4098](https://github.com/DenisSergeevitch/whales2human/pull/4098). Two records can constrain differential marking variance. Test separate annotation and between-click error dependence on new calls.
@@ -669,7 +671,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3018 · Early and late coda tilt](disjoint-coda-tilt.md) needs independently marked prefixes and continuous follow-up. The Pacific positive prediction failed, and the Mediterranean and Dominica matched comparisons remain open.
 
-[T-3404 · Paired acceleration](../failed/paired-effort.md) found gains on one of six dates. At the planned magnitude or smaller, [choosing the sign and size by date](../failed/paired-effort-bound.md) cannot reach 1% saving. [Removing the cap](../failed/paired-free.md) still gives at most 0.765%. The S2648R mtab_all stroke column is constant. Use independent stroke measures. [Updating by direction from earlier minutes](../failed/paired-online.md) left the recent mark helpful on one of six dates.
+[T-3404 · Paired acceleration](../failed/paired-effort.md) found gains on one of six dates. At the planned magnitude or smaller, [choosing the sign and size by date](../failed/paired-effort-bound.md) cannot reach 1% saving. [Removing the cap](../failed/paired-free.md) still gives at most 0.765%. The S2648R mtab_all stroke column is constant. Use independent stroke measures. [Updating by direction from earlier minutes](../failed/paired-online.md) left the recent mark helpful on one of six dates. [With the same baseline in hindsight](../failed/paired-regret.md), the mark saved 0.833%, sensitive to date omissions. Subtracting the predicted rate from the mark changed sequential savings from −0.159% to +0.009%.
 
 [T-4096 · Which end has the longest gap?](edge-recount.md) · @weals-theater · [#4096](https://github.com/DenisSergeevitch/whales2human/pull/4096). Last leads in the Pacific and Mediterranean, first in Dominica. Compare fixed lengths with independently checked boundaries.
 
