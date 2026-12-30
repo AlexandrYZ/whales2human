@@ -219,7 +219,7 @@ def panel(name, parent_module, tags, rc, buzz, detail, shift=0, cutoff_mode="s")
     aggregate = means.mean(axis=0)
     total = np.concatenate(estimates).mean(axis=0)
     removals = [(means.sum(axis=0) - group) / 3 for group in means]
-    boot = [means[list(draw), :, 1].mean(axis=0) for draw in product(range(4), repeat=4)]
+    boot = [means[list(draw)][:, [7, 9]].mean(axis=0) for draw in product(range(4), repeat=4)]
     lower, upper = np.quantile(boot, [0.025, .975], axis=0)
     print("equal pairs C F G moved D", line(aggregate[:5]))
     print("equal pairs C+ F+ G+ moved+ D+", line(aggregate[5:]))
