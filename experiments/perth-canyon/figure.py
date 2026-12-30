@@ -1,6 +1,6 @@
 """The two pictures of README.md
 
-python3 figure.py months OUT.png           share of the hours marked, month by month, from hours/
+python3 figure.py months OUT.png           share of the recordings marked, month by month, from hours/
 python3 figure.py row OUT.png              30 seconds of 1 January 2011, and what comes behind each click. Fetches one recording of 5 MB
 """
 
@@ -45,24 +45,25 @@ def months(out):
     a.tick_params(length=0)
     for s in a.spines.values():
         s.set_visible(False)
-    a.set_title("Hours with a long row of clicks, % of all hours heard in the month", loc="left", fontsize=11)
+    a.set_title("Recordings with a marked row of clicks, % of the month", loc="left", fontsize=11)
     fig.savefig(out, dpi=110)
 
 
-def row(out, name="2962/20110101/raw/4D1F6BA3", start=100):
+def row(out, clear="3154/20130315/raw/51428EA1", moving="2962/20110101/raw/4D1F6BA3"):
     from hearing import whole
 
-    x = whole(name)
-    y = ear.signal.sosfiltfilt(ear.signal.butter(4, 300, "high", fs=ear.FS, output="sos"), x)
     fig, (a, b) = plt.subplots(1, 2, figsize=(11, 4.4), width_ratios=(1.7, 1), layout="constrained")
+    x, start = whole(clear), 85
+    y = ear.signal.sosfiltfilt(ear.signal.butter(4, 300, "high", fs=ear.FS, output="sos"), x)
     f, t, S = ear.signal.spectrogram(y[start * ear.FS : (start + 30) * ear.FS], ear.FS, nperseg=128, noverlap=96)
     S = 10 * np.log10(S + 1e-6)
     S -= np.median(S, axis=1, keepdims=True)
-    a.imshow(S, origin="lower", aspect="auto", extent=(0, 30, 0, 3), cmap="Greys", vmin=2, vmax=22)
+    a.imshow(S, origin="lower", aspect="auto", extent=(0, 30, 0, 3), cmap="Greys", vmin=2, vmax=26)
     a.set(xlabel="seconds", ylabel="kHz", ylim=(0, 2.8))
-    a.set_title("Rows of clicks, 1 January 2011, 18:02 UTC", loc="left", fontsize=11)
+    a.set_title("A row of clicks, 15 March 2013, 03:01 UTC", loc="left", fontsize=11)
+    x = whole(moving)
     t, _, _, rows = ear.trains(x, price=15.0, most=5)
-    k = max(rows, key=lambda r: r[0])[1]
+    score, k = max(rows, key=lambda r: r[0])
     e = ear.loud(x)
     n = len(x) // (ear.FS * 2)
     base = np.interp(np.arange(len(x)), (np.arange(n) + 0.5) * ear.FS * 2, np.median(e[: n * ear.FS * 2].reshape(n, -1), axis=1))
@@ -72,10 +73,9 @@ def row(out, name="2962/20110101/raw/4D1F6BA3", start=100):
     M = np.array([M[max(i - 2, 0) : i + 3].mean(0) for i in range(len(M))])
     b.imshow(M, origin="lower", aspect="auto", extent=(-50, 250, at[0], at[-1]), cmap="Greys", vmin=1, vmax=9)
     b.set(xlabel="milliseconds after the click", ylabel="seconds")
-    b.set_title("What follows each click", loc="left", fontsize=11)
+    b.set_title("What follows each click, 1 January 2011, 18:00", loc="left", fontsize=11)
     fig.savefig(out, dpi=100)
-    d = np.diff(t[k])
-    print(f"{len(k)} clicks from {t[k][0]:.0f} to {t[k][-1]:.0f} s, {np.median(d):.2f} s apart, score {max(rows, key=lambda r: r[0])[0]:.0f}, change from one interval to the next {100 * ear.pair.steady(t[k]):.1f}%")
+    print(f"{moving}: {len(k)} clicks from {t[k][0]:.0f} to {t[k][-1]:.0f} s, {np.median(np.diff(t[k])):.2f} s apart, score {score:.0f}, change from one interval to the next {100 * ear.pair.steady(t[k]):.1f}%")
 
 
 if __name__ == "__main__":

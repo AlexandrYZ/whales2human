@@ -1,0 +1,73 @@
+# Rows of clicks in the open sound of the Perth Canyon: a program marks them on 269 of 2,289 days, 2008 to 2017
+
+30 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). A table, and one count by [a plan](plan.md) that was public before.
+
+**These may be sperm whales, and nobody has checked it yet.** The rows look like the clicks of a hunting sperm whale. But no person has listened to them, and **our program failed the test against people:** off California it marked 78 of 105 recordings with sperm whales, but also 12 of 500 (2.4%) in which people had marked none, and 1% was allowed. So all numbers here count rows of clicks, not whales.
+
+**The program marks 758 of 56,315 recordings, one recording for each hour of each instrument.** The paper on the sounds of this place reports no toothed whales. In late 2016 two instruments listened 2.4 km apart. Both mark 14 hours, and in 13 of them the two recordings hold the same clicks. So these clicks were in the sea and not in an instrument.
+
+**Is there a season? The count leaves it open.** People have seen sperm whales near Perth in summer and autumn. The planned test marks 1.44% of the recordings from December to May and 1.03% of those from June to November, p = 0.46.
+
+![Share of the recordings with a marked row of clicks, in each month from March 2008 to August 2017](months.png)
+
+*Per cent of the recordings of each month. Left of the line: December to May. White: fewer than 200 recordings. From 24 September 2016 on only the newer of two instruments is shown.*
+
+## What it is good for
+
+- **Whoever studies sperm whales off Western Australia** can begin with 758 recordings instead of 227,224. [marks.csv](marks.csv) has them with the seconds and the address of the sound, the highest scores first. [`hours/`](hours) has every recording that was read, marked or not, with its noise
+- **Whoever plans to listen there.** [Johnson and others 2016](https://doi.org/10.3389/fmars.2016.00167) heard sperm whales near Perth from a boat in 2001 and 2002, think that they use the canyon by season, and recommend a listening program for them with another sampling rate. If a person finds sperm whales in this list, the recordings of 2008 to 2017 can already be used for it
+- **What it needs is a person** who knows the sounds of this place. [clearest.csv](clearest.csv) has the twenty highest scores, one for a day of an instrument at the most. `python3 read.py wav 3154/20130315/raw/51428EA1.DAT OUT.wav` makes a sound file of the first
+
+**How to read the tables.** `begin` is the clock of the instrument in UTC. `start`, `end` and `interval` are seconds. `noise` is the middle loudness between 1 and 2.75 kHz in dB of recorder counts, 24 dB are about 16 counts. Add 72 to 75 dB for micropascal, by the calibration files of IMOS. `over` is how far the clicks stand above the noise around them. The sound files have their lows taken out and their loudness changed.
+
+## What the rows are like
+
+![Left: 30 seconds with a row of clicks from 0.5 to 2.8 kHz. Right: a second signal behind many of the clicks, by 25 ms at first and by 135 ms four minutes later](row.png)
+
+*Left: 15 March 2013, the highest score, clicks some 0.65 s apart. Right: 1 January 2011, the whole recording of 400 s, each line the mean of five clicks. A second signal often follows, later and later. The echo from the surface would do that if an animal goes down. Other echoes could do it too, so it is no proof.*
+
+- **A mark** needs a row of ten or more clicks between 1 and 2.75 kHz, 0.4 to 1.5 s from click to click in the middle, a score of 15 or more, and intervals that change by half a percent or more. We read the first 200 s of one recording for each hour. The middle one of the marked rows lasts 37 s, a third of them last a minute or more
+- **They come in groups.** 203 with no pause of more than 24 hours at an instrument, 97 of them with a single mark. Seven of 71 months with 480 recordings or more have no mark at all
+- **The same clicks at two places.** From 24 September to 30 December 2016 the two instruments mark 24 and 27 recordings, 14 of them in the same hour. Three hours earlier and later it is 5 and 6, a day earlier and later 1 and 0. In 13 of the 14 hours the clicks of one recording fit on those of the other at one shift and at no other ([two.csv](two.csv)). That shift is the difference of the clocks: 78 s in October and 90 to 92 s on 21 December. So the times in our tables can be wrong by a minute and a half
+- **At least one mark is a fault of the recorder.** In 3444, 3 December 2016, 03:00, 99% of the samples of the marked seconds have one and the same value. Without it there are 757 marks on 268 days
+- **What else could make them?** We do not know of another sound here that goes on like this for minutes. But that is a reason and no test. The chorus near 2.2 kHz, probably of lanternfish, is made of [short pulses](https://doi.org/10.1121/1.4964108), and a program does not hear the difference as a person does
+
+GPT-6.3 Astra drew 15 marks and 10 recordings without a mark by lot and looked at their pictures. It saw a row of pulses in each of the 15, one of them made of pairs, and in none of the 10. It is no judge of species.
+
+## What the paper on this place says
+
+[Erbe and others 2015](https://doi.org/10.1016/j.pocean.2015.05.015) ([open copy](https://hdl.handle.net/20.500.11937/10794), section 4.2): "Odontocetes were not recorded at this site. Deep-diving odontocetes produce foraging clicks, which are beyond the Nyquist frequency of the IMOS recorders." It is about the whole sound of the place and about blue whales, it had a part of these recordings, and it does not say that anybody searched for sperm whales. Most toothed whales do click too high for these recorders. The click of a sperm whale is loudest far above 3 kHz too, but it reaches down to a few hundred hertz. [Mellinger, Stafford and Fox 2004](https://doi.org/10.1111/j.1748-7692.2004.tb01140.x) found them in recordings that end below 500 Hz and checked them by hand.
+
+## The test against people
+
+Analysts of the Scripps Institution of Oceanography marked encounters with toothed whales in 17 weeks of recordings off California, over the whole band. The begins and ends are approximate, and pauses of less than five minutes belong to an encounter. We brought 605 of these recordings down to the band of the instruments near Perth ([output](people-told.txt), [each recording](people.csv)):
+
+| The 200 s that we read lie | Our program marks | Asked were | |
+| --- | ---: | --- | --- |
+| all inside an encounter with sperm whales | 78 of 105 | half or more | held |
+| half an hour or more from any of them | **12 of 500** | at most 5 | **not held** |
+
+Six encounters with suspect dates were left out before, four of them with sperm whales. Afterwards we looked at the twelve ([output](people-after.txt)). Four lie in or beside those suspect encounters. All twelve lie in weeks in which people marked sperm whales at other times. But that says little, because most weeks without a sperm whale come from two other places. At the two places with both kinds of weeks it is 1 of 55 against 0 of 39. Some of the twelve may be whales that the analysts did not mark. **We cannot tell, and the verdict stays.**
+
+## The season
+
+The planned test keeps 48,357 recordings of eight instruments: 391 of 27,147 are marked from December to May (1.44%) and 219 of 21,210 from June to November (1.03%). It compares recordings of the same instrument with the same noise, and turns the calendar round to see what chance does ([output](told.txt)). The first half has 0.26 points more, 1.24 times as much, p = 0.46. A verdict needed p < 0.05 and 1.5 times.
+
+The answer hangs on a few instruments. Without 2823 (2009) it is 1.05 times, without 3154 (2012 to 2013) 1.52. On made-up whales that come on 15 and on 8 of 100 days the test finds the season in 33 to 87% of the tries, depending on how long a visit lasts. **So the marks show no season, and they do not rule one out.**
+
+**How well the ear hears** ([hearing.csv](hearing.csv)): of rows of clicks that we laid in 6 dB over the noise it finds 400 of 519 from December to May (77.1%) and 288 of 371 from June to November (77.6%). At no height do the halves differ by the 10 points that would have stopped the count.
+
+Seen beside it, with no test ([output](also.txt)): from July to September 0.3% of the recordings are marked, in every other month 1.0% or more. By a clock 8 hours ahead of UTC it is 2.0% from noon to 18:00 and 1.0 to 1.2% from 21:00 to 06:00. The early afternoon is also the quietest time and the late evening the loudest, when the fish chorus fills the same band.
+
+## What it cannot tell
+
+- **That there are no whales** in a recording without a mark. Whales that are silent, far away or under noise leave none
+- **How many there are,** females or males, more or fewer over the years. The instruments lay at ten places up to 8.5 km apart
+
+## Run it again
+
+The commands stand [at the end of the plan](plan.md#run-it-again). `python3 -B read.py check hours` holds the tables against [their digests](hours/digests.csv), `python3 -B season.py tell OUT` gives the verdict, `python3 -B also.py OUT` the numbers beside it, in seconds and without any sound. `python3 -B two.py WORK` fetches 28 recordings and compares the two instruments. We changed one thing after the plan was public and before the count: a recording that begins a second before the full hour counts to that hour.
+
+**Places and faults of the instruments:** [the list of IMOS](https://geoserver-123.aodn.org.au/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=imos:anmn_acoustics_map&outputFormat=csv) and [a published table](https://doi.org/10.1371/journal.pone.0208619.t001). They differ for 2802, and the published place seems to be right. IMOS notes faults of 2802 and 3318.
+
+**Credit:** the recordings are from IMOS, made by the Centre for Marine Science and Technology, Curtin University. The finder of rows is that of [T-1778](../oregon-pair/README.md) by @yesetsissenov. IMOS (2026), IMOS - National Mooring Network - Passive Acoustic Observatory at Perth Canyon, WA (PAPCA), [catalogue](https://researchdata.edu.au/imos-national-mooring-wa-papca/476472), accessed 30 December 2026, CC BY 4.0. Data was sourced from Australia's Integrated Marine Observing System (IMOS) – IMOS is enabled by the National Collaborative Research Infrastructure strategy (NCRIS). The recordings off California: Scripps Institution of Oceanography 2024. DCLDE 2015 Datasets. NOAA National Centers for Environmental Information. https://doi.org/10.25921/shcg-1p67, accessed 30 December 2026.
