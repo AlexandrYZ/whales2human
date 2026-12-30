@@ -188,3 +188,50 @@ stdout SHA-256 values with the local audit captures and also checks the
 three development exports from ID 11. Inspect each ID-version.diff for
 all changed lines. A difference in floating point formatting can also
 break a byte match. Source files and scratch output stay outside Git.
+
+## What changed when six more S06 files became available?
+
+Two development runs used fewer observations because
+a missing file did not stop the command. Both programs logged the
+skips. We compared the first successful capture with the expanded run
+for IDs 6 and 11 in [attempts.csv](attempts.csv). The later successful
+retries matched the expanded captures. We held the original
+[S19A](../../SOURCES.md#s19a-retagged-deployment) table and both scorers
+fixed and varied only which [S06](../../SOURCES.md#s06-depth-and-posture)
+motion files they could read.
+
+| Development comparison | Seven files | Thirteen files |
+|---|---:|---:|
+| 6 · caller-ascent-stay, pooled relative reduction in squared error of log surface stay | −.0364 | −.0832 |
+| Eligible units, cue present, dates with positive gain | 26, 5, 3/5 | 37, 6, 1/6 |
+| 11 · caller-own-reorient, C1 mean gain in squared degrees, positive dates | −1.479, 4/7 | −.636, 4/7 |
+| Same model, C3 mean gain in squared degrees, positive dates | −1.028, 1/4 | −.623, 3/7 |
+
+The [ascent scorer](../caller-ascent-stay/plan.md) pools held-out
+errors across development dates. The [reorientation scorer](../caller-own-reorient/plan.md)
+predicts the next ten seconds. C1 uses a wearer coda starting in the
+last five seconds. C3 also requires no annotated wearer start in the
+preceding 60 seconds before that coda. Each scorer leaves out one
+development date at a time. Negative gains favor the respective baseline.
+The change in available files alters the training and evaluation samples,
+including the eligible dates for C3. Comparing these numbers cannot
+isolate the effect of any single tag. No held-out confirmation sets
+were opened for this comparison. The 19 study decisions are unchanged.
+
+Use the main replay environment, original retagged CSV and a flat directory
+of Jacobs et al. S06 MAT files. The seven initial files are sw15_061b,
+sw15_078a, sw15_085a, sw15_090b, sw14_106a, sw14_114b and sw14_119a.
+Add sw15_078b, sw15_078c, sw15_090a, sw14_106b, sw14_114a and sw14_119b.
+Append prh10.mat to each stem. Other files are ignored. Supply a new
+output directory outside the checkout.
+
+```bash
+python3 -I experiments/s19a-replay-audit/availability.py /path/retag.csv /path/S06 /path/new-comparison
+```
+
+[The runner](availability.py) checks the source hashes, extracts the
+unchanged scorers and S06 reader at 74327d6b, and links the two subsets
+in fresh directories. It checks all four standard outputs and both
+development exports against [the original hashes](availability.sha256).
+Expect “Both development comparisons match the historical captures.”
+The sensor reader may also print its usual fault warnings on stderr.

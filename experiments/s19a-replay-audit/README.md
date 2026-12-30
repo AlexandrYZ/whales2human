@@ -123,3 +123,7 @@ It compares four versions per program and independently recounts the
 give the numerical differences behind 28 flags for 16 more programs.
 The [runner](outputs.py) checks 44 captures and generates line-by-line
 comparisons. These are execution diagnostics outside the 19 verdicts.
+
+[Sensor coverage check](coverage.md#what-changed-when-six-more-s06-files-became-available)
+replays two successful development runs with seven and thirteen S06 files
+on unchanged S19A. Both scores depend on the input subset.
