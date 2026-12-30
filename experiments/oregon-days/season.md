@@ -10,7 +10,7 @@
 
 ![Six years, two points for each: the mean share of a day's recordings that the program marks, from September to February and from March to July: 6 and 18% in 2015 to 2016, 6 and 36% in 2016 to 2017, 4 and 20% in 2017 to 2018, 6 and 5% in 2018 to 2019, 7 and 49% in 2021 to 2022, 19 and 34% in 2022 to 2023](season.png)
 
-*The share of a day's five-minute recordings that the program marks, averaged over the days, before the correction. Left: September to February. Right: March to July. Full line: all marks. Dashed: those that both AI reviewers call sperm whale. Below: the number of days. The left does not always come first: 18 of the 26 days of March to July in 2018 to 2019 lie before that winter. One place, 581 m deep, and a new or changed instrument in each of these years.*
+*The share of a day's five-minute recordings that the program marks, averaged over the days, before the correction. Left: September to February. Right: March to July. Full line: all marks. Dashed: those that both AI reviewers call sperm whale. Below: the number of days. The left does not always come first: 18 of the 26 days of March to July in 2018 to 2019 lie before that winter. One place, 581 m deep, and a new or changed instrument in each of these years. A year goes from August to July. So 2016 to 2017 has 36% on 109 days here, and 35% on 112 where [T-5004](../oregon-seasons/winter.md) takes the time of one instrument.*
 
 ## What came out
 
@@ -49,7 +49,7 @@
 - **What was added to the plan, and when.** At 18:17 and 18:27 UTC what is told beside the count: the instrument's age, single weeks, other minutes, Monterey. At 19:16 we saw by accident that 26 recordings had been tried to find 24 without a mark in March to July of 2015 to 2016, so one could guess that marks were rare in it. At 20:30, before the count: which weeks are taken away, what "louder" means, and what would stand first here. The three parts of the rule were never changed
 - **A machine's rhythm** is in three of the 132 recordings ([`season-strict.csv`](season-strict.csv)). One lies on a day set aside, and the other two are not called sperm whale by both
 
-Every month, and all that the plan promised beside it: [`season-told.txt`](season-told.txt). The test with the trains: [`season-pilot.txt`](season-pilot.txt).
+Every month, and all that the plan promised beside it: [`season-told.txt`](season-told.txt). It was printed before we changed the words, so "whales" and "with a whale" in it count marks. The test with the trains: [`season-pilot.txt`](season-pilot.txt).
 
 ## What it cannot tell
 

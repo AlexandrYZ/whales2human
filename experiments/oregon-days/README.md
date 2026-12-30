@@ -36,7 +36,7 @@
 
 ## What one can see in it
 
-**Two planned tests come first, and neither was passed.** In three years that we had not looked at, the program marked more from March to July than from September to February. The difference of the daily shares is 9.0 points, the mean of the three years, and 8.0 after a correction for hearing. More than 15 had been asked for ([that count](season.md)). And against the person's table the rule missed two of three aims. **What follows was seen in the finished table. No plan asked for it, and we chose the spacing after both tests.**
+**Two planned tests come first, and neither was passed.** On 375 days of three other years, without 46 that we had looked at before, the program marked more from March to July than from September to February. The difference of the daily shares is 9.0 points, the mean of the three years, and 8.0 after a correction for hearing. More than 15 had been asked for ([that count](season.md)). And against the person's table the rule missed two of three aims. **What follows was seen in the finished table. No plan asked for it, and we chose the spacing after both tests.**
 
 | Of the recordings that count | March to July, 1,629 | September to February, 1,929 |
 | --- | ---: | ---: |
