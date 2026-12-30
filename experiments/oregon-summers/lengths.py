@@ -4,6 +4,7 @@ python3 lengths.py open RAW2024 OUT [K N]       the 294 files of 2023 and 2024 o
 python3 lengths.py control RAW2024 OUT [K N]    the 30 recordings from the Atlantic of its control, each with small whales, laid into the same three files off Oregon without whales
 python3 lengths.py fresh RAW2024 OUT [K N]      32 other recordings on 32 other dates, each laid into another file off Oregon without whales. Not to be run before the rule is fixed
 python3 lengths.py tell OUT                     what the rule makes of them
+python3 lengths.py match OUT                    calibration.csv: each train of 2023 and 2024 that the rule calls large, and the train of T-4927 that lies over it, one for one. Added after the count
 
 With K and N a worker takes the K-th of every N files. OUT is a folder outside the repository.
 
@@ -24,7 +25,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / x) for x in ("oregon-seasons", "oregon-lengths", "adeon")]
 import pilot  # noqa: E402
 import whales as two  # noqa: E402  the program of T-4927
-from fetch import outside  # noqa: E402
+from fetch import outside, save  # noqa: E402
 
 FS, p = pilot.FS, pilot.p
 LARGE, FIVE = (7, 10), ["all_ms", "odd_ms", "even_ms", "first_half_ms", "second_half_ms"]  # ms
@@ -172,11 +173,29 @@ def tell(out):
         print("at most one of the 32 fresh ones large:", "yes" if wrong["fresh"] <= 1 else "no")
 
 
+def match(out):
+    from scipy.optimize import linear_sum_assignment
+
+    q = pd.concat([pd.read_csv(out / "open" / f"{two.name(r.date, r.time)}.csv") for s in ("spring", "third", "autumn") for r in two.slots(s)[0].itertuples()], ignore_index=True)
+    q = q[large(q)].reset_index(drop=True)
+    old = pd.concat([pd.read_csv(HERE.parent / "oregon-lengths" / f"{s}.csv") for s in ("spring", "third", "autumn")], ignore_index=True)
+    old = old[old.spacing_ms.between(*LARGE)].reset_index(drop=True)
+    over = np.array([np.where((old.date == r.date) & (old.time == r.time) & (np.abs(old.spacing_ms - r.all_ms) < two.AGREE), np.minimum(old.end_s, r.end_s) - np.maximum(old.begin_s, r.begin_s), 0).clip(0) for r in q.itertuples()])
+    of = {i: j for i, j in zip(*linear_sum_assignment(-over)) if over[i, j] > 0}
+    k = q[["sample", "date", "time", "train", "begin_s", "end_s", "clean_clicks", "all_ms"]].copy()
+    for c in ("train", "begin_s", "end_s", "spacing_ms"):
+        k[f"two_{c}"] = [old[c][of[i]] if i in of else np.nan for i in range(len(q))]
+    k["over_each_other_s"] = [round(over[i, of[i]], 1) if i in of else np.nan for i in range(len(q))]
+    save(k.astype({"two_train": "Int64"}), "calibration.csv")
+    part = k.over_each_other_s / (k.end_s - k.begin_s)
+    print(f"{len(k)} large trains with one hydrophone, {len(of)} of them matched one for one, over each other for {k.over_each_other_s.min()} s or more, {k.over_each_other_s.median():.0f} s in the middle, and for {part.min():.0%} of their length or more")
+
+
 if __name__ == "__main__":
     step, *a = sys.argv[1:]
     folders = [pathlib.Path(x) for x in a[:2]]
-    if step == "tell":
-        tell(folders[0])
+    if step in ("tell", "match"):
+        {"tell": tell, "match": match}[step](folders[0])
     else:
         (outside(folders[1]) / step).mkdir(parents=True, exist_ok=True)
         open_files(*folders, *a[2:]) if step == "open" else laid(step, *folders, *a[2:])

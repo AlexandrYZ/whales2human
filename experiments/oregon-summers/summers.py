@@ -194,12 +194,28 @@ def tell(out):
 
 
 def again():
-    f, t = pd.read_csv(HERE / "files.csv"), pd.read_csv(HERE / "trains.csv")
-    big = t[lengths.large(t)]
-    got = [(y, pd.Timestamp(d), which(d), big.all_ms[big.date == d].tolist()) for y, d in f.groupby(["year", "date"]).groups]
-    v = verdict(got)
-    print(f.groupby(["year", "date"])[["heard", "clicks_enough", "large"]].max().groupby("year").sum().assign(days=f.groupby("year").date.nunique(), recordings=f.groupby("year").size()).to_string())
-    print(f"{v.to_string()}\nsummers that count: {int(v.counts.sum())} of {len(YEARS)}, four were asked")
+    """Works everything on the page out again from files.csv and trains.csv, and stops if the two do not fit each other, summers.csv or summers-inputs.csv"""
+    q, f, t = (pd.read_csv(HERE / x) for x in ("summers.csv", "files.csv", "trains.csv"))
+    pins = pd.read_csv(HERE / "summers-inputs.csv").set_index("file").sha256
+    key = ["date", "time"]
+    assert not f.duplicated(key).any() and f.sha256.tolist() == f.merge(q, on=key, validate="one_to_one").file.map(pins).tolist(), "a recording is not one of summers.csv, or not the file of summers-inputs.csv"
+    five = t[lengths.FIVE]
+    t["agree_"], t["large_"] = five.notna().all(axis=1) & (five.max(axis=1) - five.min(axis=1) < lengths.two.AGREE) & (t.knocks == 0), lengths.large(t)
+    assert (t.agree == t.agree_).all() and (t.large == t.large_).all(), "a train is not what its times say"
+    g = f.merge(t.groupby(key).agg(n=("all_ms", "size"), agree_=("agree_", "max"), large_=("large_", "max")).reset_index(), on=key, how="outer", validate="one_to_one")
+    assert g.seconds.notna().all() and (g.clicks_enough == g.n.notna()).all() and all((g[c] == g[f"{c}_"].fillna(False)).all() for c in ("agree", "large")), "files.csv and trains.csv do not fit"
+    for (_, _, date), d in q.groupby(["year", "window", "date"]):  # nothing left out and nothing read that was not asked for
+        k = f[f.date == date].set_index("time")
+        asked = day(d.itertuples(), lambda r, k=k: (bool(k.heard[r.time]), [1.0] if k.large[r.time] else []))[0]
+        assert {r.time for r in asked} == set(k.index), f"{date}: not the recordings that the plan asks for"
+    big = t[t.large_]
+    v = verdict([(y, pd.Timestamp(d), which(d), big.all_ms[big.date == d].tolist()) for y, d in f.groupby(["year", "date"]).groups])
+    days_ = f.groupby(["year", "date"])[["heard", "clicks_enough", "agree", "large"]].max().groupby("year").sum()
+    first = big.sort_values(["date", "clean_clicks"], ascending=[True, False]).drop_duplicates("date")
+    metres = (5.736 + 1.258 * first.all_ms).groupby(first.year)
+    n = f.groupby("year").agg(recordings=("time", "size"), on_the_grid=("grid", "sum"), days_read=("date", "nunique"))
+    n = n.join(days_.rename(columns={"heard": "with_whales", "clicks_enough": "with_16_clean_clicks", "agree": "readings_agree"})).join(pd.DataFrame({"metres": metres.median(), "from": metres.min(), "to": metres.max()}).round(1))
+    print(f"{n.to_string()}\n\n{v.to_string()}\nsummers that count: {int(v.counts.sum())} of {len(YEARS)}, four were asked")
 
 
 if __name__ == "__main__":
