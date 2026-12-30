@@ -838,6 +838,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T-3946 · Earlier windows and slow clicks](slow-onset-support/README.md) · [#5067](https://github.com/DenisSergeevitch/whales2human/pull/5067) · [Plan](slow-onset-support/plan.md) · [Scores](slow-onset-support/result.txt). Run `python3 -I experiments/slow-onset-support/score.py` and `python3 -I experiments/slow-onset-support/check.py` with NumPy. Expect 451 of 753 histories supported and 217 paired forecasts with 0.43 squared clicks of extra saving at the real start.
 
+[T-3946 · Order of recent detections before slow clicks](recheck-slow-onset-terminal-run/README.md) · [#5160](https://github.com/DenisSergeevitch/whales2human/pull/5160) · [Plan](recheck-slow-onset-terminal-run/plan.md). Run `python -I experiments/recheck-slow-onset-terminal-run/score.py` and `python -I experiments/recheck-slow-onset-terminal-run/check.py` with Python and Git. Expect 96 pairs, an extra saving of 3.88 squared clicks at real starts and 11 retrospective pairings that change when the false outcome is perturbed.
+
 [T-4442 · Later sound can hide an earlier peak](slow-inserts/README.md) · [Plan](slow-inserts/plan.md) · [Result](../theories/current/slow-inserts.md). Run `python3 -I experiments/slow-inserts/score.py` with NumPy. Expect 223 versus 32 distant rescues in 14,244 opportunities. The [audio replay](slow-inserts/README.md#from-audio) needs ten NOAA ranges and SciPy.
 
 

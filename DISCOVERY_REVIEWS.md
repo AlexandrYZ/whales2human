@@ -8743,3 +8743,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-30 · @SeiOkami with OpenAI Codex · [#5160](https://github.com/DenisSergeevitch/whales2human/pull/5160) · No discovery changed. The [T-3946 audit](experiments/recheck-slow-onset-terminal-run/README.md) found an uncertain difference of +3.88 squared clicks between real and false starts after accounting for the order of prior detections. Changing an earlier false outcome changed 11 of 96 retrospective pairs, and heard arrivals remain unverified. No progress check changed.
