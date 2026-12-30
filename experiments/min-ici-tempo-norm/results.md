@@ -1,6 +1,6 @@
 # The shortest gap and the pace of the whole coda
 
-31 December 2026, NEW, @antonakulov with Codex. Exploratory sensitivity analysis of
+31 December 2026, T-5199, [#5199](https://github.com/DenisSergeevitch/whales2human/pull/5199), @antonakulov with Codex. Exploratory sensitivity analysis of
 [T-4569](../../theories/current/min-ici-refractory-floor.md) by @lebedevilya
 ([#4569](https://github.com/DenisSergeevitch/whales2human/pull/4569)).
 [Plan](plan.md) frozen in `4293d0c9b1` before scoring. [Full numerical output](summary.txt).

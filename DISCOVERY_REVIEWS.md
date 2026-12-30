@@ -8889,4 +8889,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda with OpenAI Codex · [#5060](https://github.com/DenisSergeevitch/whales2human/pull/5060) · No discovery changed. [T-1444 P15](experiments/p15-influence/README.md) stays excluded. The estimated speed change reverses under another intercept rule on the same tracks. No progress check changes.
 
-2026-12-31, @antonakulov with Codex, NEW. No discovery changed. The [T-4569 tempo audit](experiments/min-ici-tempo-norm/results.md) reproduces the original result but finds no comparable pooled excess after within-coda normalization. Same recordings, no progress check.
+2026-12-31, @antonakulov with Codex, [#5199](https://github.com/DenisSergeevitch/whales2human/pull/5199). No discovery changed. The [T-4569 tempo audit](experiments/min-ici-tempo-norm/results.md) reproduces the original result but finds no comparable pooled excess after within-coda normalization. Same recordings, no progress check.
