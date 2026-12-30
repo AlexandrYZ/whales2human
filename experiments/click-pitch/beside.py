@@ -136,6 +136,30 @@ def after():
         print("  at the lander, end less beginning in dB: " + ", ".join(f"{f} {change[k]:+.1f} ({low[k]:+.1f} to {high[k]:+.1f})" for f, k in zip(name, order)))
         for a, b, n, share, under, _ in by_depth(q, way):
             print(f"  {a} to {b} m, {n} tracks: strongest near {hz[share.argmax()]:.0f} Hz, {under:.0f}% of the power between 420 and 3,000 Hz lies under 1,000 Hz")
+    drift(q)
+
+
+def drift(q):
+    """Is it the time in place of the depth? First counted by @raphaelorlev in #5133"""
+    w, g, rng = p.count(q)[0], p.good(q), np.random.default_rng(0)
+    w["length"] = w["last"] - w["first"]
+    for way in p.WAYS:
+        v = w[(w.way == way) & (w.told == 1)]
+        r = lambda *more: p.together(v, v.freed, ("louder", *more))[0]
+        down, still = v[v.deeper >= p.STEP], v[v.deeper.abs() < p.STILL]
+        long, each = still[still.length + p.WIDE >= 240], down.groupby("visit").freed.median()
+        t = g[g.way == way]
+        y, z, at = (t[c].to_numpy() - t.groupby(p.TRACK)[c].transform("mean").to_numpy() for c in ("tone", "z", "second"))
+        z, rows = z / 100, [np.flatnonzero(t.visit == k) for k in t.visit.unique()]
+        slope = lambda k: ((y[k] * z[k]).sum() / (z[k] ** 2).sum(), np.linalg.lstsq(np.column_stack([z[k], at[k]]), y[k], rcond=None)[0][0])
+        one, two = slope(slice(None))
+        low, high = np.percentile([slope(np.concatenate([rows[i] for i in rng.integers(0, len(rows), len(rows))])) for _ in range(2000)], [2.5, 97.5], axis=0)
+        print(
+            f"{way}: tracks that stay for 4 minutes or more {len(long)}, middle change {long.freed.median():+.2f} | inside the tracks {one:+.2f} octaves for each 100 m ({low[0]:+.2f} to {high[0]:+.2f}), with the time held {two:+.2f} ({low[1]:+.2f} to {high[1]:+.2f}) | each visit once, up in {(each > 0).sum()} of {len(each)}"
+        )
+        print(
+            f"  first third at {down.depth.median():.0f} m in tracks that go deeper, at {still.depth.median():.0f} m in those that stay. r {r():+.2f}, held too: the length {r('length'):+.2f}, the length, the first depth and the change of the angle {r('length', 'depth', 'higher'):+.2f}"
+        )
 
 
 def both(q, title):

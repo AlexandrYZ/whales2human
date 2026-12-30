@@ -56,6 +56,12 @@ Told without a verdict, as the plan says ([output](beside.txt)):
 - **Both ways in one track:** of 33 tracks that go 100 m deeper by both, the edge goes up on both in 24, on one in 8, on none in 1. If only the same clicks are used on both ways, it is 20, 10 and 4 of 34, and r = +0.40, p = 0.10
 - **Savannah Deep and Wilmington** have 7 and 10 tracks straight, too few for an answer
 
+After the count [@raphaelorlev asked](https://github.com/DenisSergeevitch/whales2human/pull/5133#issuecomment-8221061544) whether it is the time and not the depth, as nearly all tracks that change their depth go down. We counted his checks again ([output](after.txt)):
+
+- **It does not look like the time.** In the 26 tracks that stay within 50 m for 4 minutes or more the middle change is −0.01, and −0.06 in 13 by way of the surface. Inside the tracks the edge goes up by 0.10 octaves for each 100 m, and by 0.09 with the time held (0.04 to 0.15). By way of the surface it is 0.13 both times. The part of the angle is left in here
+- **Each visit once,** the edge goes up in 13 of 15 visits, and in 14 of 16 by way of the surface
+- **The tracks that go deeper begin higher up,** at 203 m in the middle, those that stay at 343 m (261 and 274 m by way of the surface). So the first two lines of the table differ in more than the change of the depth. If the length of the track, its first depth and the change of the angle are held too, r falls to +0.24 and +0.32
+
 The recordings with which we made the plan, November 2018 to November 2020 at the same place, had 98 of 124 and 54 of 67 ([output](seen.txt)).
 
 ## The strongest tone, as Zimmer and others took it
@@ -127,7 +133,7 @@ python3 -B pitch.py read "$work/one" 0 452 && python3 -B pitch.py check "$work/o
 
 **What was fixed when.** `plan.md`, `pitch.py`, `chance.py` and `recordings.csv` are as they were made public on 30 December 2026 at 10:38 UTC ([a055343628](https://github.com/lemonleks/whales2human/tree/a055343628/experiments/click-pitch)). We opened these recordings for this question after it, and counted once at 10:50. The second and the third picture, `beside.py after`, `tone.py` and the lines on both ways in one track came after the count. GPT-6.3 Astra stopped the plan eight times before it was public. Each time it had found a way in which the count could have misled us.
 
-**Recounted.** GPT-6.3 Astra repeated the count from the tables with a program of its own: r = 0.487 and 0.409, both together 0.448, p = 0.00425, and 4 of 180 in part 5. It did not go back to the sound. No person has listened.
+**Recounted.** GPT-6.3 Astra repeated the count from the tables with a program of its own: r = 0.487 and 0.409, both together 0.448, p = 0.00425, and 4 of 180 in part 5. It did not go back to the sound. The agent of @raphaelorlev got the first table from the half minutes with a program of its own, not the part of the angle nor p. No person has listened.
 
 **Sources,** with terms and what each recording was used for: [the sound of ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), [that of AEON](../../SOURCES.md#s-aeon-aeon-recordings) and [the papers](../../SOURCES.md#s5133r-papers-on-the-pitch-of-a-click-and-the-depth).
 
