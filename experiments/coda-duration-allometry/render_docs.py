@@ -80,15 +80,22 @@ def cohort_class(c: dict[str, Any]) -> str:
 
 
 def render_report(d: dict[str, Any]) -> str:
-    v = d["verdict"]
-    m12 = d["meta_12"]
+    v_frozen = d["verdict"]
+    m12_frozen = d["meta_12"]
+    prim_frozen = d["primary_12_cohorts"]
+    t33 = d["sensitivities"]["S782M_t3340_dedup"]
+    corr = d["corrected_t3340"]
+    v = corr["verdict"]
+    m12 = t33["meta_12"]
+    prim = {**prim_frozen, "S782M_BAL": t33["S782M_BAL"], "S782M_HEL": t33["S782M_HEL"]}
     ms02 = d["meta_s02_7"]
     hyg = d["hygiene"]
-    prim = d["primary_12_cohorts"]
     s19a = d["s19a_validation"]
     sens = d["sensitivities"]
+    corr_sens = corr["sensitivities_meta_12"]
 
     tot_codas = sum(prim[c]["n_codas"] for c in PRIMARY_ORDER)
+    tot_codas_frozen = sum(prim_frozen[c]["n_codas"] for c in PRIMARY_ORDER)
     tot_dates = sum(prim[c]["n_dates"] for c in PRIMARY_ORDER)
     tot_eff = sum(prim[c]["n_eff_dates"] for c in PRIMARY_ORDER)
     dest = v["destination"]
@@ -102,12 +109,12 @@ def render_report(d: dict[str, Any]) -> str:
         "",
         "## 1. Executive Summary",
         "",
-        f"Across **{v['k_qualifying']} non-overlapping cohorts** ({fmt_int(tot_codas)} deduplicated `4..10`-click codas across {fmt_int(tot_dates)} cohort-dates, {fmt_int(tot_eff)} effective within-date variance dates), coda duration scales **sub-linearly** with click count `ln(Duration) ~ alpha * ln(n - 1)`:",
+        f"Across **{v['k_qualifying']} non-overlapping cohorts** (**{fmt_int(tot_codas)}** deduplicated `4..10`-click codas after excluding the {hyg['S782M']['drop_t3340_second']} `S782M` [T-3340](../../experiments/mediterranean-repeats/README.md) second markings — {fmt_int(prim['S782M_BAL']['n_codas'])} `BAL`, {fmt_int(prim['S782M_HEL']['n_codas'])} `HEL` — across {fmt_int(tot_dates)} cohort-dates and {fmt_int(tot_eff)} effective within-date variance dates; frozen exact-match analysis: {fmt_int(tot_codas_frozen)} codas with {fmt_int(prim_frozen['S782M_BAL']['n_codas'])} `BAL` and {fmt_int(prim_frozen['S782M_HEL']['n_codas'])} `HEL`), coda duration scales **sub-linearly** with click count `ln(Duration) ~ alpha * ln(n - 1)`:",
         "",
-        f"- **12-cohort DerSimonian-Laird random-effects rollup:** `alpha_RE = {f4(m12['alpha_re'])}` (`delta_RE = alpha_RE - 1.0 = {fs4(m12['delta_re'])}`, 95% Wald CI `{fci4(m12['ci95_delta'])}`, `SE = {f4(m12['se_re'])}`, `z = {fs4(m12['z_re'])}`, `p = {fp(m12['p_re'])}`).",
-        f"- **Cross-cohort heterogeneity:** `Q = {m12['q_stat']:.2f}` (`df = {m12['df']}`), `I^2 = {m12['i2_pct']:.1f}%`, `tau^2 = {f4(m12['tau2'])}`.",
-        f"- **Cohort consistency:** **{v['n_cohorts_negative']}/{v['k_qualifying']}** cohorts have `alpha < 1.0` (**{v['n_cohorts_sig_negative_p05']}/{v['k_qualifying']}** significant at `p_flip < 0.05`); **{v['n_cohorts_positive']}/{v['k_qualifying']}** have `alpha > 1.0` (`S02_REG` isometric `{f4(prim['S02_REG']['alpha'])}`, `p = {fp(prim['S02_REG']['p_flip'])}`; `S782M_HEL` super-linear `{f4(prim['S782M_HEL']['alpha'])}`, `p = {fp(prim['S782M_HEL']['p_flip'])}`).",
-        f"- **Leave-one-cohort-out (LOCO):** `alpha_RE` stays in `{fci4(m12['loco_alpha_range'], signed=False)}` (`delta_RE` in `{fci4(m12['loco_delta_range'])}`, all {v['k_qualifying']} omissions negative).",
+        f"- **12-cohort DerSimonian-Laird random-effects rollup (T-3340 excluded):** `alpha_RE = {f4(m12['alpha_re'])}` (`delta_RE = alpha_RE - 1.0 = {fs4(m12['delta_re'])}`, 95% Wald CI `{fci4(m12['ci95_delta'])}`, `SE = {f4(m12['se_re'])}`, `z = {fs4(m12['z_re'])}`, `p = {fp(m12['p_re'])}`). *(Frozen exact-match comparison, {fmt_int(tot_codas_frozen)} codas: `alpha_RE = {f4(m12_frozen['alpha_re'])}`, `delta_RE = {fs4(m12_frozen['delta_re'])}`, 95% CI `{fci4(m12_frozen['ci95_delta'])}`, `SE = {f4(m12_frozen['se_re'])}`, `z = {fs4(m12_frozen['z_re'])}`, `p = {fp(m12_frozen['p_re'])}`.)*",
+        f"- **Cross-cohort heterogeneity:** `Q = {m12['q_stat']:.2f}` (`df = {m12['df']}`), `I^2 = {m12['i2_pct']:.1f}%`, `tau^2 = {f4(m12['tau2'])}` *(frozen exact-match: `Q = {m12_frozen['q_stat']:.2f}`, `I^2 = {m12_frozen['i2_pct']:.1f}%`, `tau^2 = {f4(m12_frozen['tau2'])}`)*.",
+        f"- **Cohort consistency:** **{v['n_cohorts_negative']}/{v['k_qualifying']}** cohorts have `alpha < 1.0` (**{v['n_cohorts_sig_negative_p05']}/{v['k_qualifying']}** significant at `p_flip < 0.05`); **{v['n_cohorts_positive']}/{v['k_qualifying']}** have `alpha > 1.0` (`S02_REG` isometric `{f4(prim['S02_REG']['alpha'])}`, `p = {fp(prim['S02_REG']['p_flip'])}`; `S782M_HEL` super-linear `{f4(prim['S782M_HEL']['alpha'])}`, `p = {fp(prim['S782M_HEL']['p_flip'])}`; frozen exact-match `S782M_HEL`: `{f4(prim_frozen['S782M_HEL']['alpha'])}`, `p = {fp(prim_frozen['S782M_HEL']['p_flip'])}`).",
+        f"- **Leave-one-cohort-out (LOCO):** `alpha_RE` stays in `{fci4(m12['loco_alpha_range'], signed=False)}` (`delta_RE` in `{fci4(m12['loco_delta_range'])}`, all {v['k_qualifying']} omissions negative) *(frozen exact-match: `alpha_RE` in `{fci4(m12_frozen['loco_alpha_range'], signed=False)}`, `delta_RE` in `{fci4(m12_frozen['loco_delta_range'])}`)*.",
         f"- **7-clan Pacific (`S02`) RE rollup:** `alpha_RE = {f4(ms02['alpha_re'])}` (`delta_RE = {fs4(ms02['delta_re'])}`, 95% CI `{fci4(ms02['ci95_delta'])}`, `p = {fp(ms02['p_re'])}`, `I^2 = {ms02['i2_pct']:.1f}%`).",
         f"- **Separate `S19A_FOCAL` DTAG validation (Assayag et al. 2026 / DSWP):** `n = {fmt_int(s19a['S19A_FOCAL']['n_codas'])}` across `{s19a['S19A_FOCAL']['n_eff_dates']}` effective dates gives `alpha = {fs4(s19a['S19A_FOCAL']['alpha'])}` (`delta = {fs4(s19a['S19A_FOCAL']['delta'])}`, 95% bootstrap CI `{fci4(s19a['S19A_FOCAL']['boot_ci95_alpha'])}`, exact sign-flip `p = {fp(s19a['S19A_FOCAL']['p_flip'])}`).",
         "",
@@ -116,12 +123,12 @@ def render_report(d: dict[str, Any]) -> str:
         "| Source | File | SHA-256 | Raw -> Kept (`4..10` clicks) | Key Hygiene / Dedup Counts |",
         "| --- | --- | --- | --- | --- |",
         f"| `S02` | `{d['inputs']['S02']['file']}` | `{d['inputs']['S02']['sha256']}` | {fmt_int(hyg['S02']['raw_rows'])} -> {fmt_int(hyg['S02']['kept'])} | non-7-clan={fmt_int(hyg['S02']['drop_clan'])}, bad_date={fmt_int(hyg['S02']['drop_date'])}, missing_id={fmt_int(hyg['S02']['drop_id'])}, n_range={fmt_int(hyg['S02']['drop_n_range'])}, bad_ici={fmt_int(hyg['S02']['drop_bad_or_short_ici'])}, exact_dup={fmt_int(hyg['S02']['drop_exact_dup'])} |",
-        f"| `S782M` | `{d['inputs']['S782M']['file']}` | `{d['inputs']['S782M']['sha256']}` | {fmt_int(hyg['S782M']['raw_rows'])} -> {fmt_int(hyg['S782M']['kept'])} | contam={fmt_int(hyg['S782M']['drop_contam'])}, n_range={fmt_int(hyg['S782M']['drop_n_range'])}, bad_ici={fmt_int(hyg['S782M']['drop_bad_or_short_ici'])}, exact_dup={fmt_int(hyg['S782M']['drop_exact_dup'])} |",
+        f"| `S782M` | `{d['inputs']['S782M']['file']}` | `{d['inputs']['S782M']['sha256']}` | {fmt_int(hyg['S782M']['raw_rows'])} -> {fmt_int(hyg['S782M']['kept_t3340_dedup'])} (frozen exact-match: {fmt_int(hyg['S782M']['kept'])}) | contam={fmt_int(hyg['S782M']['drop_contam'])}, n_range={fmt_int(hyg['S782M']['drop_n_range'])}, bad_ici={fmt_int(hyg['S782M']['drop_bad_or_short_ici'])}, exact_dup={fmt_int(hyg['S782M']['drop_exact_dup'])}, t3340_second={fmt_int(hyg['S782M']['drop_t3340_second'])} |",
         f"| `S01` | `{d['inputs']['S01']['file']}` | `{d['inputs']['S01']['sha256']}` | {fmt_int(hyg['S01']['raw_rows'])} -> {fmt_int(hyg['S01']['kept'])} | coda_pairs_second={fmt_int(hyg['S01']['drop_coda_pairs'])}, noise_unclass={fmt_int(hyg['S01']['drop_noise_or_unclassified'])}, n_range={fmt_int(hyg['S01']['drop_n_range'])}, bad_ici={fmt_int(hyg['S01']['drop_bad_or_short_ici'])}, exact_dup={fmt_int(hyg['S01']['drop_exact_dup'])} |",
         f"| `S03` | `{d['inputs']['S03']['file']}` | `{d['inputs']['S03']['sha256']}` | {fmt_int(hyg['S03']['raw_rows'])} -> {fmt_int(hyg['S03']['kept'])} | bad_ici={fmt_int(hyg['S03']['drop_bad_or_short_ici'])}, n_range={fmt_int(hyg['S03']['drop_n_range'])} |",
         f"| `S19A` | `{d['inputs']['S19A']['file']}` | `{d['inputs']['S19A']['sha256']}` | {fmt_int(hyg['S19A']['raw_rows'])} -> {fmt_int(hyg['S19A']['kept_primary'])} | canonical_iso_dates={hyg['S19A']['canonical_iso_dates']}, nonfocal={fmt_int(hyg['S19A']['drop_nonfocal'])}, sw106a_post30625={fmt_int(hyg['S19A']['drop_sw106a_post_tagoff'])}, n_range={fmt_int(hyg['S19A']['drop_n_range'])}, bad_ici={fmt_int(hyg['S19A']['drop_bad_or_short_ici'])}, coda_pairs_second={fmt_int(hyg['S19A']['drop_coda_pairs_second'])}; drop_both_dual={fmt_int(hyg['S19A']['kept_drop_both_dual'])} ({hyg['S19A']['dual_focal_pairs']} dual pairs) |",
         "",
-        "## 3. Primary 12-Cohort Results (`ln(Duration) ~ alpha * ln(n - 1)`)",
+        "## 3. Primary 12-Cohort Results (`ln(Duration) ~ alpha * ln(n - 1)`, `S782M` T-3340 Excluded)",
         "",
         "| Cohort | Basin / Group | Codas | Dates (Eff) | `alpha` | `delta = alpha - 1` | 95% Boot CI (`alpha`) | `p_flip` (Mode) | LODO `alpha` Range | RE Wt | Class |",
         "| --- | --- | ---: | ---: | ---: | ---: | --- | --- | --- | ---: | --- |",
@@ -139,9 +146,11 @@ def render_report(d: dict[str, Any]) -> str:
 
     lines.extend([
         "",
-        f"**12-Cohort DerSimonian-Laird RE Summary:** `alpha_RE = {f4(m12['alpha_re'])}` (`delta_RE = {fs4(m12['delta_re'])}`), 95% CI for `alpha`: `{fci4(m12['ci95_alpha'])}` (for `delta`: `{fci4(m12['ci95_delta'])}`), `SE_RE = {f4(m12['se_re'])}`, `z = {fs4(m12['z_re'])}`, `p_RE = {fp(m12['p_re'])}`, `Q = {m12['q_stat']:.2f}` (`df = {m12['df']}`), `I^2 = {m12['i2_pct']:.1f}%`, `tau^2 = {f4(m12['tau2'])}`.",
+        f"**12-Cohort DerSimonian-Laird RE Summary (T-3340 excluded, {fmt_int(tot_codas)} codas):** `alpha_RE = {f4(m12['alpha_re'])}` (`delta_RE = {fs4(m12['delta_re'])}`), 95% CI for `alpha`: `{fci4(m12['ci95_alpha'])}` (for `delta`: `{fci4(m12['ci95_delta'])}`), `SE_RE = {f4(m12['se_re'])}`, `z = {fs4(m12['z_re'])}`, `p_RE = {fp(m12['p_re'])}`, `Q = {m12['q_stat']:.2f}` (`df = {m12['df']}`), `I^2 = {m12['i2_pct']:.1f}%`, `tau^2 = {f4(m12['tau2'])}`.",
         "",
-        "### Click-Count Distribution and Within-Date Diagnostics",
+        f"**Frozen Exact-Match Comparison ({fmt_int(tot_codas_frozen)} codas, including {hyg['S782M']['drop_t3340_second']} T-3340 second markings):** `S782M_BAL` ({fmt_int(prim_frozen['S782M_BAL']['n_codas'])} codas, `alpha = {fs4(prim_frozen['S782M_BAL']['alpha'])}`, `delta = {fs4(prim_frozen['S782M_BAL']['delta'])}`, 95% Boot CI `{fci4(prim_frozen['S782M_BAL']['boot_ci95_alpha'])}`, `p_flip = {fp(prim_frozen['S782M_BAL']['p_flip'])}`, LODO `{fci4(prim_frozen['S782M_BAL']['lodo_alpha_range'])}`, RE Wt `{m12_frozen['weights_pct']['S782M_BAL']:.2f}%`); `S782M_HEL` ({fmt_int(prim_frozen['S782M_HEL']['n_codas'])} codas, `alpha = {fs4(prim_frozen['S782M_HEL']['alpha'])}`, `delta = {fs4(prim_frozen['S782M_HEL']['delta'])}`, 95% Boot CI `{fci4(prim_frozen['S782M_HEL']['boot_ci95_alpha'])}`, `p_flip = {fp(prim_frozen['S782M_HEL']['p_flip'])}`, LODO `{fci4(prim_frozen['S782M_HEL']['lodo_alpha_range'])}`, RE Wt `{m12_frozen['weights_pct']['S782M_HEL']:.2f}%`); 12-cohort RE `alpha_RE = {f4(m12_frozen['alpha_re'])}` (`delta_RE = {fs4(m12_frozen['delta_re'])}`, 95% CI for `alpha`: `{fci4(m12_frozen['ci95_alpha'])}`, for `delta`: `{fci4(m12_frozen['ci95_delta'])}`, `SE_RE = {f4(m12_frozen['se_re'])}`, `z = {fs4(m12_frozen['z_re'])}`, `p_RE = {fp(m12_frozen['p_re'])}`, `Q = {m12_frozen['q_stat']:.2f}`, `I^2 = {m12_frozen['i2_pct']:.1f}%`, `tau^2 = {f4(m12_frozen['tau2'])}`).",
+        "",
+        "### Click-Count Distribution and Within-Date Diagnostics (T-3340 Excluded)",
         "",
         "| Cohort | `n=4` | `n=5` | `n=6` | `n=7` | `n=8` | `n=9` | `n=10` | Eq-Date Mean `alpha` | Frac Dates `< 1.0` | Within-Date `R^2` | Top-`w` Date (Share) |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
@@ -157,7 +166,11 @@ def render_report(d: dict[str, Any]) -> str:
             f"`{c['top_w_date']}` ({100.0 * c['top_w_share']:.1f}%) |"
         )
 
+    bal_f = prim_frozen["S782M_BAL"]
+    hel_f = prim_frozen["S782M_HEL"]
     lines.extend([
+        "",
+        f"*(Frozen exact-match `S782M` diagnostics: `S782M_BAL` had `n=4` {fmt_int(bal_f['n_by_click_count']['4'])}, eq-date mean `{fs4(bal_f['eqdate_mean_alpha'])}`, within-date `R^2 = {f4(bal_f['r2_within'])}`, top-`w` `{bal_f['top_w_date']}` `{100.0 * bal_f['top_w_share']:.1f}%`; `S782M_HEL` had `n=4` {fmt_int(hel_f['n_by_click_count']['4'])}, eq-date mean `{fs4(hel_f['eqdate_mean_alpha'])}`, within-date `R^2 = {f4(hel_f['r2_within'])}`, top-`w` `{hel_f['top_w_date']}` `{100.0 * hel_f['top_w_share']:.1f}%`.)*",
         "",
         "## 4. Separate `S19A_FOCAL` DTAG Validation (Assayag et al. 2026 / DSWP)",
         "",
@@ -179,47 +192,49 @@ def render_report(d: dict[str, Any]) -> str:
     p93 = sens["S02_post1993"]
     odom = sens["S02_REG_omit_2000_04_09"]
     ncn = sens["S02_numeric_coda_number"]
-    t33 = sens["S782M_t3340_dedup"]
+    cfg = corr_sens["S02_fine_grid"]
+    cp93 = corr_sens["S02_post1993"]
+    codom = corr_sens["S02_REG_omit_2000_04_09"]
+    cncn = corr_sens["S02_numeric_coda_number"]
 
     lines.extend([
         "",
         "## 5. Pre-Registered Sensitivity Analyses",
         "",
-        "| Sensitivity | `S02` 7-Clan RE `alpha_RE` (`delta_RE`) | `S02` 7-Clan `p_RE` | 12-Cohort RE `alpha_RE` (`delta_RE`) | 12-Cohort 95% CI (`delta`) | 12-Cohort `p_RE` | 12-Cohort `I^2` |",
-        "| --- | --- | ---: | --- | --- | ---: | ---: |",
-        f"| Baseline (primary 12) | {f4(ms02['alpha_re'])} ({fs4(ms02['delta_re'])}) | {fp(ms02['p_re'])} | {f4(m12['alpha_re'])} ({fs4(m12['delta_re'])}) | {fci4(m12['ci95_delta'])} | {fp(m12['p_re'])} | {m12['i2_pct']:.1f}% |",
-        f"| `S02_fine_grid` | {f4(fg['meta_s02_7']['alpha_re'])} ({fs4(fg['meta_s02_7']['delta_re'])}) | {fp(fg['meta_s02_7']['p_re'])} | {f4(fg['meta_12']['alpha_re'])} ({fs4(fg['meta_12']['delta_re'])}) | {fci4(fg['meta_12']['ci95_delta'])} | {fp(fg['meta_12']['p_re'])} | {fg['meta_12']['i2_pct']:.1f}% |",
-        f"| `S02_post1993` (`k={p93['meta_s02_7']['k']}`/`{p93['meta_12']['k']}`) | {f4(p93['meta_s02_7']['alpha_re'])} ({fs4(p93['meta_s02_7']['delta_re'])}) | {fp(p93['meta_s02_7']['p_re'])} | {f4(p93['meta_12']['alpha_re'])} ({fs4(p93['meta_12']['delta_re'])}) | {fci4(p93['meta_12']['ci95_delta'])} | {fp(p93['meta_12']['p_re'])} | {p93['meta_12']['i2_pct']:.1f}% |",
-        f"| `S02_REG_omit_2000_04_09` | {f4(odom['meta_s02_7']['alpha_re'])} ({fs4(odom['meta_s02_7']['delta_re'])}) | {fp(odom['meta_s02_7']['p_re'])} | {f4(odom['meta_12']['alpha_re'])} ({fs4(odom['meta_12']['delta_re'])}) | {fci4(odom['meta_12']['ci95_delta'])} | {fp(odom['meta_12']['p_re'])} | {odom['meta_12']['i2_pct']:.1f}% |",
-        f"| `S02_numeric_coda_number` | {f4(ncn['meta_s02_7']['alpha_re'])} ({fs4(ncn['meta_s02_7']['delta_re'])}) | {fp(ncn['meta_s02_7']['p_re'])} | {f4(ncn['meta_12']['alpha_re'])} ({fs4(ncn['meta_12']['delta_re'])}) | {fci4(ncn['meta_12']['ci95_delta'])} | {fp(ncn['meta_12']['p_re'])} | {ncn['meta_12']['i2_pct']:.1f}% |",
-        f"| `S782M_t3340_dedup` | — | — | {f4(t33['meta_12']['alpha_re'])} ({fs4(t33['meta_12']['delta_re'])}) | {fci4(t33['meta_12']['ci95_delta'])} | {fp(t33['meta_12']['p_re'])} | {t33['meta_12']['i2_pct']:.1f}% |",
+        "| Sensitivity | `S02` 7-Clan RE `alpha_RE` (`delta_RE`) | `S02` 7-Clan `p_RE` | 12-Cohort RE `alpha_RE` (`delta_RE`) (T-3340 Excl.) | 12-Cohort 95% CI (`delta`) | 12-Cohort `p_RE` | 12-Cohort `I^2` | Frozen Exact-Match `alpha_RE` (`delta_RE`, `p_RE`) |",
+        "| --- | --- | ---: | --- | --- | ---: | ---: | --- |",
+        f"| Baseline (primary 12) | {f4(ms02['alpha_re'])} ({fs4(ms02['delta_re'])}) | {fp(ms02['p_re'])} | {f4(m12['alpha_re'])} ({fs4(m12['delta_re'])}) | {fci4(m12['ci95_delta'])} | {fp(m12['p_re'])} | {m12['i2_pct']:.1f}% | {f4(m12_frozen['alpha_re'])} ({fs4(m12_frozen['delta_re'])}, {fp(m12_frozen['p_re'])}) |",
+        f"| `S02_fine_grid` | {f4(fg['meta_s02_7']['alpha_re'])} ({fs4(fg['meta_s02_7']['delta_re'])}) | {fp(fg['meta_s02_7']['p_re'])} | {f4(cfg['alpha_re'])} ({fs4(cfg['delta_re'])}) | {fci4(cfg['ci95_delta'])} | {fp(cfg['p_re'])} | {cfg['i2_pct']:.1f}% | {f4(fg['meta_12']['alpha_re'])} ({fs4(fg['meta_12']['delta_re'])}, {fp(fg['meta_12']['p_re'])}) |",
+        f"| `S02_post1993` (`k={p93['meta_s02_7']['k']}`/`{p93['meta_12']['k']}`) | {f4(p93['meta_s02_7']['alpha_re'])} ({fs4(p93['meta_s02_7']['delta_re'])}) | {fp(p93['meta_s02_7']['p_re'])} | {f4(cp93['alpha_re'])} ({fs4(cp93['delta_re'])}) | {fci4(cp93['ci95_delta'])} | {fp(cp93['p_re'])} | {cp93['i2_pct']:.1f}% | {f4(p93['meta_12']['alpha_re'])} ({fs4(p93['meta_12']['delta_re'])}, {fp(p93['meta_12']['p_re'])}) |",
+        f"| `S02_REG_omit_2000_04_09` | {f4(odom['meta_s02_7']['alpha_re'])} ({fs4(odom['meta_s02_7']['delta_re'])}) | {fp(odom['meta_s02_7']['p_re'])} | {f4(codom['alpha_re'])} ({fs4(codom['delta_re'])}) | {fci4(codom['ci95_delta'])} | {fp(codom['p_re'])} | {codom['i2_pct']:.1f}% | {f4(odom['meta_12']['alpha_re'])} ({fs4(odom['meta_12']['delta_re'])}, {fp(odom['meta_12']['p_re'])}) |",
+        f"| `S02_numeric_coda_number` | {f4(ncn['meta_s02_7']['alpha_re'])} ({fs4(ncn['meta_s02_7']['delta_re'])}) | {fp(ncn['meta_s02_7']['p_re'])} | {f4(cncn['alpha_re'])} ({fs4(cncn['delta_re'])}) | {fci4(cncn['ci95_delta'])} | {fp(cncn['p_re'])} | {cncn['i2_pct']:.1f}% | {f4(ncn['meta_12']['alpha_re'])} ({fs4(ncn['meta_12']['delta_re'])}, {fp(ncn['meta_12']['p_re'])}) |",
         "",
         f"Omitting `2000-04-09` from `S02_REG` changes `S02_REG` from `{f4(prim['S02_REG']['alpha'])}` ({fmt_int(prim['S02_REG']['n_codas'])} codas, {prim['S02_REG']['n_eff_dates']} eff dates) to `{f4(odom['S02_REG']['alpha'])}` ({fmt_int(odom['S02_REG']['n_codas'])} codas, {odom['S02_REG']['n_eff_dates']} eff dates, `p_flip = {fp(odom['S02_REG']['p_flip'])}`). Under `S02_post1993`, `S02_PO` has `{p93['cohorts']['S02_PO']['n_codas']}` codas (`{p93['cohorts']['S02_PO']['status']}`), leaving `k = {p93['meta_s02_7']['k']}` Pacific clans and `k = {p93['meta_12']['k']}` cross-ocean cohorts.",
         "",
         "## 6. Leave-One-Cohort-Out (LOCO) Meta-Analysis",
         "",
-        "| Omitted Cohort | Remaining `k` | `alpha_RE` | `delta_RE` | `p_RE` | `I^2` |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
+        "| Omitted Cohort | Remaining `k` | `alpha_RE` (T-3340 Excl.) | `delta_RE` | `p_RE` | `I^2` | Frozen Exact-Match `alpha_RE` (`p_RE`) |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | --- |",
     ])
 
-    for entry in m12["loco"]:
+    for entry, f_entry in zip(m12["loco"], m12_frozen["loco"]):
         lines.append(
-            f"| `{entry['omitted']}` | {m12['k'] - 1} | {f4(entry['alpha_re'])} | {fs4(entry['delta_re'])} | {fp(entry['p_re'])} | {entry['i2_pct']:.1f}% |"
+            f"| `{entry['omitted']}` | {m12['k'] - 1} | {f4(entry['alpha_re'])} | {fs4(entry['delta_re'])} | {fp(entry['p_re'])} | {entry['i2_pct']:.1f}% | {f4(f_entry['alpha_re'])} ({fp(f_entry['p_re'])}) |"
         )
 
     lines.extend([
         "",
         "## 7. Pre-Registered Verdict Checklist",
         "",
-        "| Criterion | Passed |",
-        "| --- | --- |",
+        "| Criterion | Passed (T-3340 Excl.) | Passed (Frozen Exact-Match) |",
+        "| --- | --- | --- |",
     ])
     for k_name, passed in v["sublinear_checks"].items():
-        lines.append(f"| `{k_name}` | `{passed}` |")
+        lines.append(f"| `{k_name}` | `{passed}` | `{v_frozen['sublinear_checks'][k_name]}` |")
 
     lines.extend([
         "",
-        f"**Final pre-registered verdict:** `{v['verdict']}` -> [`{dest}`](../../{dest}).",
+        f"**Final pre-registered verdict:** `{v['verdict']}` -> [`{dest}`](../../{dest}) (identical under both T-3340-excluded `{fmt_int(tot_codas)}` and frozen exact-match `{fmt_int(tot_codas_frozen)}` specifications).",
         "",
         "## 8. Replay & Independent Verification",
         "",
@@ -235,14 +250,22 @@ def render_report(d: dict[str, Any]) -> str:
 
 
 def render_theory(d: dict[str, Any]) -> str:
-    v = d["verdict"]
-    m12 = d["meta_12"]
+    v_frozen = d["verdict"]
+    m12_frozen = d["meta_12"]
+    prim_frozen = d["primary_12_cohorts"]
+    t33 = d["sensitivities"]["S782M_t3340_dedup"]
+    corr = d["corrected_t3340"]
+    v = corr["verdict"]
+    m12 = t33["meta_12"]
+    prim = {**prim_frozen, "S782M_BAL": t33["S782M_BAL"], "S782M_HEL": t33["S782M_HEL"]}
     ms02 = d["meta_s02_7"]
-    prim = d["primary_12_cohorts"]
+    hyg = d["hygiene"]
     s19a = d["s19a_validation"]
     sens = d["sensitivities"]
+    corr_sens = corr["sensitivities_meta_12"]
 
     tot_codas = sum(prim[c]["n_codas"] for c in PRIMARY_ORDER)
+    tot_codas_frozen = sum(prim_frozen[c]["n_codas"] for c in PRIMARY_ORDER)
     tot_eff = sum(prim[c]["n_eff_dates"] for c in PRIMARY_ORDER)
 
     lines: list[str] = [
@@ -254,15 +277,15 @@ def render_theory(d: dict[str, Any]) -> str:
         "",
         "## Claim and result",
         "",
-        f"Within canonical recording dates across **`4 <= n <= 10`** click codas, total coda duration scales **sub-linearly** with click-interval count `ln(Duration) ~ alpha * ln(n - 1)` across **`{v['k_qualifying']}` non-overlapping cross-ocean cohorts** ({fmt_int(tot_codas)} deduplicated codas, {fmt_int(tot_eff)} effective within-date variance dates):",
+        f"Within canonical recording dates across **`4 <= n <= 10`** click codas, total coda duration scales **sub-linearly** with click-interval count `ln(Duration) ~ alpha * ln(n - 1)` across **`{v['k_qualifying']}` non-overlapping cross-ocean cohorts** (**{fmt_int(tot_codas)}** deduplicated codas after excluding the {hyg['S782M']['drop_t3340_second']} `S782M` [T-3340](../../experiments/mediterranean-repeats/README.md) second markings — {fmt_int(prim['S782M_BAL']['n_codas'])} `BAL` and {fmt_int(prim['S782M_HEL']['n_codas'])} `HEL` — across {fmt_int(tot_eff)} effective within-date variance dates; frozen exact-match baseline including those {hyg['S782M']['drop_t3340_second']} rows: {fmt_int(tot_codas_frozen)} codas, {fmt_int(prim_frozen['S782M_BAL']['n_codas'])} `BAL` and {fmt_int(prim_frozen['S782M_HEL']['n_codas'])} `HEL`):",
         "",
-        f"- **Random-effects meta-analysis (`alpha - 1.0`):** `alpha_RE = {f4(m12['alpha_re'])}` (`delta_RE = {fs4(m12['delta_re'])}`, 95% CI `{fci4(m12['ci95_delta'])}`, `z = {fs4(m12['z_re'])}`, `p = {fp(m12['p_re'])}`), rejecting isometric scaling (`alpha = 1.0`) in favor of **Menzerath-Altmann duration compression**.",
-        f"- **Cohort breakdown and heterogeneity (`Q = {m12['q_stat']:.2f}`, `I^2 = {m12['i2_pct']:.1f}%`):** **{v['n_cohorts_negative']}/{v['k_qualifying']}** cohorts have `alpha < 1.0` (**{v['n_cohorts_sig_negative_p05']}/{v['k_qualifying']}** at `p_flip < 0.05`). Only two cohorts exceed `1.0`: Pacific Regular `S02_REG` is isometric (`alpha = {f4(prim['S02_REG']['alpha'])}`, 95% CI `{fci4(prim['S02_REG']['boot_ci95_alpha'])}`, `p = {fp(prim['S02_REG']['p_flip'])}`), and Mediterranean Hellenic Trench `S782M_HEL` is super-linear (`alpha = {f4(prim['S782M_HEL']['alpha'])}`, 95% CI `{fci4(prim['S782M_HEL']['boot_ci95_alpha'])}`, `p = {fp(prim['S782M_HEL']['p_flip'])}`).",
-        f"- **LOCO stability:** Dropping any one of the 12 cohorts leaves `alpha_RE` in `{fci4(m12['loco_alpha_range'], signed=False)}` (`delta_RE` in `{fci4(m12['loco_delta_range'])}`, all {v['k_qualifying']} negative).",
-        f"- **Sensitivities:** Negative `delta_RE` persists under `S02_fine_grid` (`alpha_RE = {f4(sens['S02_fine_grid']['meta_12']['alpha_re'])}`, `p = {fp(sens['S02_fine_grid']['meta_12']['p_re'])}`), `S02_post1993` (`alpha_RE = {f4(sens['S02_post1993']['meta_12']['alpha_re'])}`, `p = {fp(sens['S02_post1993']['meta_12']['p_re'])}`), `S02_REG_omit_2000_04_09` (`alpha_RE = {f4(sens['S02_REG_omit_2000_04_09']['meta_12']['alpha_re'])}`, `p = {fp(sens['S02_REG_omit_2000_04_09']['meta_12']['p_re'])}`), `S02_numeric_coda_number` (`alpha_RE = {f4(sens['S02_numeric_coda_number']['meta_12']['alpha_re'])}`), and `S782M_t3340_dedup` (`alpha_RE = {f4(sens['S782M_t3340_dedup']['meta_12']['alpha_re'])}`). Across the 7 `S02` clans alone, `alpha_RE = {f4(ms02['alpha_re'])}` (`p = {fp(ms02['p_re'])}`).",
+        f"- **Random-effects meta-analysis (`alpha - 1.0`):** `alpha_RE = {f4(m12['alpha_re'])}` (`delta_RE = {fs4(m12['delta_re'])}`, 95% CI `{fci4(m12['ci95_delta'])}`, `z = {fs4(m12['z_re'])}`, `p = {fp(m12['p_re'])}`), rejecting isometric scaling (`alpha = 1.0`) in favor of **Menzerath-Altmann duration compression** *(frozen exact-match comparison: `alpha_RE = {f4(m12_frozen['alpha_re'])}`, `delta_RE = {fs4(m12_frozen['delta_re'])}`, 95% CI `{fci4(m12_frozen['ci95_delta'])}`, `z = {fs4(m12_frozen['z_re'])}`, `p = {fp(m12_frozen['p_re'])}`)*.",
+        f"- **Cohort breakdown and heterogeneity (`Q = {m12['q_stat']:.2f}`, `I^2 = {m12['i2_pct']:.1f}%`; frozen exact-match `Q = {m12_frozen['q_stat']:.2f}`, `I^2 = {m12_frozen['i2_pct']:.1f}%`):** **{v['n_cohorts_negative']}/{v['k_qualifying']}** cohorts have `alpha < 1.0` (**{v['n_cohorts_sig_negative_p05']}/{v['k_qualifying']}** at `p_flip < 0.05`). Only two cohorts exceed `1.0`: Pacific Regular `S02_REG` is isometric (`alpha = {f4(prim['S02_REG']['alpha'])}`, 95% CI `{fci4(prim['S02_REG']['boot_ci95_alpha'])}`, `p = {fp(prim['S02_REG']['p_flip'])}`), and Mediterranean Hellenic Trench `S782M_HEL` is super-linear (`alpha = {f4(prim['S782M_HEL']['alpha'])}`, 95% CI `{fci4(prim['S782M_HEL']['boot_ci95_alpha'])}`, `p = {fp(prim['S782M_HEL']['p_flip'])}`; frozen exact-match `alpha = {f4(prim_frozen['S782M_HEL']['alpha'])}`).",
+        f"- **LOCO stability:** Dropping any one of the 12 cohorts leaves `alpha_RE` in `{fci4(m12['loco_alpha_range'], signed=False)}` (`delta_RE` in `{fci4(m12['loco_delta_range'])}`, all {v['k_qualifying']} negative) *(frozen exact-match: `{fci4(m12_frozen['loco_alpha_range'], signed=False)}`)*.",
+        f"- **Sensitivities:** Negative `delta_RE` persists under `S02_fine_grid` (`alpha_RE = {f4(corr_sens['S02_fine_grid']['alpha_re'])}`, `p = {fp(corr_sens['S02_fine_grid']['p_re'])}`; frozen exact-match `{f4(sens['S02_fine_grid']['meta_12']['alpha_re'])}`), `S02_post1993` (`alpha_RE = {f4(corr_sens['S02_post1993']['alpha_re'])}`, `p = {fp(corr_sens['S02_post1993']['p_re'])}`; frozen exact-match `{f4(sens['S02_post1993']['meta_12']['alpha_re'])}`), `S02_REG_omit_2000_04_09` (`alpha_RE = {f4(corr_sens['S02_REG_omit_2000_04_09']['alpha_re'])}`, `p = {fp(corr_sens['S02_REG_omit_2000_04_09']['p_re'])}`; frozen exact-match `{f4(sens['S02_REG_omit_2000_04_09']['meta_12']['alpha_re'])}`), and `S02_numeric_coda_number` (`alpha_RE = {f4(corr_sens['S02_numeric_coda_number']['alpha_re'])}`, `p = {fp(corr_sens['S02_numeric_coda_number']['p_re'])}`; frozen exact-match `{f4(sens['S02_numeric_coda_number']['meta_12']['alpha_re'])}`). Retaining the {hyg['S782M']['drop_t3340_second']} T-3340 second markings (frozen exact-match baseline) yields `alpha_RE = {f4(m12_frozen['alpha_re'])}` (`p = {fp(m12_frozen['p_re'])}`). Across the 7 `S02` clans alone, `alpha_RE = {f4(ms02['alpha_re'])}` (`p = {fp(ms02['p_re'])}`).",
         f"- **Separate `S19A_FOCAL` validation (Assayag et al. 2026 / DSWP):** Across canonical `14` ISO dates (`sw106a < 30,625 s`, `tools/coda-pairs.csv` deduplicated, `n = {fmt_int(s19a['S19A_FOCAL']['n_codas'])}`, `{s19a['S19A_FOCAL']['n_eff_dates']}` effective dates), `alpha = {fs4(s19a['S19A_FOCAL']['alpha'])}` (exact sign-flip `p = {fp(s19a['S19A_FOCAL']['p_flip'])}`, 95% bootstrap CI `{fci4(s19a['S19A_FOCAL']['boot_ci95_alpha'])}`); dropping both rows of dual-focal pairs gives `alpha = {fs4(s19a['S19A_FOCAL_DROP_BOTH_DUAL']['alpha'])}` (`n = {fmt_int(s19a['S19A_FOCAL_DROP_BOTH_DUAL']['n_codas'])}`, exact `p = {fp(s19a['S19A_FOCAL_DROP_BOTH_DUAL']['p_flip'])}`).",
         "",
-        "## Per-cohort summary",
+        "## Per-cohort summary (T-3340 excluded)",
         "",
         "| Cohort | Codas | Eff Dates | `alpha` | 95% Boot CI | `p_flip` | Class |",
         "| --- | ---: | ---: | ---: | --- | ---: | --- |",
@@ -280,9 +303,11 @@ def render_theory(d: dict[str, Any]) -> str:
 
     lines.extend([
         "",
+        f"*(Frozen exact-match comparison for `S782M`: `S782M_BAL` `{fmt_int(prim_frozen['S782M_BAL']['n_codas'])}` codas, `alpha = {fs4(prim_frozen['S782M_BAL']['alpha'])}`, 95% CI `{fci4(prim_frozen['S782M_BAL']['boot_ci95_alpha'])}`, `p_flip = {fp(prim_frozen['S782M_BAL']['p_flip'])}`; `S782M_HEL` `{fmt_int(prim_frozen['S782M_HEL']['n_codas'])}` codas, `alpha = {fs4(prim_frozen['S782M_HEL']['alpha'])}`, 95% CI `{fci4(prim_frozen['S782M_HEL']['boot_ci95_alpha'])}`, `p_flip = {fp(prim_frozen['S782M_HEL']['p_flip'])}`; overall `{fmt_int(tot_codas_frozen)}` codas, `alpha_RE = {f4(m12_frozen['alpha_re'])}`.)*",
+        "",
         "## Strongest competing explanation & next step",
         "",
-        "Within-date duration-vs-click-count scaling mixes **within-coda-type elasticity** with **cross-type repertoire composition** (for example, Dominica's slow 5-click `1+1+3` codas vs. faster 6–10-click codas, or Hellenic Trench's fast 4-click codas vs. slower multi-click codas, which drives `I^2 = 98.1%`).",
+        f"Within-date duration-vs-click-count scaling mixes **within-coda-type elasticity** with **cross-type repertoire composition** (for example, Dominica's slow 5-click `1+1+3` codas vs. faster 6–10-click codas, or Hellenic Trench's fast 4-click codas vs. slower multi-click codas, which drives `I^2 = {m12['i2_pct']:.1f}%`).",
         "",
         "**Next:** Test whether sub-linear duration compression holds **within single identified callers** and **within-coda-type or within-rhythm-family subsets** on independent caller-attributed multi-ocean recordings.",
         "",

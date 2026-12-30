@@ -462,10 +462,14 @@ def main() -> int:
                 continue
             seen.add(key)
             hyg["S782M"]["kept"] += 1
+            is_t3340 = cnum in S782M_T3340
+            if is_t3340:
+                hyg["S782M"]["drop_t3340_second"] += 1
             data[f"S782M_{loc}"].append({
                 "date": d.isoformat(), "year": d.year, "n": n, "dur": dur,
-                "t3340_second": cnum in S782M_T3340,
+                "t3340_second": is_t3340,
             })
+    hyg["S782M"]["kept_t3340_dedup"] = hyg["S782M"]["kept"] - hyg["S782M"]["drop_t3340_second"]
 
     # S01
     seen = set()
@@ -668,7 +672,7 @@ def main() -> int:
     check_meta_dict(ncn, [f"S02_{c}" for c in S02_CLANS], res["sensitivities"]["S02_numeric_coda_number"]["meta_s02_7"], "sens.ncn.s02")
     check_meta_dict(ncn, PRIMARY_12, res["sensitivities"]["S02_numeric_coda_number"]["meta_12"], "sens.ncn.12")
 
-    # 6e. S782M_t3340_dedup
+    # 6e. S782M_t3340_dedup & T-3340-excluded paired sensitivities
     t33 = dict(prim_computed)
     for loc in ("BAL", "HEL"):
         cn = f"S782M_{loc}"
@@ -676,7 +680,20 @@ def main() -> int:
         check_cohort_dict(t33[cn], res["sensitivities"]["S782M_t3340_dedup"][cn], f"sens.t33.{cn}")
     check_meta_dict(t33, PRIMARY_12, res["sensitivities"]["S782M_t3340_dedup"]["meta_12"], "sens.t33.12")
 
-    # 7. Verify verdict
+    assert hyg["S782M"]["drop_t3340_second"] == res["hygiene"]["S782M"]["drop_t3340_second"]
+    assert hyg["S782M"]["kept_t3340_dedup"] == res["hygiene"]["S782M"]["kept_t3340_dedup"]
+
+    corr = res["corrected_t3340"]
+    for sname, smap in (
+        ("S02_fine_grid", fg),
+        ("S02_post1993", p93),
+        ("S02_REG_omit_2000_04_09", odom),
+        ("S02_numeric_coda_number", ncn),
+    ):
+        paired = {**smap, "S782M_BAL": t33["S782M_BAL"], "S782M_HEL": t33["S782M_HEL"]}
+        check_meta_dict(paired, PRIMARY_12, corr["sensitivities_meta_12"][sname], f"corrected_t3340.{sname}")
+
+    # 7. Verify verdicts (both T-3340-excluded and frozen exact-match)
     v = res["verdict"]
     m12 = res["meta_12"]
     n_neg = sum(1 for c in PRIMARY_12 if prim_computed[c]["delta"] < 0.0)
@@ -695,9 +712,30 @@ def main() -> int:
     assert sub_ok and v["verdict"] == "SUBLINEAR_COMPRESSION"
     assert v["destination"] == "theories/current/coda-duration-allometry.md"
 
+    vt = corr["verdict"]
+    mt = res["sensitivities"]["S782M_t3340_dedup"]["meta_12"]
+    n_neg_t = sum(1 for c in PRIMARY_12 if t33[c]["delta"] < 0.0)
+    n_pos_t = sum(1 for c in PRIMARY_12 if t33[c]["delta"] > 0.0)
+    assert vt["n_cohorts_negative"] == n_neg_t and vt["n_cohorts_positive"] == n_pos_t
+    sub_ok_t = (
+        mt["delta_re"] < 0.0
+        and mt["ci95_delta"][1] < 0.0
+        and mt["p_re"] < 0.01
+        and n_neg_t >= 8
+        and mt["loco_all_negative"]
+        and corr["sensitivities_meta_12"]["S02_fine_grid"]["delta_re"] < 0.0
+        and corr["sensitivities_meta_12"]["S02_post1993"]["delta_re"] < 0.0
+        and corr["sensitivities_meta_12"]["S02_REG_omit_2000_04_09"]["delta_re"] < 0.0
+    )
+    assert sub_ok_t and vt["verdict"] == "SUBLINEAR_COMPRESSION"
+    assert vt["destination"] == "theories/current/coda-duration-allometry.md"
+
     print(
-        f"CHECK PASS: 5 SHA-256 + coda-pairs.csv, 12 primary cohorts + S19A_FOCAL + 5 sensitivities "
-        f"verified to tol={TOL:.0e}; alpha_RE={m12['alpha_re']:.4f}, delta_RE={m12['delta_re']:+.4f}, verdict={v['verdict']}"
+        f"CHECK PASS: 5 SHA-256 + coda-pairs.csv, 12 primary cohorts (T-3340 excluded & frozen exact-match) + "
+        f"S19A_FOCAL + all sensitivities verified to tol={TOL:.0e}; "
+        f"T-3340-excluded alpha_RE={mt['alpha_re']:.4f}, delta_RE={mt['delta_re']:+.4f} "
+        f"(frozen exact-match: alpha_RE={m12['alpha_re']:.4f}, delta_RE={m12['delta_re']:+.4f}), "
+        f"verdict={vt['verdict']}"
     )
     return 0
 

@@ -339,13 +339,17 @@ def load_all_cohorts(
                 continue
             seen_s782m.add(dedup_key)
             s782m_counts["kept"] += 1
+            is_t3340_second = codanum in S782M_T3340_EXCLUDE
+            if is_t3340_second:
+                s782m_counts["drop_t3340_second"] += 1
             cohorts[f"S782M_{loc}"].append({
                 "date": d.isoformat(),
                 "year": d.year,
                 "n": n,
                 "dur": dur_sum,
-                "t3340_second": codanum in S782M_T3340_EXCLUDE,
+                "t3340_second": is_t3340_second,
             })
+    s782m_counts["kept_t3340_dedup"] = s782m_counts["kept"] - s782m_counts["drop_t3340_second"]
     hygiene["S782M"] = dict(s782m_counts)
 
     # 3. S01 DominicaCodas (EC1, EC2)
@@ -1013,7 +1017,7 @@ def main() -> int:
     sens_num_cn_s02 = meta_with_loco(s02_num_cn_res, [f"S02_{c}" for c in S02_CLANS])
     sens_num_cn_12 = meta_with_loco(s02_num_cn_res, PRIMARY_12_COHORTS)
 
-    # 5. S782M T-3340 33-row exclusion
+    # 5. S782M T-3340 second-marking exclusion & paired sensitivities
     s782m_t3340_res = dict(primary_12_res)
     for loc in S782M_LOCS:
         cname = f"S782M_{loc}"
@@ -1021,8 +1025,21 @@ def main() -> int:
         s782m_t3340_res[cname] = score_cohort(sub_rows, COHORT_INDEX[cname])
     sens_t3340_12 = meta_with_loco(s782m_t3340_res, PRIMARY_12_COHORTS)
 
+    t3340_fine_res = {**s02_fine_res, "S782M_BAL": s782m_t3340_res["S782M_BAL"], "S782M_HEL": s782m_t3340_res["S782M_HEL"]}
+    t3340_post93_res = {**s02_post93_res, "S782M_BAL": s782m_t3340_res["S782M_BAL"], "S782M_HEL": s782m_t3340_res["S782M_HEL"]}
+    t3340_omit_dom_res = {**s02_omit_dom_res, "S782M_BAL": s782m_t3340_res["S782M_BAL"], "S782M_HEL": s782m_t3340_res["S782M_HEL"]}
+    t3340_num_cn_res = {**s02_num_cn_res, "S782M_BAL": s782m_t3340_res["S782M_BAL"], "S782M_HEL": s782m_t3340_res["S782M_HEL"]}
+
+    sens_fine_12_t3340 = meta_with_loco(t3340_fine_res, PRIMARY_12_COHORTS)
+    sens_post93_12_t3340 = meta_with_loco(t3340_post93_res, PRIMARY_12_COHORTS)
+    sens_omit_dom_12_t3340 = meta_with_loco(t3340_omit_dom_res, PRIMARY_12_COHORTS)
+    sens_num_cn_12_t3340 = meta_with_loco(t3340_num_cn_res, PRIMARY_12_COHORTS)
+
     verdict = evaluate_verdict(
         primary_12_res, meta_12, sens_fine_12, sens_post93_12, sens_omit_dom_12
+    )
+    verdict_t3340 = evaluate_verdict(
+        s782m_t3340_res, sens_t3340_12, sens_fine_12_t3340, sens_post93_12_t3340, sens_omit_dom_12_t3340
     )
 
     output = {
@@ -1066,16 +1083,26 @@ def main() -> int:
                 "meta_12": sens_t3340_12,
             },
         },
+        "corrected_t3340": {
+            "sensitivities_meta_12": {
+                "S02_fine_grid": sens_fine_12_t3340,
+                "S02_post1993": sens_post93_12_t3340,
+                "S02_REG_omit_2000_04_09": sens_omit_dom_12_t3340,
+                "S02_numeric_coda_number": sens_num_cn_12_t3340,
+            },
+            "verdict": verdict_t3340,
+        },
         "verdict": verdict,
     }
 
     args.out.write_text(json.dumps(output, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(
-        f"SCORED {len(PRIMARY_12_COHORTS)} primary cohorts + S19A_FOCAL: "
-        f"alpha_RE={meta_12['alpha_re']:.4f}, delta_RE={meta_12['delta_re']:+.4f} "
-        f"95% CI [{meta_12['ci95_delta'][0]:+.4f}, {meta_12['ci95_delta'][1]:+.4f}], "
-        f"p_RE={meta_12['p_re']:.3e}, I2={meta_12['i2_pct']:.1f}%, "
-        f"verdict={verdict['verdict']} -> {verdict['destination']}"
+        f"SCORED {len(PRIMARY_12_COHORTS)} primary cohorts (T-3340 excluded) + S19A_FOCAL: "
+        f"alpha_RE={sens_t3340_12['alpha_re']:.4f}, delta_RE={sens_t3340_12['delta_re']:+.4f} "
+        f"95% CI [{sens_t3340_12['ci95_delta'][0]:+.4f}, {sens_t3340_12['ci95_delta'][1]:+.4f}], "
+        f"p_RE={sens_t3340_12['p_re']:.3e}, I2={sens_t3340_12['i2_pct']:.1f}%, "
+        f"verdict={verdict_t3340['verdict']} -> {verdict_t3340['destination']} "
+        f"(frozen exact-match: alpha_RE={meta_12['alpha_re']:.4f}, delta_RE={meta_12['delta_re']:+.4f})"
     )
     return 0
 
