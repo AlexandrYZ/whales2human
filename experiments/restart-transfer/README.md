@@ -129,3 +129,18 @@ September starts, producing a maximum of .069998. The September 29
 start is fixed. Using zero or one movable September 30 start reproduced
 every gain and multiplicity to six decimals, including all deletions.
 No scoring rule changed.
+
+## Sensitivity to smoothing
+
+30 December 2026 · Exploratory follow-up. [@cheack](https://github.com/DenisSergeevitch/whales2human/pull/5137#issuecomment-8220089605)
+independently reproduced the planned calculation from the #3914 aggregates
+and proposed this check after seeing the results. We have seen the six
+estimates and checked them separately using the grouped counts above.
+The original plan and its primary score stand.
+
+For each training cell with k starts in n bouts, predict (k + a)/(n + 2a).
+This adds a hypothetical starts and a nonstarts, pulling small cells
+toward one half. Use the same a for history and history with stimulus.
+Repeat the full enumeration at a = 0.1, 0.25, 0.5, 1 (planned), 2 and 4.
+Report observed gain, the number of nonpositive gains in 60 placements,
+and observed and best gain after dropping group 2 and refitting.
