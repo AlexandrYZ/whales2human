@@ -22,7 +22,7 @@
 
 ## What it is good for
 
-- **For those who listen with recorders that hear only low sound,** as those of [IMOS off Perth](https://github.com/DenisSergeevitch/whales2human/pull/5097), which end at 3,000 Hz. Once a track had gone 100 m deeper or more, its clicks reached the lander 4 dB weaker between 450 and 1,000 Hz (1 to 6 dB), and hardly weaker between 1,400 and 3,000 Hz (0.6 dB). By way of the surface it is 4 dB (3 to 6) and 1.4 dB. This can make deep whales harder to hear for a program that lives on this band. We did not test how many clicks such a program misses, nor whether it changes with the season
+- **For those who listen with recorders that hear only low sound,** as those of [IMOS off Perth](https://github.com/DenisSergeevitch/whales2human/pull/5097), which end at 3,000 Hz. Once a track had gone 100 m deeper or more, its clicks reached the lander 4 dB weaker between 450 and 1,000 Hz (1 to 6 dB), and hardly weaker between 1,400 and 3,000 Hz (0.6 dB). By way of the surface it is 4 dB (3 to 6) and 1.4 dB. What this costs a detector is another question, and it is not answered here. It hangs on the noise, on how loud a whale clicks at all, and on whether single clicks or whole rows are asked for
 - **For those who ask how a click is made.** The edge goes up by 0.32 octaves for each doubling of the pressure (0.22 to 0.39), and by 0.33 by way of the surface (0.20 to 0.48). Between 200 and 400 m the two curves of Zimmer and others go up by 0.43 and 0.48 for each doubling. But they are of the strongest tones, and not of an edge
 - **For others who count:** [tracks.csv](tracks.csv) has a row for each track and way, [half-minutes.csv.gz](half-minutes.csv.gz) each half minute with depth and distance, [spectra.csv.gz](spectra.csv.gz) its spectrum
 
