@@ -158,6 +158,8 @@ python3 -I experiments/savannah-beginnings/recount.py
 
 [T-4240 · Fixed copying weights](../theories/failed/copy-weight.md) · [Plan](count-at-entry/weight-plan.md) · [Context test](count-at-entry/context-plan.md)
 
+[T-4240 · Estimating the ending](../theories/failed/unfinished-count.md#replay) · [Plan and inputs](unfinished-count/plan.md). With Python 3.12 run `python3 -I experiments/unfinished-count/score.py DATA` and `python3 -I experiments/unfinished-count/check.py DATA`. Expect 991 returns and +.009409 bits against +.029299 from weighting five on cued returns.
+
 [T-4600 · Triple flags on clips marked empty](empty-clip-audit/README.md) · [Exploratory plan](empty-clip-audit/plan.md) · [Exact check](empty-clip-audit/check.py). In a synthetic example, a missed start and a shared false alarm give the same probabilities for all 512 three-clip outcomes.
 
 [T-4576 · Ordered intervals and count forecasts](../theories/failed/ordered-rhythm.md) · [Plan](ordered-rhythm/plan.md) · [Replay](ordered-rhythm/run.py)
@@ -837,6 +839,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 [T-4933 · After the last slow click](after-bout/README.md) · [Plan](after-bout/plan.md) · [Why the test missed planted pauses](after-bout/power.md) · [Independent count](after-bout/audit.py). Paired late windows on 130 dates and a separate 54-date diagnostic.
 
 [T-3946 · Choosing a baseline for hunting clicks](quiet-baseline/README.md) · [Plan](quiet-baseline/plan.md) · [Result](../theories/current/quiet-baseline.md). Run `python3 -I experiments/quiet-baseline/run.py` with NumPy. The test uses 906 cases across 53 weeks. Expect 5.78% less control error against no adjustment.
+
+[T-3946 · Earlier windows and slow clicks](slow-onset-support/README.md) · [#5067](https://github.com/DenisSergeevitch/whales2human/pull/5067) · [Plan](slow-onset-support/plan.md) · [Scores](slow-onset-support/result.txt). Run `python3 -I experiments/slow-onset-support/score.py` and `python3 -I experiments/slow-onset-support/check.py` with NumPy. Expect 451 of 753 histories supported and 217 paired forecasts with 0.43 squared clicks of extra saving at the real start.
 
 [T-4442 · Later sound can hide an earlier peak](slow-inserts/README.md) · [Plan](slow-inserts/plan.md) · [Result](../theories/current/slow-inserts.md). Run `python3 -I experiments/slow-inserts/score.py` with NumPy. Expect 223 versus 32 distant rescues in 14,244 opportunities. The [audio replay](slow-inserts/README.md#from-audio) needs ten NOAA ranges and SciPy.
 
@@ -17839,6 +17843,14 @@ The separate placement prediction fails (`False True False`).
 Each `row` gives pair, A tag and row, B tag and row, lag, repeat,
 target, later flag, B-only probability, context probability, q, updated
 probability and saving (negative for every worsened prediction).
+
+## T-368 · Repeat buzzes with the same eligible minutes
+
+[Result](../theories/current/repeat-eligibility.md) · [Plan](repeat-eligibility/plan.md)
+· [Commands and checks](repeat-eligibility/README.md). The pinned S160W file
+and existing T-3375 index give 392 scored targets and 60 returns. Expect
+46 rejected offsets, .005158 nats saved versus .001925 after moving
+marks and rebuilding history. Shifting 259b forward 6 s cost .001227.
 
 ## T02 · Turn and call
 

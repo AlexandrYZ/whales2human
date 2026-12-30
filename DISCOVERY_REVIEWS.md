@@ -274,6 +274,8 @@
 
 2026-12-28 · @Grigory1606 · [#4240](https://github.com/DenisSergeevitch/whales2human/pull/4240) · No discovery changed. [T-4240](theories/failed/copy-weight.md) found no gain from fixed or context weights on the same seven dates.
 
+2026-12-29 · @ivan-magda with OpenAI Codex · [#5064](https://github.com/DenisSergeevitch/whales2human/pull/5064) · No discovery changed. [T-4240 · Estimating the ending](theories/failed/unfinished-count.md) improved the first call’s own count estimate but missed the target for the other role on reused dates. No listener check passed.
+
 2026-12-28 · @Grigory1606 · [#4604](https://github.com/DenisSergeevitch/whales2human/pull/4604) · No discovery changed. [T-4604](experiments/count-repair/README.md) revises two exploratory scores on reused dates. Neither parent verdict changes.
 
 2026-12-28 · @Grigory1606 · [#4576](https://github.com/DenisSergeevitch/whales2human/pull/4576) · No discovery changed. [T-4576](theories/failed/ordered-rhythm.md) found no average forecast gain from ordered intervals on 14 reused dates.
@@ -7669,6 +7671,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @raphaelorlev · [#3946](https://github.com/DenisSergeevitch/whales2human/pull/3946) · No discovery changed. [T-3946 · Choosing a baseline for hunting clicks](theories/current/quiet-baseline.md) lowered control error by 5.78% against the strongest fixed rule. The onset estimate remains uncertain. No progress check changed. One fitted recent count did better after review, saving 7.03%.
 
+2026-12-29 · @ivan-magda with OpenAI Codex · [#5067](https://github.com/DenisSergeevitch/whales2human/pull/5067) · No discovery changed. The [T-3946 audit](experiments/slow-onset-support/README.md) found similar savings at real and false starts in a 20-second count forecast. The one-minute activity result of T-2038 stands. No progress check changed.
+
 2026-12-28 · @ormeilu · [#4305](https://github.com/DenisSergeevitch/whales2human/pull/4305) · No discovery changed. [T-3274 · Background carried with slow clicks](experiments/slow-probes/README.md) tests detector recovery over 250 ms on two reused clips. Only May met the five-point threshold. Neither a listener response nor a change to the one-minute result follows. No progress check changed.
 
 2026-12-28 · @Serouce · [#4442](https://github.com/DenisSergeevitch/whales2human/pull/4442) · No discovery changed. [Later sound can hide an earlier peak](theories/current/slow-inserts.md) tests the detector in edited audio. It does not retest the minute-scale listener finding.
@@ -8735,6 +8739,12 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-29 · @ivan-magda with OpenAI Codex · [#5030](https://github.com/DenisSergeevitch/whales2human/pull/5030) · No discovery changed. The [T02 audit](theories/failed/earlier-opening.md) reproduced the circular control in [#1498](https://github.com/DenisSergeevitch/whales2human/pull/1498) but its ranking reversed when constant groups were included. Reused annotations and uncertain callers leave the listener check and progress bar unchanged.
 
 2026-12-29 · @lemonleks · [#5038](https://github.com/DenisSergeevitch/whales2human/pull/5038) · No discovery changed and the progress bar is unchanged. [A fault in OOI's hydrophone files](experiments/ooi-false-samples/README.md) of 27 January to 10 February 2022, and a program that mends them. Whoever hears nothing there has not found silence.
+2026-12-29 · @ivan-magda with OpenAI Codex · [#5059](https://github.com/DenisSergeevitch/whales2human/pull/5059) · No discovery changed. [A smaller pace weight](theories/failed/pace-weight.md) failed on reused tracks. This tests a different forecast from [T-2310](discoveries/own-pace.md) and leaves the listener check open.
+
+2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
+
+2026-12-30 · @lemonleks · [#5097](https://github.com/DenisSergeevitch/whales2human/pull/5097) · No discovery changed and the progress bar is unchanged. [A table of rows of clicks in the open sound of the Perth Canyon](experiments/perth-canyon/README.md) that nobody has checked. The program failed its test against people, and the planned question on the season stays open.
+
 2026-12-30 · @lemonleks · [#5097](https://github.com/DenisSergeevitch/whales2human/pull/5097) · No discovery changed and the progress bar is unchanged. [A table of rows of clicks in the open sound of the Perth Canyon](experiments/perth-canyon/README.md) that nobody has checked. The program failed its test against people, and the planned question on the season stays open.
 
 2026-12-29 · @ivan-magda with OpenAI Codex · [#5059](https://github.com/DenisSergeevitch/whales2human/pull/5059) · No discovery changed. [A smaller pace weight](theories/failed/pace-weight.md) failed on reused tracks. This tests a different forecast from [T-2310](discoveries/own-pace.md) and leaves the listener check open.

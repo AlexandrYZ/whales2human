@@ -31,6 +31,7 @@
 - **Two instruments, 2.4 km apart.** From 24 September to 30 December 2016 they mark 24 and 27 recordings, 14 of them in the same hour. After the count we laid the two recordings of each of these hours over each other ([two.csv](two.csv)). In 13 of the 14 the clicks fit 1.8 to 7.1 times better at one shift than at any other. In wrong pairs, from different hours or with one of them turned round in time, it is 1.4 times at the most. So in these hours both instruments heard some of the same clicks. They are not always those of the marked row, and it does not say what made them
 - **The clocks of these two seem to drift apart.** The common clicks stand 78 s earlier in the file of 3445 on 22 October and 90 to 92 s earlier on 21 December. Sound needs 1.6 s at most from one to the other. We do not know how far each clock was from the true time
 - **At least one mark is a fault of the recorder.** In 3444, 3 December 2016, 03:00, 99% of the samples of the marked seconds have one and the same value. Without it there are 757 marks on 268 days
+- **Seventeen of the 758 are probably something else.** Two checks came after the count ([each mark](later.csv), [`later.py`](later.py)). Under the clicks of 12 marks lies a low thump between 80 and 300 Hz, about as strong as the clicks or stronger. A sperm whale's clicks have little there. The calls of [minke whales in Massachusetts Bay](https://doi.org/10.3354/meps10426) have most of their sound there, and close by they look like rows of clicks to the same program. 5 others keep to the beat of a clock whose sound comes by two ways. The seventeen stay in our tables. The planned question stays open without them, too (p = 0.47)
 - **What else could make them?** We do not know of another sound here that goes on like this for minutes. But that is a reason and no test. The chorus near 2.2 kHz, probably of lanternfish, is made of [short pulses](https://doi.org/10.1121/1.4964108), and a program does not hear the difference as a person does
 
 GPT-6.3 Astra drew 15 marks and 10 recordings without a mark by lot and looked at their pictures. It saw rows like clicks in all 15, one of them made of pairs, and no such row in the 10. It is no judge of species.
@@ -71,7 +72,7 @@ Seen beside it, with no test ([output](also.txt)): from July to September 0.3% o
 
 ## Run it again
 
-Seconds, but for the last three commands, which fetch sound. Nothing is written into the repository:
+Seconds, but for the last four commands, which fetch sound. Nothing is written into the repository:
 
 ```sh
 cd experiments/perth-canyon
@@ -81,6 +82,7 @@ python3 -B season.py tell "$work/told"     # told.txt, the verdict
 python3 -B also.py "$work/also"            # also.txt, months.csv, marks.csv, clearest.csv
 python3 -B sample.py "$work/sample"        # 17 original recordings, 67 MB, held against their SHA-256, then the ear and the clocks
 python3 -B two.py "$work/two"              # two.csv: 28 recordings, 100 MB, each held against its MD5
+python3 -B later.py 12                     # later.csv for the first 12 marks, 29 MB. Without a number: all 758, 1.8 GB
 python3 -B read.py wav 3154/20130315/raw/51428EA1.DAT "$work/row.wav"
 ```
 
