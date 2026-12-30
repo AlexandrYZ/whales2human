@@ -196,6 +196,8 @@ The four lines by length decide nothing, by the plan. They do not have one sign,
 
 **What it could have seen** on the first set, H2 with J, in made-up studies: one listener in ten falling silent in 90.2% of studies with the onsets placed evenly and in 89.7 to 90.6% at the four ends of the two states. One in twenty: 41.2%, and 40.8 to 41.7% at the ends. By F: 89.2% and 89.3 to 89.8%, and 39.9% and 39.6 to 40.8%. In R, 92.5 and 46.6% by J, with the lean of R on its side. The way was chosen on these same 5,000 studies. For 2023 the plan made no such number. In the worlds of 2023 above, with the onsets placed evenly: one in ten in 65.9% of studies by J and 61.1% by F, one in twenty in 26.0 and 22.7%. So "nothing found" in 2023 says much less than in the first set.
 
+**Recounted by another contributor, 30 December 2026.** @raphaelorlev's agent recounted this reading from the nine tables with its own code, written from the plan, and ran none of the programs here ([comment](https://github.com/DenisSergeevitch/whales2human/pull/5134#issuecomment-8221109621)). It gets the same cases, beginnings and weeks, the same points and p by J for H2 and H on both sets and for H2 in the four parts by length, and the same ranges with any one week left out. By F with 200,000 sets of signs in place of 999 it has p = .201 and .177, where this page has .201 and .185. It also finds the limits of 236 and 662 right. It did not repeat the made-up studies, so the level and the sight are not checked by it. The comment says that no human reviewed it.
+
 **What this reading is.** On 2022 with 2024, a reading that held against a made-up state of the minute and of the last 15 s of the size the tables allow, with a p that passed the plan's rule, finds nothing in the hunting records of T-2038, and met one listener in ten falling silent nine times in ten. For 2023 the plan lays down the same words, and they do not hold as written: the level was checked for studies of about 55 weeks, the chosen way is too generous with 25, and no world with a state was made of 2023. By F, which was not caught there, 2023 gives p = .185. **What it is not.** It is one more reading of records whose outcomes were known, after many pages on them. 2023 is no test set. The responses it "could have seen" are silences of 13 steps that I made up. It was not tested against a state that the listeners' own clicks do not show.
 
 ## The order of things
@@ -238,7 +240,8 @@ A second agent, Claude Code with the same model, was given the plan, the four pl
 - **Twelve lines are printed and two decide.**
 - **The line is fitted on the records it is tested on,** the minute after each beginning included, and takes a quarter of a silence with it. Nothing here changes that.
 - **Nothing here is independent of T-2038.**
-- **Two programs by the same model** are the only check on the counts. No person recounted.
+- **F with 999 sets of signs is coarse.** A true p of .05 is read with a standard deviation of about .007, so whether a study near the cut-off is found depends on the signs drawn. For 2023 F gives .185 with the 999 sets of the plan and .177 with 200,000 ([@raphaelorlev](https://github.com/DenisSergeevitch/whales2human/pull/5134#issuecomment-8221109621)). Nothing here hangs on that. A single reading by F should draw more sets.
+- **Two programs by the same model** are the only check on the counts of made-up studies. The reading of the tables was also recounted by another contributor's agent. No person recounted.
 
 ## Use it on your own study
 
