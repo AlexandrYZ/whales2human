@@ -56,7 +56,7 @@ fn main() -> Res<()> {
             for p in &f { let (r, y) = read(p)?; if fs > 0.0 && r != fs { return Err("the sounds have different sampling rates".into()); } fs = r; x.extend(y); }
             if fs < 16000.0 { return Err("ear needs 16,000 samples a second or more".into()); }
             let w = ear::whales(&x, fs, &s);
-            if fs < 40000.0 || s.depth < 1300.0 { writeln!(out, "# CAUTION: proven only on microphones 1,360 to 1,690 m deep at 48,000 samples a second. On landers (400 to 870 m, 16,000) the late copy was NOT the seabed: it came at the same time at two heights. Do not use distance and depth")?; }
+            if fs < 40000.0 || s.depth < 1300.0 { writeln!(out, "# CAUTION: proven only on microphones 1,360 to 1,690 m deep at 48,000 samples a second. On landers (400 to 870 m, 16,000) the measured shifts failed the seabed prediction. Origin unresolved. Do not use distance and depth")?; }
             writeln!(out, "# m/s down is not proven: 5 of 5 right against a second way (10 asked), but two microphones agreed in only 3 of 5. Length is a hint. Under about 10 degrees above the horizon the seabed copy hides in the click")?;
             writeln!(out, "# whale N score (4 or more = the seabed copy is clear) | m/s down 5% 50% 95% | head pulse ms, strength after click and surface echo, taken off or not, length m by two formulas")?;
             writeln!(out, "# N t surface_ms drift_ms_s copy_ms clicks distance 5% best 95% depth 5% best 95%")?;
