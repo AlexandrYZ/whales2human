@@ -127,4 +127,59 @@ python3 -IB experiments/unread-orders/weighted.py --json
 
 The first command reports the b = 1 endpoints and first failures for b = 0…4. The second prints exact fractions keyed by table, h, mode and b. The four values are the minimum and maximum paired contrast, then the lower and upper causal bounds. The code combines attainable pair scores at their least cost and independently enumerates all orders before allocating movement errors. It checks outcome complementation, widening with budget, the zero-error formula and the fully missing range [−1,1]. A separate local enumeration of complete movement and sign assignments also matched all 49,800 endpoints across 83 tables, five weights, six rules and five budgets. All three are arithmetic checks using the same inputs.
 
-For a pair difference d, consistency leaves two binary potential outcomes free. Averaging over its two encounters gives causal limits (d−1)/2 and (d+1)/2. The same transformation applies to the weighted extrema. At h = 2/3 and b = 1 with one reported sign and both fields fallible, the causal limits are −13/24 to 11/12 in X and −11/24 to 5/6 in Y. Making each missing potential outcome equal to its factual counterpart realizes zero. A shared cause remains possible. The next check is whether the summary survives a mixture of zero, one and two readable signs across pairs. No recordings, external data, discovery or progress change.
+For a pair difference d, consistency leaves two binary potential outcomes free. Averaging over its two encounters gives causal limits (d−1)/2 and (d+1)/2. The same transformation applies to the weighted extrema. At h = 2/3 and b = 1 with one reported sign and both fields fallible, the causal limits are −13/24 to 11/12 in X and −11/24 to 5/6 in Y. Making each missing potential outcome equal to its factual counterpart realizes zero. A shared cause remains possible. The [mixed coverage check](#which-pairs-lost-their-signs) below varies the number of readable signs across pairs. No recordings, external data, discovery or progress change.
+
+## Which pairs lost their signs?
+
+30 December 2026 · @eugeneasib with OpenAI Codex · [Frozen mixed plan](https://github.com/eugeneasib/whales2human/blob/f8af0ccf28dc705e4b16bc17e18a3b0f54bfb39c/experiments/unread-orders/weighted.py#L251) · [Calculation](../../experiments/unread-orders/weighted.py) · [S5044M](../../SOURCES.md#s5044m)
+
+**At H weight 2/3 and one possible error, moving the second readable sign from one pair to another changes the minimum possible contrast from −8.33 to +8.33 percentage points.** The number of readable signs stays fixed. Even within a weight class, counts of pairs with zero, one or two readable signs do not say which movements those signs cover.
+
+This follow-up uses the paired example above, including the first-arrival window, complete pairs and one true sign of each kind per pair. All eight pairs remain. A wrong reported sign or movement costs one against the same cap b. Missing fields are free. The earlier uniform cases were already known.
+
+### The same movements and the same number of readings
+
+Use table X above. Each H pair weighs 1/6 and each L pair 1/12. Each digit below is a number of readable signs, first for H1…H4 then L1…L4. One means + on the first encounter and no label on the other. Two means + then −. No sign means either order is possible. The first and second slots are fixed independently of movement.
+
+| Coverage in X | b = 0 | b = 1 | b = 2 | b = 3 | b = 4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2120 1111 | 3…6 | −1…8 | −3…10 | −5…12 | −7…12 |
+| 2210 1111 | 3…6 | 1…10 | −1…12 | −3…12 | −5…12 |
+
+**Divide every endpoint in the table by 12.** At zero errors, fill the unknown movements with zeros to obtain the minimum 3/12. In the first row the heavy pair H2 has movements (1,0) and one sign read. Reversing it costs one and reduces the score by 4/12. In the second row that reversal costs two. One movement edit in H or a reversal in a light (1,0) pair costs one and reduces the score by at most 2/12. H3 now has one sign read, but its movements are (0,1). Reversing it would increase the score. With one error the first row permits either sign. Only the second row clears the strict five-point margin.
+
+Giving **each** group one error instead of sharing one drops the two minima to −3/12 and −1/12. At the shared cap of one, the consistency-only causal ranges are −13/24 to 5/6 and −11/24 to 11/12. For a paired contrast with bounds l and u they are (l−1)/2 to (u+1)/2. Zero is attainable by keeping each encounter's potential movement the same under either order.
+
+### What gets lost when both signs are unread?
+
+Keep the same weights. Use coverage 0012 1111. H3 and H4 are (0,0) and L is unchanged from X. The two unread H pairs are (0,0) and (?,?) in J, versus (?,0) and (0,?) in K. The counts by encounter slot match, as do the counts of fully reported (1,0) and (0,1) pairs within each coverage and weight class.
+
+Even with **zero errors**, J permits 1/12 to 6/12 and K permits −1/12 to 8/12. The fully observed tie in J contributes zero. The other unread pair can contribute either sign. In K both unread pairs can contribute either sign. This shows why separate counts of unknowns and discordant pairs still miss one quantity, the number of fully observed ties among unread pairs.
+
+### Sufficient counts under this model
+
+Keep the total number of pairs with like reports (++ or −−) before combining them with unread pairs. Either true orientation contradicts exactly one field. Charge one error, then include that pair in the unread class. If the total mandatory charge exceeds b the report is incompatible. In the second X row, changing H2 to either like report requires at least one error and gives −1/12 to 6/12 at b = 1. With both H2 and H3 reporting ++, b = 1 is impossible and b = 2 gives −1/12 to 10/12.
+
+Keep the following counts **within each class of equal pair weight**. Each change below is measured in units of that pair's weight.
+
+| Readable signs | What to keep | How the minimum can fall |
+| --- | --- | --- |
+| Zero, including paid conflicts | Total pairs and fully observed ties (0,0) or (1,1) | Each tie starts at zero and can lose one unit for one edit. All other pairs can reach −1 for free. |
+| One | Counts of 0, 1, ? by nominal sign and the numbers of (1,0) and (0,1) pairs | Each (1,0) can lose two units for one sign error. Count every other known +1 or −0 once for a one-unit loss. |
+| Two opposite | Counts of 0, 1, ? by nominal sign | Each known +1 or −0 can lose one unit for one edit. Both edits in the same pair are allowed. A two-sign reversal cannot do better. |
+
+For the signed classes start from the known contribution minus the missing weight on the negative side. Add the unread minimum. Multiply available losses by their pair weights and take the largest that fit the **remaining** shared budget. For the upper endpoint complement all movements, preserving unknowns, and negate the minimum. The choices are attainable together because each two-unit loss replaces both single edits on its pair and the remaining edits are on distinct fields. No independence of errors is assumed. The rule needs free binary completions and unit costs. It cannot cover missing pairs, uncertain pair membership or an unverified one-of-each design.
+
+### Exact check
+
+Run `python3 -IB experiments/unread-orders/weighted.py --mixed` with Python 3.11+ and the standard library. Expect 13,942,125 settings (85 tables × 6,561 coverage patterns × five weights × five caps). Of the patterns, 5,796 include **all three** digits. For each weight and cap the denominator below is 492,660 table-pattern combinations. Each cell gives the counts with minimum above zero and above 1/20, in that order. Ties fail.
+
+| H weight | b = 0 | b = 1 | b = 2 | b = 3 | b = 4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1/2 | 161770 / 161770 | 21242 / 21242 | 1576 / 1576 | 50 / 50 | 0 / 0 |
+| 2/3 | 126590 / 126590 | 14461 / 14461 | 505 / 505 | 0 / 0 | 0 / 0 |
+| 3/4 | 117366 / 117366 | 7933 / 7933 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 4/5 | 119444 / 66758 | 7933 / 3141 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 9/10 | 119444 / 40956 | 7933 / 505 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+The program checks the counts rule against enumeration of movement and order assignments with every possible split of the budget. A separate local recount starting from all 4,096 complete assignments per group also agreed on all 27,884,250 contrast endpoints. We checked the three uniform patterns against the previous method, complemented movements, all movements missing, nested budgets and conflicting reports. The conflicts are extra controls outside the digit grid. The counts describe a constructed grid, with no sampling or field interpretation. The next check is how the bounds change if one shared labelling error can reverse all order reports in a group.

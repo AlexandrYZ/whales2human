@@ -307,7 +307,202 @@ python3 -IB experiments/unread-orders/weighted.py --mixed
 """
 
 
+# Mixed coverage. All scores are integers until the final division by 4*d.
+READS = {"0": "??", "1": "+?", "2": "+-", "p": "++", "m": "--"}
+
+
+def mixed_rows(key):
+    if key in ("J", "K"):
+        first = ("00", "??") if key == "J" else ("?0", "0?")
+        return (*first, "00", "00", "?0", "10", "10", "10")
+    return pairs(key)
+
+
+@lru_cache(None)
+def direct_group(rows, mask):
+    """Enumerate both orders and all completed movements. Index by cap."""
+    states = {0: 0}
+    for movement, code in zip(rows, mask, strict=True):
+        report = READS[code] + movement
+        new = {}
+        for signs, a, b in product(("+-", "-+"), "01", "01"):
+            cost = sum(x != "?" and x != y for x, y in zip(report, signs+a+b))
+            delta = (int(a)-int(b)) * (1 if signs == "+-" else -1)
+            for score, paid in states.items():
+                target = score + delta
+                new[target] = min(new.get(target, 99), cost+paid)
+        states = new
+    curve = []
+    for cap in BUDGETS:
+        feasible = [s for s, price in states.items() if price <= cap]
+        curve.append((min(feasible), max(feasible)) if feasible else None)
+    return tuple(curve)
+
+
+@lru_cache(None)
+def profile(rows, mask):
+    """One weight class. Like signs cost one and leave both orders possible."""
+    if len(rows) != 4 or len(mask) != 4 or set(mask) - READS.keys():
+        raise ValueError("Need four intact pairs and four read codes")
+    if any(len(r) != 2 or set(r) - set("01?") for r in rows):
+        raise ValueError("Invalid movement fields")
+    paid = mask.count("p") + mask.count("m")
+    unread = [r for r, q in zip(rows, mask) if q in "0pm"]
+    one = [r for r, q in zip(rows, mask) if q == "1"]
+    signed = [r for r, q in zip(rows, mask) if q in "12"]
+    ties = unread.count("00") + unread.count("11")
+    # Distance of the free minimum from -4 and of the free maximum from +4.
+    down = ties + sum((a == "1") + (b == "0") for a, b in signed)
+    up = ties + sum((a == "0") + (b == "1") for a, b in signed)
+    return paid, down, up, one.count("10"), one.count("01")
+
+
+def changes(total, doubles, weight):
+    return [2*weight]*doubles + [weight]*(total-2*doubles)
+
+
+@lru_cache(None)
+def ranked(H, L, h):
+    """Pool the available changes across classes before spending any budget."""
+    x, y = h.numerator, h.denominator-h.numerator
+    down, up = [], []
+    for (_, a, b, p, q), w in ((H, x), (L, y)):
+        down += changes(a, p, w)
+        up += changes(b, q, w)
+    down.sort(reverse=True)
+    up.sort(reverse=True)
+    full = 4*(x+y)
+    cost = H[0]+L[0]
+    return tuple(None if cap < cost else
+                 (sum(down[cap-cost:])-full, full-sum(up[cap-cost:]))
+                 for cap in BUDGETS)
+
+
+@lru_cache(None)
+def split_budget(high, low, h, loose=False):
+    """Alternative calculation from group score sets, trying all budget splits."""
+    x, y = h.numerator, h.denominator-h.numerator
+    result = []
+    for cap in BUDGETS:
+        splits = [(cap, cap)] if loose else [(i, cap-i) for i in range(cap+1)]
+        choices = [(high[i], low[j]) for i, j in splits if high[i] and low[j]]
+        result.append((min(x*a[0]+y*b[0] for a, b in choices),
+                       max(x*a[1]+y*b[1] for a, b in choices)) if choices else None)
+    return tuple(result)
+
+
+@lru_cache(None)
+def checked(H, L, h):
+    curve = ranked(H[0], L[0], h)
+    assert curve == split_budget(H[1], L[1], h)
+    full = 4*h.denominator
+    previous = None
+    for z in curve:
+        if z is None:
+            assert previous is None
+            continue
+        a, b = z
+        assert -full <= a <= b <= full and a-full <= 0 <= b+full
+        if previous:
+            assert a <= previous[0] and b >= previous[1]
+        previous = z
+    return curve
+
+
+def group_data(rows, mask):
+    p = profile(rows, mask)
+    direct = direct_group(rows, mask)
+    complement = tuple(r.translate(str.maketrans("01", "10")) for r in rows)
+    assert direct_group(complement, mask) == tuple(
+        (-z[1], -z[0]) if z else None for z in direct)
+    assert profile(complement, mask) == (p[0], p[2], p[1], p[4], p[3])
+    return p, direct
+
+
+def fractions(curve, h):
+    d = 4*h.denominator
+    return [None if z is None else (F(z[0], d), F(z[1], d),
+                                    F(z[0]-d, 2*d), F(z[1]+d, 2*d)) for z in curve]
+
+
+def examples():
+    h = F(2, 3)
+    cases = {}
+    for key, mask in (("X", "21201111"), ("X", "22101111"),
+                      ("J", "00121111"), ("K", "00121111"),
+                      ("X", "2p101111"), ("X", "2m101111"), ("X", "2pp01111")):
+        rows = mixed_rows(key)
+        H = group_data(rows[:4], mask[:4])
+        L = group_data(rows[4:], mask[4:])
+        name = key+" "+mask
+        cases[name] = fractions(checked(H, L, h), h)
+        if key == "X" and mask.isdigit():
+            cases[name+" per group"] = fractions(split_budget(H[1], L[1], h, True), h)
+    assert sorted("2120") == sorted("2210")
+    j, k = mixed_rows("J"), mixed_rows("K")
+    assert j[2:] == k[2:]
+    for side in (0, 1):
+        assert sorted(r[side] for r in j[:2]) == sorted(r[side] for r in k[:2])
+    for pattern in ("10", "01"):
+        assert j[:2].count(pattern) == k[:2].count(pattern)
+    return cases
+
+
+def mixed_run():
+    from collections import Counter
+    from hashlib import sha256
+
+    codes = ["".join(s) for s in product("012", repeat=4)]
+    genuinely_mixed = [len(set(i+j)) == 3 for i in codes for j in codes]
+    tables = ["".join(s) for s in product("01?", repeat=4)] + ["X", "Y", "J", "K"]
+    counts = {str(h): [[0, 0] for _ in BUDGETS] for h in WEIGHTS}
+    digests = {}
+    for mask in codes:
+        empty = group_data(("??",)*4, mask)
+        assert checked(empty, empty, F(1, 2)) == ((-8, 8),)*5
+    for key in tables:
+        rows = mixed_rows(key)
+        H = [group_data(rows[:4], m) for m in codes]
+        L = [group_data(rows[4:], m) for m in codes]
+        for h in WEIGHTS:
+            curves = [checked(a, b, h) for a in H for b in L]
+            for digit, mode in zip("012", ("blind", "one", "two")):
+                idx = codes.index(digit*4) * (len(codes)+1)
+                assert fractions(curves[idx], h) == bounds(rows, mode, h)
+            freq = Counter(c for c, keep in zip(curves, genuinely_mixed) if keep)
+            for curve, n in freq.items():
+                for cap, (a, _) in enumerate(curve):
+                    counts[str(h)][cap][0] += n*(a > 0)
+                    counts[str(h)][cap][1] += n*(20*a > 4*h.denominator)
+            # Lexical mask order, b=0..4, (min,max) in ticks offset by 40.
+            pack = {c: bytes(x+40 for z in c for x in z) for c in set(curves)}
+            digests[f"{key}|{h}"] = sha256(b"".join(map(pack.get, curves))).hexdigest()
+    return dict(cases=examples(), counts=counts, digests=digests,
+                total=len(tables)*len(codes)**2*len(WEIGHTS)*len(BUDGETS),
+                mixed_per_cell=len(tables)*sum(genuinely_mixed))
+
+
+def show_mixed():
+    data = mixed_run()
+    if sys.argv[2:] == ["--json"]:
+        print(json.dumps(data, default=str, sort_keys=True))
+        return
+    print("All settings", data["total"], "mixed denominator per h and b", data["mixed_per_cell"])
+    print("h b lower>0 lower>1/20")
+    for h, counts in data["counts"].items():
+        for b, (positive, above) in enumerate(counts):
+            print(h, b, positive, above)
+    print("h=2/3, pairs H1..H4 L1..L4. RD and causal bounds across b=0..4.")
+    for name, curve in data["cases"].items():
+        print(name)
+        for b, z in enumerate(curve):
+            print(b, *(z or ("incompatible",)))
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--mixed"]:
+        show_mixed()
+        sys.exit(0)
     result = run()
     if sys.argv[1:] == ["--json"]:
         print(json.dumps(result, default=str, sort_keys=True))
