@@ -114,6 +114,9 @@ def count(N, why, O):
     for k, v in sorted(why.items()):
         print(f"  {k}: {v}")
     F = plain(N)
+    if not F:
+        print("no file holds two of them, so there is no pair and nothing to score")
+        return
     print(f"{sum(len(f[1]) for f in F)} tracks in {len(F)} files with two or more, {len({f[0] for f in F})} days")
     _, _, D = js.tables(F, [f[2] for f in F], deals=500)
     d = D.mean(2)

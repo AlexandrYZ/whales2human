@@ -18,8 +18,9 @@ def main(clicks, folder):
     for i, p in enumerate(F):
         with np.load(p) as z:
             noise[p.stem[5:]] = z["noise"][:, 1]
-            end = a[i] + int(z["seconds"])
-        rows.append((p.stem[5:], int(min([end, *a[a > a[i] + 1][:1]])), int(z["seconds"])))
+            seconds = int(z["seconds"])
+        end = a[i] + seconds
+        rows.append((p.stem[5:], int(min([end, *a[a > a[i] + 1][:1]])), seconds))
     with open(f"{folder}/edges-slope2018.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["file", "end", "seconds"])

@@ -65,3 +65,13 @@ T-2782 could not confirm half of its ends. So, before the score, up to 60 kept t
 ## Known limits
 
 No whale is seen. The end of a track is the end of steady clicks from one angle: a dive to the surface, a turn away or a pause. Two whales at one angle are one track. Distance and direction are unknown. No result here shows that a whale listens.
+
+## Added 2026-12-30, after the tracks were made
+
+Nothing above was changed.
+
+- **Outcome.** 186 of 186 files read, MD5 right. 9 tracks, 7 of them uneven, 2 kept, no file with two. 0 pairs, so "undecided" by the rule for fewer than 100. The score was not run, and the power was not counted, as there is nothing to deal. The comparison with Canyon falls away too.
+- **The second program for the ends** (`ends.py`) was written before the tracks and tried on made-up whales only. No pair, no ends to read. Removed, and kept in commit 33323799bc.
+- **A mistake above.** The hydrophone at 250 m was judged from clicks that had already passed the threshold on all four. That favours a good answer. `weak.py` does it again with clicks chosen without it.
+- **Asked only after the count:** `weak.py`, `plant.py` and `nearby.py`, to tell an empty sea from a deaf array. Also the tracks without the rule against dolphins: 64, of which 4 are even.
+- **Changed after the count:** `tables.py` read a value from a file it had closed, and `score.py count` now stops with a message if there is no pair.

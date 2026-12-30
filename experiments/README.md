@@ -63506,6 +63506,26 @@ python3 $P/noise.py read "$D" new.csv $(echo $S)    # optional, fetches the piec
 
 Every program but the last takes a few seconds. No manual step.
 
+## T-5157 falling silent together, Slope 2018
+
+[T-5157](../theories/current/slope-silence.md) looks for the same on the array that T-2599 left out. [Plan](slope-silence/plan.md) · [output](slope-silence/told.txt). Python 3.11+, NumPy, SciPy, soundfile and numba. `$D` is a folder outside the checkout.
+
+```sh
+E=experiments/slope-silence; G=experiments/gulf-pace
+python3 $E/score.py count $E/tables $G      # seconds, from the tables here: 9 tracks, 2 kept, no pair
+python3 $E/nearby.py $E/tables              # seconds: trains at S7 in 3 of 607 hours, at S6 in 46 of 672
+mkdir -p $D/tmp $D/clicks $D/new
+python3 $E/weak.py $D/tmp                   # a minute, after 1 GB is fetched: clicks without the damaged hydrophone
+python3 $E/plant.py $D/tmp                  # Canyon whales added to Slope: 19 to 56% of their time found
+# optional, the tables again from 89.5 GB of sound. Each file is deleted once read
+python3 $E/fetch_scan.py $E/files.tsv $D/clicks $D/tmp
+python3 $G/tracks.py $D/clicks slope2018 $D/new
+python3 $G/dolphins.py steps $D/clicks slope2018 filter $D/new $D/new/steps-slope2018.csv
+python3 $E/tables.py $D/clicks $D/new
+```
+
+No manual step.
+
 ## T-2580 · Smoothed seafloor-distance trace, click pace, and exploratory pitch mediation (`S744A`)
 
 [Plan](echo-range-click-pace/plan.md) · [Result](../theories/failed/echo-range-click-pace.md) · [#2580](https://github.com/DenisSergeevitch/whales2human/pull/2580). Keep the pinned [S744A](../SOURCES.md#s744a-azores-click-trains) `sw17_196a_data.mat` (SHA-256 `8cd541c121e667bb77ff988c332929bd520c47cedf5d3e270acf3921d006e004`) in an external directory `$D`.
