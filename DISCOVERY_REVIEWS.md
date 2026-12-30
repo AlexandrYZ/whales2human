@@ -8880,3 +8880,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda with OpenAI Codex · [#5060](https://github.com/DenisSergeevitch/whales2human/pull/5060) · No discovery changed. [T-1444 P15](experiments/p15-influence/README.md) stays excluded. The estimated speed change reverses under another intercept rule on the same tracks. No progress check changes.
 
+2026-12-30 · @lemonleks · [#5198](https://github.com/DenisSergeevitch/whales2human/pull/5198) · No discovery changed and the progress bar is unchanged. [A program that reads the whale tables](tools/whale-minutes.md#use-it), and two faults of them mended: a recorder that was probably out of the water for five days, and ranges a fifth too short at `VAC2019-510`. No discovery uses a range of that recorder.
