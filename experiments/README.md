@@ -69705,6 +69705,32 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4797 · Second spectral peak (mean_pk2) vs. second interval (ICI2) in Galapagos codas (S03) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s03-pk2-vs-ici2.md) · [Frozen plan](s03-pk2-vs-ici2/plan.md) · [Score](s03-pk2-vs-ici2/score.py) · [Independent check](s03-pk2-vs-ici2/check.py) · [PR #4797](https://github.com/DenisSergeevitch/whales2human/pull/4797)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s03-pk2-vs-ici2/score.py --self-test
+python3 experiments/s03-pk2-vs-ici2/score.py --data-dir "$DATA_DIR" --json-out "$D/s03-pk2-vs-ici2.json"
+python3 experiments/s03-pk2-vs-ici2/check.py --data-dir "$DATA_DIR" --json-in "$D/s03-pk2-vs-ici2.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0344` (`p=0.4763`, `23` units, `550` items), `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4796 · Second spectral peak (mean_pk2) vs. opening interval (ICI1) in Galapagos codas (S03) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s03-pk2-vs-ici1.md) · [Frozen plan](s03-pk2-vs-ici1/plan.md) · [Score](s03-pk2-vs-ici1/score.py) · [Independent check](s03-pk2-vs-ici1/check.py) · [PR #4796](https://github.com/DenisSergeevitch/whales2human/pull/4796)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s03-pk2-vs-ici1/score.py --self-test
+python3 experiments/s03-pk2-vs-ici1/score.py --data-dir "$DATA_DIR" --json-out "$D/s03-pk2-vs-ici1.json"
+python3 experiments/s03-pk2-vs-ici1/check.py --data-dir "$DATA_DIR" --json-in "$D/s03-pk2-vs-ici1.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0759` (`p=0.0754`, `23` units, `550` items), `CHECK_PASS max_diff=2.776e-17`.
+
 ### T-4795 · Within-coda IPI range vs. coda duration in single-view S19A codas (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s19a-ipi-range-vs-duration.md) · [Frozen plan](s19a-ipi-range-vs-duration/plan.md) · [Score](s19a-ipi-range-vs-duration/score.py) · [Independent check](s19a-ipi-range-vs-duration/check.py) · [PR #4795](https://github.com/DenisSergeevitch/whales2human/pull/4795)
