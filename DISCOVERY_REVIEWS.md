@@ -8712,3 +8712,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda with OpenAI Codex · [#5030](https://github.com/DenisSergeevitch/whales2human/pull/5030) · No discovery changed. The [T02 audit](theories/failed/earlier-opening.md) reproduced the circular control in [#1498](https://github.com/DenisSergeevitch/whales2human/pull/1498) but its ranking reversed when constant groups were included. Reused annotations and uncertain callers leave the listener check and progress bar unchanged.
 
+2026-12-29 · @lemonleks · [#5038](https://github.com/DenisSergeevitch/whales2human/pull/5038) · No discovery changed and the progress bar is unchanged. [A fault in OOI's hydrophone files](experiments/ooi-false-samples/README.md) of 27 January to 10 February 2022, and a program that mends them. Whoever hears nothing there has not found silence.
