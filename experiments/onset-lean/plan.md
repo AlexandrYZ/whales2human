@@ -176,3 +176,18 @@ Standard library only. The output goes to `experiments/onset-lean/output.txt`, t
 ## Notes after this plan
 
 Rules settled while coding are added here with a date, before the first run.
+
+**30 December 2026, with the program and its tests written and before the first run.**
+
+1. **Nothing was scored yet.** The thirteen tests use made-up records and no table of the repository. To see that the program ends it was run once with 40 studies without a response a cell and 10 with one (`--studies 40`). The output went to a file that I did not open: I read the exit code, the number of lines, the number of verdict lines (6) and the line of check 3.
+2. **Check 3 comes out:** in the 794 recordings with a listener of the three years the largest sum off zero is 9.7 × 10⁻¹¹. It reads every second of every recording and no beginning.
+3. **Units.** B, Q and C are sums over the listeners of a recording, and a residual is one number for a beginning. The cases enter only in the divisor of the score, 12 × the cases, as for A.
+4. **The score of H and H2 is printed in points** of active steps: 100 × the score.
+5. **"Differs" between two comparisons** in expectation 4 is the count study by study with the two comparisons in the place of the two worlds: found by H and not by G, the reverse, and the same rule of three.
+6. **Expectation 3 in whole numbers:** fewer than 250 of 5,000 studies apart.
+7. **Expectation 6 and the no-expectation lines** are printed with the same count as expectation 2.
+8. **By side** is printed for A, H and H2: of the studies found, those with the score below 0.
+9. **G2 in a set:** the beginnings that are left are the same in the score and in all 200 sets, since which seconds may be drawn does not depend on the set. The share of cases left is the cases of those beginnings over all cases of the study.
+10. **The reading at the end** is made by the full run only. It prints the score in points with the 26th and the 975th of the 1,000 draws, each draw being its sum of residuals over 12 × its own cases, and the score and p of A beside it. Beside it the program prints what the comparison found of the two silences in U and at the four ends.
+11. **`--quick` and `--studies`** leave out check 2 and the reading, and do not hold the level of expectation 1 against a count of fewer studies.
+
