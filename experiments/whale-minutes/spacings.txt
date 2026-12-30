@@ -9,9 +9,11 @@ Does a spacing come back? Of the tracks in other recordings of the same recorder
   Entrance of the Gulf of Maine, 1.9 to 3.3 ms: 571 tracks, 443 count | 2.2% (0.8 to 3.4), 5 and 7 days away 2.1% (1.4 to 3.3)
   Entrance of the Gulf of Maine, 3.3 to 4.3 ms: 248 tracks, 202 count | 12.4% (4.3 to 16.7), 5 and 7 days away 1.5% (0.6 to 2.1)
   Entrance of the Gulf of Maine, 4.3 to 9.0 ms: 2,828 tracks, 2,273 count | 19.9% (17.2 to 24.5), 5 and 7 days away 7.8% (6.8 to 9.1)
-  The seven other places, 1.9 to 3.3 ms: 216 tracks, 50 count | 12.5% (0.8 to 22.7), 5 and 7 days away 4.2% (0.1 to 11.8)
-  The seven other places, 3.3 to 4.3 ms: 635 tracks, 229 count | 34.9% (27.0 to 44.8), 5 and 7 days away 10.4% (6.8 to 14.2)
-  The seven other places, 4.3 to 9.0 ms: 940 tracks, 455 count | 41.9% (35.3 to 52.8), 5 and 7 days away 9.6% (5.2 to 16.8)
+  Entrance of the Gulf of Maine, 3.3 to 3.8 ms: 123 tracks, 94 count | 6.1% (0.0 to 17.1), 5 and 7 days away 1.5% (0.4 to 3.5)
+  Entrance of the Gulf of Maine, 3.8 to 4.3 ms: 125 tracks, 108 count | 17.9% (5.6 to 24.2), 5 and 7 days away 1.4% (0.4 to 1.9)
+  The seven other places, 1.9 to 3.3 ms: 216 tracks, 50 count | 12.5% (0.9 to 23.3), 5 and 7 days away 4.2% (0.1 to 12.0)
+  The seven other places, 3.3 to 4.3 ms: 635 tracks, 229 count | 34.9% (26.7 to 44.5), 5 and 7 days away 10.4% (6.4 to 14.2)
+  The seven other places, 4.3 to 9.0 ms: 940 tracks, 455 count | 41.9% (35.6 to 54.1), 5 and 7 days away 9.6% (5.2 to 16.7)
 
 Two tracks in recordings that follow each other within half an hour, each alone within 25 degrees in both, by all tracks of the table, with bearings less than 10 degrees apart
   Entrance of the Gulf of Maine, 742 pairs. If both have a spacing, each of the two is asked in turn. By chance: spacings of the same recorder a day or more away

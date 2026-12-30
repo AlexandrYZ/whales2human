@@ -181,7 +181,7 @@ def tell():
     near, far = back(v.reset_index(drop=True), "pulses")
     v = v.reset_index(drop=True).assign(near=near, far=far)
     for place, g in v.groupby("place"):
-        for low, high in ((1.9, SHORT), (SHORT, LONG), (LONG, 9.1)):
+        for low, high in ((1.9, SHORT), (SHORT, LONG), (LONG, 9.1), *(((SHORT, 3.8), (3.8, LONG)) if place.startswith("Entrance") else ())):  # the last two were asked by @cheack in #5144
             k = g[(g.pulses >= low) & (g.pulses < high)]
             b = k.dropna(subset=["near", "far"])
             a, c = (100 * drawn(b[x].to_numpy(), b.visit.to_numpy(), rng) for x in ("near", "far"))
