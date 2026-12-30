@@ -1162,6 +1162,8 @@ Reviewed 2026-12-26 in [#3299](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-26 · @weals-theater · [#3493](https://github.com/DenisSergeevitch/whales2human/pull/3493) · No discovery changed. [Can shared activity fit both roles given the next occupied interval?](theories/current/occupied-roles.md). Conditional model discrepancy on reused marks. Time scale and rate support matter. No new listener or translation evidence or progress change.
 
+2026-12-29 · @weals-theater · [#5041](https://github.com/DenisSergeevitch/whales2human/pull/5041) · [T-5041 · Forecasting again after a new wearer start](experiments/race-update/README.md) · No README or progress change. A stronger use of a fitted pairing fails on the same 13 dates. Two aggregate counts still fit. No listener, response or evidence of independent encounters.
+
 2026-12-25 · @SeiOkami · [#3026](https://github.com/DenisSergeevitch/whales2human/pull/3026) · No discovery changed. The [T-2728 reply-window audit](experiments/recheck-cue-tempo-window/README.md) found that some caller-tempo assignments are incompatible with fixed starts on both spent T-269 panels. This changes neither the original forecast verdict nor a translation check.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3451](https://github.com/DenisSergeevitch/whales2human/pull/3451) · No discovery changed. [T-3451](experiments/slow-units/README.md) This public test covers the mathematical step of the plan only. Artificial cases say nothing about the rates in Kaikōura or Maine.
