@@ -625,14 +625,6 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [Page](oregon-days/README.md), [controls](oregon-days/controls.md), [plan](oregon-days/plan.md), [days.csv](oregon-days/days.csv), [recordings.csv](oregon-days/recordings.csv), [trains.csv](oregon-days/trains.csv), [months.csv](oregon-days/months.csv), its numbers [facts.txt](oregon-days/facts.txt). A planned count of three years: [page](oregon-days/season.md), [plan](oregon-days/plan-season.md), output [season-told.txt](oregon-days/season-told.txt). In `experiments/oregon-days`: `python3 read.py again` holds the tables against each other and `python3 facts.py` works out the numbers of the page, `python3 season.py count` gives the verdict of the season, expect `open`. numpy, scipy, pandas, numba, matplotlib. With the sound, 153 GB: `read.py run` and `table`, with obspy. Nothing is written into the repository.
 
-## T-5040 Clicks that fit large male sperm whales off Oregon, in three of five more summers, four were asked
-
-[Page](oregon-summers/README.md), [plan](oregon-summers/plan.md), [files.csv](oregon-summers/files.csv), [trains.csv](oregon-summers/trains.csv), output [told.txt](oregon-summers/told.txt). In `experiments/oregon-summers`: `python3 summers.py again` gives the verdict from the two tables in seconds, expect 3 of 5 summers. numpy, scipy, pandas, numba. With the sound: `summers.py measure` and `tell`, 18 GB, with obspy. Nothing is written into the repository.
-
-## T-5038 Packet headers in OOI's hydrophone files, and how to take them out
-
-[Page](ooi-false-samples/README.md), [days.csv](ooi-false-samples/days.csv), [weeks.csv](ooi-false-samples/weeks.csv). In `experiments/ooi-false-samples`: `python3 mend.py FILE.mseed OUT` writes a mended copy (numpy, obspy, a few seconds and 0.7 GB of memory for a file). `python3 mend.py try GOOD.mseed` says how well it does. `python3 survey.py days OUT.csv` asks OOI's server again, 1 GB. Expect 158 of 195 files with headers at each of five hydrophones. Nothing is written into the repository.
-
 ## T-5038 Packet headers in OOI's hydrophone files, and how to take them out
 
 [Page](ooi-false-samples/README.md), [days.csv](ooi-false-samples/days.csv), [weeks.csv](ooi-false-samples/weeks.csv). In `experiments/ooi-false-samples`: `python3 mend.py FILE.mseed OUT` writes a mended copy (numpy, obspy, a few seconds and 0.7 GB of memory for a file). `python3 mend.py try GOOD.mseed` says how well it does. `python3 survey.py days OUT.csv` asks OOI's server again, 1 GB. Expect 158 of 195 files with headers at each of five hydrophones. Nothing is written into the repository.
