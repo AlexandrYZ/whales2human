@@ -70642,3 +70642,13 @@ python3 -I experiments/coda-type-novelty-timing/check.py --data-dir "$WHALES2HUM
 
 Expect `SELF_TEST_PASS`, `verdict: HETEROGENEOUS_OR_NULL`, and `CHECK_PASS max_diff=1.388e-17 verdict=HETEROGENEOUS_OR_NULL`.
 
+### T-4569 · Minimum ICI refractory floor vs. click-count compression across five catalogues (Exploratory)
+[Result](../theories/current/min-ici-refractory-floor.md) · [plan](min-ici-refractory-floor/plan.md) · [report](min-ici-refractory-floor/report.md) · [scorer](min-ici-refractory-floor/score.py) · [stdlib verifier](min-ici-refractory-floor/check.py) · [doc generator](min-ici-refractory-floor/render_docs.py). Reuses pinned `S02`, `S782M`, `S01` (`DominicaCodas.csv`), `S03`, and `S19A` outside the repository (`$D`), with `tools/coda-pairs.csv` deduplication for `S01`/`S19A` and T-3340/clean filtering for `S782M`.
+```bash
+python3 -I experiments/min-ici-refractory-floor/score.py --self-test
+python3 -I experiments/min-ici-refractory-floor/score.py --data-dir "$D" --json-out experiments/min-ici-refractory-floor/results.json
+python3 -I experiments/min-ici-refractory-floor/check.py --data-dir "$D" --score-json experiments/min-ici-refractory-floor/results.json
+python3 -I experiments/min-ici-refractory-floor/render_docs.py --check
+```
+Expect `SELF_TEST_PASS`, `VERDICT=COMPRESSES_BEYOND_IID` (`meta_delta=-0.3387`, `CI95=[-0.5699, -0.1076]`, `p=4.072e-03`, `9/12` negative, `I2=96.1%`), `CHECK_PASS`, and `RENDER_CHECK_PASS`.
+
