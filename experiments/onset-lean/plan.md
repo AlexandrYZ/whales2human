@@ -191,3 +191,11 @@ Rules settled while coding are added here with a date, before the first run.
 10. **The reading at the end** is made by the full run only. It prints the score in points with the 26th and the 975th of the 1,000 draws, each draw being its sum of residuals over 12 × its own cases, and the score and p of A beside it. Beside it the program prints what the comparison found of the two silences in U and at the four ends.
 11. **`--quick` and `--studies`** leave out check 2 and the reading, and do not hold the level of expectation 1 against a count of fewer studies.
 
+**Found after the run, 30 December 2026.** No count and no verdict changed. The [page](../../tools/onset-lean.md) has each of these.
+
+- **"Every beginning of that recording in the study" in G2.** A recording in a week that is drawn twice stands in the study twice, each copy with its own bouts. Both programs read the rule for each copy apart. Read over all copies of a recording, G2 keeps 43.4% of the cases in U in place of 58.5%, and is found with nothing there in 1,231 studies of 2,000 in place of 1,197 (the second program, `--g2-by-name`).
+- **H2 where the minute before never changes.** If S<sub>BB</sub> = 0 then D = 0, and the plan sends H2 to the forecast of H, which is then no line at all, though a line on *Q* may exist. Two of the 794 recordings have S<sub>BB</sub> = 0 on the tables as they are, and in neither does *Q* change. Records with a response in them were not counted for this.
+- **"Usable" turned on the seeds.** With the seeds of the plan H passes the level of expectation 1 with 137 and 134 against a limit of 140. With the seeds of the second program it has 146 in R and fails. The plan lets its own seeds decide, and the reading was made. The limit is not moved.
+- **The word "forecast".** The line is fitted on the whole recording, the minute after each onset included. It forecasts nothing in the sense of a number fixed before the outcome.
+- **Units of a sum within 10⁻⁹ of 0:** the sum of the residuals of a draw, before it is divided.
+

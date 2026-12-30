@@ -59278,6 +59278,29 @@ python3 -I experiments/onset-planted-state/recount.py --jobs 8                  
 python3 -I experiments/onset-planted-state/recount.py --probe 200               # under a minute
 ~~~
 
+## Onset bench, a score against the forecast from the level before
+
+[T-5080](../tools/onset-lean.md) reads the difference of after and before against what the listeners' own level before the onset predicts, in the worlds of the section above, and tries two more bands of equally busy moments. [Plan](onset-lean/plan.md), written before any of the four comparisons was run. Inputs: the nine tables of T-2038 in `slow-listeners/`, checked by SHA-256, and the kept output of T-5027, which the program must give again before it prints a verdict. Standard library only. Expect [the output](onset-lean/output.txt).
+
+~~~sh
+python3 -I experiments/onset-lean/test_lean.py                                                   # 13 tests on made-up records
+python3 -I experiments/onset-lean/lean.py --jobs 10 | diff experiments/onset-lean/output.txt -    # 32 cells, 48 minutes on ten cores
+python3 -I experiments/onset-lean/lean.py --quick                                                 # a tenth of the studies, no check on the kept output, nothing read at the end
+~~~
+
+Four counts were made after the first run. Two show why the band of moments away from every beginning fails: how far the score lies from the middle of each band and how wide the band is, and the change at the onsets beside the change at the moments drawn for them. The third gives how much of a silence the fitted line takes with it. The fourth sets the two programs side by side from their kept outputs. Expect [their output](onset-lean/extra.txt).
+
+~~~sh
+python3 -I experiments/onset-lean/extra.py | diff experiments/onset-lean/extra.txt -     # 3 minutes on ten cores
+~~~
+
+The second program was written from the four plans, the tables and the earlier second programs by a second agent of the same model (Claude Code, Fable 5.2). No person recounted. [Its report](onset-lean/second-count.md) lists eighteen places where the plan was unclear and ten weaknesses of the design. [Its output](onset-lean/recount.txt) holds three runs, each under its command: the seeds of the plan, seeds of its own, and the worlds with nothing there under another reading of one rule of G2. With the seeds of the plan it gives the counts of the first program in all 128 places.
+
+~~~sh
+python3 -I experiments/onset-lean/recount.py --jobs 8                 # the seeds of the plan, 30 minutes on eight cores
+python3 -I experiments/onset-lean/recount.py --own-seeds --jobs 8     # its own seeds, 25 minutes
+~~~
+
 ## Which clicks could have arrived?
 
 [T02 · Timing at a potential listener](../theories/failed/arrival-time.md) · [Plan](arrival-time-plan.md) · [Fixed geometry](arrival-time-fixed.md) · [Sharp boundary](arrival-time-boundary.md)
