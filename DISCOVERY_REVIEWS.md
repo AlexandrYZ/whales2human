@@ -8861,3 +8861,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @lemonleks · [#5050](https://github.com/DenisSergeevitch/whales2human/pull/5050) · No discovery changed and the progress bar is unchanged. [How often two drifting recorders have detections of sperm whales in the same hour](experiments/recorder-spacing/README.md), by the distance between them, from the open notes of ADRIFT. Exploratory.
 
+2026-12-29 · @ivan-magda with OpenAI Codex · [#5060](https://github.com/DenisSergeevitch/whales2human/pull/5060) · No discovery changed. [T-1444 P15](experiments/p15-influence/README.md) stays excluded. The estimated speed change reverses under another intercept rule on the same tracks. No progress check changes.
+
