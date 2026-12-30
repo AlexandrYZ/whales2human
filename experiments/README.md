@@ -7334,6 +7334,8 @@ See the [T-1869 matched-dive buzz follow-up](../theories/current/orca-buzz-catch
 
 [One mark for two whales: which results depend on it?](shared-click/README.md) · [Plan](shared-click/plan.md) · [Every program](shared-click/results.csv)
 
+[T-5019 · Shared coda boundary marks on paired tags](recheck-cross-tag-endpoint-overlap/README.md) · [#5169](https://github.com/DenisSergeevitch/whales2human/pull/5169) · Of 94 shared-mark pairs on five paired dates, zero were within 25 ms of the overlap boundary.
+
 [T-1894 · An even step from click to click](scan-step/README.md)
 
 [T-1773 · Programs of the figures](sleeping-heart/paper/README.md)

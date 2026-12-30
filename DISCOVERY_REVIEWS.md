@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+
+2026-12-30 · @SeiOkami with Codex · [#5169](https://github.com/DenisSergeevitch/whales2human/pull/5169) · No discovery changed. A [T-5019 follow-up](experiments/recheck-cross-tag-endpoint-overlap/README.md) found 0/94 shared-mark pairs on five reused paired-tag dates within 25 ms of the overlap boundary. The nearest margin was 59.203 ms. No cases reached the cross-tag timing comparison.
