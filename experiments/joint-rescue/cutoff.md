@@ -178,3 +178,34 @@ Replace the indicated arrays in the receiving runtime and count feature differen
 | D receives both | 1,757 | 0 | 583 | 1,527 | 3,867 |
 
 A separate scalar recount confirmed the block totals. Joint replacement eliminated the echo differences, yet all 160 windows retained at least one difference elsewhere in both directions. Downstream arithmetic also matters. These are exact comparisons on eight reused training blocks. No new fits, exclusions or old test scores. No sampling interval across machines is justified. The change in the full model cutoff cannot be attributed to either product alone. A build reproducing 0.71574856522715535 is still needed.
+
+## Which rounding order reproduces the products?
+
+30 December 2026 · [Plan saved before this check](https://github.com/eugeneasib/whales2human/blob/5fe0587e0691a98f3a2d54517e35b1fd8cbc4027/experiments/joint-rescue/cutoff-rounding.md) · [Code](cutoff_rounding.py)
+
+**The same rounding order reproduced both Linux paths.** For the spectrum a + ib and phase c + id, let R mean nearest binary32 with ties to even. On the [previously traced synthetic operands](#equal-spectra-different-products), default dispatch L gave exactly
+
+- real part `R(ac − R(bd))`
+- imaginary part `R(ad + R(bc))`
+
+Restricted dispatch D agreed throughout with `R(R(ac) − R(bd))` and `R(R(ad) + R(bc))`. Moving the inner rounding to the opposite term failed in both paths. This identifies a numerical distinction without identifying any particular machine instruction.
+
+Each row below gives **different complex results** against the stored outputs. The two letters specify the real and imaginary component separately. For signed terms x and y, S rounds both products before the final addition, X rounds only y first, Y rounds only x first. All three round the final sum.
+
+| Order | Steering L /1,352,320 | Steering D /1,352,320 | Echo L /860,800 | Echo D /860,800 |
+|---|---:|---:|---:|---:|
+| SS | 583,546 | 0 | 377,457 | 0 |
+| SX | 338,813 | 317,090 | 211,387 | 214,203 |
+| SY | 681,215 | 338,782 | 433,816 | 211,642 |
+| XS | 317,090 | 338,813 | 214,203 | 211,387 |
+| XX | 0 | 583,546 | 0 | 377,457 |
+| XY | 442,010 | 599,183 | 284,978 | 375,620 |
+| YS | 666,618 | 318,695 | 435,664 | 214,904 |
+| YX | 442,959 | 566,688 | 284,690 | 380,623 |
+| YY | 756,422 | 584,884 | 486,544 | 378,303 |
+
+Only XX reproduced all L products and only SS reproduced all D products. Their differences reproduced both component masks, with 338,813 real, 317,090 imaginary and 72,357 overlapping changes for steering and 211,387, 214,203 and 48,133 for echo. There were no extra discrepancies due only to the sign of zero.
+
+Run `python -IB cutoff_rounding.py DIR` after the [product commands](cutoff-products.md#fixed-diagnostic). The check forms binary32 products exactly in binary64, then uses the residual of each sum to resolve potential double rounding on a midpoint. A separate local recount decoded binary32 values as signed integers in units of 2⁻¹⁴⁹, computed products in units of 2⁻²⁹⁸ and rounded with integer quotients and remainders. It agreed on all 36 counts, both component totals per comparison and the two sets of changed complex entries. No private arrays are required from another participant.
+
+These are exact comparisons on eight reused training blocks. They locate one difference between two dispatch settings on the same Linux guest. They do not explain the separate filter discrepancy or the residuals after intermediate substitution. The historical Linux threshold remains unreproduced. No model was refitted and no test set was opened.
