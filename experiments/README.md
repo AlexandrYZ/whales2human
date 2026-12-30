@@ -4,6 +4,8 @@
 
 [T-5035 · Pace or loudness across two minutes](../theories/failed/track-ranks.md#replay) · [Plan](track-ranks/plan.md) · Run `python3 -I experiments/track-ranks/score.py` for [150 and 12 matches attempted](track-ranks/score.txt). Add `--cases` for the decisions.
 
+[T-5072 · Still listener after another whale's coda](still-listener-coda/README.md) · [#5072](https://github.com/DenisSergeevitch/whales2human/pull/5072) · [Plan](still-listener-coda/plan.md). Run `python3 experiments/still-listener-coda/score.py "$D"` with the pinned S19A and S06 files. Expect `scored_cues 0` and `VERDICT inconclusive`.
+
 [T-4617 · One review error across redraws](listener-audit-error-budget/README.md) · [Plan](listener-audit-error-budget/plan.md). Run `python3 -I experiments/listener-audit-error-budget/audit.py`. Expect 9.937% adaptive, 2.733% preassigned, and 2.514% clean.
 
 [T-5033 · One persistent review error across redraws](listener-persistent-review-label/README.md) · [Plan](listener-persistent-review-label/plan.md). Run `python3 -I experiments/listener-persistent-review-label/audit.py`. Expect 3.365% persistent, 2.514% clean and 9.937% adaptive.
@@ -25,6 +27,8 @@
 [T-5031 · Check the Pacific subset and Q3 seed](ipi-seed-replay.md) · [#5031](https://github.com/DenisSergeevitch/whales2human/pull/5031). Apply three scorer edits and one summary label correction to [#5029](https://github.com/DenisSergeevitch/whales2human/pull/5029) at ef2af08e71 and verify both files without importing the scorer.
 
 [W01 Reader 2 follow-up coverage](w01-r2-coverage/README.md) ([#4635](https://github.com/DenisSergeevitch/whales2human/pull/4635)). Identical late planted arrivals give 3/0 with Reader 2 and 3/3 with equal one-second windows. Published S08 summaries supply no matched peers. Run `python -I experiments/w01-r2-coverage/check.py` offline.
+
+[T-5078 · Check eligibility at the second click](gap-score-audit.md) · [#5078](https://github.com/DenisSergeevitch/whales2human/pull/5078). Recount the exclusions in [#5076](https://github.com/DenisSergeevitch/whales2human/pull/5076) and check both rendered pages.
 
 [T-4596 · Repeated checks in a listener-sign audit](listener-audit-checkpoints/README.md). Exact synthetic replay and independent recount. Expect 2.211% repeated versus 2.168% terminal.
 
@@ -626,6 +630,18 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 ## T-5097 Rows of clicks in the open sound of the Perth Canyon, 2008 to 2017: 758 recordings that nobody has checked
 
 [Page](perth-canyon/README.md), [plan](perth-canyon/plan.md), [every hour](perth-canyon/hours), [the marked ones](perth-canyon/marks.csv), outputs [told.txt](perth-canyon/told.txt), [also.txt](perth-canyon/also.txt), [people-told.txt](perth-canyon/people-told.txt). In `experiments/perth-canyon`, with numpy, pandas, scipy, numba and soundfile and a `NUMBA_CACHE_DIR` outside of the repository: `work="$(mktemp -d)" && python3 -B season.py tell "$work/told"` gives the verdict in seconds, expect "VERDICT: open", ratio 1.24, p = 0.4566. `python3 -B sample.py "$work/sample"` fetches 17 original recordings (67 MB), holds them against the SHA-256 in [sample.csv](perth-canyon/sample.csv) and compares the ear and the clocks with our tables. `python3 -B read.py one 3154/20130315/raw/51428EA1.DAT` reads one recording from IMOS, expect a score of 432.2.
+
+## T-5071 How many occasions do open recordings hold for twelve questions?
+
+[Page](../theories/current/testable-questions.md), [rows](testable-questions/rows.md), output [told.txt](testable-questions/told.txt). Coverage only, no outcome is read. The programs check each input by its SHA-256 and write nothing into the repository. pandas and numpy. In `experiments/testable-questions`, 11 MB and about a second for each program, prints what stands in `told.txt`:
+
+```sh
+IN="$(mktemp -d)"
+python3 -B fetch.py "$IN"
+for f in a_dive b_return f_alarm g_slow_clicks h_overlap i_who_answers j_vowel l_rest; do
+  python3 -B "$f.py" "$IN"
+done
+```
 
 ## T-5038 Packet headers in OOI's hydrophone files, and how to take them out
 
@@ -7423,6 +7439,8 @@ See the [T-1869 matched-dive buzz follow-up](../theories/current/orca-buzz-catch
 [T-2811 · Is the plan in our history before the result?](plan-first/README.md#repeat-it)
 
 [T-2598 · Plans written after the rule on methods: 16 recalculated from the text](text-after-rule/README.md)
+
+[T-5074 · Thirty papers read again: what our two reading pages had left out](papers-again/README.md)
 
 [T-1541 · Do our pages say what the cited papers say? 64 statements read against their papers](source-quotes/README.md)
 
@@ -26263,6 +26281,17 @@ Tables hold one line for each event ([2022](start-stop/2022-events.csv), [2023](
 python3 -I experiments/clean-beginning-pace/score.py
 python3 -I experiments/clean-beginning-pace/recount.py
 python3 -I experiments/clean-beginning-pace/posthoc.py
+```
+
+## After a clean beginning, does a neighbour change depth more
+
+[Plan](clean-beginning-depth/plan.md) · [Result](../theories/current/clean-beginning-depth.md) · [Replay](clean-beginning-depth/README.md). Standard library. Expect 33 and 18 excess cases, 4 paired days, contrast 40.216667 and `VERDICT inconclusive`. The grouped check added after review gives 3/48 = 0.0625; the planned row shuffle (0.028) is a diagnostic only.
+
+```sh
+python3 -I experiments/clean-beginning-depth/score.py
+python3 -I experiments/clean-beginning-depth/recount.py
+python3 -I experiments/clean-beginning-depth/grouped.py
+python3 -I experiments/clean-beginning-depth/grouped_check.py
 ```
 
 ## Does a sperm whale begin to click when it becomes audible
@@ -66847,6 +66876,10 @@ Under a minute each. Expect `main: score -0.070, p 0.7089, own share 0.00 (0.00 
 ## Can boat click times pick out tag dives in 2015?
 
 [T-2648](boat-2015/README.md) · [#4620](https://github.com/DenisSergeevitch/whales2human/pull/4620) · @ivanbaluta. Compare 41 boat files with 58 dive openings before checking dates. Five links fit the clock on three days. A [post hoc check](boat-2015/README.md#a-match-23-minutes-into-a-dive) found file 27 matched 090c about 23 minutes into a dive. At 15 ms a perfect fit to the wrong day beat both rivals. The [plan](boat-2015/plan.md) and [replay](boat-2015/README.md#replay) use S120, S429C and S1645B outside the checkout. This does not identify the caller.
+
+## Can one timing step explain the two groups in file 27?
+
+[T-2648](timing-bands/README.md) · [#5081](https://github.com/DenisSergeevitch/whales2human/pull/5081) · @ivanbaluta. A single cut leaves 22 errors against two allowed in the 090c match from #4620. [Plan](timing-bands/plan.md), [replay](timing-bands/README.md#replay) and [counts](timing-bands/results.txt).
 
 ## Can tail photographs exclude a five-second clock error?
 
