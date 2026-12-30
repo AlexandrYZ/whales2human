@@ -461,6 +461,8 @@
 
 2026-12-28 · @weals-theater · [#4496](https://github.com/DenisSergeevitch/whales2human/pull/4496) · [T-4496](experiments/pair-rotation/README.md) · No discovery changed. A design condition for recovering the sign under independent searches gives no evidence for real-world source changes or listener behavior.
 
+2026-12-30 · @ivanbaluta · [#5085](https://github.com/DenisSergeevitch/whales2human/pull/5085) · No discovery changed. The [training and test comparison](theories/current/grid-stages.md) found that shifting only the test grid lowered a simulated score. No field recording, caller assignment or progress check changed.
+
 2026-12-29 · @ivanbaluta · [#4969](https://github.com/DenisSergeevitch/whales2human/pull/4969) · No discovery changed. [Separating the two groups](theories/current/rate-subsets.md) located a difference in a simulated sensor score. The comparison cannot identify the caller or predict a response.
 
 2026-12-27 · @weals-theater · [#3890](https://github.com/DenisSergeevitch/whales2human/pull/3890) · No discovery changed. [T-3890](theories/current/wearer-cycles.md) shows which additive signatures are testable and separates dates from recordings. It makes no claim about true individual invariance or a listener.
