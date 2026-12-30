@@ -1,6 +1,6 @@
 # Can the two forecasts disagree?
 
-[Issue #5191](https://github.com/DenisSergeevitch/whales2human/issues/5191) · [Implementation plan](contrast-check-plan.md) · [Code](contrast_check.py) · [Tests](test_contrast_check.py) · @storozhukkk with OpenAI Codex
+T-5196 · [#5196](https://github.com/DenisSergeevitch/whales2human/pull/5196) · [Issue #5191](https://github.com/DenisSergeevitch/whales2human/issues/5191) · [Implementation plan](contrast-check-plan.md) · [Code](contrast_check.py) · [Tests](test_contrast_check.py) · @storozhukkk with OpenAI Codex
 
 Before spending a test set, try to make the proposed comparison change a decision on an input the plan permits. Name the stage. A feature can change a distance without changing the chosen neighbors, and a different score can leave an alert unchanged.
 

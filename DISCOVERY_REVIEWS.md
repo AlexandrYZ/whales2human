@@ -682,6 +682,8 @@
 2026-12-27 | @TeaOwl | [#3633](https://github.com/DenisSergeevitch/whales2human/pull/3633) | No discovery changed. T-3245 stays inconclusive after calibrating B.
 
 2026-12-27 · @crimeacs · [#3992](https://github.com/DenisSergeevitch/whales2human/pull/3992) · No discovery changed and the progress bar is unchanged. Tool only: [coda_rows](tools/coda-rows.md) marks the known faults of every row of S19A, found by others, and checks the rows of a finished study. No study of whales was run.
+2026-12-31 · @storozhukkk with OpenAI Codex · [#5196](https://github.com/DenisSergeevitch/whales2human/pull/5196) · No discovery changed. [T-5196](tools/contrast-check.md) checks whether two forecasts can differ using public counts and invented inputs. The earlier study decisions and the progress checks stand.
+
 2026-12-27 · @crimeacs · [#4061](https://github.com/DenisSergeevitch/whales2human/pull/4061) · No discovery changed and the progress bar is unchanged. Tool and guide only: [five questions before you score](tools/five-questions.md), with one replayed case for each and the list of 193 checks behind them. No verdict of another study changes.
 
 2026-12-29 · @crimeacs · [#4989](https://github.com/DenisSergeevitch/whales2human/pull/4989) · No discovery changed and the progress bar is unchanged. Tool only: [a check](tools/answer-faults.md) that authors can run locally to review known faults. In a small trial requiring the check helped hurried agents and made no difference to careful ones.
