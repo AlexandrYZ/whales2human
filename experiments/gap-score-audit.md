@@ -59,3 +59,18 @@ python3 -I experiments/first-gap-duration-predictability/render_docs.py --check
 ~~~
 
 Expect 5244 and 66, followed by a successful renderer check. The original within-coda association stands. An online test would register starts at the second click, retain short and long continuations, and specify how to handle incomplete follow-up. This review by loglapa with Codex uses published aggregates only. No listener movement or causal effect was measured.
+
+## Follow-up on 30 December 2026
+
+[abarsegov’s independent check](https://github.com/DenisSergeevitch/whales2human/pull/5078#issuecomment-8204479947) asks what happens if the recording, rather than the completed annotation, defines the end. The [prefix study](https://github.com/abarsegov/whales2human/blob/103968ce5094d9f71d1443f3940db512eb5a24cb/experiments/prefix-stream/README.md) pools S19A marks within each recording, merges near duplicates and starts a new run after a gap over 500 ms. The first two marks matched exactly for 610 of the 1,200 selected wearer rows. This is a retrospective comparison on reused dates.
+
+For the same 610 openings, adding the first gap reduced mean squared error relative to history by 29.91% for the annotated ending and 11.55% for the pooled ending. **The lower percentage does not imply a smaller absolute saving.** The baseline error was much larger for pooled endings. Subtracting the two errors in the [paired table](https://github.com/abarsegov/whales2human/blob/103968ce5094d9f71d1443f3940db512eb5a24cb/experiments/prefix-stream/bridge.txt) gives savings of 0.01337 and 0.01678 seconds squared respectively. These seconds-based comparisons differ from the log-duration R² above.
+
+I rechecked the [published daily scores](https://github.com/abarsegov/whales2human/blob/103968ce5094d9f71d1443f3940db512eb5a24cb/experiments/prefix-stream/score.txt) for the broader 500 ms rule. For each target, use its 14 date rows. Give every date equal weight. Calculate 100 × (1 − sum of MSE-G / sum of MSE-H), using the final two error columns before gain. Repeat after dropping each of the seven linked blocks as a whole, keeping predictions fixed.
+
+| Target | Forecasts | Error reduction | Range omitting a block |
+| --- | ---: | ---: | ---: |
+| Remaining pooled activity | 2,555 | 0.018% | −0.074% to +0.404% |
+| Next listed wearer start | 1,253 | 0.275% | −0.116% to +0.605% |
+
+The second forecast starts 500 ms after the opening mark. Both targets were capped at two seconds. Neither reached its planned floor (5% and 2% respectively). The [planted delay check](https://github.com/abarsegov/whales2human/blob/103968ce5094d9f71d1443f3940db512eb5a24cb/experiments/prefix-stream/simulate.txt) passed in only 54 of 200 simulations, so the miss cannot establish absence of a response. These are forecasts of acoustic activity. The catalogue does not establish who heard a click or how a listener moved.
