@@ -34,6 +34,7 @@
 | | turn its head, so that its clicks get louder or fainter? | No change larger than 15 in 100 listeners by 10 dB off Blake Escarpment, planned, 364 cases. Not shown off Hawaii | [T-3198](../failed/coda-answer.md), [T-2561](../failed/coda-loudness.md) |
 | | come nearer? | **Hardly tested.** 0 of 12 calling bouts closed the distance, formally inconclusive. [Two compasses and repeat delays](inward-heading.md) allow either direction for the listener in six windows. A plan waits for films On 1 April 2015, [separate pressure traces](../failed/which-side.md) gave the listener 3/9 and motion history 6/9 for who added more inward speed vertically. After a listed appearance on the seafloor tables, extra closing of +5.9 m was inconclusive (shift p 0.405). The day-mean spread is not an interval for that mean ([T-4578](resident-close-newcomer.md)). | [T-297](pair-range.md), [T-1711](next-approach.md) |
 | **catches prey (buzz)** | make any next move? | Not shown. p = .30 in 2019 with clocks corrected, .13 in 2005 (.40 counting three tests) | [T-1655](../failed/buzz-next-move.md) |
+| | end its regular search clicks within five seconds of a warning? | On 5 July 2017 the train ended on 14/97 switches vs 11.79% with continued search. Even sound sent seven seconds before the warning was too late on the estimated tracks. On 1 July the comparison went the other way and two hits allow arrival. | [T-360](../failed/joint-search.md), [timing audit](../../experiments/joint-search-arrival/README.md) |
 | | start its own buzz sooner during search? | Open. The 30 s restricted wait was 27.34 vs 27.23 s. Only three encounters qualified and the sign on the largest pair depends on one clock. Of 82 earlier controls, 38 could hold no start. A forward test on 721 windows lost to history alone. | [T-4291](buzz-wait.md), [comparison audit](../failed/buzz-opportunity.md), [earlier onset test](../failed/buzz-after-buzz.md) |
 | | head for that depth within a minute? | Not supported. +0.15 m (−1.47 to +1.76), 1,307 buzzes, some perhaps out of earshot. On the Mediterranean trio, [choosing deeper](../failed/buzz-depth-decoy.md) tied the buzzer on all five opposing choices. With [two recent buzzes](buzz-priority.md), the earlier was shallower nine times. Choosing it changed three forecasts, all worse than averaging. | [T-2061](../failed/towards-buzz.md) |
 | | start a buzz after a gap? | On four reused pairs, moving repeat marks within consecutive forecasts left 91.5% of the gain after restoring missing marks. Exact timing contributed 8.5%. | [T-368](../failed/buzz-direction.md), [repair](../../experiments/buzz-marks/README.md), [timing audit](../failed/buzz-run-placement.md) |
@@ -99,6 +100,8 @@ On the reused T-2911 click records, the retrospective hunt-start flag gave 16 hi
 
 **Follow-up across recordings, 25 December.** [T-2310](../../discoveries/own-pace.md) compared earlier histories for tracks heard again. Starting with two tracks instead, [T-2930](../failed/forward-pace.md) could check the next pace in only 165 of 386 cases. Giving the other track a fifth of the forecast lost per check and gained per date. Neither interval excludes zero.
 
+[A smaller weight learned in 2022](../failed/pace-weight.md) raised error from 13.02 to 13.75 on 101 later matches. On those links every positive weight up to a fifth lost. Changing three links allowed a small gain near zero weight.
+
 On 93 cases with both earlier and later matches, the other track helped estimate the past more than the future. [Removing the earlier match from local history](../failed/pace-time-direction.md) slightly widened the gap (1.011 to 1.084 points). The matches still depend on which tracks were heard again.
 
 [Forward pace follow-up](../failed/forward-pace-file-coverage.md). The published recording manifests attest a file start in 37 of 45 forecast windows with no later pace row. Sampled files alone cannot show whether the proposed listener continued hunting.
@@ -163,7 +166,7 @@ beat discounting its own latest mark but lost to its own history alone
 adding the cue directly to own history on new close pairs with verified
 arrivals.
 
-**During a shared sonar pass**, the [movement forecast](../failed/pass-levels.md) still worsened after two missing buzz cues and the affected histories were restored. Only 14 of 42 unmarked minutes with a higher running level on the caller’s tag necessarily had a higher peak than all overlapping minutes on the other tag.
+**During a shared sonar pass**, the [movement forecast](../failed/pass-levels.md) still worsened after two missing buzz cues and the affected histories were restored. Only 14 of 42 unmarked minutes with a higher running level on the caller’s tag necessarily had a higher peak than all overlapping minutes on the other tag. [Moving a prediction toward the other whale’s last vertical step](../failed/buzz-weight-controls.md) after a marked buzz beat repetition for small adjustments. No weight beat both repetition and simple slowing in either 2019 pair.
 
 In the [first-start check](../failed/buzz-entry.md), 27 of 81 positive targets with no earlier mark known on B already had a start in the hidden minute. Counting those as early starts, the shared update lost to B alone. Test the direct adjustment on new pairs with both descent times and a record of the intervening minute.
 
@@ -201,7 +204,7 @@ A [third-listener check](../failed/third-listener.md) adds an example outside th
 
 ## What would settle it
 
-**Balance the state before playback within groups.** [T-3914](../failed/playback-restarts.md) uses Rendell’s Chile table. The three same-day comparisons of restarting after quiet give 0, +50 and −100 percentage points for a clan match. Requiring the same preceding count and playback size leaves at most one disjoint pair.
+**Balance the state before playback within groups.** [T-3914](../failed/playback-restarts.md) uses Rendell’s Chile table. The three same-day comparisons of restarting after quiet give 0, +50 and −100 percentage points for a clan match. Requiring the same preceding count and playback size leaves at most one disjoint pair. [Adding match to history](../../experiments/restart-transfer/README.md) raised forecast error in each omitted group. The stimulus advantage disappeared without group 2.
 
 [Breathing after a coda](breath-window.md) needs the individual breath times. Two Azores drawings point to the same post-dive interval, but the shorter sound record may end too soon to verify it.
 
