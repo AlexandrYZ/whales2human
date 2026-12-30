@@ -54,3 +54,14 @@ starts, no unclear recording bridged: 33 changes in 19 weeks, 32.1% of the minut
 starts, no unclear recording between the sides: 32 changes in 17 weeks, 32.0% of the minutes without shots and 32.4% with them, +0.4 points (-10.3 to +11.0), +1% of them (-32% to +35%)
 the click band, 2 to 3.15 kHz, at the starts: 87.3 dB re 1 uPa in the middle without shots, 86.9 with them. The difference at each start: -0.3 dB (quarters -1.1 and +1.2)
 the band of the shots, 40 to 160 Hz, at the starts: 96.6 dB re 1 uPa in the middle without shots, 102.9 with them. The difference at each start: +5.3 dB (quarters +3.2 and +9.4)
+
+$ python3 look.py draw FOLDER 24 development     (48 pictures, two readers of two makers, GPT-6.3 Astra and Claude Fable 5.2, with brief.md and nothing else)
+$ python3 look.py told FOLDER development
+one, with a loud whale, before the shots: 10 row, 1 none, 1 cannot tell
+one, with a loud whale, with shots: 7 row, 1 none, 4 cannot tell
+one, without a whale, before the shots: 0 row, 12 none, 0 cannot tell
+one, without a whale, with shots: 0 row, 11 none, 1 cannot tell
+two, with a loud whale, before the shots: 11 row, 0 none, 1 cannot tell
+two, with a loud whale, with shots: 6 row, 1 none, 5 cannot tell
+two, without a whale, before the shots: 0 row, 12 none, 0 cannot tell
+two, without a whale, with shots: 0 row, 11 none, 1 cannot tell
