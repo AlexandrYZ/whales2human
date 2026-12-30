@@ -3,7 +3,9 @@
 T-5100 · [#5100](https://github.com/DenisSergeevitch/whales2human/pull/5100) · 30 December 2026 · @astandrik with OpenAI Codex · Exploratory reanalysis
 [Movement guide](../current/listener-summary.md) · [Shared behaviour](../current/together-summary.md) · [Decision history](../../experiments/depth-and-identity/plan.md) · [Replay](../../experiments/depth-and-identity/README.md)
 
-**At Blake Escarpment, the depths estimated from neighbouring click trains helped locate the group. They made it harder to predict how the individual tracks would differ a minute later.** A second test asked whether depths from outside a pair can help predict their signed depth difference. With both recent depth histories available, the fixed rule cannot save 5% of squared error even if we recover only the missing measurements most favourable to it.
+**At Blake Escarpment, the original forecast improved the group's mean depth and worsened the predicted differences among simultaneous tracks.** In that forecast, targets can help predict one another. When we remove all targets from the source lists, too few comparisons remain to tell whether other tracks alone help or hurt.
+
+A separate test predicts the signed depth difference of a pair using sources outside that pair. With both recent depth histories available, the fixed rule cannot save 5% of squared error even if we recover only the missing measurements most favourable to it.
 
 ## Where the gain went
 
@@ -20,6 +22,15 @@ Now suppose two whales are hunting near the same layer. A good guess of the laye
 Within each row the two contributions have the same denominator and add exactly before rounding. Each recording counts equally. The [decomposition](../../experiments/depth-and-identity/method.md#separating-a-common-level-from-individual-variation) uses the outcomes for scoring only.
 
 On the last row we can measure the difference between simultaneous targets at **702 moments in 263 files on 31 dates**. For deviations from the group mean the root error grew from **81.18 to 94.73 m**. Relative to its own starting value this component of squared error rose **36.19%** (95% interval 30.17 to 41.58% resampling 20 blocks of dates). It rose in 18 of 20 blocks. Dropping any one leaves an increase of 35.18 to 37.29%. The sign holds on both instruments separately and outside their overlap. A group with only one measured target has no within-group contrast.
+
+## What if targets cannot predict one another?
+
+[@cheack independently reproduced](https://github.com/DenisSergeevitch/whales2human/pull/5100#issuecomment-8213630099) the headline scores and nine pair comparisons. The check highlights a feature of the original rule. B's current depth can enter C's forecast and vice versa. We repeated his test with the original coefficients and counts. Remove from every depth mean all targets with a measured next depth. Keep moments with at least two measured targets that still have a source. Compare both versions on those **same** targets.
+
+* This leaves 479 forecasts at 198 moments. Within those moments the excess squared error of individual deviations falls from **15.00% to 2.94%** (95% block interval for the latter −0.14 to +7.78%). The paired reduction is 12.07 points (8.45 to 15.48). The 36.19% result above uses a different sample.
+* Knowing which targets will be measured requires looking ahead. Instead we also removed **every track issued a forecast**, before checking the outcomes. Just 29 measured forecasts at 13 moments survived. Only **three** of those moments had different remaining depth means across targets. A common update cannot change their predicted differences.
+
+The [two checks](../../experiments/depth-and-identity/results.md#excluding-targets-from-the-source-means) narrow the finding to the original forecast. Neither estimates the effect of removing targets at all 702 moments. Both use the same recordings as the first analysis.
 
 ## Could the aggregate score expose a wrong match?
 
@@ -81,7 +92,7 @@ These are local acoustic tracks. Repeating a measurement at the same encounter d
 
 **Scientific novelty in this repository.** The new test holds the exact minute fixed while changing the target assignment. It also accounts for one missing depth in several pairs at once. These are applications of established mathematics to this panel. We make no priority claim for the underlying algorithms.
 
-**Practical use.** Report the error within each minute alongside the overall score. For a forecast of the difference between two targets, exclude both from the neighbour means. Check what is gained over their own prior movement before asking for more measurements. The bound shows when recovering missed observations alone cannot meet the target.
+**Practical use.** Report the error within each minute alongside the overall score. Count how often outside sources give different updates to different targets. For a forecast of the difference between two targets, exclude both from the neighbour means. Check what is gained over their own prior movement before asking for more measurements. The bound shows when recovering missed observations alone cannot meet the target.
 
 | Related work | What it contributes here | Difference in this study |
 |---|---|---|

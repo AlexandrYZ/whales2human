@@ -33,6 +33,30 @@ The initial stress held the recorded denominator fixed. Under that convention th
 
 Across all measured outcomes the H/P within contribution is −1,657.51 m². With changes to outcomes only and a separate error of at most 50 m on each, the upper endpoint remains negative at −645.31 m². An adverse error allowance of 81.88 m can erase that sign. This radius is a sensitivity measure. It does not establish how accurate acoustic depth estimates are. With all 1,498 missing next depths in [0,1500] m, reweighting over all issued rows gives a signed range of −5,224.67 to +3,955.68 m². That wider result permits either sign.
 
+## Excluding targets from the source means
+
+After the first public analysis [@cheack](https://github.com/DenisSergeevitch/whales2human/pull/5100#issuecomment-8213630099) independently reproduced the four main counts, the error decomposition and the first three columns of the pair table below. The same comment proposed **excluding every graded target** from the depth means. We reproduce that calculation and add a second mask using **every issued target**. Both are exploratory. See [dated decisions](plan.md#checks-after-posting) and [source_control.py](source_control.py).
+
+Group all 3,583 issued forecasts by recorder, file and minute. For each original source list remove the target IDs of that group under the chosen mask, including targets that will themselves lose all sources. Drop rows left without a source. Only for grading require a next depth and at least two such rows in the group. The graded mask already uses future availability to choose sources. The issued mask uses the issuance list alone, still subject to retrospective track construction.
+
+Hold the H and P fits, original neighbour counts and every feature except mean depth A fixed. Give each remaining file equal weight, centre residuals within retained moments and recompute the **original P** score on precisely the same rows as the modified score. A positive within change means **more** squared error relative to the within error of H. A positive total saving means less total error. Intervals redraw the same date blocks for both sides, with our seed above.
+
+| Exclude from A | Scored forecasts | Moments | Files | Dates | Blocks | Moments with unequal remaining means |
+|---|---:|---:|---:|---:|---:|---:|
+| Graded targets | 479 | 198 | 121 | 23 | 15 | 31 |
+| All issued targets | 29 | 13 | 13 | 7 | 5 | 3 |
+
+| Same rows within each panel | Original within change | Restricted within change | Original minus restricted, points | Total saving, original → restricted |
+|---|---:|---:|---:|---:|
+| Graded | +15.00% (12.37 to 19.64) | +2.94% (−0.14 to 7.78) | +12.07 (8.45 to 15.48) | 27.19% → 24.67% |
+| Issued | −3.43% (−45.28 to 0.55) | −3.94% (−29.20 to 1.18) | +0.51 (−16.08 to 1.93) | 15.72% → 12.47% |
+
+The first row matches @cheack’s point estimates. The bootstrap seeds differ. Paired differences use unrounded values. Dropping one block at a time leaves the graded contrast between 11.41 and 13.00 points and the issued contrast between −1.98 and 0.94. These selected moments need more tracks than the original comparison. The difference between 36.19% on 702 moments and 15.00% on 198 reflects a change of support alone.
+
+Using the [same decomposition](method.md#separating-a-common-level-from-individual-variation), remove variation of A within each retained moment from the restricted prediction. Relative to H's within error, putting that variation back contributes +2.944 points on the graded sample and −2.996 on the issued sample. The remaining changes from other fitted terms are −0.009 and −0.948 points respectively. Only three moments in the issued sample can contribute to its direct term. Unchanged counts and coefficients can still carry information about other targets. These results do not establish a gain or a cost from independent callers.
+
+The pair task below excludes **only the two members of each pair** and fits a difference directly. Another track with its own forecast can remain an outside source for this pair. Its coverage and the 3.275% ceiling belong to that separate task.
+
 ## The stronger exclusion we could not establish
 
 Could **every** nondecreasing function of mean neighbour depth fail to save 5% of within error? The answer is **no** for this family of after-the-fact fits. With the baseline fixed, let an oracle choose a different nondecreasing correction at each occasion using all outcomes. It can save 6.93% for H or 9.85% for E on multi-target occasions. These numbers describe an attainable fit using the answers. They give no out-of-sample score.

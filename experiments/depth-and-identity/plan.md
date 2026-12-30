@@ -31,6 +31,14 @@ The [nine local snapshots](plans/history.tsv) have times, byte counts and SHA-25
 | 06:03 | [Selective recovery](plans/SELECTIVE-PLAN.md) | Full-recovery bounds and missing counts |
 | 06:24 | [Clock and release checks](plans/CLOCK-CHECK.md) | All headline scores |
 
+## Checks after posting
+
+30 December 2026, 07:31 UTC. [@cheack’s independent check](https://github.com/DenisSergeevitch/whales2human/pull/5100#issuecomment-8213630099) supplied the results for excluding all graded targets. This is a retrospective sensitivity analysis. We knew those numbers before our calculation. We will also exclude every issued target before consulting the next depths.
+
+Keep the original H and P coefficients, feature counts and issue-date blocks. Change only the depth mean A in P. Within each recorder/file/minute remove either (i) every target with a measured next depth or (ii) every issued target, including those ungraded. Do this once, before requiring a remaining source. Keep occasions with at least two scorable survivors. Compare original P with the modified P on the same survivors against H. Recompute the file weights and centre on those survivors. Report total savings, relative change of within error, paired difference and 95% block intervals using the original seed. Count occasions where the remaining means differ. Split off the direct contribution of variation in the remaining A from the change in the other fitted terms. Report both arms even if a sign changes. The first mask uses future availability. The second uses the issuance list in retrospective tables.
+
+This entry records the local plan after review. It was added to the public branch with the results. [Implementation](source_control.py) · [Results](results.md#excluding-targets-from-the-source-means).
+
 ## Relationship to other tests
 
 [#2331](https://github.com/DenisSergeevitch/whales2human/pull/2331) forecasts against a local baseline. [#4486](https://github.com/DenisSergeevitch/whales2human/pull/4486) compares an earlier whale. [#5065](https://github.com/DenisSergeevitch/whales2human/pull/5065) changes time order within track pairs. We hold the minute fixed and vary the correspondence of the **targets**. For the two-recorder comparison we use the timing evidence of [#3512](https://github.com/DenisSergeevitch/whales2human/pull/3512) with the public [individual clicks](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes) from @lemonleks. The second outcome window is displaced in time and uses the same encounters.

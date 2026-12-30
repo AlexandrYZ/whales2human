@@ -2,7 +2,7 @@
 
 [Article](../../theories/failed/depth-and-identity.md) · [PR #5100](https://github.com/DenisSergeevitch/whales2human/pull/5100) · [Plan and decisions](plan.md) · [Data and overlap](sources.md) · [Mathematics](method.md) · [Additional results](results.md)
 
-Reproduce [#4784](https://github.com/DenisSergeevitch/whales2human/pull/4784), then ask whether the forecast can distinguish simultaneous targets. Adding neighbouring depths saves 23.65% of the original squared error. Within a minute with at least two measured targets the squared error of individual deviations rises 36.19%. The separate paired rule using both recent depth histories cannot save 5%, even after selective recovery of missing labels.
+Reproduce [#4784](https://github.com/DenisSergeevitch/whales2human/pull/4784), then ask whether the forecast can distinguish simultaneous targets. Adding neighbouring depths saves 23.65% of the original squared error. When targets can enter one another’s source means, the squared error of individual deviations rises 36.19% on simultaneous measured tracks. [Excluding all issued targets](results.md#excluding-targets-from-the-source-means) leaves too little evidence to generalize this result. The separate paired rule using both recent depth histories cannot save 5%, even after selective recovery of missing labels.
 
 ## Short check
 
@@ -28,6 +28,16 @@ python3 -ISB -Werror "$X/exact.py" . > "$D/exact.json"
 
 Read `measured.select_billionths.max` in the new file. The endpoints 32749031 and 32749032 are billionths of a fraction, bracketing 3.2749031% to 3.2749032%. The sum of the 167 integer caps is −608482. The second implementation uses rational arithmetic after the angular selection. Keep the same shell for the following commands. If the input hashes change later, extract the [pinned inputs](#pinned-inputs) and use that directory instead of `.`.
 
+## Who contributes to the mean?
+
+The [control prompted by @cheack](https://github.com/DenisSergeevitch/whales2human/pull/5100#issuecomment-8213630099) needs Python 3.12, NumPy and the same 14 tables. Run it separately. It prints aggregate JSON to standard output and leaves the original summaries unchanged.
+
+~~~sh
+python3 -IB -Werror experiments/depth-and-identity/source_control.py .
+~~~
+
+Expect 479 forecasts in 198 moments after excluding graded targets and 29 in 13 after excluding all issued targets. The remaining means differ across targets at 31 and 3 moments respectively. [Results and conventions](results.md#excluding-targets-from-the-source-means).
+
 ## Full replay and falsification tests
 
 The tested environment has CPython 3.12.14, SciPy 1.16.3, DuckDB 2.0.1 and NumPy 2.3.5. The second run used NumPy 2.2.6. Use a Python environment containing these libraries. The two public click lists total about 122 MB. All computation after acquisition is offline. Run in a fresh D outside any checkout. With the preceding D, the new output paths are initially absent.
@@ -48,7 +58,7 @@ python3 -IB -Werror "$X/keys.py" . "$D/parquet"
 python3 -ISB -Werror "$X/verify.py" --fresh "$D/results.json" "$D/exact.json"
 ~~~
 
-Expect 21 tests. [run.py](run.py) checks all 16 hashes, replays the published scores and writes a new result file. [recheck.py](recheck.py) independently reconstructs 12 loss decompositions, both ratio endpoints, 8 increasing fits and 11 block intervals and exclusions. [keys.py](keys.py) checks 5,617 issue IDs and companion sets, 14,332 predictions, 115 links and 3,166 pair rows after both reconstructions, without saving those IDs. Integer counts and caps must match exactly. [verify.py](verify.py) uses 1e−7 absolute and 1e−9 relative tolerance for floating summaries. We also compared the output bytes. The two programs were written by the same agent and share the input tables.
+Expect 25 tests, including four for the additional source exclusions. [run.py](run.py) checks all 16 hashes, replays the published scores and writes a new result file. [recheck.py](recheck.py) independently reconstructs 12 loss decompositions, both ratio endpoints, 8 increasing fits and 11 block intervals and exclusions. [keys.py](keys.py) checks 5,617 issue IDs and companion sets, 14,332 predictions, 115 links and 3,166 pair rows after both reconstructions, without saving those IDs. Integer counts and caps must match exactly. [verify.py](verify.py) uses 1e−7 absolute and 1e−9 relative tolerance for floating summaries. We also compared the output bytes. The two programs were written by the same agent and share the input tables.
 
 ## Optional Lean check
 
