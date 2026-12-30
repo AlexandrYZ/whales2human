@@ -164,7 +164,7 @@ beat discounting its own latest mark but lost to its own history alone
 adding the cue directly to own history on new close pairs with verified
 arrivals.
 
-**During a shared sonar pass**, the [movement forecast](../failed/pass-levels.md) still worsened after two missing buzz cues and the affected histories were restored. Only 14 of 42 unmarked minutes with a higher running level on the caller’s tag necessarily had a higher peak than all overlapping minutes on the other tag.
+**During a shared sonar pass**, the [movement forecast](../failed/pass-levels.md) still worsened after two missing buzz cues and the affected histories were restored. Only 14 of 42 unmarked minutes with a higher running level on the caller’s tag necessarily had a higher peak than all overlapping minutes on the other tag. [Moving a prediction toward the other whale’s last vertical step](../failed/buzz-weight-controls.md) after a marked buzz beat repetition for small adjustments. No weight beat both repetition and simple slowing in either 2019 pair.
 
 In the [first-start check](../failed/buzz-entry.md), 27 of 81 positive targets with no earlier mark known on B already had a start in the hidden minute. Counting those as early starts, the shared update lost to B alone. Test the direct adjustment on new pairs with both descent times and a record of the intervening minute.
 

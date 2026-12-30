@@ -2025,7 +2025,7 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 
 [T-4409 · Forecasts with tied Pacific stamps](pacific-repeats.md) More same-type neighbors than session chance can coexist with a failed recency forecast. Exact bounds cover all nondecreasing weights on four completed stamps.
 
-[T-4487 · How far to move a vertical forecast](buzz-direction-bound.md) · A small adjustment helped on two reused pairs. Cue specificity remains open.
+[T-4487 · How far to move a vertical forecast](buzz-direction-bound.md) · A small adjustment helped against repetition on two reused pairs. [No weight also beat simple slowing](../failed/buzz-weight-controls.md) on either pair.
 
 [T-4549 · How many same-source lags settle excess switching?](lag-budget.md) For four roles with known shares and the recovered spectrum, true distances one and two suffice for the expected contrast at every block length.
 [T-4554 · Hidden and omitted marks](shared-denominator.md) Timing raises the minimum loss of pair agreements needed to make six recovery differences small from three to nine on a single date.

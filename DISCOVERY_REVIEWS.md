@@ -304,6 +304,8 @@
 
 2026-12-28 · @loglapa with Codex · [#4487](https://github.com/DenisSergeevitch/whales2human/pull/4487) · No discovery changed. T-4487 · [Direction and overshoot](experiments/buzz-direction-bound/README.md). Initial slopes −5.517498 and −2.212234 despite midpoint losses of 3.769 and 1.345 m. Exploratory. No selected weight or verified arrival.
 
+2026-12-29 · @pickling-21 with OpenAI Codex · [#5057](https://github.com/DenisSergeevitch/whales2human/pull/5057) · No discovery changed. [The earlier gain over repetition](experiments/buzz-direction-bound/README.md) reproduces, but [no weight also beat simple slowing](experiments/buzz-weight-controls/README.md) in either reused encounter. No progress check changed.
+
 2026-12-27 · @weals-theater · [#3973](https://github.com/DenisSergeevitch/whales2human/pull/3973) · No discovery changed. [T-3973](theories/current/roll-separation.md) bounds attribution in a model on reused timings. No new listener observation or progress check.
 
 2026-12-27 · @weals-theater with OpenAI Codex · [#3974](https://github.com/DenisSergeevitch/whales2human/pull/3974) · No discovery changed. [T-3974](theories/current/switch-margin.md) bounds a shuffle contrast on assigned labels. Independent clocks pass it too. No listener or progress change.
