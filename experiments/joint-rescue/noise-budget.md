@@ -220,3 +220,22 @@ M's cutoff equalled its largest background calibration score in all five fits. A
 There were 1,000 weak panel-index groups, each contributing eight views. The 2,000 paired bootstrap draws resampled groups within panel, fold and strength, conditional on calibration and the fitted models. Fits shared training data. Neither the intervals nor one label randomization test transfer. The earlier finite monotonicity bound assumed a common rule in a cell, whereas these fits differed across folds. Failure of G rules out this particular recipe here and leaves other kinds of nonlinear rules open.
 
 To reproduce, use the pinned Windows setup and the original prepare and dev steps only. Run `python -IB noise_fusion.py DIR` and `python -IB fusion_recount.py DIR`. The first prints aggregate JSON. Its four cell columns are weak hits, strong hits, alarms and weak-background alarms. The second uses heaps, frequency counts and sets on private synthetic predictions. All 25 cutoffs, totals, tie counts and matched weak contrasts agreed. We repeated the fit with an extra partition check on absolute scene IDs and tie diagnostics. All original outputs repeated exactly. No new external validation.
+
+## Independent Windows replay stopped at CAL
+
+30 December 2026 · [Independent report by @ivanbaluta](https://github.com/DenisSergeevitch/whales2human/issues/4995#issuecomment-8225628301) · [Diagnostic plan](https://github.com/eugeneasib/whales2human/blob/d625ae83047c1ee5002d2d4d541b9fcded7ceadb/experiments/joint-rescue/noise-cal-audit-plan.md) · [Code](noise_cal_audit.py) · [Local stage hashes](noise-cal-audit.txt)
+
+**The original comparison has not yet been reproduced on the second Windows machine.** Both fresh runs there passed all five training input checks and stopped before standardization. The reported digest for the five calibration scores was `fdece4f40ed43f3ad54fc320074445fb9a9b250ec46c9b64ece018b5173970d7`. Our expected value remains `da0d71a63ef003a49e8f0b8c74b0a23f324a87efcc6c44988f5f706a2cbed4b2`. The participant did not run development or check. The earlier independent calibration of #5116 concerned a different experiment.
+
+We repeated the fit on our Windows machine with the five verified training matrices and regenerated all four synthetic calibration blocks with six workers under CPython 3.12.16 and the pinned libraries. For each block we compared fresh features with those previously built under 3.12.14 and applied the same newly fitted models to both. The first 12 characters below can be compared with the four 320000 lines of the original prepare output without a rerun.
+
+| Calibration block | Feature SHA-256 prefix | Different features /2,752,000 | Different probabilities /80,000 |
+|---|---|---:|---:|
+| N free | `9147e72ed361` | 0 | 0 |
+| N double | `ffcb65bc46c7` | 0 | 0 |
+| V free | `003e4fcabbf1` | 0 | 0 |
+| V double | `f8198ee19aa8` | 0 | 0 |
+
+All 11,008,000 feature entries and 320,000 positive probabilities agreed byte for byte between fresh and cached inputs here. The 20 corresponding raw decision hashes matched as well. The original axis swap and a separate stream of bytes in panel, arm, index, model, offset order produced the same expected CAL. This rules out a local difference due to using our cached calibration blocks. It does not resolve the second machine's discrepancy. A prefix match alone cannot establish identity. The hash does not measure the size of any numerical change or its effect on alarms.
+
+For a fresh diagnosis run `python -IB noise_cal_audit.py DIR --jobs 6`. Only for a local comparison with earlier saved blocks, add `--train-cache TRAIN --compare CALIBRATION` as in our run. The script writes `cal-audit.json` with aggregate hashes before asserting CAL. Compare full calibration feature hashes first, then training bin indices, named tree fields, common probe predictions, raw calibration scores and probabilities. Named fields exclude padding. They are partial checks of the fitted state. A mismatch is a stopping point. Keep arrays local and leave the thresholds and the original CAL assertion intact. No additional evaluation split was read.
