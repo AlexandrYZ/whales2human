@@ -33,7 +33,7 @@ def outside(path):
 
 
 def by_month(yes, date, samples_a_day=1):
-    """Percent of the samples with a whale: first in each month of each year, then the mean of the years. A month of a year with fewer than ten days of samples is left out"""
+    """Percent of the samples with a yes, which is a detection and no count of whales: first in each month of each year, then the mean of the years. A month of a year with fewer than ten days of samples is left out"""
     q = pd.DataFrame({"yes": np.asarray(yes, float), "year": date.dt.year.to_numpy(), "month": date.dt.month.to_numpy()})
     g = q.groupby(["month", "year"]).yes.agg(["mean", "size"]).reset_index()
     g = g[g["size"] >= LEAST * samples_a_day]
@@ -65,7 +65,7 @@ def months(folder):
     o = o.groupby("date").yes.agg(["mean", "size"])
     o = o[o["size"] >= 2]  # recordings of five minutes, two or three on a day
     when = pd.to_datetime(o.index.to_series())
-    add("Off Oregon", 44.37, -124.95, "all", "percent of recordings", when.dt.year.min(), when.dt.year.max(), "T-5004, autumn and spring only", by_month(o["mean"], when))
+    add("Off Oregon", 44.37, -124.95, "all", "percent of recordings that a program marks", when.dt.year.min(), when.dt.year.max(), "T-5004, autumn and spring only", by_month(o["mean"], when))
     p, again = read(folder, "presence.csv"), read(folder, "2016.csv")
     d = pd.concat([p[~p.date.str.startswith("2016")][["date", "yn"]], again.rename(columns={"counted_alike": "yn"})[["date", "yn"]]])
     d = d[d.date < "2023"]
