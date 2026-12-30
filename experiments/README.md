@@ -57510,6 +57510,10 @@ Its float cross-check reports the one spent tail that sits exactly on the
 
 ## T-360 Joint search
 
+[Travel time on both sides of the comparison](joint-search-arrival/README.md#counts-and-replay) · [Plan](joint-search-arrival/plan.md) · [#5025](https://github.com/DenisSergeevitch/whales2human/pull/5025).
+The same CSV gives 2/32 vs 7.97% and 14/97 vs 11.79% after restricting
+both arms to windows where sound sent at the start would arrive too late.
+
 [Plan](joint-search-plan.md) · [Results](../theories/failed/joint-search.md)
 
 Save [S299R Supplement_data.csv](../SOURCES.md#s299r-regular-search-trains)
