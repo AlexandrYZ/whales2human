@@ -27,3 +27,18 @@ For shared steps only, expect 8 and 15 collisions within fixed phase and amplitu
 [S2634G](../../SOURCES.md#s2634g-gulf-of-mexico-shru-vertical-hydrophone-arrays) · Y.-T. Lin, WHOI, BOEM and NOAA NCEI (2023), spacing and nominal rate via [#5048](https://github.com/DenisSergeevitch/whales2human/pull/5048) at 06a53a1. **S5119R** · Ying-Tsong Lin (2021), [Three-dimensional propagation of seismic airgun signals in the Mississippi Canyon area of the Gulf of Mexico](https://doi.org/10.1121/10.0003451), JASA Express Letters 1, 026001, p. 3, 9765.625 Hz only. Article rights remain with the author, link only. Original synthetic arithmetic, no recordings or event rows.
 
 The [source ledger](../../SOURCES.md#use-log) credits the archive. Its [metadata](https://doi.org/10.25921/5zsb-7z22) are public with citation requested and no warranty. No source material is redistributed. The two rates enter the width formula in the plan as a design choice. No receiver's realized error is inferred from them. The 1500 m/s constant, geometry and rounding convention follow the synthetic model in [#5048](https://github.com/eugeneasib/whales2human/blob/06a53a1ce037fc633b1015f46be2b1172fcf1519/experiments/two-inner-arrivals/exact.md). See the first plan for related version IDs. The clock schedules and signs are constructed here.
+
+## Reset between acoustic arrivals
+
+[Follow-up plan](crossing-plan.md) · [Results and signed example](../../discoveries/clock-jump-order.md#when-the-reset-falls-between-microphones)
+
+Use the same Python environment from the repository root.
+
+```sh
+python3 -I -B experiments/clock-jump-order/crossing.py
+python3 -I -B experiments/clock-jump-order/crossing_check.py
+```
+
+[Fractional intersections](crossing.py) and an [independent integer replay from absolute clock readings](crossing_check.py) use the same synthetic schedules. Look for ten matching `TOTAL` rows, five rules per grid. Each reports the acoustic count, empty intersections, true-phase exclusions, order cases, decisions, refusals, errors, protected-band calls and false later calls certified for arbitrary directions.
+
+Rule 1 gives 24/9783 and 47/6668 order errors per decision. Rule 5 gives 0/16573 and 0/13555 with no phase loss. The integer program prints each of the 25 schedules separately, including the zero-step control. The rational program groups by signed amplitude and by the number of earlier microphones. It ends with a selected reversal and decisions [1, 0, 1, 0, 0], where 1 means later and 0 means withhold. All source credit above also applies here.
