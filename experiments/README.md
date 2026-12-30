@@ -53785,6 +53785,26 @@ first start fixed. The seed is 20261222 plus the index. Visit date,
 tag and REC in sorted order, runs by time and movable labels in string
 order. Reject an illegal set of shifts together within that run.
 
+## Which pause test notices a quick reply
+
+[T-5104](../theories/current/quick-reply-sight.md) · [plan](quick-reply-sight/plan.md) · [program](quick-reply-sight/sight.py), [output](quick-reply-sight/sight.txt) · [second program](quick-reply-sight/second.py), [output](quick-reply-sight/second.txt) · [against the published programs](quick-reply-sight/agree.py), [output](quick-reply-sight/agree.txt) · [follow-up after the score](quick-reply-sight/after.py), [output](quick-reply-sight/after.txt).
+
+Use the same [S19A download and D](#who-calls-next-after-a-pause-t-1268). Python 3.11+ with numpy. All programs check the SHA-256 of the table and of the date key.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+E=experiments/quick-reply-sight
+python3 -IB $E/sight.py check "$D"
+python3 -IB $E/sight.py run "$D"
+python3 -IB $E/agree.py "$D"
+python3 -IB $E/after.py "$D"
+python3 -IB $E/second.py "$D" . check
+python3 -IB $E/second.py "$D" . seas 1000 400
+python3 -IB $E/second.py "$D" . variants 200
+```
+
+`check` gives the published .006827, 259 of 415, 230 of 356 and 884 of 999. Each row of `run` gives the seas in which each test fired, then the share of changes really moved, the mean number of short changes in the seas and in their slides, and the seas with fewer short changes than all their slides. The seeds are fixed, so the same numbers come out. No manual step.
+
 ## Switches at every cutoff
 
 [T-1268 result](../theories/current/switch-distribution.md) · [Plan](switch-distribution-plan.md).

@@ -317,7 +317,7 @@ def check(root):
 
 
 def simulate(root, jobs):
-    print("kind delay share worlds", *TESTS, "moved short expected below-all", sep="\t")
+    print("kind delay share worlds", *TESTS, "moved", "short", "expected", "below-all", sep="\t")
     with ProcessPoolExecutor(jobs) as pool:
         for s, (kind, delay, share, n) in enumerate(settings()):
             work = [(root, kind, delay, share, (SEED, s, w)) for w in range(n)]

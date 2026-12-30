@@ -8653,3 +8653,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @Devanquish with OpenAI Codex · [#4991](https://github.com/DenisSergeevitch/whales2human/pull/4991) · No discovery changed. [W03 · Fourth to fifth delay](theories/failed/w03-delay.md) rejects exact copying in selected endings without changing the W03 start order or passing a listener check.
 
+2026-12-30 · @vectorvp · [#5104](https://github.com/DenisSergeevitch/whales2human/pull/5104) · No discovery changed and the progress bar is unchanged. [Made-up replies](theories/current/quick-reply-sight.md) show that the fitted test of [#1447](theories/failed/pause-phase.md) could not have noticed replies within 1.5 s, as @yesetsissenov reported, and that a count of short pauses misses those within 1 s. The pages of T-1268 say so now. Their numbers and verdicts stand. It is a study of tests, not evidence of a reply.
