@@ -70,3 +70,16 @@ python3 -I -B experiments/clock-jump-order/faults_check.py
 The first script imports the frozen label rules in this directory. The second runs separate integer clocks from alignment. Compare the 1152 lines starting with `ROW` after sorting. The key is grid, clock arm, input, integer flip mask (bit 0 for the reference, then 25, 75, 100 m and movement), method. Input suffixes 0 to 3 index receivers in that order. The counts are presentations, decisions, missing, empty, ambiguous, errors, protected calls, phase losses on complete inputs, cases requiring refusal by missingness or protected gap, violations of that requirement and largest absolute wrong gap in 1/256 sample. An error includes a decision at a tie. Cases equal decisions plus the three refusal counts. All rows matched in the two Codex implementations.
 
 For example, pooling all flip masks and both clock arms for a late pick at receivers 0, 25, 75 and 100 m, expect T6 errors per decision of 1396/8002, 558/8557, 1194/10441 and 1026/9839 on A. On B expect 408/5512, 478/8496, 0/5874 and 768/8654. Each receiver has 35200 presentations per grid. The first script also prints selected extreme failures. The pair with gaps ±1/4 was selected after scoring, verified in both scripts and adds no cases.
+
+## One suspect mark
+
+[Plan](triples-plan.md) · [Results and proof](../../discoveries/clock-jump-order.md#allowing-one-bad-pick)
+
+```sh
+python3 -I -B experiments/clock-jump-order/triples.py
+python3 -I -B experiments/clock-jump-order/triples_check.py
+```
+
+Compare all 192 sorted `ROW` lines. Each key is grid, arm, input and rule. Digits after late or drop index receivers 0–3. The next eleven fields are cases, decisions, missing, empty, ambiguous, errors, protected calls, true phase losses on complete inputs, correct and wrong calls respectively withheld relative to full, and new calls after an empty four-way set. For C and D the last two fields give errors and decisions in the worst group of 88 settings, with ties broken by larger decision count. They are unused zeros on A and B. The first script also prints examples outside the one-pick limit.
+
+The rational calculation intersects every triple. The separate integer implementation sweeps interval endpoints and counts how many receivers support each region. All rows matched. In the first rational run the zero gap used floating division for zero, giving exactly representable dyadic readings. Representing that gap as a fraction left all 192 rows unchanged. Expect T7 to make 1948 and 2059 calls with one delayed pick on C and D and zero errors. With two delays expect 89 and 188 errors. No additional inputs are needed.

@@ -171,6 +171,34 @@ With a late pick, T6 withheld 103961 times on A and 112264 on B, including 24640
 
 [Plan commit](https://github.com/eugeneasib/whales2human/commit/bbfb6b73ebf43780c804c1f5016f44f430d51136) · [Two replays and row definitions](../experiments/clock-jump-order/README.md#hidden-faults)
 
+## Allowing one bad pick
+
+T6 can reverse the order when a later arrival replaces a direct pick. Even the full clock margin can fail. **With four marks on a known ray, keep every phase supported by at least three.** This handles one arbitrary pick without knowing which receiver supplied it. It requires independently justified clock bounds and a limit of one bad mark. It cannot certify either premise from the marks.
+
+[T7 plan](https://github.com/eugeneasib/whales2human/commit/9726985e7a067f1515c5284c0dae7327626a1936) · [replay](../experiments/clock-jump-order/README.md#one-suspect-mark)
+
+Give the three nonreference channels and movement the full clock margin, ignoring segment labels. Keep the union of the four possible triple intersections. In particular, if the reference mark is suspect, its rounding bin places **no constraint** on that triple. Refuse missing inputs, an empty union or contact. A call requires every retained phase to give the same strict order after padding movement. The previous ±1/4 pair now gets a refusal.
+
+At least three intervals contain the true phase under the assumptions. Thus the union contains it, even when the bad mark is on receiver zero. For any allowed movement rate u, the smooth reading increases with the true gap because 1 + u/9766 is positive on these grids. At both ends of the ±1/256 guard, the full movement margin bounds the displacement from phase, including a possible step. A later call therefore excludes all gaps at or below the positive guard. The symmetric argument covers earlier calls. No independence of receiver errors is needed.
+
+### Coverage at that price
+
+Each fresh grid crosses 2200 clock, phase and gap settings with each pick condition. C uses the original spacing. D changes the spacing and reverses the source direction. The comparison intersects all four intervals using the same clock margin. Columns show wrong calls / decisions. Cases include refusals. Two delayed picks violate the one-mark premise.
+
+| Condition | Cases per grid | All four C | T7 C | All four D | T7 D |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Direct | 2200 | 0/627 | 0/467 | 0/646 | 0/474 |
+| One delayed | 8800 | 47/2173 | 0/1948 | 70/1962 | 0/2059 |
+| Two delayed | 13200 | 153/3271 | 89/3170 | 301/3126 | 188/3632 |
+
+With one delay, T7 withheld 6852 and 6741 times. It dropped all 47 and 70 wrong calls and also dropped 559 and 484 correct calls. It recovered 381 and 651 correct calls where the four-way set had been empty. This explains why coverage fell on C but rose on D. Across direct and single-delay settings the lowest T7 coverage in any clock arm and receiver condition was 422/2112 on C and 434/2112 on D, above the proposed 10% floor. There were no protected calls or phase losses. Both rules refused all 8800 single deletions per grid.
+
+Two delays produced 78 and 237 protected calls and 2651 and 5060 phase losses for T7. Errors can cluster. Within one synchronous schedule with two fixed receivers delayed, the worst groups gave 21 errors in 75 decisions (13 refusals) on C and 16 in 44 (44 refusals) on D. Each group has 88 phase and gap settings. These are dependent stress tests, with no estimate of real fault rates.
+
+On the previously examined A and B grids, T7 gave 5600 and 5664 decisions on 35200 direct presentations and 22352 and 22576 on 140800 single delays. No wrong or protected calls occurred there. Minimum complete-condition coverage was 4704/33792 and 4608/33792. The 16 reports for each physical setting preserve the earlier denominators. They provide no extra evidence for this label-blind rule. These results concern order at receiver zero on a known ray. They establish neither source identity nor arrival at an animal.
+
+**Why direction matters.** Here is a diagnostic selected after scoring B. With marks (0, −163, −487, −649), v = −157193529/40001536, H = 48, rho = 1/2048 and J = 5/4, the known ray gives an earlier call. Allow the direction to vary. At R = 2675 m with direction cosine −124/125 relative to the negative axis, phase −3 fits the windows for 25, 75 and 100 m. For each x, the delay is 9766/1500 times (√(R² + x² + 2Rx cosine) − R). The [rational check](../experiments/clock-jump-order/triples.py) verifies the bounds by squaring positive distances. Now v + h exceeds −3, vetoing the earlier call. This is a witness inside the conservative windows, without asserting a common physical step can realize every point inside them.
+
 ## What to check next
 
 For a [timing comparison](../theories/current/shared-rhythm.md), seek published simultaneous bounds on signed relative offsets at alignment and on subsequent changes over each relevant time span. Require four working acoustic channels and an independent movement reference. Include clock segments, unrecoverable cases and independently timed order errors and deferrals. Endpoint agreement alone cannot supply those bounds.
