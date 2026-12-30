@@ -2,31 +2,34 @@
 # run on 30 December 2026 for the update of 30 December 2026; the single number not found (80% on line 84) is in a passage by another author on theories/failed/galapagos-clock.md, which prints 80.01% at 67 pairs and 79.56% at 66; the run after the merge of main at 2b0d7aba3 on 28 December 2026 had 423 numbers, 421 found and 2 found rounded; the run after the merge of main at 35de5484a had 414 numbers, 412 found and 2 found rounded; the run after the merge of main at 191248e73 had 402 numbers, all found; the run of 25 December, after the merge of main at 8e2e750d5, had 259 numbers, all found
 # the guide links this file, so the tool reads it too: the output was written to a file outside the repository and copied here until it no longer changed
 theories/current/chance-summary.md
-  647 numbers on 83 lines with a linked file: 644 found, 2 found rounded, 1 not found
+  656 numbers on 85 lines with a linked file: 650 found, 4 found rounded, 2 not found
   not looked up: 22 years or days of a date, 16 numbers on lines without a linked file
-  168 links to files and folders here: 0 do not lead where they say, 0 lead to a folder or to a file that is not read, 2 lead to a file with more than 1000 different numbers, which is not used
+  171 links to files and folders here: 0 do not lead where they say, 0 lead to a folder or to a file that is not read, 2 lead to a file with more than 1000 different numbers, which is not used
   line 1: 392 has no linked file on its line
   line 3: 5.2 has no linked file on its line
   line 3: 4 has no linked file on its line
   line 11: .05 has no linked file on its line
-  line 84: 80% not on theories/failed/galapagos-clock.md  (but on tools/null-bench.md, linked on line 7; theories/current/fair-chance.md, linked on line 7; theories/current/descent-partners.md, linked on line 16; and 51 more)
-  line 95: .0242 found only as a longer number that rounds to it
-  line 95: .0786 found only as a longer number that rounds to it
-  line 121: 85 has no linked file on its line
-  line 121: 26 has no linked file on its line
-  line 121: 0.3 has no linked file on its line
-  line 121: 7.5% has no linked file on its line
-  line 121: 4% has no linked file on its line
-  line 121: 0.5 has no linked file on its line
-  line 121: 11.8% has no linked file on its line
-  line 121: 8.5% has no linked file on its line
-  line 127: .05 has no linked file on its line
-  line 127: 57 has no linked file on its line
-  line 128: 269 has no linked file on its line
-  line 130: 392 has no linked file on its line
+  line 85: 80% not on theories/failed/galapagos-clock.md  (but on tools/null-bench.md, linked on line 7; theories/current/fair-chance.md, linked on line 7; theories/current/descent-partners.md, linked on line 16; and 51 more)
+  line 89: 88% not on experiments/phase-attraction/sensitivity.md  (but on theories/failed/recipient-clock.md, linked on line 18; theories/failed/third-click.md, linked on line 21; theories/failed/floor-holding.md, linked on line 22; and 15 more)
+  line 89: 1.89% found only as a longer number that rounds to it
+  line 89: 4.7% found only as a longer number that rounds to it
+  line 97: .0242 found only as a longer number that rounds to it
+  line 97: .0786 found only as a longer number that rounds to it
+  line 123: 85 has no linked file on its line
+  line 123: 26 has no linked file on its line
+  line 123: 0.3 has no linked file on its line
+  line 123: 7.5% has no linked file on its line
+  line 123: 4% has no linked file on its line
+  line 123: 0.5 has no linked file on its line
+  line 123: 11.8% has no linked file on its line
+  line 123: 8.5% has no linked file on its line
+  line 129: .05 has no linked file on its line
+  line 129: 57 has no linked file on its line
+  line 130: 269 has no linked file on its line
+  line 132: 392 has no linked file on its line
 
 What a found number is worth
-  numbers of one or two digits: on a file linked on another line of the guide 22785 of 54798 (42%); still found with the last digit raised by one 259 of 404 (64%)
-  numbers of three digits or more: on a file linked on another line of the guide 1953 of 33042 (6%); still found with the last digit raised by one 33 of 243 (14%)
+  numbers of one or two digits: on a file linked on another line of the guide 23222 of 56565 (41%); still found with the last digit raised by one 259 of 408 (63%)
+  numbers of three digits or more: on a file linked on another line of the guide 2007 of 34460 (6%); still found with the last digit raised by one 33 of 248 (13%)
 
-1 pages, 1 numbers or links to look at by hand.
+1 pages, 2 numbers or links to look at by hand.

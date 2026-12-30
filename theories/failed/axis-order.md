@@ -13,6 +13,16 @@ was −0.006970 s per training standard deviation, opposite to the plan.
 These are averages over whole paths sampled at 10 Hz. The small score
 difference does not imply submillisecond sensor accuracy.
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [two faults in the rows of
+S19A](../../experiments/s19a-rows/README.md) repaired the average
+coefficient is +0.0155 s, the planned sign, and with the joined codas
+cut apart too +0.0167 s. The mean error then rises from 0.370900 to
+0.370944 s, or falls from 0.375378 to 0.375277 s. The interval over
+dates includes zero both times (−0.0016 to +0.0014 and −0.0015 to
++0.0016). This gives no more support than before.
+
 ## How the test can fail
 
 A bend in the opening rhythm could accompany a change in the tag wearer's
