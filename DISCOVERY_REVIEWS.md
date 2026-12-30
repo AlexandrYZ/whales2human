@@ -8189,6 +8189,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @kviz781 · [#4146](https://github.com/DenisSergeevitch/whales2human/pull/4146) · No discovery changed and the progress bar is unchanged. [T-4146 · Paired vs. unpaired-annotation coda duration in S19A](theories/failed/s19a-solo-vs-exchange-coda-duration.md): `NOT_SUPPORTED` (`P1` `-0.0855`, `p = 0.3872`, `13` qualifying dates out of `14` input dates; `CHECK_PASS max_diff=1.388e-17`). Reused `S19A` (one tag view per date); Stage 4.
 
+2026-12-30 · @ivanbaluta · [#5090](https://github.com/DenisSergeevitch/whales2human/pull/5090) · No discovery changed. [Separating the read methods](theories/current/late-reads.md) changed the size of a simulated score contrast. No field observation or progress check changed.
+
 2026-12-29 · @ivanbaluta · [#4937](https://github.com/DenisSergeevitch/whales2human/pull/4937) · No discovery changed. [Equal weights across marks](theories/current/pulse-weights.md) preserved both neighbor contributions at 10 Hz after second differences. The change concerns a synthetic score and cannot establish a response by a whale.
 2026-12-29 · @SeiOkami with Codex · [#4942](https://github.com/DenisSergeevitch/whales2human/pull/4942) · No discovery changed. [T-4598 deadline test](experiments/raven-future-noise-deadline/README.md) gives 1 versus 0 target selections after identical prefixes, a 1.237 s lower bound for this synthetic burst. The direct calculation agrees on all six files.
 

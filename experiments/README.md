@@ -2469,6 +2469,10 @@ contrast changes sign when counted from the wearer's final click.
 
 **T-3918 · Three screens for ascent** · @eugeneasib · [#3918](https://github.com/DenisSergeevitch/whales2human/pull/3918) · Six 31 March exclusions raised actual MAE by 0.000282 m through composition and 0.000349 m through refitting. Both gains remained positive until joint motion support left 16 cases, all with zero measured ascent and zero forecasts. [Report and replay](ascent-filters/README.md) · [Plan](ascent-filters/plan.md) · [Output](ascent-filters/result.txt). Review update. Following @crimeacs’s review we found that 19 March supplies 94.1% of both filtered equal-date gains. Training for the held-out 31 March forecasts did not change and 1 April forecasts stayed zero.
 
+## Linear and nearest late reads on the same marks
+
+[T-2648 · Read method comparison](../theories/current/late-reads.md) · [#5090](https://github.com/DenisSergeevitch/whales2human/pull/5090) · @ivanbaluta. Compare 40 ms shifts of pulses and read positions on 638 matched pairs using the same early templates. [Plan](late-reads/plan.md), [replay](../theories/current/late-reads.md#replay) and [output](late-reads/results.txt). Includes the unchanged [renderer](pulse-read/offsets.py) and [direction checks](offset-direction/direction.py) from [#5088](https://github.com/DenisSergeevitch/whales2human/pull/5088).
+
 ## Local and equal mark weights
 
 [T-2648 · Do both neighbor contributions persist?](../theories/current/pulse-weights.md) · [#4937](https://github.com/DenisSergeevitch/whales2human/pull/4937) · @ivanbaluta. Both survived equal weights at 10 Hz after second differences. [Plan](pulse-weights/plan.md), [replay](../theories/current/pulse-weights.md#replay) and [output](pulse-weights/results.txt).
