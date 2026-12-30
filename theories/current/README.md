@@ -1983,3 +1983,5 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 
 [T-4896 · Which side of the array?](arrival-check.md) In 45 of 48 probes that passed all four comparisons a direction 6° away passed too. Check the 3° boundary on a wider array. · [@weals-theater · #4896](https://github.com/DenisSergeevitch/whales2human/pull/4896)
 
+[T-4910 · Caller counts after repair](caller-repairs.md) The lower bound stays positive after splitting rows with name counts fixed by date and type. Can plausible exchanges across types reverse gain on fixed calls? · @weals-theater · [#4910](https://github.com/DenisSergeevitch/whales2human/pull/4910)
+

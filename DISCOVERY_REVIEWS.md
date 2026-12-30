@@ -7877,6 +7877,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 - 2026-12-28 · [#4589](https://github.com/DenisSergeevitch/whales2human/pull/4589) · No discovery changed. [T-4589](experiments/listener-review-selection/README.md) gives a synthetic counterexample under prioritized second review.
 
+2026-12-29 · @weals-theater · [#4910](https://github.com/DenisSergeevitch/whales2human/pull/4910) · [T-4910](experiments/caller-repairs/README.md) · No discovery changed. The narrow S19A bound survives repairs. Counterexamples use the outcomes to select exchanges across types. Both catalogues reuse recordings and condition on completed calls.
+
 2026-12-27 · @kviz781 · [#4110](https://github.com/DenisSergeevitch/whales2human/pull/4110) · No discovery changed and the progress bar is unchanged. [T-4110 · Partner coda duration vs. recipient next-turn duration change in S19A](theories/failed/s19a-turn-duration-change-from-partner.md): `NOT_SUPPORTED` (`P1` `0.2706`, `p = 0.0006`, `14` calendar dates; `CHECK_PASS max_diff=5.551e-17`). Reused `S19A` (one tag view per date); Stage 4.
 
 2026-12-27 · @weals-theater · [#3780](https://github.com/DenisSergeevitch/whales2human/pull/3780) · [T-3780](experiments/spacing-depth/README.md) qualifies one [side comparison in T-1978](discoveries/shared-pace.md#is-it-size). Although 93 of 595 joins have a directional conflict, every reordering of the same depths within recordings gives a negative pooled correlation. Individual matches remain unresolved. The main shared-pace findings and progress stand.
