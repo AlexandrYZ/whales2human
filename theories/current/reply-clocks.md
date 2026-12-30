@@ -86,8 +86,16 @@ puts half of its mass at zero.
 | 80 independent trials, 20% marker misses | Abstain, three-point | Penalize, three-point | Abstain, uniform | Penalize, uniform |
 | --- | ---: | ---: | ---: | ---: |
 | Half common, remainder steady | 14.39% | <0.001% | 11.37% | <0.001% |
+| All common, no following | 57.04% | <0.001% | 57.04% | <0.001% |
 | Half following, remainder steady | 80.61% | 80.61% | 72.02% | 72.02% |
 | Half following, quarter common, quarter steady | 90.47% | 14.75% | 85.07% | 15.65% |
+
+When every exchange has a common shift, neither voice follows the other.
+Abstaining removes the detected shifts and leaves the missed ones to
+decide the test. With one in five shifts missed independently, this gives
+a **57.04% chance of falsely inferring a reply** in a study of 80 trials
+under either noise law. This is a risk for the simulated study as a
+whole, not a fraction of whale calls.
 
 **Why the false alarm bound holds.** Assume independent trials and
 symmetric votes on steady trials. For a common change, every detected
@@ -123,6 +131,15 @@ missing calls near the surface, swapped labels and
 limit the count. It certifies neither identities nor independent trials.
 The 8.98% figure is for eight hypothetical independent exchanges under
 the first noise model. No response test was run on those eight dates.
+
+## External computational check
+
+@raphaelorlev reported an independent implementation with Claude Code
+from the plans and text. It matched the [synthetic results](https://github.com/DenisSergeevitch/whales2human/pull/5131#issuecomment-8221093494)
+and [S19A inventory by date](https://github.com/DenisSergeevitch/whales2human/pull/5131#issuecomment-8221668479)
+without running our code. The first comment prompted us to include
+the all-common row already in [the output](../../experiments/reply-clocks/guard.txt).
+This was an automated check on the same inputs, without human review.
 
 ## What would separate the explanations?
 
