@@ -113,8 +113,8 @@ After inspection we counted B19 row 12 with A15 row 14 and A16 row
 the other row. The second assignment is particularly uncertain.
 A16 row 8 fails its own acoustic gate. The earlier train receives
 both sheet locators in each case. With these choices 34 starts
-remain. Without them the all-spacing count changes from 3/60 to
-6/59. A15 row 15 loses to +25 ms, B21 row 3 to +200 ms. The
+remain. Without them the primary count changes from 3/46 to
+5/45 and the all-spacing count changes from 3/60 to 6/59. A15 row 15 loses to +25 ms, B21 row 3 to +200 ms. The
 additional B19 row 7 loss to +50 ms has a winning opposite view.
 
 For each sheet retain only openings represented there. Count a link

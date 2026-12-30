@@ -49,6 +49,7 @@ its first three matched pairs reach a digital limit.
 | --- | ---: | ---: |
 | Beat shifted clocks, reconcile two possible suffixes | 34 | 3 / 46 |
 | Also allow two losses to shifted clocks | 36 | 5 / 48 |
+| Instead keep possible suffixes separate, still require clock wins | 35 | 5 / 45 |
 | Primary plus the envelope requirement | 8 | 0 / 5 |
 | Primary excluding opening pairs near a rail | 17 | 0 / 14 |
 
