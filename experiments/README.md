@@ -69707,6 +69707,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4867 · Edge-to-interior interval ratio vs. duration in single-view 5-click S19A codas (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s19a-5click-edge-vs-int-dur.md) · [Frozen plan](s19a-5click-edge-vs-int-dur/plan.md) · [Score](s19a-5click-edge-vs-int-dur/score.py) · [Independent check](s19a-5click-edge-vs-int-dur/check.py) · [PR #4867](https://github.com/DenisSergeevitch/whales2human/pull/4867)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s19a-5click-edge-vs-int-dur/score.py --self-test
+python3 experiments/s19a-5click-edge-vs-int-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-5click-edge-vs-int-dur.json"
+python3 experiments/s19a-5click-edge-vs-int-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-5click-edge-vs-int-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.1089` (`p=0.1855`, `14` units, `2382` items), `CHECK_PASS max_diff=2.841e-17`.
+
 ### T-4865 · Log ratio ln(ICI3 / ICI2) vs. total duration in one-copy Dominica 5R1 codas (S01) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s01-5r1-ici32-vs-dur.md) · [Frozen plan](s01-5r1-ici32-vs-dur/plan.md) · [Score](s01-5r1-ici32-vs-dur/score.py) · [Independent check](s01-5r1-ici32-vs-dur/check.py) · [PR #4865](https://github.com/DenisSergeevitch/whales2human/pull/4865)
