@@ -20,7 +20,7 @@ We found it because a program that listens for [sperm whales off Oregon](https:/
 
 *Times are UTC, to whole seconds. One file every two hours, its first megabyte, that is 4 to 15 seconds ([`days.csv`](days.csv)). Around the first and the last the whole files ([`edges.csv`](edges.csv)). [`survey.py`](survey.py) asked for them.*
 
-Between the first and the last no file is without headers, and beside them none has any. The last files before, of 25 January, end at about 16:22 and are good to their end. Then there is a gap in the archive. The first files after it have headers from their first hundredth of a second on. Those of 10 February 19:50 have them until they break off a minute later, and the next ones have none. So the fault came and went with a stop of the recording, at all five at the same time.
+All 790 files between the first and the last of which we read the first megabyte have headers, and none of the 185 beside them has any. The last files before, of 25 January, end at about 16:22 and are good to their end. Then there is a gap in the archive. The first files after it have headers from their first hundredth of a second on. Those of 10 February 19:50 have them until they break off a minute later, and the next ones have none. So the fault came and went with a stop of the recording, at all five at the same time.
 
 HYDBBA106 on the Oregon Shelf has no files in these weeks.
 
@@ -40,8 +40,8 @@ This fits a program that began to read each packet three bytes too early and so 
 ```sh
 pip install numpy obspy
 out=$(mktemp -d)
-curl -O "https://rawdata.oceanobservatories.org/files/CE04OSBP/LJ01C/HYDBBA105/2022/02/05/OO-HYEA1--YDH-2022-02-05T12:00:00.000015.mseed"
-python3 mend.py OO-HYEA1--YDH-2022-02-05T12:00:00.000015.mseed "$out"
+curl -fS --output "$out/raw.mseed" "https://rawdata.oceanobservatories.org/files/CE04OSBP/LJ01C/HYDBBA105/2022/02/05/OO-HYEA1--YDH-2022-02-05T12:00:00.000015.mseed"
+python3 mend.py "$out/raw.mseed" "$out/mended"
 ```
 
 Or in Python, for the samples of one trace: `sound, places = mend.mend(samples)`. A file of five minutes takes a few seconds and 0.7 GB of memory.
