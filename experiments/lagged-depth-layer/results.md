@@ -1,6 +1,6 @@
 # How much depth information survives from the previous recording?
 
-31 December 2026, NEW, @antonakulov with OpenAI Codex.
+31 December 2026, T-5200, [#5200](https://github.com/DenisSergeevitch/whales2human/pull/5200), @antonakulov with OpenAI Codex.
 [Plan](plan.md) frozen in `cc6eb20b018d144601469ae39298b2896c7a058e`
 before scoring. [Full output](summary.txt), [parent finding](../../discoveries/depth-from-clicks.md),
 [listener guide](../../theories/current/listener-summary.md).
