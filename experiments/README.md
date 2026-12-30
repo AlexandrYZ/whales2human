@@ -30,6 +30,8 @@
 
 [W01 Reader 2 follow-up coverage](w01-r2-coverage/README.md) ([#4635](https://github.com/DenisSergeevitch/whales2human/pull/4635)). Identical late planted arrivals give 3/0 with Reader 2 and 3/3 with equal one-second windows. Published S08 summaries supply no matched peers. Run `python -I experiments/w01-r2-coverage/check.py` offline.
 
+[T-5078 · Check eligibility at the second click](gap-score-audit.md) · [#5078](https://github.com/DenisSergeevitch/whales2human/pull/5078). Recount the exclusions in [#5076](https://github.com/DenisSergeevitch/whales2human/pull/5076) and check both rendered pages.
+
 [T-4596 · Repeated checks in a listener-sign audit](listener-audit-checkpoints/README.md). Exact synthetic replay and independent recount. Expect 2.211% repeated versus 2.168% terminal.
 
 [T-4608 · Fresh listener-audit draws](listener-audit-restarts/README.md) · [Plan](listener-audit-restarts/plan.md). Run `python3 -I experiments/listener-audit-restarts/audit.py`. At cutoff 1/40, expect 2.168% passage for one draw and 9.937% for up to 40.
@@ -7435,6 +7437,8 @@ See the [T-1869 matched-dive buzz follow-up](../theories/current/orca-buzz-catch
 [T-2811 · Is the plan in our history before the result?](plan-first/README.md#repeat-it)
 
 [T-2598 · Plans written after the rule on methods: 16 recalculated from the text](text-after-rule/README.md)
+
+[T-5074 · Thirty papers read again: what our two reading pages had left out](papers-again/README.md)
 
 [T-1541 · Do our pages say what the cited papers say? 64 statements read against their papers](source-quotes/README.md)
 
@@ -66870,6 +66874,10 @@ Under a minute each. Expect `main: score -0.070, p 0.7089, own share 0.00 (0.00 
 ## Can boat click times pick out tag dives in 2015?
 
 [T-2648](boat-2015/README.md) · [#4620](https://github.com/DenisSergeevitch/whales2human/pull/4620) · @ivanbaluta. Compare 41 boat files with 58 dive openings before checking dates. Five links fit the clock on three days. A [post hoc check](boat-2015/README.md#a-match-23-minutes-into-a-dive) found file 27 matched 090c about 23 minutes into a dive. At 15 ms a perfect fit to the wrong day beat both rivals. The [plan](boat-2015/plan.md) and [replay](boat-2015/README.md#replay) use S120, S429C and S1645B outside the checkout. This does not identify the caller.
+
+## Can one timing step explain the two groups in file 27?
+
+[T-2648](timing-bands/README.md) · [#5081](https://github.com/DenisSergeevitch/whales2human/pull/5081) · @ivanbaluta. A single cut leaves 22 errors against two allowed in the 090c match from #4620. [Plan](timing-bands/plan.md), [replay](timing-bands/README.md#replay) and [counts](timing-bands/results.txt).
 
 ## Can tail photographs exclude a five-second clock error?
 
