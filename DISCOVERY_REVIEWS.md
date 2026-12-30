@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-30 · @SeiOkami with Codex · [#5176](https://github.com/DenisSergeevitch/whales2human/pull/5176) · No discovery changed. [T-1764 · Hawaii coda gate and adjacent alerts](experiments/recheck-hawaii-coda-gate-adjacent-alerts/README.md) gives 140 pairs vs 141.92 expected at fixed local candidate supply. The planned excess failed on previously used background minutes. The archive does not establish biological false alarms. No progress check changed.
+
