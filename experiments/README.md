@@ -26659,6 +26659,8 @@ In `identity.csv` filter `both=1` for the same-day pair comparison. Multiple row
 
 ## April coda clock
 
+[T-4954 · Hourly interruptions at a missing start](hourly-gaps/README.md) · [Plan](hourly-gaps/plan.md) · [Test another series](hourly-gaps/method.md) · [All windows](hourly-gaps/check.txt) · [Independent test](hourly-gaps/exact.md).
+
 [T-429 report](../theories/current/coda-clock.md) · [Plan](coda-clock-plan.md) · [Post hoc checks](coda-clock-check.md)
 
 Use an external directory `D` and Python 3.11 or newer. The replay used
