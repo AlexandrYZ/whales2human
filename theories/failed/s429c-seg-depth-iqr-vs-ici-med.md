@@ -16,8 +16,33 @@ Within qualifying deep segments (`z >= 200 m` per click, `>= 30` clicks, `>= 300
 
 ## Interpretation & Scope
 - `S429C` (`clall.txt` SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`, `ListOfTagsUsed.txt` SHA-256 `4756564011fa6dbadb4ede563cff1a285bfb3eccf4001f0fda25c4308ad58eb6`) filters every click strictly to `z >= 200 m` (`z >= 400 m` in `G2`, and `G4` restricted strictly to documented non-Azores tags in `ListOfTagsUsed.txt`) before segmenting at gaps `>= 300 s` and retaining segments with `>= 30` clicks and `>= 300 s` duration.
-- Post-review follow-up sensitivities (retaining the original tag-level table above): (1) restricting `G2` (`z >= 400 m`) to tags listed in `ListOfTagsUsed.txt` yields `67` tags and `693` segments (`p = 0.0025` vs. `0.0114` unscreened), while `G1` (`>= 10` segments/tag) and `G3` (`Azores`) still fail the threshold; (2) grouping the `96` primary tags into their `74` deployment-date prefixes (averaging tag scores within each date prefix before sign flips) yields the same positive direction and confirms that date-level clustering does not change the overall `NOT_SUPPORTED` verdict.
 - No discovery or translation check changed. This is a single-tag foraging-click measurement with no listener-response claim.
+
+
+## Post-Review Follow-Up Sensitivities (Non-Decisive; Planned `NOT_SUPPORTED` Verdict Preserved)
+Reproducible via `python3 experiments/s429c-seg-depth-iqr-vs-ici-med/followups.py --data-dir "$DATA_DIR"`:
+
+### Follow-Up A: Listed Tags Only (`ListOfTagsUsed.txt`)
+All five listed-tag panels are positive with `p < 0.01` (`G1`: `31` tags, `455` segments, `p = 0.0055`; `G2`: `67` tags, `693` segments, `p = 0.0025`; `G3`: `23` Azores tags, `p = 0.0020`).
+
+| Spec | Listed tags | Segments | Mean stat | 95% CI | Two-sided sign-flip `p` | Positive |
+| --- | ---: | ---: | ---: | --- | ---: | ---: |
+| `P1` | 68 | 732 | 0.2044 | [0.1150, 0.2921] | 0.0001 | 43/68 |
+| `G1` | 31 | 455 | 0.1944 | [0.0724, 0.3136] | 0.0055 | 20/31 |
+| `G2` | 67 | 693 | 0.1472 | [0.0559, 0.2361] | 0.0025 | 41/67 |
+| `G3` | 23 | 301 | 0.2686 | [0.1141, 0.4076] | 0.0020 | 16/23 |
+| `G4` | 45 | 431 | 0.1716 | [0.0630, 0.2832] | 0.0053 | 27/45 |
+
+### Follow-Up B: Original Tag Scores Grouped by Deployment-Date Prefix
+Averaging original tag scores within each deployment-date prefix (`74` dates for `P1`, `65` dates for `G2` with `p = 0.0090`, `33` dates for `G4` with `p = 0.0355`):
+
+| Spec | Date prefixes | Segments | Mean stat | 95% CI | Two-sided sign-flip `p` | Positive |
+| --- | ---: | ---: | ---: | --- | ---: | ---: |
+| `P1` | 74 | 1170 | 0.1773 | [0.0981, 0.2597] | 0.0002 | 47/74 |
+| `G1` | 46 | 844 | 0.1742 | [0.0733, 0.2723] | 0.0025 | 30/46 |
+| `G2` | 65 | 973 | 0.1246 | [0.0307, 0.2167] | 0.0090 | 39/65 |
+| `G3` | 20 | 301 | 0.2832 | [0.1283, 0.4269] | 0.0017 | 14/20 |
+| `G4` | 33 | 431 | 0.1437 | [0.0191, 0.2718] | 0.0355 | 19/33 |
 
 ## Strongest Limitation & Next Decisive Test
 - Reused `S429C` click tables contain single-tag click times and depths without synchronous neighbor tracks, so foraging-segment correlations cannot test inter-whale communication.
