@@ -8533,6 +8533,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivanbaluta · [#4731](https://github.com/DenisSergeevitch/whales2human/pull/4731) · No discovery changed. [Holding the unchanged pulse count fixed](theories/current/pulse-masks.md) left the effect of overlap on the stage gap unresolved. Random selection reduced accuracy at 10 Hz after second differences. No field recordings entered this comparison.
 
+2026-12-30 · @ivanbaluta · [#5125](https://github.com/DenisSergeevitch/whales2human/pull/5125) · No discovery changed. [Noise in the forecast divisor](theories/current/divisor-forecast.md) tested the effect of sharing normalization noise in a synthetic calculation. No source or listener evidence changed. No progress check passed.
+
 2026-12-28 · @weals-theater · [#4276](https://github.com/DenisSergeevitch/whales2human/pull/4276) · [T-4276](experiments/metric-reply/README.md) · No discovery changed. The 47 direct-path exclusions depend on geometry beyond receiver baselines and metric constraints. The broader network examples need not be physical. No change to #4242 under its stated assumptions.
 
 2026-12-29 · @ivanbaluta · [#4699](https://github.com/DenisSergeevitch/whales2human/pull/4699) · No discovery changed. [Swapping the two parts of a split pulse](theories/failed/split-amplitude-swap.md) widened the gap between training and late scoring at 10 Hz after second differences, opposite to prediction. The increase did not carry over to 12.5 Hz. This synthetic check gives no estimate of field timing precision.
