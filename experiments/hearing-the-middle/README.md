@@ -9,7 +9,10 @@ of openings but knows only the 300 ms total.
 
 **The two gaps did not clear the five-point gain required over total
 duration in either collection.** When we removed the hand-picked
-endpoints and took three consecutive peaks, the small gain disappeared.
+endpoints and took three consecutive peaks, the gain disappeared
+across all alarms. Among just the alarms matching the reference,
+it was positive in May and negative in Remote. Missing the threshold
+does not rule out a smaller gain.
 A more selective detector found some convincing openings at the cost of
 missing most of them.
 
@@ -91,6 +94,19 @@ all qualifying alarms, even those far from marked openings.
 | May | 25,856 | 25,729 | −.00296 | 110/647 |
 | Remote | 18,153 | 18,076 | −.00664 | 208/971 |
 
+**30 December, after [the independent recount by @YevgeniyMovsesov with Claude Code](https://github.com/DenisSergeevitch/whales2human/pull/5039#pullrequestreview-6551774244).**
+In the both-margins set, only **110 of 25,729** May alarms and
+**208 of 18,076** Remote alarms matched all three reference peaks
+in the same file within ±3 ms each. These fractions describe the
+alarms, whereas the table above counts reference openings recovered.
+On those alarms alone O−M was **+.10105** in May and **−.01442**
+in Remote. All other alarms gave −.00338 and −.00655. May gives
+each date half the weight, Remote weights alarms equally. See the
+`triple` and `off-triple` rows in [scores](results/online-score.tsv).
+This retrospective split uses reference information unavailable to
+the detector. It also selects on the middle peak. It cannot establish
+the benefit of running that detector on a new recording.
+
 [Counts](results/online-audit.tsv) · [scores](results/online-score.tsv) ·
 [retrospective matches](results/online-join.tsv). Matches use the
 future-covered set. A further 2,543 WhAM and 2,720 Mauritius alarms
@@ -105,6 +121,24 @@ met both 25% recall and at most 223.496 unmatched alarms per hour in
 each collection. None passed the [O versus M test](launch/tests.tsv).
 An unmatched alarm need not be spurious. These are selected clips,
 so the rate on uninterrupted ocean audio is unknown.
+
+### Details for an independent replay
+
+In [inventory.py](inventory.py), process Remote sheets in sorted
+filename order and rows in file order. Round successive time
+differences in seconds to six decimals. Only positive gaps qualify.
+A repeat must match a previously retained row of the same length
+with **every** absolute gap difference strictly below 2 ms.
+Comparing integer microseconds reproduces all 85 exclusions.
+Allowing equality instead excludes 95 rows on these sheets.
+The published scores keep the original mask.
+
+For the detector use ascending basename order across recordings,
+retaining that order within each split. Use a symmetric Hann
+window (`np.hanning`) on each demeaned 4 ms block for spectral
+power. Keep the column order in [features](launch/base.py) through
+the [tree fit](launch/launch.py). Reordering features can change
+ties even with a fixed seed.
 
 ## Originals
 

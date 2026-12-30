@@ -52,6 +52,19 @@ def main():
         assert (round(a, 6), round(s, 6)) == (expected, streamed)
         print(panel, "O minus M, anchored and consecutive", round(a, 6), round(s, 6))
 
+    for panel, total, n, matched, other in [
+        ("May", 25729, 110, 0.101045, -0.003382),
+        ("Remote", 18076, 208, -0.014423, -0.006548),
+    ]:
+        for tag, count, value in [("triple", n, matched), ("off-triple", total - n, other)]:
+            pair = {
+                r["model"]: r for r in online
+                if r["panel"] == panel and r["phone"] == "1"
+                and r["subset"] == tag and r["model"] in ("O", "M") and r["vs"] == "0"
+            }
+            assert all(int(r["n"]) == count for r in pair.values())
+            assert round(gain(pair), 6) == value
+            print(panel, tag, count, value)
     joined = read("results/online-join")
     assert sum(int(r["issues"]) for r in joined) == 43900
     assert sum(int(r["rows_triple"]) for r in joined) == 318

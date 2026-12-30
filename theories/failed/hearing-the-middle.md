@@ -25,7 +25,11 @@ least five points in each collection. On 20 May, duration alone actually
 won by four points. Equal weight for 23 May, with only 135 openings,
 lifts the May average. The [third comparison](../../experiments/hearing-the-middle/results/online-score.tsv)
 scores all 43,805 alarms with both margins, including overlaps and
-unmatched sounds. The population has changed.
+unmatched sounds. The population has changed. Among only the
+[318 alarms matching reference triples](../../experiments/hearing-the-middle/README.md#finding-the-opening-from-sound)
+the gains were +10.10 points in May and −1.44 in Remote. Selecting
+that subset requires the reference. The failed threshold does not
+exclude a smaller effect.
 
 A [more selective detector](../../experiments/hearing-the-middle/launch/README.md)
 shows why counting misses matters. On an example chosen after inspecting
