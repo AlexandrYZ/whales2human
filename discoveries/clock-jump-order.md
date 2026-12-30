@@ -230,6 +230,27 @@ For one delay the certificate withheld 6750 and 6717 times with T8. Its lowest c
 
 **A second bad pick can make the new rule worse.** On 13200 double delays per grid the known-ray error counts rose from 85/2122 to 662/4275 on E and from 85/2232 to 424/4347 on F. The certificate also failed, with 28/1278 versus 28/2754 on E and 20/1300 versus 20/2976 on F. Verify the one-pick limit separately or withhold. These are dependent artificial cases. They provide no field frequencies, calibration of actual clock jumps or evidence of listener behavior.
 
+## When the coverage floor is impossible
+
+**With one arbitrary acoustic mark, a rule safe for every allowed history cannot reach 10% in two oblique strata.** This is a limit on the information in the five stamps. It holds even if the solver can enforce a single physical reset exactly. [Plan 86e3bdf3](https://github.com/eugeneasib/whales2human/commit/86e3bdf3ade6e304f9eb4c57dd349cc17266df51) · [replay](../experiments/clock-jump-order/README.md#oblique-replay)
+
+Take the earlier E and F designs with sources off the receiver line, q = ±4/5. A rule sees four integer marks, a movement reading and the bounds. There is no independent event sequence, segment label or known direction. For each input outside the protected band we looked for **another physical history with the same five readings and the opposite order**, also outside the band. Such a pair forces a refusal if both histories are allowed. The alternatives need only satisfy the stated bounds. They can lie between the generator's fixed grid points.
+
+| F, q = +4/5, drift and reset | Inputs | Protected | Opposite order allowing one arbitrary mark | Most possible calls | Opposite order allowing only one delay up to 4 samples | Most possible calls with that restriction |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Direct | 2112 | 576 | 1342 | 194 (9.19%) | 1154 | 382 (18.09%) |
+| Late at zero | 2112 | 576 | 1332 | 204 (9.66%) | 1196 | 340 (16.10%) |
+
+The 10% floor needs 212 calls in each row. Even the direct row fails under the broader promise since a rule cannot know that every mark in that row is direct. These are **upper bounds**. The search only certifies some collisions. A missing witness never licenses a call. With the delay-only restriction no tested ceiling fell below 10%, leaving feasibility open. Stricter input assurances could matter, but the array cannot certify them from these marks.
+
+### One example with no delayed pick
+
+Selected for illustration on E. Hold the source at 1625 m with q = +4/5. Use phase 5/128, both rate parameters +1/1024, age 28 s and a step of −3/2 samples at −1/32. The acoustic marks are (0, 131, 395, 528). A movement at gap −19/16 gives the reading 3190911/8421376. A second movement gap
+
+    −19/16 + (3/2)/(1 + 1/(1024 × 9766)) ≈ +0.3125
+
+gives exactly the same reading on the **same clock**. The extra ramp cancels the backward step. These are two separate histories. The second gap illustrates the continuous model. The restricted search also has a witness with phase and drift zero, the same step at −1/512 and gap equal to the positive reading. None of the three requires an echo. The calculation concerns ordering at the reference receiver. It does not assign a caller, establish arrival at an animal or estimate how often resets occur.
+
 ## What to check next
 
 For a [timing comparison](../theories/current/shared-rhythm.md), seek published simultaneous bounds on signed relative offsets at alignment and on subsequent changes over each relevant time span. Require four working acoustic channels and an independent movement reference. Include clock segments, unrecoverable cases and independently timed order errors and deferrals. Endpoint agreement alone cannot supply those bounds.

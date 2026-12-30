@@ -95,3 +95,20 @@ python3 -I -B experiments/clock-jump-order/midpoint.py
 This imports the frozen grid helpers from triples.py. Each of the 240 rows names the grid, arm, input, direction test and rule. The eleven counts are cases, decisions, missing, empty or lacking a witness, ambiguous, wrong order, protected calls, true location excluded on complete inputs, decisions gained, dropped and reversed vs T7. True location means reference phase under T7 and midpoint under T8. The lower convexity bound is rounded outward by allowing equality. Using a strict edge when the inner receiver is beyond zero did not change any exclusion count.
 
 For example, on E with a reset and the last pick late, the certificate gains 312 decisions, going from 128 to 440 out of 2112. On F the gain is 328, from 126 to 454. There are no wrong calls in either comparison. A separately implemented local integer replay using the absolute clocks of triples_check.py matched all 240 rows. The supplied rational script is sufficient for reproduction.
+
+## Oblique replay
+
+[Search design](midpoint-plan.md) · [coverage bounds and exact example](../../discoveries/clock-jump-order.md#when-the-coverage-floor-is-impossible)
+
+```sh
+python3 -I -B experiments/clock-jump-order/midpoint.py --oblique
+```
+
+Each of 40 W rows gives grid, sign of q, clock arm, pick condition, N inputs, P protected, C_A and C_L opposite-order inputs for one arbitrary mark and one bounded delay respectively. Subtract P and **one** C from N to get the corresponding coverage numerator ceiling. C_L is included in C_A. Keep the two clock arms and the individual strata separate.
+
+| Arm | N | P | C_A | C_L | Range of ceilings A | Range of ceilings L |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Synchronous | 1760 | 480 | 859 | 692 | 16–26 of 88 | 17–40 of 88 |
+| Drift and reset | 42240 | 11520 | 25390 | 22625 | 194–334 of 2112 | 332–486 of 2112 |
+
+The code eliminates q by comparing every lower line with every upper line in reciprocal range. For a fixed gap sign the movement step status is constant over the search interval. Since |v| < 6.5 and trial movement origins have magnitude at most 9.5, the upper gap limit of 16 always holds. Only the most favorable feasible origin for each sign and promise is needed. The replay verifies each used witness by exact forward comparisons. A separate local Codex calculation clipped polygons in the two coordinates and merged open intervals of movement readings. All 40 rows agreed. The 240 previous axial rows are unchanged. Reused E/F settings, repeats and the sign choices form a sensitivity check on dependent artificial inputs.

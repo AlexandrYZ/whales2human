@@ -1,7 +1,7 @@
 """T-5119. One common step, one suspect pick. See midpoint-plan.md."""
 from collections import defaultdict
 from fractions import Fraction as F
-from functools import cache
+from functools import cache, lru_cache
 from itertools import combinations
 from math import floor
 from pathlib import Path
@@ -131,7 +131,227 @@ def run(grid, R, offset, H, den, jump, delay, sizes):
         print("ROW", grid, *key, *row)
 
 
+# Oblique follow-up. Count identical inputs from opposite physical orders.
+CUTS = [sign*t for t in (F(1, 512), 64, 260, 460) for sign in (-1, 1)]
+TICKS = 32
+SCALE = TICKS*RATE
+DEN = 2*300*SCALE**2
+
+
+def reached(R, q, x, t):
+    """Direct offset >= t, including negative offsets."""
+    rhs = R+t/K
+    return rhs <= 0 or R*R+2*R*x*q+x*x >= rhs**2
+
+
+def observed(R, q, s, H, r, a, cut, delay, bad):
+    marks = []
+    for i, (x, b) in enumerate(zip(LINE, (0, r, -r, r))):
+        extra = delay if bad == i else 0
+        change = 0 if cut is None else reached(R, q, x, cut-extra)-(cut <= 0)
+        origin = s+b*H+a*change
+        slope = 1+b/RATE
+        def at(k):
+            return reached(R, q, x, (k-F(1, 2)-origin)/slope-extra)
+        lo, hi = -1024, 1024
+        assert at(lo) and not at(hi)
+        while hi-lo > 1:
+            k = (lo+hi)//2
+            if at(k):
+                lo = k
+            else:
+                hi = k
+        marks.append(lo)
+    return tuple(marks)
+
+
+@cache
+def line(x, tick):
+    # Q(t,x,w) times DEN, with t=tick/32 and w=1/R.
+    p = 1500*tick
+    k = 300//x
+    return 2*p*SCALE*k, (p*p-(x*SCALE)**2)*k
+
+
+@lru_cache(maxsize=32768)
+def region(sign, bins, bad, late):
+    """Eliminate q using every lower/upper pair. Keep the open w interval."""
+    low = [(DEN*(16*sign-1)//20, 0)]
+    high = [(DEN*(16*sign+1)//20, 0)]
+    for i, (x, k) in enumerate(zip(LINE[1:], bins), 1):
+        if i == bad and not late:
+            continue
+        low.append(line(x, k-16-(128 if i == bad else 0)))
+        high.append(line(x, k+16))
+    l, m, h, n = 0, 1, 1, 1000
+    for p, r in low:
+        for t, u in high:
+            # (r-u)w < t-p with l/m < w < h/n.
+            b, a = r-u, t-p
+            if b > 0 and a*n < h*b:
+                h, n = a, b
+            elif b < 0 and (-a)*m > l*(-b):
+                l, m = -a, -b
+            elif not b and a <= 0:
+                return None
+            if l*n >= h*m:
+                return None
+    return (l, m, h, n), low, high
+
+
+@lru_cache(maxsize=4096)
+def ref_delay(mark, j, step, cut):
+    # First possible delay in each clock segment. Include 4 and equality at cut.
+    for after in (False, True):
+        start = 32*mark-16-j-step*(after-(cut <= 0))
+        tick = max(start, 0, 32*cut if after else 0)
+        if tick <= 128 and tick < start+32 and (tick >= 32*cut) == after:
+            return F(tick, 32)
+    return None
+
+
+@cache
+def histories(marks, jump):
+    """For each sign and promise keep the most favorable movement origin."""
+    sign = 1 if marks[1] > 0 else -1
+    assert all(sign*k > 90 for k in marks[1:])
+    # Two or more nonreference picks are direct. The other band is impossible.
+    best = {}
+    J = int(32*jump)
+    for step in sorted({-J, 0, J}):
+        for cut in (CUTS if step else [64]):
+            def delta(t):
+                return step*((t >= cut)-(cut <= 0))
+            rel = tuple(32*k-delta(sign*t) for k, t in zip(marks[1:], (130, 390, 520)))
+            for j in range(-256, 257):
+                bins = tuple(k-j for k in rel)
+                direct = -16 <= j-32*marks[0] < 16
+                for bad in range(4 if direct else 1):
+                    box = region(sign, bins, bad, False)
+                    if box is None:
+                        continue
+                    for late in (False, True):
+                        if late:
+                            if bad == 0 and ref_delay(marks[0], j, step, cut) is None:
+                                continue
+                            box = region(sign, bins, bad, True)
+                            if box is None:
+                                continue
+                        for target in (-1, 1):
+                            # All e < |d'| < 16 on one side of zero have the
+                            # same step status as the corresponding unit gap.
+                            k = j+delta(target)
+                            key = target, late
+                            if key not in best or target*(k-best[key][0]) < 0:
+                                best[key] = k, j, step, cut, bad, bins
+    return best
+
+
+@cache
+def verify_fit(marks, late, spec):
+    k, j, step, cut, bad, bins = spec
+    sign = 1 if marks[1] > 0 else -1
+    (l, m, h, n), low, high = region(sign, bins, bad, late)
+    w = (F(l, m)+F(h, n))/2
+    R = 1/w
+    q = (max(p+r*w for p, r in low)+min(p+r*w for p, r in high))/(2*DEN)
+    assert R > 1000 and F(3, 4) < sign*q < F(17, 20)
+    s, a = F(j, 32), F(step, 32)
+    for i, (x, mark) in enumerate(zip(LINE, marks)):
+        if i == bad and not late:
+            continue
+        def matches(extra):
+            change = reached(R, q, x, cut-extra)-(cut <= 0)
+            lo = mark-F(1, 2)-s-a*change-extra
+            return reached(R, q, x, lo) and not reached(R, q, x, lo+1)
+        if i != bad:
+            assert matches(0)
+        elif i == 0:
+            assert matches(ref_delay(mark, j, step, cut))
+        else:
+            # Five translates of a unit bin cover the expanded window.
+            assert any(matches(delay) for delay in range(5))
+
+
+def collision(marks, v, target, jump, late):
+    assert abs(v) < F(13, 2)  # all trial origins are within +/-9.5
+    witness = histories(marks, jump).get((target, late))
+    if witness is None:
+        return False
+    k, j, step, cut, *_ = witness
+    d = v-F(k, 32)
+    if target*d <= E:
+        return False
+    assert abs(d) < 16 and abs(step) <= 32*jump
+    assert v == F(j, 32)+d+F(step, 32)*((d >= cut)-(cut <= 0))
+    verify_fit(marks, late, witness)
+    return True
+
+
+def oblique_controls():
+    # Illustration selected after the design. All four marks are direct.
+    v = F(3190911, 8421376)
+    d, s, r, c, a = -F(19, 16), F(5, 128), F(1, 1024), -F(1, 32), -F(3, 2)
+    d2 = d-a/(1+r/RATE)
+    assert d < c < 0 < d2
+    for gap, phase, drift, cut in [(d, s, r, c), (v, F(0), F(0), -F(1, 512)),
+                                    (d2, s, r, c)]:
+        marks = observed(1625, F(4, 5), phase, 28, drift, a, cut, 0, -1)
+        assert marks == (0, 131, 395, 528)
+        assert phase+gap+drift*(28+gap/RATE)+a*((gap >= cut)-1) == v
+    # Q at a cut is affine in 1/R. Check both ends, including the limit.
+    assert ref_delay(1, 0, 32, F(1, 512)) == F(1, 512)
+    assert ref_delay(4, -16, 0, 64) == 4
+    assert ref_delay(0, 16, 0, 64) is None
+    for sign in (-1, 1):
+        for x, proxy in zip(LINE[1:], (130, 390, 520)):
+            for cut in [*CUTS, -90, 90]:
+                for delay in (0, 4):
+                    t = (cut-delay)/K
+                    for w in (0, F(1, 1000)):
+                        edge = (t+(t*t-x*x)*w/2)/x
+                        for q in (F(3, 4), F(17, 20)):
+                            assert (q*sign >= edge) == (sign*proxy >= cut)
+
+
+def oblique(grid, R, offset, H, den, jump, delay, sizes):
+    gaps = [F(0)]+[n*sign*E for n in sizes for sign in (-1, 1)]
+    for sign in (-1, 1):
+        q = F(4*sign, 5)
+        for bad in range(-1, 4):
+            case = "direct" if bad < 0 else "late"+str(bad)
+            counts = dict(sync=[0]*4, reset=[0]*4)
+            for arm, r, u, a, cut in schedules(-1, den, jump, sizes[1]):
+                for i in range(-4, 4):
+                    s = F(16*i+offset, 128)
+                    m = observed(R, q, s, H, r, a, cut, delay, bad)
+                    for d in gaps:
+                        row = counts[arm]
+                        row[0] += 1
+                        if abs(d) <= E:
+                            row[1] += 1
+                            continue
+                        z = 0 if cut is None else (d >= cut)-(cut <= 0)
+                        v = s+d+u*(H+d/RATE)+a*z
+                        target = -1 if d > 0 else 1
+                        broad, late = (collision(m, v, target, abs(a), law)
+                                       for law in (False, True))
+                        assert not late or broad
+                        row[2] += broad
+                        row[3] += late
+            for arm, row in counts.items():
+                n, p, a, l = row
+                assert (n, p) == ((88, 24) if arm == "sync" else (2112, 576))
+                assert 0 <= l <= a <= n-p
+                print("W", grid, sign, arm, case, *row)
+
+
 if __name__ == "__main__":
     check()
-    for grid, spec in GRIDS.items():
-        run(grid, *spec)
+    if sys.argv[1:] == ["--oblique"]:
+        oblique_controls()
+        for grid, spec in GRIDS.items():
+            oblique(grid, *spec)
+    else:
+        for grid, spec in GRIDS.items():
+            run(grid, *spec)
