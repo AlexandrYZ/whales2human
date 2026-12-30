@@ -60549,6 +60549,10 @@ openings of [#2](../theories/current/one-minute-departure.md). The check prints
 On S19A both programs recover 20 distinct starts, eight hits for W01 and
 13 at click nine. The independent recount lists every winning click.
 
+## W01 next-start agreement across annotation releases
+
+[Report and replay](../theories/current/w01-next-role-transfer.md) · [Frozen plan](w01-next-role-transfer/plan.md). On the pinned S19A and S01 tables the independent check recovers ten shared targets. Both tables give three slowdown hits and six click-nine hits.
+
 ## W01 closing cue and the next start
 
 [T-463](../theories/failed/w01-listener-start.md) uses the
