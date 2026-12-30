@@ -16,7 +16,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ENTRANCE = ("2022", "2023", "2024")  # the recorders in the Northeast Channel, the entrance of the Gulf of Maine
 SHORT, LONG = 3.3, 4.3  # ms. T-2310 of @abarsegov trusts nothing under the second
 STRONG, LEAD = 12.0, 2.0  # his rule: the best peak from 4.3 to 9 ms is so many times the scatter, and so many times the next one
-SAME = 0.1  # ms, his limit for one whale
+SAME = 10  # hundredths of a ms. Two spacings are the same if they lie less apart, his limit for one whale
 FAINT = 3  # times the scatter, the faintest peak that is written down
 HOURS, AWAY = 3, (-168, -120, 120, 168)  # to other recordings, and as many hours away for chance
 APART, NEAR, NEXT = 25, 10, 0.5  # degrees to the next track, degrees by which the bearing may change, hours to the next recording
@@ -114,6 +114,9 @@ def table():
     return w
 
 
+hundredths = lambda v: np.rint(100 * np.asarray(v, float))
+
+
 def rule(p, strong=STRONG, lead=LEAD):
     """The spacing by the rule of T-2310, or nothing"""
     p = p[(p[:, 0] > LONG) & (p[:, 0] < 9)]
@@ -121,7 +124,7 @@ def rule(p, strong=STRONG, lead=LEAD):
 
 
 def tallest(p):
-    """The tallest peak from 4.3 to 9 ms with six times the scatter, which both halves and three hydrophones show, or nothing"""
+    """The tallest peak from 4.3 to 9 ms among those with six times the scatter that both halves and three hydrophones show, or nothing"""
     p = p[(p[:, 0] > LONG) & (p[:, 0] < 9) & (p[:, 1] >= 6) & (p[:, 2] >= 3) & (p[:, 3] == 2)]
     return p[0, 0] if len(p) else np.nan
 
@@ -130,7 +133,7 @@ def back(w, column):
     """For each whale the share of the whales of other recordings within three hours that have its spacing, and the same five and seven days away. Every whale has one vote"""
     near, far = np.full(len(w), np.nan), np.full(len(w), np.nan)
     for _, g in w[np.isfinite(w[column])].groupby("recorder"):
-        t, s, r = g.t.to_numpy(), g[column].to_numpy(), pd.factorize(g.recording)[0]
+        t, s, r = g.t.to_numpy(), hundredths(g[column]), pd.factorize(g.recording)[0]
         like = np.abs(s[:, None] - s) < SAME
         gap = t - t[:, None]
         k = (np.abs(gap) <= HOURS) & (r[:, None] != r)
@@ -156,27 +159,25 @@ def going_on(w):
     for name, g in w.groupby("recorder"):
         every = pd.read_csv(HERE / "recordings" / f"{name}.csv.gz", dtype=dict(recording=str)).recording.sort_values().to_numpy()
         hour = pd.to_datetime(pd.Series(every), format="%Y%m%dT%H%M%SZ").to_numpy().astype("datetime64[s]").astype(float) / 3600
-        by = {k: v for k, v in g.groupby("recording")}
+        by = {k: v.bearing for k, v in g.groupby("recording")}
+        alone = lambda k, x: (off(by[k], x) < APART).sum() == 1
         for a, b, gap in zip(every, every[1:], np.diff(hour)):
-            if gap > NEXT or a not in by or b not in by:
-                continue
-            one, two = by[a], by[b]
-            for i, x in one.bearing.items():
-                o = two.index[off(two.bearing, x) < APART]
-                if (off(one.bearing, x) < APART).sum() == 1 and len(o) == 1 and off(two.bearing[o[0]], x) < NEAR and (off(one.bearing, two.bearing[o[0]]) < APART).sum() == 1:
-                    out.append((i, o[0]))
+            if gap <= NEXT and a in by and b in by:
+                out += [(i, j) for i, x in by[a].items() for j, y in by[b].items() if off(x, y) < NEAR and alone(a, x) and alone(a, y) and alone(b, x) and alone(b, y)]
     return np.array(out)
 
 
 def tell():
     w, rng = table(), np.random.default_rng(0)
-    print(f"{len(w):,} whales at {w.recorder.nunique()} recorders, {w.pulses.notna().sum():,} with a spacing in the table, {(w.peaks.map(len) > 0).sum():,} with peaks in peaks.csv.gz")
+    print(f"{len(w):,} tracks at {w.recorder.nunique()} recorders, {w.pulses.notna().sum():,} with a spacing in the table, {(w.peaks.map(len) > 0).sum():,} with peaks in peaks.csv.gz")
     held = w.pulses.notna() & np.array([len(p) > 0 and np.abs(p[:, 0] - s).min() < 0.006 for p, s in zip(w.peaks, w.pulses)])
     print(f"The spacing of the table is one of the peaks in {held.sum():,}")
     v = w[w.use]
     print(f"Left out below: {(w.pulses.notna() & ~w.use).sum()} spacings of the double clicks of Virginia Canyons and of days marked other")
 
-    print("\nDoes a spacing come back? Of the whales in other recordings within 3 hours, the share within 0.1 ms, and the same 5 and 7 days away. One vote for each whale with company at both times")
+    print(
+        "\nDoes a spacing come back? Of the tracks in other recordings of the same recorder within 3 hours, the share with the same spacing, less than 0.1 ms apart, and in the 6 hours around 5 and 7 days before and after. Every track that has others to compare at both times has one vote"
+    )
     near, far = back(v.reset_index(drop=True), "pulses")
     v = v.reset_index(drop=True).assign(near=near, far=far)
     for place, g in v.groupby("place"):
@@ -184,52 +185,52 @@ def tell():
             k = g[(g.pulses >= low) & (g.pulses < high)]
             b = k.dropna(subset=["near", "far"])
             a, c = (100 * drawn(b[x].to_numpy(), b.visit.to_numpy(), rng) for x in ("near", "far"))
-            print(f"  {place}, {low} to {min(high, 9.0)} ms: {len(k):,} whales, {len(b):,} count | {100 * b.near.mean():.1f}% ({a[0]:.1f} to {a[1]:.1f}), 5 and 7 days away {100 * b.far.mean():.1f}% ({c[0]:.1f} to {c[1]:.1f})")
+            print(f"  {place}, {low} to {min(high, 9.0)} ms: {len(k):,} tracks, {len(b):,} count | {100 * b.near.mean():.1f}% ({a[0]:.1f} to {a[1]:.1f}), 5 and 7 days away {100 * b.far.mean():.1f}% ({c[0]:.1f} to {c[1]:.1f})")
 
-    print("\nThe same track in the next recording? Alone within 25 degrees in both, by all tracks of the table, and the bearing changes by less than 10")
+    print("\nTwo tracks in recordings that follow each other within half an hour, each alone within 25 degrees in both, by all tracks of the table, with bearings less than 10 degrees apart")
     pairs = going_on(w)
-    pairs = pairs[w.use.to_numpy()[pairs].all(1)]
-    gulf = pairs[w.recorder.isin(ENTRANCE).to_numpy()[pairs[:, 0]]]
-    s, long, t, r = w.pulses.to_numpy(), w.tallest.to_numpy(), w.t.to_numpy(), w.recorder.to_numpy()
-    both = np.concatenate([gulf, gulf[:, ::-1]])
+    pairs = pairs[w.use.to_numpy()[pairs].all(1) & w.recorder.isin(ENTRANCE).to_numpy()[pairs[:, 0]]]
+    s, long, by, t, r = w.pulses.to_numpy(), w.tallest.to_numpy(), w.by_2310.to_numpy(), w.t.to_numpy(), w.recorder.to_numpy()
+    both = np.concatenate([pairs, pairs[:, ::-1]])
     both = both[np.isfinite(s[both]).all(1)]
 
     def against(title, mine, k):
-        x, y = mine[both[k, 0]], s[both[k, 1]]
+        x, y = hundredths(mine[both[k, 0]]), hundredths(s[both[k, 1]])
         ok = np.isfinite(x)
-        chance = [np.mean(np.abs(s[m] - a) < SAME) for a, i in zip(x[ok], both[k, 0][ok]) for m in (np.isfinite(s) & (r == r[i]) & (np.abs(t - t[i]) >= 24),)]
-        print(f"  {title}: {ok.sum()} of {k.sum()} tracks, alike in {(np.abs(x[ok] - y[ok]) < SAME).sum()}, by chance {np.sum(chance):.1f}")
+        chance = [np.mean(np.abs(hundredths(s[m]) - a) < SAME) for a, i in zip(x[ok], both[k, 0][ok]) for m in (np.isfinite(s) & (r == r[i]) & (np.abs(t - t[i]) >= 24),)]
+        print(f"  {title}: {ok.sum()} of {k.sum()} ({len(set(both[k, 0][ok]))} tracks), the other has the same in {(np.abs(x[ok] - y[ok]) < SAME).sum()}, by chance {np.sum(chance):.1f}")
 
-    short, longer = s[both[:, 0]] < SHORT, s[both[:, 0]] >= LONG
-    print(f"  Entrance of the Gulf of Maine, {len(gulf)} pairs. Each of the two tracks is asked in turn, if both have a spacing")
-    against("its spacing under 3.3 ms", s, short)
-    print(f"    the next one then has {np.median(s[both[short, 1]]):.1f} ms in the middle, and 4.3 ms or more in {(s[both[short, 1]] >= LONG).sum()}")
-    against("the same tracks with their tallest peak from 4.3 ms on", long, short)
-    against("its spacing 4.3 ms or more", s, longer)
-    a, b = (w.by_2310.to_numpy()[gulf[:, k]] for k in (0, 1))
-    x, y = (long[gulf[:, k]] for k in (0, 1))
-    for title, k in (("both", np.isfinite(a) & np.isfinite(b)), ("one", np.isfinite(a) ^ np.isfinite(b)), ("none", ~np.isfinite(a) & ~np.isfinite(b))):
-        k &= np.isfinite(x) & np.isfinite(y)
-        print(f"  The tallest peaks from 4.3 ms on, {title} of the two passing the rule of T-2310: {k.sum()} pairs, alike in {(np.abs(x[k] - y[k]) < SAME).sum()}")
+    own = s[both[:, 0]]
+    print(f"  Entrance of the Gulf of Maine, {len(pairs)} pairs. If both have a spacing, each of the two is asked in turn. By chance: spacings of the same recorder a day or more away")
+    against("its spacing under 3.3 ms", s, own < SHORT)
+    against("the same tracks with their tallest good peak from 4.3 ms on", long, own < SHORT)
+    against("its spacing 3.3 to 4.3 ms", s, (own >= SHORT) & (own < LONG))
+    against("its spacing 4.3 ms or more", s, own >= LONG)
+    against("those of them that do not pass the rule of T-2310, with their tallest good peak from 4.3 ms on", long, (own >= LONG) & ~np.isfinite(by[both[:, 0]]))
+    a, b = (by[pairs[:, k]] for k in (0, 1))
+    k = np.isfinite(a) & np.isfinite(b)
+    print(f"  both pass the rule of T-2310: {k.sum()} pairs, the same spacing in {(np.abs(hundredths(a[k]) - hundredths(b[k])) < SAME).sum()}")
 
     print("\nTracks that show it, one in each of three recordings that follow each other")
     for name, stamps in (("2023", ("20230720T002138Z", "20230720T004138Z", "20230720T010138Z")), ("2024", ("20241111T010124Z", "20241111T012124Z", "20241111T014124Z"))):
         for x in w[(w.recorder == name) & w.recording.isin(stamps)].itertuples():
-            print(f"  {name} {x.recording}: bearing {x.bearing:.0f}, spacing of the table {x.pulses}, tallest peak from 4.3 ms on {x.tallest:.2f}")
+            print(f"  {name} {x.recording}: bearing {x.bearing:.0f}, spacing of the table {x.pulses}, tallest good peak from 4.3 ms on {x.tallest:.2f}")
 
     print("\nLong spacings at Blake Escarpment")
-    g = v[(v.place == "Blake Escarpment") & (v.pulses >= 5)].dropna(subset=["near"])
-    for title, k in (("come back", g.near > 0), ("do not", g.near == 0)):
-        print(f"  5 ms or more, {title} within 3 hours: {k.sum()} whales, a click every {g.interval[k].median():.2f} s in the middle")
+    g = v[(v.place == "Blake Escarpment") & (v.pulses >= LARGE)]
+    print(f"  5 ms or more: {len(g)} tracks, {g.near.isna().sum()} without a spacing in another recording within 3 hours")
+    for title, k in (("another one has the same", g.near > 0), ("none has it", g.near == 0)):
+        print(f"  {title}: {k.sum()} tracks, a click every {g.interval[k].median():.2f} s in the middle")
     k = v[(v.place == "Blake Escarpment") & (v.pulses < SHORT)]
-    print(f"  under 3.3 ms: {len(k)} whales, a click every {k.interval.median():.2f} s")
-
+    print(f"  under 3.3 ms: {len(k):,} tracks, a click every {k.interval.median():.2f} s")
     wideband(w)
-    fast(w, rng)
+    lot = pd.read_csv(HERE / "entrance-lot.csv")
+    f = lot[(lot.pace <= FAST)].blocks_ms.dropna()
+    print(f"\nThe draw of T-4256 at the entrance: {len(lot)} tracks, {(lot.pace <= FAST).sum()} fast, {len(f)} of these with a size. {(f >= LARGE).sum()} have 5 ms or more, {(f < SHORT).sum()} under 3.3 ms, {((f >= SHORT) & (f < LARGE)).sum()} between")
     k = w[w.recorder.isin(ENTRANCE)].assign(day=lambda t: t.recording.str[:8]).merge(pd.read_csv(HERE / "days.csv", dtype=str, keep_default_na=False)[["recorder", "day", "kind"]], on=["recorder", "day"])
-    k = k[k.kind == "sperm"].groupby(["recorder", "day"]).pulses.agg(["size", lambda v: (v >= SHORT).mean()])
-    print(f"\nOf {len(k)} days marked sperm at the entrance {(k.iloc[:, 1] < 0.15).sum()} would lose the mark without the spacings under 3.3 ms, with {k['size'][k.iloc[:, 1] < 0.15].sum()} tracks")
-    print("\nBy the rule of T-2310, whales with a spacing: " + ", ".join(f"{place} {g.by_2310.notna().sum():,} of {len(g):,}" for place, g in w.groupby("place")))
+    k = k[k.kind == "sperm"].groupby(["recorder", "day"]).pulses
+    print(f"\nOf {k.ngroups} days marked sperm at the entrance, so many fall under the 15% that the mark asks for: " + ", ".join(f"{((k.agg(lambda v: (v >= x).mean())) < 0.15).sum()} without the spacings under {x} ms" for x in (SHORT, LONG)))
+    print("\nBy the rule of T-2310, tracks with a spacing: " + ", ".join(f"{place} {g.by_2310.notna().sum():,} of {len(g):,}" for place, g in w.groupby("place")))
 
 
 def wideband(w):
@@ -239,29 +240,7 @@ def wideband(w):
     mine = {k: g.pulses.dropna().to_numpy() for k, g in w[w.recorder.isin(["BLE2018-384", "BLE2019-705"])].groupby("recording")}
     r = r[[x.split(".")[1] in mine for x in r.primary_recording]]
     same = [any(abs(s - a) <= 0.15 and abs(s - b) <= 0.15 for s in mine[x.split(".")[1]]) for x, a, b in zip(r.primary_recording, r.bef_ipi_ms, r.aft_ipi_ms)]
-    print(f"\nBlake Escarpment, recordings with one short spacing in T-2222 before and after: {len(r)}. A whale with it, within 0.15 ms, in the table: {sum(same)}")
-
-
-def fast(w, rng):
-    """The second planned test of T-4256 at the entrance: one whale a day by lot, size and pace from the same blocks of clicks. Are most of the fast ones 12 m or longer?"""
-    lot = pd.read_csv(HERE / "entrance-lot.csv", dtype=dict(recorder=str, recording=str)).dropna(subset=["blocks_ms"])
-    lot = lot[lot.pace <= FAST].reset_index(drop=True)
-    near = []
-    for x in lot.itertuples():
-        g = w[(w.recorder == x.recorder) & (w.recording == x.recording)]
-        off = np.abs((g.bearing - x.bearing + 180) % 360 - 180)
-        near.append(g.tallest[off.idxmin()] if off.min() < 3 else np.nan)
-    lot["tallest"], lot["week"] = near, lot.recorder + pd.Series([str(pd.Timestamp(x[:8]).toordinal() // 7) for x in lot.recording])
-    short = lot.blocks_ms < LONG
-    print(f"\nFast whales at the entrance, one a day by lot (T-4256): {len(lot)}, of 12 m or longer {(lot.blocks_ms >= LARGE).sum()}")
-    print(f"  {short.sum()} have a spacing under 4.3 ms. Their tallest peaks from 4.3 ms on: {', '.join(f'{x:.1f}' for x in sorted(lot.tallest[short]))} ms")
-    for title, large, k in (
-        ("as published", lot.blocks_ms >= LARGE, lot.blocks_ms > 0),
-        ("without those under 4.3 ms", lot.blocks_ms >= LARGE, ~short),
-        ("those under 4.3 ms by their tallest peak from 4.3 ms on", lot.blocks_ms.where(~short, lot.tallest) >= LARGE, lot.blocks_ms > 0),
-    ):
-        a = 100 * drawn(large[k].to_numpy(float), lot.week[k].to_numpy(), rng, 10000)
-        print(f"  {title}: {large[k].sum()} of {k.sum()}, {100 * large[k].mean():.0f}% ({a[0]:.0f} to {a[1]:.0f})")
+    print(f"\nBlake Escarpment, recordings with one short spacing in T-2222 before and after: {len(r)}. A track within 0.15 ms of both in the table: {sum(same)}")
 
 
 if __name__ == "__main__":

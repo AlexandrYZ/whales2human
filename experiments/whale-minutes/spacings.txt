@@ -1,49 +1,45 @@
-12,947 whales at 19 recorders, 7,452 with a spacing in the table, 12,530 with peaks in peaks.csv.gz
+12,947 tracks at 19 recorders, 7,452 with a spacing in the table, 12,530 with peaks in peaks.csv.gz
 The spacing of the table is one of the peaks in 7,452
 Left out below: 46 spacings of the double clicks of Virginia Canyons and of days marked other
 
-Does a spacing come back? Of the whales in other recordings within 3 hours, the share within 0.1 ms, and the same 5 and 7 days away. One vote for each whale with company at both times
-  Blake Escarpment, 1.9 to 3.3 ms: 1,272 whales, 553 count | 19.8% (15.2 to 23.1), 5 and 7 days away 15.1% (7.2 to 19.2)
-  Blake Escarpment, 3.3 to 4.3 ms: 315 whales, 94 count | 15.5% (7.9 to 25.9), 5 and 7 days away 2.8% (0.6 to 6.3)
-  Blake Escarpment, 4.3 to 9.0 ms: 381 whales, 90 count | 11.6% (4.9 to 21.7), 5 and 7 days away 0.0% (0.0 to 0.0)
-  Entrance of the Gulf of Maine, 1.9 to 3.3 ms: 571 whales, 443 count | 2.3% (0.9 to 3.5), 5 and 7 days away 2.1% (1.5 to 3.3)
-  Entrance of the Gulf of Maine, 3.3 to 4.3 ms: 248 whales, 202 count | 12.5% (4.3 to 16.8), 5 and 7 days away 1.6% (0.6 to 2.2)
-  Entrance of the Gulf of Maine, 4.3 to 9.0 ms: 2,828 whales, 2,273 count | 20.4% (17.5 to 25.2), 5 and 7 days away 8.1% (7.0 to 9.4)
-  The seven other places, 1.9 to 3.3 ms: 216 whales, 50 count | 12.5% (0.8 to 22.7), 5 and 7 days away 4.2% (0.1 to 11.8)
-  The seven other places, 3.3 to 4.3 ms: 635 whales, 229 count | 35.7% (27.7 to 45.4), 5 and 7 days away 10.9% (7.2 to 14.6)
-  The seven other places, 4.3 to 9.0 ms: 940 whales, 455 count | 43.1% (36.3 to 54.0), 5 and 7 days away 9.9% (5.5 to 17.3)
+Does a spacing come back? Of the tracks in other recordings of the same recorder within 3 hours, the share with the same spacing, less than 0.1 ms apart, and in the 6 hours around 5 and 7 days before and after. Every track that has others to compare at both times has one vote
+  Blake Escarpment, 1.9 to 3.3 ms: 1,272 tracks, 553 count | 19.5% (14.9 to 22.9), 5 and 7 days away 14.6% (6.5 to 18.9)
+  Blake Escarpment, 3.3 to 4.3 ms: 315 tracks, 94 count | 15.4% (7.8 to 25.7), 5 and 7 days away 2.7% (0.5 to 6.3)
+  Blake Escarpment, 4.3 to 9.0 ms: 381 tracks, 90 count | 11.4% (4.7 to 21.7), 5 and 7 days away 0.0% (0.0 to 0.0)
+  Entrance of the Gulf of Maine, 1.9 to 3.3 ms: 571 tracks, 443 count | 2.2% (0.8 to 3.4), 5 and 7 days away 2.1% (1.4 to 3.3)
+  Entrance of the Gulf of Maine, 3.3 to 4.3 ms: 248 tracks, 202 count | 12.4% (4.3 to 16.7), 5 and 7 days away 1.5% (0.6 to 2.1)
+  Entrance of the Gulf of Maine, 4.3 to 9.0 ms: 2,828 tracks, 2,273 count | 19.9% (17.2 to 24.5), 5 and 7 days away 7.8% (6.8 to 9.1)
+  The seven other places, 1.9 to 3.3 ms: 216 tracks, 50 count | 12.5% (0.8 to 22.7), 5 and 7 days away 4.2% (0.1 to 11.8)
+  The seven other places, 3.3 to 4.3 ms: 635 tracks, 229 count | 34.9% (27.0 to 44.8), 5 and 7 days away 10.4% (6.8 to 14.2)
+  The seven other places, 4.3 to 9.0 ms: 940 tracks, 455 count | 41.9% (35.3 to 52.8), 5 and 7 days away 9.6% (5.2 to 16.8)
 
-The same track in the next recording? Alone within 25 degrees in both, by all tracks of the table, and the bearing changes by less than 10
-  Entrance of the Gulf of Maine, 746 pairs. Each of the two tracks is asked in turn, if both have a spacing
-  its spacing under 3.3 ms: 94 of 94 tracks, alike in 4, by chance 2.2
-    the next one then has 5.9 ms in the middle, and 4.3 ms or more in 65
-  the same tracks with their tallest peak from 4.3 ms on: 87 of 94 tracks, alike in 23, by chance 4.1
-  its spacing 4.3 ms or more: 522 of 522 tracks, alike in 242, by chance 31.0
-  The tallest peaks from 4.3 ms on, both of the two passing the rule of T-2310: 183 pairs, alike in 115
-  The tallest peaks from 4.3 ms on, one of the two passing the rule of T-2310: 243 pairs, alike in 89
-  The tallest peaks from 4.3 ms on, none of the two passing the rule of T-2310: 202 pairs, alike in 50
+Two tracks in recordings that follow each other within half an hour, each alone within 25 degrees in both, by all tracks of the table, with bearings less than 10 degrees apart
+  Entrance of the Gulf of Maine, 742 pairs. If both have a spacing, each of the two is asked in turn. By chance: spacings of the same recorder a day or more away
+  its spacing under 3.3 ms: 93 of 93 (80 tracks), the other has the same in 4, by chance 2.1
+  the same tracks with their tallest good peak from 4.3 ms on: 86 of 93 (74 tracks), the other has the same in 23, by chance 3.9
+  its spacing 3.3 to 4.3 ms: 54 of 54 (49 tracks), the other has the same in 12, by chance 0.7
+  its spacing 4.3 ms or more: 519 of 519 (465 tracks), the other has the same in 238, by chance 29.3
+  those of them that do not pass the rule of T-2310, with their tallest good peak from 4.3 ms on: 158 of 158 (147 tracks), the other has the same in 58, by chance 8.1
+  both pass the rule of T-2310: 182 pairs, the same spacing in 115
 
 Tracks that show it, one in each of three recordings that follow each other
-  2023 20230720T002138Z: bearing -99, spacing of the table 7.57, tallest peak from 4.3 ms on 7.57
-  2023 20230720T004138Z: bearing -97, spacing of the table 2.11, tallest peak from 4.3 ms on 7.52
-  2023 20230720T010138Z: bearing -94, spacing of the table 7.54, tallest peak from 4.3 ms on 7.54
-  2024 20241111T010124Z: bearing 85, spacing of the table 6.87, tallest peak from 4.3 ms on 6.88
-  2024 20241111T012124Z: bearing 93, spacing of the table 2.25, tallest peak from 4.3 ms on 6.84
-  2024 20241111T014124Z: bearing 100, spacing of the table 6.85, tallest peak from 4.3 ms on 6.85
+  2023 20230720T002138Z: bearing -99, spacing of the table 7.57, tallest good peak from 4.3 ms on 7.57
+  2023 20230720T004138Z: bearing -97, spacing of the table 2.11, tallest good peak from 4.3 ms on 7.52
+  2023 20230720T010138Z: bearing -94, spacing of the table 7.54, tallest good peak from 4.3 ms on 7.54
+  2024 20241111T010124Z: bearing 85, spacing of the table 6.87, tallest good peak from 4.3 ms on 6.88
+  2024 20241111T012124Z: bearing 93, spacing of the table 2.25, tallest good peak from 4.3 ms on 6.84
+  2024 20241111T014124Z: bearing 100, spacing of the table 6.85, tallest good peak from 4.3 ms on 6.85
 
 Long spacings at Blake Escarpment
-  5 ms or more, come back within 3 hours: 107 whales, a click every 0.82 s in the middle
-  5 ms or more, do not within 3 hours: 73 whales, a click every 0.56 s in the middle
-  under 3.3 ms: 1272 whales, a click every 0.55 s
+  5 ms or more: 193 tracks, 13 without a spacing in another recording within 3 hours
+  another one has the same: 106 tracks, a click every 0.82 s in the middle
+  none has it: 74 tracks, a click every 0.56 s in the middle
+  under 3.3 ms: 1,272 tracks, a click every 0.55 s
 
-Blake Escarpment, recordings with one short spacing in T-2222 before and after: 12. A whale with it, within 0.15 ms, in the table: 8
+Blake Escarpment, recordings with one short spacing in T-2222 before and after: 12. A track within 0.15 ms of both in the table: 8
 
-Fast whales at the entrance, one a day by lot (T-4256): 24, of 12 m or longer 14
-  8 have a spacing under 4.3 ms. Their tallest peaks from 4.3 ms on: 5.7, 6.0, 6.1, 6.4, 6.4, 6.9, 7.7, 7.9 ms
-  as published: 14 of 24, 58% (39 to 77)
-  without those under 4.3 ms: 14 of 16, 88% (69 to 100)
-  those under 4.3 ms by their tallest peak from 4.3 ms on: 22 of 24, 92% (78 to 100)
+The draw of T-4256 at the entrance: 150 tracks, 87 fast, 24 of these with a size. 14 have 5 ms or more, 7 under 3.3 ms, 3 between
 
-Of 417 days marked sperm at the entrance 16 would lose the mark without the spacings under 3.3 ms, with 47 tracks
+Of 417 days marked sperm at the entrance, so many fall under the 15% that the mark asks for: 16 without the spacings under 3.3 ms, 20 without the spacings under 4.3 ms
 
-By the rule of T-2310, whales with a spacing: Blake Escarpment 498 of 4,596, Entrance of the Gulf of Maine 2,411 of 5,549, The seven other places 1,041 of 2,802
+By the rule of T-2310, tracks with a spacing: Blake Escarpment 498 of 4,596, Entrance of the Gulf of Maine 2,411 of 5,549, The seven other places 1,041 of 2,802
