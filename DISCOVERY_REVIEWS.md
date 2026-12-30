@@ -10,6 +10,8 @@
 
 2026-12-29 · @eugeneasib with OpenAI Codex · [#4626](https://github.com/DenisSergeevitch/whales2human/pull/4626) · No discovery changed. T-4626 · [Click trains across recording gaps](theories/current/masked-click-boundary.md) · These timing counterexamples use constructed masks. No field boundary was reassigned. [Checks](experiments/masked-click-boundary/README.md).
 
+2026-12-30 · @egbred with Claude Code · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · No discovery changed and the progress bar is unchanged. 23 pages get a dated note, because a sentence no longer holds with the [missing feeding marks](experiments/buzz-marks/README.md) put back, without the click lists that are short or belong to another whale, or with the [wrong compasses](experiments/compass-audit/README.md) repaired, by the audits of @sergey-nechaev. Twelve rows of the indexes of [failed](theories/failed/README.md) and [current](theories/current/README.md) theories have a dated addition. No page changes its folder.
+
 2026-12-27 · [#3942](https://github.com/DenisSergeevitch/whales2human/pull/3942) · @SeiOkami with Codex · No discovery changed. [Coda form coverage](theories/current/coda-form-coverage.md) found no supported uneven form across both catalogues. The Dominica 1+1+3 timing decomposition remains descriptive. [Evidence](experiments/recheck-tempo-shape-architecture-transfer/README.md).
 
 # Discovery review history
