@@ -13,6 +13,7 @@ import pandas as pd
 
 import pilot
 import pulses as m
+from analyst import both
 from fetch import pinned, same, save
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -23,12 +24,14 @@ HOURS = (0, 0.5, 2, 6, 24, 999)
 
 
 def files():
-    return pd.read_csv(HERE / "analyst.csv").merge(pd.read_csv(HERE / "analyst-files.csv").drop(columns="season", errors="ignore"), on=["date", "time"])
+    """The files of the count: 290 s or more, as the plan has it"""
+    q = both()
+    return q[q.known].reset_index(drop=True)
 
 
 def pulses(out):
     q = files()
-    q = q[(q.train == 1) & (q.knocks == 0)]
+    q = q[q.yes == 1]
     save(m.table(q, out).merge(q[["date", "time", "label"]], on=["date", "time"]), "analyst-pulses.csv")
 
 
@@ -52,9 +55,13 @@ def tell(times=10000):
         print(f"---- {name}\n" + t.groupby("label").agg(all=("enough", "size"), with_16_loud_clicks=("enough", "sum"), with_a_spacing=("spacing", "sum"), of_5_ms_or_more=("large", "sum")).to_string())
     big = p[p.spacing_ms >= m.LARGE]
     print(f"of {len(big)} trains with a spacing of {m.LARGE} ms or more the first and the last half of the clicks agree, too, in {(np.ptp(big[['spacing_ms', 'first_ms', 'last_ms']], axis=1) < m.w.AGREE).sum()}")
+    n, left = big.drop_duplicates(["date", "time"]).label.value_counts(), 4182 / 900  # each file marked with nothing stands for so many
+    print(
+        f"weighted to all files of the table: of 100 with such a spacing the person marked about {100 * n['sperm whale'] / (n.sum() + n['nothing'] * (left - 1)):.0f} with sperm whales ({n['sperm whale']} of an estimated {n.sum() + n['nothing'] * (left - 1):.0f})"
+    )
     print("files with a train of 5 ms or more:", big.drop_duplicates(["date", "time"]).label.value_counts().to_dict(), "of", p.drop_duplicates(["date", "time"]).label.value_counts().to_dict())
     q = files()
-    q["at"], q["flag"] = pd.to_datetime(q.date + " " + q.time), q.train * (1 - q.knocks)
+    q["at"], q["flag"] = pd.to_datetime(q.date + " " + q.time), q.yes
     marked, k = np.sort(q["at"][q.label == "sperm whale"].to_numpy()), q[q.label == "nothing"]
     far = np.abs(k["at"].to_numpy()[:, None] - marked[None]).min(axis=1) / np.timedelta64(1, "h")
     enough, large = (set(zip(t.date, t.time)) for t in (p[p.loud_clicks >= m.w.CLICKS], big))

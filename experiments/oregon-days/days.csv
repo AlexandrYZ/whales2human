@@ -1,4 +1,4 @@
-date_utc,state,recordings_scheduled,recordings_read,recordings_counted,knocking,marked,marked_and_both_models,with_pulses,percent_marked,percent_with_pulses
+date_utc,state,recordings_scheduled,recordings_read,recordings_counted,knocking,marked,marked_and_both_models,with_spacing,percent_marked,percent_with_spacing
 2015-09-03,too few whole files,2,,,,,,,,
 2015-09-04,answer,3,2,2,0,0,0,0,0.0,0.0
 2015-09-05,answer,3,3,3,1,0,0,0,0.0,0.0

@@ -1,4 +1,4 @@
-month,days,recordings_counted,knocking,marked,marked_and_both_models,with_pulses,days_marked,days_with_pulses,percent_marked_mean_of_the_days,percent_marked_of_recordings,percent_marked_of_days,percent_with_pulses_of_recordings
+month,days,recordings_counted,knocking,marked,marked_and_both_models,with_spacing,days_marked,days_with_spacing,percent_marked_mean_of_the_days,percent_marked_of_recordings,percent_marked_of_days,percent_with_spacing_of_recordings
 2015-09,11,25,2,0,0,0,0,0,0.0,0.0,0.0,0.0
 2015-10,3,7,0,0,0,0,0,0,0.0,0.0,0.0,0.0
 2015-11,,,,,,,,,,,,

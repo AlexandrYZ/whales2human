@@ -1,17 +1,18 @@
-"""Which recordings of grid.csv does the rule of ../oregon-pair (T-1778) for hydrophone 105 mark, as in ../oregon-seasons, and which of the marked ones have the pulses of a large sperm whale?
+"""Which recordings of grid.csv does the rule of ../oregon-pair (T-1778) for hydrophone 105 mark, as in ../oregon-seasons, and which of the marked ones have a repeated spacing of 5 to 10 ms inside the clicks, as sperm whales of about 12 m and more have?
 
-A mark is a train of clicks that passes the rule. It is no sperm whale (../oregon-seasons/analyst.md).
+A mark is a train of clicks that passes the rule. It is no proof of a sperm whale (../oregon-seasons/analyst.md), and the spacing is none either (../oregon-seasons/pulses.py).
 
 python3 read.py run RAW OUT [K N]       one small table for each recording. Prints no result. RAW as ../oregon-seasons/fetch.py leaves it, OUT a folder outside the repository. With K and N a worker takes the K-th of every N
 python3 read.py wind BUOY               the 17 files of wind that WIND names, from NOAA's National Data Buoy Center
 python3 read.py table OUT BUOY          recordings.csv, trains.csv, days.csv and months.csv, once every recording is there
 python3 read.py one BEGIN FOLDER        one recording for your own eyes and ears, by its begin_utc: fetches it (40 MB), reads it again, and writes 20 seconds of it as a picture and as a WAV file
-python3 read.py again                   makes days.csv and months.csv once more from recordings.csv in this folder, and stops if they are not the same. Then what the two AI models say, counted
+python3 read.py again                   makes days.csv and months.csv once more from recordings.csv in this folder, holds trains.csv against it, and stops if anything does not fit. The numbers of the page: facts.py
 python3 read.py draw RAW OUT BLIND      pictures of all marked recordings that no reviewer has seen yet, mixed with 48 that are not marked. From recordings.csv in this folder. The key goes to OUT/key-days.csv
 python3 read.py judged OUT A.csv B.csv  their answers, in days-judged.csv. With it in this folder, table fills the columns of the reviewers
 python3 read.py alike RAW OUT BLIND     60 marked recordings and 60 others, all cut by the same rule, so that the picture does not hang on the answer of the program. The key goes to OUT/key-alike.csv
 python3 read.py told OUT A.csv B.csv    what the reviewers say of these, in alike.csv
-python3 read.py knocks RAW              can other loud sounds have such pulses? The 40 loudest of 60 recordings in which the station knocks: knocks.csv
+python3 read.py knocks RAW              can other loud sounds have such a spacing? The 40 loudest of 60 recordings in which the station knocks: knocks.csv
+python3 read.py between RAW OUT         does the sound between the clicks have the spacing, too? Of each train with one, the same measure 60 to 300 ms away from its clicks: between.csv
 """
 
 import io
@@ -60,8 +61,8 @@ WIND = {  # https://www.ndbc.noaa.gov/data/historical/stdmet/BUOYhYEAR.txt.gz. 4
 }
 OTHER = "other or more sound than five minutes of this hydrophone"
 MODELS = "gpt_6_3_astra", "claude_fable_5_2"  # the columns with what each says of a picture of the recording: sperm whale, not, cannot tell, or nothing if it was not shown
-WHOLE = ["train", "knocks", "trains", "clicks", "mended", "counts", "marked", "pulses", "included_in_day", "gaps", "back", "clipped"]
-COLUMNS = """begin_utc date_utc oregon_date sun_deg deployment hydrophone state counts included_in_day marked pulses gpt_6_3_astra claude_fable_5_2 knocks trains loudest_db longest_s clicks floor_db
+WHOLE = ["train", "knocks", "trains", "clicks", "mended", "counts", "marked", "with_spacing", "included_in_day", "gaps", "back", "clipped"]
+COLUMNS = """begin_utc date_utc oregon_date sun_deg deployment hydrophone state counts included_in_day marked with_spacing gpt_6_3_astra claude_fable_5_2 knocks trains loudest_db longest_s clicks floor_db
     wind_46050_m_s wind_46050_min wind_46098_m_s wind_46098_min seconds gaps gap_s packets_out_of_time clipped ping_s ping_in mended read_before_for other_recordings_of_the_day_read_for file""".split()
 STATION = 44.3695, -124.9537  # degrees north and east, OOI's list of deployments
 
@@ -172,38 +173,35 @@ def alike(raw, out, blind):
 
 def told(out, a, b):
     k = pd.read_csv(out / "key-alike.csv")
-    k = pd.DataFrame(dict(begin_utc=k.date + "T" + k.time + "Z", marked=k.odd.astype(int))).assign(**{m: k.number.map(pd.read_csv(f).set_index("number").answer.str.strip()) for m, f in zip(MODELS, (a, b))})
-    assert k[list(MODELS)].isin(judges.ANSWERS).all(axis=None), "an answer is missing"
+    said = [pd.read_csv(f).set_index("number").answer.str.strip() for f in (a, b)]
+    assert all(v.index.is_unique and set(v.index) == set(k.number) and v.isin(judges.ANSWERS).all() for v in said), "an answer is missing, or one too many"
+    k = pd.DataFrame(dict(begin_utc=k.date + "T" + k.time + "Z", marked=k.odd.astype(int))).assign(**{m: k.number.map(v) for m, v in zip(MODELS, said)})
     save(k.sort_values("begin_utc"), "alike.csv")
-    yes = k[list(MODELS)] == judges.ANSWERS[0]
-    for v in (1, 0):
-        x = yes[k.marked == v]
-        print(f"{len(x)} recordings that are {'marked' if v else 'not marked'}, cut alike: both models say sperm whale {x.all(axis=1).sum()}, one of them {(x.sum(axis=1) == 1).sum()}")
 
 
 def by_day(t, archive):
     """A row for each day of the archive, UTC. A day has an answer if two of its recordings count"""
     yes = (t.marked == 1).astype(int)
-    q = pd.DataFrame(dict(date_utc=t.date_utc, one=1, counted=t.counts, knocking=(t.state == "knocking").astype(int), marked=yes, both=yes * t[list(MODELS)].eq(judges.ANSWERS[0]).all(axis=1), pulses=(t.pulses == 1).astype(int)))
-    g = q.groupby("date_utc").agg(recordings_read=("one", "sum"), recordings_counted=("counted", "sum"), knocking=("knocking", "sum"), marked=("marked", "sum"), marked_and_both_models=("both", "sum"), with_pulses=("pulses", "sum"))
+    q = pd.DataFrame(dict(date_utc=t.date_utc, one=1, counted=t.counts, knocking=(t.state == "knocking").astype(int), marked=yes, both=yes * t[list(MODELS)].eq(judges.ANSWERS[0]).all(axis=1), spacing=(t.with_spacing == 1).astype(int)))
+    g = q.groupby("date_utc").agg(recordings_read=("one", "sum"), recordings_counted=("counted", "sum"), knocking=("knocking", "sum"), marked=("marked", "sum"), marked_and_both_models=("both", "sum"), with_spacing=("spacing", "sum"))
     d = archive.rename(columns=dict(date="date_utc"))[["date_utc", "state"]].merge(g.astype(float).reset_index(), how="left", on="date_utc")
     mine = d.state == "read"
     d.loc[mine, "state"] = np.where(d.recordings_counted[mine] >= 2, "answer", "fewer than two recordings that count")
-    d.loc[d.state != "answer", ["marked", "marked_and_both_models", "with_pulses"]] = np.nan
+    d.loc[d.state != "answer", ["marked", "marked_and_both_models", "with_spacing"]] = np.nan
     day = pd.to_datetime(d.date_utc)
     minutes = (day - day.dt.to_period("Q").dt.start_time).dt.total_seconds() / 60
     d.insert(2, "recordings_scheduled", ((minutes + 1440 - 1) // 520 - (minutes - 1) // 520).astype(int))  # how many of the grid fall on this day, sound or not
-    return d.assign(percent_marked=100 * d.marked / d.recordings_counted, percent_with_pulses=100 * d.with_pulses / d.recordings_counted)
+    return d.assign(percent_marked=100 * d.marked / d.recordings_counted, percent_with_spacing=100 * d.with_spacing / d.recordings_counted)
 
 
 def by_month(d):
     """Every month from the first to the last, also those without an answer. For the marks three shares that are not the same: of the recordings of a day and then the mean of the days, of all recordings, and of the days with a mark in any recording"""
     k = d[d.state == "answer"]
-    k = k.assign(month=k.date_utc.str[:7], days=1, days_marked=(k.marked > 0).astype(int), days_with_pulses=(k.with_pulses > 0).astype(int))
-    whole = ["days", "recordings_counted", "knocking", "marked", "marked_and_both_models", "with_pulses", "days_marked", "days_with_pulses"]
+    k = k.assign(month=k.date_utc.str[:7], days=1, days_marked=(k.marked > 0).astype(int), days_with_spacing=(k.with_spacing > 0).astype(int))
+    whole = ["days", "recordings_counted", "knocking", "marked", "marked_and_both_models", "with_spacing", "days_marked", "days_with_spacing"]
     m = k.groupby("month")[whole].sum()
     m["percent_marked_mean_of_the_days"] = k.groupby("month").percent_marked.mean()
-    m["percent_marked_of_recordings"], m["percent_marked_of_days"], m["percent_with_pulses_of_recordings"] = 100 * m.marked / m.recordings_counted, 100 * m.days_marked / m.days, 100 * m.with_pulses / m.recordings_counted
+    m["percent_marked_of_recordings"], m["percent_marked_of_days"], m["percent_with_spacing_of_recordings"] = 100 * m.marked / m.recordings_counted, 100 * m.days_marked / m.days, 100 * m.with_spacing / m.recordings_counted
     m = m.reindex(sorted(set(d.date_utc.str[:7]))).rename_axis("month").reset_index()
     m[whole] = m[whole].astype("Int64")
     return m
@@ -213,37 +211,30 @@ def summaries(t):
     """days.csv and months.csv from the recordings"""
     d = by_day(t, pd.read_csv(HERE / "archive.csv"))
     m = by_month(d)
-    whole = ["recordings_read", "recordings_counted", "knocking", "marked", "marked_and_both_models", "with_pulses"]
+    whole = ["recordings_read", "recordings_counted", "knocking", "marked", "marked_and_both_models", "with_spacing"]
     d[whole] = d[whole].astype("Int64")
-    return d.round(dict(percent_marked=1, percent_with_pulses=1)), m.round(1)
+    return d.round(dict(percent_marked=1, percent_with_spacing=1)), m.round(1)
 
 
 def trains(t, out):
-    """A row for each train of clicks that passes the rule, also where the station knocks and the recording is not marked. The seconds count from the first sample, gaps in the file not added"""
-    rows = []
+    """A row for each train of clicks that passes the rule, also where the station knocks and the recording is not marked, or where the recording gives no answer. The seconds count from the first sample, gaps in the file not added"""
+    rows, a, b = [], 256 - pilot.BEFORE, 256 + pilot.AFTER  # measure.one keeps 256 samples before each click
+    fade = np.sin(np.linspace(0, np.pi / 2, pilot.EDGE)) ** 2
+    fade = np.r_[fade, np.ones(b - a - 2 * len(fade)), fade[::-1]].astype("f4")
     for r in t[t.trains > 0].itertuples():
         with np.load(out / f"{r.date}T{r.time[:5].replace(':', '')}.npz") as z:
             train, sample, win = z["train"], z["sample"], z["window"].astype("f4")
         assert train.max() + 1 == r.trains
+        inside = win[:, a : a + 8].any(axis=1) & win[:, b - 8 : b].any(axis=1)  # pilot.cut leaves out a click cut off by the end of the file
+        level = [float(np.median(pilot.loud(win[(train == k) & inside, a:b] * fade))) for k in range(int(r.trains))]  # as judges.shown takes the train for its picture
+        assert abs(max(level) - r.loudest_db) < 0.1, r.begin_utc
         for k in range(int(r.trains)):
             at, m = sample[train == k] / pilot.FS, dict(zip(pulses.COLUMNS, pulses.measure(win[train == k])))
-            rows.append(
-                (
-                    r.begin_utc,
-                    r.state,
-                    int(r.state == "usable"),
-                    k + 1,
-                    round(at[0], 2),
-                    round(at[-1], 2),
-                    len(at),
-                    round(float(np.median(np.diff(at))), 3),
-                    m["loud_clicks"],
-                    *(round(m[c], 3) for c in ("spacing_ms", "first_ms", "last_ms")),
-                    r.deployment,
-                    ROOT + r.date.replace("-", "/") + "/" + r.file,
-                )
-            )
-    return pd.DataFrame(rows, columns=["begin_utc", "state", "marked", "train", "first_click_s", "last_click_s", "clicks", "middle_gap_s", "loud_clicks", "spacing_ms", "spacing_first_half_ms", "spacing_last_half_ms", "deployment", "url"])
+            row = dict(begin_utc=r.begin_utc, state=r.state, marked=r.marked, train=k + 1, first_click_s=round(at[0], 2), last_click_s=round(at[-1], 2), clicks=len(at), middle_gap_s=round(float(np.median(np.diff(at))), 3), level_db=round(level[k], 1))
+            row |= dict(shown_to_models=int(r.marked == 1 and k == np.argmax(level)), loud_clicks=m["loud_clicks"], spacing_ms=round(m["spacing_ms"], 3)) | {f"peak_{c}": round(m[c], 3) for c in ("all_ms", "odd_ms", "even_ms", "first_ms", "last_ms")}
+            rows.append(row | dict(deployment=r.deployment, url=ROOT + r.date.replace("-", "/") + "/" + r.file))
+    q = pd.DataFrame(rows)
+    return q.assign(marked=q.marked.astype("Int64"))
 
 
 def table(out, buoy):
@@ -272,7 +263,7 @@ def table(out, buoy):
     k = trains(t, out)
     save(k, "trains.csv")
     large = set(k.begin_utc[(k.marked == 1) & (k.spacing_ms >= pulses.LARGE)])
-    t["pulses"] = np.where(t.counts == 1, t.begin_utc.isin(large).astype(int), np.nan)
+    t["with_spacing"] = np.where(t.counts == 1, t.begin_utc.isin(large).astype(int), np.nan)
     t[WHOLE] = t[WHOLE].astype("Int64")
     t = t.rename(columns={"back": "packets_out_of_time"})[COLUMNS]
     save(t, "recordings.csv")
@@ -290,22 +281,30 @@ def said(t):
     print(t.state.value_counts().to_string())
     word = judges.ANSWERS[0]
     odd = (t.knocks == 1) | (t.clicks >= pilot.DENSE)
-    for name, k in (("marked", t.marked == 1), ("marked, with the pulses of a large whale", t.pulses == 1), ("not marked, no train and few clicks", (t.marked == 0) & ~odd), ("not marked, although there is knocking or many clicks", (t.marked == 0) & odd)):
+    for name, k in (("marked", t.marked == 1), ("marked, with a spacing of 5 to 10 ms", t.with_spacing == 1), ("not marked, no train and few clicks", (t.marked == 0) & ~odd), ("not marked, although there is knocking or many clicks", (t.marked == 0) & odd)):
         a, b = (t[m][k & t[m].notna()] == word for m in MODELS)
         print(f"{name}: {k.sum()} recordings, seen by both models {len(a)}, both say sperm whale {(a & b).sum()}, one of them {(a ^ b).sum()}")
 
 
 def again():
-    """The two summaries once more, from the table that is here"""
+    """The two summaries once more, from the table that is here, and whether the trains fit it"""
     t = pd.read_csv(HERE / "recordings.csv")
     assert not t.begin_utc.duplicated().any() and t[list(MODELS)][t.marked == 1].isin(judges.ANSWERS).all(axis=None), "a recording stands there twice, or a marked one has not been seen by both models"
     for name, k in zip(("days.csv", "months.csv"), summaries(t)):
         assert k.to_csv(index=False) == (HERE / name).read_text(), f"{name} is not what recordings.csv gives"
         print(name, "is what recordings.csv gives:", len(k), "rows")
-    print(pd.read_csv(HERE / "days.csv").state.value_counts().to_string())
-    said(t)
-    k = pd.read_csv(HERE / "trains.csv").groupby("begin_utc").size()
-    assert (t.set_index("begin_utc").trains.fillna(0).sub(k, fill_value=0) == 0).all(), "trains.csv has another number of trains"
+    k, r = pd.read_csv(HERE / "trains.csv"), t.set_index("begin_utc")
+    five = k[[f"peak_{c}_ms" for c in ("all", "odd", "even")]]
+    fits = {
+        "a train stands there twice": not k.duplicated(["begin_utc", "train"]).any(),
+        "another number of trains": (r.trains.fillna(0).sub(k.groupby("begin_utc").size(), fill_value=0) == 0).all(),
+        "another state or mark": (k.state == k.begin_utc.map(r.state)).all() and k.marked.fillna(-1).eq(k.begin_utc.map(r.marked).fillna(-1)).all(),
+        "a spacing that its readings do not give": (k.spacing_ms.notna() == ((np.ptp(five, axis=1) < pulses.w.AGREE) & (five.peak_all_ms <= pulses.w.HIGH)))[abs(np.ptp(five, axis=1) - pulses.w.AGREE) > 0.002].all() and k.spacing_ms.dropna().eq(five.peak_all_ms[k.spacing_ms.notna()]).all(),
+        "another answer on the spacing": set(k.begin_utc[(k.marked == 1) & (k.spacing_ms >= pulses.LARGE)]) == set(t.begin_utc[t.with_spacing == 1]),
+        "not one train of a marked recording shown to the models, the loudest": k[k.marked == 1].groupby("begin_utc").shown_to_models.sum().eq(1).all() and k.shown_to_models.sum() == (t.marked == 1).sum(),
+    }
+    assert all(fits.values()), "trains.csv: " + "; ".join(n for n, v in fits.items() if not v)
+    print("trains.csv fits:", len(k), "trains of", k.begin_utc.nunique(), "recordings")
 
 
 def one(begin, folder):
@@ -321,15 +320,18 @@ def one(begin, folder):
     stem = f"{r.date}T{r.time[:5].replace(':', '')}"
     folder.mkdir(parents=True, exist_ok=True)
     sound = known(HERE / "grid.csv", folder, r)
+    who, rate, seconds = streams(sound)
+    if not alone(who, rate, seconds):
+        raise SystemExit(f"{begin}: no answer, {OTHER}: {who}, {seconds:.1f} s")
     row = measure.one(sound, folder, stem)
-    x, yes = pilot.read(sound)[0], int(row["train"] and not row["knocks"])
-    if state(row) != "usable":
-        print(f"this recording is no yes and no no: {state(row)}")
+    if state(row) not in ("usable", "knocking"):
+        raise SystemExit(f"{begin}: no answer, {state(row)}")
+    x, yes = pilot.read(sound)[0], int(state(row) == "usable" and row["train"])
     clicks, start = judges.shown(x, types.SimpleNamespace(yes=yes, date=r.date, time=r.time), folder)
     judges.picture(x, clicks, start, folder / f"{stem}.png", mark=True)
     y = scipy.signal.sosfiltfilt(scipy.signal.butter(4, (1500, 15000), "band", fs=pilot.FS, output="sos"), x[int(start * pilot.FS) : int((start + judges.PIECE) * pilot.FS)])[::2]
     wavfile.write(folder / f"{stem}.wav", pilot.FS // 2, (0.9 * 32767 * y / np.abs(y).max()).astype("i2"))
-    print(f"{begin}: {'marked' if yes else 'not marked'}. Written into {folder}: {stem}.png and {stem}.wav, 20 seconds from second {start:.1f}, with {len(clicks)} of the sounds marked")
+    print(f"{begin}: {'marked' if yes else 'not marked, whatever else is heard, because the station knocks' if row['knocks'] else 'not marked'}. Written into {folder}: {stem}.png and {stem}.wav, 20 seconds from second {start:.1f}, with {len(clicks)} of the sounds marked")
 
 
 def knocks(raw):
@@ -342,7 +344,26 @@ def knocks(raw):
         rows.append((r.begin_utc, *pulses.measure(np.pad(x, 2048)[at[:, None] + 2048 + np.arange(-256, 1408)].astype("f4"))))
     k = pd.DataFrame(rows, columns=["begin_utc", *pulses.COLUMNS]).round(3)
     save(k, "knocks.csv")
-    print(f"{len(k)} recordings with knocking, {(k.loud_clicks >= pulses.w.CLICKS).sum()} with 16 loud sounds, {k.spacing_ms.notna().sum()} with a spacing, {(k.spacing_ms >= pulses.LARGE).sum()} of {pulses.LARGE} ms or more")
+
+
+def between(raw, out):
+    """A hum with overtones or an echo in the noise would give the same number where no click is. Windows with another loud click are left out, fainter ones and echoes of the click itself are not"""
+    t, k, pins = pd.read_csv(HERE / "recordings.csv").set_index("begin_utc"), pd.read_csv(HERE / "trains.csv"), pinned(HERE / "grid.csv")
+    rows, w = [], pulses.w
+    for b, g in k[(k.marked == 1) & (k.spacing_ms >= pulses.LARGE)].groupby("begin_utc"):
+        x = pilot.read(same(raw / t.file[b].replace(":", ""), pins[t.file[b]]))[0]
+        with np.load(out / f"{b[:16].replace(':', '')}.npz") as z:
+            train, sample, win = z["train"], z["sample"], z["window"].astype("f4")
+        for r in g.itertuples():
+            at = sample[train == r.train - 1][pulses.level(win[train == r.train - 1], 330) > w.LOUD]
+            row = dict(begin_utc=b, train=r.train, spacing_ms=r.spacing_ms)
+            for ms in (-60, 60, 120, 200, 300):
+                i = at + ms * pilot.FS // 1000
+                v = np.pad(x, 2048)[i[(i > 0) & (i < len(x)), None] + 2048 + np.arange(-256, 1408)].astype("f4")
+                v = v[pulses.level(v, 1400) < w.LOUD]
+                row |= {f"windows_{ms}_ms": len(v), f"peak_{ms}_ms": round(float(w.peak(pulses.cepstra(v).mean(axis=0))), 3) if len(v) >= w.CLICKS // 2 else np.nan}
+            rows.append(row)
+    save(pd.DataFrame(rows), "between.csv")
 
 
 def wind(buoy):
@@ -370,5 +391,6 @@ if __name__ == "__main__":
         "alike": alike,
         "told": told,
         "knocks": knocks,
+        "between": between,
     }
     todo[sys.argv[1]](*map(pathlib.Path, sys.argv[2:]))
