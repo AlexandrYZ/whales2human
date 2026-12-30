@@ -11435,6 +11435,10 @@ give a 95% t interval of +7.0 to +14.6 points over nine dates and
 
 [T-2648](second-run/README.md) · [#4627](https://github.com/DenisSergeevitch/whales2human/pull/4627) · @ivanbaluta. The second train shared by the boat and 100b on 10 April also lost to reversed gaps at the fixed start. The reversal score fell when the window moved. [Plan](second-run/plan.md) and [replay](second-run/README.md#replay) with S120, S429C and S06.
 
+## What if background correlation changes after calibration?
+
+[T-2648 · What if background correlation changes after calibration?](../theories/failed/noise-drift.md) · [#5143](https://github.com/DenisSergeevitch/whales2human/pull/5143) · @ivanbaluta. On 1,024 synthetic records, reusing calibration from 0.5 at 0.3 raised RMSE by 2.47% for four seconds and 3.05% for ten. At 0.7 both helped, but 90% retention remained unresolved. Matched calibration improved both durations in both directions. [Plan](noise-drift/plan.md), [fixed inputs](noise-drift/forecast.txt), [replay](../theories/failed/noise-drift.md#replay) and [output](noise-drift/results.txt).
+
 ## Can two tags reject a third search list?
 
 [T-2648 follow-up](../theories/failed/third-list.md) · [Plan and file list](third-list/plan.md).

@@ -5932,6 +5932,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-29 · @ivanbaluta · [#4615](https://github.com/DenisSergeevitch/whales2human/pull/4615) · No discovery changed. [The source audit](experiments/caller-evidence/README.md) corrects a channel description in #1680. No independent producer label for the search-click trace was verified.
 
+2026-12-30 · @ivanbaluta · [#5143](https://github.com/DenisSergeevitch/whales2human/pull/5143) · No discovery changed. [What if background correlation changes after calibration?](theories/failed/noise-drift.md) tested fixed forecasts on synthetic records with changed noise. No source or listener evidence changed. No progress check passed.
+
 2026-12-26 · @Waland2 · [#3400](https://github.com/DenisSergeevitch/whales2human/pull/3400) · No discovery changed. The [Ionian plot audit](theories/current/ionian.md) finds shared energy traces and an ambiguous example hour. It cannot assign a timed click to one of the two tracks. No progress check passed or withdrawn.
 
 *Reviewed 2026-12-21 in [#792](https://github.com/DenisSergeevitch/whales2human/pull/792). No discovery changed. [T-792 Depth peer](theories/failed/depth-peer.md) is inconclusive after the March clock correction. Only 28 blocks remain, below 50.*
