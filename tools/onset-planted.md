@@ -1,6 +1,6 @@
 # T-5027 · What do the onset comparisons of hunting records find of a response when the caller shares a state with the listeners?
 
-**A state at the edge of what the tables allow decides whether a difference of after and before finds a response that was put in.** One listener in twenty was made silent for 65 s from the first slow click. After minus before, read against zero, finds that in 46% of studies when the onsets are placed evenly. It finds it in 16% when the onsets follow minutes that were as much quieter as the tables allow, where it says "found" in 14% with nobody responding. It finds it in 78% when they follow minutes as much busier. The rule "a reaction" of [T-2038](../discoveries/slow-click-listeners.md) goes from 35% to 9 and 69%, and at the quiet end it is called less often with the response (8.7%) than without one (12.6%): the response and the state cancel.
+**A state at the edge of what the tables allow decides whether a difference of after and before finds a response that was put in.** One listener in twenty was made silent for 65 s from the first slow click. After minus before, read against zero, finds that in 46% of studies when the onsets are placed evenly. It finds it in 16% when the onsets follow minutes that were as much quieter as the tables allow, where it says "found" in 14% with nobody responding. It finds it in 78% when they follow minutes as much busier. The rule "a reaction" of [T-2038](../discoveries/slow-click-listeners.md) goes from 35% to 9 and 69%, and at the quiet end it is called less often with the response (8.7%) than without one (12.6%): the response and the state cancel. Both shares count a drop and a rise alike. The rises that the state makes go, and more drops are found ([by side](#one-listener-in-twenty-falls-silent)).
 
 **By the rule of the plan, none of the five comparisons that kept their rate in [T-4582](onset-state.md) kept its sight.** Two of the six expectations failed, both about them. Held to a true 5%, 24 of the 48 pairs of E, G and F for the scores of E and E2 differ from the same response with the onsets placed evenly, and D in 8 of its 12. A second program with other seeds finds 24 of 48 again, and not the same 24: the cut-off of a true 5% comes from 2,000 studies and moves with them. At p ≤ .05 the differences repeat, and they are small beside what happens to a difference. D, E and F for the scores of E and E2 find fewer responses after a quiet stretch and more after a busy one, by 1 to 4.5 points where they differ by the plan's rule. The gate on the steps just before (D) finds the silence of one in twenty in 24 to 28% of studies in all five worlds and an exchange of roles in 46 to 51%. The band of equally busy moments (G) is fair against a state of the minute by construction, and finds the silence in 31% there as it does with the onsets placed evenly. Against a state of the last 15 s it finds 37.4 and 25.0%.
 
@@ -72,6 +72,16 @@ Per cent of 5,000 studies found. **Bold: differs from U study by study,** the ru
 | F:E2 | Score of E2, band of moved bouts | 10.0 | **7.5** | **11.3** | **8.6** | 10.2 |
 
 At the quiet end of the minute A is found about as often with the response (15.5%) as without (281 of 2,000, 14.1%). B, "a reaction", C and F:A are found less often with it than without. "A drop is seen", which names one side, is found more often with it (5.4%, and 15 of 2,000 without).
+
+**"Less often" is not blind to the drop.** @abarsegov split "a reaction" in M− by the side of the score, with the weeks, places, draws and random moments of seeds 10,000 to 14,999 held the same in all three rows ([count](https://github.com/abarsegov/whales2human/blob/68115344db22d5d7da357afe236cf08f6514f015/experiments/quiet-onset-sign/README.md), [comment](https://github.com/DenisSergeevitch/whales2human/pull/5027)). Of 5,000 studies:
+
+| M− | A drop | A rise | Either |
+| --- | ---: | ---: | ---: |
+| Nobody silent | 11 | 601 | 612 (12.2%) |
+| One in twenty silent | 415 | 20 | 435 (8.7%) |
+| One in ten silent | 2,691 | 0 | 2,691 (53.8%) |
+
+From the first row to the second 581 rises go and 404 drops come. So 415 of the 435 lie on the side of the response. The 12.6% of the lead is 251 of the 2,000 studies with other seeds. A script of our own gave every number of this table again on 30 December 2026; no kept program here prints them.
 
 E2, the change for listeners with 30 clicks before the onset, is left out of these tables. It is found in 37 to 44% of studies with nothing there and less often with any response (7 to 28%).
 
