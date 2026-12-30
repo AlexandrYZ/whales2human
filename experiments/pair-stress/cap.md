@@ -146,9 +146,10 @@ old free direct tracks fall short by at least 6.8456 m. The old
 3.7028 and 2.2103 m respectively. The other six constructions
 pass in full. In particular, the 3.231044 m attached example
 also supplies a free direct example at that radius. The tighter
-3.128591 m free direct threshold on this alternative remains
-unresolved. We cannot verify the alternative pairing from these
-tests. It was chosen after seeing the mismatch.
+3.128591 m free direct threshold was unresolved in that transfer.
+[A subsequent refit](radius.md) reaches it. The [clock comparison](offset.md)
+favours this alternative under a 20 m cap. It was chosen after
+seeing the mismatch and lacks waveform verification.
 
 ## Offline replay
 

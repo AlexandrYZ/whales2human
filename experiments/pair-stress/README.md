@@ -17,6 +17,28 @@ new trajectories, even after transporting old indices correctly.
 [Open question](../../theories/current/pair-stress.md) ·
 [Timing guide](../../theories/current/shared-rhythm.md)
 
+## Follow-up on the disputed click
+
+Which A mark fits the first B mark on 2452? **The second mark
+on A line 2164 has stronger timing support than the first.**
+The proposed alignment is exploratory. We did not find matched
+audio to establish the actual assignment.
+
+* [Remove the disputed rows from calibration](offset.md).
+  Allow unknown offset and variable drift up to 50 ppm. In the
+  20 m direct model the first-to-first match allows at most 37
+  of 43 other B rows to share even one marked arrival with A.
+  A constant offset admits all 43 and the 15 shifted matches.
+  At 100 m the timing comparison no longer separates them.
+* [Predict from 83 earlier pairs](offset_early.md) in @ivanbaluta's
+  [#4365](https://github.com/DenisSergeevitch/whales2human/pull/4365).
+  On the same date, over four hours later, the absolute timing
+  errors for the first and second A marks are 222.212 and 0.258 ms.
+  [Metadata audit](offset_check.md#can-the-metadata-identify-the-arrival).
+* [Refit the 251-pair alternative](radius.md). A new checked
+  example on both clocks closes the earlier 3.128591 m question.
+  Its free source radius is at most 3.126608 m on every A credit.
+
 ## What changes with the choice of pairs?
 
 One reused encounter on 31 March 2015. The first exchange has 156
@@ -69,8 +91,8 @@ only where the displayed results agree. The 228 list preserves the
 * **The local alternative is also conditional.** Choosing the best
   5 ms catalogue window on 2164/2452 replaces one pair with 15,
   giving 251 pairs. Six of nine fixed examples in the proximity
-  tests still pass. Whether the tighter 3.128591 m free example
-  can be attained there with new tracks remains open. [Details](cap.md#targeted-5-ms-alternative).
+  tests still pass. The old direct paths fail. [A new fit](radius.md)
+  reaches the tighter bound. [Earlier failed transfer](cap.md#targeted-5-ms-alternative).
 
 The observations cannot adjudicate between a wrong assignment,
 a clock problem, other paths and physical model failure. No test
@@ -108,10 +130,17 @@ while read -r digest file; do
     cp "$file" "$D/$file"
 done < "$E/inputs.sha256"
 (cd "$D" && sha256sum -c -) < "$E/inputs.sha256"
-for test in cap cap_check ray_direct ray_curve ray_speed world world_fit schedule; do
+for test in cap cap_check ray_direct ray_curve ray_speed world world_fit schedule offset offset_check offset_rivals; do
     python3 -IB "$E/$test.py" "$D" | diff -u "$E/$test.txt" -
 done
+python3 -IB "$E/offset_early.py" "$D" "$D/experiments/coda-clock-transfer/run.py" | diff -u "$E/offset_early.txt" -
+for test in radius radius_check; do
+    python3 -IB "$E/$test.py" "$D" "$E" "$E/radius.json" | diff -u "$E/$test.txt" -
+done
 ```
+
+For the optional [metadata audit and its credits](offset_check.md#replay-and-credits)
+use the extra four S58B and S82R files listed there.
 
 Expect empty diffs with the reference software. A different linear
 solver may find another trajectory. Feasibility depends on exact
