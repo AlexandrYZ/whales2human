@@ -71300,6 +71300,18 @@ python3 experiments/midwater-three-ears/score.py
 python3 experiments/midwater-three-ears/score_wave2.py
 ```
 
+### T-4171 · Same-caller vs. cross-caller lag-1 opening-interval (ICI1) persistence in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-same-vs-cross-caller-ici1-lag1.md) · [plan](s19a-same-vs-cross-caller-ici1-lag1/plan.md) · [scorer](s19a-same-vs-cross-caller-ici1-lag1/score.py) · [stdlib verifier](s19a-same-vs-cross-caller-ici1-lag1/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-same-vs-cross-caller-ici1-lag1/score.py --self-test
+python3 -I experiments/s19a-same-vs-cross-caller-ici1-lag1/score.py --data-dir "$D" --json-out "$D/t4171.json"
+python3 -I experiments/s19a-same-vs-cross-caller-ici1-lag1/check.py --data-dir "$D" --score-json "$D/t4171.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.4978`, `p = 0.0001`), and `CHECK_PASS max_diff=1.110e-16`.
+
 ### T-4168 · Same-caller vs. cross-caller lag-1 coda duration persistence in S19A (NOT_SUPPORTED)
 
 [Result](../theories/failed/s19a-same-vs-cross-caller-duration-lag1.md) · [plan](s19a-same-vs-cross-caller-duration-lag1/plan.md) · [scorer](s19a-same-vs-cross-caller-duration-lag1/score.py) · [stdlib verifier](s19a-same-vs-cross-caller-duration-lag1/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
