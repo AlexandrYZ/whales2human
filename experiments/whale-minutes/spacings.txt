@@ -38,7 +38,7 @@ Long spacings at Blake Escarpment
   none has it: 74 tracks, a click every 0.56 s in the middle
   under 3.3 ms: 1,272 tracks, a click every 0.55 s
 
-Blake Escarpment, recordings with one short spacing in T-2222 before and after: 12. A track within 0.15 ms of both in the table: 8
+Blake Escarpment, recordings with one short spacing in T-2222 before and after: 12. A track within 0.15 ms of both in the table: 8, by lot 6.2, as many or more in 15% of the exchanges
 
 The draw of T-4256 at the entrance: 150 tracks, 87 fast, 24 of these with a size. 14 have 5 ms or more, 7 under 3.3 ms, 3 between
 

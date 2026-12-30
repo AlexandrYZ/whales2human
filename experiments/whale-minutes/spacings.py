@@ -239,8 +239,18 @@ def wideband(w):
     r = r[(r.site == "ble") & (r[["bef_z_joint_h", "aft_z_joint_h"]] >= 4.5).all(axis=1) & ((r.bef_ipi_ms - r.aft_ipi_ms).abs() <= 0.15) & (r[["bef_ipi_ms", "aft_ipi_ms"]].mean(axis=1) < SHORT)]
     mine = {k: g.pulses.dropna().to_numpy() for k, g in w[w.recorder.isin(["BLE2018-384", "BLE2019-705"])].groupby("recording")}
     r = r[[x.split(".")[1] in mine for x in r.primary_recording]]
-    same = [any(abs(s - a) <= 0.15 and abs(s - b) <= 0.15 for s in mine[x.split(".")[1]]) for x, a, b in zip(r.primary_recording, r.bef_ipi_ms, r.aft_ipi_ms)]
-    print(f"\nBlake Escarpment, recordings with one short spacing in T-2222 before and after: {len(r)}. A track within 0.15 ms of both in the table: {sum(same)}")
+    stamp, own = [x.split(".")[1] for x in r.primary_recording], r[["bef_ipi_ms", "aft_ipi_ms"]].to_numpy()
+    fits = np.array([[bool((np.abs(mine[x][:, None] - v) <= 0.15).all(1).any()) for v in own] for x in stamp])  # each recording against each reading of the other instrument
+    same, lander = int(fits.trace()), r.primary_recording.str.split(".").str[0].to_numpy()
+    rng, by = np.random.default_rng(0), []
+    for _ in range(20000):  # the readings change places among the recordings of their lander
+        k = np.arange(len(r))
+        for side in np.unique(lander):
+            k[lander == side] = rng.permutation(k[lander == side])
+        by.append(fits[np.arange(len(r)), k].sum())
+    print(
+        f"\nBlake Escarpment, recordings with one short spacing in T-2222 before and after: {len(r)}. A track within 0.15 ms of both in the table: {same}, by lot {np.mean(by):.1f}, as many or more in {100 * np.mean(np.array(by) >= same):.0f}% of the exchanges"
+    )
 
 
 if __name__ == "__main__":
