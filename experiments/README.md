@@ -69755,6 +69755,123 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4800 · Spectral peak separation (mean_pk2 - mean_pk1) vs. mean ICI in Galapagos codas (S03) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s03-pk-spread-vs-mean-ici.md) · [Frozen plan](s03-pk-spread-vs-mean-ici/plan.md) · [Score](s03-pk-spread-vs-mean-ici/score.py) · [Independent check](s03-pk-spread-vs-mean-ici/check.py) · [PR #4800](https://github.com/DenisSergeevitch/whales2human/pull/4800)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s03-pk-spread-vs-mean-ici/score.py --self-test
+python3 experiments/s03-pk-spread-vs-mean-ici/score.py --data-dir "$DATA_DIR" --json-out "$D/s03-pk-spread-vs-mean-ici.json"
+python3 experiments/s03-pk-spread-vs-mean-ici/check.py --data-dir "$DATA_DIR" --json-in "$D/s03-pk-spread-vs-mean-ici.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0412` (`p=0.3229`, `23` units, `550` items), `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4799 · First spectral peak (mean_pk1) vs. click count in Galapagos codas (S03) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s03-pk1-vs-nclicks.md) · [Frozen plan](s03-pk1-vs-nclicks/plan.md) · [Score](s03-pk1-vs-nclicks/score.py) · [Independent check](s03-pk1-vs-nclicks/check.py) · [PR #4799](https://github.com/DenisSergeevitch/whales2human/pull/4799)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s03-pk1-vs-nclicks/score.py --self-test
+python3 experiments/s03-pk1-vs-nclicks/score.py --data-dir "$DATA_DIR" --json-out "$D/s03-pk1-vs-nclicks.json"
+python3 experiments/s03-pk1-vs-nclicks/check.py --data-dir "$DATA_DIR" --json-in "$D/s03-pk1-vs-nclicks.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0058` (`p=0.9165`, `23` units, `685` items), `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4798 · Second spectral peak (mean_pk2) vs. mean inter-click interval in Galapagos codas (S03) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s03-pk2-vs-mean-ici.md) · [Frozen plan](s03-pk2-vs-mean-ici/plan.md) · [Score](s03-pk2-vs-mean-ici/score.py) · [Independent check](s03-pk2-vs-mean-ici/check.py) · [PR #4798](https://github.com/DenisSergeevitch/whales2human/pull/4798)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s03-pk2-vs-mean-ici/score.py --self-test
+python3 experiments/s03-pk2-vs-mean-ici/score.py --data-dir "$DATA_DIR" --json-out "$D/s03-pk2-vs-mean-ici.json"
+python3 experiments/s03-pk2-vs-mean-ici/check.py --data-dir "$DATA_DIR" --json-in "$D/s03-pk2-vs-mean-ici.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0031` (`p=0.9393`, `23` units, `550` items), `CHECK_PASS max_diff=6.939e-18`.
+
+### T-4797 · Second spectral peak (mean_pk2) vs. second interval (ICI2) in Galapagos codas (S03) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s03-pk2-vs-ici2.md) · [Frozen plan](s03-pk2-vs-ici2/plan.md) · [Score](s03-pk2-vs-ici2/score.py) · [Independent check](s03-pk2-vs-ici2/check.py) · [PR #4797](https://github.com/DenisSergeevitch/whales2human/pull/4797)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s03-pk2-vs-ici2/score.py --self-test
+python3 experiments/s03-pk2-vs-ici2/score.py --data-dir "$DATA_DIR" --json-out "$D/s03-pk2-vs-ici2.json"
+python3 experiments/s03-pk2-vs-ici2/check.py --data-dir "$DATA_DIR" --json-in "$D/s03-pk2-vs-ici2.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0344` (`p=0.4763`, `23` units, `550` items), `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4796 · Second spectral peak (mean_pk2) vs. opening interval (ICI1) in Galapagos codas (S03) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s03-pk2-vs-ici1.md) · [Frozen plan](s03-pk2-vs-ici1/plan.md) · [Score](s03-pk2-vs-ici1/score.py) · [Independent check](s03-pk2-vs-ici1/check.py) · [PR #4796](https://github.com/DenisSergeevitch/whales2human/pull/4796)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s03-pk2-vs-ici1/score.py --self-test
+python3 experiments/s03-pk2-vs-ici1/score.py --data-dir "$DATA_DIR" --json-out "$D/s03-pk2-vs-ici1.json"
+python3 experiments/s03-pk2-vs-ici1/check.py --data-dir "$DATA_DIR" --json-in "$D/s03-pk2-vs-ici1.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0759` (`p=0.0754`, `23` units, `550` items), `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4795 · Within-coda IPI range vs. coda duration in single-view S19A codas (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s19a-ipi-range-vs-duration.md) · [Frozen plan](s19a-ipi-range-vs-duration/plan.md) · [Score](s19a-ipi-range-vs-duration/score.py) · [Independent check](s19a-ipi-range-vs-duration/check.py) · [PR #4795](https://github.com/DenisSergeevitch/whales2human/pull/4795)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s19a-ipi-range-vs-duration/score.py --self-test
+python3 experiments/s19a-ipi-range-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-ipi-range-vs-duration.json"
+python3 experiments/s19a-ipi-range-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-ipi-range-vs-duration.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0380` (`p=0.4299`, `14` units, `3082` items), `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4793 · Log interval ratio ln(ICI4 / ICI3) vs. duration in single-view 5-click S19A codas (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s19a-5click-ici43-vs-dur.md) · [Frozen plan](s19a-5click-ici43-vs-dur/plan.md) · [Score](s19a-5click-ici43-vs-dur/score.py) · [Independent check](s19a-5click-ici43-vs-dur/check.py) · [PR #4793](https://github.com/DenisSergeevitch/whales2human/pull/4793)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s19a-5click-ici43-vs-dur/score.py --self-test
+python3 experiments/s19a-5click-ici43-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-5click-ici43-vs-dur.json"
+python3 experiments/s19a-5click-ici43-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-5click-ici43-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0301` (`p=0.7362`, `14` units, `2382` items), `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4791 · Log interval ratio ln(ICI2 / ICI1) vs. duration in single-view 5-click S19A codas (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s19a-5click-ici21-vs-dur.md) · [Frozen plan](s19a-5click-ici21-vs-dur/plan.md) · [Score](s19a-5click-ici21-vs-dur/score.py) · [Independent check](s19a-5click-ici21-vs-dur/check.py) · [PR #4791](https://github.com/DenisSergeevitch/whales2human/pull/4791)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s19a-5click-ici21-vs-dur/score.py --self-test
+python3 experiments/s19a-5click-ici21-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-5click-ici21-vs-dur.json"
+python3 experiments/s19a-5click-ici21-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-5click-ici21-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.1237` (`p=0.0718`, `14` units, `2382` items), `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4790 · Opening depth (depth_first) vs. duration in focal pre-sonar S299R BUZZ bouts (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s299r-focal-buzz-depth-first-vs-duration.md) · [Frozen plan](s299r-focal-buzz-depth-first-vs-duration/plan.md) · [Score](s299r-focal-buzz-depth-first-vs-duration/score.py) · [Independent check](s299r-focal-buzz-depth-first-vs-duration/check.py) · [PR #4790](https://github.com/DenisSergeevitch/whales2human/pull/4790)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s299r-focal-buzz-depth-first-vs-duration/score.py --self-test
+python3 experiments/s299r-focal-buzz-depth-first-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s299r-focal-buzz-depth-first-vs-duration.json"
+python3 experiments/s299r-focal-buzz-depth-first-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s299r-focal-buzz-depth-first-vs-duration.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0372` (`p=0.7202`, `12` units, `893` items), `CHECK_PASS max_diff=2.776e-17`.
+
 ### T-4789 · Opening-to-median ICI ratio ln(ICI_first / ICI_med) vs. opening depth in focal pre-sonar S299R RC trains (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s299r-focal-rc-ici-ratio-vs-depth-first.md) · [Frozen plan](s299r-focal-rc-ici-ratio-vs-depth-first/plan.md) · [Score](s299r-focal-rc-ici-ratio-vs-depth-first/score.py) · [Independent check](s299r-focal-rc-ici-ratio-vs-depth-first/check.py) · [PR #4789](https://github.com/DenisSergeevitch/whales2human/pull/4789)
