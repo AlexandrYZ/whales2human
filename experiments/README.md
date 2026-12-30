@@ -72056,6 +72056,10 @@ Each run takes a few seconds. Expected results:
   of 5 dates positive, `FAILED`. The page's other checks follow for both
   runs, for example −0.03535 without the pitch columns.
 
+## Pitch drawn toward a common phase
+
+[T-4008 result](../theories/failed/phase-attraction.md) · [Plan](phase-attraction/plan.md) · [Replay](phase-attraction/README.md#replay) · [Two identical traces](phase-attraction/model.md) · [Bounds](phase-attraction/sensitivity.md). Expect mean squared error 1.29397 to 1.29517 on 1,048 cases and less than 1.89% gain from any planned strength on 292 separate windows.
+
 ## Second listener-data screen
 
 [Page](archive-screen-2.md), [plan](archive-screen-2-plan.md). Python 3 standard library only. Needs network access. Downloads about 156 MB of narwhal tables plus metadata, manifests and 44 KB of range-read headers. The plan's dated note approved only the 31 MB figshare tables; the Zenodo file and the beluga headers were read outside the plan ([deviations](archive-screen-2.md#deviations-from-the-plan)). Raw replies and data stay in `$D`, outside the repository.
