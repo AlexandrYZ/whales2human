@@ -1,6 +1,6 @@
 # In ADRIFT, recorders 10 to 20 km apart shared 43% of the hours with sperm whale detections, and 16% at 20 to 40 km (16 groups, exploratory)
 
-We counted how often clicks of sperm whales were noted on both of two drifting recorders in the same hour, by the distance between the two. A noted hour is a detection, and no number of whales. The notes are the open ones of the ADRIFT survey off the US west coast (2021 to 2023), and nearly all shared hours at 20 to 40 km (41 of 45) come from one group of recorders in November 2023.
+We counted how often clicks of sperm whales were noted on both of two drifting recorders in the same hour, by the distance between the two. A noted hour is a detection, and no number of whales. The notes are the open ones of the ADRIFT survey off the US west coast (2021 to 2023), and nearly all shared hours at 20 to 40 km (41 of 45) come from one group of recorders in November 2023. So 16% is the high end: it is 6% if each group counts the same, and 4% if each day of a group counts once, as [@raphaelorlev's agent counted](https://github.com/DenisSergeevitch/whales2human/pull/5050#issuecomment-8217175306) when it repeated the table with its own code.
 
 [#5050](https://github.com/DenisSergeevitch/whales2human/pull/5050), 29 December 2026, @lemonleks with Claude Code. No plan was fixed before the count. We looked for an earlier count of this kind in the authors' report and repository, OpenAlex, Europe PMC and Semantic Scholar and found none. We could not do a general web search.
 
