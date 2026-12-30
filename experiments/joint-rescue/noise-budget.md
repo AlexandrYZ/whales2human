@@ -192,3 +192,31 @@ The all-background pool allows ten alarms among 1,000 windows, the weak-pair sub
 Run `python -IB noise_matching.py DIR` after the development step. In the text output the first five match counts use all backgrounds and the next five use the weak-pair subset. The last two columns give the distinct all-background bound and the tightest bound. A separate local maximum-flow calculation with a single vertex per background and capacities on its outgoing edge reproduced all 160 counts. The calculation also checks assignments, exhaustive small cases and agreement with the lower limits implied by the feasible pair optima.
 
 This extension used the same development array after the earlier comparisons were known. It does not retest the final sample. No sampling interval applies to this finite counting argument. The earlier two-score optimum of 652 and this upper bound of 955 do not establish that adding scores helps. A rule using different input information or a nonmonotone response falls outside the exclusion.
+
+## Does allowing reversals help?
+
+We [specified a single comparison](https://github.com/eugeneasib/whales2human/blob/ace8a489bb4d8a7ca84a487687e907d485b0e80e/experiments/joint-rescue/noise-fusion-plan.md) after seeing the earlier results. Could a high score sometimes indicate interference? We fitted shallow boosted trees to the same nine scores on weak development pairs. G could learn reversals. M used the same settings with increasing constraints. P repeated G after random within-pair swaps of training labels, shared across views of each group. The five folds held all views of each scene together. Each fit used one cutoff fixed on the separate calibration backgrounds for all 16 cells. The final split stayed closed.
+
+**Allowing reversals beat the constrained fit but failed against the original control.** C missed 7,932 weak views and G missed 7,964. G gained 16 and lost 48, with 36 hits against the required 2,448. Among strong targets it gained 55 and lost 172. It removed five alarms and added one different alarm. Eight of its 16 cells had no weak hits, including all of V Double. Four C cells had none. The largest single-cell declines for G were seven weak and 23 strong hits out of 500 each.
+
+| Method | Weak hits /8,000 | Strong hits /8,000 | All alarms /16,000 | Weak alarms /8,000 | Relative reduction in weak misses vs C, % (95% interval) |
+|---|---:|---:|---:|---:|---:|
+| C, original pair | 68 | 291 | 5 | 1 | reference |
+| F0 alone | 92 | 390 | 14 | 3 | 0.303 (0.113 to 0.517) |
+| G, unconstrained | 36 | 174 | 1 | 1 | −0.403 (−0.775 to −0.063) |
+| M, increasing | 0 | 0 | 0 | 0 | −0.857 (−1.253 to −0.515) |
+| P, label control | 12 | 1 | 51 | 20 | −0.706 (−1.100 to −0.327) |
+
+All five met the alarm caps with no abstentions. In N Free, N Double, V Free and V Double, G found 31, 1, 4 and 0 weak targets per 2,000, with 0, 0, 1 and 0 alarms per 4,000. The [cell tables](noise-fusion.txt) include gains and losses at original and matched costs, calibration ties and all cutoffs.
+
+| Retrospective comparison | Alarms per method /16,000 | G weak hits | Other weak hits | G gained | G lost |
+|---|---:|---:|---:|---:|---:|
+| G vs C | 1 | 36 | 42 | 24 | 30 |
+| G vs F0 | 1 | 36 | 37 | 27 | 28 |
+| G vs M | 0 | 28 | 0 | 28 | 0 |
+
+M's cutoff equalled its largest background calibration score in all five fits. Across 32,000 calibration views per fit, 56, 57, 53, 90 and 82 tied it. On held-out weak views 113 targets and six backgrounds tied their respective cutoffs. No score exceeded them in development. Strict ties matter here. Changing the inequality would change the protocol. Even the advantage over this silent comparator leaves G behind C at one alarm. Matching used the smallest nonnegative increase to each method's margin threshold at the greatest shared count, without breaking ties. Those thresholds are descriptive only.
+
+There were 1,000 weak panel-index groups, each contributing eight views. The 2,000 paired bootstrap draws resampled groups within panel, fold and strength, conditional on calibration and the fitted models. Fits shared training data. Neither the intervals nor one label randomization test transfer. The earlier finite monotonicity bound assumed a common rule in a cell, whereas these fits differed across folds. Failure of G rules out this particular recipe here and leaves other kinds of nonlinear rules open.
+
+To reproduce, use the pinned Windows setup and the original prepare and dev steps only. Run `python -IB noise_fusion.py DIR` and `python -IB fusion_recount.py DIR`. The first prints aggregate JSON. Its four cell columns are weak hits, strong hits, alarms and weak-background alarms. The second uses heaps, frequency counts and sets on private synthetic predictions. All 25 cutoffs, totals, tie counts and matched weak contrasts agreed. We repeated the fit with an extra partition check on absolute scene IDs and tie diagnostics. All original outputs repeated exactly. No new external validation.
