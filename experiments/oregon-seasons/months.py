@@ -52,7 +52,7 @@ def picture(t, out):
         g = t[t.month.between(first, last)]
         g = g.set_index((g.month.str[5:].astype(int) - 8) % 12)
         a.axvspan(6.5, 11.5, color="#e2e8f0", alpha=0.6, lw=0)
-        for column, days, colour, label in (("monterey_percent", "monterey_days", MONTEREY, "Off Monterey, 37° north: days with sperm whales"), ("oregon_percent", "days", OREGON, "Off Oregon, 44° north: recordings with sperm whales")):
+        for column, days, colour, label in (("monterey_percent", "monterey_days", MONTEREY, "Off Monterey, 37° north: days with sperm whales"), ("oregon_percent", "days", OREGON, "Off Oregon, 44° north: recordings marked by the program")):
             v = g[column].where(g[days] >= 5).reindex(range(12))
             a.plot(v.index, v, "o-", color=colour, lw=2.2, ms=6, label=label)
         v = g.both_reviewers_percent.where(g.days >= 5).reindex(range(12))
