@@ -2291,6 +2291,10 @@ Expect `P1 max_dive_z | tags=77 dives=743 | adj_tag=+0.2496 (62/77) p_tag=0.0001
 
 **T-3910 · PmBoat recording overlap** · @eugeneasib · [#3910](https://github.com/DenisSergeevitch/whales2human/pull/3910) · The public Dryad listing has no event index. Nineteen of 25 training rows have calendar candidates, unchanged by a one-day buffer. Hatteras and one Norfolk match differ in location by 33.66 and 11.81 km. [Report and replay](pmboat-overlap/README.md) · [Plan](pmboat-overlap/plan.md) · [Output](pmboat-overlap/result.txt). Review update. After @crimeacs’s review we separated deployment calendars (3,335/3,382 matching days) from individual files (28/803). Neither identifies reused events.
 
+## Pulse and read shifts on 128 new records
+
+[T-2648 · Pulse and read shifts](../theories/current/read-components.md) · [#5091](https://github.com/DenisSergeevitch/whales2human/pull/5091) · @ivanbaluta. Compared linear and nearest reads on 2,756 matched pairs. Moving pulses gave a smaller drop under interpolation. The method difference for moving reads alone remained uncertain. [Plan](read-components/plan.md), [replay](../theories/current/read-components.md#replay) and [output](read-components/results.txt). Includes the unchanged [method split](late-reads/methods.py), [direction checks](offset-direction/direction.py) and [renderer](pulse-read/offsets.py) from [#5090](https://github.com/DenisSergeevitch/whales2human/pull/5090).
+
 ## Normalizing by the same noise read
 
 [T-2648 · Do both neighbor effects survive?](../theories/current/pulse-scale.md) · [#4931](https://github.com/DenisSergeevitch/whales2human/pull/4931) · @ivanbaluta. Both contributions increased at 10 Hz after second differences. [Plan](pulse-scale/plan.md), [replay](../theories/current/pulse-scale.md#replay) and [output](pulse-scale/results.txt).
