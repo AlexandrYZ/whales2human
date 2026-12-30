@@ -29,7 +29,7 @@ HYDBBA106 on the Oregon Shelf has no files in these weeks.
 ## How we know what they are
 
 - There are only two false values, −2,358,909 and −2,621,309. As three bytes, the lowest first, they are `83 01 DC` and `83 00 D8`. The last two bytes, read high byte first, are **476 and 216**
-- **Each of them says how far it is to the next one.** So it is for all 40,499 steps in one whole file of each of the five hydrophones ([`whole.txt`](whole.txt)). In each second there are 134 steps of 476 samples and one of 216, together 64,000
+- **Each of them says how far it is to the next one.** So it is for all 40,499 steps in one whole file of each of the five hydrophones, 5 February 2022 12:00 ([`whole.txt`](whole.txt)). In each second there are 134 steps of 476 samples and one of 216, together 64,000
 - The hydrophones are icListen instruments. PAMGuard's reader for such instruments [reads a count of samples](https://github.com/PAMGuard/PAMGuard/blob/main/src/Acquisition/icListenSystem.java#L112-L114) of two bytes just before the sound of a packet
 - **For each of them one true sample seems to be lost.** The step from the sample before it to the one after it is as large as a step of two samples elsewhere, not of one
 
@@ -50,7 +50,7 @@ Or in Python, for the samples of one trace: `sound, places = mend.mend(samples)`
 - In the place of the header stood the lost sample, so nothing has to be moved. The program puts there what the 32 samples around it and the spectrum of the trace let us expect
 - The original is never overwritten. If there is no such chain, no copy is written
 
-**How good is it?** We put such headers into three good files of HYDBBA105 and mended them ([`tried.txt`](tried.txt), `python3 mend.py try FILE.mseed`, needs scipy too):
+**How good is it?** We put such headers into three other files of HYDBBA105, which are good, and mended them ([`tried.txt`](tried.txt), `python3 mend.py try FILE.mseed`, needs scipy too):
 
 | Good recording | Error of the samples worked out, against the sound | Levels with headers, 0.1 to 1, 1 to 5, 5 to 15 and 15 to 30 kHz | Mended |
 | --- | ---: | --- | --- |
@@ -73,6 +73,6 @@ We looked at this one day. For HYDBBA102, 105 and 302 the archive has such spect
 - HYDBBA102 has a very loud signal of another kind in these weeks, with and without the headers. That stays as it is
 - In most files we looked at the first megabyte only
 
-[`files.sha256`](files.sha256) names the five faulty and the three good files that were read whole. `python3 figure.py HYDBBA302_20220210.nc OUT.png` needs h5py and matplotlib. No program here writes into the repository.
+**The sound we read** has its sources, terms, time limits and controls under [S5038O](../../SOURCES.md#s5038o-ooi-six-broadband-hydrophones), the spectrogram under [S5038S](../../SOURCES.md#s5038s-ooi-daily-spectrogram-of-10-february-2022). 78 files were read whole, each for one use. The five with the fault that gave the spacing and the three good ones that tested the repair stand in [`files.sha256`](files.sha256). The 70 others show where the fault begins and ends, their SHA-256 stand in [`edges.csv`](edges.csv). Of the rest we read the first megabyte, with SHA-256 in [`days.csv`](days.csv) and [`weeks.csv`](weeks.csv). `python3 figure.py HYDBBA302_20220210.nc OUT.png` needs h5py and matplotlib. No program here writes into the repository.
 
 *This material is based upon work supported by the Ocean Observatories Initiative (OOI), a major facility fully funded by the US National Science Foundation under Cooperative Agreement No. 2244833, and the Woods Hole Oceanographic Institution OOI Program Office. The spectrogram is by Joe Duprey, Orest Kawka, Mike Vardaro and Debbie Kelly, OOI Regional Cabled Array, University of Washington. Its header says "CC 4.0" without naming a variant. OOI's data are ["freely available to everyone"](https://oceanobservatories.org/how-to-use-acknowledge-and-cite-data/) with this acknowledgment. GPT-6.3 Astra worked out the meaning of the two values independently and found the fault in OOI's spectrogram.*

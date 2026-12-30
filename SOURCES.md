@@ -10,7 +10,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
-| 2026-12-29 | @lemonleks · [#5038](https://github.com/DenisSergeevitch/whales2human/pull/5038) | [T-5038 · For two weeks of 2022 OOI's hydrophone files hold packet headers among the sound, and they can be mended](experiments/ooi-false-samples/README.md) | [S-OOI](#s-ooi-oregon-offshore-hydrophones) and OOI's five other broadband hydrophones: the first megabyte of one file every two hours from 24 January to 12 February 2022 and of one file a week from 2015 to 2026, five whole files, and one daily spectrogram ([bucket](https://ooi-hmb-data.s3.us-west-2.amazonaws.com/), by Joe Duprey, Orest Kawka, Mike Vardaro and Debbie Kelly, OOI Regional Cabled Array, "CC 4.0" without a variant). No sound in the diff |
+| 2026-12-29 | @lemonleks · [#5038](https://github.com/DenisSergeevitch/whales2human/pull/5038) | [T-5038 · For two weeks of 2022 OOI's hydrophone files hold packet headers among the sound, and they can be mended](experiments/ooi-false-samples/README.md) | New: [S5038O](#s5038o-ooi-six-broadband-hydrophones), the sound files of OOI's six broadband hydrophones, and [S5038S](#s5038s-ooi-daily-spectrogram-of-10-february-2022), one of its daily spectrograms. **Each file for one use:** the first megabyte of 975 files of 24 January to 12 February 2022 and of 2,530 files, one a week from 2015 to 2026, shows which files have the fault. **Five whole files with the fault,** 5 February 2022 12:00, one of each hydrophone, gave the spacing of the headers. **Three other whole files without it,** of HYDBBA105, tested the repair. **70 more whole files,** 35 with it and 35 without, gave its begin and its end. The SHA-256 of all stand in the diff. No sound in the diff |
 | 2026-12-29 | @lemonleks · [#4930](https://github.com/DenisSergeevitch/whales2human/pull/4930) | [T-4930 · Does the warm front of the month tell more about where sperm whales are heard than the calendar does? Undecided](experiments/front-or-calendar/README.md) | [S470O](#s470o-monterey-catalogue), Oestreich and others, MIT: `presence.csv`, their monthly latitude of the front and their months of the Gulf of Alaska. [S2672G](#s2672g-gulf-of-alaska-recorders), Posdaljian and others, CC0: the hourly table. [S4930F](#s4930f-latitude-of-the-18-c-line): the sea surface. In the diff only the latitude of the line that we worked out |
 | 2026-12-29 | @lemonleks · [#4927](https://github.com/DenisSergeevitch/whales2human/pull/4927) | [T-4927 · Sperm whale clicks off Oregon fit the size of large males, in summer 2024 and in autumn 2023](experiments/oregon-lengths/README.md) | [S-OOI](#s-ooi-oregon-offshore-hydrophones), NSF Ocean Observatories Initiative: 594 five-minute files of HYDBBA105 and HYDBBA110 at 64 kHz, 588 in which [T-1778](experiments/oregon-pair/README.md) by @yesetsissenov found whales, and six without any, each against the SHA-256 in its [inputs.csv](experiments/oregon-pair/inputs.csv). [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): 30 recordings of Blake Escarpment, [named here](experiments/oregon-lengths/control-recordings.csv), with the lengths of [T-1978](discoveries/shared-pace.md) by @abarsegov. No sound copied |
 | 2026-12-29 | @lemonleks · [#4915](https://github.com/DenisSergeevitch/whales2human/pull/4915) | [T-4915 · 2016 still has the largest share of days with sperm whales off Monterey, but its lead over 2018 shrinks from 14 to 5 points](experiments/monterey-2016/README.md) | [S470O](#s470o-monterey-catalogue), Oestreich and others, MIT and Zenodo: all 2,640 daily tables of finds for the steps of the detector and for the published yes and no, 472 of them find by find, `presence.csv`, `recording_time.mat` and the positions of the front. [S470M](#s470m-monterey-recordings), MBARI, CC BY 4.0: all the sound of 472 days at 16,000 samples a second, 347 of them all days of 2016, [each day](experiments/monterey-2016/days.csv). No sound copied |
@@ -13505,6 +13505,37 @@ accessed 2026-12-22.
   before fetching.
 - **Reserved, not opened:** 2024-01-08 to 2024-03-24 and all dates from
   2025-01-01, for a later repeat of #1651 and #1673.
+- **More of this archive:** [S5038O](#s5038o-ooi-six-broadband-hydrophones) has all six broadband hydrophones of OOI, from 2015 to 2026.
+
+## S5038O OOI six broadband hydrophones
+
+**NSF Ocean Observatories Initiative (OOI)**, Regional Cabled Array and Coastal Endurance Array. Broadband Acoustic Receiver (Hydrophone), raw data archive, one folder for each day, files of five minutes in MiniSEED, 64,000 samples a second. Accessed 29 December 2026.
+
+| Hydrophone | Site and its DOI | Folder in the archive |
+| --- | --- | --- |
+| HYDBBA102 | Slope Base, sea floor, [10.58046/ooi-rs01slbs](https://doi.org/10.58046/ooi-rs01slbs) | [RS01SLBS/LJ01A/HYDBBA102](https://rawdata.oceanobservatories.org/files/RS01SLBS/LJ01A/HYDBBA102/) |
+| HYDBBA103 | Slope Base, 200 m platform, [10.58046/ooi-rs01sbps](https://doi.org/10.58046/ooi-rs01sbps) | [RS01SBPS/PC01A/HYDBBA103](https://rawdata.oceanobservatories.org/files/RS01SBPS/PC01A/HYDBBA103/) |
+| HYDBBA105 | Oregon Offshore, sea floor, [10.58046/ooi-ce04osbp](https://doi.org/10.58046/ooi-ce04osbp), see also [S-OOI](#s-ooi-oregon-offshore-hydrophones) | [CE04OSBP/LJ01C/HYDBBA105](https://rawdata.oceanobservatories.org/files/CE04OSBP/LJ01C/HYDBBA105/) |
+| HYDBBA106 | Oregon Shelf, sea floor, [10.58046/ooi-ce02shbp](https://doi.org/10.58046/ooi-ce02shbp) | [CE02SHBP/LJ01D/HYDBBA106](https://rawdata.oceanobservatories.org/files/CE02SHBP/LJ01D/HYDBBA106/) |
+| HYDBBA302 | Axial Base, sea floor, [10.58046/ooi-rs03axbs](https://doi.org/10.58046/ooi-rs03axbs) | [RS03AXBS/LJ03A/HYDBBA302](https://rawdata.oceanobservatories.org/files/RS03AXBS/LJ03A/HYDBBA302/) |
+| HYDBBA303 | Axial Base, 200 m platform, [10.58046/ooi-rs03axps](https://doi.org/10.58046/ooi-rs03axps) | [RS03AXPS/PC03A/HYDBBA303](https://rawdata.oceanobservatories.org/files/RS03AXPS/PC03A/HYDBBA303/) |
+
+What [T-5038](experiments/ooi-false-samples/README.md) read, each list with the SHA-256 of the bytes that were read:
+
+- **Which files have the fault,** by their first megabyte: 975 files, one every two hours from 24 January to 12 February 2022 ([days.csv](experiments/ooi-false-samples/days.csv)), and 2,530, a random one of each week from September 2015 to December 2026 ([weeks.csv](experiments/ooi-false-samples/weeks.csv)). HYDBBA106 has no files in the weeks of the fault, so it is in the second list only
+- **What the false samples are:** five whole files with the fault, 5 February 2022 12:00 UTC, one of each of the other five hydrophones ([files.sha256](experiments/ooi-false-samples/files.sha256), lines 1 to 5, [what came out](experiments/ooi-false-samples/whole.txt))
+- **Does the repair work?** Three whole files without the fault, of HYDBBA105: 30 November 2016 07:20, 8 May 2017 04:40 and 10 December 2022 10:00 (the same list, lines 6 to 8, [what came out](experiments/ooi-false-samples/tried.txt)). These are the controls
+- **When it began and ended:** 70 other whole files of 25 and 27 January and of 10 February 2022, 14 of each of the five hydrophones, 35 with the fault and 35 without ([edges.csv](experiments/ooi-false-samples/edges.csv))
+- **Not opened:** HYDBBA105 from 8 January to 24 March 2024 and from 1 January 2025 on, which T-1778 keeps for a later test. The other five hydrophones were read up to December 2026
+- **Terms, acknowledgement and automated access:** as under [S-OOI](#s-ooi-oregon-offshore-hydrophones), it is the same archive. "All OOI data are freely available to everyone who has an Internet connection", with OOI and the US National Science Foundation acknowledged. No named licence. No sound is in the repository
+
+## S5038S OOI daily spectrogram of 10 February 2022
+
+**Joe Duprey, Orest Kawka, Mike Vardaro and Debbie Kelly,** OOI Regional Cabled Array, University of Washington, as the header of the file names them. Hybrid millidecade spectrogram of HYDBBA302 for 10 February 2022, [HYDBBA302_20220210.nc](https://ooi-hmb-data.s3.us-west-2.amazonaws.com/hmb/2022/HYDBBA302/HYDBBA302_20220210.nc), 10.7 MB, in [OOI's open bucket](https://ooi-hmb-data.s3.us-west-2.amazonaws.com/?list-type=2&prefix=hmb/2022/HYDBBA302/), made with [ooi-hyd-tools](https://github.com/ooi-data/ooi-hyd-tools). The bucket gives 7 October 2025 as the day of the file. Accessed 29 December 2026.
+
+- **SHA-256** `8d9beecfd015381e41e23dabe3e724ac648ba051e8d7f9fd9bd721f6767aea52`, checked by [figure.py](experiments/ooi-false-samples/figure.py) before it reads
+- **Used** by [T-5038](experiments/ooi-false-samples/README.md#it-stands-in-oois-spectrograms-too) for one picture: the median levels from 18:00 to 19:00 with the headers, and from 20:00 to 21:00 without them as the control
+- **Terms:** the header of the file says "CC 4.0" and names no variant. The picture is ours, the file is not in the repository. OOI's acknowledgement stands under [S-OOI](#s-ooi-oregon-offshore-hydrophones)
 
 ## S-OOI-PIONEER Pioneer moorings off North Carolina
 
