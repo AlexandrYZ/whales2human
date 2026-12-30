@@ -4224,7 +4224,7 @@ Expect `'share': 0.478`, `'shuffled': 0.299`, `'p': 0.0842`, `'A': 'NO MARK SHOW
 
 ## T-2695 · Quiet listener restart
 
-[T-2695 quiet listener coda restart](quiet-listener-restart/plan.md) · Plan only; new identity-linked sound/movement records and a data partner remain pending. Require 18 independent encounter/whale components (6 development, 12 held out), >=80% exact-rule power at a doubled restart rate, and both component-bootstrap contrasts above zero before support. All prior-test recordings are excluded.
+[T-2695 quiet listener coda restart](quiet-listener-restart/plan.md) · [Selection audit](quiet-listener-restart/selection.md) · Synthetic control selection can halve the rate ratio under equal restart laws. Field test on hold pending a revised design. New identity-linked sound/movement records and a data partner remain pending. Require 18 independent encounter/whale components (6 development, 12 held out), >=80% exact-rule power at a doubled restart rate, and both component-bootstrap contrasts above zero before support. All prior-test recordings are excluded.
 
 ## T-2047 Surface-event latency and following-dive coverage
 
