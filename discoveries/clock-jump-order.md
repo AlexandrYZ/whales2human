@@ -251,6 +251,21 @@ Selected for illustration on E. Hold the source at 1625 m with q = +4/5. Use pha
 
 gives exactly the same reading on the **same clock**. The extra ramp cancels the backward step. These are two separate histories. The second gap illustrates the continuous model. The restricted search also has a witness with phase and drift zero, the same step at −1/512 and gap equal to the positive reading. None of the three requires an echo. The calculation concerns ordering at the reference receiver. It does not assign a caller, establish arrival at an animal or estimate how often resets occur.
 
+## What a delay guarantee buys
+
+**With one pick known only to be zero to four samples late, the 10% floor is attainable on these grids.** The affected channel is unknown and may be the reference. This changes which competing histories are allowed. The preceding impossibility for an arbitrary bad mark still holds. [Plan 430c71b5](https://github.com/eugeneasib/whales2human/commit/430c71b5889dd11856235a9272b15094819ffa2d) · [replay](../experiments/clock-jump-order/README.md#bounded-delay-replay)
+
+For each candidate channel move its window center two samples earlier and enlarge its half-width by two, allowing also for drift during the delay. The shared step at the actual pick still costs at most half a step relative to the midpoint. Require some feasible geometry in the interval model. Keep all possible channels in the vote, including a late reference. Compare the full fit to using the reference window alone for the sign after the same four-channel feasibility check.
+
+| Synthetic set | Inputs | Reference control calls | Full calls | Full refusals | Wrong / full calls | Lowest full coverage in a stratum |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Previously examined E–H | 88000 | 10396 | 14370 | 73630 | 0/14370 | 226/2112 |
+| New I and J | 44000 | 5334 | 7689 | 36311 | 0/7689 | 228/2112 |
+
+Both rules cleared the floor in all 120 direct and single-delay strata. Neither issued a protected call or excluded a true midpoint. The four-channel fit made 2355 additional calls on the new grids. A higher call count is useful only if the delay assurance is credible.
+
+**A hidden early pick breaks both rules.** With one mark four samples early on I and J, the full fit made 7155 errors in 18757 calls out of 35200 inputs. The control made 3986 errors in 10986 calls. A nonempty fit cannot establish that the suspect pick was late. Verify the sign, number and extent of pick errors separately. Without those assurances, withhold this rule. Nothing here calibrates real clocks or identifies an animal.
+
 ## What to check next
 
 For a [timing comparison](../theories/current/shared-rhythm.md), seek published simultaneous bounds on signed relative offsets at alignment and on subsequent changes over each relevant time span. Require four working acoustic channels and an independent movement reference. Include clock segments, unrecoverable cases and independently timed order errors and deferrals. Endpoint agreement alone cannot supply those bounds.

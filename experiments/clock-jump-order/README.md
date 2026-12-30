@@ -112,3 +112,17 @@ Each of 40 W rows gives grid, sign of q, clock arm, pick condition, N inputs, P 
 | Drift and reset | 42240 | 11520 | 25390 | 22625 | 194–334 of 2112 | 332–486 of 2112 |
 
 The code eliminates q by comparing every lower line with every upper line in reciprocal range. For a fixed gap sign the movement step status is constant over the search interval. Since |v| < 6.5 and trial movement origins have magnitude at most 9.5, the upper gap limit of 16 always holds. Only the most favorable feasible origin for each sign and promise is needed. The replay verifies each used witness by exact forward comparisons. A separate local Codex calculation clipped polygons in the two coordinates and merged open intervals of movement readings. All 40 rows agreed. The 240 previous axial rows are unchanged. Reused E/F settings, repeats and the sign choices form a sensitivity check on dependent artificial inputs.
+
+## Bounded delay replay
+
+[Design](midpoint-plan.md) · [attainability and failure](../../discoveries/clock-jump-order.md#what-a-delay-guarantee-buys)
+
+```sh
+python3 -I -B experiments/clock-jump-order/midpoint.py --late
+```
+
+The 184 L rows give grid, sign of q, clock arm, condition, N, then calls, refusals, errors, protected calls and true midpoints outside the retained union. Repeat those five counts for the reference control. An error rate per call is undefined for zero calls. A protected call can also be wrong. The control uses only the reference window to compare times, after requiring the same unexpanded four-channel witness. Its midpoint check uses the expanded reference window alone.
+
+Even ticks are two units of 1/960 sample apart. A fit at the true midpoint has a neighbor within one tick. Expanding the windows by two ticks before testing that neighbor preserves strict feasibility. The implementation skips a block only if its relaxed limits fail, and accepts a whole block if one unexpanded geometry fits every center. Otherwise it splits the block down to single centers. A separate local Codex calculation used polygon clipping and checked the nearest ticks for each true midpoint. All rows agreed. The older 240 axial and 40 oblique rows were unchanged.
+
+On the previously seen E–H settings this enclosure made one fewer call than the exploratory continuous projection, on synchronous E at positive q with the 25 m pick late (33 versus 34 out of 88). With the hidden early pick on G/H the enclosure gave 6032 errors in 16769 calls against the earlier 6036 in 16785. On I/J the hidden early pick produced 4513 protected calls and 19558 lost midpoints for the full fit. These are counts on dependent synthetic grids. No event frequencies or field error bars follow.

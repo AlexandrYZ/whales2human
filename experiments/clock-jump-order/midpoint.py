@@ -3,7 +3,7 @@ from collections import defaultdict
 from fractions import Fraction as F
 from functools import cache, lru_cache
 from itertools import combinations
-from math import floor
+from math import ceil, floor
 from pathlib import Path
 import sys
 
@@ -166,11 +166,11 @@ def observed(R, q, s, H, r, a, cut, delay, bad):
 
 
 @cache
-def line(x, tick):
-    # Q(t,x,w) times DEN, with t=tick/32 and w=1/R.
+def line(x, tick, scale=SCALE):
+    # Q(t,x,w) times 600*scale**2, with t=tick*RATE/scale.
     p = 1500*tick
     k = 300//x
-    return 2*p*SCALE*k, (p*p-(x*SCALE)**2)*k
+    return 2*p*scale*k, (p*p-(x*scale)**2)*k
 
 
 @lru_cache(maxsize=32768)
@@ -183,6 +183,10 @@ def region(sign, bins, bad, late):
             continue
         low.append(line(x, k-16-(128 if i == bad else 0)))
         high.append(line(x, k+16))
+    return intersection(low, high)
+
+
+def intersection(low, high):
     l, m, h, n = 0, 1, 1, 1000
     for p, r in low:
         for t, u in high:
@@ -346,12 +350,156 @@ def oblique(grid, R, offset, H, den, jump, delay, sizes):
                 print("W", grid, sign, arm, case, *row)
 
 
+# Bounded-delay replay. Absolute midpoint coordinates in 1/960 sample.
+LATE_GRIDS = {
+    **{g: (F(4, 5), *spec) for g, spec in GRIDS.items()},
+    "G": (F(3, 5), 1950, 7, 24, 1024, F(3, 2), F(5, 4), (1, 7, 88, 320, 960)),
+    "H": (F(7, 10), 2375, 9, 40, 2048, F(5, 4), F(4), (1, 10, 112, 352, 1024)),
+    "I": (F(13, 20), 1775, 1, 32, 1024, F(3, 2), F(1), (1, 6, 96, 312, 992)),
+    "J": (F(9, 10), 2650, 13, 36, 2048, F(5, 4), F(4), (1, 11, 120, 344, 960)),
+}
+
+
+def even_centers(l, u):
+    # l-2 < k < u+2, k even. The endpoints l,u are integer ticks.
+    return l//2*2, (u+1)//2*2
+
+
+def fits_block(cells, start, stop):
+    # Test l-stop < t < u-start. With start <= stop this includes every
+    # midpoint in the block. With the ends reversed it requires a common fit.
+    l, u = cells[0]
+    if not l < stop or not start < u:
+        return False
+    unit = 2*300*(960*RATE)**2
+    low, high = [(-unit, 0)], [(unit, 0)]
+    for x, (l, u) in zip(LINE[1:], cells[1:]):
+        if l-stop >= u-start:
+            return False
+        # The distance threshold R+t/K is positive in this design.
+        assert min(l-stop, u-start) > -960*RATE*1000//1500
+        low.append(line(x, l-stop, 960*RATE))
+        high.append(line(x, u-start, 960*RATE))
+    return intersection(low, high) is not None
+
+
+def cover(cells):
+    spans, inside = [], False
+    stack = [even_centers(*cells[0])]
+    while stack:
+        left, right = stack.pop()
+        if not fits_block(cells, left-2, right+2):
+            continue
+        if fits_block(cells, right, left):
+            inside = True
+        elif left != right:
+            mid = (left+right)//4*2
+            stack.extend([(left, mid), (mid+2, right)])
+            continue
+        spans.append((left-1, right+1))
+    return spans, inside
+
+
+@cache
+def late_fit(m, H, rho, jump, trusted=True):
+    if not trusted or len(m) != 4 or None in m:
+        return None
+    if any(v is None or v < 0 for v in (H, rho, jump)) or rho >= RATE:
+        return None
+    _, widths, h = limits(LINE, -1, H, rho, 0)
+    half = tuple(960*w+480*jump for w in widths)
+    assert all(int(b) == b for b in half)
+    pieces, witness = [], False
+    for j in range(4):
+        cells = []
+        for i, (k, b) in enumerate(zip(m, half)):
+            center = 960*k-1920*(i == j)
+            width = int(b)+1920*(i == j)
+            if i == j and i:
+                width += ceil(960*4*rho/F(78125, 8))
+            cells.append((center-width, center+width))
+        if j == 0:
+            l, u = even_centers(*cells[0])
+            reference = [(l-1, u+1)]
+        windows, inner = cover(cells)
+        pieces.extend(windows)
+        witness |= inner
+    return pieces, reference, witness, h+jump/2
+
+
+def late_call(model, v, control=False):
+    if not model or v is None or not model[2]:
+        return 0
+    intervals, margin = model[int(control)], model[3]
+    if 960*(v+margin) < min(l for l, _ in intervals):
+        return -1
+    if 960*(v-margin) > max(u for _, u in intervals):
+        return 1
+    return 0
+
+
+def late_checks():
+    m = (0, 131, 395, 528)
+    z = F(0)
+    model = late_fit(m, 28, z, z)
+    assert model[2]
+    for i in range(4):
+        assert not late_fit(m[:i]+(None,)+m[i+1:], 28, z, z)
+    assert not late_fit(m, 28, z, z, False)
+    assert not late_fit(m, 28, z, None)
+    assert not late_fit(m, 28, z, -1)
+    assert not late_call(model, None)
+    assert not late_fit((0, 800, 1600, 2400), 28, z, z)[2]
+    for ref in (0, 1):
+        for direction in (-1, 1):
+            bound = max(direction*k for pair in model[ref] for k in pair)
+            v = direction*(F(bound, 960)+model[3])
+            assert not late_call(model, v, ref)
+            assert late_call(model, v+direction*E, ref) == direction
+
+
+def late_run(grid, cosine, R, off, H, den, jump, delay, sizes):
+    gaps = [F(0)]+[n*sign*E for n in sizes for sign in (-1, 1)]
+    cases = [("direct", -1, F(0))]+[("late"+str(i), i, delay) for i in range(4)]
+    if grid not in GRIDS:
+        cases += [("early"+str(i), i, F(-4)) for i in range(4)]
+    counts = defaultdict(lambda: [0]*11)
+    for sign in (-1, 1):
+        for arm, r, u, a, cut in schedules(-1, den, jump, sizes[1]):
+            ref = int(cut is not None and cut <= 0)
+            for i in range(-4, 4):
+                s = F(16*i+off, 128)
+                mid = 960*(s+a*(F(1, 2)-ref))
+                for label, bad, extra in cases:
+                    row = counts[sign, arm, label]
+                    m = observed(R, sign*cosine, s, H, r, a, cut, extra, bad)
+                    model = late_fit(m, H, abs(r), abs(a))
+                    lost = [not any(l <= mid <= h for l, h in spans) for spans in model[:2]]
+                    for d in gaps:
+                        v = s+d+u*(H+d/RATE)+a*(int(cut is not None and d >= cut)-ref)
+                        row[0] += 1
+                        for control in (0, 1):
+                            y = late_call(model, v, control)
+                            if y and grid in GRIDS and abs(d) > E:
+                                assert not collision(m, v, -1 if d > 0 else 1, abs(a), True)
+                            for j, value in enumerate((bool(y), not y, bool(y and y*d <= 0),
+                                                       bool(y and abs(d) <= E), lost[control])):
+                                row[1+5*control+j] += value
+    for key, row in sorted(counts.items()):
+        assert row[0] == sum(row[1:3]) == sum(row[6:8])
+        print("L", grid, *key, *row)
+
+
 if __name__ == "__main__":
     check()
     if sys.argv[1:] == ["--oblique"]:
         oblique_controls()
         for grid, spec in GRIDS.items():
             oblique(grid, *spec)
+    elif sys.argv[1:] == ["--late"]:
+        late_checks()
+        for grid, spec in LATE_GRIDS.items():
+            late_run(grid, *spec)
     else:
         for grid, spec in GRIDS.items():
             run(grid, *spec)
