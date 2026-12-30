@@ -1,3 +1,51 @@
+# Does the program agree with a person? Where sperm whales were marked yes, where nothing was marked no
+
+29 December 2026, @lemonleks. [The plan](#the-plan) stands below as it was written before any of these files was fetched. Counted once, on 29 December at 23:51 UTC ([output](analyst.txt)).
+
+**Two of the three aims were missed. In April 2018 the rule marks 213 of 215 recordings in which a person had marked sperm whales. But it also marks 287 of 900 (32%) that stand in the person's table as "Vocalizations Absent".** So the two cannot take each other's place, and a mark of the rule is no sperm whale. Which of the two is right, the count itself does not tell.
+
+| Marked by the person | The rule marks | Asked were | |
+| --- | ---: | --- | --- |
+| Sperm whales | 213 of 215 | 151 or more | held |
+| "Vocalizations Absent" | **287 of 900** | at most 11 | **not held** |
+| Dolphins | **39 of 175** | at most 17 | **not held** |
+| Humpback or fin whales | 56 of 200 | told beside it | |
+| A passing ship | 9 of 20 | told beside it | |
+
+If each of the 900 stands for the 4.6 files that it was drawn from, the person had marked sperm whales in about 13 of 100 recordings that the rule marks. This is how far the two agree in that table. It is not how often the rule is right.
+
+**The two AI judges, by the plan:** both say sperm whale for 10 of 10 recordings that the rule and the person mark, for none of 10 that neither marks, and for 8 of 20 that only the rule marks, 7 of 15 among those that stand as empty ([answers](analyst-judged.csv)). They saw the loudest train that the rule had found, not the whole recording.
+
+## What are the marks that the person does not have? Looked at after the count
+
+**Some of them are sperm whales that the table lacks, and most of them we cannot name.** We asked two more things of the 900, with the answers known ([`analyst_after.py`](analyst_after.py), [output](analyst-after.txt)).
+
+**1. How far is the nearest recording that the person marked with sperm whales? And do the clicks carry the pulses of a sperm whale?** A click of a sperm whale is a series of pulses. The time from one to the next, the spacing, is the same in every click of a whale, and 5 ms and more mean a large one. We call it found if the odd and the even clicks of a train agree on it within 0.08 ms. That needs 16 loud clicks.
+
+| Hours to the nearest recording that the person marked with sperm whales | "Vocalizations Absent", read here | marked by the rule | with 16 loud clicks in a train | with the pulses of a large whale |
+| --- | ---: | ---: | ---: | ---: |
+| up to half an hour | 74 | 50 (68%) | 32 | **24** |
+| up to 2 | 117 | 62 (53%) | 30 | **19** |
+| up to 6 | 176 | 43 (24%) | 6 | 5 |
+| up to 24 | 320 | 71 (22%) | 3 | 0 |
+| more | 213 | 61 (29%) | 11 | 3 |
+
+- **Within two hours of a marked encounter** more than half of the empty recordings are marked by the rule, and 43 of 191 have the pulses. On nine days with both, 66 of the 74 unmarked spacings lie within 0.05 ms of a marked train of the same day, against 30 of 74 for a day drawn at random. So these are most likely the whales of the same encounter, which the table lacks for these five minutes. They are no new whales
+- **More than six hours from any** the rule still marks 132 of 533, one recording in four, and three have the pulses, all on 27 April. **These marks may be ships, other animals, rain or faint whales. We do not know.** Of the 20 recordings with a ship the rule marks nine
+
+**2. Can other loud sounds have such pulses?** April gives no answer: of 100 recordings without a train only two have 16 loud sounds, and none of them a spacing ([`analyst-others.csv`](analyst-others.csv)). The knocks of the station's own frame are loud. Of 60 recordings of all years in which it knocks twelve have enough of them ([`knocks.csv`](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/knocks.csv)). They come back after 2 to 4 ms or not at all. Three gave 7.6 to 8.5 ms, and these three also hold trains that pass the rule. This is a weak control. A loud sound that comes back from a wall after 8 ms would pass as a whale. One such echo of the station cannot explain the days above, on which the spacings are 7.2, 7.9, 8.0, 8.4 and 8.9 ms and change with the marked whales.
+
+What it does not tell: only 82 of the 287 marked recordings have a train with enough loud clicks for this question. For the other 205 the pulses say nothing in either direction. The spacing also agrees between the first and the last half of the clicks in 199 of the 326 trains with 5 ms and more.
+
+**Why the table can lack whales** we can only guess. PAMGuard's class for usual clicks asked for a peak between 5 and 12 kHz, and an analyst sorted what it had found. The authors write that they are "confident that all possible sounds from marine mammals" were marked. Recordings with fewer calls than the mean were left out of the table, not called empty.
+
+## What follows for the other pages
+
+- **What we call "recordings with a sperm whale" on them are marks of the rule.** The share of false ones is not known, and in April 2018 it can be large. It may change with the season, and trains laid into the sound do not measure that
+- The pulses are a second question to every mark, far stricter. Without them nothing is said, with them a large sperm whale is likely
+
+<a id="the-plan"></a>
+
 # Plan: does the program agree with a person?
 
 29 December 2026, @lemonleks. Written before any of these files was fetched.
