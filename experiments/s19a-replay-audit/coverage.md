@@ -129,3 +129,62 @@ diff -u experiments/s19a-replay-audit/ledger.txt /tmp/s19a-ledger.txt
 
 This re-aggregates published statuses. It cannot reconstruct the machine
 state of the 2,100 original attempts or infer outcomes for missing inputs.
+
+## Replay 28 additional output differences
+
+The original ledger flags changed output even if only an input count changed.
+This supplement reports the remaining 16 programs with differences under
+the three repair columns, after setting aside the studies described above
+and in the main report. These 28 pairs of successful runs were selected
+**because** output changed. Multiple programs can cover one experiment.
+They cannot estimate a rate of scientific reversals.
+
+C = clicks (recount only), B = both (split with summed clock), E = exact
+(split with S01 clock). A missing version makes no claim of invariance.
+See [screen.csv](screen.csv) for equal outputs, failures and gaps.
+The numbers are excerpts from each program's own diagnostics. They can
+refer to development data or one setting only.
+
+| ID and program | Comparisons | Example from the replay |
+|---|---|---|
+| 11 caller-own-reorient | B E | Development sw061b own calls 407 → 413, sw078a 70 → 71. |
+| 17 coda-clock-transfer | C | Row 2 eligible counts 66/67 → 66/68. Linked stays 48. |
+| 20 deep-coda-gap-attribution | C B E | Cross-tag equal-count contour pairs 1,745 → 1,766 in all three. |
+| 24 dialogue-switch | C B E | April 16 whole counts 167 → 169 / 170 / 172 respectively. |
+| 33 hear_who_residual_check | C B E | Development tau .5 decisions 69 → 71, agreements 32 → 33. |
+| 88 s19a-calendar-patches | C B E | #4169 primary last column .675917 → .699462 / .708644 / .707294. |
+| 98 shared-arrivals | C | Invalid 212 → 169, valid 3,147 → 3,190. |
+| 100 shared-denominator | B E | Only input rows change, 3,933 → 3,960. Fixed ledger still supplies 461 links. |
+| 111 switch-margin | B E | At setting 2 the first count rises from 2,888 to 2,910. |
+| 127 turn-edges matrix | C | Main chains 24 → 25, any match stays 14. |
+| 128 turn-edges support | C | Main length-five count 14 → 15. |
+| 129 turn-edges turns | C | Main invalid losses 46 → 8. |
+| 130 turn-edges verify | C | Main chains 1,993 → 2,014, interior 24 → 25, nonzero stays one. |
+| 132 unanswered-pitch-screen | B E | Parent wearer codas 497 → 498. Both-wearer exclusions stay 102. |
+| 134 voice-margin coverage | C | First fixed initial/delete/insert counts 68/13/8 → 75/14/9. |
+| 135 voice-margin score | C | Matched rows 334 → 341. Final line still reports no initial direction. |
+
+Start with the [core replay](README.md#replay-from-the-repository-root).
+Pass its printed directory, the same S01 file, the S06 folder used above
+and a **new** output directory. Review the pinned programs before running.
+
+```bash
+python3 -I experiments/s19a-replay-audit/outputs.py /path/to/first-replay-directory \
+  /path/sperm-whale-dialogues.csv /path/S06 /path/to/new-output
+```
+
+[outputs.py](outputs.py) extracts the programs at 74327d6b, checks S01
+and the four S19A hashes, substitutes the corresponding full and short
+S19A pins in scratch Python and checksum files, and runs the
+[44 commands](outputs.csv) with one numerical thread. DATA and OUT
+denote external inputs and the fresh output directory. ID 100 deliberately
+keeps the original cross-tag ledger. A changed input can make an inherited
+link or label stale. This is a replay of the screen, not an endorsement
+of downstream assignments.
+
+Expected output is “Matched 44 outputs and generated 28 comparisons”.
+Each original is reused for its variants. The runner compares complete
+stdout SHA-256 values with the local audit captures and also checks the
+three development exports from ID 11. Inspect each ID-version.diff for
+all changed lines. A difference in floating point formatting can also
+break a byte match. Source files and scratch output stay outside Git.

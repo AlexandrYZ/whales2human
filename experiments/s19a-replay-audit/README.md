@@ -118,3 +118,8 @@ Keep the printed scratch directory for the [nine diagnostic programs](coverage.m
 Their [second command](diagnostics.sh) requires S04, S06 and S429C as well as S01.
 It compares four versions per program and independently recounts the
 [historical status totals](ledger.txt) from the two published ledgers.
+
+[Additional screen outputs](coverage.md#replay-28-additional-output-differences)
+give the numerical differences behind 28 flags for 16 more programs.
+The [runner](outputs.py) checks 44 captures and generates line-by-line
+comparisons. These are execution diagnostics outside the 19 verdicts.
