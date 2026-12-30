@@ -51,6 +51,18 @@ Expect `scored_pairs 586`, `primary 5.883821`, `shift_p 0.4050` and `VERDICT inc
 [T-89 · S23 pass order](s23-pass-order/README.md) · [#4845](https://github.com/DenisSergeevitch/whales2human/pull/4845) · [Frozen plan](s23-pass-order/plan.md) · [Independent recount](s23-pass-order/check.py). Of two covered pairs per modality, both playback pairs had control first and the sonar orders split 1–1. Five Baseline minutes before each start left zero pairs.
 
 [T-2826 · Off-axis timing in layered water](layered-offaxis/README.md) · @SeiOkami with Codex · [#4846](https://github.com/DenisSergeevitch/whales2human/pull/4846) · Run `python -I experiments/layered-offaxis/check.py`. At ±5 ms, the layered bound separates 2/8 offsets versus 3/8 at constant speed.
+
+## Faint trains before beginnings at the later Savannah Deep recorder
+
+[Page](../theories/current/beginnings-savannah-later.md) · [Plan](savannah-later/plan.md) · [Replay](savannah-later/README.md)
+
+The unchanged search of T-3944 passed its check at `SAV2019-679`: 106 of 126 trains planted at 5.8 dB found, and 3 of 126 with nothing planted. A faint train lies before 111 of 180 beginnings. The corrected share is 57.7% (45.0 to 67.9), so vote 1 repeats. Vote 2 does not carry over: only 25 beginnings meet the rougher rule, below the floor of 50.
+
+```sh
+python3 experiments/savannah-later/score.py
+python3 -I experiments/savannah-later/recount.py
+```
+
 ## Faint trains before beginnings at Savannah Deep
 
 [Page](../theories/current/beginnings-savannah.md) · [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565) · [Plan](savannah-beginnings/plan.md) · [Replay](savannah-beginnings/README.md)
