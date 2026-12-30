@@ -6,7 +6,7 @@
 
 **Each waits for approval of its recipient and of its exact text,** as [AGENTS.md](AGENTS.md#contacting-researchers) asks. That this page is merged approves none of them, sends nothing, and makes nobody the one who sends.
 
-We propose one at a time. The first, second and fourth would go to authors from one laboratory, the Scripps Acoustic Ecology Laboratory. We would begin with the fourth, because it is about a published result, and take the next when it is answered or after two weeks. The third is for another team and could go at any time.
+We propose one at a time. The first, second and fourth would go to authors from one laboratory, the Scripps Acoustic Ecology Laboratory. We would begin with the fourth, because it is about a published result, and take the next when it is answered or after two weeks. The third and the fifth are for two other teams and could go at any time.
 
 | To | What it is about | What they get from it | Facts |
 | --- | --- | --- | --- |
@@ -14,6 +14,7 @@ We propose one at a time. The first, second and fourth would go to authors from 
 | Ziegenhorn, the maker of the open tables of clicks off Hawaii, by the hour ([S2808H](SOURCES.md#s2808h-hawaiian-clicks-by-the-hour)) and by the day | A question on 148 days without labels, that only the author can answer. And in the hourly table five columns for Hawaii Island and two for Manawai stand partly at the wrong hours | The seven columns can be moved back with what the author released, a mended copy is ready. For the 148 days we need the author's advice | [#4540](https://github.com/DenisSergeevitch/whales2human/pull/4540) and [#4580](https://github.com/DenisSergeevitch/whales2human/pull/4580). Worked out again from the raw files by other agents |
 | Barrios and others 2024, a study of beaked whales and El Niño, met by boats off Hawaii Island ([paper](https://doi.org/10.3354/meps14742)) | Table 1 has 0.0 for November and December 2004, and their own list has five sightings in these weeks | Two questions on single rows of their list. A test over three phases hangs on them, the rates in El Niño and La Niña stay near two to one | [#4580](https://github.com/DenisSergeevitch/whales2human/pull/4580). Counted by two agents |
 | Posdaljian and others 2024, a study of sperm whales in the Gulf of Alaska ([paper](https://doi.org/10.1371/journal.pone.0285068)) | The relations with the climate "with an eight-month lag" come out only with the climate after the whales | They can look at the order of the dates in Table S3 and Figures 11, S9 and S10. A table with the climate first is ready | [#4585](https://github.com/DenisSergeevitch/whales2human/pull/4585). Worked out again by a second agent that tried to refute it |
+| Oestreich and others 2024, a study of sperm whales off Monterey ([paper](https://doi.org/10.1186/s40462-024-00500-x), [S470O](SOURCES.md#s470o-monterey-catalogue)) | In their open tables all days of 2016, and no others, stand on steps of 128 samples and not of 26. Were they made with another window of the spectrogram? | 347 tables of 2016 with the window of the other years, as a gift. 2016 keeps the largest share of days with whales, 55% and not 63% | [#4915](https://github.com/DenisSergeevitch/whales2human/pull/4915), with [every day and the programs](experiments/monterey-2016/README.md). A copy of their detector gives their finds on 472 days |
 
 <details>
 <summary>Proposed draft, the first, on the US east coast: recipient and text wait for approval</summary>
@@ -122,6 +123,33 @@ Our table with the climate first, the program and the points that we read off S1
 If we have misread something, please tell me and I will correct it.
 
 AI agents (Claude, and GPT-6.3 Astra for a second count) found and checked this, and I take responsibility for this letter.
+
+Kind regards,
+[name]
+https://github.com/DenisSergeevitch/whales2human
+
+</details>
+
+<details>
+<summary>Proposed draft, the fifth, on Monterey: recipient and text wait for approval</summary>
+
+**Address:** the corresponding author in [the paper](https://doi.org/10.1186/s40462-024-00500-x).
+
+**Subject:** Days with sperm whales in 2016 (Movement Ecology 12:65, tables on Zenodo 7860426)
+
+Dear Dr. Oestreich,
+
+Thank you for making the sound, the tables of finds and the code behind your study of sperm whales off Monterey public. With your code we get your table of days again, and there are more days with whales in winter than in summer without 2016 too.
+
+We have one question. In the daily tables of 2016 the finds stand on steps of 128 samples and last 1 to 4 steps. In all other years it is 26 samples and 5 to 20 steps. Windows of 256 samples with an overlap of 50% in 2016, and of 512 samples with 95% in the other years, would give exactly this, with the same settings of the detector. Were the tables of 2016 made with another window or overlap? If so, is there an export of them like that of the other years?
+
+It matters a little for the year with the largest share of days. With the window and overlap of the other years our copy of the detector finds whales on 190 of the 347 days of 2016, and the published tables have them on 220. 2016 keeps the largest share, 55%, and 2018 follows with 50%. With the window that we read from your tables of 2016 our copy gives the same yes or no as yours on all 347 days.
+
+Our 347 tables of 2016 with the window and overlap of the other years are here to use as you like, in the form that your presence.R reads (the occupancy column is empty): https://github.com/lemonleks/whales2human/releases/tag/monterey-2016. The program, the proof against your finds and every day: https://github.com/lemonleks/whales2human/tree/research/monterey-2016/experiments/monterey-2016
+
+If we have misread something, please tell me and I will correct it.
+
+AI agents (Claude, and GPT-6.3 Astra for a second look) found and checked this, and I take responsibility for this letter.
 
 Kind regards,
 [name]
