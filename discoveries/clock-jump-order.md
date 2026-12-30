@@ -87,6 +87,50 @@ Rules 4 and 5 widen the affected acoustic intervals themselves. Each contains th
 
 The input rates, single step and segment membership are stipulated. This test supplies no field bounds. If the movement stamp might cross a reset as well, its own relative change needs a bound. Unknown required bounds mean withholding the order.
 
+## One wrong segment label
+
+[Plan before scoring](https://github.com/eugeneasib/whales2human/commit/3bcbfabd736ba130613fa4d06408a7ef933f1309) · [replay and implementation check](../experiments/clock-jump-order/README.md#one-wrong-segment-label)
+
+A segment label says whether a stamp came before or after a common clock step. The previous test gave T5 correct labels and kept movement in the reference segment. Now either event can come first and at most one of the five **reported** labels can be wrong. The time stamps themselves are unchanged. The estimator knows a bound on the step size, not the step time or sign.
+
+### Identical observations with opposite orders
+
+Use the planned example outside the grid. Set the phase to zero. At +2/256 sample the clock steps by −(3/2)(1 + u/9766), with relative movement rate u = 1/1024 sample per second and 24 s since alignment. All four arrivals precede the step. Their marks are (0, −163, −488, −651).
+
+| Actual movement gap | True labels for 0, 25, 75, 100 m and movement | Report | Movement stamp |
+| --- | --- | --- | --- |
+| −3/4 sample | 00000 | 00000 | −29063619/40001536 |
+| +3/4 sample | 00001 | 00000 | −29063619/40001536 |
+
+The step cancels exactly the change in the movement reading between the two times. With J = 2 samples as the supplied bound, T5 calls movement earlier in both cases. Even widening every nonreference acoustic channel leaves this mistake. Both readings are possible if just the movement label can be wrong. A method using only these observations must sometimes withhold.
+
+### Keep the alternatives together
+
+Under T6, try the five reported bits unchanged and with each single bit flipped in turn. Recompute the four differences to receiver zero every time. Flipping **its** bit reverses all four comparisons. Within each hypothesis, add J to the drift allowance of each acoustic or movement stamp across the step from the reference. Keep every nonempty acoustic interval with its own movement margin. Call a direction only if all surviving intervals strictly agree. A withholding vote blocks the call.
+
+The true label vector is among the six candidates under the stated error limit. Its interval contains the true phase because the half-bin, rate, drift and step bounds apply. Its movement vote has the same sign guarantee as in the previous test after allowing the possible step. Unanimity inherits that guarantee. Conversely each acoustic interval lies within the interval that widens all three channels, and each movement pad is at most h + J. Hence every decision made with all four comparisons padded survives in T6. When all reported bits agree, the reference-flip hypothesis requires all four pads together, so T6 cannot gain there.
+
+### How many orders can still be assigned?
+
+Each grid has 9152 physical cases, each replayed with clean labels and with each single flip, giving 54,912 cases per rule. The 10,752 crossing cases per grid are those where a step actually separates movement from receiver zero. These dependent counts describe the synthetic design only. A call at zero gap counts as an error. Protected calls include any decision within ±1/256 sample. Phase losses include empty intervals.
+
+| Grid and rule on the known ray | Decisions | Withheld | Errors | Protected | Phase lost | Empty | Errors / decisions on crossings |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Primary 1 · T5 trusts labels, same segment required | 11631 | 43281 | 1552 | 754 | 15576 | 10824 | 682/2637 |
+| 2 · Widen all three channels, same segment required | 11892 | 43020 | 736 | 0 | 0 | 0 | 736/2908 |
+| 3 · Trust labels, pad reported movement crossings | 16189 | 38723 | 1552 | 754 | 15576 | 10824 | 682/4765 |
+| 4 · Pad all four comparisons | 11340 | 43572 | 0 | 0 | 0 | 0 | 0/3552 |
+| 5 · T6, allow one wrong label | 12943 | 41969 | 0 | 0 | 0 | 0 | 0/3598 |
+| Sensitivity 1 · T5 trusts labels | 12197 | 42715 | 1396 | 758 | 12760 | 8360 | 540/2563 |
+| 2 · Widen all three channels | 11744 | 43168 | 588 | 0 | 0 | 0 | 588/2784 |
+| 3 · Pad reported movement crossings | 17879 | 37033 | 1396 | 758 | 12760 | 8360 | 540/5309 |
+| 4 · Pad all four comparisons | 13644 | 41268 | 0 | 0 | 0 | 0 | 0/4128 |
+| 5 · T6, allow one wrong label | 14606 | 40306 | 0 | 0 | 0 | 0 | 0/4156 |
+
+With clean labels T5 made 2350 and 2436 decisions out of 9152 with zero errors. With a single flip it erred on 1552/9281 and 1396/9761 decisions. By flipped position (0, 25, 75, 100 m, movement), the errors were (236, 210, 334, 326, 446) and (186, 216, 318, 322, 354). The largest wrong gaps were 3/4 and 5/8 sample. Rule 2 still made 368 and 294 errors after removing reference flips. All of these were movement-label errors.
+
+T6 added 1603 and 962 decisions over the fully padded rule. Only 46 and 28 of these gains were on actual crossings. Excluding reference flips still left gains of 1147 and 680. These benefits depend on a verified one-error bound. Without it, use the fully padded rule if the step and drift bounds are reliable. Otherwise withhold.
+
 ## What to check next
 
 For a [timing comparison](../theories/current/shared-rhythm.md), seek published simultaneous bounds on signed relative offsets at alignment and on subsequent changes over each relevant time span. Require four working acoustic channels and an independent movement reference. Include clock segments, unrecoverable cases and independently timed order errors and deferrals. Endpoint agreement alone cannot supply those bounds.

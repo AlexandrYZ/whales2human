@@ -42,3 +42,18 @@ python3 -I -B experiments/clock-jump-order/crossing_check.py
 [Fractional intersections](crossing.py) and an [independent integer replay from absolute clock readings](crossing_check.py) use the same synthetic schedules. Look for ten matching `TOTAL` rows, five rules per grid. Each reports the acoustic count, empty intersections, true-phase exclusions, order cases, decisions, refusals, errors, protected-band calls and false later calls certified for arbitrary directions.
 
 Rule 1 gives 24/9783 and 47/6668 order errors per decision. Rule 5 gives 0/16573 and 0/13555 with no phase loss. The integer program prints each of the 25 schedules separately, including the zero-step control. The rational program groups by signed amplitude and by the number of earlier microphones. It ends with a selected reversal and decisions [1, 0, 1, 0, 0], where 1 means later and 0 means withhold. All source credit above also applies here.
+
+## One wrong segment label
+
+[Plan](labels-plan.md) · [Results and proof](../../discoveries/clock-jump-order.md#one-wrong-segment-label)
+
+Run the [rational calculation](labels.py) and [independent integer calculation](labels_check.py) in the same environment.
+
+```sh
+python3 -I -B experiments/clock-jump-order/labels.py
+python3 -I -B experiments/clock-jump-order/labels_check.py
+```
+
+Compare the 120 numeric `ROW` lines by grid, rule (1–5), flip (0 clean, 1–4 receivers in order, 5 movement) and true crossing (0 or 1). The columns then give cases, decisions, refusals, errors, protected calls, phase losses, empty intervals and largest absolute wrong gap in 1/256 sample. The rational program also prints totals and error fractions, including a recount without reference flips. In the constructed pair expect decisions [−1, −1, −1, 0, 0], where −1 means earlier and 0 means withhold.
+
+An initial rational implementation added a travel time in samples to an age in seconds. The integer replay disagreed. Those invalid T5 error counts were 1552/11839 and 1319/11664. Dividing by 9766 as specified in the plan restored 1552/11631 and 1396/12197. The corrected program checks the margin against distance divided by sound speed and tests the phase interval [−1/2, −123/320) for marks (0, −163, −489, −652) at H = 24 with zero jump. No grid, threshold or scoring rule changed. The replays check arithmetic on dependent cases. Source credits above apply throughout.
