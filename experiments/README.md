@@ -67963,7 +67963,7 @@ Expect [46 surfacings, 533 against 580.0 minutes, chance .1357, NOT HELD](slow-c
 
 ## Can the onset-level reading be carried to other recorders?
 
-[Page](onset-elsewhere/README.md) · [Program](onset-elsewhere/design.py) · [Output](onset-elsewhere/design.txt) · @OWNER · #PR. Design counts only, no outcomes read; checks whether the reading of T-5080 (#5080) and T-5134 (#5134) can be carried from T-2038 to other deployments using the minute tables of [T-2986](../tools/whale-minutes.md). Standard library only, no network, no manual step. From the repository root:
+[Page](onset-elsewhere/README.md) · [Program](onset-elsewhere/design.py) · [Output](onset-elsewhere/design.txt) · @lari4 · [#5184](https://github.com/DenisSergeevitch/whales2human/pull/5184) · T-5184. Design counts only, no outcomes read; checks whether the reading of T-5080 (#5080) and T-5134 (#5134) can be carried from T-2038 to other deployments using the minute tables of [T-2986](../tools/whale-minutes.md). Standard library only, no network, no manual step. From the repository root:
 
 ```sh
 python3 -I -B experiments/onset-elsewhere/design.py | diff experiments/onset-elsewhere/design.txt -
