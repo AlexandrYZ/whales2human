@@ -17,7 +17,7 @@ In single-tag-per-calendar-date `S19A` codas (14 canonical calendar dates) with 
 ## Interpretation & Scope
 - `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`) normalizes Hebrew month names (`מרץ -> 03`, `מאי -> 05`) so `18` raw `Date` spellings collapse to `14` canonical calendar dates before choosing one tag view per date (`0` dual-tag links).
 - `Focal == 1` is treated strictly as a focal-annotation label (not independently verified caller identity), and blank `pair_category` is treated as `"unpaired annotation"` (not solo calling).
-- Rows containing the `65535` missing-value sentinel in `IPI` columns (e.g., `IPI1` on `S19A` line 40) are excluded.
+- Post-review sentinel correction (retaining the original unscreened run for transparency): the original run included `103` codas with `65535` IPI sentinels (`70` with a sentinel endpoint + `33` with an interior sentinel), giving `P1 = 0.0182` (`p = 0.5454`, `3,185` codas, `14` dates). Excluding all `103` sentinel-bearing codas gives the corrected table above (`P1 = 0.0272`, `p = 0.3849`, `3,082` codas, `14` dates); both runs yield `NOT_SUPPORTED`.
 - No discovery or translation check changed.
 
 ## Strongest Limitation & Next Decisive Test
