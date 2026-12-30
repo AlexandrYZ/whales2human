@@ -8746,7 +8746,3 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-29 · @lemonleks · [#5068](https://github.com/DenisSergeevitch/whales2human/pull/5068) · No discovery changed and the progress bar is unchanged. [The study of 2008 on overlapping codas](LITERATURE.md#the-study-of-2008-overlaps-apart-from-quick-codas): two reading pages now tell its overlaps, more than expected, apart from its codas after the end of another, not more than expected.
 
 2026-12-30 · @lemonleks · [#5097](https://github.com/DenisSergeevitch/whales2human/pull/5097) · No discovery changed and the progress bar is unchanged. [A table of rows of clicks in the open sound of the Perth Canyon](experiments/perth-canyon/README.md) that nobody has checked. The program failed its test against people, and the planned question on the season stays open.
-
-2026-12-30 · @lemonleks · [#5097](https://github.com/DenisSergeevitch/whales2human/pull/5097) · No discovery changed and the progress bar is unchanged. [A table of rows of clicks in the open sound of the Perth Canyon](experiments/perth-canyon/README.md) that nobody has checked. The program failed its test against people, and the planned question on the season stays open.
-
-2026-12-29 · @ivan-magda with OpenAI Codex · [#5059](https://github.com/DenisSergeevitch/whales2human/pull/5059) · No discovery changed. [A smaller pace weight](theories/failed/pace-weight.md) failed on reused tracks. This tests a different forecast from [T-2310](discoveries/own-pace.md) and leaves the listener check open.
