@@ -2564,6 +2564,10 @@ then seven reruns and `verdict retire`.
 
 [Plan](ble-clock-envelope/plan.md) · [Replay](ble-clock-envelope/README.md) · [Result](../theories/current/ble-clock-envelope.md)
 
+## Reversing the pulse and read offsets
+
+[T-2648 · Offset direction](../theories/current/offset-direction.md) · [#5088](https://github.com/DenisSergeevitch/whales2human/pull/5088) · @ivanbaluta. Shifting the reads by 40 ms lowered the score more than moving the pulses in either direction on the same 701 pairs. [Plan](offset-direction/plan.md), [replay](../theories/current/offset-direction.md#replay) and [output](offset-direction/results.txt). Includes the [unchanged estimator](pulse-read/offsets.py) from [#5086](https://github.com/DenisSergeevitch/whales2human/pull/5086).
+
 ## Weighting by position between samples
 
 [T-2648 · Does fractional position matter?](../theories/current/pulse-phase.md) · [#4951](https://github.com/DenisSergeevitch/whales2human/pull/4951) · @ivanbaluta. Compared the expected weight at each listed mark with equal and shifted weights. [Plan](pulse-phase/plan.md), [replay](../theories/current/pulse-phase.md#replay) and [output](pulse-phase/results.txt).
