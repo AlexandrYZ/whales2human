@@ -152,4 +152,15 @@ The program is `experiments/onset-level/level.py`, the tests `test_level.py`, bo
 
 ## Notes after this plan
 
-None yet. A rule settled while coding goes here with its date, before the first run.
+All of 30 December 2026, settled while writing the program and before the first run.
+
+1. **Cut-offs.** A p is found if it is at or below its cut-off, with 10⁻¹² of room for the arithmetic. So C is found when at most 15 of the 1,000 draws lie on the smaller side, and F when at most 49 of the 999 sets are as far as the score.
+2. **J in numbers.** The θ<sub>w</sub> are computed as ordinary floating-point numbers, and "v = 0" is v ≤ 0 as computed. t and its p do not depend on the 12 that the score is divided by.
+3. **A study with no week** (no beginning with a listener) has p = 1 by every way.
+4. **Order of the run.** The old studies and those with a response first, then check 2, and only then the fresh studies. If check 2 fails, no fresh study is made.
+5. **Expectation 3, "fewer".** Strictly fewer studies found by J than by P among the 4,000 fresh ones, in each of the eight worlds.
+6. **By side:** of the studies found, those with a score below 0. A score of exactly 0 is not below.
+7. **The sight within 250.** Fewer than 250 studies of 5,000 between the count in the world and the count in U, by the same way. For H the two ends are M− and M+.
+8. **The length of a recording.** The tables hold recordings of 293 s and of 533 s. "5 minutes" is a recording shorter than 400 s, "9 minutes" every other.
+9. **The reading by parts.** A beginning counts if its recording has a listener. In a part, the weeks are those with such a beginning in that part, and the draws and the signs are those for that number of weeks. The 95% range of P leaves out a draw without a case.
+10. **A trial run was made before this note,** to see that the program ends: `--quick`, a tenth of the studies, 400 of the fresh seeds a world among them (2,000,000 to 2,000,399). Of its 394 lines I read the line of check 3 and the last one, which says that nothing is read on the tables. No count of it was read. The fresh studies are otherwise never run.
