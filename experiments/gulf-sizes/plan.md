@@ -61,3 +61,7 @@ All spacings of 2023 and 2024 were read before, for T-2310, T-2986 and [T-4256](
 ## What it cannot say
 
 No whale was seen, and the sex is not known. Two whales of one length have the same spacing. Three seasons at one place are three seasons at one place.
+
+## Correction
+
+**Added on 30 December, after the count.** The words above are left as they were. "The tallest good peak from 4.3 ms on" is taken from the column `peaks` of [peaks.csv.gz](../whale-minutes/peaks.csv.gz), not from the column `pulses` as the text says. The program was right and ran as it stood here. With the column `pulses` from 4.3 ms on the difference is -0.53 ms, and 1.7% of the turns give as little ([output](after.txt)). The season `2023` was recorded until February 2024, its last track with a spacing is of January.
