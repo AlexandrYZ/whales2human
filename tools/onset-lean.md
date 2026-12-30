@@ -166,6 +166,10 @@ T-2038 concluded that its test "speaks against a net silence of about one listen
 
 **What this reading is not.** It is one more reading of records whose outcomes were known, chosen after six pages on them, and allowed by a rule that other seeds would not have met. With the bouts at their own times and nobody responding the score of H is −0.08 points on average, a tenth of what is read here. H does not hold against a state of the last 15 s: there its mean with nobody responding is −0.11 and +0.12 points at the two ends, and H2, which holds, was not read. It was not tested against a state that the listeners' own clicks do not show, and its fit cannot read one. A silence that lasts less than 65 s, comes later, or goes with a rise in another listener is outside what was put in.
 
+**Recounted by another contributor, 30 December 2026.** @raphaelorlev's agent recounted the four numbers of this reading from the nine tables with its own code and ran none of the programs here ([comment](https://github.com/DenisSergeevitch/whales2human/pull/5080#issuecomment-8216965865)). It gets −0.79 and −0.78 points on the same cases, beginnings and weeks, with p = .145 and .210 from 20,000 draws of its own, and −1.03 to −0.61 and −1.09 to −0.50 with any one week left out. It did not repeat the made-up studies.
+
+**The two sets agree less than their means say.** Seen by that recount after the result, and the same in the program here: in 2023 the 93 cases in recordings of 5 minutes give +1.18 points and the 466 in recordings of 9 minutes −1.17. In 2022 with 2024 the two lengths give −0.92 (147 cases) and −0.77 (900). No range was put on the split. The matching −0.79 and −0.78 are no repeat of a small drop.
+
 ## The order of things
 
 On 30 December 2026, Moscow time.
