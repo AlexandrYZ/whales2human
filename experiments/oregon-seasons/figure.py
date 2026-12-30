@@ -27,7 +27,7 @@ if __name__ == "__main__":
     for a, pair in zip(axes, tell.PAIRS):
         lines = [
             *a.plot([0, 1], monterey[list(pair)], "o-", color=MONTEREY, lw=2.5, ms=8, label="Off Monterey, 37° north: days with sperm whales"),
-            *a.plot([0, 1], oregon[list(pair)], "o-", color=OREGON, lw=2.5, ms=8, label="Off Oregon, 44° north: recordings with sperm whales"),
+            *a.plot([0, 1], oregon[list(pair)], "o-", color=OREGON, lw=2.5, ms=8, label="Off Oregon, 44° north: recordings marked by the program"),
             *a.plot([0, 1], both[list(pair)], "o--", color=OREGON, lw=1.5, ms=5, alpha=0.6, label="those of them in which both AI reviewers see sperm whales"),
         ]
         for v, colour in ((monterey, MONTEREY), (oregon, OREGON)):

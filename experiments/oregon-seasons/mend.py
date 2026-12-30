@@ -1,11 +1,11 @@
-"""One sample in 476 is wrong in the recordings from 27 January to 10 February 2022, all others are good. This puts the mean of its two neighbours in its place
+"""One sample of each packet, 135 a second, is wrong in the recordings from 27 January to 10 February 2022, all others are good. This puts the mean of its two neighbours in its place
 
 python3 mend.py control RAW2024 RAW OUT [K N]   does the mending make or hide whales? The wrong samples of a real faulty file are put into 24 good files, two with a whale and two without of each season of plan.md, and mended again.
                                                 The rule is asked before and after. Into the files without a whale the trains of the pilot are laid first, as if whales had clicked while the instrument had the fault.
                                                 OUT is a folder outside the repository, with K and N a worker takes the K-th of every N files
 python3 mend.py tell OUT                        mend-control.csv, and how often the answers before and after differ
 
-In these files 135 samples a second, one in each packet of 476, lie more than two million counts below the others, which hold the sea as always, at most some ten thousand counts loud. OOI's archive has them so
+In these files 135 samples a second, one in each of 134 packets of 476 samples and one of 216, lie more than two million counts below the others, which hold the sea as always, at most some ten thousand counts loud. OOI's archive has them so
 """
 
 import pathlib

@@ -67,9 +67,9 @@ A recording that does not pass is no recording without a whale: small whales, fa
 
 ## Can we trust it?
 
-**A person** marked April 2018, and the rule agrees on sperm whales but not on their absence ([page](analyst.md)).
+**A person** labelled April 2018. The rule marked 213 of 215 recordings with the label of sperm whales, and 287 of 900 with "Vocalizations Absent" ([page](analyst.md)).
 
-**What do two AI models say?** GPT-6.3 Astra (at low effort) and Claude Fable 5.2 (at medium effort) looked at 289 pictures of 20 seconds each, mixed, without date, season or our answer: first at 99 as planned ([their answers](judged.csv)), then at the other 142 marked ones and 48 not marked ([answers](judged-rest.csv), [the brief](brief.md)). No person has listened to these recordings. "Confirmed" on this page means that both models called the picture sperm whale, and no more than that: a picture of a marked recording shows the loudest train that the program found, any other one the loudest sounds, so it hangs on the answer. [Cut alike](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/README.md#how-good-is-a-mark) both say sperm whale for 38 of 60 marked recordings and for 1 of 60 others. They were told that ships give no rows of clicks, and that is not so: a propeller can. So a ship may have passed as a whale here and there.
+**What do two AI models say?** GPT-6.3 Astra (at low effort) and Claude Fable 5.2 (at medium effort) looked at 289 pictures of 20 seconds each, mixed, without date, season or our answer: first at 99 as planned ([their answers](judged.csv)), then at the other 142 marked ones and 48 not marked ([answers](judged-rest.csv), [the brief](brief.md)). No person has listened to these recordings. "Confirmed" on this page means that both models called the picture sperm whale, and no more than that: a picture of a marked recording shows the loudest train that the program found, any other one the loudest sounds, so it hangs on the answer. [Cut alike](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/controls.md#a-mark) both say sperm whale for 38 of 60 marked recordings and for 1 of 60 others. They were told that ships give no rows of clicks, and that is not so: a propeller can. So a ship may have passed as a whale here and there.
 
 | | Pictures | Both say sperm whale |
 | --- | ---: | ---: |
@@ -123,9 +123,9 @@ The last pair is the weakest. In October 2022 the program marks 34% of the recor
 
 ## Winter and summer
 
-Are whales heard more in July to September than in January to March? This was [a second question with its own plan](winter.md). **By that plan it stays open,** because the test of hearing failed for the winter of 2022, when files of the archive are damaged. With these mended the summers do not lie above the winters: −3 points by our rule, +2 with only what both reviewers confirm (−5 to 9 when the days are drawn anew).
+Does the program mark more recordings in July to September than in January to March? This was [a second question with its own plan](winter.md). **By that plan it stays open,** because the test of hearing failed for the winter of 2022, when files of the archive are damaged. With these mended the summers do not lie above the winters: −3 points by our rule, +2 with only what both reviewers confirm (−5 to 9 when the days are drawn anew).
 
-![Month by month from August to July in three years. Off Oregon the share of recordings with sperm whales is low from September to February and high from March to July. Off Monterey the share of days with sperm whales mostly goes the other way](months.png)
+![Month by month from August to July in three years. Off Oregon the share of recordings that the program marks is low from September to February and high from March to July. Off Monterey the share of days with sperm whales mostly goes the other way](months.png)
 
 **The months may show why: in all three years the detections off Oregon rise from February to March, and in the mean they are 39% from March to July and 11% from September to February.** We saw that after both counts. [Three other years](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/season.md) do not show it by the marks as clearly as we had asked.
 
