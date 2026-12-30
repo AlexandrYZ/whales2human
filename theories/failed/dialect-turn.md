@@ -146,6 +146,14 @@ B turned **18.37°**. The common **12** also missed in row 1839 on
   when both models were refit. A 1.2 multiplier failed (.22107 to
   .22111). This design can miss real effects.
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [two faults in the rows of
+S19A](../../experiments/s19a-rows/README.md) repaired the multiplier of
+1.2 lowers the error a little, .21929 to .21907 (with the joined codas
+cut apart too .21974 to .21938). This design can still miss real
+effects.
+
 ## Did the later gain require knowing the order?
 
 [Freeze before the later dates](https://github.com/Waland2/whales2human/commit/b5525fae617c1569d6ecb83536e1ba4375ca0745).

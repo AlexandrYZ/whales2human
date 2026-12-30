@@ -103,6 +103,15 @@ first result. The same cases and much of the same history recur.
   on 151 cases. April 2015 and later had been examined previously.
   None of these are fresh tests.
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [two faults in the rows of
+S19A](../../experiments/s19a-rows/README.md) repaired the five other
+dates give +0.000155 instead of a loss, with the joined codas cut apart
+too as well, and +0.00074 without the 77 changed rows. The development
+gain is +0.0189 (published +0.0161). The same number stands in three
+tables below.
+
 | Tag | Cases | Corrected gain | Earlier gain |
 | --- | ---: | ---: | ---: |
 | 106a | 12 | +0.023649 | +0.020545 |
