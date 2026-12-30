@@ -23,7 +23,7 @@ def main(out, days=HERE / "days.csv"):
     d = pd.read_csv(days, parse_dates=["date_utc"])
     years = sorted(d.date_utc.dt.year.unique())
     grid = np.full((len(years), 366), np.nan)
-    leap = pd.to_datetime("2024-" + d.date_utc.dt.strftime("%m-%d")).dt.dayofyear - 1  # one column for each date
+    leap = pd.to_datetime("2024-" + d.date_utc.dt.strftime("%m-%d")).dt.day_of_year - 1  # one column for each date
     grid[d.date_utc.dt.year - years[0], leap] = d.percent_marked.where(d.state == "answer")
     fig, a = plt.subplots(figsize=(10, 4.2))
     a.set_facecolor("white")
@@ -36,7 +36,7 @@ def main(out, days=HERE / "days.csv"):
         a.barh(y - years[0], k.max() - k.min() + 1, left=k.min(), height=0.62, facecolor="none", edgecolor=CLOSED, hatch="////", lw=0)
     big = d.with_spacing > 0
     a.scatter(leap[big] + 0.5, d.date_utc.dt.year[big] - years[0], s=9, color=SPACING, linewidths=0, zorder=3)
-    first = pd.date_range("2024-01-01", periods=12, freq="MS").dayofyear.to_numpy() - 1
+    first = pd.date_range("2024-01-01", periods=12, freq="MS").day_of_year.to_numpy() - 1
     for x in first[1:]:
         a.axvline(x, color="#94a3b8", lw=0.5, alpha=0.6)
     a.set(xlim=(0, 366), ylim=(len(years) - 0.5, -0.5), yticks=range(len(years)), yticklabels=years)

@@ -68,7 +68,8 @@ def main():
         print(f"with a spacing, of all, {name}\n{share(q, by, 'with_spacing')}")
 
     print("\n---- how good is a mark")
-    no, odd = word[word.marked == 0], (word.knocks == 1) | (word.clicks >= 1500)
+    no = word[word.marked == 0]
+    odd = (no.knocks == 1) | (no.clicks >= 1500)
     for name, q in (("marked", word[word.marked == 1]), ("marked, with a spacing", word[word.with_spacing == 1]), ("not marked, quiet", no[~odd]), ("not marked, knocking or many clicks", no[odd])):
         yes = (q[MODELS] == WORD).sum(axis=1)
         print(f"{name}: shown {len(q)}, both models say sperm whale {(yes == 2).sum()}, one {(yes == 1).sum()}")
