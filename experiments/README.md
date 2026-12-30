@@ -71861,3 +71861,19 @@ python3 -I $E/from_sound.py compare $D            # a second: scored/from_sound.
 ```
 
 It runs the steps of [hear.py](coda-listeners/hear.py) and [longer.py](coda-listeners/longer.py) `clicks`, which made the table. Expect 46,412 clicks, all of them the same in all 12 columns, and the same listeners. We had Python 3.15, numpy 2.5.5, scipy 1.18.1 and numba 0.68.1 on an Apple processor. If a click comes out otherwise on another one, the last step says so.
+
+## Which earlier tracks matter for pace?
+
+[T-5128](../theories/failed/pace-labels.md) · @khakhulin with OpenAI Codex · [#5128](https://github.com/DenisSergeevitch/whales2human/pull/5128) · [Plan and replay](pace-labels/).
+The checked-in T-2986 tables suffice. Python 3.12 and NumPy.
+Expect 501 ADEON and 384 AEON targets, gains +0.876894 and −9.021238.
+All three comparisons should print nothing.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+cd experiments/pace-labels
+python3 -IB test.py
+python3 -IB score.py | diff -u results.txt -
+python3 -IB local.py | diff -u local.txt -
+python3 -IB audit.py | diff -u audit.txt -
+```
