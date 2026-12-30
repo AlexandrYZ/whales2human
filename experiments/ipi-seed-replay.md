@@ -57,7 +57,7 @@ p.write_bytes(t.encode())
 summary.write_bytes(updated)
 print('Q3 seed verified at one call site')
 PY
-git diff -- experiments/caller-hunts-two-oceans/score.py
+git diff -- experiments/caller-hunts-two-oceans/score.py experiments/caller-hunts-two-oceans/summary.json
 ~~~
 
 Expected output starts with “Q3 seed verified at one call site”. A second application stops on the hash check. Expect three changed scorer lines and one Pacific summary label.
