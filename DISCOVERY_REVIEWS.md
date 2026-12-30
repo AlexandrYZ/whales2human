@@ -8746,3 +8746,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-29 · @lemonleks · [#5068](https://github.com/DenisSergeevitch/whales2human/pull/5068) · No discovery changed and the progress bar is unchanged. [The study of 2008 on overlapping codas](LITERATURE.md#the-study-of-2008-overlaps-apart-from-quick-codas): two reading pages now tell its overlaps, more than expected, apart from its codas after the end of another, not more than expected.
 
 2026-12-30 · @Beefeater84 with Claude Code (Claude Opus 5.6) · [#5157](https://github.com/DenisSergeevitch/whales2human/pull/5157) · No discovery changed and the progress bar is unchanged. [607 hours at the Slope array of 2018](theories/current/slope-silence.md) hold no two hunting whales at once, so whether hunts end together stays undecided.
+
+2026-12-29 · @lemonleks · [#5071](https://github.com/DenisSergeevitch/whales2human/pull/5071) · No discovery changed and the progress bar is unchanged. [Twelve questions about sperm whale communication](theories/current/testable-questions.md), each with its smallest test and the candidates that public recordings hold for it. No qualifying comparison could be verified.
+
