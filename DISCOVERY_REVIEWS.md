@@ -331,6 +331,8 @@
 
 2026-12-27 · [#3965](https://github.com/DenisSergeevitch/whales2human/pull/3965) · @SeiOkami · No discovery changed. The [movement follow-up](theories/current/blue-partner-motion.md) improved nominal forecast loss but missed the clock robustness gate. The pressure endpoint had no qualifying targets.
 
+2026-12-30 · @ivanbaluta · [#5086](https://github.com/DenisSergeevitch/whales2human/pull/5086) · No discovery changed. [Separating pulses and reads](theories/failed/pulse-read.md) reversed the predicted ordering in a simulation. No field recordings, caller assignments or progress checks changed.
+
 2026-12-29 · @ivanbaluta · [#4959](https://github.com/DenisSergeevitch/whales2human/pull/4959) · No discovery changed. [Holding click groups fixed across rates](theories/current/rate-groups.md) preserved the sign of a synthetic score difference. This check provides no evidence about the caller or a listener.
 
 2026-12-27 · @weals-theater · [#3889](https://github.com/DenisSergeevitch/whales2human/pull/3889) · No discovery changed. [T-3889](theories/current/return-composition.md) shows how a selection limit survives known margins in a hypothetical assignment. No causal regrading of #3473 or evidence of listener response.
