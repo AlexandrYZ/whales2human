@@ -24,6 +24,8 @@
 
 # Discovery review history
 
+2026-12-30 · @SeiOkami with Codex · [#5177](https://github.com/DenisSergeevitch/whales2human/pull/5177) · No discovery changed. [T-5177](experiments/recheck-alaska-effort-clock/README.md) compared the time since the last sperm whale click detection with the recorded negative history at equal effort. Only CB had matched timing support, with 14 scored days. Two of four years improved and the planned site support failed.
+
 2026-12-29 · @loglapa with Codex · [#5053](https://github.com/DenisSergeevitch/whales2human/pull/5053) · No discovery changed. The [paired-tag review](experiments/kw-dtag.md) in [#1949](https://github.com/DenisSergeevitch/whales2human/pull/1949) now distinguishes two species. The overlap counts and eligibility are unchanged.
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4635](https://github.com/DenisSergeevitch/whales2human/pull/4635) · No discovery changed. [Reader 2 follow-up coverage](experiments/w01-r2-coverage/README.md) gives 3/0 late clicks with Reader 2 and 3/3 in identical one-second windows. The published T-4515 tables still have zero matched peers, so the Hawaiian test remains underpowered.
 
