@@ -23,16 +23,24 @@ LARGE = 5  # ms: 12.0 m by Growcott and others 2011
 COLUMNS = ["clicks", "loud_clicks", "all_ms", "odd_ms", "even_ms", "first_ms", "last_ms", "spacing_ms", "over_db"]
 
 
-def measure(win):
-    """win: 26 ms around each click, 4 ms before it. How many clicks, how many are loud, the most prominent peak of the mean cepstrum of all, of the odd, the even, the first and the last ones, the spacing if odd and even agree, and how loud the middle click is"""
+def level(win, end=330):
+    """How much louder a click is than the sound just before it, dB: the loudest millisecond up to sample `end` over the middle one from 3.5 to 1.2 ms before the click. win: 26 ms, a click 4 ms after the begin"""
     e = np.apply_along_axis(lambda v: np.convolve(v, np.ones(64) / 64, "same"), 1, signal.sosfiltfilt(w.SOS, win, axis=1) ** 2)
-    over = 10 * np.log10(e[:, 200:330].max(axis=1) / np.median(e[:, 32:180], axis=1))
+    return 10 * np.log10(e[:, 200:end].max(axis=1) / np.median(e[:, 32:180], axis=1))
+
+
+def cepstra(win):
+    c = np.log(np.abs(np.fft.rfft(win, w.FFT, axis=1)[:, w.BAND]) ** 2 + 1e-9)
+    return np.abs(np.fft.fft((c - c.mean(axis=1, keepdims=True)) * np.hanning(w.BAND.sum()), w.FINE, axis=1))[:, w.KEEP]
+
+
+def measure(win):
+    """win: 26 ms around each click, 4 ms before it. How many clicks, how many are loud, the most prominent peak of the mean cepstrum of all, of the odd, the even, the first and the last ones, the spacing if all, odd and even agree, and how loud the middle click is"""
+    over = level(win)
     i = np.flatnonzero(over > w.LOUD)
     if len(i) < w.CLICKS:
         return len(win), len(i), *[np.nan] * 6, float(np.median(over))
-    c = np.log(np.abs(np.fft.rfft(win[i], w.FFT, axis=1)[:, w.BAND]) ** 2 + 1e-9)
-    c = np.abs(np.fft.fft((c - c.mean(axis=1, keepdims=True)) * np.hanning(w.BAND.sum()), w.FINE, axis=1))[:, w.KEEP]
-    half = len(i) // 2
+    c, half = cepstra(win[i]), len(i) // 2
     five = [w.peak(c[k].mean(axis=0)) for k in (slice(None), slice(0, None, 2), slice(1, None, 2), slice(0, half), slice(half, None))]
     return len(win), len(i), *five, five[0] if np.ptp(five[:3]) < w.AGREE and five[0] <= w.HIGH else np.nan, float(np.median(over))
 

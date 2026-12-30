@@ -14,6 +14,8 @@
 
 If each of the 900 stands for the 4.6 files that it was drawn from, the person had marked sperm whales in about 13 of 100 recordings that the rule marks. This is how far the two agree in that table. It is not how often the rule is right.
 
+**It is not a matter of a few bad days.** @cheack [took the labels from the supplement with a program of their own](https://github.com/DenisSergeevitch/whales2human/pull/5004#issuecomment-8205460460), joined them to our answers, and got every number of the table. The 287 fall on 28 of the 29 days that have such recordings, and the three largest days hold 91 of them. On the middle day the rule marks 26% of these recordings.
+
 **The two AI judges, by the plan:** both say sperm whale for 10 of 10 recordings that the rule and the person mark, for none of 10 that neither marks, and for 8 of 20 that only the rule marks, 7 of 15 among those that stand as empty ([answers](analyst-judged.csv)). They saw the loudest train that the rule had found, not the whole recording.
 
 ## What are the marks that the person does not have? Looked at after the count
