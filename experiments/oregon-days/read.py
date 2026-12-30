@@ -299,7 +299,8 @@ def again():
         "a train stands there twice": not k.duplicated(["begin_utc", "train"]).any(),
         "another number of trains": (r.trains.fillna(0).sub(k.groupby("begin_utc").size(), fill_value=0) == 0).all(),
         "another state or mark": (k.state == k.begin_utc.map(r.state)).all() and k.marked.fillna(-1).eq(k.begin_utc.map(r.marked).fillna(-1)).all(),
-        "a spacing that its readings do not give": (k.spacing_ms.notna() == ((np.ptp(five, axis=1) < pulses.w.AGREE) & (five.peak_all_ms <= pulses.w.HIGH)))[abs(np.ptp(five, axis=1) - pulses.w.AGREE) > 0.002].all() and k.spacing_ms.dropna().eq(five.peak_all_ms[k.spacing_ms.notna()]).all(),
+        "a spacing that its readings do not give": (k.spacing_ms.notna() == ((np.ptp(five, axis=1) < pulses.w.AGREE) & (five.peak_all_ms <= pulses.w.HIGH)))[abs(np.ptp(five, axis=1) - pulses.w.AGREE) > 0.002].all()
+        and k.spacing_ms.dropna().eq(five.peak_all_ms[k.spacing_ms.notna()]).all(),
         "another answer on the spacing": set(k.begin_utc[(k.marked == 1) & (k.spacing_ms >= pulses.LARGE)]) == set(t.begin_utc[t.with_spacing == 1]),
         "not one train of a marked recording shown to the models, the loudest": k[k.marked == 1].groupby("begin_utc").shown_to_models.sum().eq(1).all() and k.shown_to_models.sum() == (t.marked == 1).sum(),
     }
@@ -331,7 +332,9 @@ def one(begin, folder):
     judges.picture(x, clicks, start, folder / f"{stem}.png", mark=True)
     y = scipy.signal.sosfiltfilt(scipy.signal.butter(4, (1500, 15000), "band", fs=pilot.FS, output="sos"), x[int(start * pilot.FS) : int((start + judges.PIECE) * pilot.FS)])[::2]
     wavfile.write(folder / f"{stem}.wav", pilot.FS // 2, (0.9 * 32767 * y / np.abs(y).max()).astype("i2"))
-    print(f"{begin}: {'marked' if yes else 'not marked, whatever else is heard, because the station knocks' if row['knocks'] else 'not marked'}. Written into {folder}: {stem}.png and {stem}.wav, 20 seconds from second {start:.1f}, with {len(clicks)} of the sounds marked")
+    print(
+        f"{begin}: {'marked' if yes else 'not marked, whatever else is heard, because the station knocks' if row['knocks'] else 'not marked'}. Written into {folder}: {stem}.png and {stem}.wav, 20 seconds from second {start:.1f}, with {len(clicks)} of the sounds marked"
+    )
 
 
 def knocks(raw):

@@ -28,15 +28,21 @@ def main():
     a = d[d.state == "answer"]
     print(f"days with a mark {(a.marked > 0).sum()}, with a spacing {(a.with_spacing > 0).sum()}, states {t.state.value_counts().to_dict()}")
     two = a[a.recordings_counted == 2]
-    print(f"days with two that count {len(two)}: two scheduled {(two.recordings_scheduled == 2).sum()}, the third not in the archive {((two.recordings_scheduled == 3) & (two.recordings_read == 2)).sum()}, the third does not count {(two.recordings_read == 3).sum()}")
+    print(
+        f"days with two that count {len(two)}: two scheduled {(two.recordings_scheduled == 2).sum()}, the third not in the archive {((two.recordings_scheduled == 3) & (two.recordings_read == 2)).sum()}, the third does not count {(two.recordings_read == 3).sum()}"
+    )
     print(f"without the knocking recordings two or more are left on {(c[c.knocks == 0].groupby('date_utc').size() >= 2).sum()} days")
     n = k.groupby("begin_utc").agg(trains=("train", "size"), spaced=("spaced", "sum"), shown=("spacing_ms", lambda v: (v[k.shown_to_models[v.index] == 1] >= LARGE).any()))
     j = n.join(t.set_index("begin_utc")[["both"]])
-    print(f"trains {len(pd.read_csv(HERE / 'trains.csv'))}, marked recordings with more than one {(n.trains > 1).sum()} of {len(n)}. Of the {((j.both == 1) & (j.spaced > 0)).sum()} with both models and a spacing the train in the picture has it in {((j.both == 1) & j.shown).sum()}")
+    print(
+        f"trains {len(pd.read_csv(HERE / 'trains.csv'))}, marked recordings with more than one {(n.trains > 1).sum()} of {len(n)}. Of the {((j.both == 1) & (j.spaced > 0)).sum()} with both models and a spacing the train in the picture has it in {((j.both == 1) & j.shown).sum()}"
+    )
     begin = pd.to_datetime(t.begin_utc)
     late = (pd.to_datetime(t.file.str.extract(r"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d+)")[0], utc=True) - begin).dt.total_seconds()
     light = (c.sun_deg > 0).groupby(c.date_utc.str[5:7]).mean()
-    print(f"another date by the clock of Oregon {(t.oregon_date != t.date_utc).sum()}, clock times {t.begin_utc.str[11:16].nunique()}, begin 0.2 s late or more {(late >= 0.2).sum()}, the sun is up in June in {100 * light['06']:.0f}%, in December in {100 * light['12']:.0f}%")
+    print(
+        f"another date by the clock of Oregon {(t.oregon_date != t.date_utc).sum()}, clock times {t.begin_utc.str[11:16].nunique()}, begin 0.2 s late or more {(late >= 0.2).sum()}, the sun is up in June in {100 * light['06']:.0f}%, in December in {100 * light['12']:.0f}%"
+    )
 
     print("\n---- the seasons, seen in the finished table")
     month = c.begin_utc.str[5:7].astype(int)
@@ -71,8 +77,21 @@ def main():
         print(f"cut alike, {'marked' if v else 'not marked'} {len(q)}: both {(yes == 2).sum()}, one {(yes == 1).sum()}" + (f". On the first pictures of the same recordings both {first.sum()}" if v else ""))
     s = pd.read_csv(HERE / "knocks.csv")
     s = s[s.loud_clicks >= CLICKS]
-    print(f"knocking: of 60 recordings {len(s)} have {CLICKS} loud sounds. Spacing under {LARGE} ms {(s.spacing_ms < LARGE).sum()} ({s.spacing_ms.min():.1f} to {s.spacing_ms[s.spacing_ms < LARGE].max():.1f}), none {s.spacing_ms.isna().sum()}, more {(s.spacing_ms >= LARGE).sum()} ({s.spacing_ms[s.spacing_ms >= LARGE].min():.1f} to {s.spacing_ms.max():.1f})")
+    print(
+        f"knocking: of 60 recordings {len(s)} have {CLICKS} loud sounds. Spacing under {LARGE} ms {(s.spacing_ms < LARGE).sum()} ({s.spacing_ms.min():.1f} to {s.spacing_ms[s.spacing_ms < LARGE].max():.1f}), none {s.spacing_ms.isna().sum()}, more {(s.spacing_ms >= LARGE).sum()} ({s.spacing_ms[s.spacing_ms >= LARGE].min():.1f} to {s.spacing_ms.max():.1f})"
+    )
     assert len(pd.read_csv(HERE / "knocks.csv")) == 60 and pd.read_csv(HERE / "knocks.csv").begin_utc.map(t.set_index("begin_utc").state).eq("knocking").all()
+
+    s = pd.read_csv(HERE / "between.csv")
+    assert list(zip(s.begin_utc, s.train, s.spacing_ms)) == list(k[k.spaced].sort_values(["begin_utc", "train"])[["begin_utc", "train", "spacing_ms"]].itertuples(index=False, name=None))
+    away = s[[c for c in s if c.startswith("peak_")]].to_numpy()
+    again = lambda v: (np.abs(away - np.asarray(v)[:, None]) < AGREE).any(axis=1)  # noqa: E731
+    r = np.random.default_rng(1)
+    mixed = np.mean([again(r.permutation(s.spacing_ms)).mean() for _ in range(1000)])
+    rest = c[c.begin_utc.isin(s.begin_utc[~again(s.spacing_ms)])].half.value_counts().to_dict()
+    print(
+        f"the sound between the clicks: of {len(s)} trains with a spacing {again(s.spacing_ms).sum()} ({100 * again(s.spacing_ms).mean():.0f}%) have the same within {AGREE} ms in one of five places or more, with the spacings mixed among the trains {100 * mixed:.0f}%. Recordings with a train that has it in the clicks alone: {rest}"
+    )
 
     p = pd.read_csv(HERE.parent / "oregon-pair" / "files.csv")
     p = p[p.knocking.notna()]  # both hydrophones were read
@@ -84,7 +103,9 @@ def main():
     here = k.assign(near=[b in two and np.isfinite(v) and (abs(two[b] - v) < AGREE).any() for b, v in zip(k.begin_utc, k.spacing_ms)])
     here = here[here.begin_utc.isin(two)].groupby("begin_utc").agg(spaced=("spaced", "any"), near=("near", "any"))
     pair = here.index.map(lambda b: len(two[b]) > 0)
-    print(f"the spacing with two hydrophones (T-4927): {len(here)} marked recordings are in both, {here.spaced.sum()} have a spacing here, {(here.spaced & here.near).sum()} the same within {AGREE} ms there. {(pair & ~here.spaced).sum()} have one there and none here. Not the same: {', '.join(here.index[here.spaced & ~here.near])}")
+    print(
+        f"the spacing with two hydrophones (T-4927): {len(here)} marked recordings are in both, {here.spaced.sum()} have a spacing here, {(here.spaced & here.near).sum()} the same within {AGREE} ms there. {(pair & ~here.spaced).sum()} have one there and none here. Not the same: {', '.join(here.index[here.spaced & ~here.near])}"
+    )
 
     s = pd.concat([pd.read_csv(HERE.parent / "oregon-seasons" / f"{n}-plants.csv") for n in ("pilot2", "winter-pilot")] + [pd.read_csv(HERE / "season-pilot-plants.csv")])
     mended = pd.read_csv(HERE.parent / "oregon-seasons" / "winter-mended-plants.csv")  # winter 2022 heard again after the fault of its files was mended

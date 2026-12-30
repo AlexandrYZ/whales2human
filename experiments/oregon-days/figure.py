@@ -1,4 +1,4 @@
-"""python3 figure.py OUT.png [DAYS.csv]: every day from September 2015 to December 2024, by the share of its recordings that the program marks, and with a dot if a marked one has the pulses of a large sperm whale. From days.csv"""
+"""python3 figure.py OUT.png [DAYS.csv]: every day from September 2015 to December 2024, by the share of its recordings that the program marks, and with a dot if a marked one has a repeated spacing of 5 to 10 ms inside the clicks. From days.csv"""
 
 import pathlib
 import sys
@@ -15,7 +15,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "oregon-seasons"))
 from fetch import outside  # noqa: E402
 
-INK, CLOSED, PULSES = "#334155", "#cbd5e1", "#ea580c"
+INK, CLOSED, SPACING = "#334155", "#cbd5e1", "#ea580c"
 SHARE = LinearSegmentedColormap.from_list("share", ["#dbe7f3", "#7fa9d4", "#1f5fa8", "#0b2e5c"])
 
 
@@ -34,8 +34,8 @@ def main(out, days=HERE / "days.csv"):
     for y, g in shut.groupby(shut.date_utc.dt.year):
         k = leap[g.index]
         a.barh(y - years[0], k.max() - k.min() + 1, left=k.min(), height=0.62, facecolor="none", edgecolor=CLOSED, hatch="////", lw=0)
-    big = d.with_pulses > 0
-    a.scatter(leap[big] + 0.5, d.date_utc.dt.year[big] - years[0], s=9, color=PULSES, linewidths=0, zorder=3)
+    big = d.with_spacing > 0
+    a.scatter(leap[big] + 0.5, d.date_utc.dt.year[big] - years[0], s=9, color=SPACING, linewidths=0, zorder=3)
     first = pd.date_range("2024-01-01", periods=12, freq="MS").dayofyear.to_numpy() - 1
     for x in first[1:]:
         a.axvline(x, color="#94a3b8", lw=0.5, alpha=0.6)

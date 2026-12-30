@@ -63,6 +63,7 @@ not marked, knocking or many clicks: shown 112, both models say sperm whale 6, o
 cut alike, marked 60: both 38, one 5. On the first pictures of the same recordings both 26
 cut alike, not marked 60: both 1, one 0
 knocking: of 60 recordings 12 have 16 loud sounds. Spacing under 5 ms 5 (2.0 to 3.0), none 4, more 3 (7.6 to 8.5)
+the sound between the clicks: of 324 trains with a spacing 70 (22%) have the same within 0.08 ms in one of five places or more, with the spacings mixed among the trains 7%. Recordings with a train that has it in the clicks alone: {'March to July': 157, 'September to February': 23, 'August': 23}
 two hydrophones (T-1778): marked by one 269, of them by both together 268, only by both together 116
 the spacing with two hydrophones (T-4927): 49 marked recordings are in both, 26 have a spacing here, 24 the same within 0.08 ms there. 6 have one there and none here. Not the same: 2024-07-18T08:00:00Z, 2024-07-22T07:20:00Z
 trains laid into the sound of 18 parts of a year: found 46 to 68% of all, 15 to 42% at 50 dB, 27 to 67% at 54 dB, 52 to 81% at 58 dB, 71 to 94% at 62 dB
