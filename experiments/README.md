@@ -60175,6 +60175,8 @@ P="$D/env/bin/python"; E=experiments/next-move
 for f in checks whose hearing posture false_alarms recount; do "$P" $E/$f.py "$D/S06" "$D/retag.csv"; done
 ```
 
+**What `recount.py` counts** (*added 30 December 2026 by @vectorvp ([#5113](https://github.com/DenisSergeevitch/whales2human/pull/5113)), asked for by @YevgeniyMovsesov in a [recount](https://github.com/DenisSergeevitch/whales2human/pull/1577#issuecomment-7985600714)*): depth is read once a second. A dive is an unbroken stretch at 10 m or deeper that reaches 200 m and starts more than 60 s after the start of the record. **It has no minimum length.** On sw16_133b the single second [20461, 20462) counts as a dive. With it 24 rests have codas and p is .0238 for the last minute, as published. If a dive had to last more than 60 s, there would be 23 and p .0228. The maintainer ran both [in review](https://github.com/DenisSergeevitch/whales2human/pull/5113#pullrequestreview-6558434628). A stretch that is still going on when the record ends is no dive. A rest runs from the end of one dive to the start of the next. It counts if it lasts more than 60 s and another tag of that date was on record for its last 60 s. Its codas are those that any tag of the date lists, on the clock of the pair, also the same coda twice. For a window of w seconds only rests with a coda that last more than w + 60 s are used. Chance moves the codas of a rest round inside it, all by the same random step, 4,999 times.
+
 Training rewrites `model.json` with the same numbers. Expect movement +0.0199, p .0875, `not transferred`, and a coda +0.2115, p .023, `sound adds`. `whose`, `hearing`, `posture`, `false_alarms` and the end of `checks` were chosen after the score. **Corrected runs:** `"$P" $E/gap.py next_move "$D/S06" "$D/retag.csv"` (also `checks`, `whose`, `hearing`, `posture`, `false_alarms`) holds the depth through the gap of 091a: movement +0.0080, p .1420, coda +0.1895, p .0010. `review.py` has the points of the review: 5.6, 3.1 and 1.8 departures expected. The 300 s row of `recount` is not evidence, `false_alarms` shows why.
 
 ## Stereo separation under frequency reweighting
@@ -66811,6 +66813,10 @@ python3 -I $E/second.py "$P" "$C" $A
 ```
 
 In zsh write `${=A}` for `$A`. Under a minute in all. Expect `both  7, expected  6.2, p 0.411` and `VERDICT NOT SHOWN`. Without `--score` the first program prints counts and power only. Chances are counted exactly, without random numbers. No manual step.
+
+## Five late reports
+
+[T-5113 · Five late reports](late-reports/README.md) · [#5113](https://github.com/DenisSergeevitch/whales2human/pull/5113). Run `python3 -I experiments/late-reports/one_maker.py`. Expect one maker possible for all 10,870 hits, b for both ends of every hit in 196, 187, 180 and 181 of 200 encounters with true answers, 6,392 answers kept, 4,806 exact pairs, and `control: 0 of 1600`. `matched.py` needs the output of [Personal cycle](personal-cycle/run.py): own .18585 against others .17015 and .18349 with equal pools, .17015 and .18177 with capped ones.
 
 ## Four studies without the faults found since
 
