@@ -484,6 +484,8 @@
 
 2026-12-29 · @ivanbaluta · [#4969](https://github.com/DenisSergeevitch/whales2human/pull/4969) · No discovery changed. [Separating the two groups](theories/current/rate-subsets.md) located a difference in a simulated sensor score. The comparison cannot identify the caller or predict a response.
 
+2026-12-30 · @ivanbaluta · [#5105](https://github.com/DenisSergeevitch/whales2human/pull/5105) · No discovery changed. [Eight control rhythms](theories/current/control-rhythms.md) left the interaction unresolved. Two secondary comparisons held across both partner levels on synthetic signals. No listener evidence or progress check changed.
+
 2026-12-27 · @weals-theater · [#3890](https://github.com/DenisSergeevitch/whales2human/pull/3890) · No discovery changed. [T-3890](theories/current/wearer-cycles.md) shows which additive signatures are testable and separates dates from recordings. It makes no claim about true individual invariance or a listener.
 
 2026-12-28 · @weals-theater · [#4474](https://github.com/DenisSergeevitch/whales2human/pull/4474) · [T-4474](experiments/gap-alarms/README.md) · No discovery changed. The calibration is conditional on a specific mechanism. Exact synthetic recovery and one model rejection cannot verify an acoustic source or a response.
