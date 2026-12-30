@@ -13865,6 +13865,11 @@ On [S148M](../SOURCES.md#s148m-norwegian-minute-records), expect 95/606
 positive B minutes. Adding unexpected A buzz time gave 24.8294 vs
 24.8336 s² with both histories. Neither date met the 1% minimum.
 
+[Separate rotations of measured and expected seconds](buzz-rotation/README.md)
+· [#5062](https://github.com/DenisSergeevitch/whales2human/pull/5062).
+Moving measured time alone gave 36 and 761 of 999 draws as good as
+observed. Holding buzz presence fixed gave 60 and 775.
+
 ## Regular click time
 
 [Report](../theories/failed/regular-time.md) · [Plan](regular-time-plan.md) ·

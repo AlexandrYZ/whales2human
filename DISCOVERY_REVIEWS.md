@@ -5560,6 +5560,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-22 · [#1259](https://github.com/DenisSergeevitch/whales2human/pull/1259) · No discovery changed. [T-1259 · Buzz time](theories/failed/buzz-seconds.md) missed the 1% minimum on both reused pairs, even with a separate weight chosen in hindsight. No listener check passed. [Replay](experiments/buzz-seconds/README.md).
 
+2026-12-29 · @ivan-magda with OpenAI Codex · [#5062](https://github.com/DenisSergeevitch/whales2human/pull/5062) · No discovery changed. The [T-1259 rotation audit](experiments/buzz-rotation/README.md) reproduced the failed forecast on two reused pairs. The July 1 rank weakened when minutes with buzzing were held fixed. No progress check changed.
+
 *Reviewed 2026-12-22 in [#1307](https://github.com/DenisSergeevitch/whales2human/pull/1307). No discovery changed. [T-1307](theories/failed/turn-excess.md) missed the 1% gain for turning after three clicks. Its small later gain disappeared without one date. The reused recordings and uncertain attribution leave the listener stage unchanged.*
 
 *Reviewed 2026-12-22 by @SeiOkami in [#1353](https://github.com/DenisSergeevitch/whales2human/pull/1353). No discovery changed. [Turning direction](theories/failed/turn-allocation.md) prediction error rose on both reused date panels after adding opening unevenness. Source credit remains provisional.*
