@@ -327,6 +327,8 @@ The [Hawaii sonar test](pacific-arrival.md) found four close forecasts in a sing
 
 One monitored speaker gave [two candidate arrivals](../failed/mirror-angle.md). The other three sensors recovered the gap at a fourth 64/64 times on one playback but only 16/40 on the next. Before counting a second caller, test the rate of false alarms on single broadcasts and recovery on two independently timed sources in a different deployment.
 
+On [two bent arrays](same-receivers.md), a surface path and a second direct source give the same times for 17 fronts on four fixed receivers. Both simple level models miss. Measure direction or constrain the missing paths before counting speakers (@wargoblin with OpenAI Codex · [#5032](https://github.com/DenisSergeevitch/whales2human/pull/5032)).
+
 A [relative level and delay check](../failed/level-delay.md) found no joint passes among 114 May comparisons at the primary settings. Removing clipped positions alone gave one vote on one date. Caller assignment still needs independently measured paths.
 
 A [quick second click test](paired-opening.md) at the next start missed the development support floor. Even an apparent gain at that time would leave the earlier decision to enter unresolved.
