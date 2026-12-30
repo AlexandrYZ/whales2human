@@ -140,3 +140,31 @@ For speed the scoring driver shares the steering transform across its three cons
 The [recount](noise_recount.py) starts from the standardized scores. It uses heaps, separate votes, intersections and tie-preserving counts. The [report](noise_report.py) checks every pair's decision digest and margins against that recount. Its intervals use 2,000 resamples of whole indices by panel and strength. Sparse cells can give degenerate intervals. No correction for multiple descriptive comparisons. The frozen primary decision requires a 30% reduction, positive lower bound, sufficient coverage, compliance with all caps, and no loss in any critical cell. A cell with zero sensitivity cannot support robustness.
 
 The score tables round thresholds for display. The programs use full precision. See `frozen.json` in DIR for exact thresholds and calibration counts. In the text tables Lost and New use C as reference except where the header specifies the same model at phase zero. The separate-vote columns use each detector's standalone cut. All rows are generated aggregates. No waveform arrays, trained models or individual observations are distributed. No field or animal response was tested.
+
+## Could a different two-score rule do enough?
+
+30 December 2026 · [Plan for this diagnostic](https://github.com/eugeneasib/whales2human/blob/74410cb3a3c1037cb9fee7ad1f9de0388e2bc6fa/experiments/joint-rescue/noise-bound-plan.md) · [Executable calculation](noise_bound.py)
+
+**On development, even a rule that knew the labels could find at most 652 of 8,000 weak target views under the cell caps.** The 30% target would require 2,448. This is a follow-up after seeing both previous results. It uses only the stored development scores. The earlier frozen comparison above is unchanged.
+
+We let a rule pick **any two** of the nine scores above, separately for every panel, interference condition and offset. A decision can only stay positive as either score increases with the other held fixed. This includes max rules, nonnegative weighted sums, and any increasing staircase with consistent ties. The rule could change in every cell, see the correct labels and discard all strong-target constraints. Only the two alarm caps remained, at most ten per 1,000 backgrounds including at most five per 500 weak-pair backgrounds in each cell. Relaxing the constraints gives a ceiling for any shared monotone pair rule.
+
+| Inputs | At most 5 alarms total | At most 38 total | Cell caps only | Individually feasible upper bound |
+| --- | ---: | ---: | ---: | ---: |
+| C, F0 and R | 168 | 331 | 484 | 515 |
+| N, F0n and Rn | 185 | 333 | 486 | 513 |
+| B, F0 and E | 237 | 367 | 563 | 859 |
+| H, F0n and En | 241 | 376 | 578 | 876 |
+| Any one of 36 pairs per cell | 300 | 441 | 652 | 946 |
+
+Entries count weak hits. Five and 38 are the realized costs of C and H on development. With just the cell caps the last row gives 280 hits in N Free, 161 in N Double, 122 in V Free and 89 in V Double out of 2,000 each. The largest possible relative decrease against C's 7,932 misses is (652 − 68) / 7,932 = **7.36%**. The most permissive rule still misses at least 7,348 views. These maxima are exact for the relaxed finite problem. They are not scores of deployable detectors.
+
+### A short certificate and an exact count
+
+A hit at scores (x, y) forces an alarm on every background with scores at least x and at least y. Discard targets for which this alone exceeds either cap. Even counting all other targets as hits, independently of one another, gives at most 946 after choosing the best pair per cell. That simpler upper bound already excludes 2,448. Different targets can force different alarms, so the last column can overstate the simultaneous optimum.
+
+For the exact count, take the union of upper rectangles rooted at the weak hits of any feasible rule. It keeps all those hits and cannot add alarms. Thus a best rule can be represented by a staircase with corners at feasible target coordinates. Sweep the distinct first coordinates in increasing order. In each slab allow the second threshold to stay fixed or fall. Include the option of accepting nothing. For each threshold and both remaining budgets keep the largest number of hits. The best previous state comes from an equal or stricter threshold after subtracting the slab's two costs. This counts ties together. Finally distribute the pooled budget across cells by maximizing the sum of hits for each total cost.
+
+Run `python -IB noise_bound.py DIR` after the development step. The script checks the score digest, reproduces the four development totals, prints the 16 cells and verifies both axis orders. It checks every budget on 85 small examples by exhaustive enumeration. A separate local recount constructed unions by appending one new rectangle at a time. All 6,336 values (16 cells × 36 pairs × 11 total caps, weak cap five) agreed. A separate scalar count also reproduced the 576 individual bounds.
+
+There is no sampling interval for this finite optimization. Repeated views remain dependent. The result says nothing about a new score, three or more inputs, a nonmonotone classifier, a new sample or field sensitivity. It does show why a different positive weighting of two existing scores cannot meet this particular target on these scenes.
