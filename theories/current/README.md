@@ -743,6 +743,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-4242 · Can all recorders agree on the order and still rule out a reply?](buoy-order.md) Check the time needed to reach the second source. An incorrect match between recorders can also create a false exclusion.
 
+[T-5043 · Two depths, one surface echo?](surface-depth-gap.md) · @wargoblin with OpenAI Codex · [#5043](https://github.com/DenisSergeevitch/whales2human/pull/5043). A selected doublet misses the minimum deep gap in layered water. Check other paths on independent receivers.
+
 [T-4581 · Which timing exclusions have support on the other microphones?](layered-clock.md) · @astandrik · [#4581](https://github.com/DenisSergeevitch/whales2human/pull/4581). Seven of 44 layered exclusions passed the eight-mark check. Test the proposed links against independent arrivals near a receiver.
 
 [T-4228 · A pooled next-click test can miss a single responder](one-responder.md) · @weals-theater · [#4228](https://github.com/DenisSergeevitch/whales2human/pull/4228). On seven dates it recovered 39.8% with one train changed, versus 90% with separately changed scores on both sides. Test a known direction.
