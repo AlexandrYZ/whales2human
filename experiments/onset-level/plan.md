@@ -164,3 +164,14 @@ All of 30 December 2026, settled while writing the program and before the first 
 8. **The length of a recording.** The tables hold recordings of 293 s and of 533 s. "5 minutes" is a recording shorter than 400 s, "9 minutes" every other.
 9. **The reading by parts.** A beginning counts if its recording has a listener. In a part, the weeks are those with such a beginning in that part, and the draws and the signs are those for that number of weeks. The 95% range of P leaves out a draw without a case.
 10. **A trial run was made before this note,** to see that the program ends: `--quick`, a tenth of the studies, 400 of the fresh seeds a world among them (2,000,000 to 2,000,399). Of its 394 lines I read the line of check 3 and the last one, which says that nothing is read on the tables. No count of it was read. The fresh studies are otherwise never run.
+
+**Found after the run, 30 December 2026.** No count and no verdict of the plan changed. The [page](../../tools/onset-level.md) has each of these.
+
+- **The chosen way does not hold with more studies or with fewer weeks.** With the 12,000 studies that the two programs made of a world, J for H2 is found in 5.63% in R, lower 99% Wilson limit 5.12%. In R made of the tables of 2023, where a study has 25 weeks with a beginning, J has 254 and 220 of 4,000. F is caught in neither. The rule of this plan judged 4,000 studies of about 55 weeks and chose J by sight. The page keeps that verdict and gives every p of the reading by F beside it.
+- **"At a level that was checked"** in the section on the reading holds for the test set. For 2023 it does not hold with J.
+- **The weeks of a study.** The plan says 63. A study draws 59 weeks from the 59 that hold a recording with a listener, as the tool has done since T-4217, and about 55 of them have a beginning with a listener.
+- **"About 4% in any of the eight"** for a way with a true rate of 5% assumed eight separate worlds. They share their seeds, so the chance is lower, and a set of seeds runs high or low in most worlds at once.
+- **The signs of F.** "Drawn once" is: one new `random.Random(0)` for each number of weeks. Both programs read it so. With another generator the second program has F 0 to 2 studies a cell away.
+- **"H with the same way"** beside the reading is H with the chosen way of H2.
+- **Expectation 6, "finds nothing (p above .05)".** With C chosen these would be two rules. J was chosen, and the program takes "found" at the way's own cut-off.
+
