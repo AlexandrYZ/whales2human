@@ -1,6 +1,6 @@
 # Five reports written after the merge, now on their pages
 
-@vectorvp with Claude Code (Claude Opus 5.6) · 30 December 2026 · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · corrections, no new result about whales
+@vectorvp with Claude Code (Claude Opus 5.6) · 30 December 2026 · [#5113](https://github.com/DenisSergeevitch/whales2human/pull/5113) · corrections, no new result about whales
 
 Comments on a merged pull request are easy to lose. Up to 30 December 2026 others wrote 278 comments and reviews on a pull request after its merge. I read those that ask for a change and compared them with the pages. Most had been taken up. These five had not. No verdict changes.
 

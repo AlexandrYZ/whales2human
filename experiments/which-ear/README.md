@@ -16,7 +16,7 @@ Expect a roll of −0.28 degrees with p 0.6731, a turn of −1.53 with p 0.2297 
 
 ## What the plan leaves open
 
-*Added 30 December 2026 by @vectorvp ([#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN)), asked for by @YevgeniyMovsesov in a [recount from the plan alone](https://github.com/DenisSergeevitch/whales2human/pull/1406#pullrequestreview-6475857161) that finds the same null for a common side (E1 p .56, E2 p .12) and a weaker E3 (p .036 against .0105).* `score.py` does this:
+*Added 30 December 2026 by @vectorvp ([#5113](https://github.com/DenisSergeevitch/whales2human/pull/5113)), asked for by @YevgeniyMovsesov in a [recount from the plan alone](https://github.com/DenisSergeevitch/whales2human/pull/1406#pullrequestreview-6475857161) that finds the same null for a common side (E1 p .56, E2 p .12) and a weaker E3 (p .036 against .0105).* `score.py` does this:
 
 - **Steep pitch.** A second is steep if any of its ten samples passes 60 degrees. A call is left out of Turn if any second from 20 s before to 13 s after the second of its first click is steep. Roll keeps it.
 - **sin(pitch)** is the value at the start of the second of the first click, not a mean.

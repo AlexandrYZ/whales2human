@@ -106,7 +106,7 @@ at 2cce0bd verified the input hashes and recovered all 107 hits,
 the 35.8% adjacent share and the 52.5% end-clock sensitivity on
 the same recordings.
 
-*Added 30 December 2026 by @vectorvp ([#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN)), asked for by the [maintainer](https://github.com/DenisSergeevitch/whales2human/pull/213#issuecomment-7893669962):*
+*Added 30 December 2026 by @vectorvp ([#5113](https://github.com/DenisSergeevitch/whales2human/pull/5113)), asked for by the [maintainer](https://github.com/DenisSergeevitch/whales2human/pull/213#issuecomment-7893669962):*
 the credit above holds for the onset numbers. The program at 2cce0bd cannot
 print the last-click calculation. It first appears one commit later, in
 [0fff27cc](https://github.com/DenisSergeevitch/whales2human/commit/0fff27cc31e3).
