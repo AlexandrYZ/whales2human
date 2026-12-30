@@ -1,0 +1,68 @@
+"""Offline, needs pandas: python3 -I tools/test_whale_minutes.py"""
+
+import re
+import sys
+import unittest
+from contextlib import chdir
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools import whale_minutes as wm
+
+PLACE = ["depth", "range"]
+
+
+class WhaleMinutes(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.w, cls.m, cls.p, cls.h = wm.whales(), wm.minutes(), wm.pairs(), wm.hours()
+
+    def test_same_rows_as_by_hand(self):
+        page = (ROOT / "tools/whale-minutes.md").read_text(encoding="utf-8").split("<b>The same by hand,", 1)[1].split("</details>", 1)[0]
+        by_hand = {}
+        with chdir(ROOT):
+            for block in re.findall(r"```python\n(.*?)\n```", page, re.S):
+                exec(block, by_hand)
+        old, w = by_hand["whales"].reset_index(drop=True), self.w
+        pd.testing.assert_frame_equal(w[old.columns.drop(["kind", *PLACE])], old.drop(columns=["kind", *PLACE]))
+        same = w.recorder.ne(wm.DEEPER)
+        pd.testing.assert_frame_equal(w.loc[same, PLACE], old.loc[same, PLACE])
+        pd.testing.assert_series_equal(w.kind[~w.double], old.kind[~w.double])
+        self.assertEqual([w.likely.sum(), w.paced.sum()], [len(by_hand["likely"]), len(by_hand["paced"])])
+
+    def test_the_19_days_of_the_double_click(self):
+        listed = re.findall(r"^(VAC\S+) (\d{8}): loses the mark", (ROOT / "experiments/virginia-ticks/results/later.txt").read_text(encoding="utf-8"), re.M)
+        days = pd.read_csv(wm.DATA / "days.csv", dtype=str, keep_default_na=False).set_index(["recorder", "day"]).kind
+        now = self.w.groupby(["recorder", "day"]).kind.first()
+        self.assertEqual(set(now.index[now.eq("") & days.reindex(now.index).eq("sperm")]), set(listed))
+
+    def test_compass(self):
+        some = self.m.groupby("recorder").first()
+        self.assertAlmostEqual(some.compass["BLE2019-705"], (some.bearing["BLE2019-705"] - 111.6) % 360)
+        self.assertAlmostEqual(some.compass["2023"], (326.8 - some.bearing["2023"]) % 360)
+        blake = self.m[self.m.recorder.eq("BLE2018-384")]
+        self.assertTrue((blake.compass.notna() == blake.day.lt("20191003")).all())
+
+    def test_pairs_are_those_of_the_program(self):
+        maker = wm.import_module("experiments.whale-minutes.pairs")
+        for recorder in ("BLE2018-384", "2024"):
+            old = pd.DataFrame(maker.pairs(maker.rows(wm.DATA / f"minutes/{recorder}.csv.gz")))
+            new = self.p[self.p.recorder.eq(recorder)].iloc[:, : old.shape[1]]
+            self.assertTrue((old.iloc[:, 1:].apply(pd.to_numeric).fillna(-1e9).to_numpy() == new.iloc[:, 1:].fillna(-1e9).to_numpy()).all())
+        both = self.p.merge(self.w, left_on="track_a", right_on="track", validate="many_to_one")
+        self.assertEqual(len(both), len(self.p))
+
+    def test_every_likely_whale_is_in_a_usable_recording(self):
+        heard = self.w[self.w.likely].assign(hour=lambda x: x.recording.str[:11]).groupby(["recorder", "hour"]).recording.nunique()
+        h = self.h.set_index(["recorder", "hour"])
+        self.assertTrue(((h.usable - h.poor_fit).reindex(heard.index) >= heard).all())
+        self.assertTrue((h.usable <= h.listened).all())
+        self.assertFalse((h.usable.gt(0) & ~h.in_water).any())
+        self.assertEqual([h.in_water["VAC2019-510", x] for x in ("20200630T17", "20200630T18")], [True, False])
+
+
+if __name__ == "__main__":
+    unittest.main()
