@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+
+2026-12-30 · @SeiOkami with Codex · [#5163](https://github.com/DenisSergeevitch/whales2human/pull/5163) · No discovery changed. [T-426](experiments/recheck-pitch-trough-order/README.md) found earlier confirmed troughs in 51 of 211 grid windows with later crests and in none of five nominal coda windows. This measures tag pitch on reused dates and leaves the listener question open.
