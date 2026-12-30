@@ -55,3 +55,28 @@ The local archive uses axes background, duration, lag, condition, window. Condit
 - `near-test-counts.txt` has 120 rows by duration, lag, family, missing target slot and target direction. Pulse columns count how many of 500 backgrounds chose each competitor pulse. Solo, before and after count false readings. Cleared, added, kept and neither partition 500 matched opportunities. Pair counts to the right use both **complete** orders for the indicated removal, with gross losses and gains relative to the intact and solo conditions. Keep these denominators separate from the counts of incomplete windows. The two directions can choose different nearest pulses. If they choose the same pulse the pair columns repeat.
 - `near-test-pairs.txt` has 84 rows for the five physical removals and two references. Removed = −1 denotes no competitor, 0 the intact competitor and 1–5 the removed pulse. Each row partitions 500 pairs. Lost and gained are relative to the intact competitor. The next comparison uses the solo reference. Issued, accurate (span) and right (label plus all signs) count individual complete windows. The last nine counts give the joint outcome in forward/reverse order. The failures column checks the parent complete-pair and negative-control limits. The deletion and gross-loss budgets are evaluated separately in the follow-up.
 - [Scoring](near_score.py) compares every field against a [scalar recount](near_check.py). [Independent verification](near_verify.py) regenerates all schedules, checks primary pulse indices and prints estimates, interval limits and leave-one-background ranges in percentage points. R4 and R8 are decreases in false reporting at each lag. R4−R8 is the prespecified interaction. The last row compares the residual false rates, 4 minus 8 ms. The two implementations compute the same resampling distribution by different arithmetic.
+
+## Pulse 3 as a comparison
+
+[Plan before scoring](https://github.com/eugeneasib/whales2human/blob/c79544ac65977c2533e626e45fe82642f7531782/experiments/rhythm-delay/third-plan.md) · same method and environment. From this directory use UTF-8 output redirection.
+
+```sh
+python -B third.py dev
+python -B third_check.py third-dev.npz > third-dev-independent.txt
+python -B third_verify.py third-dev.npz > third-dev-verify.txt
+python -B third_score.py dev
+python -B third.py test
+python -B third_check.py third-test.npz > third-test-independent.txt
+python -B third_verify.py third-test.npz > third-test-verify.txt
+python -B third_score.py test
+```
+
+[Generation](third.py) uses the frozen signal implementations, 12 new development and 500 new evaluation backgrounds. It verifies all four remaining competitor pulses against direct synthesis and retains the original target outside the deletion. For these schedules the nearest competing pulse to target slot 4 or 5 always has the corresponding index. This is checked per schedule, including the swaps. Read the solo waveform only once per duration. Read each complete target, control or swap once per physical edit. Reusing an outcome in more than one contrast does not increase the number of independent backgrounds.
+
+[Scoring](third_score.py) compares a [scalar recount](third_check.py) and a [separate reconstruction](third_verify.py) of the clocks, direct transitions and interval endpoints. Expect 5,256 development and 219,000 test waveforms. The saved NPZ has axes background, duration, lag, condition and window. Conditions are solo, intact, remove 3, remove 4 and remove 5. Windows are background, endpoints, four complete forms, then slots 4 and 5 missing in each form, then four swaps. The code −2 is reserved for combinations outside the design. Code −1 means refusal. Do not upload intermediate arrays.
+
+- `third-test-counts.txt` contains 96 rows. Within each family and missing position, plus and minus count false reports on the two orders. Both counts backgrounds with two false reports. Cleared, added, kept and neither compare 1,000 incomplete target windows with the intact mixture. Swap columns count the two orders and their paired changes in the same way. The right columns partition 500 complete pairs, with gross losses and gains relative to the intact and solo conditions. Solo, full and third reuse the same complete pairs and swaps across positions.
+- `third-test-direct.txt` contains 24 direct comparisons. From **third to near**, count cleared and added false reports separately for omissions and swaps and lost and gained correct complete pairs. These transitions need matched windows and cannot be recovered by subtracting total counts alone.
+- `third-test-pairs.txt` counts the complete targets and controls by physical intervention. Removed = −1 denotes no competitor, 0 an intact competitor, and 3, 4 or 5 the removed pulse. Interpret metrics as in the previous follow-up. Sign errors and the joint outcome matrix keep refusals explicit. The failures column uses the complete-pair and control limits. The special cost check for the four primary conditions is printed by the scorer.
+
+The first three lines of the independent verification give D4, D8 and D4−D8, then their 95% limits and leave-one-background ranges in percentage points on each line. D is the rate of false reports on omissions after removing pulse 3 minus that after nearest removal. Only the difference of these contrasts decides the planned prediction.
