@@ -1,7 +1,7 @@
 program,verdict_before,verdict_after,part,tests,note
 experiments/alignment.py,,same,,main,Retired: the error rises on every table
 experiments/alternating-cadence/score.py,,same,,main,"Inconclusive: four dates needed, two or three found. 55 of 73, 53 of 70 and 47 of 63 matches against 56, 54 and 48.7 expected"
-experiments/arrival-order/check.py,,same,,main,"No order is reversed with the mark given to either coda. 58 of 87 and 67 of 91 orders resolved, before 72 of 101"
+experiments/arrival-order/check.py,,same,,main,"No order is reversed on any table. 58 of 87, 67 of 91 and 49 of 71 orders resolved, before 72 of 101"
 experiments/arrive-leave/posthoc.py,,same,,side,Not found: a type as strong in 15% or 16% of the shifts
 experiments/audience_identity_check.py,,same,,main,"Inconclusive, gain -.002, -.002 and -.001"
 experiments/axis_order.py,,same,,main,The added feature makes the forecast worse on every table
@@ -40,10 +40,11 @@ experiments/first_voice_check.py,,same,,main,"Retired: the adjustment raises the
 experiments/floating-audit/one_dive.py,,same,,main,"Dive depth stays inconclusive, and refuted with the tags cut. But its gain is +200 or +195 if the second keeps the click or both codas go, before -74, because two more dives count"
 experiments/follower_age.py,,same,,main,"Inconclusive: four dates needed, one or two found"
 experiments/foreign-history/check.py,,same,,main,"Not found: 4 of 163, 4 of 162 and 3 of 134 calls, before 4 of 162"
+experiments/foreign-history/score.py,,same,,side,"Not found: 3 of 134 calls without both codas, before 4 of 162"
 experiments/gap-size/follow.py,,same,,main,"The first interval still raises the error. The mean error itself moves with the clicks lost, in the control too"
 experiments/gap_position.py,,same,,main,"Retired: the change of the error is within .001, and repeating the own position is better"
 experiments/gap_position_check.py,,same,,side,"The same study, a count of rows"
-experiments/glide-return/run.py,,same,,main,All five quiet windows hold repeated motion with the mark given to either coda. Without the rows the pair is not matched
+experiments/glide-return/run.py,,same,,main,"The windows called quiet, five with the mark given to either coda and four without both codas, all hold repeated motion"
 experiments/half-second/score.py,inconclusive,"retired (drop), inconclusive (first, second)",main verdict,main,"Its plan retires the rule if the mean gain is zero or less. +.0116, +.0121 and -.0114 bits, before +.0125"
 experiments/heading_audit.py,,same,,main,The example is unchanged. The expected share of switches is missed
 experiments/hydrocue.py,,same,,main,All three movement forecasts fail
@@ -85,8 +86,7 @@ experiments/overlap_reversal.py,,same,,main,"No reversal but the known one. The 
 experiments/overlap_tempo_check.py,,same,,main,"No slowdown of 5%: +.5%, +.8% and +1.6%, before +.9%"
 experiments/own_tag_reply.py,,same,,main,The instrument fails its check on every table
 experiments/own_tag_reply_check.py,,same,,main,The instrument fails its check on every table
-experiments/pace-reset/check.py,,same,,main,The last pace beats all averages with the mark given to either coda
-experiments/pacific-fast-start/compare.py,,same,,side,Drawn at random. No change
+experiments/pace-reset/check.py,,same,,main,The last pace beats all averages on every table
 experiments/pair_voice.py,two voices on both days,"31 March 2015: inconclusive (first, drop), two voices (second)","the planned pair of 31 March, one of two dates",main,The frozen rule gave two voices on both days. For 31 March its guard against slow drift now fails if the first keeps the click or without both codas. 1 April stays. The page already doubts 31 March
 experiments/pair_voice_check.py,,same,,main,"Two voices on the same two tag pairs. One more pair becomes readable in two versions, without a contrast"
 experiments/pair_voice_neighbours.py,,same,,side,"The voice follows the coda on 1 April, 46 of 51 and 47 of 52 against 26 and 27 expected"
@@ -105,7 +105,7 @@ experiments/pause_direction.py,,same,,main,Retired: the forecast is worse on eve
 experiments/phase_response.py,,same,,main,"Late cues still shorten the next coda: -.035, -.036 and -.051, before -.036"
 experiments/posture-once/replay.py,,same,,side,"A count of cases, open as before"
 experiments/pressure-tempo/score.py,,same,,main,"Inconclusive: slope +.036, +.030 and +.021, before +.025"
-experiments/pulse-turn/replay.py,,same,,main,"Three forecasts of 19 differed, 11 and 9 calls of each class, now 12 and 9"
+experiments/pulse-turn/replay.py,,same,,main,"The safeguard fails on every table: another recorder changes three forecasts, of 20, 19 and 19 scored, before 19"
 experiments/pulse_turn_5s.py,,same,,main,"No improvement of 5%, at most .6%"
 experiments/quiet_recruit_check.py,,same,,main,Evidence gap. The risk difference is .029 to .030 on every table
 experiments/quorum_descent_posthoc.py,,same,,side,"Inconclusive. 6 of 20, 6 of 20 and 10 of 27"
@@ -121,14 +121,14 @@ experiments/recipient_turn.py,,same,,main,"Failed: the error rises by .23, .24 a
 experiments/reciprocity.py,inconclusive,same,main verdict,main,"The main question stays inconclusive. If both whales clicked it fails in 3 of 20 draws. Two of its three predictions change without both codas: direct copying from failed to inconclusive, mirrored change from inconclusive to failed"
 experiments/repeat_transfer.py,all four rules fail,"fourth rule passes (first, drop), fails (second)",the fourth of four rules,main,Of its four rules the first three lose on every table. The fourth failed only because one date with one case turns the saving. On these two tables it passes all conditions of the plan. The page doubts it for other reasons too
 experiments/reply-deadlines/recount.py,,same,,main,The exchange clock still loses to half the own cycle on every table
-experiments/reply-deadlines/score.py,,same,,main,"The exchange clock loses to half the own cycle, 246.2 against 238.5 and 215.6 against 209.1"
+experiments/reply-deadlines/score.py,,same,,main,"The exchange clock loses to half the own cycle, 246.2 against 238.5, 215.6 against 209.1 and 215.5 against 208.4"
 experiments/reply-wait/check.py,,same,,side,A check of the counts of the same study
 experiments/reply-wait/replay.py,,same,,main,"Fewer starts within two seconds than expected: ratio .52, .50 and .56, before .49. More starts inside a coda: 1.67, 1.74 and 1.73, before 1.71"
 experiments/reply_bend.py,,same,,main,The same exchange cannot be fitted by one smooth delay
 experiments/returning_partner.py,retired,"useful (drop), retired (first, second)",main verdict,main,"Gain over the last follower +2.4, +3.3 and +12.3 points, before +3.2, where the plan asks for five and for a gain without any one date. Only without both codas it passes. Two dates with 5 and 2 choices carry it, and over all choices the rule still loses, 78 hits against 84"
 experiments/rhythm-bend.py,,same,,main,Retired: the loss rises on every table
 experiments/rhythm_return.py,,same,,main,Inconclusive for want of returns
-experiments/role_delta/compare.py,,same,,main,"The update still loses, by .016 to .021"
+experiments/role_delta/compare.py,,same,,main,"The update still loses, by .016 to .021. Without the rows it stops at a count of its own"
 experiments/role_permutation.py,,same,,main,Conflicts remain after the best renaming on every table
 experiments/roll-return/score.py,,same,,side,"The question stays open, gain .010 to .011"
 experiments/s19a-ipi-vs-coda-duration/score.py,,same,,main,"Not supported: the rule asks for five checks at p < .01 and one sign, no p below .08"
@@ -159,7 +159,7 @@ experiments/speedup_invites_check.py,,same,,side,"Retired either way, total -.00
 experiments/splice-slot.py,,same,,side,"The library recovers 129 of 134, 128 of 133 and 120 of 125 flagged removals, before 137 of 142"
 experiments/stage_lull.py,,same,,main,Retired: the forecast is worse for both young whales
 experiments/start-before-turn/check.py,,same,,main,Retired: a gain of .002 on every table
-experiments/stretch-change/score.py,,same,,main,"Inconclusive: +1.76 and +1.20, 5 needed, before +1.66. The control gives -.60"
+experiments/stretch-change/score.py,,same,,main,"Inconclusive: +1.76, +1.20 and +1.20, 5 needed, before +1.66. The control gives -.60"
 experiments/surface_chorus_check.py,,same,,main,"Inconclusive: +.004, +.004 and +.003, before +.004"
 experiments/surface_opening_check.py,,same,,main,Not testable: three later intervals where ten were needed
 experiments/surface_opening_posthoc.py,,same,,side,"Not testable: three later intervals where ten were needed. The sign of the pooled gain turns without both codas, as with other codas lost"
@@ -171,7 +171,6 @@ experiments/tail_voice_check.py,,same,,side,Inconclusive. The case of the main n
 experiments/tempo-roles/run.py,,same,,main,Too few dates: 8 or 9 of the 10 needed
 experiments/tempo_following_check.py,,same,,side,"Drawn at random. Not established, .008, -.003 and -.006 between the two means, before .008"
 experiments/tempo_turn.py,,same,,main,"No side is favoured: 46%, 41% and 43%, before 41%"
-experiments/third-extension/test_bounds.py,,same,,side,Drawn at random. No change
 experiments/tilt-or-travel/rise.py,,same,,main,Retired: the error rises by .2 s on every table
 experiments/timing_collisions.py,,same,,side,"Cannot be compared: it asks if near rhythms have two names, and in our tables a call with a click less keeps its old name"
 experiments/trio_replies.py,,same,,main,"Failed: the loss is -.060, -.084 and -.014 bits, before -.106"
@@ -180,16 +179,17 @@ experiments/turn_reversal.py,,same,,main,"Failed: gain .1%, .2% and .6%, before 
 experiments/turn_timing.py,,same,,main,"Unsupported: the later window wins 27%, 37% and 37% of the time, before 27%"
 experiments/turn_timing_check.py,,same,,main,Unsupported: 37% with the mark given to the second coda
 experiments/turns_boundaries.py,,same,,main,The example of 2 March is unchanged
+experiments/turns_onset_check.py,,same,,side,"Two windows pass with the mark given to the second coda and without both codas, as before, of 8 and 9"
 experiments/two-animals-tempo/check.py,,same,,main,"Undecided. Steps of single days move by .01 to .05, in the control too"
 experiments/two-animals-tempo/scale_check.py,,same,,main,"Undecided. The short step stays, +.063, +.063 and +.037, before +.068"
 experiments/unanswered_turn.py,,same,,main,"Not supported: the planned difference over 30 s is -.3, +2.1 and +5.9 degrees, before +2.1, and every range holds zero"
 experiments/variety_next.py,,same,,main,"Inconclusive: four changes of type with the mark given to either coda, five were needed. Without both codas it has five, and the gain misses its limit"
 experiments/voice_reply_check.py,,same,,main,"Failed. The difference shrinks from -.145 to -.146, -.118 and -.062, with the sign against the prediction"
-experiments/w01-entry/run.py,,same,,main,"Retired: waiting for the slowdown catches 49% and 46%, before 47%, the ninth click 82% and 74%. Without the rows a line is missing"
+experiments/w01-entry/run.py,,same,,main,"Retired: waiting for the slowdown catches 49%, 46% and 56% (mean of the tags), before 47%, the ninth click 82%, 74% and 83%"
 experiments/wait-count/check.py,,same,,main,"No improvement: -.19%, -.12% and -.09%, before -.11%"
 experiments/wait-count/score.py,,same,,main,"No improvement: -.19%, -.12% and -.09%, before -.11%"
 experiments/wearer-pace-persistence.py,,same,,main,Inconclusive for want of separated sequences
 experiments/which-ear/check.py,,same,,main,"No common side, p .18, .18 and .29"
-experiments/which-side/score.py,,same,,main,The nine cases are the same with the mark given to either coda
+experiments/which-side/score.py,,same,,main,"Retired: the listener wins 3 of 9 cases with the mark given to either coda and 5 of 10 without both, repeating the last winner is right 6 and 7 times"
 experiments/whole-turns/challenge.py,,same,,side,The same study
 experiments/whole-turns/turns.py,,same,,main,"Retired. The mean gain goes from +.002 to +.007, -.004 and +.002, in the control to +.018. No table passes"

@@ -12,7 +12,7 @@ probably two clicks: experiments/shared-click/README.md.
                   shared_clicks.rows_of("repaired.csv")   {line, ...} by the marks of this file, both whales of a pair
   The list again: python3 -I tools/shared_clicks.py find S19A.csv DIALOGUES.csv > tools/shared-clicks.csv
 
-To time one voice against another, KEEP the rows: they all are overlaps, so without them overlaps are lost first (T-2538). Give the result as
+To time one voice against another, KEEP the rows: all but three pairs overlap, so without them overlaps are lost first (T-2538). Give the result as
 published, with the mark taken out of either coda, and with the two clicks a little apart (`shared_click.py make INPUTS OUT 1 apart` there).
 For the rhythm, the clicks or the pulse interval of single codas leave the rows out, give both results, and look whether leaving them out changes
 the mix of calls.
@@ -27,13 +27,14 @@ import io
 import pathlib
 import sys
 from collections import defaultdict
+from decimal import Decimal
 
 LIST = pathlib.Path(__file__).resolve().with_name("shared-clicks.csv")
 FILES = {
     "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856": "S19A",
     "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2": "dialogues",
 }
-SAME = 1.0  # ms. Two marks nearer than this are one mark (T-2524). Nearly all are nearer than 0.1 ms, the rounding of TsTo
+SAME = 1  # ms. Two marks nearer than this are one mark (T-2524), marks exactly this far apart are two. Nearly all are nearer than 0.1 ms, the rounding of TsTo
 GAPS = [f"ICI{k}" for k in range(1, 41)]
 COLUMNS = "table", "tag", "line", "click", "other_line", "other_click", "ms_apart", "overlap"  # 0: the two codas only touch
 
@@ -45,34 +46,38 @@ def read(raw):
     return head, rows, lines
 
 
-def marks(head, row):
-    """Click times of a row in s: the start, then the gaps added up, as many as nClicks says. A gap of 0 is a click too"""
+def marks(head, row, number=float):
+    """Click times of a row in s: the start, then the gaps added up, as many as nClicks says. A gap of 0 is a click too.
+    With number=Decimal they are exact, as the table prints them"""
     at = {k: n for n, k in enumerate(head)}
-    out = [float(row[at["TsTo"]]) if "TsTo" in at else 0.0]
-    for g in [float(row[at[k]] or 0) for k in GAPS if k in at][: int(float(row[at["nClicks"]])) - 1]:
+    out = [number(row[at["TsTo"]]) if "TsTo" in at else number(0)]
+    for g in [number(row[at[k]] or 0) for k in GAPS if k in at][: int(float(row[at["nClicks"]])) - 1]:
         out.append(out[-1] + g)
     return out
 
 
 def shared(head, rows, ms=SAME):
     """([(row, click, row, click, ms apart), ...], [(row, row), ...]): marks of two whales of one tag that are the same, and all pairs
-    of rows that overlap. The first row of each starts earlier, on a tie it stands earlier. Rows and clicks count from 0"""
+    of rows that overlap. The first row of each starts earlier, on a tie it stands earlier. Rows and clicks count from 0.
+    Times are compared as decimals: as binary fractions 10.000 and 10.001 s lie less than 1 ms apart (found by @vivogf in #5019).
+    Only the ms apart that we print come from binary sums, so their last digit can be off by one"""
+    limit = Decimal(str(ms)) / 1000
     at = {k: n for n, k in enumerate(head)}
     tags = defaultdict(list)
     for n, r in enumerate(rows):
-        tags[r[at["Tag"]] if "Tag" in at else r[at["REC"]][:6]].append((marks(head, r), n))  # S01 names the tag in REC only
+        tags[r[at["Tag"]] if "Tag" in at else r[at["REC"]][:6]].append((marks(head, r, Decimal), n, marks(head, r)))  # S01 names the tag in REC only
     found, pairs = [], []
     for calls in tags.values():
         calls.sort(key=lambda x: (x[0][0], x[1]))
-        for i, (a, m) in enumerate(calls):
-            for b, n in calls[i + 1 :]:
-                if b[0] > a[-1] + ms / 1e3:
+        for i, (a, m, x) in enumerate(calls):
+            for b, n, y in calls[i + 1 :]:
+                if b[0] >= a[-1] + limit:
                     break
                 if rows[m][at["Whale"]] == rows[n][at["Whale"]]:
                     continue
-                if b[0] <= a[-1]:  # or the two only touch: the last click of one is the first of the other, set apart by rounding
+                if b[0] < a[-1]:  # the overlaps. Codas that only touch can share a mark too, see below
                     pairs.append((m, n))
-                found += [(m, j, n, k, abs(x - y) * 1e3) for j, x in enumerate(a) for k, y in enumerate(b) if abs(x - y) * 1e3 < ms]
+                found += [(m, j, n, k, abs(x[j] - y[k]) * 1e3) for j, s in enumerate(a) for k, t in enumerate(b) if abs(s - t) < limit]
     return found, pairs
 
 

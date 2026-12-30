@@ -4,6 +4,8 @@
   python3 shared_click.py find OUT WORK all [part] [min]   run published commands on whole and, if they print what is published, on the others
   python3 shared_click.py draws SEEDS WORK part        one program on more draws, SEEDS/n made by `make INPUTS SEEDS/n n controls`, `... n apart`, `... n one` or `... n nudge`
   python3 verdicts.py WORK                             the verdicts of the flagged studies by their own plans, for every version and draw
+  python3 shared_click.py lists OUT/drop               in a THROWAWAY checkout: rewrite the lists of line numbers of this repository for the version without the rows
+  python3 shared_click.py refit OUT WORK drop [part]   there: the programs that read such a list, once more. The same two for OUT/rows in another checkout
   python3 shared_click.py table WORK                   sort the runs into WORK/results.csv, one row for each program in scope
 
 Start it in the root of a checkout. INPUTS is the folder that ../tag-off/late_codas.py (#4389) describes: S19A is needed, the other files are
@@ -13,6 +15,7 @@ in an isolated environment without credentials and private files. macOS, Python 
 What each version does, and what counts as changed, is in plan.md, which was written before any comparison. None of them restores the truth:
 first, second and drop can take away a real click, and in `apart` and `one` the distance of the two clicks is drawn.
 """
+import bisect
 import csv
 import hashlib
 import io
@@ -22,6 +25,7 @@ import queue
 import random
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -41,6 +45,7 @@ APART = 8.0                                                        # ms: marks o
 MISSING = [74, 38, 48, 36, 12, 23, 4, 13, 9, 4]                    # how many are missing at 0 to 2 ms, 2 to 4 ms ... 18 to 20 ms, see there too
 VERSIONS, CONTROLS = ("first", "second", "drop"), ("clicks", "rows")
 S19A, S01, DOM = lc.S19A, lc.S01, "S01/DominicaCodas.csv"
+TABLES = {S19A: "S19A", S01: "dialogues", DOM: "DominicaCodas"}    # their names in tools/coda-pairs.csv
 NAMES = lc.NAMES | {S19A: (*lc.NAMES[S19A], "S19A/retagged.csv", "S19A/retag.csv", "S19A/S19A.csv", "S14/dswp-2014-2016-retagged-maor-2025.csv")}
 
 
@@ -263,7 +268,7 @@ def make(inputs, out, seed=SEED, kinds=""):
     for kind, (gone, lost) in versions.items():
         if kind not in dict(controls=CONTROLS, wearer=["wearer"], apart=["apart"], one=["one"], nudge=["nudge"]).get(kinds, ("whole", *VERSIONS, *CONTROLS)):
             continue
-        sums = {}
+        sums, away_from = {}, {}
         for name in raw:
             if kind == "whole":
                 new = raw[name]
@@ -278,6 +283,7 @@ def make(inputs, out, seed=SEED, kinds=""):
                 changed = [without(head, r, gone[n]) if n in gone else list(r) for n, r in enumerate(rows)]
                 history(head, rows, changed, set(gone), lost)
                 new, count = write(lines, rows, changed, lost), sum(a != b for a, b in zip(changed, rows))
+                away_from["S19A"] = sorted(n + 2 for n in lost)
                 print(kind, name, sum(map(len, gone.values())), "clicks taken out of", len(gone), "rows,", len(lost), "rows dropped,", count, "rows differ")
             else:
                 h, r2, l2 = others[name]
@@ -287,6 +293,7 @@ def make(inputs, out, seed=SEED, kinds=""):
                     here, away = own[name][kind]
                 now = [without(h, r, here[n]) if n in here else r for n, r in enumerate(r2)]
                 new = write(l2, r2, now, away)
+                away_from[TABLES[name]] = sorted(n + 2 for n in away)
                 print(kind, name, len(here), "rows changed,", len(away), "rows dropped")
             for to in (name, *NAMES[name]):                     # one file under all the names that programs use
                 (out / kind / to).parent.mkdir(parents=True, exist_ok=True)
@@ -305,6 +312,93 @@ def make(inputs, out, seed=SEED, kinds=""):
                         to.symlink_to(f)
         if kind != "whole":
             (out / kind / "sums.json").write_text(json.dumps(sums))
+            (out / kind / "lost.json").write_text(json.dumps(away_from))      # {table: lines that this version does not have}, for `lists`
+
+
+# ---- lists of line numbers. Without the rows, every later line has another number, so a list in this repository points at wrong rows
+
+LINED = {"tools/coda-pairs.csv": ("line", "other_line", "click_twice"), "experiments/dive-events.csv": ("dialogue_row",),
+         "experiments/paired-starts.csv": ("earlier", "later"),
+         "experiments/galapagos-ocean/extensions/dominica/retag_context.csv": ("row",)}
+TABLE_OF = {"experiments/dive-events.csv": "dialogues", "experiments/paired-starts.csv": "dialogues"}       # else the column `table` says it, or it is S19A
+LISTED = {"experiments/" + x for x in (                            # programs that open one of them on the published table, found with an audit hook on `open`
+    "arrival-order/check.py count-bursts/bursts.py count-bursts/returns.py foreign-history/score.py gap-order-motion/cohort.py glide-return/run.py ipi_roles.py "
+    "issue-history/run.py pace-reset/check.py paired_stay_check.py posture-once/replay.py pulse-turn/replay.py reply-deadlines/score.py role_delta/compare.py "
+    "roll-return/score.py shared-anchors/anchors.py shared-anchors/coverage.py stretch-change/score.py turns_long.py turns_long_check.py turns_onset_check.py "
+    "w01-entry/run.py which-side/score.py").split()}
+UNREAD = {"experiments/" + x for x in (                            # their published command prints numbers of the page but opens none of the tables, found alike
+    "california_second_look.py pacific-fast-start/compare.py pitch_delay.py recent_source.py third-extension/test_bounds.py track-gap/limits_lp.py "
+    "width-guard/check.py").split()}
+CODE = {                                                           # line numbers that stand in a program itself and decide which calls it scores
+    "experiments/stretch-change/score.py": ("FAULTS = {52, 129, *range(901, 905), *range(3785, 3789), 3800, 3801}",
+                                            (52, 129, *range(901, 905), *range(3785, 3789), 3800, 3801), "FAULTS = {%s}"),
+    "experiments/w01-entry/run.py": ("select(path, (52, 129))", (52, 129), "select(path, (%s))")}
+
+
+def renumbered(text, columns, lost, table):
+    """A list of line numbers for a table without the lines in lost = {table: sorted lines}. An entry goes if one of its lines is gone"""
+    head, *rows = csv.reader(io.StringIO(text))
+    at, kept = {k: n for n, k in enumerate(head)}, []
+    for r in rows:
+        gone = lost[r[at["table"]] if "table" in at else table]
+        lines = {c: int(r[at[c]]) for c in columns if r[at[c]].isdigit()}
+        if not set(lines.values()) & set(gone):
+            for c, x in lines.items():
+                r[at[c]] = str(x - bisect.bisect_left(gone, x))
+            kept.append(r)
+    b = io.StringIO()
+    csv.writer(b, lineterminator="\n").writerows([head, *kept])
+    return b.getvalue()
+
+
+def lists(version):
+    """Rewrite these lists in the checkout where it is started, so that they fit OUT/drop or OUT/rows. ONLY IN A THROWAWAY CHECKOUT (git worktree add).
+    A program that checks the sum of a list gets that of the published one, as with the tables"""
+    version = Path(version).resolve()
+    lost, sums = (json.loads((version / f"{x}.json").read_text()) for x in ("lost", "sums"))
+    committed = lambda f: subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True, check=True).stdout
+    for f, columns in LINED.items():
+        old = committed(f)
+        new = renumbered(old.decode(), columns, lost, TABLE_OF.get(f, "S19A")).encode()
+        Path(f).write_bytes(new)
+        for h in ("sha256", "sha1", "md5"):
+            sums[hashlib.new(h, new).hexdigest()] = hashlib.new(h, old).hexdigest()
+        print(f, old.count(b"\n") - 1, "entries,", new.count(b"\n") - 1, "kept")
+    for f, (text, numbers, form) in CODE.items():
+        old = committed(f).decode()
+        if old.count(text) != 1:
+            sys.exit(f"{f} no longer holds {text}")
+        new = [n - bisect.bisect_left(lost["S19A"], n) for n in numbers if n not in lost["S19A"]]
+        Path(f).write_text(old.replace(text, form % "".join(f"{n}, " for n in new)))
+        print(f, len(numbers), "lines,", len(new), "kept")
+    (version / "sums.json").write_text(json.dumps(sums))
+    (version / "fit.json").write_text(json.dumps(files_now()))
+
+
+def files_now():
+    return {f: hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in (*LINED, *CODE)}
+
+
+def refit(out, work, kind, part=""):
+    """The programs of LISTED once more on one version, in a checkout where `lists` was run for it. The runs go to WORK/fit, and `table` prefers them"""
+    out, work = Path(out).resolve(), Path(work).resolve()
+    if not (out / kind / "fit.json").exists() or json.loads((out / kind / "fit.json").read_text()) != files_now():
+        sys.exit(f"the lists of this checkout do not fit {out / kind}: run `lists` for it first")
+    (work / "fit").mkdir(exist_ok=True)
+    w = Path(tempfile.mkdtemp(prefix="f-", dir=work))
+    (w / "box/home").mkdir(parents=True)
+    names, whole = {}, {}
+    for found, k in ((names, kind), (whole, "whole")):
+        for x in sorted((out / k).rglob("*")):
+            found.setdefault(x.name, x)
+    for program, page, line, steps, k in (job for job in commands(work, {}) if job[0] in LISTED and part in job[0]):
+        to, printed = w / "box/OUT", ""
+        shutil.rmtree(to, ignore_errors=True)
+        to.mkdir()
+        for s in chain(steps, k, whole):
+            run, printed = lc.once(s, out / kind, names, to, w, printed)
+        (work / "fit" / f"{kind}-{hashlib.sha1(program.encode()).hexdigest()[:12]}.json").write_text(json.dumps(dict(program=program, runs={kind: run})))
+        print(kind, program, run["code"], last(run) if run["code"] else "", flush=True)
 
 
 # ---- which programs
@@ -314,7 +408,7 @@ CLICKS = re.compile(r"ICI|Duration")
 VOICES = re.compile(r"overlap|(?:other|another|second|different|two|both)[ _-](?:voice|whale|caller)|\brepl(?:y|ies)\b|\banswer|\bturns?\b|chorus|duet|\bpartner|"
                     r"interrupt|simultaneous|\bjoin(?:s|ed|ing)?[ _-](?:in|coda|call|the)", re.I)
 GUARDS = re.compile(r"shared?[ _-](?:a[ _-])?(?:click|mark)|same[ _-](?:click|mark)\b|coda-shared-click|marks?[ _-]in[ _-]both", re.I)
-LISTS = re.compile(r"coda[_-]pairs")                              # joins the table with a list of line numbers, so `drop` and `rows` mislead it
+LISTS = re.compile(r"coda[_-]pairs")                              # joins the table with a list of line numbers, see LINED
 
 
 OURS = "experiments/tag-off/", "experiments/shared-click/", "tools/shared_clicks.py", "tools/test_shared_clicks.py"
@@ -701,7 +795,7 @@ def said(page):
 
 def pr(page):
     """The first pull request that a page links"""
-    m = re.search(r"/pull/(\d+)", Path(page).read_text(errors="replace")) if page else None
+    m = re.search(r"/pull/(?!5019\b)(\d+)", Path(page).read_text(errors="replace")) if page else None
     return m[1] if m else ""
 
 
@@ -724,9 +818,10 @@ def table(work):
         except ValueError:
             continue
         runs[j["program"]] = j
+    fit = {(k, json.loads(f.read_text())["program"]): json.loads(f.read_text())["runs"][k] for k in ("drop", "rows") for f in (work / "fit").glob(f"{k}-*.json")}
     go, rows, more = 0, [], VERSIONS + CONTROLS
     for p in sorted(wanted):
-        row = dict(program=p, page=page.get(p, ""), pr=pr(page.get(p, "")), speaks_of_shared_clicks=int(wanted[p][0]), row_numbers=int(wanted[p][1]))
+        row = dict(program=p, page=page.get(p, ""), pr=pr(page.get(p, "")), speaks_of_shared_clicks=int(wanted[p][0]), row_numbers=int(p in LISTED or wanted[p][1]))
         rows.append(row)
         if p not in where:
             row.update(compared="no", reason="no published command")
@@ -734,13 +829,16 @@ def table(work):
             row.update(compared="no", reason="not reached")
         else:
             r = runs[p]["runs"]
+            if p in LISTED and "rows" in r:                        # without a list that fits, such a run says nothing, even if the program ends
+                missing = dict(code="list", out="", err="its list of line numbers does not fit", files={})
+                r |= {k: fit.get((k, p), missing) for k in ("drop", "rows")}
             for x in r.values():
                 x["lines"] = output(x)
             reason, main = first_stage(p, page[p], r["whole"])
             if main:
                 row.update(main_number=main[0], found_in=main[6], line=re.sub(r"\s+", " ", main[2]).strip()[:140], whole=f"{main[5]:.6g}")
-            if reason:
-                row.update(compared="no", reason=reason)
+            if reason or p in UNREAD:
+                row.update(compared="no", reason=reason or "its published command does not read the table")
                 continue
             go += 1
             if "rows" not in r:
@@ -791,6 +889,10 @@ if __name__ == "__main__":
         find(*rest)
     elif what == "draws" and len(rest) == 3:
         draws(*rest)
+    elif what == "lists" and len(rest) == 1:
+        lists(*rest)
+    elif what == "refit" and len(rest) in (3, 4):
+        refit(*rest)
     elif what == "table" and len(rest) == 1:
         table(*rest)
     else:
