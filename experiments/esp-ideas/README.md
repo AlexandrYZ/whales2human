@@ -62,12 +62,12 @@ We tried these on our own networks and sound. Earlier versions of this page gave
 
 | No | Idea | Why |
 | ---: | --- | --- |
-| 5 | Dives with the call against dives without | 29 dives against 7, only two whales have both |
+| 5 | Dives with the call against dives without | Open. [T-4416](../../theories/failed/diving-answer.md) withdrew the comparison because the underlying tables are private. |
 | 7 | Rate of rare call types in each state | One thin pass, a type already reported in T-1947; not followed up |
 | 10 | "Unknown caller" taught as equal chances | The unnamed calls in the table were never filled in, they are not doubtful |
 | 23 | Split overlapping sound into two waves | Few codas have clicks within 3 ms of each other. The harder part is which click belongs to whom |
 | 24 | Ask a network for the start and length of a call | Our detector already gives single moments. The same harder part remains |
-| 25 | Forecast who calls next | We had tried it: +.033 bits (−.033 to +.124) |
+| 25 | Forecast who calls next | Open. [T-1111](../../theories/failed/coda-context.md) predicted coda type and duration with the caller already known. |
 | 26 | A language model as judge | Sperm whales were kept out of version 1's training, version 2 is not released |
 | 27 | Live playback to whales | This project does not authorize playback |
 | 28 | Rules of ape calls for language models | Essays without a step to test |
