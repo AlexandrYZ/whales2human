@@ -1,6 +1,6 @@
 # Does the program mark more recordings off Oregon from March to July? Three other years leave it open
 
-29 December 2026, @lemonleks. The request follows with [the table of all days](README.md). [The plan](plan-season.md) was public before the count. Counted once.
+29 December 2026, @lemonleks, [#5079](https://github.com/DenisSergeevitch/whales2human/pull/5079), with [the table of all days](README.md). [The plan](plan-season.md) was public before the count. Counted once.
 
 **Added on 30 December: what the program finds are marks, and no proof of a sperm whale.** We changed the words of this page, and none of its numbers. Against a person's marks for April 2018 the same rule [missed two of its three aims](../oregon-seasons/analyst.md): it also marks a third of the recordings that the person's table calls empty. How many of the marks below are sperm whales is not known. Where the rule and the person disagree, we cannot say who is right.
 

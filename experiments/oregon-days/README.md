@@ -1,6 +1,6 @@
 # Candidate sperm whale clicks off Oregon: two or three samples of five minutes a day, on 1,525 days from 2015 to 2024
 
-30 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). Trains of clicks that a program found in open sound from the sea floor off Oregon, and how far one can trust them.
+30 December 2026, @lemonleks, [#5079](https://github.com/DenisSergeevitch/whales2human/pull/5079). Trains of clicks that a program found in open sound from the sea floor off Oregon, and how far one can trust them.
 
 **This is a list of sounds to look at, not a calendar of whales.** The program marks a recording of five minutes if a train of clicks in it passes its rule and the station does not seem to knock. **A mark is no proof of a sperm whale:** of the recordings of April 2018 that a person labelled on the same hydrophone the rule marked 213 of 215 with sperm whales, but also 287 of 900 with the label "Vocalizations Absent" ([how, and what we make of it](../oregon-seasons/analyst.md)). Two more columns help to choose what to look at first. Two AI models both say sperm whale for 337 of the 742 marked recordings. And 236 have a repeated spacing of 5 to 10 ms inside the clicks, as the pulses of a sperm whale's click can have. **Neither is a proof** ([all controls](controls.md)).
 
