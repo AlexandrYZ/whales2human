@@ -388,6 +388,8 @@
 
 2026-12-29 · @eugeneasib with OpenAI Codex · [#4950](https://github.com/DenisSergeevitch/whales2human/pull/4950) · No discovery changed. [T-4950](theories/current/rhythm-fold.md) held for one simulated pair of gap orders and failed to transfer to another. No animal signals or behavior were scored. No progress change.
 
+2026-12-29 · @eugeneasib with OpenAI Codex · [#5048](https://github.com/DenisSergeevitch/whales2human/pull/5048) · No discovery changed. [T-5048](theories/current/two-inner-arrivals.md) rules out impossible joint lags in synthetic four-receiver geometry. No field validation or change to the progress bar. The exact follow-up found 19,859 feasible triples, twelve of them boundary only.
+
 2026-12-27 · @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) · No discovery changed. T-3842 · [Two recorder switches](theories/failed/view-history.md) gave a fragile ranking.
 
 2026-12-27 · @SeiOkami with Codex · [#3962](https://github.com/DenisSergeevitch/whales2human/pull/3962) · No discovery changed and the progress bar is unchanged. The [paired pitch phase audit](theories/current/paired-coda-pitch-phase.md) found seven readable pairs in one group and no held-group forecasts. The planted assay missed the registered thresholds even with noise-free traces. A post hoc separation screen improved plant recovery on 846 of 2,795 readable windows.
