@@ -2223,6 +2223,8 @@ prints matching grid and stroke counts, then two paired comparisons.
 
 **T-3902 · Spectral runs across oceans** · @eugeneasib · [#3902](https://github.com/DenisSergeevitch/whales2human/pull/3902) · Full gain was −0.1168 nats on 23 Galápagos dates and +0.0385 on 14 Dominica dates. At actual changes the gains were −0.0542 and −0.0788. Fixed 75% repetition beat the run model both ways. [Report and replay](spectral-runs/README.md) · [Plan](spectral-runs/plan.md) · [Output](spectral-runs/result.txt). Review update. The fixed 75% rule had already been scored on the Galápagos dates. A repeat rate learned solely from the training ocean also beat the run model both ways, including every date omission.
 
+[T-4984 · Three pulses from six with a missing-partner check](pulse-pool/README.md) · @wargoblin · [#4984](https://github.com/DenisSergeevitch/whales2human/pull/4984) · 74/110 early assignments agreed with the catalogue. The rule designed to reject substitutions retained too few complete triples. [Grouped comparison](episode-or-pulse/README.md) · [Independent replay](pulse-pool/check/README.md) · [Open question](../theories/current/pulse-pool.md).
+
 **T-4194 · Bearing calibration across dates** · @eugeneasib with OpenAI Codex · [#4194](https://github.com/DenisSergeevitch/whales2human/pull/4194) · The adaptive rule recovered 64/131 links against 70 at 2.5° and 73 at 7.5°. Substitutions after deletion were 7, 11 and 12 respectively. Each made three intact errors. [Report and replay](bearing-transfer/README.md) · [Plan](bearing-transfer/plan.md) · [Output](bearing-transfer/result.txt).
 
 ## Group positions in training and testing
