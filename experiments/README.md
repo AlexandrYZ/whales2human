@@ -627,6 +627,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [T-3775 · The sign of a dive response](../theories/current/dive-sign.md) · [Plan](dive-sign/plan.md) · [Results](dive-sign/result.txt). Run `python3 -I experiments/dive-sign/paths.py` and `python3 -I experiments/dive-sign/check.py` with no inputs. The forward tree and separate risk calculation agree on both horizons. Four mechanisms share all 23,700 recorded probabilities.
 
+## T-5170 Do sperm whales peak in summer at Ocean Station Papa? Not shown: matched for noise, the difference in rows of clicks shrinks from 32 to 8 points
+
+[Page](papa-season/README.md), [plan](papa-season/plan.md), [months](papa-season/months.csv). In `experiments/papa-season`, with numpy, pandas and scipy: `python3 -B season.py tell OUT` gives the count in some seconds, expect "BY THE PLAN: not shown". `read.py` reads any of NOAA's twelve reference stations.
+
 ## T-5097 Rows of clicks in the open sound of the Perth Canyon, 2008 to 2017: 758 recordings that nobody has checked
 
 [Page](perth-canyon/README.md), [plan](perth-canyon/plan.md), [every hour](perth-canyon/hours), [the marked ones](perth-canyon/marks.csv), outputs [told.txt](perth-canyon/told.txt), [also.txt](perth-canyon/also.txt), [people-told.txt](perth-canyon/people-told.txt). In `experiments/perth-canyon`, with numpy, pandas, scipy, numba and soundfile and a `NUMBA_CACHE_DIR` outside of the repository: `work="$(mktemp -d)" && python3 -B season.py tell "$work/told"` gives the verdict in seconds, expect "VERDICT: open", ratio 1.24, p = 0.4566. `python3 -B sample.py "$work/sample"` fetches 17 original recordings (67 MB), holds them against the SHA-256 in [sample.csv](perth-canyon/sample.csv) and compares the ear and the clocks with our tables. `python3 -B read.py one 3154/20130315/raw/51428EA1.DAT` reads one recording from IMOS, expect a score of 432.2.

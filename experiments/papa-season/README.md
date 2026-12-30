@@ -1,6 +1,6 @@
 # Do sperm whales peak in summer at Ocean Station Papa? Not shown: matched for noise, the difference in rows of clicks shrinks from 32 to 8 points
 
-30 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). Counted once by [a plan](plan.md) that was public before anybody of us had seen a recording or a result of these summers and winters ([the times](plan.md)).
+30 December 2026, @lemonleks, [#5170](https://github.com/DenisSergeevitch/whales2human/pull/5170). Counted once by [a plan](plan.md) that was public before anybody of us had seen a recording or a result of these summers and winters ([the times](plan.md)).
 
 **A program finds rows of clicks like those of sperm whales in 52% of the pieces of sound from the summers of 2019 to 2022 at Ocean Station Papa, and in 20% from the winters between them. But the sea is some 6 dB quieter there in summer. Between pieces with the same noise the difference is 8 points, with limits from −4 to +19.** By the rule of the plan a summer peak is not shown. It is not excluded either.
 
@@ -89,4 +89,4 @@ rm -r "$work" "$NUMBA_CACHE_DIR"
 
 [The end of the plan](plan.md#run-it-again) has all commands, also those for the whole 50 GB.
 
-**Source records,** with terms and what was used: [the sound of NOAA](../../SOURCES.md#sNNNNn-noaas-ocean-noise-reference-stations), [Monterey](../../SOURCES.md#s470o-monterey-catalogue), [papers and the ship](../../SOURCES.md#sNNNNp-papers-on-sperm-whales-at-ocean-station-papa). The finder of rows is that of [T-1778](../oregon-pair/README.md) by @yesetsissenov.
+**Source records,** with terms and what was used: [the sound of NOAA](../../SOURCES.md#s5170n-noaas-ocean-noise-reference-stations), [Monterey](../../SOURCES.md#s470o-monterey-catalogue), [papers and the ship](../../SOURCES.md#s5170p-papers-on-sperm-whales-at-ocean-station-papa). The finder of rows is that of [T-1778](../oregon-pair/README.md) by @yesetsissenov.
