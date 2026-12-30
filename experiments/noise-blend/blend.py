@@ -579,12 +579,19 @@ def outcomes(table, rows):
     return np.stack(values)
 
 
-def output(table, flags, y, losses, expected):
+def record_gain(mean, rival, mix):
+    """Rival MSE minus Mix MSE. Factoring preserves tiny forecast differences."""
+    return (mix-rival)*((mean-rival)+(mean-mix))
+
+
+def output(table, flags, models, y):
+    losses, expected = metrics(models, y)
     records = losses.mean(axis=2)
+    means = y.mean(axis=2)
     print("Run pairs, mean DY then mean losses. Each AR3 AR5 AR7 White, losses Baseline Known"
           " Keep Fresh Switch Mix Half, each L C8 Net8")
     for i, row in enumerate(table):
-        print(FIRST+i, int(row[1]), fmt(y[i].mean(axis=1)), fmt(records[i], 12))
+        print(FIRST+i, int(row[1]), fmt(means[i]), fmt(records[i], 12))
     print("Repeat, mean DY then mean losses in the same order")
     mean_y, mean_loss = y.mean(axis=0), losses.mean(axis=0)
     for j in range(REPEATS):
@@ -607,7 +614,8 @@ def output(table, flags, y, losses, expected):
                 print(name, model, "expected extra MSE", fmt(expected[:, k, i].mean(axis=0), 12))
                 print(name, model, "observed extra MSE", fmt(mse[i]-mse[1], 12))
             if i in RIVALS:
-                gain = records[:, k, i, 2]-records[:, k, MIX, 2]
+                gain = record_gain(means[:, k, 2], models[:, k, i, 2], models[:, k, MIX, 2])
+                close(gain, records[:, k, i, 2]-records[:, k, MIX, 2])
                 worst = np.argmin(gain)
                 print(name, model, "Mix better equal worse", *terms.signs(gain))
                 print(name, model, "worst Mix gain", FIRST+worst, fmt(gain[worst], 12))
@@ -626,7 +634,7 @@ def main():
         lock, flags = verify(table)
         models = policies(lock, flags)
         y = outcomes(table, batch(pool, "redraw"))
-    output(table, flags, y, *metrics(models, y))
+    output(table, flags, models, y)
 
 
 if __name__ == "__main__":

@@ -4198,6 +4198,10 @@ python3 -I experiments/three-tag-history/check.py DATA
 
 [T-2648 · Which five dives?](five-dives/README.md) compares boat click times with eleven dives before consulting dates and photographs. Two dives on each of two tags pass. The [two sets of published counts](five-dives/README.md#which-dives-does-table-i-count) do not identify the five synchronized dives. [Controls](five-dives/followup.py) · [Replay](five-dives/README.md#replay) · @ivanbaluta · [#4616](https://github.com/DenisSergeevitch/whales2human/pull/4616)
 
+## Does giving fresh noise more weight as estimates diverge improve the forecast?
+
+[T-2648 · Does giving fresh noise more weight as estimates diverge improve the forecast?](../theories/failed/noise-blend.md) · [#5147](https://github.com/DenisSergeevitch/whales2human/pull/5147) · @ivanbaluta. On 1,024 synthetic records the smooth blend reduced RMSE by 9.316% on average, versus 9.143% for the hard switch and 9.785% for always updating. A rounding correction affected two descriptive counts on one white record only. [Plan](noise-blend/plan.md), [weights and forecasts](noise-blend/forecast.txt), [replay](../theories/failed/noise-blend.md#replay) and [output](noise-blend/results.txt).
+
 ## T-2547 Names from photographs
 
 [Result](../theories/failed/photo-names.md) · [plan and later notes](photo-names/plan.md) · [program](photo-names/names.py), [counts](photo-names/design.txt), [made-up whales](photo-names/simulation.txt), [score](photo-names/output.txt) · [recount](photo-names/recount.py), [output](photo-names/recount.txt) · [after the score](photo-names/after.py), [output](photo-names/after.txt) · [review by a second agent](photo-names/check.py), [output](photo-names/check.txt) · [after the review](photo-names/review.py), [output](photo-names/review.txt).

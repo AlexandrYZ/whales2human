@@ -398,6 +398,25 @@ class LossTests(unittest.TestCase):
             study.close(ci[i], np.quantile(draws[:, i], [p, 1-p]))
         study.close(omitted, [direct(np.delete(records, i, axis=0)) for i in range(5)])
 
+    def test_record_gain_distinguishes_adjacent_floats_from_a_tie(self):
+        from fractions import Fraction
+
+        rival = .00803620389675377
+        mix = np.nextafter(rival, 0.)
+        observations = [.003, .013666050557845296]
+        mean = np.mean(observations)
+
+        def exact(pred):
+            return sum((Fraction(x)-Fraction(float(pred)))**2 for x in observations)/2
+
+        expected = float(exact(rival)-exact(mix))
+        self.assertLess(expected, 0.)
+        actual = study.record_gain(mean, rival, mix)
+        self.assertLess(actual, 0.)
+        np.testing.assert_allclose(actual, expected, atol=0, rtol=1e-12)
+        self.assertEqual(study.record_gain(mean, rival, rival), 0.)
+        self.assertEqual(study.record_gain(mean, mix, rival), -actual)
+
     def test_output_with_one_row_per_record_and_repeat(self):
         from contextlib import redirect_stdout
         from io import StringIO
@@ -408,7 +427,7 @@ class LossTests(unittest.TestCase):
         with patch.object(study, "SIZE", 3), patch.object(study, "REPEATS", 2):
             with redirect_stdout(out), patch.object(study, "BOOTSTRAPS", 251):
                 y = np.ones((3, 4, 2, 3))
-                study.output(table, flags, y, *study.metrics(np.zeros((3, 4, 7, 3)), y))
+                study.output(table, flags, np.zeros((3, 4, 7, 3)), y)
         lines = out.getvalue().splitlines()
         self.assertEqual([s.split()[0] for s in lines[1:4]], ["7232", "7233", "7234"])
         self.assertEqual([s.split()[0] for s in lines[5:7]], ["1", "2"])
