@@ -57,7 +57,7 @@ def near(job):
     root, spread, delay, share, seed = job
     sample = sight.sample_of(root)
     sight.SPREAD = spread
-    starts, _, _, rng = sight.planted(sample, "single", delay, share, seed)
+    starts, _, rng = sight.planted(sample, "single", delay, share, seed)
     now, _ = sample.table([np.concatenate([t[None], run.slide(t, sight.SHIFTS, rng)])
                            for run, t in zip(sample.runs, starts)])
     which = SPREADS.index(spread) * len(sight.DELAYS) + sight.DELAYS.index(delay)

@@ -26,7 +26,7 @@ one = (sample.y == 1) & sample.single
 tables, worst, dates, peaks, few = 0, 0.0, 0, 0, 0
 
 for s, (kind, delay, share, _) in enumerate(sight.settings()):
-    starts, _, _, rng = sight.planted(sample, kind, delay, share, (sight.SEED, s, 0))
+    starts, _, rng = sight.planted(sample, kind, delay, share, (sight.SEED, s, 0))
     slid = [np.concatenate([t[None], run.slide(t, 2, rng)]) for run, t in zip(sample.runs, starts)]
     now, before = sample.table(slid)
     mine = sight.gains(sample, now, before)

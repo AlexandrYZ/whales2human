@@ -214,18 +214,19 @@ def judge(sample, now, before):
 
 def answer(run, start, delay, share, rng):
     """Single plant: some calls after a change of label start 'delay' after the last call ends."""
-    t, moved, chances = start.copy(), 0, 0
+    t, moved, chosen, chances = start.copy(), 0, 0, 0
     for j in np.flatnonzero(run.change):
         chances += 1
         if rng.random() >= share:
             continue
+        chosen += 1
         new = t[j] + run.dur[j] + delay * np.exp(SPREAD * rng.standard_normal())
         after = np.inf if j + 2 == len(t) else t[j + 2]
         if (new - t[j] <= STEP and new + run.dur[j + 1] <= after
                 and (after == np.inf or after - new <= STEP)):
             t[j + 1] = new
             moved += 1
-    return t, moved, chances
+    return t, np.array([moved, chosen, chances])
 
 
 def voice(run, start, delay, share, rng):
@@ -244,27 +245,27 @@ def sample_of(root):
 
 def planted(sample, kind, delay, share, seed):
     rng = np.random.default_rng(seed)
-    starts, moved, chances = [], 0, 0
+    starts, counts = [], np.zeros(3, int)  # calls moved, chosen, and all changes
     for run in sample.runs:
         t = run.slide(run.start, 1, rng)[0]
         if kind == "single":
-            t, m, c = answer(run, t, delay, share, rng)
-            moved, chances = moved + m, chances + c
+            t, some = answer(run, t, delay, share, rng)
+            counts += some
         elif kind == "whole":
             t = voice(run, t, delay, share, rng)
         starts.append(t)
-    return starts, moved, chances, rng
+    return starts, counts, rng
 
 
 def world(job):
     root, kind, delay, share, seed = job
     sample = sample_of(root)
-    starts, moved, chances, rng = planted(sample, kind, delay, share, seed)
+    starts, counts, rng = planted(sample, kind, delay, share, seed)
     tables = [np.concatenate([t[None], run.slide(t, SHIFTS, rng)])
               for run, t in zip(sample.runs, starts)]
     now, before = sample.table(tables)
     fired, short = judge(sample, now, before)
-    return ([fired[t] for t in TESTS], moved, chances, int(short[0]), float(short[1:].mean()),
+    return ([fired[t] for t in TESTS], counts, int(short[0]), float(short[1:].mean()),
             bool((short[1:] > short[0]).all()))
 
 
@@ -317,16 +318,18 @@ def check(root):
 
 
 def simulate(root, jobs):
-    print("kind delay share worlds", *TESTS, "moved", "short", "expected", "below-all", sep="\t")
+    print("kind", "delay", "share", "worlds", *TESTS, "moved/chosen", "moved/changes", "short",
+          "expected", "below-all", sep="\t")
     with ProcessPoolExecutor(jobs) as pool:
         for s, (kind, delay, share, n) in enumerate(settings()):
             work = [(root, kind, delay, share, (SEED, s, w)) for w in range(n)]
             rows = list(pool.map(world, work, chunksize=5))
             fired = np.array([r[0] for r in rows]).sum(0)
-            moved, chances = sum(r[1] for r in rows), sum(r[2] for r in rows)
-            print(kind, delay, share, n, *fired, "%.3f" % (moved / chances) if chances else "-",
-                  "%.1f" % np.mean([r[3] for r in rows]), "%.1f" % np.mean([r[4] for r in rows]),
-                  sum(r[5] for r in rows), sep="\t", flush=True)
+            moved, chosen, chances = sum(r[1] for r in rows)
+            print(kind, delay, share, n, *fired,
+                  *("%.3f" % (moved / of) if of else "-" for of in (chosen, chances)),
+                  "%.1f" % np.mean([r[2] for r in rows]), "%.1f" % np.mean([r[3] for r in rows]),
+                  sum(r[4] for r in rows), sep="\t", flush=True)
 
 
 if __name__ == "__main__":

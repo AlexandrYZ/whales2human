@@ -59,4 +59,12 @@ The smallest share that `more` or `scan` finds in 80% of seas is reported withou
 - The published `pause_phase.py` scores some planted tables and must give the same gains by date.
 - @sergey-nechaev found rows of S19A that join two codas ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592), open). The seas use the table as published, because the two tests did.
 
+## Clarified after the run
+
+*Added 30 December 2026, asked for in [review](https://github.com/DenisSergeevitch/whales2human/pull/5104). The run was finished and scored before I read the request. The text above is unchanged.*
+
+- **Two fractions.** The rule for dropping a delay speaks of the *chosen* calls. My program printed only the calls moved out of *all* changes of label. It now counts both, with the same seeds and the same trials.
+- **If a delay drops out,** its prediction is judged on the delays that are left, and the page says which one is missing. If none is left, the prediction gets no verdict. A dropped delay can neither save nor sink a prediction.
+- **None dropped out.** The page gives the fractions.
+
 Source: [S19A](../../SOURCES.md#s19a-retagged-deployment), Assayag, Gero, Paradise and Diamant, SHA-256 `17b37605…`. It states no licence, so only counts are published.
