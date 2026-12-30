@@ -3859,7 +3859,7 @@ The [W01 advance-warning sensitivity](theories/failed/advance-warning.md) by @Gr
 
 **Stage 3 `CALLER` · W02 fast opening at every deep coda (exploratory)** · [failed](theories/failed/w02-every-coda.md) · @aklto · [#1937](https://github.com/DenisSergeevitch/whales2human/pull/1937). Exploratory: #876 had already printed return times that fix most outcomes on these reused later dates. The opening gave no gain over a movement model (−0.026 nats, interval includes zero; −0.025 with the corrected double-credit clock). Stage 3 "held" not passed. Next: a frozen test on unreleased tags with movement as the baseline (#1576).
 
-
+## Launch
 
 20 December 2026 · [@DenisSergeevitch](https://github.com/DenisSergeevitch) · Initial import, before public PRs. These are selected analyses of previously published materials. The named source teams collected the data. The reanalysis and any errors in it are ours.
 

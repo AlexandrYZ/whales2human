@@ -22,6 +22,8 @@ The [30 December audit](../../experiments/recheck-blake-weak-company/README.md) 
 
 
 
+## Replay
+
 The 13 published [T-2986](../../tools/whale-minutes.md) tables were used before in [#4415](https://github.com/DenisSergeevitch/whales2human/pull/4415). [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) credits University of New Hampshire, JASCO, ADEON and NOAA NCEI. The programs need Python 3.11 and the local Git objects. They fetch nothing. The first execution stopped before reading the data because the manifest lives at a later revision than the inputs. [The correction](https://github.com/SeiOkami/whales2human/commit/f8b701e865f11a735ca730e08b1d65385978499b) pins the manifest separately and keeps the plan's data revision and scoring rule.
 
 ```sh
