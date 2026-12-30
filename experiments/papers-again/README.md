@@ -18,11 +18,23 @@ Ten entries of the column *Read* also changed: we read eight papers and letters 
 
 ## A known reaction to try a test on
 
-[T-89](../../theories/failed/positive-control.md) by @siriusfreak asks a good question: would a test like ours see a reaction that is known to be there? It took the 31 observable starts of sound from the table of Isojunno and others, and asked for ten minutes without buzzing. **Twenty of the 31 belong to two kinds of sound for which the paper found no reduction in foraging** (abstract): 16 are starts of a sonar of 4.7 to 5.1 kHz from an unknown source on three whales tagged together in 2005, and four are of the 6–7 kHz sonar. These are not the 20 that T-89 left out because nobody had buzzed before. The other eleven are six exposures to 1–2 kHz sonar and five to killer whale sounds. **T-89 could score one start of the 31, and that one was of the 6–7 kHz sonar** (`python3 -I experiments/positive_control.py` prints it). Of the eleven, ten had no buzz in the five minutes before, and the last had too few undisturbed minutes near it. So the known reaction was never put to its test.
+[T-89](../../theories/failed/positive-control.md) by @siriusfreak asks a good question: would a test like ours see a reaction that is known to be there? It took the 31 observable starts of sound from the table of Isojunno and others, and asked for ten minutes without buzzing. **Twenty of the 31 belong to two kinds of sound for which the paper found no reduction in foraging** (abstract): 16 are starts of a sonar of 4.7 to 5.1 kHz from an unknown source on three whales tagged together in 2005, and four are of the 6–7 kHz sonar. These are not the 20 that T-89 left out because nobody had buzzed before. The other eleven are six exposures to 1–2 kHz sonar and five to killer whale sounds. **T-89 could score one start of the 31, and that one was of the 6–7 kHz sonar** ([the command that shows it](#the-one-start-that-t-89-could-score)). Of the eleven, ten had no buzz in the five minutes before, and the last had too few undisturbed minutes near it. So the known reaction was never put to its test.
 
 For these the paper has the comparison. Beside the 90 minutes before and beside made-up exposures drawn from undisturbed records, the time spent active without foraging rose beyond chance in five of the six and in three of the five (pp. 82 and 87). So a closer check would take these eleven and this score. It would look again at a published result and be no fresh proof.
 
 Others came near this. The 16 starts of 2005 have no undisturbed minutes to compare with, as [#106](../../theories/failed/partner-strokes.md) and [a second model](../../theories/failed/positive-control.md#rate-model-follow-up-in-449) saw. On 13 of the other 15 the design of #106 did see the reaction: 4 minutes with buzzing against 19.2 expected. [T-1417](../../theories/failed/continuous-pos-control.md) by @meowfield told its result for each kind of sound and without 2005. [T-2063](../../theories/current/onset-selection.md) by @SeiOkami has the 31 by kind, and his [T-2056](../../theories/failed/state-onset-hazard.md) scored any change of state.
+
+### The one start that T-89 could score
+
+In the main folder of the repository, with Python alone. The table is that of Isojunno and others, CC0 ([S23](../../SOURCES.md#s23-norway-sonar-states)). The program checks its SHA-256 before it counts:
+
+```sh
+work="$(mktemp -d)"
+curl -fLsS https://zenodo.org/api/records/5014421/files/spermwhale_sonar_state_series.csv/content -o "$work/spermwhale_sonar_state_series.csv"
+python3 -I -B experiments/positive_control.py "$work/spermwhale_sonar_state_series.csv"
+```
+
+Under "Primary" expect `eligible 1` for `MFAS`, sonar of 6 to 7 kHz, and `eligible 0` for the four other kinds of exposure. The last line of that part names it: `sw09_160a min 208 MFAS`, minute 208 of one whale. Beside it stands one control approach without a sound.
 
 ## The same fault in three guides of ours
 
@@ -30,7 +42,7 @@ A guide can leave out what its own tests say, too. Three lines are mended: the [
 
 ## How we did it
 
-1. Four sessions of GPT-6.3 Astra read the papers. They had not seen our pages. For each paper they wrote a card: who was observed, what each number is a share of, what it is compared with, and what the authors say it does not show. Fifteen papers were read in full, two letters too, and one thesis chapter in place of a closed article. Five were read in part, nine only as abstracts
+1. Four sessions of GPT-6.3 Astra read the papers. They had not seen our pages. For each paper they wrote a card: who was observed, what each number is a share of, what it is compared with, and what the authors say it does not show. Fifteen papers were read in full, two letters too, and one thesis chapter in place of a closed article. Five were read in part, nine only as abstracts. **Three of the thirty were read as preprints:** [Sharma and others 2024](https://doi.org/10.1101/2024.10.31.621071) (bioRxiv, version 1), [Beguš and others 2026](https://doi.org/10.1101/2025.06.09.658556) (bioRxiv, version 1 of 10 June 2025, not the journal version) and [Leitão and others 2025](https://doi.org/10.7554/eLife.96362.3) (eLife, reviewed preprint, version 3)
 2. One session of Claude Fable 5.2 held each statement of our pages about these papers against the cards. Where the two differed, it opened the paper
 3. I opened the papers for each of the five changes, and one more session of GPT-6.3 Astra checked this page against them
 
