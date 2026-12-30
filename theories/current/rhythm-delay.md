@@ -160,3 +160,41 @@ The proposed joint cost check passed 3/4 conditions for nearest removal and 2/4 
 Across W2 and P5, three durations and two slots, false reports on incomplete windows were 462 after removing pulse 3 versus 7 after nearest removal per 12,000 at 4 ms, and 11 versus 12 at 8 ms. Removing competitor pulse 5 at 4 ms gave 29, 31 and 50 false P5 swap labels per 1,000 at 198, 200 and 202 ms respectively. The largest gross loss against the intact mixture was 32/500 complete W2 pairs at 200 ms after that same removal. These comparisons reuse backgrounds and are descriptive.
 
 Both frozen signal implementations agreed on 219,000 evaluation windows, including 33,020 eligible timing and assignment checks. An independent tally matched all 96 rows of 27 fields. A separate calculation reproduced 12,000 schedules, 24 direct transition rows, the estimates, percentile limits and leave-one-background ranges. No exclusions or changes after scoring. All inputs are synthetic under [S4955M](../../SOURCES.md#s4955m). Selecting a pulse to remove requires information unavailable to D2. This tests a proposed mechanism within one simulator. A next test could hold the original onset and span fixed when pulse 5 is removed and check how many false swaps remain on new backgrounds.
+
+## Which timing estimate changes the swap result?
+
+**After removing competing pulse 5 at 4 ms, D2 accepted 55 of 1,000 swapped orders. Holding the estimated onset at its pre-edit value left 54 errors. Holding duration alone left seven.** The duration intervention also lost 15 correct complete pairs out of 500, with no gains.
+
+[Plan fixed before scoring](https://github.com/eugeneasib/whales2human/blob/9829861af186c4a575bd7a0f2c642755367ea289/experiments/rhythm-delay/anchor-plan.md) · [Code and commands](../../experiments/rhythm-delay/README.md#onset-and-duration-controls) · [Counts](../../experiments/rhythm-delay/anchor-dev-counts.txt) · [Joint outcomes and timing changes](../../experiments/rhythm-delay/anchor-dev-details.txt) · [Rates with intervals](../../experiments/rhythm-delay/anchor-dev-rates.txt)
+
+This development diagnostic used 12 implementation checks and 500 disjoint new backgrounds. The preceding 50 versus four swap errors motivated it. On each P5 mixture at 202 ms, read the unedited waveform first, even if D2 would ultimately refuse it. Delete the indicated competing pulse and compare four readings of exactly the same edited signal. The free reader is unchanged D2. Each lock restores one or both estimates from the unedited read. Beam selection always uses the edited signal. The duration lock also changes the candidate starts, screen and assignment geometry. A separate onset lock fixes the final start after screening. The simulator supplies the edit. The reader never receives true timings.
+
+### Removing competitor pulse 5
+
+The omission control lacks target click 5. Swap controls contain all target clicks with gaps 2 and 3 exchanged. Correct pairs require both orders with all six gap comparisons correct. Loss and gain are matched to the free read of that same edit. Refusals count individual complete windows.
+
+| Lag | Lock | False omissions / 1,000 | False swaps / 1,000 | Correct pairs / 500 | Lost / gained | Refusals / 1,000 |
+|---|---|---:|---:|---:|---:|---:|
+| 4 ms | Neither | 0 | 55 | 173 | 0 / 0 | 578 |
+| 4 ms | Onset | 0 | 54 | 166 | 7 / 0 | 600 |
+| 4 ms | Duration | 0 | 7 | 158 | 15 / 0 | 644 |
+| 4 ms | Both | 0 | 7 | 158 | 15 / 0 | 644 |
+| 8 ms | Neither | 2 | 4 | 241 | 0 / 0 | 514 |
+| 8 ms | Onset | 2 | 4 | 224 | 17 / 0 | 547 |
+| 8 ms | Duration | 0 | 1 | 204 | 37 / 0 | 587 |
+| 8 ms | Both | 0 | 1 | 204 | 37 / 0 | 588 |
+
+Both locks reduced the swap error rate by **4.8 percentage points** at 4 ms (95% interval 3.5–6.1) and **0.3 points** at 8 ms (0.0–0.7). The predeclared difference was **4.5 points** (3.2–5.9), above the two-point margin with a positive lower bound. We resampled whole backgrounds within level 10,000 times. Low and high levels gave 6.6 and 2.4 points. Dropping one background at a time gave 4.309–4.609. There were 47 positive, 450 zero and three negative differences.
+
+Duration alone left the same swap errors as both locks at each lag. No new false swaps appeared in either comparison to free. With both locks, 47 forward and one reverse error disappeared at 4 ms. Two forward and one reverse disappeared at 8 ms. At 4 ms the duration intervention also increased the absolute complete-window issuance imbalance to 14/500 (2.8 points), above the proposed two-point limit. At 8 ms the onset-only intervention forced six infeasible time combinations on omissions. All six stayed in the denominator as refusals.
+
+**Exploratory breakdown after counting.** Of the 48 errors cleared by both locks at 4 ms, all had different duration estimates before and after the edit, while only one had a different onset. The locked read failed the projected screen in eight, failed agreement of the interior votes in 22 and failed the amplitude test in 18. On synthetic background 0 the forward swap had the same start, sample 697, throughout. D2 switched from a duration of 3,200 samples to 3,168 after editing. It accepted the forward order. Restoring 3,200 returned it to disagreement. Neither estimate equals the target's 3,232 samples.
+
+### Other controls and limits
+
+- Removing competing pulse 4 gave one false omission per 1,000 at each lag with every timing rule. Swaps gave four at 4 ms and one at 8 ms. All four timing rules gave 196 and 204 correct pairs per 500 respectively. No correct pair changed membership.
+- With all competing pulses present, at 4 ms the reader gave 195 and 136 false reports per 1,000 missing target click 4 and 5 respectively. At 8 ms these counts were one and two. Removing competitor pulse 3 yielded identical totals. Swaps gave seven and six errors for the intact train and the same totals after removing pulse 3. Intact complete pairs were 158 and 204, compared with 158 and 202 after removing pulse 3.
+- There were zero labels on 500 pure noise windows. Target-free mixtures and endpoint-only controls each yielded at most one label per 500 in any condition. No complete assignment gave a wrong form or gap order. All conditions failed the proposed 90% paired coverage limit. Even the best result was 241/500. Several unchanged or near-zero counts cannot establish equivalence.
+- The two implementations agreed on 84,500 readings of 36,500 distinct input windows. The ordinary reader also reproduced the unconstrained decisions. Separate code matched 24 rows of 27 fields and the three interval estimates. No exclusions or threshold changes. All scenes are synthetic development material under [S4955M](../../SOURCES.md#s4955m). There is no field validation or evidence of behavior.
+
+The interaction supports sensitivity to fitted duration in this simulator. A pre-edit waveform is unavailable in a single-window application. A subsequent comparison should test whether accounting for a missing position, fitting two trains, or jointly estimating timing and assignments can recover correct pairs without accepting wrong orders. Keep the final comparison separate from these development backgrounds.
