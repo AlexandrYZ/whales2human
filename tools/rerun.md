@@ -42,7 +42,7 @@ python3 tools/rerun.py show "$WORK" myfix part-of-a-name
 - **On macOS** the programs have no network and write only to their own folder. They get no password from the keychain. In your home they can open nothing but WORK, this tool and the folders of Python, and the tool follows no link that a program leaves. What lies outside your home stays open to them. In the home they can still ask whether a file with a given name exists, and how large it is.
 - **This guards against accidents, not against a program written to get out.** Run only commands that you trust, on a machine or in a container without credentials. Until 29 December 2026 this page said that the programs "cannot read keys". That promised too much: only six folders of the home were closed, and the keychain gave out passwords ([#4618](https://github.com/DenisSergeevitch/whales2human/pull/4618)).
 - **Elsewhere nothing holds them.** The tool then stops unless you add `--unfenced`. Use a container for that.
-- **WORK must be new, empty or made by this tool.** The tool writes over files in it and removes folders. It puts a file `made-by.txt` there and refuses, before it writes anything, a folder that holds other files and no such mark. A WORK from before 30 December 2026 has no mark. The tool knows it by its lists `changed.json` and `inputs.json`, the hashes of each correction and the form of all results. If one of them is missing or broken, take a new folder. The [sensor](../experiments/fault-audit/audit.py) and [off-whale](../experiments/off-whale-audit/audit.py) audits do the same with a mark of their own, and without the mark go by the form of their results.
+- **WORK must be new, empty or made by this tool.** The tool writes over files in it and removes folders. It puts a file `made-by.txt` there and refuses, before it writes anything, a folder that holds other files and no such mark. A WORK from before 30 December 2026 has no mark. The tool takes it only if its lists `changed.json` and `inputs.json`, the hashes of each correction and all results can be read, have the fields and types that the tool writes, and fit each other. If one of them is missing or broken, or if you have moved the folder, it writes nothing: take a new one. A run that breaks off while the tool copies the repository or lays out the input files can be started again. The tool then makes anew what was half made. The [sensor](../experiments/fault-audit/audit.py) and [off-whale](../experiments/off-whale-audit/audit.py) audits do the same with a mark of their own, and without the mark go by the form of their results.
 
 ## Test
 
@@ -61,7 +61,6 @@ The one that is left is a slip in the table of that audit. The first run had sho
 - It finds commands in the Markdown pages. A program without a published command is not run, but listed at the start. An argument that names a file or folder of the author's own, such as `S06_NEW`, cannot be filled in: the command ends as `error`, or runs without it and is marked `partly tested`.
 - Keep the number types of the published file (`loadmat(..., mat_dtype=True)`): a few programs read a file without scipy and check them.
 - A program that takes the hash of an input with another program, such as `shasum`, stops on the corrected file. It is listed under `stops`. To tell such cases apart, add a correction that holds the same files saved again: whatever changes on it is not about the data.
-- When a command has written over a file of the repository, the tool puts the published one back. If the next command starts within 10 ms, the tool takes that file for its output. It can then stand under `differs` for this alone, though never under `same` by mistake. This happened in 86 of 15,572 corrected runs of a command that we have stored. `show` names the file.
 - Two different errors can cancel in one output. `same` is about what is printed, not about every value on the way.
 - Memory: a command that loads a large table needs it for each of the `--jobs`.
 - Standard library only, Python 3.11 or later, as for the rest of the repository. The programs need their own libraries.
@@ -69,5 +68,5 @@ The one that is left is a slip in the table of that audit. The first run had sho
 ## Check from the repository root
 
 ```sh
-python3 tools/test_rerun.py              # a small made-up repository, about half a minute. Not on macOS: add --unfenced
+python3 tools/test_rerun.py              # a small made-up repository, less than a minute. Not on macOS: add --unfenced
 ```

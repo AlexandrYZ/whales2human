@@ -7,6 +7,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 TOOL = Path(__file__).resolve().with_name("rerun.py")
@@ -81,7 +82,33 @@ EXPECT = {"mean.py": "differs", "pinned.py": "differs", "pinned2.py": "differs",
           "pins.py": "differs", "load9.py": "differs", "bypath.py": "differs", "handed.py": "differs", "own.py": "differs",
           "slow.py": "too slow", "after.py": "too slow", "links.py": "same", "over.py": "differs", "keys.py": "same"}
 
-with tempfile.TemporaryDirectory() as t:
+
+@contextmanager
+def keychain(t):
+    """A folder that stands for the home of the reader and, on a Mac, a keychain made for this test, with one made-up password, outside that
+    home. The keychain is removed whether the test passes or not."""
+    home, path = t / "home", t / "made-up.keychain-db"
+    home.mkdir()
+    if sys.platform != "darwin":
+        yield home, path
+        return
+
+    def ask(*a, **env):                                            # it opens a window and waits if something is wrong, but not for more than 20 s
+        r = subprocess.run(["/usr/bin/security", *map(str, a)], capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=20, env={**os.environ, **env})
+        assert r.returncode == 0, f"security {a[0]}: {r.stderr}"
+        return r.stdout
+    ask("create-keychain", "-p", "x", path, HOME=str(home))
+    assert path.is_file(), "no keychain could be made for the test"
+    try:
+        ask("add-generic-password", "-s", "made-up", "-a", "x", "-w", "a made-up password", path, HOME=str(home))
+        assert ask("find-generic-password", "-s", "made-up", "-w", path, HOME=str(home)) == "a made-up password\n"
+        yield home, path
+    finally:
+        ask("delete-keychain", path, HOME=str(home))
+        assert not path.exists() and path.name not in ask("list-keychains"), "the keychain of the test is still there"
+
+
+with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, chain):
     t = Path(t).resolve()
     repo, inputs, fixed, nothing = (t / n for n in ("repo", "inputs", "fixed", "nothing"))
     for p in (repo / "experiments", *(p / "S09" for p in (inputs, fixed, nothing))):
@@ -89,10 +116,7 @@ with tempfile.TemporaryDirectory() as t:
     for n, s in PROGRAMS.items():
         (repo / "experiments" / n).write_text(s)
     (repo / "experiments/pins.sha256").write_text(f"{HASH}  S09/a.txt\n")
-    home = t / "home"                                              # stands for the home of the reader, with a file that no program may see
-    home.mkdir()
-    (home / "secret.txt").write_text("a made-up secret\n")
-    chain = t / "made-up.keychain-db"                              # a keychain made for this test, with one made-up password, outside that home
+    (home / "secret.txt").write_text("a made-up secret\n")         # no program may see it
     (repo / "page.md").write_text(PAGE.replace("SECRET", str(home / "secret.txt")).replace("KEYCHAIN", str(chain)))
     (inputs / "a.txt").write_text(GOOD)
     (inputs / "b.txt").write_text(OTHER)
@@ -107,12 +131,14 @@ with tempfile.TemporaryDirectory() as t:
         subprocess.run(git + c, cwd=repo, check=True)
     start = lambda *a: subprocess.run([sys.executable, *map(str, a)], cwd=repo, capture_output=True, text=True, env={**os.environ, "HOME": str(home)})
     run = lambda *a: start(TOOL, *a)
-    security = lambda *a: subprocess.run(["/usr/bin/security", *a, str(chain)], capture_output=True, text=True, env={**os.environ, "HOME": str(home)})
-    if sys.platform == "darwin":
-        security("create-keychain", "-p", "x")
-        security("add-generic-password", "-s", "made-up", "-a", "x", "-w", "a made-up password")
-        assert "a made-up password" in security("find-generic-password", "-s", "made-up", "-w").stdout, "no keychain could be made for the test"
     for fix in (f"fixed={fixed}", f"nothing={nothing}"):           # the second is added to the runs of the first
+        if (t / "work").exists():                                  # as if this run had broken off before, while it made its copies and laid out the input files
+            for d in (t / "work", t / "work/w0", t / "work/w1"):
+                (d / "repo").rename(d / "part")
+                (d / "part/experiments/count.py").unlink()
+            (t / "work/in/nothing").mkdir()
+            (t / "work/in/nothing/a.txt").write_text("cut")
+            (t / "work/nothing.hashes").write_text('{"')
         r = run("run", str(t / "work"), str(inputs), fix, "--jobs", "2", "--limit", "12", *sys.argv[1:])
     assert r.returncode == 0, r.stdout + r.stderr
     run("table", str(t / "work"), "fixed", str(t / "f.csv"))
@@ -124,7 +150,7 @@ with tempfile.TemporaryDirectory() as t:
     assert now["mean.py"]["opened"] == "a.txt" and now["use.py"]["opened"] == ""
     assert now["capitals.py"]["opened"] == ("a.txt" if alike else ""), now["capitals.py"]
     null = {x["result"] for x in csv.DictReader(open(t / "n.csv"))}
-    assert null == {"same", "not read", "error"}, null
+    assert null == {"same", "not read", "error"} and not [*(t / "work").glob("**/part")], null
     assert (inputs / "a.txt").read_text() == GOOD and (fixed / "a.txt").read_text() == FIXED
     assert (home / "secret.txt").read_text() == "a made-up secret\n", "written through a link"
     if "--unfenced" not in sys.argv:
@@ -150,7 +176,8 @@ with tempfile.TemporaryDirectory() as t:
     assert "not in INPUTS" in run("run", str(t / "work2"), str(inputs), f"bad={bad}", *sys.argv[1:]).stderr
 
     # Folders of the reader with the names that the programs use: each program refuses them and changes nothing in them
-    held = lambda d: {str(f.relative_to(d)): f.read_text() for f in d.rglob("*") if f.is_file()}
+    held = lambda d: {str(f.relative_to(d)): f.read_text() if f.is_file() else "" for f in d.rglob("*")}
+    texts = lambda d: {k: x for k, x in held(d).items() if x}
     fix, mark = [f"fixed={fixed}", *sys.argv[1:]], "made-by.txt"
     calls = {"runner": lambda d: run("run", d, inputs, *fix), "fault audit": lambda d: start(FAULT, "run", inputs, d),
              "off-whale audit": lambda d: start(OFF, "run", inputs, inputs, d), "its table": lambda d: start(OFF, "table", d),
@@ -164,23 +191,39 @@ with tempfile.TemporaryDirectory() as t:
             (t / f"mine{n}" / f).write_text(text)
         for name, call in calls.items():
             r = call(t / f"mine{n}")
-            assert r.returncode and ("Take a new folder" in r.stderr or "Nothing was written" in r.stderr) and held(t / f"mine{n}") == plain | more, (name, more, r)
+            assert r.returncode and ("Take a new folder" in r.stderr or "Nothing was written" in r.stderr) and texts(t / f"mine{n}") == plain | more, (name, more, r)
 
-    # Its own folder goes on, also one from before 30 December 2026, which has no mark. The folder of another program does not
-    before = held(t / "work/runs")
-    assert (t / "work" / mark).exists()
-    (t / "work" / mark).unlink()
-    r = run("run", t / "work", inputs, *fix)
-    assert r.returncode == 0 and ", 0 blocks to run" in r.stdout and (t / "work" / mark).exists() and held(t / "work/runs") == before, r
-    for name, passes in (("fault audit", ("raw", "mended")), ("off-whale audit", ("whole", "cut", "equal"))):
+    # Its own folder goes on, also one from before 30 December 2026, which has no mark. If a list, a hash or a result in that one is broken, it is
+    # refused and nothing in it changes. The folder of another program is refused as well
+    work = t / "work"
+    (work / mark).unlink()
+    whole = held(work)
+    first = json.loads(whole["runs/0000.json"])
+    other = lambda **x: json.dumps(first | x)
+    step = lambda **x: other(passes=first["passes"] | {"fixed": [r | x for r in first["passes"]["fixed"]]})
+    for f, text in (("fixed.hashes", whole["fixed.hashes"][:99]), ("fixed.hashes", "{}"), ("fixed.hashes", '["keep"]'), ("inputs.json", whole["inputs.json"][:9]),
+                    ("changed.json", json.dumps(json.loads(whole["changed.json"]) | {"fixed": "a.txt"})),
+                    ("runs/0000.json", whole["runs/0000.json"][:99]), *(("runs/0000.json", x) for x in (other(line="3"), other(done=["gone"]), other(passes=[]), other(steps=[]), step(out=None), step(files=["keep"])))):
+        (work / f).write_text(text)
+        r = run("run", work, inputs, *fix)
+        assert "Take a new folder" in r.stderr and held(work) == whole | {f: text}, (f, text[:99], r)
+        (work / f).write_text(whole[f])
+    r = run("run", work, inputs, *fix)
+    assert r.returncode == 0 and ", 0 blocks to run" in r.stdout and (work / mark).exists() and held(work / "runs") == {k[5:]: x for k, x in whole.items() if k.startswith("runs/")}, r
+    one = dict(code=0, sec=1, out="", err="", files={}, opened={}, args="", first=[])
+    for name, a, b in (("fault audit", "raw", "mended"), ("off-whale audit", "whole", "cut")):
         d = t / name.replace(" ", "-")
-        for old in (False, True):
-            if old:
-                (d / "runs/0000.json").write_text(json.dumps(result | {"steps": [dict.fromkeys(("id", "program", *passes))]}))
-                (d / mark).unlink()
+        older = lambda **x: json.dumps(result | {"steps": [{"id": "0000", "program": "x.py", a: one, b: one | x, "equal": True}]})
+        for n, text in enumerate((None, "", older()[:99], older(out=None), older(files=[]), older())):       # a new folder, its own, three broken ones, a whole one
+            if text:
+                (d / "runs/0000.json").write_text(text)
+                (d / mark).unlink(missing_ok=True)
+            before = held(d) if d.exists() else {}
             r = calls[name](d)
-            assert r.returncode == 0 and "0 blocks to run" in r.stdout and (d / mark).exists(), (name, old, r)
-        assert "Take a new folder" in run("run", d, inputs, *fix).stderr and "Take a new folder" in calls[name](t / "work").stderr, name
-    if sys.platform == "darwin":
-        security("delete-keychain")
+            if n in (2, 3, 4):
+                assert "Take a new folder" in r.stderr and held(d) == before, (name, text, r)
+                assert name == "fault audit" or calls["its table"](d).returncode and held(d) == before, text
+            else:
+                assert r.returncode == 0 and "0 blocks to run" in r.stdout and (d / mark).exists(), (name, text, r)
+        assert "Take a new folder" in run("run", d, inputs, *fix).stderr and "Take a new folder" in calls[name](work).stderr, name
 print("ok")

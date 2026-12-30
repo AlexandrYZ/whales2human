@@ -231,6 +231,17 @@ def digests(path):
     return [h.hexdigest() for h in made]
 
 
+def hashed(work, name):
+    """The files whose published size and hashes stand in NAME.hashes. None if that list is missing, broken or of another form."""
+    try:
+        pairs, root = json.loads((work / f"{name}.hashes").read_text()), f"{work / 'in' / name}/"
+    except (OSError, ValueError):
+        return None
+    if not isinstance(pairs, dict) or not all(type(v) is int and k.startswith(root) or type(v) is str and len(v) == len(k) for k, v in pairs.items()):
+        return None
+    return sorted(k[len(root):] for k, v in pairs.items() if type(v) is int)
+
+
 def trees(inputs, fixes, work):
     """One folder of inputs per correction and a plain one, all alike but for the corrected files. No symbolic links: some programs
     refuse them. Returns the folders, and for each correction its files."""
@@ -243,8 +254,9 @@ def trees(inputs, fixes, work):
             sys.exit(f"{name}: not in INPUTS: {extra}")
         by_file = {files[k]: p for k, p in new.items()}            # one input can have several names
         changed[name] = sorted(k for k, p in files.items() if p in by_file)
-        if root.exists():
+        if root.exists() and hashed(work, name) is not None:
             continue
+        shutil.rmtree(root, ignore_errors=True)                    # its hashes are written last: without them a run was broken off here
         for k, p in files.items():
             to, p = root / k, by_file.get(p, p)
             to.parent.mkdir(parents=True, exist_ok=True)
@@ -417,17 +429,32 @@ def run_block(home, work, names, all_steps, changed, limit, passes):
 MARK, MADE = "made-by.txt", "tools/rerun.py of whales2human made this folder. It writes and removes files in it.\n"
 
 
+ONE = dict(code=(int, str), sec=(int, float), out=str, err=str, files={str: str}, opened=[str], other=bool, args=str, first=[int])
+RESULT = dict(page=str, line=int, done=[str], steps=[dict(id=(int, None), program=str)], passes={str: [ONE]})
+
+
+def fits(x, form):
+    """Has x this form? A type, (one, of, these), [form] for a list, {str: form} for a mapping, or a form for each field that must be there."""
+    if isinstance(form, tuple):
+        return any(fits(x, f) for f in form)
+    if isinstance(form, list):
+        return isinstance(x, list) and all(fits(y, form[0]) for y in x)
+    if isinstance(form, dict):
+        return isinstance(x, dict) and all(k in x and fits(x[k], f) for k, f in (dict.fromkeys(x, form[str]) if str in form else form).items())
+    return x is form or type(x) is form
+
+
 def ours(work):
-    """Did this tool make the folder? Then MARK says so. A WORK from before 30 December 2026 has no MARK, but its two lists and all results in
-    `runs` have the form that this tool gives them, and the hashes of every correction are there."""
+    """Did this tool make the folder? Then MARK says so. A WORK from before 30 December 2026 has no MARK. It is taken only if its two lists, the
+    hashes of every correction and all results in `runs` can be read, have the form that this tool gives them and fit each other."""
     try:
         if (work / MARK).exists():
             return (work / MARK).read_text() == MADE
         changed, inputs = (json.loads((work / f"{n}.json").read_text()) for n in ("changed", "inputs"))
-        names = lambda x: isinstance(x, list) and all(isinstance(y, str) for y in x)
-        return (changed["plain"] == [] and names(inputs) and all(names(v) and (work / f"{k}.hashes").is_file() for k, v in changed.items())
-                and all({"page", "line", "done", "passes"} <= json.loads(f.read_text()).keys() for f in (work / "runs").glob("*.json")))
-    except (OSError, ValueError, LookupError, TypeError, AttributeError):
+        good = lambda r: fits(r, RESULT) and changed.keys() >= {*r["done"]} and all(len(p) == len(r["steps"]) for p in r["passes"].values())
+        return (fits(changed, {str: [str]}) and fits(inputs, [str]) and changed.get("plain") == [] and all(hashed(work, k) == v for k, v in changed.items())
+                and all(good(json.loads(f.read_text())) for f in (work / "runs").glob("*.json")))
+    except (OSError, ValueError):
         return False
 
 
@@ -446,9 +473,11 @@ def run(work, inputs, fixes, reads, only, limit, jobs):
     for f in sorted(place["plain"].rglob("*"), key=lambda p: (len(p.parts), p)):
         names.setdefault(f.name, str(f.relative_to(place["plain"])))
     if not (work / "repo").exists():
-        (work / "repo").mkdir()
+        shutil.rmtree(work / "part", ignore_errors=True)
+        (work / "part").mkdir()
         tar = subprocess.run(["git", "archive", "HEAD"], capture_output=True, check=True).stdout
-        subprocess.run(["tar", "-x", "-C", str(work / "repo")], input=tar, check=True)
+        subprocess.run(["tar", "-x", "-C", str(work / "part")], input=tar, check=True)
+        (work / "part").rename(work / "repo")                      # a copy gets its name only when it is whole
     (work / "inputs.json").write_text(json.dumps(sorted(str(f.relative_to(place["plain"])) for f in place["plain"].rglob("*") if f.is_file())))
     corrected, todo = {k: v for k, v in changed.items() if k != "plain"}, queue.Queue()
     for n, (page, line, all_steps) in enumerate(all_blocks):
@@ -466,7 +495,9 @@ def run(work, inputs, fixes, reads, only, limit, jobs):
     def worker(i):
         home = work / f"w{i}"
         if not (home / "repo").exists():
-            shutil.copytree(work / "repo", home / "repo")
+            shutil.rmtree(home / "part", ignore_errors=True)
+            shutil.copytree(work / "repo", home / "part")
+            (home / "part").rename(home / "repo")
             time.sleep(1)
         (home / "home").mkdir(exist_ok=True)
         while True:
