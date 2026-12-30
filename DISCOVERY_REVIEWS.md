@@ -314,6 +314,8 @@
 
 2026-12-28 · @weals-theater · [#4548](https://github.com/DenisSergeevitch/whales2human/pull/4548) · [T-4548](experiments/window-recovery/README.md) · No discovery changed. On unmarked S08 pictures the estimated difference between recovery of listed and omitted starts depends on which matching constraints are used. The 20-point prediction failed. No verified miss probabilities.
 
+2026-12-29 · @SeiOkami with Codex · [#4966](https://github.com/DenisSergeevitch/whales2human/pull/4966) · No discovery changed. The [state destination comparison](experiments/s23-transition-destinations/README.md) met its descriptive benchmark on two reused S23 campaigns. The retrospective state labels and scheduled regime leave exposure specificity unresolved.
+
 2026-12-29 · @SeiOkami with Codex · [#4920](https://github.com/DenisSergeevitch/whales2human/pull/4920) · No discovery changed. The [May timing audit](experiments/may-pending-wait-source-allocation/README.md) leaves a positive contrast under its waveform assignment screen, with one dominant sheet and no independently localized source.
 
 2026-12-28 · @weals-theater · [#4475](https://github.com/DenisSergeevitch/whales2human/pull/4475) · [T-4475](experiments/before-dive/README.md) · No discovery changed. Neither the Norwegian timing contrast nor the main forecast met its planned criterion. Same records, uncertain sources and no listener assignment.

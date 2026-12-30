@@ -35,6 +35,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Does the other call help predict the next click count or type? | [Coda choice](coda-choice-summary.md) |
 | Do short click gaps predict extra projected closing? | [Projected pair motion](mauritius-relative-motion.md) · [#3924](https://github.com/DenisSergeevitch/whales2human/pull/3924) |
 | Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) and [alignment of predicted rises](rise-alignment.md) |
+| Do state changes reach unusual destinations during scheduled ship sonar? | [State destinations under controlled exposure](s23-sonar-destinations.md) · [#4966](https://github.com/DenisSergeevitch/whales2human/pull/4966). The S23 contrast was +1.003 bits across two reused campaigns. Test active and silent passes with timed arrivals. |
 | Is my comparison with chance fair, and could my test see an effect? | [Chance, ranges and power](chance-summary.md) |
 | Who made this coda, and how far can the caller label be trusted? | [Caller labels](caller-label-summary.md) |
 | Does click pace change when a companion is detected or lost? | [Within-track switches at Blake Escarpment](crowd-pace-switches.md) · Inconclusive against stable-company triples. |
