@@ -1,39 +1,39 @@
-# At the entrance of the Gulf of Maine short pulse spacings do not come back, so do not read them as small whales
+# At the entrance of the Gulf of Maine short pulse spacings do not clearly repeat in the next hours, so do not read them as small whales
 
 30 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). A check of our own tables ([T-2986](../../tools/whale-minutes.md)), and a second table with the other peaks that each track has.
 
 **Known before:** @abarsegov wrote on 23 December in [the program](../who/who.py) of [T-2310](../../discoveries/own-pace.md) that below 4.3 ms "single peaks do not repeat from one recording to the next", and left them out. We did not carry this over to the tables.
 
-The column `pulses` is the time between the pulses inside a click. It grows with the length of a whale, and 3.3 ms is a whale of some 9.6 m. A row is a track, clicks that a program followed from one direction, and not a whale that anybody has seen. If a spacing is that of the whale, and the whale stays for some hours, other recordings have it too. At the recorders `2022`, `2023` and `2024` the short ones do not come back:
+The column `pulses` is the time between the pulses inside a click. It grows with the length of a whale, and 3.3 ms is a whale of some 9.6 m. A row is a track, clicks that a program followed from one direction, and not a whale that anybody has seen. If a spacing is that of the whale, and the whale stays for some hours, other recordings have it too. At the recorders `2022`, `2023` and `2024` we see no clear sign of that for the short ones:
 
 | Spacing at the entrance of the Gulf of Maine | Under 3.3 ms | 3.3 to 4.3 ms | 4.3 ms or more |
 | --- | ---: | ---: | ---: |
 | Tracks | 571 | 248 | 2,828 |
 | Of these with others to compare at both times | 443 | 202 | 2,273 |
-| Of the tracks in other recordings within 3 hours, so many have the same spacing | **2.2%** (0.8 to 3.4) | 12.4% (4.3 to 16.7) | 19.9% (17.2 to 24.5) |
-| The same in the 6 hours around 5 and 7 days before and after, that is chance | 2.1% (1.4 to 3.3) | 1.5% (0.6 to 2.1) | 7.8% (6.8 to 9.1) |
-| A track alone in the same direction in the recording before or after has the same spacing | **4 of 93**, by chance 2 | 12 of 54, by chance 1 | 238 of 519, by chance 29 |
+| Of the tracks in other recordings within 3 hours, so many have the same spacing in the mean | **2.2%** (0.8 to 3.4) | 12.4% (4.3 to 16.7) | 19.9% (17.2 to 24.5) |
+| To compare: in the 6 hours around 5 and 7 days before and after | 2.1% (1.4 to 3.3) | 1.5% (0.6 to 2.1) | 7.8% (6.8 to 9.1) |
+| Comparisons with a track alone in the same direction in the recording before or after: the same spacing | **4 of 93**, by chance 2 | 12 of 54, by chance 1 | 238 of 519, by chance 29 |
 
-*The same: less than 0.1 ms apart, as in T-2310, at the same recorder. In brackets 95% limits, from drawing whole visits again, days in a row with whales. For the last line two recordings begin within half an hour, each track is alone within 25 degrees in both, and the bearings differ by less than 10. Both tracks of a pair are asked in turn. Chance there: spacings a day or more away ([output](spacings.txt)).*
+*The same: less than 0.1 ms apart, as in T-2310, at the same recorder. In brackets 95% limits, from drawing whole visits again, days in a row with whales. For the last line two recordings begin within half an hour, each track is alone within 25 degrees in both, and the bearings differ by less than 10. Both tracks of a pair are asked in turn, so the 93 comparisons are of 80 tracks. By chance: with spacings a day or more away ([output](spacings.txt)).*
 
-- **Some of the short ones are a wrong peak.** The program takes the tallest peak of a curve from 1.9 ms on. Of the 93 tracks 86 have another good peak from 4.3 ms on. In 23 of these it is the spacing of the other recording, by chance 4. On 20 July 2023 a track has 7.57 ms at 00:21 UTC, 2.11 at 00:41 and 7.54 at 01:01. Its second peak at 00:41 lies at 7.52
-- **How many are wrong we cannot tell.** A small whale that passes by does not come back either, and it can swim beside a large one
+- **Some of the short ones are probably a wrong peak.** The program takes the tallest peak of a curve from 1.9 ms on. In 86 of the 93 comparisons the track has another good peak from 4.3 ms on. In 23 of these it is the spacing of the other recording, by chance 4. On 20 July 2023 a track has 7.57 ms at 00:21 UTC, 2.11 at 00:41 and 7.54 at 01:01. Its second peak at 00:41 lies at 7.52
+- **How many are wrong we cannot tell.** A small whale that passes by is not heard again either, and it can swim beside a large one
 - **Why there are such peaks we do not know.** A second way of the sound, off the surface or the sea floor, is one answer
 
 ## What hangs on it
 
-- **[T-4256](../../theories/current/pace-of-males.md): how many of the fast whales at the entrance are large?** Whales that click every 0.6 s or faster are often taken for females and young. We had drawn one track a day by lot. Of 24 fast ones with a size 14 have 5 ms or more, that is 12 m, and the plan said "cannot tell". Seven of the other ten have less than 3.3 ms. If we call these seven unknown, 14 to 21 of the 24 are large. So 58% is the lower end, if the long spacings are right. It still cannot be told, for the method hardly sees a small whale there
-- **[#5128](https://github.com/DenisSergeevitch/whales2human/pull/5128) keeps its verdict.** @khakhulin picks other whales by their spacing, and in the Gulf of Maine this makes his reconstruction of the pace worse, by 9.0. With five other choices of the spacings it gets worse by 9.9 to 16.3, on 229 to 716 tracks, and all 95% limits stay below zero ([program](spacings_5128.py), [output](spacings-5128.txt))
+- **[T-4256](../../theories/current/pace-of-males.md): how many of the fast whales at the entrance are large?** Whales that click every 0.6 s or faster are often taken for females and young. We had drawn one track a day by lot. Of 24 fast ones with a size 14 have 5 ms or more, that is 12 m, and the plan said "cannot tell". Seven of the other ten have less than 3.3 ms. If only these seven are in doubt, 14 to 21 of the 24 are large. The answer stays "cannot tell"
+- **[#5128](https://github.com/DenisSergeevitch/whales2human/pull/5128) keeps its verdict.** @khakhulin picks other whales by their spacing, and in the Gulf of Maine this raises the error of his reconstruction of the pace, by 9.0 in the mean square of 100 times the logarithm. With five other choices of the spacings it rises by 9.9 to 16.3, on 229 to 716 tracks, and the 95% limits all lie on the same side ([program](spacings_5128.py), [output](spacings-5128.txt))
 - **[T-4429](../own-other-adeon/plan.md) left out a check,** whether one whale shows a trace of the spacing of the other, because the tables had one peak only. Now it can be made
 - **The marks of the days:** without the spacings under 3.3 ms 16 of 417 days marked `sperm` at the entrance would have too few tracks with a spacing for this mark, without those under 4.3 ms it is 20. We did not change `days.csv`
 
 ## What to do
 
-1. **At `2022`, `2023` and `2024` leave out spacings under 3.3 ms.** From 3.3 to 4.3 ms some come back. Ask once with them and once without
-2. **Do not count small whales there.** What is left holds hardly any, because this method cannot tell them there
+1. **At `2022`, `2023` and `2024` leave out spacings under 3.3 ms.** Those from 3.3 to 4.3 ms do repeat. Ask once with them and once without
+2. **Do not count small whales there.** These readings cannot tell how many there are
 3. **To find a large whale again take `by_2310`** in [peaks.csv.gz](peaks.csv.gz), the rule of T-2310: the tallest peak from 4.3 to 9 ms, if it is 12 times the scatter or more and at least twice the next one. 2,411 of the 5,549 tracks at the entrance have it. Where both tracks of a pair have it, it is the same in 115 of 182. Two whales of one size have the same spacing, so it is no name
-4. **At Blake Escarpment the short ones have a second witness.** A single hydrophone at 512 kHz ([T-2222](../../theories/current/adeon-wideband-ipi.md), @rskvazh) heard one short spacing just before and just after 12 of our recordings. In 8 of them a track has it too, within 0.15 ms of both
-5. **At Blake Escarpment look twice at spacings of 5 ms or more.** For 74 of 180 no other recording within 3 hours has the same. These tracks click every 0.56 s in the middle, as those with short spacings there do (0.55 s). The 106 others click every 0.82 s
+4. **At Blake Escarpment the short ones have a second witness.** A single hydrophone at 512 kHz ([T-2222](../../theories/current/adeon-wideband-ipi.md), @rskvazh) heard one short spacing just before and just after 12 of our recordings. In 8 of them a track has it too, within 0.15 ms of both. One of the 12 lies on a day marked `other`
+5. **At Blake Escarpment look twice at spacings of 5 ms or more.** 193 tracks have one, and for 13 there is no other spacing within 3 hours to compare. For 74 of the other 180 none is the same. These 74 click every 0.56 s in the middle, as those with short spacings there do (0.55 s). The other 106 click every 0.82 s
 
 ```python
 import pandas as pd
@@ -60,8 +60,16 @@ In this folder, with numpy and pandas, in five seconds:
 python3 -B spacings.py tell | cmp - spacings.txt && echo "the same as here"
 ```
 
-`spacings_5128.py FOLDER` needs a checkout of #5128. `spacings.py peaks` makes the table from what [listen.py](listen.py) kept of the recordings, 7,616 files that are not here. The SHA-256 of their list, a line `SHA-256  recorder/name` for each, is `4b925952fab34cba7542a7e1a6fcb16c8214809c6e2199ad44c707da511817f2`.
+And #5128, in ten seconds, from a copy of its own at the commit that we used:
 
-GPT-6.3 Astra found that the fault was known, stopped a first version that promised a corrected size for each whale, and a second one that called nearly all short spacings wrong and most fast whales large. It counted the table above with a program of its own. No person has checked it.
+```sh
+git fetch -q origin pull/5128/head && copy="$(mktemp -d)/5128" && git worktree add -q --detach "$copy" 6e8ddb367ab10e37f4b1029516fb3bfe4009e681
+python3 -B spacings_5128.py "$copy" | cmp - spacings-5128.txt && echo "the same as here"
+git worktree remove "$copy"
+```
+
+`spacings.py peaks` makes the table from what [listen.py](listen.py) kept of the recordings, `KEPT/recorder/name.npz`. These files are not here. It reads 7,616 of them, those with a track at a recorder with 16,000 samples a second. A list with a line `SHA-256  recorder/name.npz` for each, by the order of [recorders.csv](recorders.csv) and then by name, has the SHA-256 `4b925952fab34cba7542a7e1a6fcb16c8214809c6e2199ad44c707da511817f2`.
+
+GPT-6.3 Astra found that the fault was known. It stopped a first version that promised a corrected size for each whale, and a second one that called nearly all short spacings wrong and most fast whales large. It counted the table above with a program of its own. No person has checked it.
 
 **Credit:** the sound is from [ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) and [AEON](../../SOURCES.md#s-aeon-aeon-recordings), both of the University of New Hampshire and JASCO Applied Sciences, kept by NOAA NCEI. The way to read the spacing and the rule are those of @abarsegov.
