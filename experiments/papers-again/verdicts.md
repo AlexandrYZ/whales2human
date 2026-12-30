@@ -61,7 +61,7 @@ P stands for a statement of [`discoveries/published.md`](../../discoveries/publi
 | L8 | §2 Rendell and Whitehead 2024, reply | same | detail | As P36 |
 | L9 | §2 Gero | Gero 2016a | stands | "5R1 varies by individual" is right, within units (p. 7) |
 | L10 | §3 Aluma | Aluma 2026 | stands | As P34 |
-| L11 | §3 Curé | Curé 2013 | **change** | C4. "Joined others and produced codas" was seen in two whales each and not tested |
+| L11 | §3 Curé | Curé 2013 | **change** | C4. "Joined others" was seen of two whales, codas in two trials, and neither was tested |
 | L12 | §3 Isojunno | Isojunno 2016 | **change** | C1. "Sonar" is the 1–2 kHz sonar only, and the outcome is the state, not the buzz |
 | L13 | §3 Hersh 2022 | Hersh 2022 | stands | p. 5 |
 | L14 | §3 Beguš 2025 and 2026 | both | stands | No receiver is tested in either |
