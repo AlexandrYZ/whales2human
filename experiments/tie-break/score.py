@@ -87,6 +87,7 @@ def infer(tied, pool):
     if not len(point) or not len(draws) or not len(deleted):
         print("inconclusive")
         return
+    print("nonempty draws with no net gain",int(np.count_nonzero(draws[:,0]==0)))
     low,high = np.percentile(draws,[2.5,97.5],axis=0)
     dlow,dhigh = deleted.min(axis=0),deleted.max(axis=0)
     for i,name in enumerate(("gain","over shifted","over smaller")):
@@ -117,6 +118,14 @@ def describe(rows,pool):
         part = [x for x in tied if x["pass_both"]==(name=="both pass")]
         print(name,len(part),"outside, smaller",*tally(part)[[1,3]].ravel())
     print("outside alone on all",*tally(rows)[1])
+    # Post-score diagnostics. Neither changes the choices or the decision.
+    print("smaller error wrong (id, combined vote)", *[(x["link"]["id"],x["scores"][2])
+          for x in tied if x["scores"][3]<0])
+    print("distinct simultaneous and rival middles",
+          len({(x["link"]["w"],x["link"]["M"]) for x in rows}),
+          len({(x["row"]["rival"],x["row"]["M"]) for x in rows}))
+    print("ties per excerpt", *[(w,sum(x["link"]["t"][:3]==w for x in tied))
+          for w in sorted({x["link"]["t"][:3] for x in tied})])
     print("early, late on ties",*tally(tied)[4:].ravel())
     for day in sorted({d for k,d in META.items() if k.startswith("T")}):
         part = [x for x in rows if x["t"]==day]
