@@ -249,8 +249,29 @@ def directions(u, v, offset):
             info, j = rank(cs, rec)
             rows.append(info)
             if d == 0 and j is not None:
+                if (u.k, line) in (("a15", 9), ("a15", 16), ("b21", 5)):
+                    swaps = 0
+                    for shift in range(1, len(cs)):
+                        rec_alt = [
+                            v.receiver(c, off, cs[(i + shift) % len(cs)][1])
+                            for i, c in enumerate(cs)
+                        ]
+                        alt, _ = rank(cs, rec_alt)
+                        swaps += int(alt["valid"] and key(alt) >= key(info))
+                    print(
+                        u.k,
+                        line,
+                        "lag ms",
+                        round((j - 720) / 60, 3),
+                        "rival rotations",
+                        swaps,
+                    )
                 picked = [unpack(u, v, y, j, x, 15) for y, x in zip(rec[:3], cs[:3])]
         actual = rows[0]
+        if actual["valid"]:
+            for shift, row in zip(shifts[1:], rows[1:]):
+                if row["valid"] and key(row) >= key(actual):
+                    print(u.k, line, "rival displacement ms", shift)
         if not actual["inside"]:
             yield dict(k=u.k, line=line, inside=0, **judge(rows))
             continue
