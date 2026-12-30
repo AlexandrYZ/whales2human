@@ -482,6 +482,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4976 · When do shared detector decisions need labels?](joint-errors.md) At equal coverage, checking disagreements settles the overall difference. The excess miss fraction can still peak between the two extreme label assignments. @eugeneasib with OpenAI Codex · [#4976](https://github.com/DenisSergeevitch/whales2human/pull/4976)
 
+[T-2648 · Borrowing a noise mean](noise-borrow.md) · [#5155](https://github.com/DenisSergeevitch/whales2human/pull/5155) · @ivanbaluta. At 0.7 with a stable mean, borrowing reduced correlation RMSE from 0.08041 to 0.06109 on 1,024 synthetic records. Retention was 98.2% but the 90% target remains unresolved. Can the same test resolve that target with 4,096 new records?
+
 [T-3599 · In all 45 events the tag was deeper than 5 m by click one. The detector flagged 18 early](surface-lead.md). Start with independently timed shallow states and identified participants on new encounters.
 
 [T-4447 · Stopping depends on both roles](stopping-spectrum.md) · A sufficiently negative recorded determinant can force excess changes. Can independent observation of some stopped transitions improve the limit? · [@weals-theater · #4447](https://github.com/DenisSergeevitch/whales2human/pull/4447)
