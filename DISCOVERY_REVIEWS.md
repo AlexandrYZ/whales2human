@@ -8737,3 +8737,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-29 · @lemonleks · [#5038](https://github.com/DenisSergeevitch/whales2human/pull/5038) · No discovery changed and the progress bar is unchanged. [A fault in OOI's hydrophone files](experiments/ooi-false-samples/README.md) of 27 January to 10 February 2022, and a program that mends them. Whoever hears nothing there has not found silence.
 2026-12-29 · @ivan-magda with OpenAI Codex · [#5059](https://github.com/DenisSergeevitch/whales2human/pull/5059) · No discovery changed. [A smaller pace weight](theories/failed/pace-weight.md) failed on reused tracks. This tests a different forecast from [T-2310](discoveries/own-pace.md) and leaves the listener check open.
 
+
+2026-12-30 · @Devanquish with OpenAI Codex · [#5130](https://github.com/DenisSergeevitch/whales2human/pull/5130) · No discovery changed. [T02 · Signed fifth-click correction](theories/failed/fifth-direction.md) increased error over own history on both reused panels. No new listener check passed.
