@@ -52,6 +52,10 @@ Swimming level also changes the delay. We placed the same dives .5 to 15 km from
 
 **The trap: by the seabed first and then the surface, the sign is wrong every time.** This agrees with [T-2639](pacific-fast-start.md#one-counted-dive-was-probably-a-rise), where one whale's two echoes drift in opposite directions. So a line can be read only if it comes too early for that route. A faint copy half a second late cannot be read in water of 700 m.
 
+## Level swimming at any range
+
+The [T-4386 audit](../../experiments/gulf-level-swim/README.md) retained a +0.105339 call–control contrast across 73 known Gulf encounters when signed slopes had to exceed what a fixed-depth source moving at 2 m/s could produce. The range was free. This requires a single surface return and direct arrival to be followed throughout each minute. Check both paths and vertical motion on the same source with an array and pressure tag.
+
 ## On far microphones: not confirmed
 
 [#4010](https://github.com/DenisSergeevitch/whales2human/pull/4010) · @crimeacs with Claude Code · 27 December 2026 · **exploratory** · [Rules and tables](../../experiments/echo-direction/far/README.md) · [Recount](../../experiments/echo-direction/far/check.py)
@@ -61,9 +65,10 @@ We tried the reading on microphones far from the whale. **It did not reach the 9
 | Where | Drift has the right sign | What it is compared with |
 | --- | ---: | --- |
 | Bahamas, one whale, 25 min | 30 of 34 (88%). Diving 14 of 16, rising 16 of 18 | Depth from the direct arrivals and the echoes of the *other* microphones |
-| Atlantic landers, 9 recorder days | 9 of 15 (60%) | Depth from the angles of click and echo at the same lander |
+| Atlantic landers, 5 scored recorder days | 9 of 15 (60%) | Depth from the angles of click and echo at the same lander |
 
 - **The Bahamas pieces overlap.** Of those that do not, 18 of 20 are right. By microphone: 11 of 11, 11 of 11, 7 of 9 and 1 of 3.
+- The 33 long tracks spanned 9 recorder days. The slope screen kept 15 on 5 days. In 2020, AMAR679 on 17 August scored 1/3, AMAR705 on 12 June 2/3, 15 June 0/2 and 24 October 5/6, and AMAR706 on 9 August 1/1. Away from 24 October the score was 4/9.
 - **In the Atlantic we cannot say which side is wrong.** Five of the 15 depth slopes are steeper than 2 m/s, more than sperm whales usually dive, so the angles err too. Without them, seen afterwards, it is 8 of 10.
 - **The landers are a second look.** We first scored them with 64 tracks on days that [T-1545](../../experiments/adeon-coupling-plan.md) keeps closed for another test, and noticed later. Those are out, and nothing measured on them is given.
 
