@@ -69628,6 +69628,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4738 · Mean within-coda IPI vs. closing interval (ICI_last) in single-view S19A codas (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s19a-ipi-mean-vs-ici-last.md) · [Frozen plan](s19a-ipi-mean-vs-ici-last/plan.md) · [Score](s19a-ipi-mean-vs-ici-last/score.py) · [Independent check](s19a-ipi-mean-vs-ici-last/check.py) · [PR #4738](https://github.com/DenisSergeevitch/whales2human/pull/4738)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s19a-ipi-mean-vs-ici-last/score.py --self-test
+python3 experiments/s19a-ipi-mean-vs-ici-last/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-ipi-mean-vs-ici-last.json"
+python3 experiments/s19a-ipi-mean-vs-ici-last/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-ipi-mean-vs-ici-last.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0869` (`p=0.1713`, `14` units, `3071` items), `CHECK_PASS max_diff=1.388e-17`.
+
 ### T-4737 · Mean within-coda IPI vs. opening interval (ICI1) in single-view S19A codas (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s19a-ipi-mean-vs-ici1.md) · [Frozen plan](s19a-ipi-mean-vs-ici1/plan.md) · [Score](s19a-ipi-mean-vs-ici1/score.py) · [Independent check](s19a-ipi-mean-vs-ici1/check.py) · [PR #4737](https://github.com/DenisSergeevitch/whales2human/pull/4737)
