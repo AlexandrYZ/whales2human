@@ -11632,6 +11632,10 @@ release expect 17 among 31 and context, latest and older errors of
 
 [T-2648 · Swapping the two pulse amplitudes](../theories/failed/split-amplitude-swap.md) · [#4699](https://github.com/DenisSergeevitch/whales2human/pull/4699) · @ivanbaluta. At 10 Hz after second differences the stage gap widened while all four reads lost accuracy. [Plan](pulse-swap/plan.md), [replay without recordings](../theories/failed/split-amplitude-swap.md#replay) and [output](pulse-swap/results.txt).
 
+## Estimating the mean of four seconds of noise
+
+[T-2648 · Mean subtraction and correlation](../theories/current/noise-mean.md) · [#5151](https://github.com/DenisSergeevitch/whales2human/pull/5151) · @ivanbaluta. At 0.7, using the known zero mean raised the estimate from 0.65256 to 0.69051 on 1,024 synthetic records. It removed 80.0% of the shortfall. [Plan](noise-mean/plan.md), [replay](../theories/current/noise-mean.md#replay) and [results](noise-mean/results.txt).
+
 ## Predicting another spectrum
 
 [Forecast plan](prefix-spectrum-plan.md) · [Reverse plan](reverse-spectrum-plan.md) ·
