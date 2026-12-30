@@ -134,10 +134,11 @@ Note that in `--world turned` (where partner voices stay inside the same exchang
 Keep `S19A` and `S01` outside the repository (let `$D` point to the inputs directory):
 
 ```sh
+NULL_DIR="$(mktemp -d)"
 python3 -I experiments/partner-click-count-convergence/score.py --self-test
-python3 tools/no_answer.py /tmp/pcc_null_worlds "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv" --world turned --tables 20 --first 1
-python3 tools/no_answer.py /tmp/pcc_null_worlds "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv" --world family --tables 20 --first 1
-python3 -I experiments/partner-click-count-convergence/score.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --null-dir /tmp/pcc_null_worlds --out experiments/partner-click-count-convergence/results.json
-python3 -I experiments/partner-click-count-convergence/check.py
+python3 tools/no_answer.py "$NULL_DIR" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv" --world turned --tables 20 --first 1
+python3 tools/no_answer.py "$NULL_DIR" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv" --world family --tables 20 --first 1
+python3 -I experiments/partner-click-count-convergence/score.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --null-dir "$NULL_DIR" --out experiments/partner-click-count-convergence/results.json
+python3 -I experiments/partner-click-count-convergence/check.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --null-dir "$NULL_DIR"
 python3 -I experiments/partner-click-count-convergence/render_docs.py --check
 ```

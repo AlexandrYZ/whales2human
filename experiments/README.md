@@ -69072,16 +69072,17 @@ for w in 1 2 3 6 7 8 9; do python3 -I $E/quieter.py laid $D CODAS.csv clall.txt 
 ```
 
 
-### `[#5001](https://github.com/DenisSergeevitch/whales2human/pull/5001)` · Partner click-count convergence in Dominica `S19A` (`NULL_OR_NO_ANSWER_ARTIFACT`)
+### [#5001](https://github.com/DenisSergeevitch/whales2human/pull/5001) · Partner click-count convergence in Dominica `S19A` (`NULL_OR_NO_ANSWER_ARTIFACT`)
 
-[Report](../theories/failed/partner-click-count-convergence.md) · [Frozen plan](partner-click-count-convergence/plan.md) · [Full analysis](partner-click-count-convergence/report.md) · [Scorer](partner-click-count-convergence/score.py) · [Independent check](partner-click-count-convergence/check.py) · [Render docs](partner-click-count-convergence/render_docs.py) · [Results JSON](partner-click-count-convergence/results.json). Reuses pinned [S19A](../SOURCES.md#s19a-retagged-deployment) (`17b37605...`, Assayag et al. 2026) and [S01](../SOURCES.md#s01-dominica-dialogues) outside the repository (`40` `tools/no_answer.py` null worlds generated in `/tmp/pcc_null_worlds`).
+[Report](../theories/failed/partner-click-count-convergence.md) · [Frozen plan](partner-click-count-convergence/plan.md) · [Full analysis](partner-click-count-convergence/report.md) · [Scorer](partner-click-count-convergence/score.py) · [Independent check](partner-click-count-convergence/check.py) · [Render docs](partner-click-count-convergence/render_docs.py) · [Results JSON](partner-click-count-convergence/results.json). Reuses pinned [S19A](../SOURCES.md#s19a-retagged-deployment) (`17b37605...`, Assayag et al. 2026) and [S01](../SOURCES.md#s01-dominica-dialogues) outside the repository (`40` `tools/no_answer.py` null worlds generated in a fresh `mktemp -d` directory).
 
 ```sh
+NULL_DIR="$(mktemp -d)"
 python3 -I experiments/partner-click-count-convergence/score.py --self-test
-python3 tools/no_answer.py /tmp/pcc_null_worlds "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv" --world turned --tables 20 --first 1
-python3 tools/no_answer.py /tmp/pcc_null_worlds "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv" --world family --tables 20 --first 1
-python3 -I experiments/partner-click-count-convergence/score.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --null-dir /tmp/pcc_null_worlds --out experiments/partner-click-count-convergence/results.json
-python3 -I experiments/partner-click-count-convergence/check.py
+python3 tools/no_answer.py "$NULL_DIR" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv" --world turned --tables 20 --first 1
+python3 tools/no_answer.py "$NULL_DIR" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv" --world family --tables 20 --first 1
+python3 -I experiments/partner-click-count-convergence/score.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --null-dir "$NULL_DIR" --out experiments/partner-click-count-convergence/results.json
+python3 -I experiments/partner-click-count-convergence/check.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --null-dir "$NULL_DIR"
 python3 -I experiments/partner-click-count-convergence/render_docs.py --check
 ```
 
