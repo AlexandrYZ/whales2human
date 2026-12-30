@@ -415,6 +415,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-26 | @eugeneasib · [#3571](https://github.com/DenisSergeevitch/whales2human/pull/3571) | [T-3571](experiments/older-coda/README.md) | [S04](#s04-may-recordings) · [S62R](#s62r-remote-codas). Check the pinned 60-file subset and exclusions against the corpus descriptions in Sinha and Chavan (2026), then refit on whole held groups. |
 | 2026-12-26 | @eugeneasib · [#3573](https://github.com/DenisSergeevitch/whales2human/pull/3573) | [T-3573](experiments/coda-background/README.md) | [S04](#s04-may-recordings) · [S62R](#s62r-remote-codas). Ablate fixed opening windows on the strict triples of the older-coda analysis. |
 | 2026-12-28 | @ormeilu · [#4328](https://github.com/DenisSergeevitch/whales2human/pull/4328) | [T-3573 · Two tags](experiments/opening-transfer/README.md) | Reuse [S04](#s04-may-recordings) from [#202](https://github.com/DenisSergeevitch/whales2human/pull/202) and [#3573](https://github.com/DenisSergeevitch/whales2human/pull/3573). Gubnitsky et al., DSWP, Project CETI and University of Haifa. [Seven sw140 sheets and four FLACs](experiments/sensor-shape.sha256) for 20 May 2018. Match timings, compare opening and pre-coda band power and score listed returns. Separate folder licence unclear. No source rows or audio included. |
+| 2026-12-29 | @wargoblin with OpenAI Codex · [#5026](https://github.com/DenisSergeevitch/whales2human/pull/5026) | [T-5026](theories/current/may-rhythm.md) | [S04](#s04-may-recordings), Gubnitsky et al., DSWP. Seven worksheet/FLAC pairs, 20 May 2018. [Pins and credit](experiments/may-rhythm/sources.md), timing, level and path sensitivity. [S06](#s06-depth-and-posture) for one band idea only. [Archive leads](experiments/may-rhythm/archive.md) from [S19A](#s19a-retagged-deployment), [S174G](#s174g-gulf-trio), [S180C](#s180c-gulf-clocks), [S400M](#s400m-air-gun-timing) and [S5026A](#s5026a-archive-check). No animal outcomes or source media redistributed. |
 | 2026-12-26 | @eugeneasib · [#3586](https://github.com/DenisSergeevitch/whales2human/pull/3586) | [T-3586](experiments/pause-bias/README.md) | [S-AEONL](#s-aeonl-aeon-slow-clicks) · [S2803F](#s2803f-slow-clicks-and-neighbours-off-kaikoura). Use aggregate T-2038 coverage to scale a simulation motivated by the gap definitions in Fernandes (2016). |
 | 2026-12-28 | @ormeilu · [#4364](https://github.com/DenisSergeevitch/whales2human/pull/4364) | T-3586 · [recorder audit](experiments/aeon-file-gaps/README.md) | Reuse [S-AEONL](#s-aeonl-aeon-slow-clicks), University of New Hampshire and JASCO Applied Sciences (2025), NOAA NCEI, [DOI](https://doi.org/10.25921/3xxc-dy12). @yesetsissenov located the archive. Use @abarsegov’s [T-2038 tables](experiments/slow-listeners/plan.md) for recording bounds and listener counts and @maxim-k’s [T-2827 exports](experiments/slow-click-beat/plan.md) for intervening marks. Check flat samples on one AMAR511 header and 120 s range, [hashes](experiments/aeon-file-gaps/result.txt). No audio distributed. |
 | 2026-12-26 | @TeaOwl [#3614](https://github.com/DenisSergeevitch/whales2human/pull/3614) | T-1265 [Two-minute retracing](theories/failed/buzz-backtrack.md) | Reuse [S2648R](SOURCES.md#s2648r-norwegian-sound-intervals) v1 as in [#3404](https://github.com/DenisSergeevitch/whales2human/pull/3404). Match BUZZ endings to minute depth, acceleration, audit and session histories on 13 deployments. |
@@ -4774,6 +4775,31 @@ This is the ledger for the work published here. The original researchers collect
 - **Single-click release used for [#3689](https://github.com/DenisSergeevitch/whales2human/pull/3689)** (27 December 2026). @lemonleks, [T-2986, Who clicked when](tools/whale-minutes.md), [release](https://github.com/lemonleks/whales2human/releases/tag/whale-minutes). Only 2022, 2023 and 2024 Parquets ([SHA-256](experiments/near-train/plan.md#inputs-and-split)), the same three entrance deployments. @abarsegov developed the direction and row searches, @1nkfox the T-2803 comparison. Rebuilt directions from detected marks and moved donor trains in time and bearing. No separate redistribution rights assumed. Only derived counts shared.
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
+
+## S5026A Archive check
+
+Additional sources for [T-5026](experiments/may-rhythm/archive.md),
+checked 29 December 2026. All concern the **same** 11 September 2002
+deployment as [S174G](#s174g-gulf-trio). This is a literature and inventory
+check only. Credit the SWSS field teams and Woods Hole Oceanographic
+Institution. Original publisher and archive terms apply. No permission
+to redistribute records or figures is inferred.
+
+* M. Johnson, P. Miller and P. L. Tyack, [Multiple simultaneous acoustic
+  tagging of sperm whales](https://www.europeancetaceansociety.eu/sites/default/files/ECS%20Conference%20Proceedings%2017%202003.pdf#page=132),
+  17th European Cetacean Society conference, 2003, p. 128. Evidence for
+  three wearers and clicks shared across tags. PDF SHA-256
+  `dc0f0b85edab170166b375f7c5e39be04a7e6088a029b63ff32c3906dc530824`.
+* Ann E. Jochens and Douglas C. Biggs, eds. (2003), [SWSS Annual Report,
+  Year 1](https://www.govinfo.gov/content/pkg/GOVPUB-I-655edc11032789b4b456bbb93b8fd9d6/pdf/GOVPUB-I-655edc11032789b4b456bbb93b8fd9d6.pdf#page=81),
+  OCS Study MMS 2003-069, §4.3.3, archival practice. GovInfo copy SHA-256
+  `b126a225c2d86a55dbe7278b4b935abb2e3fce2d24945d8a0b14f6ae45fc8222`.
+* P. T. Madsen et al. (2006), [Table I, author PDF](https://www.marinebioacoustics.com/files/2006/Madsen_et_al_2006b.pdf#page=3)
+  of [S400M](#s400m-air-gun-timing), local on/off times checked against
+  Miller et al. (2009), Table 1, [S174G](#s174g-gulf-trio).
+  This copy has a different SHA-256 from the earlier PDF,
+  `acc07b885ddac8ec626812aa696022c7553ef245f166c5e9aa1695dda9b4b113`.
+  Preserve the 254a discrepancy recorded in [S180C](#s180c-gulf-clocks).
 
 ## S4329S SanctSound Monterey
 

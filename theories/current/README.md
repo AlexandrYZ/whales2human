@@ -332,6 +332,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3573 · Removing center samples leaves much of a planted spectral prediction](coda-background.md). [One tag read high on 16/16 openings](../../experiments/opening-transfer/README.md). Check both classes and direct paths on new encounters.
 
+[T-5026 · Did the middle click move?](may-rhythm.md) · Two tags preserve a small timing difference. When the direct component is uncertain, equal and changing emitted rhythms can fit the same arrivals. @wargoblin · [#5026](https://github.com/DenisSergeevitch/whales2human/pull/5026)
+
 [T-3854 · Missing neighbours on paired tags](missing-neighbour.md) · Both rules caught 642/642 single deletions on one S19A recorder, rejected 0/738 intact pairs and missed all 642 shared losses. Equal-date gain was zero. Select windows independently of the middle row and check continuous audio. @eugeneasib · [#3854](https://github.com/DenisSergeevitch/whales2human/pull/3854) Review update. The 642 single deletions cover 322 known links. Selection fixes the outcome. Two one-click S01 rows explain the extra order flags. Requiring three clicks removes them. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3854#issuecomment-8121855913).
 
 [T-4977 · Earliest role returns after repair](early-race.md) · [#4977](https://github.com/DenisSergeevitch/whales2human/pull/4977) · Matching the early count depends on the allowed timing of solo and joint returns, and on the unit of weighting.
