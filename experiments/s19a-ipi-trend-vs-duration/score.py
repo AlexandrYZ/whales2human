@@ -78,25 +78,20 @@ def load_s19a(data_dir: Path) -> list[dict]:
                 break
             icis.append(v)
         valid_icis = icis if len(icis) == nc - 1 else []
-        ipis = []
-        has_sentinel = False
+        ipis_raw = []
         for k in range(1, 41):
             v = pfloat(r.get(f"IPI{k}"))
             if v is None or v <= 0:
                 break
-            if v >= 65535.0:
-                has_sentinel = True
-                break
-            ipis.append(v)
-        if has_sentinel:
-            ipis = []
+            ipis_raw.append(v)
+        ipis = [] if any(v >= 65535.0 for v in ipis_raw) else ipis_raw
         foc_f = pfloat(r.get("Focal"))
         focal = int(round(foc_f)) if foc_f is not None else -1
         rows.append({
             "date": cd, "year": yr, "tag": tag, "nclicks": nc,
             "dur": pfloat(r.get("Duration")), "focal": focal,
             "pair_cat": (r.get("pair_category") or "").strip(),
-            "icis": valid_icis, "ipis": ipis,
+            "icis": valid_icis, "ipis": ipis, "ipis_raw": ipis_raw,
         })
     assert len(rows) > 0
     return rows
@@ -200,7 +195,9 @@ def main():
             for g in ["G1", "G2", "G3", "G4"]
         )
     )
-    out = {"verdict": "SUPPORTED" if ok else "NOT_SUPPORTED", "specs": res}
+    orig_rows = [{**r, "ipis": r["ipis_raw"]} for r in rows]
+    orig_p1 = evaluate_spec(orig_rows, "P1", SEED)
+    out = {"verdict": "SUPPORTED" if ok else "NOT_SUPPORTED", "specs": res, "original_p1_unscreened": orig_p1}
     if args.json_out:
         args.json_out.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     else:

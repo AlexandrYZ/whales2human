@@ -104,24 +104,19 @@ def main():
                 break
             icis.append(v)
         valid_icis = icis if len(icis) == nc - 1 else []
-        ipis = []
-        has_sentinel = False
+        ipis_raw = []
         for k in range(1, 41):
             v = pfloat(r.get(f"IPI{k}"))
             if v is None or v <= 0:
                 break
-            if v >= 65535.0:
-                has_sentinel = True
-                break
-            ipis.append(v)
-        if has_sentinel:
-            ipis = []
+            ipis_raw.append(v)
+        ipis = [] if any(v >= 65535.0 for v in ipis_raw) else ipis_raw
         foc_f = pfloat(r.get("Focal"))
         rows.append({
             "date": cd, "year": yr, "nclicks": nc, "dur": pfloat(r.get("Duration")),
             "focal": int(round(foc_f)) if foc_f is not None else -1,
             "pair_cat": (r.get("pair_category") or "").strip(),
-            "icis": valid_icis, "ipis": ipis,
+            "icis": valid_icis, "ipis": ipis, "ipis_raw": ipis_raw,
         })
     ref = json.loads(args.json_in.read_text(encoding="utf-8"))
     max_diff = 0.0
@@ -149,6 +144,24 @@ def main():
         if dvals:
             mu = sum(dvals.values()) / len(dvals)
             max_diff = max(max_diff, abs(mu - rs["mean_stat"]))
+    orig_by_d = defaultdict(list)
+    for r in rows:
+        v = coda_stat({**r, "ipis": r["ipis_raw"]})
+        if v is not None:
+            orig_by_d[r["date"]].append(v)
+    orig_dvals = {}
+    orig_items = 0
+    for d, arr in orig_by_d.items():
+        if len(arr) < 6:
+            continue
+        stat = spearman_py([a[0] for a in arr], [a[1] for a in arr])
+        if stat is not None:
+            orig_dvals[d] = stat
+            orig_items += len(arr)
+    ors = ref["original_p1_unscreened"]
+    assert len(orig_dvals) == ors["units"] and orig_items == ors["items"], "Mismatch in original_p1_unscreened"
+    orig_mu = sum(orig_dvals.values()) / len(orig_dvals)
+    max_diff = max(max_diff, abs(orig_mu - ors["mean_stat"]))
     assert max_diff < 1e-12
     print(f"CHECK_PASS max_diff={max_diff:.3e}")
     return 0
