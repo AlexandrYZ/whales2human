@@ -1,0 +1,51 @@
+# Peak polarity at a fixed alarm budget
+
+[T-4992](../../theories/current/joint-rescue.md) · [#5171](https://github.com/DenisSergeevitch/whales2human/pull/5171) · 30 December 2026 · @eugeneasib with OpenAI Codex. Synthetic methods only, project MIT, [S4992M](../../SOURCES.md#s4992m).
+
+## What changed when the wave was inverted?
+
+Across two synthetic panels, two interference conditions, ten paired indices, two labels and four sampling offsets, all 320 Variable vectors were exactly unchanged. The largest of 55,040 element differences was zero. In **all 320** the new score P moved by more than 10⁻⁶. Scores E and U stayed fixed and P exchanged with J exactly. Direct predecessor slices with each permissible long gap position reproduced 1,920 U/P/J path maxima, including inversions. E matched Variable column 30, which calls the same function. [Identity counts](pulse-identity.txt).
+
+Here is why. Inverting every channel negates the compensated sum D. Its magnitude, channel energy, normalization and selected time are unchanged. At that time the normalized real projection changes sign, so every path with positive weighting becomes its negative-weighting counterpart. Maximizing cannot undo this exchange. With identical complete inputs, a fixed downstream function of those inputs cannot distinguish the pair. This demonstrates extra information about the waveform, without showing that it identifies the target.
+
+A direct pulse in this simulator tends to have a positive center. Even with one competing train, the peak may belong to a rival with a similar phase. With two competitors it may fall on a mixture. A delay error, reflection or one sample of offset can change the sign. E can reject a poorly steered signal and the signed path can still fall short on four weak or misaligned marks. No inversion was used as extra training data.
+
+## Calibration exposed a ceiling
+
+We froze the maximum sixth-highest background score across 16 cells for each component. Strict cutoffs for E, U, P and J were 17.22972869873047, **18**, 23.741170829711976 and 23.99577569310376. Calibration alarms for B, H and R were 34, 73 and 75 per 32,000 views. The cell maximum was 10 per 2,000.
+
+Each U path sums four terms capped at 4.5. **No U score can exceed 18.** The planned control B = E or U therefore reduces to E. We recognized this after calibration and before development. We kept the strict rule and added descriptive counts of U at the ceiling. At matched cost any added H vote on an E-negative background must disappear. A gain over B at the original cuts could reflect the extra active channel and its extra alarms. The reversed sign R helps test that explanation. This comparison cannot establish an advantage over a competitive unsaturated envelope detector.
+
+## Development
+
+[Control](pulse-dev-control.txt) and [full counts](pulse-dev.txt). Of 32,000 calibration views, 166 reached the U ceiling. On development that happened on 74 weak targets, 24 strong targets and 102 backgrounds. All ceiling ties were out. At the original cuts, H added 19 weak and 13 strong hits without losing any, along with 34 more alarms.
+
+| Rule | Weak hits / 8,000 | Weak misses | Strong hits / 8,000 | Alarms / 16,000 | Weak background / 8,000 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| B, envelope | 44 | 7,956 | 31 | 48 | 45 |
+| H, positive | 63 | 7,937 | 44 | 82 | 66 |
+| R, reversed | 54 | 7,946 | 40 | 66 | 56 |
+
+The reduction was 19/7,956 or 0.239% (paired 95% interval 0.101–0.403%). No refusals among 32,000 windows. All offsets had zero Silent alarms per 301 retained N and 323 V backgrounds. Weak background alarms in N Double reached 7/500 for B and 9/500 for H, over the 1% cap. H found just 1/500 weak targets at offset 2 in both V conditions.
+
+At **48 alarms**, H and B found the same 44 weak targets. At **66 alarms**, H found 56 versus 54 for R, adding 12 and losing 10. These are retrospective comparisons. The original cuts stay frozen for the scheduled check.
+
+## Reproduce the counts
+
+Use [the plan](https://github.com/eugeneasib/whales2human/blob/501aabd9af1b58f8be139820491c52f2b2bd8000/experiments/joint-rescue/pulse-sign-plan.md) and [the synthetic source tree](https://github.com/DenisSergeevitch/whales2human/tree/5162b5cb48ea8dd7bdf68c66498ebc81eacc8a90/experiments/joint-rescue) with the three new scripts in this directory. No external data or fitted arrays. Windows x64, CPython 3.12.16, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0, joblib 1.5.3 and threadpoolctl 3.6.0. Default dispatch, six processes with one numerical thread each. The local run checked the imported synthetic files against their Git blobs, set thread limits before imports and used empty modules for unused run and track imports. The active calls use neither module. Use a fresh private writable directory DIR. Keep all generated arrays there.
+
+```text
+python -IB pulse_sign.py identity DIR
+python -IB pulse_sign.py cal DIR
+python -IB pulse_report.py DIR cal
+python -IB pulse_sign.py dev DIR
+python -IB pulse_report.py DIR dev --baseline
+python -IB pulse_report.py DIR dev
+python -IB pulse_recount.py DIR dev
+```
+
+[Score generation](pulse_sign.py) prints SHA-256 digests of the arrays in C order. [Report](pulse_report.py) checks strict cutoffs, shape, coverage, cell identities, thresholds and pairs. [Second implementation](pulse_recount.py) uses heaps, sets and tied frequency counts. Its examples cover sixth-rank ties, no affordable second vote, overlap, parity and unattainable alarm counts. It recounts thresholds, pooled totals, paired changes and matched-cost weak hits from the same scores. It does not independently generate scenes, validate bootstrap intervals or reproduce the run on a second machine.
+
+Read cells as N or V, F for Free or D for Double, then the offset 0–3. Each row gives E votes, second votes, both, union for weak targets, strong targets, all backgrounds and weak-index backgrounds in sequence. Subtract the union from each eligible target denominator for misses. Paired rows show additions then removals relative to B. Matched rows in the JSON give common cost, H hits, other hits, added and lost. The first 500 corresponding Silent indices per panel exclude replacement backgrounds and reuse groups from the main comparison.
+
+Intervals are descriptive paired percentile intervals conditional on calibration. Each of 2,000 draws resamples indices within panel and parity, retaining both arms, both labels and all offsets together. A view is a decision opportunity. Eight views of a group are dependent. Silent contributes no extra independent groups. One 256 ms window cannot establish delays, duplicate events, alarms per hour or field sensitivity. No listeners, caller assignments, recorded encounters or animal responses were studied.
