@@ -66,7 +66,7 @@ In 2014–2016 two of the three closer comparisons shrink the pause to 0.89, and
 
 ## Nearby questions
 
-- **Does a hunting whale stop clicking after another whale's coda?** Not seen. Off Hawaii there were 70 pauses in 448 cases, 1.1 points fewer than by habit ([T-2256](../failed/coda-hush.md)), off Dominica none in 34 ([T-2415](../failed/coda-echolocation-pause.md)). Off Hawaii, at a 10% chance of a pause per pairing of a coda with a track, the [repeated checks](../../experiments/track-persistence/README.md) passed in 68 of 200 trials with fresh draws and 28 with a single draw per track. These are upper limits for the full test. They give no share of whales.
+- **Does a hunting whale stop clicking after another whale's coda?** Not seen. Off Hawaii there were 70 pauses in 448 cases, 1.1 points fewer than by habit ([T-2256](../failed/coda-hush.md)), off Dominica none in 34 ([T-2415](../failed/coda-echolocation-pause.md)). Off Blake Escarpment a planned test of 402 cases of a listener at a coda cannot tell: 1.2 in 100 more than usual (−7.8 to +10.2, [T-3198](../failed/coda-answer.md)). Off Hawaii, at a 10% chance of a pause per pairing of a coda with a track, the [repeated checks](../../experiments/track-persistence/README.md) passed in 68 of 200 trials with fresh draws and 28 with a single draw per track. These are upper limits for the full test. They give no share of whales.
 - **Is there a coda after which the listener is silent for a minute?** No kind of coda foretold it ([T-1661](../failed/closing-word.md)). The same test notices people's goodbyes on the telephone in only 33 to 60 of 100 samples ([T-2499](goodbye-control.md)).
 - **Who calls next?** When less than a second lies between two listed codas, the next one is credited to another whale in 145 of 148 cases. From about 2.5 to 10 s the length of the gap tells nothing more ([T-1268](shared-pause.md)).
 
@@ -74,7 +74,7 @@ In 2014–2016 two of the three closer comparisons shrink the pause to 0.89, and
 
 | Page | Asked | Answer |
 | --- | --- | --- |
-| [T-124](reply-gap.md) | Do whales avoid quick replies? | Yes, 0.49 of chance, and travel time does not explain it |
+| [T-124](reply-gap.md) | Do whales avoid quick replies? | Unresolved. Wearers made 0.49 times as many quick starts as in the shuffles. Travel time cannot explain this, but [its own pause](own-cycle.md) explains most of the shortage in a separate comparison |
 | [T-465](own-cycle.md) | Is it just the wearer's own rhythm? | Mostly |
 | [T-1935](one-whale-ranges.md) | Was the range of T-465 wide enough? | No. It now includes 1 |
 | [T-516](may-own-cycle.md) | Does the rest exist in 2018? | Yes, 0.68, small sample |
