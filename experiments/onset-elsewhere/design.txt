@@ -1,7 +1,7 @@
 === RULES AND CONSTANTS ===
 away_deg=15.0  quiet_s=90.0  window_s=60.0  steady_scatter=0.06
-fit_min=70.0  noise_max=-40.0  vac_double_interval=1.4  vac_double_low=0.9  sperm_pulses_min_share=0.15
-min_full_minutes=5  m4_candidate_mins=2  m4_df=0  m8_candidate_mins=6  night_utc=23:00-11:59
+fit_min=70.0  noise_max=-40.0  vac_double_interval=1.4  vac_double_low=0.9
+min_full_minutes=5  m4_candidate_mins=2  m4_df=0  m8_candidate_mins=6  min_complete_pairs=3  night_utc=23:00-11:59
 lifted_VAC2018-510=20190711T134700Z
 lifted_VAC2019-510=20200630T164700Z
 
@@ -27,7 +27,8 @@ t2038_all_3_seasons:  recs=9379  cases=1606  weeks=79
 beg_spaced_90s_with_whale_15deg: non_nec=74  virginia_canyons=51
 raw_pairs=94  drop_vac_double=4  drop_other_screen=0  after_likely=90  drop_partial_after_min=13  after_full_mins=77  drop_m4_zero_df=7  kept_minute_h=70
 kept_minute_h_by_full_minutes: M=8:63, M=18:7
-minute_presence_non_nec_70: both=26  before_only=9  after_only=14  neither=21
+minute_presence_non_nec_70: both=26  not_both=44  both_with_3_or_more_complete_pairs=17  both_with_fewer=9
+short_last_minute_kept_where_tables_hold_it: non_nec=83  both=36  independent=80 (50 beginnings, 24 weeks)  independent_non_vac=23
 
 === DESIGN COUNTS BY PLACE AND SUMMARY GROUP ===
 Place / Group                            Deps   Recs  Slow      Raw (b, w)    Min-H (b, w)   Both (w) Steady (w)

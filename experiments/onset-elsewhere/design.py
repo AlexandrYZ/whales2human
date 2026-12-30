@@ -7,8 +7,12 @@ minute tables of T-2986 (experiments/whale-minutes/).
 Standard library only. Reads ONLY recording metadata, slow-row metadata,
 whale metadata, minute row presence (never click counts), and T-2038
 recording/bout/listener counts (never clicks_in_5s or pace_in_10s_ms).
-Never computes, holds or prints any comparison of listener activity after
-a beginning with activity before it.
+
+A minute row exists only from about 30 s before a whale's steady clicking to
+30 s after it (experiments/whale-minutes/tables.py), so its presence is a coarse
+sign of activity. Presence is used only in counts that do not say on which side
+of a beginning a row is missing. Never prints listener activity after a
+beginning against activity before it.
 """
 
 import csv
@@ -53,7 +57,6 @@ FIT_MIN = 70.0
 NOISE_MAX = -40.0
 VAC_DOUBLE_INTERVAL = 1.4
 VAC_DOUBLE_LOW = 0.9
-SPERM_PULSES_MIN_SHARE = 0.15
 LIFTED = {
     "VAC2018-510": "20190711T134700Z",
     "VAC2019-510": "20200630T164700Z",
@@ -63,6 +66,16 @@ LIFTED = {
 # against m0 - 1 over candidate minutes 1 .. M - 2. A 2-parameter OLS line
 # (C = a + b * B) requires M - 2 >= 3 candidate minutes (M >= 5 full minutes).
 MIN_FULL_MINUTES = 5
+
+# full minutes = floor(seconds / 60), so a last minute of 53-59 s is dropped. The
+# tables do hold it in recordings of 293-299 and 1,139 s; the second reading
+# below keeps it there. No recording of 533-539 s has a row for its ninth minute.
+SHORT_LAST_S = 53
+NO_ROW_FOR_LAST = 8
+
+# Complete (minute before, minute after) pairs a two-parameter line needs to
+# keep one degree of freedom.
+MIN_COMPLETE_PAIRS = 3
 
 # Caller-side UTC night window off Virginia (23:00-11:59 UTC).
 NIGHT_HOURS_UTC = frozenset({23, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11})
@@ -208,6 +221,9 @@ def main():
 
     exclusions = Counter()
     min_presence = Counter()
+    kept_last = Counter()
+    kept_last_begs = set()
+    kept_last_wks = set()
     case_lengths = Counter()
     caller_meta = defaultdict(Counter)
     vac_cases_night = 0
@@ -241,24 +257,14 @@ def main():
         whale_rows = read_gz("whales", name, hashes)
         min_present = read_minute_presence(name, hashes)
 
-        # T-2986 double-click exclusion and 19-day Virginia Canyons pulse-share update
-        day_pulses = defaultdict(list)
+        # T-2986 double-click exclusion
         is_double = {}
         for w in whale_rows:
             rec = w["recording"]
             wid = int(w["whale"])
             iv = float(w["interval"]) if w["interval"] else float("nan")
             lw = float(w["low"]) if w["low"] else float("nan")
-            dbl = (name in VAC_16K) and (iv >= VAC_DOUBLE_INTERVAL) and (lw >= VAC_DOUBLE_LOW)
-            is_double[(rec, wid)] = dbl
-            if not dbl:
-                day_pulses[rec[:8]].append(bool(w["pulses"]))
-        day_kind = {}
-        for day, flags in day_pulses.items():
-            k = days_raw.get((name, day), "")
-            if k == "sperm" and flags and (sum(flags) / len(flags)) < SPERM_PULSES_MIN_SHARE:
-                k = ""
-            day_kind[day] = k
+            is_double[(rec, wid)] = (name in VAC_16K) and (iv >= VAC_DOUBLE_INTERVAL) and (lw >= VAC_DOUBLE_LOW)
 
         whales_by_rec = defaultdict(list)
         for w in whale_rows:
@@ -293,12 +299,13 @@ def main():
             rmeta = recs[rec]
             secs = int(float(rmeta["seconds"]))
             full_mins = secs // 60
+            mins_kept = full_mins + int(secs % 60 >= SHORT_LAST_S and full_mins != NO_ROW_FOR_LAST)
             fit_val = float(rmeta["fit"]) if rmeta["fit"] else -1.0
             noise_val = float(rmeta["noise"]) if rmeta["noise"] else 0.0
             day = rec[:8]
             hr = int(rec[9:11])
             is_night = hr in NIGHT_HOURS_UTC
-            dk = day_kind.get(day, days_raw.get((name, day), ""))
+            dk = days_raw.get((name, day), "")
             lifted = (name in LIFTED) and (rec >= LIFTED[name])
             rec_ok = (dk != "other") and (fit_val >= FIT_MIN) and (noise_val <= NOISE_MAX) and (not lifted)
 
@@ -336,6 +343,17 @@ def main():
                 if name == "WIL2020-371" and is_beg60:
                     wil2020_raw_pairs += len(raw_whales)
 
+                if name not in NEC and spaced and 1 <= m0 <= mins_kept - 2 and mins_kept >= MIN_FULL_MINUTES:
+                    for w in lik_whales:
+                        mp = min_present[(rec, int(w["whale"]))]
+                        kept_last["all"] += 1
+                        kept_last["both"] += int((m0 - 1) in mp and (m0 + 1) in mp)
+                        if name not in UNCERTAIN:
+                            kept_last["indep"] += 1
+                            kept_last_begs.add((name, rec, t))
+                            kept_last_wks.add(wk)
+                            kept_last["indep_non_vac"] += int(place != VAC_PLACE)
+
                 if name not in NEC and is_beg60:
                     for w in raw_whales:
                         wid = int(w["whale"])
@@ -365,15 +383,11 @@ def main():
                         else:
                             kept_indep_dates_by_dep[name].add(day)
                         mp = min_present[(rec, wid)]
-                        hb = (m0 - 1) in mp
-                        ha = (m0 + 1) in mp
-                        key = (
-                            "both" if (hb and ha) else
-                            "before_only" if hb else
-                            "after_only" if ha else
-                            "neither"
-                        )
-                        min_presence[key] += 1
+                        both = (m0 - 1) in mp and (m0 + 1) in mp
+                        min_presence["both" if both else "not_both"] += 1
+                        if both:
+                            pairs = sum((c - 1) in mp and (c + 1) in mp for c in range(1, full_mins - 1))
+                            min_presence["both_fit" if pairs >= MIN_COMPLETE_PAIRS else "both_no_fit"] += 1
 
                 n_mba = sum(
                     ((m0 - 1) in min_present[(rec, int(w["whale"]))] and (m0 + 1) in min_present[(rec, int(w["whale"]))])
@@ -407,8 +421,8 @@ def main():
     # ------------------------------------------------------------------ output
     print("=== RULES AND CONSTANTS ===")
     print(f"away_deg={AWAY_DEG:.1f}  quiet_s={QUIET_S:.1f}  window_s={WINDOW_S:.1f}  steady_scatter={STEADY_SCATTER:.2f}")
-    print(f"fit_min={FIT_MIN:.1f}  noise_max={NOISE_MAX:.1f}  vac_double_interval={VAC_DOUBLE_INTERVAL:.1f}  vac_double_low={VAC_DOUBLE_LOW:.1f}  sperm_pulses_min_share={SPERM_PULSES_MIN_SHARE:.2f}")
-    print(f"min_full_minutes={MIN_FULL_MINUTES}  m4_candidate_mins=2  m4_df=0  m8_candidate_mins=6  night_utc=23:00-11:59")
+    print(f"fit_min={FIT_MIN:.1f}  noise_max={NOISE_MAX:.1f}  vac_double_interval={VAC_DOUBLE_INTERVAL:.1f}  vac_double_low={VAC_DOUBLE_LOW:.1f}")
+    print(f"min_full_minutes={MIN_FULL_MINUTES}  m4_candidate_mins=2  m4_df=0  m8_candidate_mins=6  min_complete_pairs={MIN_COMPLETE_PAIRS}  night_utc=23:00-11:59")
     for dep, ts in sorted(LIFTED.items()):
         print(f"lifted_{dep}={ts}")
 
@@ -449,8 +463,13 @@ def main():
     )
     print("kept_minute_h_by_full_minutes: " + ", ".join(f"M={m}:{c}" for m, c in sorted(case_lengths.items())))
     print(
-        f"minute_presence_non_nec_70: both={min_presence['both']}  before_only={min_presence['before_only']}  "
-        f"after_only={min_presence['after_only']}  neither={min_presence['neither']}"
+        f"minute_presence_non_nec_70: both={min_presence['both']}  not_both={min_presence['not_both']}  "
+        f"both_with_3_or_more_complete_pairs={min_presence['both_fit']}  both_with_fewer={min_presence['both_no_fit']}"
+    )
+    print(
+        f"short_last_minute_kept_where_tables_hold_it: non_nec={kept_last['all']}  both={kept_last['both']}  "
+        f"independent={kept_last['indep']} ({len(kept_last_begs)} beginnings, {len(kept_last_wks)} weeks)  "
+        f"independent_non_vac={kept_last['indep_non_vac']}"
     )
 
     print("\n=== DESIGN COUNTS BY PLACE AND SUMMARY GROUP ===")
