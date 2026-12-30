@@ -128,5 +128,6 @@ Once, after this plan was public in `179faa92c` and the gates in `a56dba86bd`. R
 - **Section 2 does not say which recordings make the chain of an encounter.** We used those with a pair (17). With all recordings there are 13, the largest holds 31 of 81, and gate 1 says stop.
 - **Section 2 does not say how the peak "at the other's spacing" is read:** the highest value within 0.07 ms.
 - Some rows are rapid trains with gaps under 0.1 s and may be no codas.
+- `plants.py` counts a plant by the pulses and the rhythm alone and by its planted second (found by @abarsegov in review). With the whole rule and the second as found r is .44 (.29 to .59) ([replay](near-replay.txt)).
 
 [After the check](again.txt).

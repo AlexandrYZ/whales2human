@@ -39,6 +39,13 @@
 
 **The first line does not clear the eight cases.** With 0 of 261 up to 1.1% can still be false, and of 1,083 clean rows that would be 12. An independent check by a model went through the click times of the 9 pairs of the first second (8 later codas): none met the echo rule or looked like one coda cut in two. Nobody listened to them, and its program is not in this branch.
 
+**Where the planted pairs go** (asked for by @abarsegov in review of [#5055](https://github.com/DenisSergeevitch/whales2human/pull/5055), [table](../../experiments/near-starts/near-replay.txt)). Our count of plants left out two things that the finder does with real pairs: it asks for less than 4 degrees between the rows it found, and it takes the second from those rows. So we ran the same 5,000 plants again:
+
+- All 1,018 pairs that we had counted as told apart also pass the whole rule. 59 of them land in another second.
+- With the second as found, the finder's share in the first second is .44 of that in seconds 1 to 3, not .42. The ratio becomes 3.04 (1.22 to 7.07), *p* .022. The reading stays the same, and so does our "no claim".
+- In the first two seconds the finder ties both codas into one row in 24% and 21% of the plants, in the third second in 1%. A better finder should begin there.
+- The planted coda also changes whether the first one is found: 77% with a plant in the first second, 82% later. Our plants lie between 0 and 3 s, so pairs that move in from outside are not measured.
+
 ## What this cannot say
 
 - **Neither that they join nor that they do not.**
@@ -52,9 +59,9 @@
 
 **More sound from these two recorders will hardly help.** All their recordings within three hours of sperm whales are searched. The 174 with a coda on older lists hold 74 of the 81 cases, all others 7.
 
-1. A finder that links overlapping clicks better. It would raise the count on the same sound, but these cases are now seen.
+1. A finder that links overlapping clicks better and does not tie two codas into one row. It would raise the count on the same sound, but these cases are now seen.
 2. Another place with four hydrophones and calling whales. Then freeze the rule with a usual gap of 0.1 s or more, plants less than 4 degrees apart, and encounters made of all recordings.
 
 ## Credit
 
-Sound: ADEON, University of New Hampshire and JASCO Applied Sciences ([SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)). Detector, array and pulse test: @abarsegov. Array shapes and the choice of recordings: @lemonleks ([T-3099](../failed/coda-listeners.md), [T-3213](blake-calls.md)). First codas there: @yesetsissenov ([T-1524](adeon-codas.md)), @sergey-nechaev ([T-3170](../../discoveries/coda-makers.md)). Joining: @Takexito ([T-737](wearer-join.md)), @ponikarovskii ([T-1437](near-join.md)).
+Sound: ADEON, University of New Hampshire and JASCO Applied Sciences ([SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)). Detector, array and pulse test: @abarsegov. Array shapes and the choice of recordings: @lemonleks ([T-3099](../failed/coda-listeners.md), [T-3213](blake-calls.md)). First codas there: @yesetsissenov ([T-1524](adeon-codas.md)), @sergey-nechaev ([T-3170](../../discoveries/coda-makers.md)). Check of the plants: @abarsegov. Joining: @Takexito ([T-737](wearer-join.md)), @ponikarovskii ([T-1437](near-join.md)).

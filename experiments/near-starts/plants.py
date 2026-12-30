@@ -87,13 +87,14 @@ def sound(folder, key, a, b):
     return soundfile.read(pathlib.Path(folder) / f"{key[0]}_{key[1]}.flac", start=a, stop=int(b * FS), dtype="float32", always_2d=True)[0].T.copy(), a / FS
 
 
-def plant_one(job):
+def mixed(job):
+    """For each lag: the lag, the rows found in the mixture, the numbers of the rows that hold the first and the planted coda"""
     import listen
 
-    e, a, b, folder, lags = job
+    _, a, b, folder, lags = job
     x0, start = sound(folder, a["key"], a["t"][0] - 2, a["t"][0] + 9)
     y, first = sound(folder, b["key"], b["t"][0] - 0.1, b["t"][-1] + 0.2)
-    out, cal, ta = [], listen.array(*a["key"]), a["t"] - start
+    cal, ta = listen.array(*a["key"]), a["t"] - start
     for lag in lags:
         tb = ta[0] + lag + b["t"] - b["t"][0]
         if tb[-1] + 0.5 > x0.shape[1] / FS:
@@ -104,14 +105,20 @@ def plant_one(job):
             if i >= 0 and i + len(TAPER) <= y.shape[1]:
                 x[:, j : j + len(TAPER)] += y[:, i : i + len(TAPER)] * TAPER
         some = voices.rows(voices.table(x, cal))
-        i, j = found(some, ta), found(some, tb)
+        yield lag, some, found(some, ta), found(some, tb)
+
+
+def plant_one(job):
+    e, a, b, *_ = job
+    out = []
+    for lag, some, i, j in mixed(job):
         ok = i is not None and j is not None and i != j and voices.two(some[i], some[j]) and not voices.echo(some[i], some[j])
         gap = some[j]["t"][0] - some[i]["t"][-1] if ok else 0
         out.append((e, f"{lag:.4f}", int(i is not None), int(j is not None), int(ok), int(ok and not 0 <= gap < 0.5), f"{abs(a['spacing'] - b['spacing']):.3f}"))
     return out
 
 
-def plant(clicks, folder, out, jobs, number, near=None):
+def trials(clicks, folder, number, near=None):
     """near: only codas whose directions lie less than so many degrees apart, as the pair rule asks. Added after the score, the plan's plants forgot it"""
     import inputs
     import lander
@@ -143,6 +150,11 @@ def plant(clicks, folder, out, jobs, number, near=None):
         a, b = choice[e][rng.integers(len(choice[e]))]
         work.append((e, a, b, folder, rng.uniform(0, 3, size)))
     print(len(codas), "clean listed codas,", sum(map(len, choice.values())), "pairs of two whales in", len(choice), "encounters", flush=True)
+    return work
+
+
+def plant(clicks, folder, out, jobs, number, near=None):
+    work = trials(clicks, folder, number, near)
     with multiprocessing.get_context("fork").Pool(int(jobs)) as pool:
         rows = [r for some in pool.imap(plant_one, work, chunksize=4) for r in some]
     with gzip.open(out, "wt", newline="") as f:
