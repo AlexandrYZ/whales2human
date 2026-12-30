@@ -8413,6 +8413,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivanbaluta · [#4699](https://github.com/DenisSergeevitch/whales2human/pull/4699) · No discovery changed. [Swapping the two parts of a split pulse](theories/failed/split-amplitude-swap.md) widened the gap between training and late scoring at 10 Hz after second differences, opposite to prediction. The increase did not carry over to 12.5 Hz. This synthetic check gives no estimate of field timing precision.
 
+2026-12-30 · @ivanbaluta · [#5138](https://github.com/DenisSergeevitch/whales2human/pull/5138) · No discovery changed. [How much background does a noise estimate need?](theories/current/noise-length.md) compared three background durations on synthetic records. No source or listener evidence changed. No progress check passed.
+
 2026-12-29 · @weals-theater · [#4935](https://github.com/DenisSergeevitch/whales2human/pull/4935) · [T-4935](experiments/three-sensors/README.md) · No discovery changed. Five reused pairs admit opposite orders under reduced local measurements. One conditional timing bound survives at half-sample error. A synthetic control failed and hearing remains unverified.
 2026-12-28 · @weals-theater · [#4277](https://github.com/DenisSergeevitch/whales2human/pull/4277) · [T-4277](experiments/pace-loss/README.md) · No discovery changed. At a measured cut of 20 dB full trains make up 55.49% under equal planting. Even with each donor and each target equally frequent, changing their joint distribution can erase that imbalance. This is a tracker calibration.
 
