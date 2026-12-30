@@ -69628,6 +69628,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4743 · Second spectral peak dispersion (meandist_pk2) vs. coda duration in Galapagos codas (S03) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s03-pk2-disp-vs-duration.md) · [Frozen plan](s03-pk2-disp-vs-duration/plan.md) · [Score](s03-pk2-disp-vs-duration/score.py) · [Independent check](s03-pk2-disp-vs-duration/check.py) · [PR #4743](https://github.com/DenisSergeevitch/whales2human/pull/4743)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s03-pk2-disp-vs-duration/score.py --self-test
+python3 experiments/s03-pk2-disp-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s03-pk2-disp-vs-duration.json"
+python3 experiments/s03-pk2-disp-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s03-pk2-disp-vs-duration.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.1378` (`p=0.1333`, `19` units, `222` items), `CHECK_PASS max_diff=2.776e-17`.
+
 ### T-4742 · Second spectral peak (mean_pk2) vs. click count in Galapagos codas (S03) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s03-pk2-vs-nclicks.md) · [Frozen plan](s03-pk2-vs-nclicks/plan.md) · [Score](s03-pk2-vs-nclicks/score.py) · [Independent check](s03-pk2-vs-nclicks/check.py) · [PR #4742](https://github.com/DenisSergeevitch/whales2human/pull/4742)
