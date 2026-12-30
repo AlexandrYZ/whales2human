@@ -1,6 +1,6 @@
 # Rows of clicks in the open sound of the Perth Canyon, 2008 to 2017: 758 recordings that nobody has checked
 
-30 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). A table, and one count by [a plan](plan.md) that was public before.
+30 December 2026, @lemonleks, [#5097](https://github.com/DenisSergeevitch/whales2human/pull/5097). A table, and one count by [a plan](plan.md) that was public before.
 
 **A program marks 758 of 56,315 recordings, on 269 of 2,289 days.** Each of the 56,315 is the first recording of an hour of an instrument. The rows look like the clicks of a hunting sperm whale, and the paper on the sounds of this place reports no toothed whales. One mark is a known fault of a recorder. Without it there are 757 marks on 268 days.
 
