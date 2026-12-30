@@ -786,6 +786,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-5041 · Forecasting again after a new wearer start](race-update.md) · [#5041](https://github.com/DenisSergeevitch/whales2human/pull/5041) · The published pairing forbids 161 supported repeat decisions if both delays predict the same stream. The two original aggregate fits still hold.
 
+[T-5047 · Can a common pairing support enough repeat decisions?](repeat-budget.md) · [#5047](https://github.com/DenisSergeevitch/whales2human/pull/5047) · Both next-role fractions fit, but reissuing an unchanged C clock leaves too few expected repeats. Test a changed clock on independent dates.
+
 [T-4238 · The break may be a missing start](rebuild-runs.md) At 28 bad listed rows, 117 missed starts can erase the positive excess if ten-second boundaries are recomputed. Verify timing and coverage at the breaks.
 
 [T-4235 · Can hidden turns explain both sensors?](turn-average.md) Four readings can be needed to bound the spread of orientations that would explain two averaged vectors. Test a measured filter and independent arrivals. The bound failed the timing criterion.
