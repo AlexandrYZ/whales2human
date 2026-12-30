@@ -4,12 +4,12 @@
 theories/current/chance-summary.md
   646 numbers on 83 lines with a linked file: 643 found, 2 found rounded, 1 not found
   not looked up: 22 years or days of a date, 16 numbers on lines without a linked file
-  167 links to files and folders here: 0 do not lead where they say, 0 lead to a folder or to a file that is not read, 2 lead to a file with more than 1000 different numbers, which is not used
+  168 links to files and folders here: 0 do not lead where they say, 0 lead to a folder or to a file that is not read, 2 lead to a file with more than 1000 different numbers, which is not used
   line 1: 392 has no linked file on its line
   line 3: 5.2 has no linked file on its line
   line 3: 4 has no linked file on its line
   line 11: .05 has no linked file on its line
-  line 84: 80% not on theories/failed/galapagos-clock.md  (but on tools/null-bench.md, linked on line 7; theories/current/fair-chance.md, linked on line 7; theories/current/descent-partners.md, linked on line 16; and 50 more)
+  line 84: 80% not on theories/failed/galapagos-clock.md  (but on tools/null-bench.md, linked on line 7; theories/current/fair-chance.md, linked on line 7; theories/current/descent-partners.md, linked on line 16; and 51 more)
   line 95: .0242 found only as a longer number that rounds to it
   line 95: .0786 found only as a longer number that rounds to it
   line 121: 85 has no linked file on its line
@@ -26,7 +26,7 @@ theories/current/chance-summary.md
   line 130: 392 has no linked file on its line
 
 What a found number is worth
-  numbers of one or two digits: on a file linked on another line of the guide 22483 of 54412 (41%); still found with the last digit raised by one 254 of 404 (63%)
-  numbers of three digits or more: on a file linked on another line of the guide 1870 of 32674 (6%); still found with the last digit raised by one 32 of 242 (13%)
+  numbers of one or two digits: on a file linked on another line of the guide 22777 of 54798 (42%); still found with the last digit raised by one 259 of 404 (64%)
+  numbers of three digits or more: on a file linked on another line of the guide 1952 of 32907 (6%); still found with the last digit raised by one 32 of 242 (13%)
 
 1 pages, 1 numbers or links to look at by hand.
