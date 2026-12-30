@@ -132,6 +132,13 @@ decision time. It is no basis for a new forecast.
   both errors to printed precision for each release, both collapses
   and all four shifts. This checks arithmetic on the same observations.
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [two faults in the rows of
+S19A](../../experiments/s19a-rows/README.md) repaired no omission gives
+a loss any more, the savings are 0 to +.0015. With the joined codas cut
+apart too the program stops at a check of its own.
+
 A shallow wearer can already be turning or sharing activity with a
 caller. Local labels can pool whales, and these tables cannot verify
 echoes, direct paths or hearing. Missing marks cannot show silence.
