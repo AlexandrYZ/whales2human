@@ -3,6 +3,7 @@
 python3 people.py choose WORK          WORK/people-list.csv: the recordings of plan.md, from the names of all files and the tables of the analysts. Opens no sound
 python3 people.py read WORK K N        every N-th of people-list.csv here: its first 200 s, brought down to 6,000 samples a second. WORK/people-K.csv. Prints no answer
 python3 people.py tell WORK            WORK/people.csv and the count, once
+python3 people.py after                looked at afterwards, from people.csv: where are the marks that people do not have?
 """
 
 import io
@@ -12,6 +13,7 @@ import sys
 import urllib.parse
 import urllib.request
 
+import numpy as np
 import pandas as pd
 import soundfile
 from scipy import signal
@@ -147,5 +149,25 @@ def tell(work):
     print(b[b.mark].sort_values("score", ascending=False)[["people", "week", "begin", "score", "clicks", "interval", "change", "over"]].to_string(index=False))
 
 
+def after():
+    q = pd.read_csv(HERE / "people.csv", parse_dates=["begin"])
+    e = labels()
+    e = e[e.code == "Pm"]
+    q = q.assign(mark=q.score >= 15, place=q.week.str.rsplit("_", n=2).str[0].str.upper())
+    first, last = q.groupby("week").begin.min(), q.groupby("week").begin.max()
+    here = {w: e[(e.place == w.rsplit("_", 2)[0].upper()) & (e.end > first[w] - FAR) & (e.begin < last[w] + pd.Timedelta(hours=1))] for w in first.index}
+    b = q[q.people != "sperm whale"].copy()
+    b["whales"] = [len(here[w]) > 0 for w in b.week]
+    for has, say in ((True, "weeks in which people marked sperm whales"), (False, "weeks in which they marked none")):
+        z = b[b.whales == has]
+        print(f"{z.week.nunique()} {say}: the ear marks {z.mark.sum()} of the {len(z)} recordings without one")
+    m = b[b.mark].copy()
+    m["hours_to_the_next_encounter"] = [round(min(max((x.begin - t).total_seconds(), (t - x.end).total_seconds(), 0) for x in here[w].itertuples()) / 3600, 1) for w, t in zip(m.week, m.begin)]
+    print(m.sort_values("begin")[["week", "begin", "people", "score", "clicks", "interval", "over", "hours_to_the_next_encounter"]].to_string(index=False))
+    f = b[b.whales & ~b.mark]
+    f = [min(max((x.begin - t).total_seconds(), (t - x.end).total_seconds(), 0) for x in here[w].itertuples()) / 3600 for w, t in zip(f.week, f.begin)]
+    print(f"hours to the next encounter, in the middle: {m.hours_to_the_next_encounter.median():.1f} for the {len(m)} marked, {np.median(f):.1f} for the {len(f)} others of these weeks")
+
+
 if __name__ == "__main__":
-    {"choose": choose, "read": run, "tell": tell}[sys.argv[1]](*sys.argv[2:])
+    {"choose": choose, "read": run, "tell": tell, "after": after}[sys.argv[1]](*sys.argv[2:])

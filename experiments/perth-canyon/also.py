@@ -16,7 +16,7 @@ def every():
     """All hours in the sea, the pilot too"""
     q = read.check(HERE / "hours")
     q = q[q.low >= SEA].assign(mark=lambda t: (t.score >= SCORE).astype(int))
-    return q.assign(day=q.begin.dt.floor("D"), hour=q.begin.dt.floor("h")).sort_values(["deployment", "begin"], ignore_index=True)
+    return q.assign(day=q.hour.dt.floor("D")).sort_values(["deployment", "begin"], ignore_index=True)
 
 
 def visits(q, apart=24):
@@ -48,19 +48,19 @@ def main(out):
     long = (v["last"] - v["first"]).dt.total_seconds() / 3600
     if len(v):
         lines += [f"{len(v)} visits (no pause of a day), marks in one: middle {v.marks.median():.0f}, most {v.marks.max()}; hours from first to last: middle {long.median():.0f}, most {long.max():.0f}"]
-    month = q.assign(month=q.begin.dt.strftime("%Y-%m")).groupby(["deployment", "month"]).agg(days=("day", "nunique"), hours=("mark", "size"), marked=("mark", "sum"), noise=("noise", "median")).reset_index()
-    month["days_marked"] = q[q.mark == 1].assign(month=lambda t: t.begin.dt.strftime("%Y-%m")).groupby(["deployment", "month"]).day.nunique().reindex(pd.MultiIndex.from_frame(month[["deployment", "month"]]), fill_value=0).to_numpy()
+    month = q.assign(month=q.hour.dt.strftime("%Y-%m")).groupby(["deployment", "month"]).agg(days=("day", "nunique"), hours=("mark", "size"), marked=("mark", "sum"), noise=("noise", "median")).reset_index()
+    month["days_marked"] = q[q.mark == 1].assign(month=lambda t: t.hour.dt.strftime("%Y-%m")).groupby(["deployment", "month"]).day.nunique().reindex(pd.MultiIndex.from_frame(month[["deployment", "month"]]), fill_value=0).to_numpy()
     month.to_csv(out / "months.csv", index=False)
-    one = q.groupby(q.begin.dt.month).agg(hours=("mark", "size"), marked=("mark", "sum"), noise=("noise", "median"))
+    one = q.groupby(q.hour.dt.month).agg(hours=("mark", "size"), marked=("mark", "sum"), noise=("noise", "median"))
     lines += ["month of the year: " + ", ".join(f"{i}: {100 * r.marked / r.hours:.1f}% of {int(r.hours)} (noise {r.noise:.0f})" for i, r in one.iterrows())]
-    local = (q.begin + pd.Timedelta(hours=8)).dt.hour  # Perth has no summer time in these years but until 29 March 2009
+    local = (q.hour + pd.Timedelta(hours=8)).dt.hour  # Perth has no summer time in these years but until 29 March 2009
     one = q.groupby(local // 3 * 3).agg(hours=("mark", "size"), marked=("mark", "sum"), noise=("noise", "median"))
     lines += ["hour of the day, UTC and 8 hours: " + ", ".join(f"{i} to {i + 3}: {100 * r.marked / r.hours:.1f}% (noise {r.noise:.0f})" for i, r in one.iterrows())]
-    year = q.assign(year=q.begin.dt.year + (q.begin.dt.month == 12), half=np.where(q.begin.dt.month.isin((12, 1, 2, 3, 4, 5)), "December to May", "June to November")).groupby(["year", "half"]).mark.agg(["size", "sum"])
+    year = q.assign(year=q.hour.dt.year + (q.hour.dt.month == 12), half=np.where(q.hour.dt.month.isin((12, 1, 2, 3, 4, 5)), "December to May", "June to November")).groupby(["year", "half"]).mark.agg(["size", "sum"])
     lines += [f"{y}, {h}: {r['sum']} of {r['size']} hours, {100 * r['sum'] / r['size']:.2f}%" for (y, h), r in year.iterrows()]
     lines += two(q)
     top = q[q.mark == 1].sort_values("score", ascending=False).drop_duplicates(["deployment", "day"]).head(20)
-    top.assign(url=lambda t: f"https://{read.HOST}/{read.ROOT}" + t.deployment + "/" + t.begin.dt.strftime("%Y%m%d") + "/raw/" + t.file + ".DAT")[["deployment", "begin", "score", "clicks", "interval", "start", "end", "over", "url"]].to_csv(
+    top.assign(url=lambda t: f"https://{read.HOST}/{read.ROOT}" + t.deployment + "/" + t.hour.dt.strftime("%Y%m%d") + "/raw/" + t.file + ".DAT")[["deployment", "begin", "score", "clicks", "interval", "start", "end", "over", "url"]].to_csv(
         out / "clearest.csv", index=False
     )
     (out / "also.txt").write_text("\n".join(lines) + "\n")

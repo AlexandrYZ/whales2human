@@ -25,10 +25,10 @@ MORE, LESS = "more from December to May", "more from June to November"
 def hours(marks=True):
     """One row for each hour that counts. Without `marks` the answers of the program are taken out"""
     q = read.check(HERE / "hours")
-    q["day"] = q.begin.dt.floor("D")
+    q["day"] = q.hour.dt.floor("D")
     two = np.datetime64("2016-09-24")  # from here on there are two instruments, and the new one counts
-    q = q[(q.low >= SEA) & ~q.begin.dt.day.isin((1, 15)) & ~q.day.isin(SEEN) & ~((q.deployment == "3445") & (q.day >= two)) & ~((q.deployment == "3444") & (q.day < two))]
-    q = q[q.groupby(["deployment", "day"]).begin.transform("size") >= 20]
+    q = q[(q.low >= SEA) & ~q.day.dt.day.isin((1, 15)) & ~q.day.isin(SEEN) & ~((q.deployment == "3445") & (q.day >= two)) & ~((q.deployment == "3444") & (q.day < two))]
+    q = q[q.groupby(["deployment", "day"]).hour.transform("nunique") >= 20]
     q["warm"] = q.day.dt.month.isin(WARM)
     halves = q.groupby(["deployment", "warm"]).day.nunique().unstack(fill_value=0).reindex(columns=[False, True], fill_value=0)
     q = q[q.deployment.isin(halves.index[halves.min(axis=1) >= 60])]

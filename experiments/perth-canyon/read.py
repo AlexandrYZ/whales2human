@@ -189,10 +189,11 @@ def check(folder):
             raise SystemExit(f"{d}.csv is not the table of digests.csv")
         t = pd.read_csv(folder / f"{d}.csv", dtype={"deployment": str, "file": str}, parse_dates=["begin"])
         good = t[t.bad.isna()]
-        name = pd.to_datetime([int(f, 16) + 16 for f in good.file], unit="s").floor("h")
-        if good.begin.dt.floor("h").duplicated().any() or (good.begin.dt.floor("h").to_numpy() != name.to_numpy()).any():
+        name = pd.to_datetime([int(f, 16) + 60 for f in good.file], unit="s").floor("h")
+        hour = (good.begin + pd.Timedelta(seconds=60)).dt.floor("h")  # some begin a second before the hour
+        if hour.duplicated().any() or (hour.to_numpy() != name.to_numpy()).any():
             raise SystemExit(f"{d}.csv: an hour twice, or a name that is not its hour")
-        out.append(t)
+        out.append(t.assign(hour=hour))
     t = pd.concat(out, ignore_index=True)
     print(len(t), "recordings,", t.bad.notna().sum(), "of them not to be read, digests as in digests.csv", file=sys.stderr)
     return t[t.bad.isna()].drop(columns="bad")

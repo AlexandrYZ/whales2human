@@ -1,7 +1,7 @@
 """How well does the ear hear? Up to a minute of real clicks from the canyon laid into recordings in which it finds no row of clicks
 
 python3 hearing.py run HOURS WORK K N      WORK/laid-K.csv, every N-th of the recordings that `chosen` takes from the tables of read.py
-python3 hearing.py table WORK              WORK/laid.csv, all of them, and WORK/hearing.csv: for each height over the noise how many were found, in each half of the year
+python3 hearing.py table HOURS WORK        WORK/laid.csv, all of them, and WORK/hearing.csv: for each height over the noise how many were found, in each half of the year
 """
 
 import csv
@@ -49,7 +49,7 @@ def chosen(hours):
     """In the sea, no row of clicks with a score of 10 or more, and the checksum of the name has the rest 1 when it is divided by 64"""
     q = read.check(hours)
     q = q[(q.low >= 12) & (q.score < 10)]
-    q = q.assign(key=read.ROOT + q.deployment + "/" + q.begin.dt.strftime("%Y%m%d") + "/raw/" + q.file + ".DAT")
+    q = q.assign(key=read.ROOT + q.deployment + "/" + q.hour.dt.strftime("%Y%m%d") + "/raw/" + q.file + ".DAT")
     return q[[zlib.crc32(k.encode()) % 64 == 1 for k in q.key]]
 
 
@@ -79,9 +79,12 @@ def run(hours, work, k, n):
             f.flush()
 
 
-def table(work):
+def table(hours, work):
     work = read.outside(work)
     q = pd.concat([pd.read_csv(f, parse_dates=["begin"]) for f in sorted(work.glob("laid-*.csv"))]).sort_values(["deployment", "begin", "over_db"])
+    want = chosen(hours)
+    if len(q) != len(want) * len(OVER) or q.duplicated(["deployment", "begin", "over_db"]).any() or set(zip(q.deployment.astype(str), q.begin)) != set(zip(want.deployment, want.begin)) or q.score.isna().any():
+        raise SystemExit("not every chosen recording at every height once")
     q.to_csv(work / "laid.csv", index=False)
     q = q.assign(warm=q.begin.dt.month.isin((12, 1, 2, 3, 4, 5)), found=q.score >= 15)
     a = q.groupby("over_db").found.agg(tried="size", found="mean")

@@ -24,8 +24,8 @@ def months(out):
 
     q = every()
     q = q[~((q.deployment == "3445") & (q.day >= "2016-09-24"))]
-    q["year"] = q.begin.dt.year + (q.begin.dt.month == 12)
-    q["at"] = q.begin.dt.month % 12
+    q["year"] = q.hour.dt.year + (q.hour.dt.month == 12)
+    q["at"] = q.hour.dt.month % 12
     n = q.pivot_table(index="year", columns="at", values="mark", aggfunc="size", fill_value=0).reindex(columns=range(12), fill_value=0)
     m = 100 * q.pivot_table(index="year", columns="at", values="mark", aggfunc="mean").reindex(columns=range(12))
     m = m.where(n >= 200)

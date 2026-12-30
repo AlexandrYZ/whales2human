@@ -14,11 +14,11 @@ People have seen sperm whales near Perth in summer and autumn. [Johnson and othe
 
 ## What is read
 
-Ten times from 26 February 2008 to 26 August 2017 an instrument was laid on the bottom, 390 to 490 m deep by the lists of IMOS, up to 8.5 km from each other. They recorded 200 to 500 s every 15 minutes, 6,000 samples a second. **Of each hour of each instrument we read the first 200 s of the first recording:** 56,881 recordings ([`read.py`](read.py)). The reading began at 03:33 UTC, before this plan was public, and is not finished. The program writes its answers into files and shows only how far it is. Nobody opens them before the count.
+Ten times from 26 February 2008 to 26 August 2017 an instrument was laid on the bottom, 390 to 490 m deep by the lists of IMOS, up to 8.5 km from each other. They recorded 200 to 500 s every 15 minutes, 6,000 samples a second. **Of each hour of each instrument we read the first 200 s of the first recording:** 56,881 recordings ([`read.py`](read.py)). The reading began at 03:33 UTC, before this plan was public at 04:21, and ended at 05:21. The program wrote its answers into files and showed only how far it was. Nobody opened them before the count.
 
 **A recording is marked** if the program finds a row of ten or more clicks between 1 and 2.75 kHz in it, with a score of 15 or more, 0.4 to 1.5 s from click to click in the middle, and intervals that change by half a percent or more from one to the next. A machine beats more evenly ([`ear.py`](ear.py)). The rows come from the finder of [T-1778](../oregon-pair/README.md) by @yesetsissenov. The score adds up, click by click, how much better "the next click of the same animal" explains it than chance does. It is no chance that a mark is a whale.
 
-**How well this ear hears.** [`hearing.py`](hearing.py) lays up to a minute of real clicks from the pilot into every 64th of the recordings without a row of clicks, from all ten instruments, at eight heights over the noise. *The numbers come in here before the count.*
+**How well this ear hears.** [`hearing.py`](hearing.py) lays up to a minute of real clicks from the pilot into every 64th of the recordings without a row of clicks, from all ten instruments, at eight heights over the noise. Of the clicks that stand 4 dB over the noise it finds the row in 35% of 890 recordings, at 6 dB in 77%, at 8 dB in 91% and from 10 dB on in 97% and more. December to May and June to November differ by 5 points at 4 dB and by 1 or less from 6 dB on ([hearing.csv](hearing.csv), [each recording](laid.csv)). *Added at 05:36 UTC, before the count.*
 
 **A test against people, before the count.** For a workshop in 2015 analysts of the Scripps Institution of Oceanography marked the clicking of toothed whales in 17 weeks of recordings from seven places on the sea floor off California, 65 to 1,300 m deep, with approximate begin and end ([data](https://doi.org/10.25921/shcg-1p67), [how they were made](https://www.cetus.ucsd.edu/dclde/datasetDocumentation.html)). Pauses of less than five minutes are part of an encounter, so not every minute of it holds clicks. They looked at the whole band up to 100 kHz and more. We bring the first 200 s of 605 of these recordings down to the band of the instruments near Perth, not to their sensitivity, and let the ear listen ([`people.py`](people.py), [the list](people-list.csv)). We opened no sound of them before this plan was public. Others here have worked with a few of these recordings (T-1425, T-2847), for other questions:
 
@@ -42,7 +42,15 @@ Six encounters of 12 hours or more are left out, because their dates look wrong.
 
 Tried on made-up whales in the real noise of these recordings , 300 worlds of each kind (`season.py try`):
 
-*The table comes in here before the count.*
+| Whales on so many of 100 days, December to May and June to November | Visits of 1.5 days | 3 days | 6 days |
+| --- | --- | --- | --- |
+| 12 and 12 | a verdict in 2% | 4% | 5% |
+| 30 and 30 | 0% | 1% | 2% |
+| 15 and 8 | "more from December to May" in 87% | 57% | 33% |
+| 20 and 8 | 100% | 94% | 67% |
+| 8 and 20 | "more from June to November" in 100% | 92% | 69% |
+
+The other verdict never came where the halves differ. So a season of two to one can be missed if the visits are long, and is hardly ever made up ([output](worlds.txt)). *Added at 05:36 UTC, before the count.*
 
 Beside it we tell, without a verdict: every instrument by itself, the plain shares, classes of 2 and 3 dB, the count without each instrument, and scores of 12, 20 and 30.
 
@@ -78,7 +86,7 @@ python3 -B people.py choose "$work/people" && cmp people-list.csv "$work/people/
 python3 -B people.py read "$work/people" 0 1 && python3 -B people.py tell "$work/people"
 # All of it again: 137 GB from IMOS, some five hours of one processor
 python3 -B read.py list "$work" && python3 -B read.py choose "$work" && python3 -B read.py read "$work" 0 1 && python3 -B read.py table "$work" "$work/hours"
-python3 -B hearing.py run hours "$work/hearing" 0 1 && python3 -B hearing.py table "$work/hearing"
+python3 -B hearing.py run hours "$work/hearing" 0 1 && python3 -B hearing.py table hours "$work/hearing"
 ```
 
 Data: IMOS (2026), IMOS - National Mooring Network - Passive Acoustic Observatory at Perth Canyon, WA (PAPCA), [catalogue](https://researchdata.edu.au/imos-national-mooring-wa-papca/476472), accessed 30 December 2026. Data was sourced from Australia's Integrated Marine Observing System (IMOS) – IMOS is enabled by the National Collaborative Research Infrastructure strategy (NCRIS).
