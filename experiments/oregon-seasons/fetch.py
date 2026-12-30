@@ -65,10 +65,13 @@ def pinned(name):
 
 
 def known(name, raw, r):
-    """Path of a file of LIST.csv, fetched if it is not there, and the same as when it was fetched first, if LIST-inputs.csv knows it"""
-    path = fetch(raw, r.date, r.file)
-    pins = pinned(name) if name.with_name(name.stem + "-inputs.csv").exists() else {}
-    return same(path, pins[r.file]) if r.file in pins else path
+    """Path of a file of LIST.csv, fetched if it is not there, and the same as when it was fetched first. Stops at a file that LIST-inputs.csv does not know. Without LIST-inputs.csv nothing is compared"""
+    if not name.with_name(name.stem + "-inputs.csv").exists():
+        return fetch(raw, r.date, r.file)
+    pins = pinned(name)
+    if r.file not in pins:
+        raise SystemExit(f"{r.file} of {name.name} was not read then")
+    return same(fetch(raw, r.date, r.file), pins[r.file])
 
 
 def same(path, sha256):
