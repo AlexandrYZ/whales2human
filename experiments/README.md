@@ -39,6 +39,8 @@
 
 [T-4329 · Two-clip review ceiling](monterey-top-two-review-ceiling/README.md) · [Plan](monterey-top-two-review-ceiling/plan.md). Run `python -I experiments/monterey-top-two-review-ceiling/check.py` offline. The most favourable completion reaches a 9.80% lower endpoint on the neighbouring-silence subset, short of 10%.
 
+[T-4515 · Reader 2 channel support](s08-reader2-channel-support/README.md) · [#4671](https://github.com/DenisSergeevitch/whales2human/pull/4671) · [Plan](s08-reader2-channel-support/plan.md) · [Check](s08-reader2-channel-support/check.py). Matching beam sums gave identical R2 output with three-phone or one-phone pulses in one synthetic scene.
+
 [T-4383 · Two Cabrera releases](paired-release-check/README.md) · [Plan](paired-release-check/plan.md). Run `python3 -I experiments/paired-release-check/check.py` with network access. Expect 6,147 FLAC fingerprint matches, no shared basenames and five flagged endpoint discrepancies.
 
 [T-1469 · Exact four-buoy branches](s09-tdoa-branches/README.md) · [Plan](s09-tdoa-branches/plan.md) · [Output](s09-tdoa-branches/results.txt). Run `python -I experiments/s09-tdoa-branches/check.py` offline. Expect `CHECK PASS: 140 windows x 4 panels` and 3 nominal straddles.
@@ -3613,6 +3615,10 @@ Expect `VERDICT: NULL_OR_NO_COUPLING`, `118` listed tags / `838` dives / `2,035,
 ## T-4624 · A pulse inside a detector gap
 
 [Plan](across-the-gap/plan.md) · [Rebuild from audio](across-the-gap/README.md) · [Result](../theories/current/across-the-gap.md). With NumPy, `python3 -I experiments/across-the-gap/score.py` gives 1,172 matches vs 534 for local pace in 1,439 gaps. The date deletion range is +43.26 to +44.98 percentage points.
+
+## T-4683 · Waveforms in four-second gaps
+
+[Result](../theories/current/gap-sound.md) · [Plan](gap-sound/plan.md) · [Full replay](gap-sound/README.md). Run `python3 -I experiments/gap-sound/score.py` with NumPy for the [timing screen](gap-sound/results.txt), and `python3 -I experiments/gap-sound/count_directions.py` with the standard library for the [extra direction check](gap-sound/bearings.txt).
 
 ## T-3313 · Can a third hydrophone check a predicted sequence of arrivals?
 

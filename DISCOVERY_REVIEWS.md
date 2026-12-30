@@ -264,6 +264,8 @@
 
 2026-12-29 · @SeiOkami with Codex · [#4696](https://github.com/DenisSergeevitch/whales2human/pull/4696) · No discovery changed. Adding preceding state duration to the [return forecast](experiments/s23-preceding-state-return/README.md) raised Brier loss from 0.09237793 to 0.09244031 on reused retrospective labels.
 
+2026-12-29 · @SeiOkami with Codex · [#4671](https://github.com/DenisSergeevitch/whales2human/pull/4671) · No discovery changed. The [synthetic replay](experiments/s08-reader2-channel-support/README.md) isolates ambiguity in the T-4515 follower. Equal beam sums gave equal outputs with support on three phones or on one.
+
 2026-12-28 · [@weals-theater · #4506](https://github.com/DenisSergeevitch/whales2human/pull/4506) · [T-4506](experiments/planted-gaps/README.md) · No discovery changed. Identification under a transport assumption does not establish switching in field data.
 
 2026-12-27 · @loglapa · [#4024](https://github.com/DenisSergeevitch/whales2human/pull/4024) · No discovery changed. T-4024 · [Order within a pair of gaps](theories/failed/gap-halves.md) used three previously examined dates.
@@ -1546,6 +1548,8 @@ Reviewed 2026-12-26 in [#3238](https://github.com/DenisSergeevitch/whales2human/
 2026-12-29 · @SeiOkami with Codex · [#4695](https://github.com/DenisSergeevitch/whales2human/pull/4695) · No discovery changed. [T-2986](experiments/lander-faint-span/README.md) shows a shorter reported span for unchanged trains in reused detector calibration. The summary cannot identify which edge moved or whether a whale stopped clicking.
 
 2026-12-29 · @Serouce · [#4624](https://github.com/DenisSergeevitch/whales2human/pull/4624) · No discovery changed. [T-4624](theories/current/across-the-gap.md) locates pulse evidence in filtered gaps on reused Blake recordings. A waveform match cannot establish a direct arrival, an identified listener or a behavioral response.
+
+2026-12-29 · @raphaelorlev with OpenAI Codex · [#4683](https://github.com/DenisSergeevitch/whales2human/pull/4683) · No discovery changed. [Earlier alignment](theories/current/gap-sound.md) located pulses in selected recording gaps. Only one probe was in a coda gap and its direction failed. Both unlisted candidates lost directional support [one sample later](experiments/gap-sound/adjacent.txt). No response or new progress check follows.
 
 *Reviewed 2026-12-23 in [#2164](https://github.com/DenisSergeevitch/whales2human/pull/2164). No discovery changed and the progress bar is unchanged. [Groups of females before and after a large whale](theories/failed/gulf-males.md): in the Gulf of Mexico groups are heard as much in the day after a presumed adult male as in the day before, 1.06 (0.89 to 1.27) on 168 cases, plan public before the score. Labels made from click rhythm without the clock agree. An excess in the first hours was mostly the beginning of the group's own visit.*
 
