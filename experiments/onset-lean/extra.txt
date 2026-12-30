@@ -20,14 +20,14 @@ on both sides                         3320                 +1.92                
 
 share. Mean score in points of active steps, and what a silence moves it by.
                                       A        H       H2
-R, nobody responding             -0.225   -0.080   -0.077
-R, silence at 5%                 -1.528   -1.074   -1.009
-R, silence at 10%                -2.815   -2.044   -1.917
+R, nobody responding             -0.225   -0.080   -0.077   from study to study (sd):   0.817  0.531  0.511
+R, silence at 5%                 -1.528   -1.074   -1.009   from study to study (sd):   0.836  0.552  0.531
+R, silence at 10%                -2.815   -2.044   -1.917   from study to study (sd):   0.858  0.575  0.554
 R, moved by the silence at 5%    -1.303   -0.994   -0.932   H keeps 76% of what A is moved by, H2 72%
 R, moved by the silence at 10%   -2.589   -1.963   -1.840   H keeps 76% of what A is moved by, H2 71%
-U, nobody responding             -0.254   -0.005   -0.004
-U, silence at 5%                 -1.566   -1.006   -0.951
-U, silence at 10%                -2.880   -1.997   -1.886
+U, nobody responding             -0.254   -0.005   -0.004   from study to study (sd):   0.848  0.560  0.542
+U, silence at 5%                 -1.566   -1.006   -0.951   from study to study (sd):   0.860  0.568  0.545
+U, silence at 10%                -2.880   -1.997   -1.886   from study to study (sd):   0.876  0.586  0.564
 U, moved by the silence at 5%    -1.312   -1.002   -0.947   H keeps 76% of what A is moved by, H2 72%
 U, moved by the silence at 10%   -2.626   -1.993   -1.882   H keeps 76% of what A is moved by, H2 72%
 

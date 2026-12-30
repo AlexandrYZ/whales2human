@@ -1,6 +1,6 @@
 """Counts made after the first run of lean.py. T-5080. The plan does not have them.
 
-    python3 -I experiments/onset-lean/extra.py                 all parts, about a minute on ten cores
+    python3 -I experiments/onset-lean/extra.py                 all parts, 3 minutes on ten cores
     python3 -I experiments/onset-lean/extra.py bands           one of them: bands, away, share, agree
 
 bands     Why G2 says "found" in 60% of studies with nothing there. In U, with nobody responding, 500 studies with seeds
@@ -13,7 +13,8 @@ away      Where the offset of G2 lies. In U, with nobody responding, 120 studies
           before the onset, after it or on both sides. No random number but those that make the study.
 share     How much of a silence the line takes with it. In R and in U: the mean score of A, H and H2 with nobody
           responding (seeds 0 to 1,999) and with the silence at 5% and at 10% (seeds 10,000 to 14,999), and what a
-          silence moves each score by. The studies are those of the first run; no band is drawn.
+          silence moves each score by, and how each score varies from study to study (sd). The studies are those of the
+          first run; no band is drawn.
 agree     The two programs side by side, from output.txt and recount.txt as they are kept. With the seeds of the plan:
           every count of studies found at p <= .05 for H, H2, G2 and G3 in the 32 cells. With the seeds of the second
           program: its counts with nothing there beside those here, and both together.
@@ -133,7 +134,8 @@ def share(jobs):
             for label, part, seeds in (("nobody responding", None, range(2000)), ("silence at 5%", 0.05, range(10000, 15000)), ("silence at 10%", 0.10, range(10000, 15000))):
                 res = pool.map(share_one, [(where, part, s) for s in seeds], chunksize=20)
                 mean[label] = [100 * statistics.mean(r[k] for r in res) for k in range(3)]
-                print(f"{name + ', ' + label:30s}" + "".join(f"{v:+9.3f}" for v in mean[label]))
+                spread = [100 * statistics.pstdev(r[k] for r in res) for k in range(3)]
+                print(f"{name + ', ' + label:30s}" + "".join(f"{v:+9.3f}" for v in mean[label]) + "   from study to study (sd): " + "".join(f"{v:7.3f}" for v in spread))
             for label in ("silence at 5%", "silence at 10%"):
                 moved = [a - b for a, b in zip(mean[label], mean["nobody responding"])]
                 print(f"{name + ', moved by the ' + label:30s}" + "".join(f"{v:+9.3f}" for v in moved)
