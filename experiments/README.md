@@ -52916,6 +52916,8 @@ for steep pitch. The result is limited to the retained pitch range.
 
 ## Stillness
 
+[T-4932 · Searching a second tag for a missing start](window-clocks/README.md) · [Plan](window-clocks/plan.md) · [All 32 windows](window-clocks/check.txt) · [Two local examples](window-clocks/geometry.md) · [Second calculation](window-clocks/verify.py).
+
 [T-429 · 061b movement clock](flank-clock/README.md) · [Plan](flank-clock/plan.md). Check four candidate impulses and replay 123 fixed comparisons at seven sensor offsets.
 
 [T-429 · Braking before the mark](../theories/failed/turn-braking.md#replay) · [Plan](turn-braking/plan.md) · [Replay](turn-braking/replay.py) · [Independent check](turn-braking/check.py) · [Results](turn-braking/result.txt). Four reused S01/S06 dates, 185 marked starts and 185 earlier controls.

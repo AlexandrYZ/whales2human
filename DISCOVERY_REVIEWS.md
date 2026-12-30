@@ -8379,6 +8379,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @weals-theater · [#4241](https://github.com/DenisSergeevitch/whales2human/pull/4241) · No discovery changed. A [bound on comparable quiet times](theories/current/quiet-support.md) rules out a grid rescue for #4219 on these recordings. The listener question remains inconclusive.
 
+2026-12-29 · @weals-theater · [#4932](https://github.com/DenisSergeevitch/whales2human/pull/4932) · [T-4932](experiments/window-clocks/README.md) · No discovery changed. The primary delay bound fell short on reused pressure records. Two conditional examples leave the search margin unresolved. The [30 December timing replay](experiments/window-clocks/drift.md) qualifies the affine exclusion on the same data. No recovered call or listener observation.
+
 2026-12-28 · @ivanbaluta · [#4388](https://github.com/DenisSergeevitch/whales2human/pull/4388) · No discovery changed. [Gulf click coincidences](theories/failed/gulf-triangle.md) could not distinguish the proposed alignments from arbitrary local shifts. The same encounter lacks enough late opportunities for this test. The timing of responses remains unresolved.
 2026-12-28 · @lebedevilya with an AI agent · [#4507](https://github.com/DenisSergeevitch/whales2human/pull/4507) · No discovery changed and the progress bar is unchanged. [Eight published commands](experiments/README.md#commands-that-stopped-when-a-shared-program-changed) of T-2121 and T-2862 run past their version check again. Two programs they borrow had changed, but not the parts they use. No score was computed again, and no rule, score or verdict changes.
 
