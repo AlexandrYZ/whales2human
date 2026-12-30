@@ -497,6 +497,8 @@
 
 2026-12-29 · @ivanbaluta · [#4975](https://github.com/DenisSergeevitch/whales2human/pull/4975) · No discovery changed. [Matching nearest gaps and sides](theories/current/gap-match.md) left a difference in a simulated sensor score. The result cannot establish a cue or listener behavior.
 
+2026-12-30 · @ivanbaluta · [#5103](https://github.com/DenisSergeevitch/whales2human/pull/5103) · No discovery changed. [Contact and read coverage](theories/current/contact-read.md) tested four groups of synthetic pairs. Neither prediction cleared both partner levels. No field evidence or progress check changed.
+
 2026-12-27 · [#3967](https://github.com/DenisSergeevitch/whales2human/pull/3967) · @SeiOkami · No discovery changed. The [state-age forecast](theories/failed/s23-state-age-next-minute.md) increased Baseline Brier loss from 0.102257 to 0.103719. Sonar common support covered two of three required years.
 
 2026-12-28 · @weals-theater · [#4548](https://github.com/DenisSergeevitch/whales2human/pull/4548) · [T-4548](experiments/window-recovery/README.md) · No discovery changed. On unmarked S08 pictures the estimated difference between recovery of listed and omitted starts depends on which matching constraints are used. The 20-point prediction failed. No verified miss probabilities.
