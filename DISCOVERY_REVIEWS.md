@@ -7979,6 +7979,9 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @SeiOkami with Codex · [#4753](https://github.com/DenisSergeevitch/whales2human/pull/4753) · No discovery changed. The [T-1171 audit](experiments/recheck-norway-pace-centering/README.md) shows that full-encounter centering uses future labels. The comparison on 4,774 reused pace rows still gives a negative row-weighted gain with a training-only intercept.
 
+
+2026-12-29 · @SeiOkami with Codex · [#4965](https://github.com/DenisSergeevitch/whales2human/pull/4965) · No discovery changed. [T-2353 · One changed photo ID can reverse a pulse-based name cue](theories/current/photo-roster-singleton-stability.md). Three equal-size substitutions reversed one of four initially correct photo-gated labels. The reused gallery test provides no independent emitter or listener evidence.
+
 2026-12-28 · @kviz781 · [#4457](https://github.com/DenisSergeevitch/whales2human/pull/4457) · No discovery or translation check changed. [T-4457 · Click rate vs. odba_rms in pre-sonar S299R RC trains](theories/current/s299r-rc-click-rate-vs-odba.md) — 3,172 distinct pre-sonar trains across 15 tags / 12 dates (`P1 = +0.4143`, `p_day = 0.0005`, all four guards positive on every date; `SUPPORTED`). Stage 3 individual biosonar/kinematics; no listener or translation check changed.
 2026-12-29 · @SeiOkami with Codex · [#4646](https://github.com/DenisSergeevitch/whales2human/pull/4646) · No discovery changed. The [T-396 buzz-transition forecast](experiments/brief-chase-transition/README.md) improved on two of six reused groups, barely changed equal-group error and lost to the stale cue. The [post hoc decomposition](experiments/brief-chase-transition/README.md#after-review-on-timing-and-type-of-end) separates nearly offsetting timing and outcome-contrast changes.
 
