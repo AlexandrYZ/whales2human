@@ -2,6 +2,7 @@
 
 import numpy as np
 
+# isort: split
 import season
 
 KEYS = dict(columns={True: "summer", False: "winter"})
