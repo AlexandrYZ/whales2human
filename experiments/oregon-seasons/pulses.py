@@ -1,8 +1,8 @@
-"""Do the clicks of a train carry the pulses of a sperm whale? A second, stricter question to every train that passes the rule. Added on 30 December 2026, after the counts
+"""Do the clicks of a train have a repeated spacing inside, as the pulses of a sperm whale's click have? A second question to every train that passes the rule. Added on 30 December 2026, after the counts, so it is a screen and no test
 
 python3 pulses.py LIST-files.csv OUT     from the click windows that measure.py has kept in OUT for the recordings of this table: LIST-pulses.csv, a row for each train of a marked recording
 
-A click of a sperm whale is a series of pulses. The time from one to the next, the spacing, is the same in every click of a whale and grows with its body: 5 ms and more are a large one. We call it found if at least 16 clicks are 12 dB louder than the 3 ms before them, and the odd and the even ones agree on it within 0.08 ms. The measure is that of ../oregon-lengths, here with one hydrophone.
+A click of a sperm whale is a series of pulses. The time from one to the next, the spacing, is often fairly stable over a train and grows with the body. Angle, other clicks and echoes can change what is measured. We take the most prominent peak of the mean cepstrum of the loud clicks. There is a spacing if at least 16 clicks are more than 12 dB over the 3 ms before them, and the peaks for all, the odd and the even ones lie within 0.08 ms. We look for 5 to 10 ms, which fits sperm whales of about 12 m and more. A fixed echo passes, too, so this is no proof of a species or a size. The measure is that of ../oregon-lengths, here with one hydrophone.
 """
 
 import pathlib
@@ -19,7 +19,7 @@ for folder in ("oregon-lengths", "oregon-pair", "adeon"):
     sys.path.insert(1, str(HERE.parent / folder))
 import whales as w  # noqa: E402
 
-LARGE = 5  # ms
+LARGE = 5  # ms: 12.0 m by Growcott and others 2011
 COLUMNS = ["clicks", "loud_clicks", "all_ms", "odd_ms", "even_ms", "first_ms", "last_ms", "spacing_ms", "over_db"]
 
 

@@ -1,7 +1,7 @@
 ---- trains, by what the person marked
                        all  with_16_loud_clicks  with_a_spacing  of_5_ms_or_more
 label                                                                           
-dolphins                52                    5               4                1
+dolphins                51                    4               3                1
 humpback or fin whale   95                    7               3                2
 nothing                507                  126              83               77
 ship                    14                    6               4                4
@@ -14,7 +14,8 @@ humpback or fin whale   15                    0               0                0
 nothing                 60                    0               0                0
 ship                    10                    2               0                0
 of 326 trains with a spacing of 5 ms or more the first and the last half of the clicks agree, too, in 199
-files with a train of 5 ms or more: {'sperm whale': 156, 'nothing': 51, 'ship': 3, 'humpback or fin whale': 2, 'dolphins': 1} of {'nothing': 287, 'sperm whale': 213, 'humpback or fin whale': 56, 'dolphins': 40, 'ship': 9}
+weighted to all files of the table: of 100 with such a spacing the person marked about 39 with sperm whales (156 of an estimated 399)
+files with a train of 5 ms or more: {'sperm whale': 156, 'nothing': 51, 'ship': 3, 'humpback or fin whale': 2, 'dolphins': 1} of {'nothing': 287, 'sperm whale': 213, 'humpback or fin whale': 56, 'dolphins': 39, 'ship': 9}
 ---- files marked with nothing, by the hours to the nearest file that the person marked with sperm whales
                files  flagged  with_16_loud_clicks  of_5_ms_or_more
 hours                                                              
