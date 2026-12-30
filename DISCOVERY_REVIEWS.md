@@ -1094,6 +1094,8 @@ Reviewed 2026-12-26 in [#3296](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-26 · @weals-theater · [#3387](https://github.com/DenisSergeevitch/whales2human/pull/3387) · No discovery changed. [Unrepresented direct paths](theories/current/direct-coverage.md). The cost is conditional on fixed links and the propagation model. It gives no measured detection rate.
 
+2026-12-30 · @weals-theater · [#5049](https://github.com/DenisSergeevitch/whales2human/pull/5049) · No discovery changed. [T-5049](experiments/click-transport/README.md) traces nine additions to one split on a reused date. A concordance of table entries does not establish common emissions or an independent listener. Progress unchanged.
+
 2026-12-26 · [#3427](https://github.com/DenisSergeevitch/whales2human/pull/3427) · @eugeneasib with OpenAI Codex · No discovery changed. The primary comparison passed on a previously processed file of one departure. Effective timing and vertical assumptions still limit attribution. [T-3427 evidence](theories/current/ble-close-approach.md).
 
 2026-12-25 · @crimeacs · [#2848](https://github.com/DenisSergeevitch/whales2human/pull/2848) · No discovery changed and the progress bar is unchanged. [Head size and direction together](theories/current/head-and-direction.md): a rule for sperm whale click lines passed none of 487 lines of other animals on 21 days, and 1,718 of 4,379 sperm whale lines. Its locked test on closed days failed before that: whales found on 2 of 8 days, 4 needed. Exploratory, too few days to call it safe.
