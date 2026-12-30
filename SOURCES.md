@@ -15842,6 +15842,7 @@ Used for eligibility only. I read the Dryad landing-page README and the paper's 
   - the first 200 s of 56,881 recordings, one for each hour of each instrument: names, times, noise and rows of clicks in [ten tables](experiments/perth-canyon/hours). [digests.csv](experiments/perth-canyon/hours/digests.csv) has for each day the SHA-256 of the names and MD5 of its recordings. 48,357 of them are in the planned count
   - the test of hearing and the pictures: [inputs.csv](experiments/perth-canyon/inputs.csv) names 7 recordings that give the clicks, 890 into which they are laid, and 2 that are drawn, each with its MD5
   - the match of two instruments: 28 whole recordings of 3444 and 3445, their MD5 in [two.csv](experiments/perth-canyon/two.csv). The same 28 in wrong pairs and turned round are its control
+  - to check the ear and the clocks without the archive: [sample.csv](experiments/perth-canyon/sample.csv), address, size and SHA-256 of 17 whole recordings, 67 MB
 - No sound is copied
 
 ## S5097R Papers on the Perth Canyon

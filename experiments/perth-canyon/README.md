@@ -69,7 +69,7 @@ Seen beside it, with no test ([output](also.txt)): from July to September 0.3% o
 
 ## Run it again
 
-Seconds. Only the last two commands fetch sound. Nothing is written into the repository:
+Seconds, but for the last three commands, which fetch sound. Nothing is written into the repository:
 
 ```sh
 cd experiments/perth-canyon
@@ -77,11 +77,14 @@ export NUMBA_CACHE_DIR="$(mktemp -d)" work="$(mktemp -d)"
 python3 -B read.py check hours             # the tables are those of hours/digests.csv
 python3 -B season.py tell "$work/told"     # told.txt, the verdict
 python3 -B also.py "$work/also"            # also.txt, months.csv, marks.csv, clearest.csv
+python3 -B sample.py "$work/sample"        # 17 original recordings, 67 MB, held against their SHA-256, then the ear and the clocks
 python3 -B two.py "$work/two"              # two.csv: 28 recordings, 100 MB, each held against its MD5
 python3 -B read.py wav 3154/20130315/raw/51428EA1.DAT "$work/row.wav"
 ```
 
-This repeats the count from our tables. [The end of the plan](plan.md#run-it-again) has the commands that make the tables from the sound, 137 GB, and `cmp` holds the names and MD5 of all recordings against ours. We used Python 3.12, numpy 2.5, scipy 1.18, pandas 3.1, numba 0.68, matplotlib 3.11 and soundfile 0.14. We changed one thing after the plan was public and before the count: a recording that begins a second before the full hour counts to that hour.
+**To check the ear and the clocks without the archive:** [sample.csv](sample.csv) has the address, size and SHA-256 of 17 original recordings. They are the two in the picture, eight without a mark by lot (two of them with a row below the limit), the fault of 3 December, and both instruments at 22 October 04:00, 8 November 12:00 and 21 December 07:00. `sample.py` stops at the first number that is not that of `hours/` or `two.csv`.
+
+The other commands repeat the count from our tables. [The end of the plan](plan.md#run-it-again) has the commands that make the tables from the sound, 137 GB, and `cmp` holds the names and MD5 of all recordings against ours. We used Python 3.12, numpy 2.5, scipy 1.18, pandas 3.1, numba 0.68, matplotlib 3.11 and soundfile 0.14. We changed one thing after the plan was public and before the count: a recording that begins a second before the full hour counts to that hour.
 
 **Source records,** with terms, hashes and what each recording was used for: [the sound of IMOS](../../SOURCES.md#s5097p-imos-perth-canyon), [the recordings off California](../../SOURCES.md#sdclde15-dclde-2015-california-harps) and [the papers](../../SOURCES.md#s5097r-papers-on-the-perth-canyon).
 
