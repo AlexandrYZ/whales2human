@@ -100,7 +100,7 @@ Nobody knows which of these clicks are straight ones, so "at no line" is the bes
 
 ## Waves
 
-Days of one recorder against each other, ranks, chance from 100,000 draws. "In order" turns the row of days against the row of weather, so that neighbouring days stay neighbours.
+Recorder-days (one recorder, one date) against each other, 34 of them on 33 different dates ([coverage.txt](coverage.txt)), ranks, chance from 100,000 draws. "In order" turns the row of days against the row of weather, so that neighbouring days stay neighbours.
 
 | | Days, recorders | Steepness | Height | Wind |
 | --- | --- | --- | --- | --- |
