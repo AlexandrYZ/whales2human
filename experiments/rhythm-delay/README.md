@@ -32,3 +32,26 @@ Use UTF-8 for output redirection. The reader sets single-threaded numerical kern
 - `test-changes.txt` compares false reports on identical windows across source conditions. Added and lost count trajectories between refusal and issuance. Both and neither complete the table. Switched is a subset of both where the label changed. The 8 to 4 contrast is included directly.
 
 Keep all refusals in the denominator of coverage. Each family and lag has 500 paired backgrounds and 1,000 opportunities per deletion position. Windows sharing a background remain dependent across all conditions.
+
+## Follow-up · remove one competitor pulse
+
+[Separate plan fixed before scoring](https://github.com/eugeneasib/whales2human/blob/8900b2bb990e9177c03bb6bc1711c01cb9a2eccb/experiments/rhythm-delay/nearest-plan.md) · same method and environment. Run in this directory.
+
+```sh
+python -B near.py dev
+python -B near_check.py near-dev.npz > near-dev-independent.txt
+python -B near_score.py dev
+python -B near_verify.py near-dev.npz
+python -B near.py test
+python -B near_check.py near-test.npz > near-test-independent.txt
+python -B near_score.py test
+python -B near_verify.py near-test.npz
+```
+
+[Generation](near.py) keeps the original waveform, D2 code and cuts. For each vacancy it removes one competing pulse from the mixture before inserting the target, and checks every edited background against the sum of the four retained pulses and the original noise. All remaining samples outside the selected support are identical. Inside it, the edited examples equal the same targets on the noise-only background. Each matched pair uses two complete targets with exactly the same competitor pulse removed. The reader sees no centers, lag or deletion indicators. All combinations of lag and pulse removal use the same noise within one background. The solo references are read once and reused for the two lags.
+
+The local archive uses axes background, duration, lag, condition, window. Condition 0 means no competitor, 1 means intact, and 2–6 remove one pulse in order. A value of −2 marks an unused combination of a deletion and a competitor pulse that was not its nearest. Every omission has precisely one edited reading and the two references. A refusal has code −1. Output files use the conventions below.
+
+- `near-test-counts.txt` has 120 rows by duration, lag, family, missing target slot and target direction. Pulse columns count how many of 500 backgrounds chose each competitor pulse. Solo, before and after count false readings. Cleared, added, kept and neither partition 500 matched opportunities. Pair counts to the right use both **complete** orders for the indicated removal, with gross losses and gains relative to the intact and solo conditions. Keep these denominators separate from the counts of incomplete windows. The two directions can choose different nearest pulses. If they choose the same pulse the pair columns repeat.
+- `near-test-pairs.txt` has 84 rows for the five physical removals and two references. Removed = −1 denotes no competitor, 0 the intact competitor and 1–5 the removed pulse. Each row partitions 500 pairs. Lost and gained are relative to the intact competitor. The next comparison uses the solo reference. Issued, accurate (span) and right (label plus all signs) count individual complete windows. The last nine counts give the joint outcome in forward/reverse order. The failures column checks the parent complete-pair and negative-control limits. The deletion and gross-loss budgets are evaluated separately in the follow-up.
+- [Scoring](near_score.py) compares every field against a [scalar recount](near_check.py). [Independent verification](near_verify.py) regenerates all schedules, checks primary pulse indices and prints estimates, interval limits and leave-one-background ranges in percentage points. R4 and R8 are decreases in false reporting at each lag. R4−R8 is the prespecified interaction. The last row compares the residual false rates, 4 minus 8 ms. The two implementations compute the same resampling distribution by different arithmetic.
