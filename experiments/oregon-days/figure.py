@@ -1,4 +1,4 @@
-"""python3 figure.py OUT.png [DAYS.csv]: every day from September 2015 to December 2024, by the share of its recordings with a sperm whale, from days.csv"""
+"""python3 figure.py OUT.png [DAYS.csv]: every day from September 2015 to December 2024, by the share of its recordings that the program marks, and with a dot if a marked one has the pulses of a large sperm whale. From days.csv"""
 
 import pathlib
 import sys
@@ -15,7 +15,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "oregon-seasons"))
 from fetch import outside  # noqa: E402
 
-INK, CLOSED = "#334155", "#cbd5e1"
+INK, CLOSED, PULSES = "#334155", "#cbd5e1", "#ea580c"
 SHARE = LinearSegmentedColormap.from_list("share", ["#dbe7f3", "#7fa9d4", "#1f5fa8", "#0b2e5c"])
 
 
@@ -24,7 +24,7 @@ def main(out, days=HERE / "days.csv"):
     years = sorted(d.date_utc.dt.year.unique())
     grid = np.full((len(years), 366), np.nan)
     leap = pd.to_datetime("2024-" + d.date_utc.dt.strftime("%m-%d")).dt.dayofyear - 1  # one column for each date
-    grid[d.date_utc.dt.year - years[0], leap] = d.percent_with_a_whale.where(d.state == "answer")
+    grid[d.date_utc.dt.year - years[0], leap] = d.percent_marked.where(d.state == "answer")
     fig, a = plt.subplots(figsize=(10, 4.2))
     a.set_facecolor("white")
     shade = a.imshow(np.repeat(grid, 10, axis=0)[: 10 * len(years)], aspect="auto", cmap=SHARE, vmin=0, vmax=100, interpolation="none", extent=(0, 366, len(years) - 0.5, -0.5))
@@ -34,6 +34,8 @@ def main(out, days=HERE / "days.csv"):
     for y, g in shut.groupby(shut.date_utc.dt.year):
         k = leap[g.index]
         a.barh(y - years[0], k.max() - k.min() + 1, left=k.min(), height=0.62, facecolor="none", edgecolor=CLOSED, hatch="////", lw=0)
+    big = d.with_pulses > 0
+    a.scatter(leap[big] + 0.5, d.date_utc.dt.year[big] - years[0], s=9, color=PULSES, linewidths=0, zorder=3)
     first = pd.date_range("2024-01-01", periods=12, freq="MS").dayofyear.to_numpy() - 1
     for x in first[1:]:
         a.axvline(x, color="#94a3b8", lw=0.5, alpha=0.6)

@@ -2,7 +2,11 @@
 
 29 December 2026, @lemonleks. The request follows with [the table of all days](README.md). [The plan](plan-season.md) was public before the count. Counted once.
 
-**In three years we had seen whales in 29 points more of the recordings from March to July than from September to February. In three other years it is 9 points more, and our rule asked for a larger difference.** After a correction for how well clicks are found in the recordings of each season the three years differ by +11.9, +14.3 and −2.1 points, 8.0 in the mean. We had asked for more than 15. Of the three parts of the rule only the one with two reviewers is passed, so the question stays open. That is no proof against a season: on made-up data the rule missed one as strong as in the first three years in one of four cases.
+**Added on 30 December: where this page says whales, read marks of a program.** Against a person's marks for April 2018 the same rule [missed two of its three aims](../oregon-seasons/analyst.md): it also marks a third of the recordings that the person's table calls empty. So a part of these percentages, and we do not know which, is something else.
+
+**By a stricter question the three years do agree. We asked it after the count, so it changes nothing in the answer of the plan.** The pulses of a large sperm whale stand inside the clicks ([`pulses.py`](../oregon-seasons/pulses.py)) in none of 479 recordings of September to February, and in 28 of 555 of March to July: 6 of 210, 20 of 250 and 2 of 95 ([`season-pulses.csv`](season-pulses.csv)).
+
+**In three years we had seen marks in 29 points more of the recordings from March to July than from September to February. In three other years it is 9 points more, and our rule asked for a larger difference.** After a correction for how well clicks are found in the recordings of each season the three years differ by +11.9, +14.3 and −2.1 points, 8.0 in the mean. We had asked for more than 15. Of the three parts of the rule only the one with two reviewers is passed, so the question stays open. That is no proof against a season: on made-up data the rule missed one as strong as in the first three years in one of four cases.
 
 ![Six years, two points for each: the mean share of a day's recordings with sperm whales, from September to February and from March to July. As the program hears it: 6 and 18% in 2015 to 2016, 6 and 36% in 2016 to 2017, 4 and 20% in 2017 to 2018, 6 and 5% in 2018 to 2019, 7 and 49% in 2021 to 2022, 19 and 34% in 2022 to 2023](season.png)
 
