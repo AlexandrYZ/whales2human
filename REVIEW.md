@@ -2,20 +2,6 @@
 
 The maintainer opens [all pending PRs](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+is%3Aopen+sort%3Acreated-asc) each day at **22:00 Europe/Amsterdam**. This follows Amsterdam's local clock through daylight-saving changes. The session begins when the maintainer opens the queue. No timer or unattended merge job is installed.
 
-## Comments after merge
-
-At the start of review, check the latest [daily summary](https://github.com/DenisSergeevitch/whales2human/actions/workflows/post-merge.yml)
-and [open reports](https://github.com/DenisSergeevitch/whales2human/issues?q=is%3Aissue+is%3Aopen).
-If a run failed or review was missed, [scan from the last reviewed day](tools/post-merge.md).
-Check each new concern against current main. A linked item may just cite the
-example. For an unresolved correction, [find or open a report or PR](CONTRIBUTING.md#after-a-pr-merges)
-before moving on, even if the original author is unavailable.
-
-Keep the issue open until the correction lands or a reviewer records why
-no change is needed. If a correction PR closes without a fix, keep or open
-an issue for the remaining work. An agent preparing the review returns
-recommendations to the maintainer unless explicitly authorized to post.
-
 ## One decision at a time
 
 1. Read every open PR, oldest first. Flag drafts that need collaborators. Review one ready PR against the latest `main` before moving to the next.

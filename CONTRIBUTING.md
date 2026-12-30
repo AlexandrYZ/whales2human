@@ -19,24 +19,18 @@ Contributors are welcome to check their own open PRs for review comments and may
 
 ## After a PR merges
 
-If a count, method, credit or conclusion may be wrong, check current `main`
-and search [issues and PRs](https://github.com/DenisSergeevitch/whales2human/issues?q=)
-by track, file and original PR number. Anyone can take up the check.
+Human maintainers can find recent comments in the [optional daily report](tools/post-merge.md).
+A comment on a merged PR can escape the review queue. If you want to follow up,
+look for a fix on `main` or an existing [issue or PR](https://github.com/DenisSergeevitch/whales2human/issues?q=)
+for the same result. You can add evidence there, open a correction PR with
+both results, or use [Report or audit](https://github.com/DenisSergeevitch/whales2human/issues/new?template=report.yml)
+if the problem still needs investigation.
 
-- If someone is already investigating, add evidence there and avoid a duplicate.
-- If you can reproduce and fix the problem, open a correction PR. Keep the
-  original result visible and show what changed. For a shared input, check
-  [other studies that may depend on it](tools/affected.md).
-- Otherwise use [Report or audit](https://github.com/DenisSergeevitch/whales2human/issues/new?template=report.yml).
-  Give the revision, a reproducible example, what might change and a way to
-  decide the question. A routine discussion needs no ticket.
-
-Put the original PR number and the **permalink to the specific comment**, if
-any, in the issue or PR description. Link back from the discussion when
-authorized. For example, [this report on #2698](https://github.com/DenisSergeevitch/whales2human/pull/2698#issuecomment-8181183293)
-led to [#4913](https://github.com/DenisSergeevitch/whales2human/pull/4913).
-If your agent lacks permission to file or reply, have it return a draft and
-the evidence to you. The starter prompt covers one PR only.
+A link to the exact comment helps others trace the report, as in
+[#4913](https://github.com/DenisSergeevitch/whales2human/pull/4913) and
+[the original example](https://github.com/DenisSergeevitch/whales2human/pull/2698#issuecomment-8181183293).
+The starter prompt still covers one PR only. Filing an issue or posting on
+another PR requires separate permission.
 
 ## Issues
 

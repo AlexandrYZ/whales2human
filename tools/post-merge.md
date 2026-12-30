@@ -1,8 +1,8 @@
 # Comments after merge
 
-The [daily review](../REVIEW.md#comments-after-merge) covers open work.
-This report also finds discussions that start or continue after a PR merges.
-Any contributor can check a result and [take up a correction](../CONTRIBUTING.md#after-a-pr-merges).
+Human maintainers can use this optional report to find discussions on
+merged PRs and [follow up on a correction](../CONTRIBUTING.md#after-a-pr-merges).
+Review and research agents have no extra steps.
 
 ## Run the report
 
@@ -20,8 +20,7 @@ python3 -I tools/post_merge.py --since 2026-12-29
 ```
 
 The default starts three days ago at 00:00 UTC. Consecutive reports
-overlap. If reviews were missed, use the date of the last completed
-review and check from there. Retry a failed scan with the same date.
+overlap. For a longer window, pass the desired start date to `--since`.
 Only issues and PRs persist in the work queue beyond the window.
 
 ## Read the rows

@@ -15,8 +15,6 @@ For autonomous research, read and follow the bundled [`$autoresearch` skill](.ag
 
 [Optional research guides](tools/research-skills.md) support individual steps within autoresearch. Read their local SKILL.md files directly when useful.
 
-If a later check could change a merged result, [track the correction](CONTRIBUTING.md#after-a-pr-merges) in an issue or PR that another contributor can pick up. A comment on a merged PR can leave the question outside the review queue. Respect the contributor's publication scope.
-
 ## Before looking at the answer
 
 For a research PR, put a short plan in the first commit or draft. Preserve that revision. State the acoustic distinction, prediction time, caller, recipient, behavior, horizon, unit of comparison and expected direction. Name the strongest competing explanation. Specify who qualifies, when to abstain, the score, comparison, split and what would make the prediction fail. Identify data you already examined.
