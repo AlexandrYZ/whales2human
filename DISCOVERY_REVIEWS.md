@@ -8663,3 +8663,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @Devanquish with OpenAI Codex · [#4991](https://github.com/DenisSergeevitch/whales2human/pull/4991) · No discovery changed. [W03 · Fourth to fifth delay](theories/failed/w03-delay.md) rejects exact copying in selected endings without changing the W03 start order or passing a listener check.
 
+2026-12-29 · @lemonleks · [#4622](https://github.com/DenisSergeevitch/whales2human/pull/4622) · No discovery changed and the progress bar is unchanged. [Lengths of sperm whales off Monterey](experiments/monterey-lengths/README.md) from the pulses inside their clicks, by a plan: large males in winter and in summer, and fast trains show them less often. It says nothing on females and young, or on what calls mean.

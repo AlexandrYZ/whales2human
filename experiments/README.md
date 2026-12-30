@@ -583,6 +583,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [T-3775 · The sign of a dive response](../theories/current/dive-sign.md) · [Plan](dive-sign/plan.md) · [Results](dive-sign/result.txt). Run `python3 -I experiments/dive-sign/paths.py` and `python3 -I experiments/dive-sign/check.py` with no inputs. The forward tree and separate risk calculation agree on both horizons. Four mechanisms share all 23,700 recorded probabilities.
 
+## T-4622 Lengths of sperm whales off Monterey
+
+[Page](monterey-lengths/README.md), [plan](monterey-lengths/plan.md), [output](monterey-lengths/told.txt), [every measured whale](monterey-lengths/whales.csv), [every train](monterey-lengths/trains.csv). In `experiments/monterey-lengths`: `lengths.py` fetches the sound of the trains and counts, `original.py` compares with the sound at 256,000 samples a second, `blake.py` tries the program on small whales. Needs numpy, scipy, pandas, numba and matplotlib.
+
 ## T-4930 Sperm whales and the 18 °C line, without the usual season
 
 [Page](front-or-calendar/README.md), [plan](front-or-calendar/plan.md), outputs [count.txt](front-or-calendar/count.txt), [beside.txt](front-or-calendar/beside.txt) and, with 2016 counted like the other years, [alike.txt](front-or-calendar/alike.txt). In `experiments/front-or-calendar`: `python3 front.py count IN` and `python3 front.py beside IN`, a minute. [inputs.sha256](front-or-calendar/inputs.sha256) names the files of IN. Expect r −0.32 off California and +0.32 in the Gulf of Alaska. numpy and pandas.
