@@ -69,3 +69,25 @@ During the first scoring attempt the parent ranking helper indexed 24 cells when
 A second implementation rebuilt 2,400 waveforms in the planned assembly check. The single-window reader agreed on 2,400 implementation and 4,096 development decisions across the two methods, including accepted margins within 1e-8. Both counters agreed on all 20 cells. Independent direct resampling, manual linear interpolation and explicit deletion of each background agreed with the weight-matrix calculation for all 21 primary summary values. These computational cross-checks use the same synthetic population.
 
 Expect reductions of 18.359375 points in forward slot-4 flags, a pair gain of 17.1875 points and a rise of 0.09765625 points in fourth-omission completions for B at +64 versus zero. [shift_details.py](shift_details.py) adds two exploratory checks after scoring. Expected counts include 468 forward false completions at −16, of which 465 are close to the displaced center, and 105 coincident peak assignments at +64.
+
+## Testing the assumed clock on the same input
+
+[Plan](template-plan.md) · [Reader wrapper and scoring](template.py) · [Independent check](template_audit.py) · [Results](../../theories/current/rhythm-mixtures.md#testing-the-assumed-clock-on-the-same-input)
+
+Use the original Python environment above. All scripts and both selection files in this directory are required. No decision archive from a previous experiment is needed.
+
+```sh
+python -B template.py check &&
+python -B template.py dev &&
+python -B template.py score
+```
+
+The check uses eight backgrounds. Development uses 400 different ones. B4.25 reads 90 shuffled windows per background under each of three fixed competing clocks. The template is never chosen in response to a window. The script restores the competing template on each call and checks that every input peak array is unchanged. The archives template-check.npz and template-dev.npz stay local. The first implementation check caught an inherited 150-window permutation before any reader was scored. The wrapper now generates a 90-window permutation from the prespecified stream and verifies each index appears once.
+
+- [Counts](template-counts.txt) use the parent definitions. Actual and template are the physical and assumed shifts of the fourth competing center, in samples. Lost and gained compare with template zero within each physical shift. The miss4_f and miss4_r columns split false full reports on fourth omissions by direction. Each has 400 opportunities per row. The shared background and edge controls have 400 each per combination of actual and assumed timing.
+- [Rates](template-rates.txt) give descriptive percentages and 95% pointwise intervals. [Effects](template-effects.txt) compare each template with zero at the same actual shift, in percentage points. Positive reduction_miss4 and reduction_partial_f4 mean fewer errors. All other differences use the test template minus template zero. The low and high columns separate target levels. The last two columns give the range across single-background deletions.
+- The independent reader enumerates the competing sets by onset, then fits the remaining peaks. It also checks the assigned competing times when a complete or partial result is returned. The separate scalar tally uses the full joint outcomes. The second interval calculation resamples by direct indexing, interpolates the sorted effects and deletes each background explicitly.
+
+On this run both implementations agreed on all 2,160 implementation decisions and the planned subset of 4,800 out of 108,000 development decisions. Independent assembly verified 1,440 windows. Vector and scalar counts agreed in 18 cells and both interval implementations agreed on all 42 summary values. A separate recount of the saved arrays confirmed all 126 rates and 126 effect estimates. There was no peak reuse among 50,462 complete and partial assignments. These are computational checks on generated mixtures.
+
+Expect a P5 fourth-omission error reduction of 44.875 points and a pair loss of 49.25 points at −16. At +64 expect a gain of 42 points in pairs. A matched setting is a diagnostic comparison. No setting is selected for deployment.

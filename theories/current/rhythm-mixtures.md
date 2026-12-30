@@ -142,3 +142,46 @@ Two [descriptive checks](../../experiments/rhythm-mixtures/shift_details.py) fol
 2. On the 264 complete forward inputs that B marked as missing click 4 at +64, A returned a full forward label 105 times. In all 105 B had assigned that very peak to the competing train. We checked the peak sets on these inputs with a second implementation. This comparison concerns algorithmic assignments. The physical origin of a peak can be ambiguous.
 
 These results limit a simple collision explanation. The temporal displacement changes both peak spacing and agreement with B's internal clock. Changing only the assumed competitor clock while holding a waveform fixed would help separate those effects on a new development sample. Such a supplied clock would be a diagnostic aid unavailable in general use. This study supports no field, behavior or source-identification claim.
+
+## Testing the assumed clock on the same input
+
+30 December 2026 · [Plan committed before scoring](https://github.com/eugeneasib/whales2human/blob/6ac19c2cc4df5eb7c4511530af904aa71b03dbc9/experiments/rhythm-mixtures/template-plan.md) · [Commands](../../experiments/rhythm-mixtures/README.md#testing-the-assumed-clock-on-the-same-input) · [All counts](../../experiments/rhythm-mixtures/template-counts.txt) · [Rates](../../experiments/rhythm-mixtures/template-rates.txt) · [Paired contrasts](../../experiments/rhythm-mixtures/template-effects.txt)
+
+**Matching the clock removed 359 false completions yet cost 197 net pairs at −16 samples.** When the competing pulse was 64 samples late, matching its timing instead restored 168 net pairs. A template that knows the correct offset cannot guarantee safe paired recovery.
+
+For 400 new development backgrounds we crossed three actual displacements of competing click 4 with three fixed assumptions about it. At each actual displacement, the same raw waveforms and the same peak lists went through all three settings. We changed one offset in the competing-peak search. No input was assigned its best setting. Each comparison below is against the original zero template **on the same signal**. The first competing pulse remained 4 ms late, the target duration 202 ms. The two predicted comparisons were fixed after seeing the earlier displacement panel and before this run.
+
+| Actual displacement | Outcome on P5 | Template zero | Matched template | Paired effect in points (95% interval) |
+| --- | --- | ---: | ---: | ---: |
+| −16 | False full reports on fourth omissions | 359/800 | 0/800 | Reduction 44.875 (43.375 to 46.375) |
+| −16 | Correct pairs | 292/400 | 95/400 | Change −49.25 (−56.75 to −41.50) |
+| −16 | False missing-4 flags on complete forward inputs | 75/400 | 276/400 | Reduction −50.25 (−57.75 to −42.50) |
+| +64 | False full reports on fourth omissions | 0/800 | 0/800 | Observed change 0 (0 to 0) |
+| +64 | Correct pairs | 196/400 | 364/400 | Change +42 (37.25 to 46.75) |
+| +64 | False missing-4 flags on complete forward inputs | 174/400 | 6/400 | Reduction 42 (37 to 47) |
+
+At −16 the observed error reduction cleared 20 points and the residual error limit. The allowed cost was 20 net pairs. B lost 266 and gained only 69. Refusals rose from 128 to 331 per 800 complete inputs. The reverse issuance count held at 374/400 while forward issuance fell from 298 to 95. At +64 the reader lost zero and gained 168 pairs. Both predicted improvements exceeded 20 points and both lower limits exceeded zero. The first comparison failed its cost requirement, so the joint prediction failed.
+
+### All fixed templates on P5
+
+Each row has 400 pairs and 400 fourth omissions per direction. Lost and gained are relative to the zero template at the indicated actual shift. Unilateral means more than 5% of pairs with only one full report. Direction means a gap above two points in issuance. Miss4 means more than 16 false labels on the 800 combined fourth omissions. Pairs means coverage below 360 of 400.
+
+| Actual | Assumed | Correct pairs | Lost | Gained | Full forward | Full reverse | Refusals / 800 | False fourth omissions forward | Reverse | Failed limits |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 0 | 0 | 134 | 0 | 0 | 135 | 374 | 291 | 0 | 0 | direction, pairs, unilateral |
+| 0 | -16 | 260 | 96 | 222 | 264 | 374 | 162 | 362 | 0 | direction, miss4, pairs, unilateral |
+| 0 | 64 | 362 | 0 | 228 | 367 | 374 | 59 | 362 | 0 | miss4 |
+| -16 | 0 | 292 | 0 | 0 | 298 | 374 | 128 | 359 | 0 | direction, miss4, pairs, unilateral |
+| -16 | -16 | 95 | 266 | 69 | 95 | 374 | 331 | 0 | 0 | direction, pairs, unilateral |
+| -16 | 64 | 366 | 0 | 74 | 372 | 374 | 54 | 359 | 0 | miss4 |
+| 64 | 0 | 196 | 0 | 0 | 198 | 374 | 228 | 0 | 0 | direction, pairs, unilateral |
+| 64 | -16 | 172 | 183 | 159 | 174 | 374 | 252 | 0 | 0 | direction, pairs, unilateral |
+| 64 | 64 | 364 | 0 | 168 | 368 | 374 | 58 | 0 | 0 | pass |
+
+All nine W2 cells passed with 364/400 pairs each. Only one P5 cell passed. The +64 template cleared the pair floor in all three P5 conditions, but accepted 362/400 forward omissions at actual zero and 359/400 at actual −16. None of the three fixed templates met every requirement. The same background contributes to all 18 cells. Every count of correct pairs includes all six sign checks and both directions.
+
+### Sensitivity and interpretation
+
+The cost at −16 was −59 points at low target level and −39.5 at high. Deleting any one background kept the change between −49.63 and −49.12 points. At +64 the gains were 39.5 and 44.5 points and the deletion range was 41.85 to 42.11. The intervals use 10,000 paired whole-background resamples within level. They are descriptive and the zero-width interval cannot establish zero population risk.
+
+The offset alone can change which peaks are removed and whether the competing fit is ambiguous. Even a known offset leaves a severe tradeoff when the pulses are close. Matching the template in these tables requires identifying the simulation condition. There is no demonstration of automatic clock selection or successful source attribution. The original D2 versus D3 evaluation is unchanged. Before building a selector, check whether any choice shared across a background's complete and incomplete views could attain the coverage and false-report requirements together.
