@@ -58,10 +58,33 @@ Told without a verdict, as the plan says ([output](beside.txt)):
 
 The recordings with which we made the plan, November 2018 to November 2020 at the same place, had 98 of 124 and 54 of 67 ([output](seen.txt)).
 
+## The strongest tone, as Zimmer and others took it
+
+*Looked at after the count ([output](tone.txt)), the plan does not have it.* They did not look for an edge but for the strongest tone of each click. We did the same between 300 and 3,000 Hz, with the clicks that are 8 dB over the noise.
+
+![Three maps of the strongest tone of the clicks against the depth. Above 200 m most lie near 1,000 Hz, below 500 m most near 1,550 Hz](tones.png)
+
+*The darker, the more clicks have their strongest tone there. Each track weighs the same, each depth adds up to 100%. The curves of the one whale end at 520 m, as deeper they no longer hold.*
+
+| Straight, depth | Clicks with the strongest tone between 600 and 1,400 Hz: 2017 to 2018 | 2018 to 2020 | In the mean these tones lie at: 2017 to 2018 | 2018 to 2020 |
+| --- | ---: | ---: | ---: | ---: |
+| 0 to 100 m | 69% | 89% | 951 Hz (929 to 985) | 965 Hz (925 to 1,001) |
+| 100 to 200 m | 48% | 71% | 1,035 Hz (1,007 to 1,064) | 1,058 Hz (1,034 to 1,082) |
+| 200 to 300 m | 29% | 49% | 1,127 Hz (1,093 to 1,160) | 1,136 Hz (1,104 to 1,180) |
+| 300 to 400 m | 24% | 36% | 1,142 Hz (1,032 to 1,200) | 1,202 Hz (1,177 to 1,239) |
+
+*In brackets 95% limits, from drawing whole visits again. 2017 to 2018 are the recordings of the count, 2018 to 2020 those with which the plan was made. The part of the angle is not taken away here.*
+
+**The strongest tone climbs too.** The deeper, the fewer clicks have a low one, and the low ones lie higher. Mostly it is other tracks at each depth. But 17 tracks have such clicks both above 100 m and at 300 to 400 m, and in all 17 they lie higher at depth.
+
+**This does not say that a tone moves.** If each peak stays where it is, and the low ones only grow weaker, the strongest one climbs as well. GPT-6.3 Astra tried this with 246 clicks from above 100 m: it left every peak at its frequency and changed only the strengths, as the spectra change with the depth. The low tones climbed by 230 Hz.
+
+**The landers hear 1,600 to 1,700 Hz too loud.** When hardly anything clicks, the noise there is louder than the mean of the bands on both sides of it, by 0.9 dB at the upper hydrophone and by 1.8, 2.7 and 1.9 dB at the other three, in the middle of the 32 landers of ADEON and AEON ([lander.csv](lander.csv), 256 recordings). In 30 of the 32 it is loudest at the hydrophone in the corner of the three arms, which points to the lander itself. Our answer does not come from it: without the band from 1,512 to 1,697 Hz r is +0.44 in place of +0.45, and without 1,347 to 1,905 Hz it is +0.37 (from the coarser spectra in [spectra.csv.gz](spectra.csv.gz)). But whoever works with the spectrum of a sound in these recordings should know of it.
+
 ## What it cannot tell
 
 - **What makes the edge go up.** Water that squeezes the air in the whale's head is one answer. But deeper down a whale may also hold its body in another way, and it may sound otherwise upward than downward. A tag with depth and sound could tell these apart
-- **Whether a tone moves, or a low one only grows weaker**
+- **Whether a tone moves, or a low one only grows weaker,** see above
 - **How deep a whale is.** We tried a gauge for a single hydrophone on the earlier recordings and dropped it. The depths are read as if sound went straight. It bends: by our reckoning a whale at 520 m that is 3 km away is read as 370 to 430 m
 - **Other places.** It is one place, and the whales of one visit can be the same animals. 71 of the 172 tracks straight and 18 of the 111 by way of the surface are from six days in September 2018
 
@@ -96,12 +119,13 @@ export NUMBA_CACHE_DIR="$(mktemp -d)" work="$(mktemp -d)" OPENBLAS_NUM_THREADS=1
 python3 -B pitch.py again > "$work/told.txt" && cmp "$work/told.txt" told.txt        # the count, from the tables here
 python3 -B beside.py > "$work/beside.txt" && cmp "$work/beside.txt" beside.txt
 python3 -B beside.py after > "$work/after.txt" && cmp "$work/after.txt" after.txt
+(python3 -B tone.py tell && python3 -B tone.py lander) > "$work/tone.txt" && cmp "$work/tone.txt" tone.txt
 python3 -B pitch.py read "$work/one" 0 452 && python3 -B pitch.py check "$work/one"  # one recording from the archive, held against its MD5, our SHA-256 and our table
 ```
 
-`cmp` says nothing if all is the same. The tables from the sound: `pitch.py read WORK K 7` for K from 0 to 6 streams 14.4 GB from the archive, some 70 minutes for one processor, then `pitch.py table WORK OUT`. [recordings.csv](recordings.csv) has the address, size and MD5 of each of the 1,559 files, [sha256.csv](sha256.csv) their SHA-256, and [read.csv](read.csv) how many tracks and half minutes each recording has. `pitch.py seen` gives [seen.txt](seen.txt), and `chance.py` with `rivals`, `traps`, `clicks` or `power` the parts of [chance.txt](chance.txt), a quarter of an hour each. We used Python 3.12, numpy 2.5, scipy 1.18, pandas 3.1, numba 0.68, matplotlib 3.11 and soundfile 0.14.
+`cmp` says nothing if all is the same. The tables from the sound: `pitch.py read WORK K 7` for K from 0 to 6 streams 14.4 GB from the archive, some 70 minutes for one processor, then `pitch.py table WORK OUT`. [recordings.csv](recordings.csv) has the address, size and MD5 of each of the 1,559 files, [sha256.csv](sha256.csv) their SHA-256, and [read.csv](read.csv) how many tracks and half minutes each recording has. `pitch.py seen` gives [seen.txt](seen.txt), and `chance.py` with `rivals`, `traps`, `clicks` or `power` the parts of [chance.txt](chance.txt), a quarter of an hour each. `tone.py read` and `table` make [tones.csv.gz](tones.csv.gz), [seen-tones.csv.gz](seen-tones.csv.gz) and, with `thin`, [seen-tones-8khz.csv.gz](seen-tones-8khz.csv.gz) from the sound, `tone.py quiet` makes lander.csv from 6.8 GB. We used Python 3.12, numpy 2.5, scipy 1.18, pandas 3.1, numba 0.68, matplotlib 3.11 and soundfile 0.14.
 
-**What was fixed when.** `plan.md`, `pitch.py`, `chance.py` and `recordings.csv` are as they were made public on 30 December 2026 at 10:38 UTC ([a055343628](https://github.com/lemonleks/whales2human/tree/a055343628/experiments/click-pitch)). We opened these recordings for this question after it, and counted once at 10:50. The second picture, `beside.py after` and the lines on both ways in one track came after the count. GPT-6.3 Astra stopped the plan eight times before it was public. Each time it had found a way in which the count could have misled us.
+**What was fixed when.** `plan.md`, `pitch.py`, `chance.py` and `recordings.csv` are as they were made public on 30 December 2026 at 10:38 UTC ([a055343628](https://github.com/lemonleks/whales2human/tree/a055343628/experiments/click-pitch)). We opened these recordings for this question after it, and counted once at 10:50. The second and the third picture, `beside.py after`, `tone.py` and the lines on both ways in one track came after the count. GPT-6.3 Astra stopped the plan eight times before it was public. Each time it had found a way in which the count could have misled us.
 
 **Recounted.** GPT-6.3 Astra repeated the count from the tables with a program of its own: r = 0.487 and 0.409, both together 0.448, p = 0.00425, and 4 of 180 in part 5. It did not go back to the sound. No person has listened.
 

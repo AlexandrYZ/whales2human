@@ -2,6 +2,7 @@
 
 python3 figure.py changes OUT.png [FOLDER]      the change of the depth and of the lower edge, one dot for each track
 python3 figure.py spectra OUT.png               the low part of the clicks at each depth, and what is louder or weaker when a track has gone 100 m deeper or more
+python3 figure.py tones OUT.png                 the strongest tone of the clicks at each depth, in the recordings of the count and in those with which the plan was made
 FOLDER has half-minutes.csv.gz, or it is this one
 """
 
@@ -17,6 +18,7 @@ import matplotlib.pyplot as plt
 
 import beside
 import pitch as p
+import tone
 
 INK, BLUE, ORANGE, PALE = "#334155", "#1f5fa8", "#d97706", "#e2e8f0"
 plt.rcParams.update({"font.size": 11, "text.color": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK, "axes.edgecolor": "#94a3b8", "axes.spines.top": False, "axes.spines.right": False})
@@ -84,5 +86,29 @@ def spectra(out):
     fig.savefig(out, dpi=110)
 
 
+def tones(out):
+    fig, axes = plt.subplots(1, 3, figsize=(11.5, 4.8), sharey=True, sharex=True, layout="constrained")
+    for a, (title, way, table, half) in zip(
+        axes,
+        (
+            ("Straight, 2017 to 2018", "straight", "tones.csv.gz", "half-minutes.csv.gz"),
+            ("Straight, 2018 to 2020", "straight", "seen-tones.csv.gz", "seen-half-minutes.csv.gz"),
+            ("By way of the surface, 2018 to 2020", "by way of the surface", "seen-tones.csv.gz", "seen-half-minutes.csv.gz"),
+        ),
+    ):
+        q, h = (pd.read_csv(p.HERE / f, dtype=dict(recording=str)) for f in (table, half))
+        rows, z = tone.by_depth(q, h[h.lander.isin((*p.NEW[:2], *p.SEEN))], way), np.linspace(0, tone.HOLD, 100)
+        for top, bottom, share in rows:
+            a.pcolormesh(tone.STEPS, [top, bottom], share.to_numpy().mean(0)[None], cmap="Blues", vmin=0, vmax=12)
+        for k, curve in enumerate(tone.zimmer(z)):
+            a.plot(curve, z, color=ORANGE, lw=2, ls="--", label=None if k else "one whale, Zimmer and others 2005")
+        a.axvline(1650, color=INK, lw=1.4, ls=":", label="here the landers hear too loud")
+        a.set_title(title, loc="left", fontsize=11)
+        a.set(xlabel="Strongest tone of a click, Hz", xlim=(300, 3000), ylim=(868, 0))
+    axes[0].set_ylabel("Depth, m")
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=2, frameon=False, fontsize=10)
+    fig.savefig(out, dpi=110)
+
+
 if __name__ == "__main__":
-    {"changes": changes, "spectra": spectra}[sys.argv[1]](*sys.argv[2:])
+    {"changes": changes, "spectra": spectra, "tones": tones}[sys.argv[1]](*sys.argv[2:])
