@@ -227,6 +227,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-3860 · Matching intervening calls](common-history.md) | One unequal list reversed the ranking. | Keep both recorder histories. |
 | [T-3842 · Two recorder switches](view-history.md) | The full ranking reversed on omitting one score. | Separate gap measurements from history. |
 | [T-3829 · Later source disputes](prefix-veto.md) | Changing the cutoff also changed fitted forecasts. | Freeze source decisions as they happen. |
+| [T-4304 · Seven changes of path](turn-paths.md) | The second clock still allows a two-edit reversal on 116 windows. | Compare the same 62 fully timed windows with and without constraints. |
 | [T-3785 · Where prior speeds overlap](motion-support.md) | All gain came from outside the range of joint mixtures. | Test motion overlap before scoring. |
 | [T-3764 · Current and earlier timing](cue-split.md) | One omission reversed two of four contrasts. | Keep movement and model fits fixed. |
 | [T-3772 · Averaging borrowed calls](donor-order.md) | Choosing a single donor reversed the loss after omission. | Report the order of averaging. |
