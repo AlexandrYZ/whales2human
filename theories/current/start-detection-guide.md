@@ -22,6 +22,8 @@ The May checks share recordings. In particular [#296, #2071 and #1602](https://g
 
 **Could the forecast have used both clicks?** In [#1602](https://github.com/DenisSergeevitch/whales2human/blob/b0a7707034a45e5b70009126d512564daf532780/theories/current/warning-deadlines.md#L3-L7) the detector found both clicks within the published three-second windows on all ten warned returns. Only two of the ten had both detections available by the return. Check the end of the processing window, including lookahead. A stored timestamp alone can overstate readiness.
 
+[T-4598's deadline test](../../experiments/raven-future-noise-deadline/README.md) gave one click selection versus zero on synthetic files with identical prefixes through 1.50 s. Changing the background after the shared prefix changed the noise threshold for a burst that had ended 1.237 s earlier. An exact streaming replay must wait past the nominal click time on this pair. Record both the marked time and the time at which the decision is available.
+
 [T-3911, first two clicks before the third](../../experiments/s04-s62r-causal-first-click/results.md) tested irreversible assignments without supplied times. Level found 76/172 starts versus 1/172 for Gap on May 23, but 38 of those 76 involved saturation. Vetoing these pairs still left more unmatched alerts than Gap. On Remote the same settings found 13/217 versus 26/217. Check saturation on the calibration day as well as the test day.
 
 ## What the newer Watkins analyses add
@@ -37,6 +39,8 @@ The [source-table audit #2762](https://github.com/DenisSergeevitch/whales2human/
 **Do both recorders start on the same click?** In [T-3790](alternation-cost.md), 15 of 454 scored S19A links never pair the two first marks under any longest ordered alignment with at most 5 ms delay spread. One more link is unscored. Replacing five lags admits regular alternation in all 45 blocks with one delay per series. At the same 1 ms allowance, 46 links fail on individual clicks alone. Check the measurement error within a series before interpreting switches between series.
 
 [T-4932](../failed/window-clocks.md) checks where to search a second tag for a hypothetical start. In the shortest required window from [T-4557](https://github.com/DenisSergeevitch/whales2human/pull/4557) on 2 March 2015, the same pressure records allow about 190 or 370 ms of extra travel under two local geometries. A 200 ms margin around a clock projection can miss an arrival even with the right clock.
+
+[T-4954](hourly-gaps.md) checks a recurring recorder interruption without using the target hour. For window 9 on 2 March 2015, other hours exclude ten-second breaks at a fixed period of 59 to 61 minutes under the stated clock and mark tolerances. An isolated dropout remains possible. Check raw block times and hydrophone bypass flags before interpreting an empty interval.
 
 ## Checks that answer adjacent questions
 

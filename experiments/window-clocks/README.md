@@ -15,6 +15,7 @@ if the clocks are right.
 · [All 32 windows and controls](check.txt) · [Derivation and two examples](geometry.md)
 · [Follow-up plan](supplement-plan.md) · [Results](supplement.txt)
 · [Independent arithmetic](verify.txt)
+· [Varying rate and a single map per date](drift.md)
 
 ## Why look here?
 
@@ -139,6 +140,13 @@ The [follow-up](geometry.md#does-drift-restore-the-photo-projection)
 keeps the B-near exclusion under every affine locator fitting the
 432 paired marks to 0.2 s. That fit is a convention for finding
 candidate copies. Unknown common path differences could bias it.
+
+With the same 50 ppm limit but a rate allowed to change continuously
+in accumulated offset, [a single admissible map](drift.md) gives up
+to 70.524 ms of overlap with the original photo projection. The three
+photo-selected marks still fail the B-near screen. On the two transfer
+dates the train constraints alone guarantee just 0/71 and 1/173
+simultaneous coda matches, even though O recovers all.
 
 None of these marks establishes a coda or a caller. In
 [T-3054](../../theories/failed/wearer-clock-anchors.md) the click
