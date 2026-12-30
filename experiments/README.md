@@ -69628,6 +69628,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4733 · Within-date duration difference between one-copy 1+1+3 and 5R1 Dominica codas (S01) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s01-113-vs-5r1-duration-gap.md) · [Frozen plan](s01-113-vs-5r1-duration-gap/plan.md) · [Score](s01-113-vs-5r1-duration-gap/score.py) · [Independent check](s01-113-vs-5r1-duration-gap/check.py) · [PR #4733](https://github.com/DenisSergeevitch/whales2human/pull/4733)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s01-113-vs-5r1-duration-gap/score.py --self-test
+python3 experiments/s01-113-vs-5r1-duration-gap/score.py --data-dir "$DATA_DIR" --json-out "$D/s01-113-vs-5r1-duration-gap.json"
+python3 experiments/s01-113-vs-5r1-duration-gap/check.py --data-dir "$DATA_DIR" --json-in "$D/s01-113-vs-5r1-duration-gap.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.7069` (`p=0.0001`, `33` units, `3562` items), `CHECK_PASS max_diff=3.331e-16`.
+
 ### T-4732 · Interval CV vs. total duration in one-copy 5-click Dominica codas (S01) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s01-5click-cv-vs-duration.md) · [Frozen plan](s01-5click-cv-vs-duration/plan.md) · [Score](s01-5click-cv-vs-duration/score.py) · [Independent check](s01-5click-cv-vs-duration/check.py) · [PR #4732](https://github.com/DenisSergeevitch/whales2human/pull/4732)
