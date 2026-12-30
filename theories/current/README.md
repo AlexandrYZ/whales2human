@@ -35,6 +35,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Does the other call help predict the next click count or type? | [Coda choice](coda-choice-summary.md) |
 | Do short click gaps predict extra projected closing? | [Projected pair motion](mauritius-relative-motion.md) · [#3924](https://github.com/DenisSergeevitch/whales2human/pull/3924) |
 | Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) and [alignment of predicted rises](rise-alignment.md) |
+| When are sperm whales heard along the west coast of North America, and does that show travel? | [Alaska to California](northeast-pacific-summary.md) |
 | Do state changes reach unusual destinations during scheduled ship sonar? | [State destinations under controlled exposure](s23-sonar-destinations.md) · [#4966](https://github.com/DenisSergeevitch/whales2human/pull/4966). The S23 contrast was +1.003 bits across two reused campaigns. Test active and silent passes with timed arrivals. |
 | Is my comparison with chance fair, and could my test see an effect? | [Chance, ranges and power](chance-summary.md) |
 | Who made this coda, and how far can the caller label be trusted? | [Caller labels](caller-label-summary.md) |
@@ -2026,4 +2027,3 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 [T-4896 · Which side of the array?](arrival-check.md) In 45 of 48 probes that passed all four comparisons a direction 6° away passed too. Check the 3° boundary on a wider array. · [@weals-theater · #4896](https://github.com/DenisSergeevitch/whales2human/pull/4896)
 
 [T-4910 · Caller counts after repair](caller-repairs.md) The lower bound stays positive after splitting rows with name counts fixed by date and type. Can plausible exchanges across types reverse gain on fixed calls? · @weals-theater · [#4910](https://github.com/DenisSergeevitch/whales2human/pull/4910)
-
