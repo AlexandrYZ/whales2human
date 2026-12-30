@@ -672,6 +672,10 @@ done
 
 [Page](recorder-spacing/README.md), [cells.csv](recorder-spacing/cells.csv), [pairs.csv](recorder-spacing/pairs.csv). In `experiments/recorder-spacing`: `python3 spacing.py FOLDER OUT`, a few seconds, with rdata, pandas, numpy and matplotlib. FOLDER holds two files of the authors, checked by SHA-256, the page has the lines that fetch them. OUT is a folder outside of the repository. Expect 225 of 519 hours at 10 to 20 km and 45 of 289 at 20 to 40 km. Nothing is written into the repository.
 
+## T-5079 Candidate sperm whale clicks off Oregon, a table of 1,525 days
+
+[Page](oregon-days/README.md), [controls](oregon-days/controls.md), [plan](oregon-days/plan.md), [days.csv](oregon-days/days.csv), [recordings.csv](oregon-days/recordings.csv), [trains.csv](oregon-days/trains.csv), [months.csv](oregon-days/months.csv), its numbers [facts.txt](oregon-days/facts.txt). A planned count of three years: [page](oregon-days/season.md), [plan](oregon-days/plan-season.md), output [season-told.txt](oregon-days/season-told.txt). In `experiments/oregon-days`: `python3 read.py again` holds the tables against each other and `python3 facts.py` works out the numbers of the page, `python3 season.py count` gives the verdict of the season, expect `open`. numpy, scipy, pandas, numba, matplotlib. With the sound, 153 GB: `read.py run` and `table`, with obspy. Nothing is written into the repository.
+
 ## T-5038 Packet headers in OOI's hydrophone files, and how to take them out
 
 [Page](ooi-false-samples/README.md), [days.csv](ooi-false-samples/days.csv), [weeks.csv](ooi-false-samples/weeks.csv). In `experiments/ooi-false-samples`: `python3 mend.py FILE.mseed OUT` writes a mended copy (numpy, obspy, a few seconds and 0.7 GB of memory for a file). `python3 mend.py try GOOD.mseed` says how well it does. `python3 survey.py days OUT.csv` asks OOI's server again, 1 GB. Expect 158 of 195 files with headers at each of five hydrophones. Nothing is written into the repository.
@@ -2305,6 +2309,10 @@ scenario by B line to recover A line and both timestamps.
 
 [T-2648 · Does the advantage per mark survive?](../theories/failed/pulse-neighbors.md) · [#4914](https://github.com/DenisSergeevitch/whales2human/pull/4914) · @ivanbaluta. At 10 Hz after second differences, neighboring pulses raised the contrast in all 32 fresh simulations. The isolated contrast was negative. [Plan](pulse-neighbors/plan.md), [replay](../theories/failed/pulse-neighbors.md#replay) and [output](pulse-neighbors/results.txt).
 
+## Two short gaps around a fixed pulse
+
+[T-2648 · Two short gaps](../theories/current/short-triplets.md) · [#5101](https://github.com/DenisSergeevitch/whales2human/pull/5101) · @ivanbaluta. Both neighbors reached the original window at 11,760 matched centers. Only the adjusted interval excluded zero. [Plan](short-triplets/plan.md), [replay](../theories/current/short-triplets.md#replay) and [output](short-triplets/results.txt).
+
 ## Paired interval
 
 [T-3353 result](../theories/failed/paired-interval.md) · [Frozen plan](paired-interval-plan.md) · [Archive search](paired-interval-archive.md)
@@ -2541,6 +2549,10 @@ contrast changes sign when counted from the wearer's final click.
 
 [T-2648 · Do both neighbor contributions persist?](../theories/current/pulse-weights.md) · [#4937](https://github.com/DenisSergeevitch/whales2human/pull/4937) · @ivanbaluta. Both survived equal weights at 10 Hz after second differences. [Plan](pulse-weights/plan.md), [replay](../theories/current/pulse-weights.md#replay) and [output](pulse-weights/results.txt).
 
+## Pulse and noise energy at a fixed waveform
+
+[T-2648 · Pulse and noise energy](../theories/current/read-energy.md) · [#5109](https://github.com/DenisSergeevitch/whales2human/pull/5109) · @ivanbaluta. The pulse-noise interaction outweighed the sum of the two signed energy contributions in 124 of 128 records after control subtraction. [Plan](read-energy/plan.md), [replay](../theories/current/read-energy.md#replay) and [output](read-energy/results.txt).
+
 ## Tail-slap photo coverage
 
 [T-3070](../theories/current/tail-slap-photo-coverage.md) · [Plan](recheck-tail-slap-photo-allocation/plan.md) · [Replay](recheck-tail-slap-photo-allocation/score.py) · [Independent check](recheck-tail-slap-photo-allocation/check.py)
@@ -2640,6 +2652,10 @@ then seven reruns and `verdict retire`.
 
 [T-2648 · Does fractional position matter?](../theories/current/pulse-phase.md) · [#4951](https://github.com/DenisSergeevitch/whales2human/pull/4951) · @ivanbaluta. Compared the expected weight at each listed mark with equal and shifted weights. [Plan](pulse-phase/plan.md), [replay](../theories/current/pulse-phase.md#replay) and [output](pulse-phase/results.txt).
 
+## Interpolated values and normalization at a fixed waveform
+
+[T-2648 · Interpolated values and normalization](../theories/current/read-values.md) · [#5107](https://github.com/DenisSergeevitch/whales2human/pull/5107) · @ivanbaluta. On 5,854 synthetic pairs the length of the noisy signal contributed the most to the score change. [Plan](read-values/plan.md), [replay](../theories/current/read-values.md#replay) and [output](read-values/results.txt).
+
 ## Previous ending order
 
 [T-3610 evidence](../theories/failed/ending-phase.md) · [Plan](ending-phase/plan.md)
@@ -2676,6 +2692,10 @@ credit (0, 1 or 2), exclusions, runs and deletions.
 ## Fixed click groups at two sampling rates
 
 [T-2648 · Does the rate difference survive fixed groups?](../theories/current/rate-groups.md) · [#4959](https://github.com/DenisSergeevitch/whales2human/pull/4959) · @ivanbaluta. Compared the same assignments at 10 and 12.5 Hz and changed only the labels in a separate check. [Plan](rate-groups/plan.md), [replay](../theories/current/rate-groups.md#replay) and [output](rate-groups/results.txt).
+
+## Switching contact at fixed gaps
+
+[T-2648 · Switching pulse contact](../theories/current/switch-contact.md) · [#5106](https://github.com/DenisSergeevitch/whales2human/pull/5106) · @ivanbaluta. Moving the read accounted for about 91% of the mean adjusted change on 6,023 synthetic pairs. [Plan](switch-contact/plan.md), [replay](../theories/current/switch-contact.md#replay) and [output](switch-contact/results.txt).
 
 ## Paired increment
 
@@ -2728,6 +2748,10 @@ Expect `P1 | tags=105 dives=501 | d_tag=+0.0756 (pos=69/105) p_tag=0.0001`, equa
 ## Which marks carry the difference between rates?
 
 [T-2648 · A common reference for two groups of clicks](../theories/current/rate-subsets.md) · [#4969](https://github.com/DenisSergeevitch/whales2human/pull/4969) · @ivanbaluta. Compared the difference per mark with the contribution after weighting by occurrence counts. [Plan](rate-subsets/plan.md), [replay](../theories/current/rate-subsets.md#replay) and [output](rate-subsets/results.txt).
+
+## One control rhythm versus eight
+
+[T-2648 · Eight control rhythms](../theories/current/control-rhythms.md) · [#5105](https://github.com/DenisSergeevitch/whales2human/pull/5105) · @ivanbaluta. Both conditional patterns held on 128 fresh records while the interaction remained unresolved. [Plan](control-rhythms/plan.md), [replay](../theories/current/control-rhythms.md#replay) and [output](control-rhythms/results.txt).
 
 ## T-3429 · Earlier ship bearings at BLE AMAR384
 
@@ -2794,6 +2818,10 @@ Expect `P1`: `S02 +0.0899` (`p=0.0001`, 118 d), `S782M +0.1512` (`p=0.0039`, 10 
 ## Matching the nearest gap and side
 
 [T-2648 · Closely matched short gaps](../theories/current/gap-match.md) · [#4975](https://github.com/DenisSergeevitch/whales2human/pull/4975) · @ivanbaluta. Compared marks within 0.5 ms on the same side and repeated the comparison once per isolated interval. [Plan](gap-match/plan.md), [replay](../theories/current/gap-match.md#replay) and [output](gap-match/results.txt).
+
+## Pulse contact and nearest-read coverage
+
+[T-2648 · Four combinations](../theories/current/contact-read.md) · [#5103](https://github.com/DenisSergeevitch/whales2human/pull/5103) · @ivanbaluta. Both comparisons that held after control shared the same 842 pairs. [Plan](contact-read/plan.md), [replay](../theories/current/contact-read.md#replay) and [output](contact-read/results.txt).
 
 ## T-3972 · Bends in click timing
 
@@ -5092,6 +5120,10 @@ Expect four supported blocks on three dates from 114 blocks on 19 dates, with eq
 ## T-4710 · Do two buoys locate a pulse better than one?
 
 [Result](../theories/failed/buoy-votes.md) · [Plan](buoy-votes/plan.md) · [Prediction lock](buoy-votes/predictions.lock) · [Raw and offline replay](buoy-votes/README.md). Run `python3 -I experiments/buoy-votes/score.py` with NumPy for 309 versus 284 hits in 452 attempts, a gain of 4.58 points with equal weight per date group. Run `python3 -I experiments/buoy-votes/split.py` for the contribution of missing and conflicting estimates.
+
+## T-5110 · Does the 8 ms agreement rule throw away good estimates?
+
+[Result](../theories/current/eight-ms-veto.md) · [Plan](eight-ms-veto/plan.md) · [Replay](eight-ms-veto/README.md). With the standard library, run `python3 -I experiments/eight-ms-veto/score.py` for 104 against 103 hits of 137 pairs on two dates, inconclusive, and `python3 -I experiments/eight-ms-veto/old_dates.py` for the T-4710 dates that suggested the change.
 
 ## Paired coincidence
 
@@ -30347,6 +30379,10 @@ Expect companions against strangers at -0.1, -0.8, -1.3 and 0.0% ([output](forec
 `forecast.py test` is the first planned score. Expect for one other whale +21.3% (7.8 to 35.0) for the depth, +1.8% (-2.2 to 6.4) for the sideways speed and -1.6% (-5.7 to 1.6) for the speed up or down ([output](forecast/corrected/test.txt)). First published: **+21.1% (7.4 to 34.9)** for the depth, +1.4% (-2.6 to 5.9) for the sideways speed, +0.5% (-3.4 to 4.2) for the click pace and -1.6% (-5.7 to 1.6) for the speed up or down ([output](forecast/test.txt), [development](forecast/development.txt), [planted reactions](forecast/plant.txt), [checks after the score](forecast/after.txt), [more on the depth](forecast/depth.txt)).
 
 **From the audio.** `minutes.py` makes the three tables of minutes from the tracks of `scan.py`, with `heading.py` and `vertical.py` of [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). The click intervals come from [the whale ahead or behind](#the-whale-ahead-or-behind). No step needs a manual decision.
+
+## T-5100 · Whose depth do other click tracks predict?
+
+[Result](../theories/failed/depth-and-identity.md) · [Plan](depth-and-identity/plan.md) · [Inputs and commands](depth-and-identity/README.md). Run `python3 -ISB -Werror experiments/depth-and-identity/verify.py` from the repository root with Python 3.12. Expect 2,085 outcomes, 115 links and 167 file bounds. The exact calculation uses the repository tables. Full replay adds two public click lists, NumPy, SciPy and DuckDB.
 
 ## Surface echo clock
 
@@ -70135,6 +70171,10 @@ python3 -I experiments/s19a-within-coda-ipi-last-vs-first/check.py --data-dir "$
 ```
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0015`, `p = 0.5328`), and `CHECK_PASS max_diff=8.674e-19`.
+
+### T-5069 · Replaying 19 S19A studies after the row repairs
+
+[#5069](https://github.com/DenisSergeevitch/whales2human/pull/5069) · [Result and replay](s19a-replay-audit/README.md) · [Plan](s19a-replay-audit/plan.md) · [Failures](s19a-replay-audit/coverage.md). All 19 decisions remain negative.
 
 ### T-4200 · Overlapping vs. non-overlapping exchange coda median IPI in S19A (NOT_SUPPORTED)
 
