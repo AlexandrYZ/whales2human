@@ -40,6 +40,16 @@ error with the category. Each date gets equal weight in an average.
 | 2015-04-01 | 26 | 66.757 | 67.772 | −1.015 | 112.610 | 136.239 | −23.629 |
 | Later dates | 109 | 231.463 | 231.078 | +0.385 | 249.523 | 259.051 | −9.528 |
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [two faults in the rows of
+S19A](../../experiments/s19a-rows/README.md) repaired the later dates
+lose 0.721 ms with every click listed once, where they had gained 0.385
+ms. With the joined codas cut apart too they gain 0.546 ms. Shifted by
+one call it is −0.357 and +0.848 ms (published +0.743), and for the date
+in the middle −0.934 and −0.116 ms (published +0.447). Fails as before
+on every table.
+
 When April 29 itself was held out, error fell from 77.646 to 57.051
 on seven calls (+20.595). Including that test fold gives the earlier
 four-date +5.438. Excluding it from scoring alone leaves +0.385.

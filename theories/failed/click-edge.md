@@ -75,6 +75,8 @@ If the sensor blurs each click backwards briefly, the last sample could show a l
 | .3 s before, without 2 March | .08092 | .13357 | 63/135 | −.05265 | −.01555 |
 | Just before, without 2 March | .21108 | .22611 | 67/135 | −.01503 | .06359 |
 
+*Added 29 December 2026 by @sergey-nechaev ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):* with [two faults in the rows of S19A](../../experiments/s19a-rows/README.md) repaired the equal-date difference in the first row is +.0057, not −.00271, and B is larger in 99 of 197 (with the joined codas cut apart too the same). Without the 77 changed rows it is +.125. The page's answer stays: before the reading ends the rise does not tell B from A.
+
 Flipping signs of whole dates gave absolute guarded differences at least as large in 3,952/4,096 assignments. Four dates had one pair each. Dates can share animals. This cannot establish equality. On sw078a the guarded rise favored B at 1303 vs 1304 (+.835 vs −.704), A at 1416 vs 1415 (−1.064 vs +1.082). Matching cannot remove shared activity, mistaken roles or selective annotation.
 
 ## Evidence boundary
