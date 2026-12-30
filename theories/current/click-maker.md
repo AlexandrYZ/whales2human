@@ -79,12 +79,19 @@ After minus before has p = .071, and that rule still says "unclear". Scored with
 
 ## Limits
 
+- [Training at the listed click times](../../experiments/training-time/README.md) helps recover the order of later gaps, but cannot identify the producer (@ivanbaluta, [#4645](https://github.com/DenisSergeevitch/whales2human/pull/4645)). Against training 30 seconds earlier or later the gain by date was 12.78 points on acceleration and 19.13 on the magnetic channel. Moving both late alternatives 17 seconds either way removed the average advantage.
 - A third whale's clicks are pinned on one of the two tags in about six of ten made-up cases. The order of arrival can expose this only when the timing disagrees.
 - [A fixed artificial pulse](../../experiments/pulse-grid/README.md) at each listed time reproduced the alignment pattern in [#4652](https://github.com/ivanbaluta/whales2human/blob/d24aacb3fffcd060c46cd63251a8ed1863322e44/experiments/sample-shift/README.md) without an animal response (@ivanbaluta, [#4653](https://github.com/DenisSergeevitch/whales2human/pull/4653)). At 10 Hz the alignment advantage was 45.85 points, much larger than 11.94 on field acceleration. Noise and pulses on an unrelated schedule stayed near half. The pattern alone cannot identify the physical source.
 - The cue needs a stretch of 12 clicks and a clean edge. When both lists pause together, or both go on, it says nothing.
 - [Moving calibration by one sensor sample](../../experiments/sample-shift/README.md) reduced the preference for the listed gaps on acceleration from 65.30% to 50.48% or 56.22% across dates (@ivanbaluta, [#4652](https://github.com/DenisSergeevitch/whales2human/pull/4652)). Moving both training and test recovered the average but changed 229 or 201 of 1,568 choices. A good average can hide a common clock error.
 - It names the maker of a shared stretch. It does not recover when the other whale really began its dive.
 - A sensor check can depend on the rule for a win. On [784 matched pairs](../../experiments/score-pairs/README.md), a one-click shift changed 191 trained decisions and 193 untrained ones, only 53 in common (@ivanbaluta, [#4640](https://github.com/DenisSergeevitch/whales2human/pull/4640)). The trained score switched more often on just two of seven dates. Hold the projection formula fixed to test calibration itself.
+
+## Can a different day match a dive?
+
+[The boat timing test](../../experiments/other-days/README.md) by @ivanbaluta in [#4619](https://github.com/DenisSergeevitch/whales2human/pull/4619) repeated [#4616](https://github.com/DenisSergeevitch/whales2human/pull/4616) on ten other dates before checking the clocks. Ten of 45 recordings matched at least 60% of their marks, all in series shorter than 48. None led both the next dive and the best reversal by the required 20 percentage points.
+
+One 16 May recording passed with a shift alone against a 13 May dive. With scale free it gained one hit but each rival gained two. In a [post hoc check](../../experiments/other-days/README.md#a-different-year-passes-the-main-test), a 2015 file cleared both main margins against a 2016 dive (24/28 against 17 and 18). Two of 115 short blocks passed too. All three failed at 15 ms. Below 48 retained marks, treat a main match as unresolved unless the same dive also passes at 15 ms. Keep both comparisons and the date and clock checks. An independently identified source recorded on the same day is still needed to tell the caller from a neighbour.
 
 ## What would settle it
 
