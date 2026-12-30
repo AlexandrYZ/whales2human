@@ -668,6 +668,10 @@ for f in a_dive b_return f_alarm g_slow_clicks h_overlap i_who_answers j_vowel l
 done
 ```
 
+## T-5050 How far apart must two recorders be? Sperm whales on drifting recorders
+
+[Page](recorder-spacing/README.md), [cells.csv](recorder-spacing/cells.csv), [pairs.csv](recorder-spacing/pairs.csv). In `experiments/recorder-spacing`: `python3 spacing.py FOLDER OUT`, a few seconds, with rdata, pandas, numpy and matplotlib. FOLDER holds two files of the authors, checked by SHA-256, the page has the lines that fetch them. OUT is a folder outside of the repository. Expect 225 of 519 hours at 10 to 20 km and 45 of 289 at 20 to 40 km. Nothing is written into the repository.
+
 ## T-5038 Packet headers in OOI's hydrophone files, and how to take them out
 
 [Page](ooi-false-samples/README.md), [days.csv](ooi-false-samples/days.csv), [weeks.csv](ooi-false-samples/weeks.csv). In `experiments/ooi-false-samples`: `python3 mend.py FILE.mseed OUT` writes a mended copy (numpy, obspy, a few seconds and 0.7 GB of memory for a file). `python3 mend.py try GOOD.mseed` says how well it does. `python3 survey.py days OUT.csv` asks OOI's server again, 1 GB. Expect 158 of 195 files with headers at each of five hydrophones. Nothing is written into the repository.

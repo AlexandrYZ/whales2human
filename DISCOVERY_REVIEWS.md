@@ -8854,3 +8854,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @lemonleks · [#5071](https://github.com/DenisSergeevitch/whales2human/pull/5071) · No discovery changed and the progress bar is unchanged. [Twelve questions about sperm whale communication](theories/current/testable-questions.md), each with its smallest test and the candidates that public recordings hold for it. No qualifying comparison could be verified.
 
+2026-12-29 · @lemonleks · [#5050](https://github.com/DenisSergeevitch/whales2human/pull/5050) · No discovery changed and the progress bar is unchanged. [How often two drifting recorders have detections of sperm whales in the same hour](experiments/recorder-spacing/README.md), by the distance between them, from the open notes of ADRIFT. Exploratory.
+
