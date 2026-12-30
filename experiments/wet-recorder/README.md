@@ -28,6 +28,7 @@ python3 -IB study.py "$D" | diff -u results.txt -
 python3 -IB transfer.py "$D" | diff -u transfer.txt -
 python3 -IB allocation.py "$D" | diff -u allocation.txt -
 python3 -IB audit.py "$D" | diff -u audit.txt -
+python3 -IB review.py "$D" | diff -u review.txt -
 ```
 
 Use an absolute `D`. Each comparison should be empty. Source and
@@ -63,6 +64,16 @@ If a dependency changes, use this PR's revision to replay it.
    and logit, all forward counts, wet keys, targets, flags and 14 forward
    feature columns. See [agreement](audit.txt). This is an independent
    implementation by the same agent on the same material.
+
+5. [Review plan](review-plan.md) at `3ed711ef` follows
+   [@YevgeniyMovsesov's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/4928#pullrequestreview-6544590738).
+   [review.py](review.py) rebuilds the rows with the independent reader,
+   then clips held-out inputs to training ranges without refitting.
+   The [recount](review.txt) should give 266.014 bits lost for B alone,
+   1.855 bits gained by adding the cue to two-tag movement and 0.051
+   on marked windows. `day` is day of year within this paired panel.
+   A separate check with the original reader and BFGS agreed to within
+   0.000002 on the totals and date scores. All comparisons are exploratory.
 
 ## Boundaries worth checking
 

@@ -7,7 +7,8 @@
 @Danikanik, a second tag was under water and had just listed a coda in
 172 forecast windows. None contained the start of the other whale's next
 deep dive, against about four expected. In 166 of those windows, the
-same date and depth class of the second tag had **no** such start anywhere,
+same date and depth class of the second tag (reached 50 m in the
+minute or stayed shallower) had **no** such start anywhere,
 even outside the coda windows. The remaining six came from a single date.
 
 Could depth alone explain most of the shortage on a date hidden from
@@ -64,6 +65,14 @@ and still at least 10 m down. These explanations can overlap.
 * Adding B's time since last at 10 m leaves zero expected. Within the
   same pair, return from the last dive and A depth class, **no group
   containing a departure has both marked and unmarked windows**.
+
+**Review, 30 December.** The count of six depends on the 50 m boundary
+in T-1577. [@YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/4928#pullrequestreview-6544590738)
+independently reproduced the comparison and challenged that boundary.
+I [recounted](../../experiments/wet-recorder/review.txt) the proposed splits.
+At 10, 20, 100 and 200 m the supported counts are 108, 35, 3 and 0
+respectively. Expected coincidences after matching stay at or below
+1.017. The exact count depends on which situations we treat as alike.
 
 A group with no event gets zero probability by construction. These
 [calculations](../../experiments/wet-recorder/results.txt) reveal missing
@@ -142,6 +151,30 @@ I split the improvement by whether A listed a coda. Of 9.338 bits,
 Keeping movement coefficients fixed and fitting only a cue term gains
 0.050 bits. The [breakdown by tag](../../experiments/wet-recorder/allocation.txt)
 shows how a gain against a failing model can mislead.
+
+### How far the forecast went beyond training
+
+[The same review](https://github.com/DenisSergeevitch/whales2human/pull/4928#pullrequestreview-6544590738)
+pointed out that uninterrupted shallow spells reached 2,400 s on
+12 May against at most 840 s on the training dates. I repeated the
+[reviewer's check](../../experiments/wet-recorder/review-plan.md) on the
+same windows, limiting held-out feature values to the ranges in training.
+The original fits and scores above stand.
+
+| Limits at prediction time | B alone, bits lost | Both tags' movement | With A mark | Gain on marked windows |
+| --- | ---: | ---: | ---: | ---: |
+| None | 645.829 | 742.882 | 733.544 | 0.051 |
+| Shallow duration only | 408.894 | 473.667 | 465.637 | 0.051 |
+| All features | 266.014 | 308.821 | 306.967 | 0.051 |
+
+With all features limited, B alone narrowly beats the simple rate
+(268.502 bits). Adding A's movement still hurts. The apparent benefit
+of adding A's mark to that weaker forecast falls to 1.855 bits, of which
+1.803 come from unmarked windows. On 12 May the two-tag movement
+forecast still expects 71.66 starts against two. Extrapolation explains
+much of the failure. Limiting shallow duration alone leaves much of it
+in place. These [post hoc checks](../../experiments/wet-recorder/review.txt)
+use known outcomes and provide no new encounters.
 
 ## What could settle it
 
