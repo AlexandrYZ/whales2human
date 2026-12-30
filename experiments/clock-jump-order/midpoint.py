@@ -478,8 +478,9 @@ def late_run(grid, cosine, R, off, H, den, jump, delay, sizes):
                     for d in gaps:
                         v = s+d+u*(H+d/RATE)+a*(int(cut is not None and d >= cut)-ref)
                         row[0] += 1
-                        for control in (0, 1):
-                            y = late_call(model, v, control)
+                        decisions = tuple(late_call(model, v, k) for k in (0, 1))
+                        assert not decisions[1] or decisions[1] == decisions[0]
+                        for control, y in enumerate(decisions):
                             if y and grid in GRIDS and abs(d) > E:
                                 assert not collision(m, v, -1 if d > 0 else 1, abs(a), True)
                             for j, value in enumerate((bool(y), not y, bool(y and y*d <= 0),
@@ -490,9 +491,100 @@ def late_run(grid, cosine, R, off, H, den, jump, delay, sizes):
         print("L", grid, *key, *row)
 
 
+# Aggregate review. No event inputs. Each triple is (good, bad, unresolved).
+def paired(n, common, added, refused):
+    if (type(n) is not int or n <= 0 or type(refused) is not int or refused < 0
+            or any(type(t) not in (tuple, list) or len(t) != 3 or
+                   any(type(k) is not int or k < 0 for k in t) for t in (common, added))
+            or sum(common)+sum(added)+refused != n):
+        raise ValueError("Invalid partition")
+    c, a = sum(common), sum(added)
+    d = c+a
+    b, u = common[1:]
+    e, v = added[1:]
+    def bounds(errors, unknown, calls):
+        if not calls:
+            return None
+        return F(errors, calls), F(errors+unknown, calls)
+    full = bounds(b+e, u+v, d)
+    control = bounds(b, u, c)
+    delta = separate = None
+    if c:
+        # A joint completion uses each unknown common answer only once.
+        delta = (F(c*e-a*(b+u), c*d), F(c*(e+v)-a*b, c*d))
+        separate = (full[0]-control[1], full[1]-control[0])
+    return dict(n=n, calls=d, coverage=F(d, n), control_coverage=F(c, n),
+                full=full, control=control, added=bounds(e, v, a),
+                per_input=bounds(b+e, u+v, n), delta=delta, separate=separate)
+
+
+def splits(size):
+    for bad in range(size+1):
+        for unknown in range(size-bad+1):
+            yield size-bad-unknown, bad, unknown
+
+
+def audit():
+    for invalid in [(0, (0, 0, 0), (0, 0, 0), 0), (3, (2, 0, 0), (0, 0, 0), 2),
+                    (2, (2, -1, 0), (0, 0, 0), 1), (1, (True, 0, 0), (0, 0, 0), 0),
+                    (1, (1, 0), (0, 0, 0), 0)]:
+        try:
+            paired(*invalid)
+        except ValueError:
+            continue
+        raise AssertionError("Invalid partition accepted")
+    for n in range(1, 13):
+        tables = defined = narrower = spurious = hidden = 0
+        for c in range(n+1):
+            for a in range(n-c+1):
+                for shared in splits(c):
+                    for extra in splits(a):
+                        result = paired(n, shared, extra, n-c-a)
+                        tables += 1
+                        b, u = shared[1:]
+                        e, v = extra[1:]
+                        hidden += int(10*(c+a) >= n and 0 < u+v < c+a and b+e == 0)
+                        assert (result["full"] is None) == (c+a == 0)
+                        assert (result["added"] is None) == (a == 0)
+                        if not c:
+                            assert result["control"] is None and result["delta"] is None
+                            continue
+                        defined += 1
+                        possibilities = [F(b+e+i+j, c+a)-F(b+i, c)
+                                         for i in range(u+1) for j in range(v+1)]
+                        lo, hi = result["delta"]
+                        left, right = result["separate"]
+                        assert (lo, hi) == (min(possibilities), max(possibilities))
+                        assert left <= lo <= hi <= right
+                        narrower += (hi-lo < right-left)
+                        spurious += (right > 0 and hi <= 0)
+        print("AUDIT", n, tables, defined, narrower, spurious, hidden)
+    for shared, extra in [((299, 0, 1), (100, 0, 0)), ((300, 0, 0), (99, 0, 1))]:
+        print("Example", shared, extra, paired(4000, shared, extra, 3600))
+
+
+def review_counts(values):
+    # N, common G B U, added G B U, both withheld. Print exact ratios.
+    if len(values) != 8 or not all(v.isascii() and v.isdecimal() and len(v) <= 15 for v in values):
+        raise SystemExit("Expected eight nonnegative integer counts")
+    v = list(map(int, values))
+    try:
+        result = paired(v[0], v[1:4], v[4:7], v[-1])
+    except ValueError:
+        raise SystemExit("Invalid partition") from None
+    for name, value in result.items():
+        parts = value if isinstance(value, tuple) else (value,)
+        print(name, *("undefined" if k is None else str(k) for k in parts))
+    print("Fixed counts only. No independence, clock or field approval inferred.")
+
+
 if __name__ == "__main__":
     check()
-    if sys.argv[1:] == ["--oblique"]:
+    if sys.argv[1:] == ["--audit"]:
+        audit()
+    elif sys.argv[1:2] == ["--counts"]:
+        review_counts(sys.argv[2:])
+    elif sys.argv[1:] == ["--oblique"]:
         oblique_controls()
         for grid, spec in GRIDS.items():
             oblique(grid, *spec)

@@ -126,3 +126,30 @@ The 184 L rows give grid, sign of q, clock arm, condition, N, then calls, refusa
 Even ticks are two units of 1/960 sample apart. A fit at the true midpoint has a neighbor within one tick. Expanding the windows by two ticks before testing that neighbor preserves strict feasibility. The implementation skips a block only if its relaxed limits fail, and accepts a whole block if one unexpanded geometry fits every center. Otherwise it splits the block down to single centers. A separate local Codex calculation used polygon clipping and checked the nearest ticks for each true midpoint. All rows agreed. The older 240 axial and 40 oblique rows were unchanged.
 
 On the previously seen E–H settings this enclosure made one fewer call than the exploratory continuous projection, on synchronous E at positive q with the 25 m pick late (33 versus 34 out of 88). With the hidden early pick on G/H the enclosure gave 6032 errors in 16769 calls against the earlier 6036 in 16785. On I/J the hidden early pick produced 4513 protected calls and 19558 lost midpoints for the full fit. These are counts on dependent synthetic grids. No event frequencies or field error bars follow.
+
+## Aggregate replay
+
+Run from the root with Python 3.11+ and assertions enabled. These commands need no recordings, event files or network.
+
+```sh
+python3 -I -B experiments/clock-jump-order/midpoint.py --audit
+python3 -I -B experiments/clock-jump-order/midpoint.py --counts 4000 299 0 1 100 0 0 3600
+python3 -I -B experiments/clock-jump-order/midpoint.py --counts 4000 300 0 0 99 0 1 3600
+```
+
+The audit prints N, tables, comparisons defined, narrower ranges, positive differences possible only under separate bounds and tables with a possible hidden failure as defined in the [plan](midpoint-plan.md#independent-review-of-the-order-calls). Run `--late` to check nesting on the existing grids. See [the comparison](../../discoveries/clock-jump-order.md#reviewing-extra-order-calls).
+
+For an independent review use one fixed split and stratum at a time. Before seeing outcomes, freeze the protocol, independent groups, reference standard, eligibility, timing bounds and direct-path checks. Retain one preselected opportunity per group, including missing equipment and failed assemblies in N. Use the same input and witness for both calls. Withhold where the timing and single-delay assurances are absent. Stop if a control decision is absent from the full decisions or has a different sign. A count table alone cannot check these conditions.
+
+Give `--counts` eight nonnegative integers in this order.
+
+1. Total N before filtering, positive.
+2. Good, bad and unresolved counts for calls common to both rules.
+3. Good, bad and unresolved counts for additional full calls.
+4. Both withheld, including missing inputs.
+
+A good call has an independent reference entirely beyond the guard in its predicted direction. A wrong or protected call counts once as bad. If the reference permits both good and bad, or is missing, count unresolved. Use the same judgment for each shared decision. Retain reasons for refusals and reference gaps separately. The last seven numbers must sum to N.
+
+The output gives coverage and exact lower and upper fractions of bad calls. `full`, `control` and `added` use the respective calls as denominators. `per_input` uses N for the full rule. `delta` is the paired difference and `separate` the comparison ignoring shared outcomes. Undefined means no denominator. Treat unknowns as potentially bad when assessing failure. Even zero known errors with no unresolved calls gives no population guarantee.
+
+Keep private checks with their owners. Use only author-approved, already published nonidentifying aggregates for external comparisons. Suppress small or reconstructible cells, including differences between releases. Do not submit records, event rows, timestamps or withheld outcomes.

@@ -266,6 +266,27 @@ Both rules cleared the floor in all 120 direct and single-delay strata. Neither 
 
 **A hidden early pick breaks both rules.** With one mark four samples early on I and J, the full fit made 7155 errors in 18757 calls out of 35200 inputs. The control made 3986 errors in 10986 calls. A nonempty fit cannot establish that the suspect pick was late. Verify the sign, number and extent of pick errors separately. Without those assurances, withhold this rule. Nothing here calibrates real clocks or identifies an animal.
 
+## Reviewing extra order calls
+
+On the last two bounded-delay grids the fit made 2355 calls beyond the 5334 made by the reference control. An independent check might lack some reference answers. Where those gaps fall matters. In a constructed audit of 4000 opportunities, suppose the fit makes 400 calls including all 300 control calls and no checked call is bad. One reference is missing.
+
+| Missing answer | Bad per full call | Bad per extra call | Full minus control, percentage points |
+| --- | --- | --- | --- |
+| Common call | 0 to 1/400 | 0 | −1/12 to 0 |
+| Extra call | 0 to 1/400 | 0 to 1/100 | 0 to 1/4 |
+
+In the first row the unanswered call either harms both rates or harms neither. Counting it as wrong for the fit and correct for the control would manufacture a possible increase. In the second row that increase is possible.
+
+Use the [frozen review plan](https://github.com/eugeneasib/whales2human/commit/e54e46a781732dc6fcf8602b82c970d9fa88b7b4) and [aggregate replay](../experiments/clock-jump-order/README.md#aggregate-replay). The fit only narrows the control window and both require the same witness. The sign of a control call must be retained. We checked all 202400 synthetic E–J inputs including the deliberate early picks. There were 37698 shared calls, 19887 extra calls and 144815 joint abstentions, with no exception to nesting. These are replay counts across distinct conditions including failures. Do not pool them for a performance estimate.
+
+Let C and A denote common and extra calls, D = C + A, with known bad counts b and e and unresolved counts u and v, respectively. If i common and j extra unknowns are bad, the difference in bad fractions per call is
+
+    (b + e + i + j)/D − (b + i)/C.
+
+For C positive it is smallest at (i,j) = (u,0) and largest at (0,v). Both endpoints are attainable given only the counts. Subtracting separate ranges instead widens each end by u/D. With no control calls the comparison is undefined.
+
+Two Codex calculations agreed on the enumeration for sizes 1 through 12. Of 50387 count tables, 48568 defined both rates. Sharing the reference tightened 31824 comparisons. In 6110 the separate ranges admitted a positive difference that no joint completion allowed. Across all tables, 5291 reached 10% coverage with at least one checked call and no known failures yet could conceal a failure. Each table counts once. These numbers give neither field frequencies nor confidence intervals. The audit cannot establish calibration, source identity or hearing.
+
 ## What to check next
 
 For a [timing comparison](../theories/current/shared-rhythm.md), seek published simultaneous bounds on signed relative offsets at alignment and on subsequent changes over each relevant time span. Require four working acoustic channels and an independent movement reference. Include clock segments, unrecoverable cases and independently timed order errors and deferrals. Endpoint agreement alone cannot supply those bounds.
