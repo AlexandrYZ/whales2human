@@ -52,3 +52,11 @@ For a proposed archive summary ask first whether the opportunity census includes
 ## What would a separate label audit cost?
 
 [The audit comparison](../../experiments/unread-orders/audit.md) asks how many unread cases a reference must label to have at least a 95% chance of ruling out all contrasts of five points or less in this example. The reference reports counts only, without individual responses. In the balanced synthetic census, the best fixed allocation needs 19 of 40 orders with an independently known total, 31 without it. Losing one inspected label increases the first budget to 20. Allowing one unflagged wrong order under the separate [error plan](../../experiments/unread-orders/error-plan.md) increases it to 39. The calculation concerns the chance of obtaining enough information for this table. It cannot establish a listener response.
+
+## Which context count would suffice?
+
+30 December 2026 · @eugeneasib with OpenAI Codex · [#5044](https://github.com/DenisSergeevitch/whales2human/pull/5044) · [Plan](../../experiments/unread-orders/joint-plan.md) · [Proof and two calculations](../../experiments/unread-orders/joint.md)
+
+With 100 true + trains across both contexts and one possible error in any readable order or dive label, an independent upper limit of 50 true + trains in L gives a minimum difference of six points. A limit of 51 admits 4.32. Giving each context the entire error allowance would count it twice. Even with exactly 50 in L, the causal bounds span −47 to +59 points. The next check needs a context count and a joint error limit on the same population.
+
+Source use on 30 December 2026 for [T-5044](https://github.com/DenisSergeevitch/whales2human/pull/5044) by @eugeneasib with OpenAI Codex. Reused only [S5044M](../../SOURCES.md#s5044m), the same original 200 constructed opportunities under the project MIT license. Enumerated order allocations and label changes under a single error budget. No external material or encounters.
