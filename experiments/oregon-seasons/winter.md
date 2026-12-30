@@ -2,11 +2,13 @@
 
 29 December 2026, @lemonleks. The second question of [T-5004](README.md). [The plan](plan-winter.md) was public before the count. Counted once, on 1,046 recordings of 2016 to 2017 and 2021 to 2023 that the first count had not used.
 
+**Read this first, added on 30 December: a detection here is a mark of a program, and no sperm whale.** Against a person's marks for April 2018 the rule [missed two of three aims](analyst.md): it also marks a third of the recordings that the person's table calls empty. **By the stricter question for the pulses of a large whale** ([`pulses.py`](pulses.py)) the summers do not lie clearly above the winters either: 7.9 against 4.2%, 15.1 against 12.6% and 9.1 against 8.4% of the recordings, mean of the days, with the damaged files as they are ([`winter-pulses.csv`](winter-pulses.csv)).
+
 If this slope were a place for the summer, and the whales went south for the winter, we would hear more in summer. That was our prediction. Oregon could also be a place that they pass in spring and autumn.
 
 **By the plan the question stays open.** It asked for more detections in summer in all three years and for more than 15 points in the mean. In the winter of 2022 our test of hearing failed, because for two weeks [the archive's files are damaged](plan-winter.md#what-the-test-of-hearing-said-and-what-we-add-before-the-count).
 
-**With the damaged files mended the summers do not lie above the winters:** whales in 21% of the recordings of summer and in 25% of winter, −3 points. With only the recordings that both AI reviewers confirm it is +2 points, and −5 to 9 in 95% of the draws when the days are drawn anew. This part is exploratory. We chose the mending after the test of hearing and before the count was read.
+**With the damaged files mended the summers do not lie above the winters:** marks in 21% of the recordings of summer and in 25% of winter, −3 points. With only the recordings that both AI reviewers confirm it is +2 points, and −5 to 9 in 95% of the draws when the days are drawn anew. This part is exploratory. We chose the mending after the test of hearing and before the count was read.
 
 **The months may show why. In all three years the detections rise from February to March, and in the mean they are much higher from March to July (39%) than from September to February (11%).** Our two quarters cut through that: March is the best month of all three winters, and the summers hold September. We saw this after the count, so it was a lead and no result. It became [a question with a plan of its own](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/plan-season.md), for three other years. **[They do not show it by that plan](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/season.md):** March to July lies above September to February by 9 points in the mean and not by 29, and in one of the three years not at all.
 
@@ -25,7 +27,7 @@ The hydrophone is replaced every summer. So each line is one instrument, and its
 | 2023, and parts of 2022 and 2023 | 29.2% | 15.6% | 12.7% | 18.6% | **−13.6** |
 | Mean | 24.6% | 21.3% | 5.6% | 37.3% | **−3.2** |
 
-*The share of a day's recordings of five minutes in which the rule hears a sperm whale, two or three a day, then the mean over the days, as in [the first count](README.md#what-came-out). The summers with the ears of the winter: taken times 0.94, 1.00 and 0.86, by how often trains that we laid into the recordings are found again. 35 recordings of 28 January to 10 February 2022 are mended.*
+*The share of a day's recordings of five minutes that the rule marks, two or three a day, then the mean over the days, as in [the first count](README.md#what-came-out). The summers with the ears of the winter: taken times 0.94, 1.00 and 0.86, by how often trains that we laid into the recordings are found again. 35 recordings of 28 January to 10 February 2022 are mended.*
 
 - **As the plan has it, nothing mended:** winter 2022 has 27.7%, and no difference can be given for this year, because only 48% of the loudest trains were found there and half were asked ([all numbers](winter-told.txt))
 - **As counted, without the correction for hearing:** +2.6, +2.3 and −11.1 points, in the mean −2.1
@@ -36,7 +38,7 @@ The hydrophone is replaced every summer. So each line is one instrument, and its
 
 Both counts together, 742 days ([`months.csv`](months.csv), [`months.py`](months.py)):
 
-| Recordings with a whale | September to February | March to July |
+| Marked recordings | September to February | March to July |
 | --- | ---: | ---: |
 | July 2016 to August 2017 | 6% on 122 days | 35% on 112 days |
 | August 2021 to August 2022 | 7% on 113 | 49% on 89 |

@@ -2,9 +2,13 @@
 
 29 December 2026, @lemonleks, [#5004](https://github.com/DenisSergeevitch/whales2human/pull/5004). [The plan](plan.md) was public before the count. It is a second version, because the first failed its own test of hearing, and so the count is no blind confirmation. Counted once.
 
-**In three pairs of seasons a program found sperm whale clicks off Oregon in more recordings of April to June (31 to 47%) than of the October to December before (7 to 19%). On the same 333 days the detections off Monterey, 880 km further south, went the other way: whales on 55 to 60% of the autumn days and on 20 to 47% of the spring days.** This is exploratory. Most of the half of Monterey was known before.
+**Read this first, added on 30 December: a detection off Oregon is a mark of a program, and no sperm whale.** We held the rule against a person's marks for April 2018 on the same hydrophone, by a plan that was public before. [Two of its three aims were missed](analyst.md). It marked 213 of 215 recordings with sperm whales, but also 287 of 900 that stand in the person's table as "Vocalizations Absent". More than six hours from any whale in that table one recording in four was still marked, and we do not know by what. How this share changes with the season nobody has measured. So the percentages below are those of marks, and what is false in them can be large.
 
-**The direction holds in every check, the size that the plan asked for does not.** It asked for more than 15 points of difference off Oregon in the mean. As counted there are 25.9. The plan's last step, with a correction for hearing and up to ten pictures of each season shown to two AI reviewers, gave 15.5. So by the plan the rule held, by half a point. Then, on the advice of @cheack, the same reviewers looked at all 201 recordings with a whale. They confirm 88 of them, and with these 12.6 points are left.
+**A stricter question gives the same direction.** The clicks of some trains carry the pulses of a large sperm whale ([`pulses.py`](pulses.py)). Off Oregon 9 of 444 recordings of October to December have them and 43 of 426 of April to June, more in spring in each of the three pairs ([below](#by-the-pulses)). We asked this after the count.
+
+**In three pairs of seasons a program marked more recordings off Oregon in April to June (31 to 47%) than in the October to December before (7 to 19%). On the same 333 days the detections off Monterey, 880 km further south, went the other way: whales on 55 to 60% of the autumn days and on 20 to 47% of the spring days.** This is exploratory. Most of the half of Monterey was known before.
+
+**The direction holds in every check, the size that the plan asked for does not.** It asked for more than 15 points of difference off Oregon in the mean. As counted there are 25.9. The plan's last step, with a correction for hearing and up to ten pictures of each season shown to two AI reviewers, gave 15.5. So by the plan the rule held, by half a point. Then, on the advice of @cheack, the same reviewers looked at all 201 marked recordings. They call 88 of them sperm whale, and with these 12.6 points are left.
 
 **It is no picture of every year.** We asked the same station about three other years, by [a plan of its own](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/plan-season.md). There March to July lies above September to February by 9 points in the mean and not by 29 as in these three, and in one year not at all. The months of Oregon and Monterey did not go against each other either ([page](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/season.md)).
 
@@ -19,7 +23,7 @@
 | 2022 and 2023 | 19.4% | 32.7% | **+13.3** | 56.5% | 47.2% | −9.3 |
 | Mean | | | **+25.9** | | | −21.5 |
 
-*Oregon: the share of a day's recordings of five minutes in which the rule hears a sperm whale, two or three a day, then the mean over the days. Monterey: the share of days with sperm whales in 23 hours of sound or more, by the detector and the rule of Oestreich and others 2024 ([paper](https://doi.org/10.1186/s40462-024-00500-x), [open copy](https://pmc.ncbi.nlm.nih.gov/articles/PMC11421108/)). So compare the direction, not the size.*
+*Oregon: the share of a day's recordings of five minutes that the rule marks, two or three a day, then the mean over the days. Monterey: the share of days with sperm whales in 23 hours of sound or more, by the detector and the rule of Oestreich and others 2024 ([paper](https://doi.org/10.1186/s40462-024-00500-x), [open copy](https://pmc.ncbi.nlm.nih.gov/articles/PMC11421108/)). So compare the direction, not the size.*
 
 | Mean difference off Oregon | Points |
 | --- | ---: |
@@ -49,20 +53,34 @@ The mean is above 0 in every draw. These ranges speak of other days in these thr
 - **What.** One recording of five minutes every 520 minutes, on all days with enough sound at both places ([how they were chosen](plan.md#the-question)). We began with 870 recordings of 337 days. Four days of spring 2023 turned out to have less than 23 hours off Monterey ([`hours.csv`](hours.csv)). Without them 859 recordings of 333 days are left
 - **The rule** is that of [T-1778](../oregon-pair/README.md) by @yesetsissenov for this hydrophone: a train of ten clicks or more that is like a sperm whale's, while the station itself does not knock. We changed one thing. The station sends a ping at a strict rhythm, and T-1778 looks for that of 2023 and 2024. Here it is taken away at the rhythm of each year, 2.190 s in the first pair and 1.881 s in the two others
 
+### By the pulses
+
+A click of a sperm whale is a series of pulses. The time from one to the next is the same in every click of a whale and grows with its body, 5 ms and more are a large one. We call it found if the odd and the even loud clicks of a train agree on it. Of the marks of April 2018 near a whale of the person many have it, far from any hardly one ([numbers](analyst.md#what-are-the-marks-that-the-person-does-not-have-looked-at-after-the-count)).
+
+| The same recordings, mean of the days | October to December | April to June |
+| --- | ---: | ---: |
+| 2016 and 2017 | 0.6% (1 of 129) | **10.9%** (17 of 162) |
+| 2021 and 2022 | 1.4% (2 of 154) | **13.0%** (16 of 118) |
+| 2022 and 2023 | 4.0% (6 of 161) | **7.6%** (10 of 146) |
+
+A recording without them is no recording without a whale: small whales, faint ones and those that point away do not show them ([`slots-pulses.csv`](slots-pulses.csv)).
+
 ## Can we trust it?
 
-**Are they sperm whales?** GPT-6.3 Astra (at low effort) and Claude Fable 5.2 (at medium effort) looked at 289 pictures of 20 seconds each, mixed, without date, season or our answer: first at 99 as planned ([their answers](judged.csv)), then at the other 142 with a whale and 48 without ([answers](judged-rest.csv), [the brief](brief.md)). No person has listened yet. "Confirmed" on this page means that both models called the picture sperm whale. They were told that ships give no rows of clicks, and that is not so: a propeller can. So a ship may have passed as a whale here and there.
+**A person** marked April 2018, and the rule agrees on sperm whales but not on their absence ([page](analyst.md)).
+
+**What do two AI models say?** GPT-6.3 Astra (at low effort) and Claude Fable 5.2 (at medium effort) looked at 289 pictures of 20 seconds each, mixed, without date, season or our answer: first at 99 as planned ([their answers](judged.csv)), then at the other 142 marked ones and 48 not marked ([answers](judged-rest.csv), [the brief](brief.md)). No person has listened to these recordings. "Confirmed" on this page means that both models called the picture sperm whale, and no more than that: a picture of a marked recording shows the loudest train that the program found, any other one the loudest sounds, so it hangs on the answer. [Cut alike](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/README.md#how-good-is-a-mark) both say sperm whale for 38 of 60 marked recordings and for 1 of 60 others. They were told that ships give no rows of clicks, and that is not so: a propeller can. So a ship may have passed as a whale here and there.
 
 | | Pictures | Both say sperm whale |
 | --- | ---: | ---: |
-| With a whale by our rule, October to December | 51 | 18 |
-| With a whale by our rule, April to June | 150 | 70 |
+| Marked by our rule, October to December | 51 | 18 |
+| Marked by our rule, April to June | 150 | 70 |
 | Without any train of clicks | 44 | 0 |
 | Rejected by our rule, although there is knocking or many clicks | 44 | 2 |
 
 The trains that both confirm are mostly loud and long. The others are 4 dB fainter in the middle, and there the reviewers often cannot tell. The dashed line in the picture is the share of recordings that both confirm, without the correction for hearing: 1 to 8% in autumn and 14 to 23% in spring. The two agree on whale or no whale in 86% of the pictures. In the second round three of four halves were looked at twice, because one reviewer had shrunk the pictures and the other had worked at lower effort than before. We took the second look, and decided that before an answer was held against the key. The two looks agree in 86 to 89% of the pictures.
 
-**Some trains hold a rhythm like a machine's.** In four of the 201 recordings with a whale by our rule, all of spring 2022 and all begun on a full hour, 10 to 14 gaps in a row differ by less than 0.5 ms: at about 2.2501 s, and in two of them a minute later also at about 2.0070 s ([`strict.csv`](strict.csv)). It is not the ping that we take away, and we do not know what it is. If none of the four had a whale, the difference of that pair would be 37.0 points and not 40.4. The reviewers together confirm none of the four, so the 12.6 points do not hang on them.
+**Some trains hold a rhythm like a machine's.** In four of the 201 marked recordings, all of spring 2022 and all begun on a full hour, 10 to 14 gaps in a row differ by less than 0.5 ms: at about 2.2501 s, and in two of them a minute later also at about 2.0070 s ([`strict.csv`](strict.csv)). It is not the ping that we take away, and we do not know what it is. If none of the four had a whale, the difference of that pair would be 37.0 points and not 40.4. The reviewers together confirm none of the four, so the 12.6 points do not hang on them.
 
 **Does the station hear as well in autumn as in spring?** We laid eight loud trains of clicks, all from the spring of 2024, at four levels into 24 recordings of each season in which the rule hears no whale:
 
@@ -87,7 +105,7 @@ By the plan we lowered the shares of spring by 3 to 8%, by how often these train
 | Only at other hours | +20.8 | +41.8 | +11.5 |
 | Without the longest stay of each season | +23.1 | +40.0 | +10.7 |
 | Without the days of the first test | +22.4 | +45.8 | +10.1 |
-| Days with a whale in any recording, autumn and spring | 17 to 52% | 15 to 78% | 35 to 53% |
+| Days with a mark in any recording, autumn and spring | 17 to 52% | 15 to 78% | 35 to 53% |
 
 **The differences stay when the winds are alike.** At 5 m/s of wind or less, by the buoy about 1 km away, whales are in 18% of the recordings of autumn and 40% of spring in the first pair, in 14 and 63% in the second, and in 25 and 37% in the third ([`weather.txt`](weather.txt)).
 
@@ -99,7 +117,7 @@ The last pair is the weakest. In October 2022 whales are in 34% of the recording
 
 ## What it does not tell
 
-- **That whales swim from one place to the other.** [Oestreich and others](https://pmc.ncbi.nlm.nih.gov/articles/PMC11421108/) think that they follow their food north in summer. This count fits that, and it does not show it. In three other years the opposite months did not come again. A place can be busier because more whales come, because they stay longer, because they click more, or because sound carries farther in that season
+- **That whales swim from one place to the other.** [Oestreich and others](https://pmc.ncbi.nlm.nih.gov/articles/PMC11421108/) think that they follow their food north in summer. This count fits that, and it does not show it. In three other years the opposite months did not come again. A place can have more marks because something else is marked there, because more whales come, because they stay longer, because they click more, or because sound carries farther in that season
 - **How many there are, or who they are.** An earlier count found clicks here that fit [large males](https://github.com/DenisSergeevitch/whales2human/pull/4927)
 - One hydrophone at each place, three years of ten
 
@@ -109,11 +127,11 @@ Are whales heard more in July to September than in January to March? This was [a
 
 ![Month by month from August to July in three years. Off Oregon the share of recordings with sperm whales is low from September to February and high from March to July. Off Monterey the share of days with sperm whales mostly goes the other way](months.png)
 
-**The months may show why: in all three years the detections off Oregon rise from February to March, and in the mean they are 39% from March to July and 11% from September to February.** We saw that after both counts. [Three other years](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/season.md) do not show it by our rule.
+**The months may show why: in all three years the detections off Oregon rise from February to March, and in the mean they are 39% from March to July and 11% from September to February.** We saw that after both counts. [Three other years](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/season.md) do not show it by the marks as clearly as we had asked. By the pulses they do.
 
 ## Take the data
 
-- [`slots-files.csv`](slots-files.csv): a row for each of the 870 recordings: whale or not, knocking, number and loudness of the trains, noise. [`slots-inputs.csv`](slots-inputs.csv): their names, sizes and SHA-256. In 38 of June 2023 all packets carry the same time (`back`). The sound runs on from one to the next without a jump, so we took them in their order
+- [`slots-files.csv`](slots-files.csv): a row for each of the 870 recordings: marked or not, knocking, number and loudness of the trains, noise. [`slots-inputs.csv`](slots-inputs.csv): their names, sizes and SHA-256. In 38 of June 2023 all packets carry the same time (`back`). The sound runs on from one to the next without a jump, so we took them in their order
 - [`monterey.csv`](monterey.csv): yes or no off Monterey for the same days, and by whom
 - [`pilot2-plants.csv`](pilot2-plants.csv), [`pilot2-inputs.csv`](pilot2-inputs.csv): each train that we laid in, and each recording that we tried for it
 - What the programs printed: [`told.txt`](told.txt), [`judged.txt`](judged.txt), [`after.txt`](after.txt), [`weather.txt`](weather.txt), [`pilot2.txt`](pilot2.txt), and of the failed test [`pilot.txt`](pilot.txt)
