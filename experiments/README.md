@@ -68273,6 +68273,8 @@ four simulated fade models. Hidden continuations remain unresolved.
 
 ## T-3839 · Partner buzz clustering and stroke effort
 
+[Whole-dive control](../theories/failed/buzz-dive-control.md#replay) · [Plan](paired-buzz-clustering/dive-plan.md) · [Program](paired-buzz-clustering/dive.py) · [Independent check](paired-buzz-clustering/dive_check.py) · [Output](paired-buzz-clustering/dive.txt). At fixed dose, 145 of 815 cues can vary with both roles constrained. None changes under 1,230 legal one-dive placements.
+
 [#3839](https://github.com/DenisSergeevitch/whales2human/pull/3839) · [Frozen plan](paired-buzz-clustering/plan.md) · [Report and exact replay](../theories/failed/paired-buzz-clustering.md#reproduce) · [Scorer](paired-buzz-clustering/score.py) · [Independent check](paired-buzz-clustering/check.py) · [Aggregate results](paired-buzz-clustering/results.json) · [Offset support](../theories/failed/paired-buzz-clustering.md#can-any-complete-rotation-survive-without-mean-lag) · [Rotation audit and commands](../theories/failed/paired-buzz-clustering.md#which-rotated-histories-are-possible) · [Overlapping windows](../theories/failed/paired-buzz-clustering.md#shared-minutes-rule-out-every-change-of-adjacency) · [Timing constraints](../theories/failed/paired-buzz-clustering.md#which-timing-constraint-matters). Expect 815 scored across four reused pairs and independent PASS; both-context .148563 vs plus-adjacency .148763 MSE. Known 257 flag repairs applied and guards reported. No source rows included.
 
 ## T-3594 · Two tempos inside one coda type: not detected by this test
