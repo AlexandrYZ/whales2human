@@ -108,3 +108,32 @@ Use synchronous clocks first to isolate the path ambiguity. Same line, speed, 97
 For each early channel count input histories including v, those sharing normalized marks with any direct or late history, those also admitting opposite gaps strictly outside the guard, and those last histories on which L calls. For that last count require the call to agree with the direct or late history and be wrong on the early one. Count each early input once per column regardless of how many matches exist. Record a concrete pair for every channel with a decisive match, checking all rounding bins and movement times independently. Distinguish a missing example from impossibility. Report the no-early side separately as a control with N, calls, refusals and errors. Reject the calculation on one wrong or protected control call, a mismatch between implementations, or a failed witness. One decisive pair suffices to refute perfect detection of all harmful early errors using the five readings while retaining every L call. This does not imply a particular rate in the field. Missing channel or missing external path guarantee must withhold L.
 
 Replay from the root with Python 3.11+ and assertions, `python3 -I -B experiments/clock-jump-order/midpoint.py --pairs`. Preserve the existing audit and earlier grids.
+
+## Can an independent pair of positions rescue order calls?
+
+30 December 2026 · @eugeneasib with Codex · [previous result](https://github.com/eugeneasib/whales2human/commit/f0c4746fd76348b6d54e4252372c5d0bd989ad32) · [input credits](README.md#inputs-and-credit)
+
+We have seen the early-pick collisions. Range alone need not settle them. Suppose the only possible emitters are two instrumented beacons with independently surveyed positions. Both entries must be supplied before selection. Can we recover movement order across a reset without knowing whether a single bad pick is early or late? The rival is that even the two positions leave the reference arrival too uncertain. This is a new synthetic benchmark, not a way of learning animal identities. No observations, encounters, hearing or absence claims. The list is an extra input. Do not compare raw scores to earlier grids.
+
+Use the same line, f = 9766, speed 1500 and e = 1/256 sample. Cross signs ± applied to both q entries, either true beacon and each list of (range in m, absolute cosine).
+
+| List | First | Second |
+| --- | --- | --- |
+| far | (1800, 1/2) | (2800, 9/16) |
+| near | (1800, 1/2) | (1820, 257/512) |
+| same | (1800, 1/2) | (1800, 1/2) |
+
+For each use four phases (16i+3)/64 for i = −2, −1, 0, 1. Gaps d are zero and ±{1, 64, 384, 896, 1536}/256. Use H=34 seconds. Use the same oblique generator and clock equations, b = (0,r,−r,r), movement rate u. One synchronous schedule or all 24 reset schedules crossing r and u in ±1/1024, step a in ±3/2 and cut in {−9766/30, −1/4, 1/4}. Use a direct pick or one error of −4 or +4 samples at each of the four channels, applying the clock at the actual pick. For each input also mask each channel in turn. No exclusions. Both methods must withhold every endpoint on missing marks, absent clock assurances or untrusted list. Hidden early picks are **in scope**. Neither method sees the true beacon, path, error sign, phase, actual drift, gap or reset time.
+
+For each listed position compute direct offsets t as in the oblique plan. Enclose each in [floor(960t), floor(960t)+1] ticks, exact zero at the reference. For each possible omitted channel intersect the other three windows for the midpoint. For retained i use
+
+    [960 m_i − upper(t_i) − b_i, 960 m_i − lower(t_i) + b_i]
+    b_i = 480 + 480 J + ceil(960 rho (H+x_i/1500)).
+
+Here b_i denotes a half-width in ticks only. Omit the drift term at zero. Use absolute rate and step bounds rho and J of the arm. Keep every nonempty closed interval with its label. This rule allows an arbitrary value on one present channel. As a comparator restrict that channel to an error within ±4 samples, intersecting its window as well after expanding each end by 3840 ticks plus ceil(960 rho × 4/9766) on a nonreference channel. Use the same list, assumptions and midpoint guard for both. The comparator needs the additional magnitude guarantee.
+
+Withhold order on an empty set or contact. Otherwise require v with the movement margin e + rho (H+e/9766) + J/2 to lie strictly to one side of the entire midpoint union. Return a label only when precisely one label survives, and a position only when precisely one distinct (R,q) survives. Score position in this two-entry coordinate system, never azimuth. Keep the angular width between surviving extrema in degrees via arccos. Do not require a label to call order.
+
+Report by list, sign, true beacon, clock arm and pick condition for each rule. Count inputs, decisions, refusals and errors separately by endpoint. Record loss of the true midpoint in its **own** beacon intervals. A protected order call counts as an error. For each omitted hydrophone require zero calls on the masked copies. Require exact agreement with a separate calculation. No uncertainty intervals from repeated synthetic inputs. Report minima and maxima, including the number of rejected candidate labels and the widest angular span.
+
+The primary order test for the arbitrary-mark rule requires zero errors and at least 10% coverage in every complete-input stratum, no true midpoint losses and no decisions on missing inputs. Score the bounded rule against the same targets. Separately test zero wrong beacon and position assignments and at least 50% coverage for each in every far and near stratum. These are engineering targets for this test only. On the same-position control require zero label calls and the shared position on all complete inputs. No field target follows. If any target fails, retain that failure. Reproduce from the root with Python 3.11+ and assertions, `python3 -I -B experiments/clock-jump-order/midpoint.py --beacons`.
