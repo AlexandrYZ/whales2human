@@ -112,6 +112,10 @@ In [#1933](https://github.com/DenisSergeevitch/whales2human/pull/1933), @SeiOkam
 
 The first attempted run mistakenly included unclassified `#N/A` labels and is invalid: 23,393 rows, 90 dates / 12 areas, and a gain of 1.058 (95% interval 0.833–1.283). A second run excluded those labels but used date-sorted donors contrary to the frozen input-row order; it is also invalid (gain 1.377881, interval 1.195828–1.566969). Both are retained only as invalid provenance. After the order correction, an independent implementation matched the final count, estimate, interval, omission range and date win counts. This supports a clan-associated catalogue profile over local geography in these records. It does not show biological clan membership, transmission, hearing, or meaning: catalogue labels and form typing may be dependent, and the source offers no independent caller assignment.
 
+## Why the coarse-grid audit changed the shuffle tail
+
+A [crossed reanalysis](../../experiments/s02-crossclan-coarse-target-vs-donor-permutation/README.md) finds that removing coarse donor rows removed two area-years from the eligible shuffle because their local other-clan library emptied. The exact upper tail rose from 64/3,456 on the natural five-block roster to 35/288 on the three-block roster. With the three blocks held fixed it moved from 33/288 to 35/288, and deleting target rows alone left it unchanged. The comparison still needs independently assigned clans and comparable recording precision at sites with local reference libraries.
+
 ## Does excess type pairing travel across areas?
 
 The 2026-12-29 [pair forecast](../../experiments/pacific-pair-transfer/README.md) used the same marginal type forecast for both historical corrections. On 24 reused Galápagos dates, the same-clan correction gave Brier loss 0.261698, compared with 0.253665 for the marginal forecast and 0.318993 for the local correction. With only one area and two linked year blocks, the comparison cannot settle transfer beyond the marginal profile. A multi-area study with independent clan labels and comparable field effort would test whether a correction helps consistently.
