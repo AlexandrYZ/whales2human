@@ -45,6 +45,17 @@ break down as follows. A piece may appear in several controls.
 | Selected coda | 1,791 | 0 | 571 | 260 | 25/73 |
 | Matched moments | 5,199 | 0 | 921 | 213 | 37/219 |
 
+Independent review by [@cheack](https://github.com/DenisSergeevitch/whales2human/pull/5195#issuecomment-8237308879)
+recounted the primary and secondary tables from `plan.md` alone and noted an
+important uncounted rival: post-call windows hold more retained steep fits
+than the matched controls (571/73 = 7.82 vs 921/219 = 4.21 per window), which
+mechanically increases pair opportunities without requiring a second independent
+source. Exploratory matching on retained-fit count in that review lowered the
+pooled contrast to +8.2 pp (−0.5 to +17.5) within encounters and +4.4 pp
+(−2.3 to +11.1) across encounters. Readers should therefore not treat the
++17.35 pp contrast as demonstrating a second source beyond the T-4386 increase
+in steep fits.
+
 All 73 encounters and 1,971 scheduled moments were complete, with no
 listed holes or exclusions. All 16 S9 windows ended by 6 December 2019 UTC,
 before [the 2 April 2020 cutoff](../repeated-recordings.md).
