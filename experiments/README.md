@@ -67961,6 +67961,16 @@ python3 -I $E/second_review.py --data $D --out second_review.txt  # added after 
 
 Expect [46 surfacings, 533 against 580.0 minutes, chance .1357, NOT HELD](slow-click-surface-dive/test.txt) and the same counts from the [second program](slow-click-surface-dive/recount.txt) (chance .1324, other random stream). second_review.py takes about a minute, the others less.
 
+## Can the onset-level reading be carried to other recorders?
+
+[Page](onset-elsewhere/README.md) · [Program](onset-elsewhere/design.py) · [Output](onset-elsewhere/design.txt) · @OWNER · #PR. Design counts only, no outcomes read; checks whether the reading of T-5080 (#5080) and T-5134 (#5134) can be carried from T-2038 to other deployments using the minute tables of [T-2986](../tools/whale-minutes.md). Standard library only, no network, no manual step. From the repository root:
+
+```sh
+python3 -I -B experiments/onset-elsewhere/design.py | diff experiments/onset-elsewhere/design.txt -
+```
+
+Expect no output from `diff`, 68 independent minute-H cases (42 beginnings, 20 weeks; 51 at Virginia Canyons, 17 elsewhere), 70 with `AE22023-705`, 26 with both minutes present, and the SHA-256 digests of all 139 input tables read.
+
 ## T-3473 · Own-click masking as a natural experiment
 
 [Result](../theories/failed/own-click-mask.md) · [Plan](cause-own-click-mask/plan.md) · [Replay, commands and expected lines](cause-own-click-mask/README.md) · input [S19A](../SOURCES.md#s19a-retagged-deployment) SHA-256 `17b37605…`. All 14 S19A dates, all used before, so it is exploratory. Stage 5 `found` is not passed and the sample is too small. The [control with a random phase](cause-own-click-mask/posthoc3.txt) shows that the planned balance test fails even on a coin toss.
