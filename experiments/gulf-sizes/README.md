@@ -4,7 +4,7 @@
 
 **In 2023 and 2024 the pulses inside the recorded clicks lay closer together from August to October than in the other months with whales,** by 0.5 ms in the mean of the two seasons, with the middle of each week as its value. In 2022, the season that gave the question, they had done so too. The longer the head of a sperm whale, the longer this spacing. By the formula that [Growcott and others 2011](https://doi.org/10.1121/1.3578455) found for males, 0.5 ms would be 0.6 m of whale. Nobody saw or measured these whales, so we speak of spacings, and only of those over 4.3 ms, by the formula some 11 m and longer.
 
-**What changes is the mix.** The share of spacings over 6.5 ms, by the formula some 14 m and longer, is lowest in October in each season. It is much higher in April and May, and again in November and December:
+**What changes is the mix.** Of the five parts of a season in this table, October has the lowest share of spacings over 6.5 ms in each season, by the formula some 14 m and longer. April and May have a much higher one, and so have November and December together:
 
 | Spacings over 6.5 ms, mean share of the days | April, May | June, July | August, September | October | November, December |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -12,7 +12,7 @@
 | 2023 | **78%** (18, 72) | 38% (33, 355) | 38% (56, 1,250) | **33%** (18, 80) | 50% (18, 63) |
 | 2024 | **60%** (3, 9) | 40% (50, 563) | 39% (42, 561) | **30%** (10, 32) | 63% (13, 62) |
 
-*A track is a row of steady clicks that a program follows from one direction. One whale can give many, so each day counts once here. We made this table after the count ([output](after.txt)), the plan does not have it.*
+*A track is a row of steady clicks that a program follows from one direction. One whale can give many, so each day counts once here, also a day without one over 6.5 ms. We made this table after the count ([output](after.txt)), the plan does not have it.*
 
 ![The middle spacing of each week in three seasons, one panel for each. In all three it is near 7 ms in April and May, mostly between 5 and 6.5 ms from August to October, and up to 7 ms again in November](weeks.png)
 
