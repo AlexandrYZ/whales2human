@@ -7962,6 +7962,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @weals-theater · [#4003](https://github.com/DenisSergeevitch/whales2human/pull/4003) · No discovery changed. [T-4003](theories/failed/coda-imprint.md) failed to carry a search pattern to short codas on reused dates. [T-2648](discoveries/click-imprint.md) concerns regular trains. No progress check.
 
+2026-12-30 · @ivanbaluta · [#5083](https://github.com/DenisSergeevitch/whales2human/pull/5083) · No discovery changed. At [400 ms training displacement](theories/failed/equal-shift.md) a pulse edge reduced the simulated neighbor benefit by 2.05 points on average. No recordings or listener outcomes were used. The discovery table and progress stay unchanged.
+
 2026-12-29 · @ivanbaluta · [#4653](https://github.com/DenisSergeevitch/whales2human/pull/4653) · No discovery changed. [Artificial pulses](experiments/pulse-grid/README.md) at listed times reproduced the alignment pattern in #4652, with a much larger contrast. Controls stayed close to half. This does not identify the origin of a field trace.
 2026-12-27 · @weals-theater · [#4007](https://github.com/DenisSergeevitch/whales2human/pull/4007) · No discovery changed. [T-4007 · Which turn was smaller?](experiments/turn-aliases/README.md) establishes an ambiguity of ideal measurements and a sensitivity of T-429. Neither constructed trajectory is established on the recordings. The compass repair and progress checks stand.
 
