@@ -360,6 +360,33 @@ Take the negative-cosine nearby list. Both histories give (−4, −81, −237, 
 
 The step is evaluated at the actual pick. Both gaps are negative and outside the guard. On all 33308 nearby J inputs, neither method assigned the beacon or its position. The arbitrary-mark rule still made 13041 correct order calls and the bounded rule made 13162. The counts apply to correlated synthetic opportunities under an exhaustive surveyed list. They provide no field rate or animal identity. [Replay and independent checks](../experiments/clock-jump-order/README.md#beacon-ambiguity-replay).
 
+## Which picks fell after the reset?
+
+With a reliable log the two-phase rule identified the nearby beacon in 23012 of 38016 trials, up from 3058 with the earlier rule. **One wrong bit erased the entire gain in label coverage under the rule that allowed for it.** A separate bound on the signed clock step restored some of that coverage. These are paired comparisons within three synthetic grids. [Plan before scoring](https://github.com/eugeneasib/whales2human/commit/ce459b7afdab48ce7a5fec7a2c3dfe8b96137780) · [replay and output columns](../experiments/clock-jump-order/README.md#reset-log-replay).
+
+The extra information is a before or after flag for each of the four recorded picks. Even an early or late pick gets the flag for its actual time. The flags are assumed available at the decision, and the pick error on one channel is bounded by four samples in either direction. There is no flag for movement or for the true direct arrival at zero.
+
+**What the bits can rule out.** On the previous 38016 nearby reset inputs, we searched again for a history of the other beacon giving the same four marks and movement reading. This time it had to reproduce all four flags too. The witness count fell from 32846 to 14938. The upper bound on uniformly correct label and position coverage rose from 5170 to 23078 of 38016. The new ceilings range from 0 to 1056 of 1056. Eleven of 36 strata still cannot reach 50%. The old bounded rule refused the label and position on all 14938 collisions and gave 5998 correct order calls there. A missing witness leaves uniqueness open.
+
+**What a rule actually achieved.** For each site and possible bad channel use the previous bounded pick windows with the step padding removed. Intersect windows from each side separately. Let the two resulting phase intervals be I0 and I1, with an unobserved side initially unrestricted. If the common change is in [L,U], the projections are I0 intersected with I1−[L,U] and I1 intersected with I0+[L,U]. Drop infeasible pairs. Allow both sides for movement. Decide order only outside all projections with the drift and guard allowance. A label or position must agree across all surviving branches. With one suspect bit also take the union over the unchanged flags and each of the four possible repairs. This covers the true phases under the stated bounds even when the bad flag and bad pick are on different receivers.
+
+| Nearby sites | Inputs per rule | Label and position calls | Order calls | Strata below 50% for label and position |
+|---|---:|---:|---:|---:|
+| Original reset grid, no log | 38016 | 3058 | 15463 | 36/36 |
+| Same inputs, correct log | 38016 | 23012 | 15807 | 11/36 |
+| New phases, one flip, ignore log | 152064 | 12144 | 62016 | 144/144 |
+| Same inputs, allow one flip | 152064 | 12144 | 62749 | 144/144 |
+| Further phases and two magnitudes, allow one flip | 304128 | 21648 | 124646 | 288/288 |
+| Same inputs, also know signed range | 304128 | 97900 | 141968 | 226/288 |
+
+Each row had zero errors among calls. The remaining inputs were refusals for that decision. No previous safe call was lost in its paired comparison. With correct flags 14938 of the 15004 label refusals have explicit witnesses. All 66 remaining refusals beyond this bound are in one stratum, positive cosine, first site, late pick on channel 3 (352 calls against a ceiling of 418/1056). Uniqueness there remains open. This comparison changes both the inputs and the fitting rule. The 11 missed strata coincide with those ruled out by the witnesses.
+
+**The cost of trusting a corrupted log.** On the middle grid, accepting the flags as correct gave 7172 wrong labels and positions in 60126 calls and 3672 order calls that were wrong or inside the guard out of 65722. Even a monotone reported pattern can fail. In a follow-up example the first negative-cosine beacon with a late pick on channel 1 gave (0, −78, −238, −314). The true flags 1000 became 0000. Trusting them selected the second beacon. The phases before and after the jump were −1815 and −375 in ticks of 1/960 sample. This example was selected after scoring.
+
+**Separate calibration.** On the last grid we simulated an independent certificate by supplying the correct signed range, either [1.25,1.5] or [−1.5,−1.25] samples. The exact magnitude stayed hidden. At magnitude 1.25 the nearby label count rose from 9152 to 47696 of 152064. At 1.5 it rose from 12496 to 50204 of 152064. Even with calibration the per-stratum counts range from 0 to 858 of 1056. The calibrated rule refused 206228 label and position assignments and 162160 order decisions. Order coverage met 10% in every stratum. The minimum for calibrated nearby order was 438/1056.
+
+For all six rows in the table the separated control list always gave both label and position. At identical sites the position stayed unique while every label was refused, so the conditional label error is undefined. Removing any one receiver always led to refusal. The nearby angle span was at most 0.12931 degrees. The repeated gaps, flips and clock settings share inputs. These counts give no independent field rate. The guarantees need a complete two-site list, a bounded pick error, valid timing bounds and the stated log reliability. A second bad flag, an unlogged step or a step outside the certified interval can invalidate them. No animal identity or response follows.
+
 ## What to check next
 
 For a [timing comparison](../theories/current/shared-rhythm.md), seek published simultaneous bounds on signed relative offsets at alignment and on subsequent changes over each relevant time span. Require four working acoustic channels and an independent movement reference. Include clock segments, unrecoverable cases and independently timed order errors and deferrals. Endpoint agreement alone cannot supply those bounds.

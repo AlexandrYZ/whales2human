@@ -926,9 +926,281 @@ def twins():
         print("TWIN", *key, *row, n-j)
 
 
+# A reset log marks actual picks, never movement or the direct reference.
+SEG_RHO = F(1, 1024)
+SEG_J = F(3, 2)
+SEG_GUARD = 960*(E+SEG_RHO*(34+E/RATE))
+
+
+@cache
+def pick_bits(site, cut, bad, error):
+    return tuple(int(reached(*site, x, cut-(error if i == bad else 0)))
+                 for i, x in enumerate(LINE))
+
+
+@cache
+def logged_witness(site, marks, bits):
+    # Refit, since the first unlogged witness need not have the requested split.
+    sign = 1 if site[1] > 0 else -1
+    lows = [64*k-32-t for k, t in zip(marks, twin_offsets(site))]
+    for cut in (-1024, 1024, *(sign*x for x in TWIN_CUTS)):
+        if pick_bits(site, cut, -1, 0) != bits:
+            continue
+        rel = tuple(b-int(cut <= 0) for b in bits)
+        assert rel[0] == 0
+        for bad in range(4):
+            for error in range(-4, 5):
+                assert pick_bits(site, cut, bad, error) == bits
+                bins = lows.copy()
+                bins[bad] -= 64*error
+                same = [t for t, r in zip(bins, rel) if not r]
+                rest = [t for t, r in zip(bins, rel) if r]
+                p, end = max(-416, max(same)), min(416, min(same)+63)
+                h = 0
+                if rest:
+                    l, u = max(rest), min(rest)+63
+                    p, end = max(p, l-96), min(end, u+96)
+                    if l > u:
+                        continue
+                    h = sign*(max(l, p-96)-p)
+                if p <= end:
+                    s, a = F(p, 64), F(h, 64)
+                    assert abs(a) <= SEG_J
+                    assert observed(*site, s, 34, F(0), a, cut, error, bad) == marks
+                    return s, a, cut
+    return None
+
+
+def segment_join():
+    rows = defaultdict(lambda: [0]*6)
+    for name, pair in BEACONS.items():
+        for sign in (-1, 1):
+            sites = tuple((R, sign*q) for R, q in pair)
+            grids = [list(twin_grid(site, True)) for site in sites]
+            for label, site in enumerate(sites):
+                other = sites[1-label]
+                keys = {(m, v, pick_bits(other, *t[4:]))
+                        for _, m, readings, t in grids[1-label] for _, v in readings}
+                old = {(m, v) for m, v, _ in keys}
+                for pick, m, readings, t in grids[label]:
+                    bits = pick_bits(site, *t[4:])
+                    alt = logged_witness(other, m, bits)
+                    prev = twin_witness(other, m, True)
+                    fit = beacon_fit(m, sites, SEG_RHO, SEG_J, True)
+                    row = rows[name, sign, label, pick]
+                    for d, v in readings:
+                        j = prev is not None or (m, v) in old
+                        k = alt is not None or (m, v, bits) in keys
+                        assert not k or j
+                        assert name != 'same' or k
+                        assert name != 'far' or not j
+                        y, which, pos = beacon_decision(fit, sites, 960*v, SEG_GUARD+720)
+                        if k:
+                            assert which is None and (pos is None or sites[0] == sites[1])
+                            assert not y or d*y > E
+                        if alt:
+                            s, a, cut = alt
+                            gap = v-s
+                            assert abs(gap) < 16
+                            assert s+gap+a*(int(gap >= cut)-int(cut <= 0)) == v
+                            assert not y or gap*y > E
+                        for i, x in enumerate((1, j, k, k and bool(y), k and which is not None,
+                                               k and pos is not None)):
+                            row[i] += x
+    assert len(rows) == 108
+    for key, row in sorted(rows.items()):
+        assert row[0] == 1056
+        print("JOIN", *key, *row, row[0]-row[2])
+
+
+def flip_bit(bits, j):
+    return tuple(int(k != (i == j)) for i, k in enumerate(bits))
+
+
+@cache
+def phase_pairs(marks, sites, bits, limits):
+    # Ticks of 1/960. Empty groups impose no constraint until projection.
+    L, U = limits
+    pieces = []
+    for label, offsets in enumerate(beacon_windows(sites, SEG_RHO, 0)):
+        for bad in range(4):
+            lo = [-float("inf")]*2
+            hi = [float("inf")]*2
+            for i, (k, b, (l, h, pad)) in enumerate(zip(marks, bits, offsets)):
+                extra = pad if i == bad else 0
+                lo[b] = max(lo[b], 960*k+l-extra)
+                hi[b] = min(hi[b], 960*k+h+extra)
+            l0, h0 = max(lo[0], lo[1]-U), min(hi[0], hi[1]-L)
+            l1, h1 = max(lo[1], lo[0]+L), min(hi[1], hi[0]+U)
+            if l0 <= h0 and l1 <= h1:
+                pieces.append((label, l0, h0, l1, h1))
+    return tuple(pieces)
+
+
+@cache
+def log_fit(m, sites, bits, rule, limits=(-1440, 1440)):
+    if len(m) != 4 or None in m or len(sites) != 2:
+        return ()
+    if rule == "base":
+        return tuple((k, l, h, l, h) for k, l, h in
+                     beacon_fit(m, sites, SEG_RHO, SEG_J, True))
+    if (len(bits) != 4 or any(b not in (0, 1) for b in bits)
+            or not -1440 <= limits[0] <= limits[1] <= 1440):
+        return ()
+    assert rule in ("trust", "safe", "cal")
+    variants = [bits] if rule == "trust" else [flip_bit(bits, i) for i in range(-1, 4)]
+    return tuple(p for b in variants for p in phase_pairs(m, sites, b, limits))
+
+
+@cache
+def segment_readings(site, s, r, a, cut, error, bad):
+    return observed(*site, s, 34, r, a, cut, error, bad)
+
+
+def log_grid(site, test):
+    for arm, r, u, step, cut in schedules(-1, 1024, SEG_J, 64):
+        if arm != "reset":
+            continue
+        for mag in ((5, 6) if test == 4 else (6,)):
+            a = F(mag if step > 0 else -mag, 4)
+            for i in range(-2, 2):
+                s = F(16*i+4*test-5, 64)
+                p = s-a*int(cut <= 0)
+                readings = []
+                for n in (0, -1, 1, -64, 64, -384, 384, -896, 896, -1536, 1536):
+                    d = n*E
+                    v = p+d+u*(34+d/RATE)+a*int(d >= cut)
+                    readings.append((n, 960*v))
+                for j in range(-1, 4):
+                    for error in ((0,) if j < 0 else (-4, 4)):
+                        pick = "direct" if j < 0 else ("early" if error < 0 else "late")+str(j)
+                        m = segment_readings(site, s, r, a, cut, error, j)
+                        b = pick_bits(site, cut, j, error)
+                        yield pick, m, b, mag, int(960*p), int(960*(p+a)), readings
+
+
+def log_score(m, sites, b, rule, limits, true, p0, p1, readings, width):
+    pieces = log_fit(m, sites, b, rule, limits)
+    if rule == "base":
+        p0 = p1 = (p0+p1)//2
+    assert limits[0] <= p1-p0 <= limits[1]
+    lost = not any(k == true and l <= p0 <= h and a <= p1 <= z
+                   for k, l, h, a, z in pieces)
+    labels = {p[0] for p in pieces}
+    positions = {sites[k] for k in labels}
+    which = next(iter(labels)) if len(labels) == 1 else None
+    pos = next(iter(positions)) if len(positions) == 1 else None
+    for j in range(4):
+        assert not log_fit(m[:j]+(None,)+m[j+1:], sites, b, rule, limits)
+    order = [0]*len(readings)
+    if pieces:
+        guard = SEG_GUARD + (720 if rule == "base" else 0)
+        left = min(min(q[1], q[3]) for q in pieces)-guard
+        right = max(max(q[2], q[4]) for q in pieces)+guard
+        order = [int(v > right)-int(v < left) for n, v in readings]
+    errors = sum(bool(y) and n*y <= 1 for y, (n, v) in zip(order, readings))
+    n = len(order)
+    stats = (n, sum(map(abs, order)), errors, n*(which is not None),
+             n*(which not in (None, true)), n*(pos is not None),
+             n*(pos not in (None, sites[true])), n*lost, n*(2-len(labels)),
+             n*(not pieces), n*4)
+    return (order, which, pos), stats, (width if len(positions) == 2 else 0)
+
+
+def segment_test(test):
+    from math import acos, degrees
+    rules = {2: ("base", "trust"), 3: ("base", "trust", "safe"),
+             4: ("safe", "cal")}[test]
+    rows = defaultdict(lambda: [0]*12)
+    printed = False
+    for name, pair in BEACONS.items():
+        for sign in (-1, 1):
+            sites = tuple((R, sign*q) for R, q in pair)
+            width = degrees(abs(acos(sites[0][1])-acos(sites[1][1])))
+            for true, site in enumerate(sites):
+                other = sites[1-true]
+                for pick, m, b, mag, p, q, readings in log_grid(site, test):
+                    for flip in ((-1,) if test == 2 else range(4)):
+                        bits = flip_bit(b, flip)
+                        for rule in rules:
+                            limits = (-1440, 1440)
+                            if rule == "cal":
+                                limits = (1200, 1440) if q > p else (-1440, -1200)
+                            calls, stats, span = log_score(m, sites, bits, rule, limits,
+                                                          true, p, q, readings, width)
+                            key = name, sign, true, pick, flip, mag, rule
+                            row = rows[key]
+                            for i, value in enumerate(stats):
+                                row[i] += value
+                            row[-1] = max(row[-1], span)
+                            if test == 3 and rule == "trust":
+                                if not printed and name == "near" and stats[4]:
+                                    print("BAD_LOG", *key, m, b, bits, calls[1])
+                                    printed = True
+                                continue
+                            assert not any(stats[i] for i in (2, 4, 6, 7, 9))
+                            if name == "same":
+                                assert calls[1] is None and calls[2] == site
+                            if test == 2 and logged_witness(other, m, b):
+                                assert calls[1] is None and (calls[2] is None or site == other)
+                            if rule == rules[0]:
+                                old = calls
+                            else:
+                                assert all(not x or x == y for x, y in zip(old[0], calls[0]))
+                                assert all(x is None or x == y for x, y in zip(old[1:], calls[1:]))
+    for key, row in sorted(rows.items()):
+        assert row[0] == 1056 and row[10] == 4224
+        print("LOG", test, *key, *row)
+
+
+def segment_edges():
+    # Closed nuisance sets keep ties. Strict guards reject either boundary.
+    site = BEACONS["near"][0]
+    for shift in (-1, 0, 1):
+        m = observed(*site, F(1, 2)+F(shift, 960), 34, F(0), F(0), None, 0, -1)
+        assert m[0] == int(shift >= 0)
+    sites = BEACONS["near"]
+    bits = (0, 0, 0, 0)
+    m = observed(*site, F(0), 34, F(0), F(0), None, 0, -1)
+    for limits in ((-1440, -1200), (1200, 1440), (-1440, 1440)):
+        # Only a genuinely unobserved side inherits the full step interval.
+        for fixed, expected in ((bits, limits), ((1, 1, 1, 1), limits[::-1])):
+            unobserved = phase_pairs(m, sites, fixed, limits)
+            assert unobserved
+            for _, l, h, a, b in unobserved:
+                assert (a-l, b-h) == expected
+
+        # A repaired bit can constrain both sides. Each pair of lower
+        # endpoints and each pair of upper endpoints must still be feasible.
+        pieces = log_fit(m, sites, bits, "cal", limits)
+        variants = [bits]+[flip_bit(bits, j) for j in range(4)]
+        assert set(pieces) == {p for v in variants for p in phase_pairs(m, sites, v, limits)}
+        assert any((a-l, b-h) != limits for _, l, h, a, b in pieces)
+        for _, l, h, a, b in pieces:
+            assert l <= h and a <= b
+            assert limits[0] <= a-l <= limits[1] and limits[0] <= b-h <= limits[1]
+        left = min(min(q[1], q[3]) for q in pieces)-SEG_GUARD
+        right = max(max(q[2], q[4]) for q in pieces)+SEG_GUARD
+        deltas = [(-2, left-1), (-2, left), (2, right), (2, right+1)]
+        calls = log_score(m, sites, bits, "cal", limits, 0, 0, limits[0], deltas, 0)[0]
+        assert calls[0] == [-1, 0, 0, 1]
+    assert not log_fit(m, sites, bits, "cal", (1441, 1442))
+    assert not log_fit(m, sites, (0, 1, None, 0), "safe")
+    print("LOG_EDGES", "ok")
+
+
+def segments():
+    segment_edges()
+    segment_join()
+    for test in (2, 3, 4):
+        segment_test(test)
+
+
 if __name__ == "__main__":
     check()
-    if sys.argv[1:] == ["--twins"]:
+    if sys.argv[1:] == ["--segments"]:
+        segments()
+    elif sys.argv[1:] == ["--twins"]:
         twins()
     elif sys.argv[1:] == ["--beacons"]:
         beacons()
