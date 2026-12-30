@@ -53,3 +53,30 @@ For each possible omitted index require the other three direct marks to fit. In 
 Require q′ above every lower line and below every upper line, including the band limits. Intersect all lower-versus-upper inequalities in w. Take rational interior points and check against the original clock equations by squaring. A missing witness is inconclusive. The two counts each use existence, never the number of fits. Count L within A.
 
 Report N, protected P, certified opposite inputs C for each promise and the upper bound (N−P−C)/N on coverage for uniformly safe calls in that model. One bound strictly below 10% refutes the proposed floor for that promise. Otherwise leave feasibility open. Compare synchronization to resets. Give extrema and full counts, no confidence intervals from dependent grids. One bad witness, any L outside A, disagreement with a separate count or a protected case counted twice invalidates the calculation. Check cuts on equality, exact rounding and original inputs independently. Reproduce from the root with Python 3.11+ and assertions using `python3 -I -B experiments/clock-jump-order/midpoint.py --oblique`. The original command and rows stay unchanged.
+
+## Bounded delay follow-up · is the floor attainable?
+
+30 December 2026 · @eugeneasib with Codex · [opposite histories](https://github.com/eugeneasib/whales2human/commit/ab6cabd2265cb7633dfff7d3d8cae47f1ad70bb7) · [credits](README.md#inputs-and-credit)
+
+The preceding upper bounds leave L open. A local exploratory fit of the midpoint intervals below by a continuous geometric projection made 14371 calls in 88000 cases on E–H, with zero wrong and a minimum 226/2112. A hidden early pick caused 6036 errors in 16785 calls on G/H. Those results are known. Check the same question with a self-contained integer enclosure. **Only I and J are new.** We expect at least 10% coverage in every direct or single-delay stratum without a wrong or protected call. The rival is that geometric or clock uncertainty still requires too many refusals. Synthetic timing only, no recordings, independent encounters, biological claim, listener assignment or test of absence.
+
+Use the oblique generator above with both signs of q, the same coordinate line, 8 phases, 11 gaps, synchronization and 24 reset schedules. E and F as above. Other rows use phase (16i+off)/128 for i = −4,…,3. Units as above. The near cuts are plus and minus the second positive gap, the other cut stays −9766/30.
+
+| Grid | R | abs(q) | off | H | 1/rho | J | delay | Positive gaps in 1/256 sample |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| G | 1950 | 3/5 | 7 | 24 | 1024 | 3/2 | 5/4 | 1,7,88,320,960 |
+| H | 2375 | 7/10 | 9 | 40 | 2048 | 5/4 | 4 | 1,10,112,352,1024 |
+| I | 1775 | 13/20 | 1 | 32 | 1024 | 3/2 | 1 | 1,6,96,312,992 |
+| J | 2650 | 9/10 | 13 | 36 | 2048 | 5/4 | 4 | 1,11,120,344,960 |
+
+As above count all direct and single-delay settings. Separately on G–J replace the selected pick with one **four samples early**, hiding the violation. Treat a declared violation, missing channel, absent movement reading or untrusted bounds as a mandatory refusal. Compare only after all readings are present. No segment hints, supplied direction, path index or simulated truth in the decision. Assume at most one delay of 0 to 4 samples, the stated drift and step bounds (both zero for sync), 9766 samples/s, R ≥ 1000 m and any cosine. Preserve the earlier conservative rounding allowances.
+
+For each possible delayed index start with the midpoint windows above. In ticks of 1/960 sample the half-width at x is
+
+    480 + 480 J + ceil(960 × 0.375 x / 1500) + ceil(960 rho (H+x/1500)).
+
+Omit the last term at zero. At the selected index subtract 1920 ticks from the center and add 1920 ticks to the half-width. On a nonzero selected channel also add ceil(960 × 4 rho / 9765.625) ticks for drift during the delay. The step at the actual pick is already covered by J/2. Keep the movement margin e + rho (H+e/9765.625) + J/2, in samples.
+
+Cover the unknown midpoint p by even integer ticks k. Test whether some q in (−1,1) and 0 < w < 1/1000 put k/960 plus each direct offset strictly inside the four windows **expanded by two ticks on both sides**. Use Q and the pair inequalities above. At x = 0 test k itself. Each successful test contributes [(k−1)/960,(k+1)/960]. Require at least one successful fit with no expansion as a witness of a nonempty window model. Keep every expanded piece for the order vote, across all four indices. The nearest even k differs by at most one tick. Expansion by two makes all inequalities strict, so a feasible boundary direction or range can move into the open domain by continuity. Withhold on contact. Compare v against the extreme retained limits with the movement margin. Also score the same reference window alone as a control, assuming zero may be delayed, without using the other marks to narrow it. Apply the same nonempty witness requirement.
+
+For each grid, sign, clock arm and pick condition report N, calls, refusals, errors (including ties), protected calls and loss of the true midpoint in the union, with errors per decision undefined at zero calls. A single wrong or protected answer, a missing true midpoint or coverage below 10% in any in-scope group fails that use. Score the seen and fresh groups separately. Check that the E/F rule never calls on a certified L collision and that two calculations agree. Keep the old examples and counts. Use worst strata and ranges across these dependent inputs. A failure under the hidden early pick rules out treating the delay assurance as optional. No fitting. Replay with `python3 -I -B experiments/clock-jump-order/midpoint.py --late` from the root with assertions.
