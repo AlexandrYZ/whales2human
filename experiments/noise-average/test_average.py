@@ -187,5 +187,119 @@ class RecordTests(unittest.TestCase):
             study.predict(x)
 
 
+class ComparisonTests(unittest.TestCase):
+    def test_paired_losses_and_control_subtraction(self):
+        # First substitute is exactly right. Its own comparison can be negative
+        # even when averaging beats the mean loss of all eight by identity.
+        x = np.zeros((1, 9, 3))
+        x[0, 0] = [6., 1., 5.]
+        x[0, 1] = [8., 0., 8.]
+        y = np.array([[8., 0., 8.]])
+        errors, gains, single, checks = study.metrics(x, y)
+        study.close(errors[:, 0], y-x[:, 0])
+        study.close(errors[:, 1], np.zeros((1, 3)))
+        study.close(errors[:, 2], [[7., 0., 7.]])
+        study.close(errors[:, 3], y-study.FIXED)
+        study.close(gains[0, 0], [-49., 0., -49.])
+        study.close(gains[:, 1], (y-study.FIXED)**2-errors[:, 2]**2)
+        study.close(gains[0, 2], [45., -1., 40.])
+        study.close(single[:, 0], gains[:, 0])
+        study.close(checks[0, 2], [7., 0., 7.])
+        study.close(single.mean(axis=1), checks[:, 2])
+
+    def test_average_is_independent_of_observation_and_excludes_matched(self):
+        x = np.arange(54.).reshape(2, 9, 3)
+        _, _, _, checks = study.metrics(x, np.zeros((2, 3)))
+        altered = x.copy()
+        altered[:, 0] += 3
+        study.close(study.predict(x)[0], study.predict(altered)[0])
+        _, _, _, other = study.metrics(altered, np.ones((2, 3)))
+        study.close(checks[:, 2], other[:, 2])
+        self.assertGreater(np.max(abs(checks[:, 1]-other[:, 1])), 1.)
+
+    def test_matching_forecast_as_outcome_verifies_predicted_differences(self):
+        x = np.arange(54.).reshape(2, 9, 3)
+        _, d, h = study.predict(x)
+        _, gains, _, checks = study.metrics(x, x[:, 0])
+        study.close(gains[:, 0], d)
+        study.close(gains[:, 2], h)
+        study.close(checks[:, :2], np.zeros((2, 2, 3)))
+
+    def test_changing_only_y_leaves_all_substitutes_fixed(self):
+        original = study.raw_noise
+
+        def replace_y(seed, length):
+            if seed[0] == 5111:
+                return -original(seed, length)
+            return original(seed, length)
+
+        x = study.averages(study.record(study.REPLAY, "predict"))
+        with patch.object(study, "raw_noise", side_effect=replace_y):
+            changed = study.averages(study.record(study.REPLAY, "predict"))
+        np.testing.assert_array_equal(x[1:], changed[1:])
+        self.assertGreater(np.max(abs(x[0]-changed[0])), 1e-6)
+
+    def test_bounds_use_record_count_and_family(self):
+        from scipy.stats import t
+
+        x = np.array([[1., -2.], [2., 1.], [3., 4.]])
+        for m in (1, 2, 4):
+            half = np.array([1., 3.])*t.ppf(1-.025/m, 2)/np.sqrt(3)
+            study.close(study.bounds(x, m), np.column_stack(([2., 1.], [2., 1.]-half,
+                                                             [2., 1.]+half)))
+        self.assertIsNone(study.bounds(x[:1]))
+
+    def test_strict_bounds_and_missing_record(self):
+        ci = np.ones((2, 3))
+        self.assertEqual(study.verdict(ci), "supported")
+        self.assertEqual(study.verdict(ci, 1), "unresolved")
+        self.assertEqual(study.verdict(None), "unresolved")
+        ci[0] = [1, 0, 2]
+        self.assertEqual(study.verdict(ci), "unresolved")
+        ci[1] = [-1, -2, 0]
+        self.assertEqual(study.verdict(ci), "unresolved")
+        ci[1] = [-2, -3, -1]
+        self.assertEqual(study.verdict(ci), "contradicted")
+
+    def test_omission_rechecks_eligibility(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+
+        with redirect_stdout(StringIO()) as out:
+            study.decisions(np.ones((4, 3, 3)), 1)
+        self.assertIn("Primary B-E unresolved", out.getvalue())
+        self.assertIn("Stable False", out.getvalue())
+        self.assertIn("Omissions supported 1", out.getvalue())
+        self.assertIn("Omissions unresolved 4", out.getvalue())
+
+    def test_no_pairs_leaves_all_comparisons_unresolved(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+
+        empty = (np.array([1, 0, 0]), np.empty((0, 2), dtype=int),
+                 np.array([], dtype=int), None)
+        with patch.object(study, "SIZE", 2), redirect_stdout(StringIO()) as out:
+            study.output([empty]*2, [empty]*2)
+        for label in ("B-E", "C-E", "E-A"):
+            self.assertIn(label+" unresolved", out.getvalue())
+        self.assertIn("Omissions unresolved 2", out.getvalue())
+
+    def test_counts_are_positive_zero_negative(self):
+        values = np.array([-1., 2., 0., 2., 3., 0.])
+        np.testing.assert_array_equal(study.terms.signs(values), [3, 2, 1])
+
+    def test_incomplete_or_different_pairs_stop_scoring(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+
+        with self.assertRaises(ValueError):
+            study.output([], [])
+        row = (np.array([1, 1, 0]), np.array([[1, 2]]), np.array([0]), None)
+        other = (row[0], np.array([[1, 3]]), row[2], None)
+        with patch.object(study, "SIZE", 1), redirect_stdout(StringIO()):
+            with self.assertRaises(AssertionError):
+                study.output([row], [other])
+
+
 if __name__ == "__main__":
     unittest.main()

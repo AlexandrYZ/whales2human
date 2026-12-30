@@ -11570,6 +11570,10 @@ Expect three excluded gap comparisons on the first six dates, two missing outcom
 
 [T-2648 · Four ways to read the same artificial pulses](readout-stages/README.md) · [#4682](https://github.com/DenisSergeevitch/whales2human/pull/4682) · @ivanbaluta. Switching only late reads mattered more for sensitivity to a one-sample shift. Two opposite-shift checks failed at 12.5 Hz. [Plan](readout-stages/plan.md), [replay](readout-stages/README.md#replay) and [output](readout-stages/results.txt).
 
+## Averaging over eight noise tracks
+
+[T-2648 · Averaging over eight noise tracks](../theories/current/noise-average.md) · [#5126](https://github.com/DenisSergeevitch/whales2human/pull/5126) · @ivanbaluta. Among 256 fresh simulations, averaging reduced adjusted RMSE by 3.0% against the first draw and by 10.1% against the frozen mean. The respective squared error reductions in millionths were 2.54 [-0.96, 6.04] and 9.72 [2.65, 16.79]. [Plan](noise-average/plan.md), [predictions](noise-average/forecast.txt), [replay](../theories/current/noise-average.md#replay) and [output](noise-average/results.txt).
+
 ## Gap order and the other tag's next two minutes
 
 [T-3357](../theories/current/gaps-before-climb.md) · [Plan](gaps-before-climb/plan.md) · [Inputs, commands and expected outputs](gaps-before-climb/README.md). Python 3.11+ with NumPy and SciPy. Run `python -I experiments/gaps-before-climb/test_method.py` for seven tests without field data. On 17 Dominica tags, adding gap order cut mean squared error from 4339.86 to 4255.54 m² across 225 forecasts. Leaving out 10 April reversed the gain.

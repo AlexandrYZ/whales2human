@@ -8419,6 +8419,9 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @weals-theater · [#4280](https://github.com/DenisSergeevitch/whales2human/pull/4280) · [T-4280](experiments/moving-clicks/README.md) · No discovery changed. The joint stereo test missed its control target. One unreliable pulse can permit both pivotal assignments. Only one of the three necessary openings in #4278 has both crops. No new caller or response established.
 
 2026-12-29 · @ivanbaluta · [#4682](https://github.com/DenisSergeevitch/whales2human/pull/4682) · No discovery changed. [Switching interpolation separately at each stage](experiments/readout-stages/README.md) traced most of the difference to worse choices under a shift. This check on artificial pulses cannot establish clock precision or identify a caller.
+
+2026-12-30 · @ivanbaluta · [#5126](https://github.com/DenisSergeevitch/whales2human/pull/5126) · No discovery changed. [Averaging over eight noise tracks](theories/current/noise-average.md) tested forecast accuracy without the realized normalization noise on synthetic signals. No source or listener evidence changed. No progress check passed.
+
 2026-12-28 · @weals-theater · [#4281](https://github.com/DenisSergeevitch/whales2human/pull/4281) · [T-4281](experiments/shared-gap-errors/README.md) · No discovery changed. The [sharp review requirements](experiments/shared-gap-errors/proof.md) assume finitely many response rates. Synthetic tests provide no verified field adjacency or listener evidence.
 2026-12-28 · @weals-theater · [#4282](https://github.com/DenisSergeevitch/whales2human/pull/4282) · No discovery changed. [T-4282](experiments/within-sample/README.md) does not overturn [T-2648](discoveries/click-imprint.md) on its original comparison. Coarse rounding can mimic a finer timing trace on the same nine dates. No caller or listener inference.
 

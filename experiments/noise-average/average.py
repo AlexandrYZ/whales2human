@@ -403,12 +403,146 @@ def locked(records, path):
         raise ValueError("predictions differ from the published table")
 
 
+NAMES = ("Matched", "First", "Average", "Fixed")
+CONTRASTS = ("B-E", "C-E", "E-A")
+
+
+def metrics(x, y):
+    """All inputs have already been reduced to one value per record and stream."""
+    a, b = x[:, 0], x[:, 1]
+    e, d, h = predict(x)
+    errors = np.stack([y-a, y-b, y-e, y-FIXED], axis=1)
+    matched, first, average, fixed = (errors**2).swapaxes(0, 1)
+    gains = np.stack([first-average, fixed-average, average-matched], axis=1)
+
+    single = (y[:, None]-x[:, 1:])**2-average[:, None]
+    spread = ((x[:, 1:]-e[:, None])**2).mean(axis=1)
+    checks = np.stack([gains[:, 0]-d, gains[:, 2]-h, spread], axis=1)
+    if not all(np.isfinite(t).all() for t in (gains, single, checks)):
+        raise ValueError("nonfinite loss")
+    close(checks[:, 0], 2*(e-b)*(y-a))
+    close(checks[:, 1], 2*(a-e)*(y-a))
+    close(single[:, 0], gains[:, 0])
+    close(single.mean(axis=1), spread)
+    return errors, gains, single, checks
+
+
+def bounds(x, family=1):
+    n = len(x)
+    if n < 2:
+        return None
+    mean = x.mean(axis=0)
+    half = t.ppf(1-.025/family, n-1)*x.std(axis=0, ddof=1)/np.sqrt(n)
+    return np.stack([mean, mean-half, mean+half], axis=-1)
+
+
+def verdict(ci, missing=0):
+    if missing or ci is None:
+        return "unresolved"
+    if np.all(ci[..., 1] > 0):
+        return "supported"
+    if np.any(ci[..., 2] < 0):
+        return "contradicted"
+    return "unresolved"
+
+
+def decisions(gains, missing):
+    primary = gains[:, 0, [0, 2]]
+    ci = bounds(primary, 2)
+    full = verdict(ci, missing)
+    print("Primary B-E", full, "m=2, simultaneous 95%, mean lower upper")
+    if ci is not None:
+        for stream, row in zip(("L", "Net8"), ci, strict=True):
+            print("B-E", stream, fmt(row, 12))
+
+    secondary = bounds(gains[:, 1:, :][:, :, [0, 2]], 4)
+    print("Secondary m=4, simultaneous 95%, mean lower upper")
+    for j, name in enumerate(CONTRASTS[1:]):
+        ci2 = secondary[j] if secondary is not None else None
+        print(name, verdict(ci2, missing))
+        if ci2 is not None:
+            for stream, row in zip(("L", "Net8"), ci2, strict=True):
+                print(name, stream, fmt(row, 12))
+
+    omitted = [verdict(bounds(np.delete(primary, i, axis=0), 2), missing)
+               for i in range(len(primary))]
+    if missing:
+        omitted.extend([verdict(ci, missing-1)]*missing)
+    print("Stable", omitted.count(full) == len(omitted))
+    for key in sorted(set(omitted)):
+        print("Omissions", key, omitted.count(key))
+    if len(primary) > 1:
+        means = (primary.sum(axis=0)-primary)/(len(primary)-1)
+        if missing:
+            means = np.vstack([means, primary.mean(axis=0)])
+        for stream, col in zip(("L", "Net8"), means.T, strict=True):
+            print("Omitted mean range", stream, fmt([col.min(), col.max()], 12))
+
+
+def output(predictions, observations):
+    if len(predictions) != SIZE or len(observations) != SIZE:
+        raise ValueError("incomplete batch")
+    r, w, ties = np.sum([row[0] for row in observations], axis=0)
+    pairs = sum(len(row[1]) for row in observations)
+    print("Replay", REPLAY, "through", FIRST-1, "passed")
+    print("Fresh runs", FIRST, "through", FIRST+SIZE-1)
+    print("R W ties pairs unmatched R W", r, w, ties, pairs, r-pairs, w-pairs)
+    print("Original groups NN NF FN FF",
+          *np.bincount(np.concatenate([r[2] for r in observations]), minlength=4))
+    rows, runs, missing = [], [], []
+    for rep, (pred, obs) in enumerate(zip(predictions, observations, strict=True), FIRST):
+        for a, b in zip(pred[:3], obs[:3], strict=True):
+            np.testing.assert_array_equal(a, b)
+        if not len(obs[1]):
+            missing.append(rep)
+            continue
+        runs.append(rep)
+        rows.append((averages(pred), averages(obs)[0]))
+    print("Complete", len(rows), "missing", len(missing), *missing)
+    if not rows:
+        decisions(np.empty((0, 3, 3)), len(missing))
+        return
+    x, y = (np.stack(group) for group in zip(*rows, strict=True))
+    errors, gains, single, checks = metrics(x, y)
+    print("Run R W ties pairs, DY errors(Matched First Average Fixed) B-E C-E E-A each L C8 Net8")
+    for i, rep in enumerate(runs):
+        counts, matched = observations[rep-FIRST][:2]
+        print(rep, *counts, len(matched), fmt(y[i]), fmt(errors[i]), fmt(gains[i], 12))
+    print("Means, L C8 Net8")
+    print("DY", fmt(y.mean(axis=0)))
+    for name, val in zip(NAMES, (x[:, 0], x[:, 1], predict(x)[0], FIXED[None]), strict=True):
+        print(name, fmt(val.mean(axis=0)))
+    for name, err in zip(NAMES, errors.swapaxes(0, 1), strict=True):
+        print("RMSE", name, fmt(np.sqrt((err**2).mean(axis=0))))
+    print("Gains, mean positive zero negative")
+    for name, delta in zip(CONTRASTS, gains.swapaxes(0, 1), strict=True):
+        for stream, col in zip(STREAMS, delta.T, strict=True):
+            print(name, stream, fmt(col.mean(), 12), *terms.signs(col))
+    print("Single loss minus average loss, mean, average wins ties losses")
+    for k, delta in enumerate(single.swapaxes(0, 1), 1):
+        for stream, col in zip(STREAMS, delta.T, strict=True):
+            print(f"V{k}", stream, fmt(col.mean(), 12), *terms.signs(col))
+    i = np.argmin(gains[:, 0, 2])
+    print("Worst Net8 B-E", runs[i], fmt(gains[i, 0, 2], 12))
+    decisions(gains, len(missing))
+    print("Descriptive m=1, mean and 95% bounds when available")
+    for name, values in zip(("G-D", "E-A-H", "S"), checks.swapaxes(0, 1), strict=True):
+        ci = bounds(values)
+        for j, stream in enumerate(STREAMS):
+            print(name, stream, fmt(values[0, j] if ci is None else ci[j], 12))
+
+
 def main():
-    if sys.argv[1:] != ["--predict"]:
-        raise SystemExit("Use --predict to prepare the numerical forecasts")
+    if sys.argv[1:] not in ([], ["--predict"]):
+        raise SystemExit("Usage: average.py [--predict]")
     with ProcessPoolExecutor(max_workers=6) as pool:
         replay(batch(pool, "replay"))
-        print(forecasts(batch(pool, "predict")))
+        predictions = batch(pool, "predict")
+        if sys.argv[1:]:
+            print(forecasts(predictions))
+        else:
+            locked(predictions, Path(__file__).with_name("forecast.txt"))
+            output(predictions, batch(pool, "observe"))
 
 
 if __name__ == "__main__":
