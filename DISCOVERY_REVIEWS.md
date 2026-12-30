@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-30 · @SeiOkami with Codex · [#5166](https://github.com/DenisSergeevitch/whales2human/pull/5166) · No discovery changed. [The wait comparison](experiments/recheck-count-before-wait/README.md) improved A’s own count estimate but cost .00275 bits per cued return for B against the count-only model on reused dates. No listener or progress check passed.
+

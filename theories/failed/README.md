@@ -16,6 +16,8 @@
 
 [T-4240 · Estimating the first coda’s ending helped less than weighting five for the other role](unfinished-count.md)
 
+[T-4240 · Waiting time added no gain over visible count for B](../../experiments/recheck-count-before-wait/README.md) · [#5166](https://github.com/DenisSergeevitch/whales2human/pull/5166)
+
 [Row repair sensitivity](../../experiments/count-repair/README.md) · [#4604](https://github.com/DenisSergeevitch/whales2human/pull/4604) · Smaller loss, same zero optimum.
 
 [T-4576 · Ordered intervals failed to improve count forecasts on 14 reused dates](ordered-rhythm.md)
