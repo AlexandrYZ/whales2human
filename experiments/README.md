@@ -69705,6 +69705,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4788 · Train click count (ClickN) vs. opening depth (depth_first) in focal pre-sonar S299R RC trains (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s299r-focal-rc-clickn-vs-depth-first.md) · [Frozen plan](s299r-focal-rc-clickn-vs-depth-first/plan.md) · [Score](s299r-focal-rc-clickn-vs-depth-first/score.py) · [Independent check](s299r-focal-rc-clickn-vs-depth-first/check.py) · [PR #4788](https://github.com/DenisSergeevitch/whales2human/pull/4788)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s299r-focal-rc-clickn-vs-depth-first/score.py --self-test
+python3 experiments/s299r-focal-rc-clickn-vs-depth-first/score.py --data-dir "$DATA_DIR" --json-out "$D/s299r-focal-rc-clickn-vs-depth-first.json"
+python3 experiments/s299r-focal-rc-clickn-vs-depth-first/check.py --data-dir "$DATA_DIR" --json-in "$D/s299r-focal-rc-clickn-vs-depth-first.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.2668` (`p=0.0020`, `12` units, `2905` items), `CHECK_PASS max_diff=5.551e-17`.
+
 ### T-4786 · Opening pitch (pitch_first) vs. opening depth (depth_first) in focal pre-sonar S299R RC trains (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s299r-focal-rc-pitch-first-vs-depth-first.md) · [Frozen plan](s299r-focal-rc-pitch-first-vs-depth-first/plan.md) · [Score](s299r-focal-rc-pitch-first-vs-depth-first/score.py) · [Independent check](s299r-focal-rc-pitch-first-vs-depth-first/check.py) · [PR #4786](https://github.com/DenisSergeevitch/whales2human/pull/4786)
