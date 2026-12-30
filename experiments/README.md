@@ -11231,6 +11231,8 @@ The [additional checks](../discoveries/matched-search-rhythm.md#checks-prompted-
 give a 95% t interval of +7.0 to +14.6 points over nine dates and
 202, 438, 397 and 89 pairs in the four displacement groups.
 
+[T-2648 · Displaced training times](training-time/README.md) · [#4645](https://github.com/DenisSergeevitch/whales2human/pull/4645) · @ivanbaluta. Keep the same 784 later pairs while fitting 30 seconds early or late. Original training gained 12.78 points by date on acceleration and 19.13 on the magnetic channel. [Plan](training-time/plan.md) and [replay](training-time/README.md#replay).
+
 ## Click timing in acceleration magnitude and direction
 
 [T-2648 · One sample either way](sample-shift/README.md) · [#4652](https://github.com/DenisSergeevitch/whales2human/pull/4652) · @ivanbaluta. Training one sample away reduced the acceleration preference for listed gaps by 11.94 points across dates. Moving both halves together recovered the average. [Plan](sample-shift/plan.md) and [replay](sample-shift/README.md#replay).

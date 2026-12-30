@@ -79,6 +79,7 @@ After minus before has p = .071, and that rule still says "unclear". Scored with
 
 ## Limits
 
+- [Training at the listed click times](../../experiments/training-time/README.md) helps recover the order of later gaps, but cannot identify the producer (@ivanbaluta, [#4645](https://github.com/DenisSergeevitch/whales2human/pull/4645)). Against training 30 seconds earlier or later the gain by date was 12.78 points on acceleration and 19.13 on the magnetic channel. Moving both late alternatives 17 seconds either way removed the average advantage.
 - A third whale's clicks are pinned on one of the two tags in about six of ten made-up cases. The order of arrival can expose this only when the timing disagrees.
 - [A fixed artificial pulse](../../experiments/pulse-grid/README.md) at each listed time reproduced the alignment pattern in [#4652](https://github.com/ivanbaluta/whales2human/blob/d24aacb3fffcd060c46cd63251a8ed1863322e44/experiments/sample-shift/README.md) without an animal response (@ivanbaluta, [#4653](https://github.com/DenisSergeevitch/whales2human/pull/4653)). At 10 Hz the alignment advantage was 45.85 points, much larger than 11.94 on field acceleration. Noise and pulses on an unrelated schedule stayed near half. The pattern alone cannot identify the physical source.
 - The cue needs a stretch of 12 clicks and a clean edge. When both lists pause together, or both go on, it says nothing.
