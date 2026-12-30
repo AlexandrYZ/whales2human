@@ -310,6 +310,29 @@ We [fixed the catalogue](https://github.com/eugeneasib/whales2human/commit/76616
 
 On 1500000 direct or delayed controls L made 961444 calls, 538556 refusals and zero wrong or protected calls. On each of the 17271 decisive matches it is correct on the allowed history and wrong on the early one. This count is a lower bound on errors on these early inputs. It is not the number of unique readings, the total number of early errors or a field frequency. The catalogue is finite and correlated. The [replay](../experiments/clock-jump-order/README.md#same-readings-opposite-order) checks one exact pair per channel. When the sign of a pick error is unknown the delay-only guarantee cannot be used.
 
+## Two surveyed beacons
+
+**Knowing the only two possible positions let us call order without knowing the sign of one pick error. It often did not let us tell which nearby beacon emitted the signal.** This synthetic benchmark adds a trusted list, fixed before selection. It does not infer a list or identify animals from sound.
+
+The [plan](https://github.com/eugeneasib/whales2human/commit/d7f977edf18db9d123fd1b75abbee02bc709a5a3) preceded this grid. We crossed either actual beacon, both directions, synchronous or drifting clocks with a shared step, direct picks and a pick four samples early or late on each channel. For every midpoint and candidate we require support from at least three marks. The true three unaffected marks overlap at the actual midpoint under the stated clock bounds. The bounded comparison additionally requires the remaining mark to fit with a four-sample allowance in either direction, including drift during that error. Requiring agreement across all retained intervals prevents a different admissible order from being ignored. A single position can still have two labels.
+
+Each row below has 39600 complete inputs. The entries give calls. All three endpoints had zero errors on calls, counting any order call inside the guard as an error. Fractions of errors among calls are undefined where no calls were made.
+
+| Candidate list | Rule | Order | Beacon | Position | Order calls in worst stratum |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Separated | Arbitrary mark | 16684 | 39600 | 39600 | 404/1056 |
+| Separated | Bounded | 16939 | 39600 | 39600 | 404/1056 |
+| Nearby | Arbitrary mark | 16228 | 3190 | 3190 | 380/1056 |
+| Nearby | Bounded | 16497 | 4180 | 4180 | 380/1056 |
+| Same position | Arbitrary mark | 16628 | 0 | 39600 | 404/1056 |
+| Same position | Bounded | 16894 | 0 | 39600 | 408/1056 |
+
+Both rules cleared the 10% order floor in each of 216 strata. Of 118800 inputs per rule the arbitrary-mark rule withheld 69260 orders, 76010 labels and 36410 positions. The bounded rule withheld 68470, 75020 and 35420. The largest order fractions were 30/44 and 31/44. Neither lost the true midpoint for the correct beacon. Masking each hydrophone in turn gave zero decisions on any endpoint across 475200 masked inputs per rule.
+
+**Both rules failed the separate 50% coverage requirement on nearby sources.** For both label and position the arbitrary-mark rule missed it in 41/72 nearby strata and the bounded rule in 40/72. Both missed it in all 36 nearby reset strata. Across nearby strata coverage ranged from zero to one. The widest surviving angular range was only 0.129302° despite this ambiguity. With separated beacons both rules always selected the right label and position. At identical coordinates the position was known and both labels survived every time. Overall, 42790 and 43780 candidate labels were excluded, respectively, out of 237600 per rule.
+
+[Replay and checks](../experiments/clock-jump-order/README.md#beacon-replay). The targets are engineering checks on dependent inputs. A failure to distinguish nearby sources here does not by itself prove a limit for every rule. A trusted, exhaustive list is essential. Do not apply these counts to animals, free positions or uncertain geometry.
+
 ## What to check next
 
 For a [timing comparison](../theories/current/shared-rhythm.md), seek published simultaneous bounds on signed relative offsets at alignment and on subsequent changes over each relevant time span. Require four working acoustic channels and an independent movement reference. Include clock segments, unrecoverable cases and independently timed order errors and deferrals. Endpoint agreement alone cannot supply those bounds.

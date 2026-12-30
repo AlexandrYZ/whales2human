@@ -668,9 +668,140 @@ def pairs():
             print("WITNESS", j, *examples[j])
 
 
+# The beacon list is an external input. Marks and movement share a clock.
+BEACONS = {
+    "far": ((1800, F(1, 2)), (2800, F(9, 16))),
+    "near": ((1800, F(1, 2)), (1820, F(257, 512))),
+    "same": ((1800, F(1, 2)), (1800, F(1, 2))),
+}
+
+
+@cache
+def direct_ticks(R, q, x):
+    if not x:
+        return 0, 0
+    l, h = -700000, 700000
+    while h-l > 1:
+        k = (l+h)//2
+        if reached(R, q, x, F(k, 960)):
+            l = k
+        else:
+            h = k
+    assert reached(R, q, x, F(l, 960)) and not reached(R, q, x, F(h, 960))
+    return l, h
+
+
+@cache
+def beacon_windows(sites, rho, jump):
+    windows = []
+    for R, q in sites:
+        result = []
+        for x in LINE:
+            l, h = direct_ticks(R, q, x)
+            b = 480+480*jump
+            pad = 3840
+            if x:
+                b += ceil(960*rho*(34+F(x, 1500)))
+                pad += ceil(960*rho*4/RATE)
+            assert int(b) == b
+            result.append((-h-int(b), -l+int(b), pad))
+        windows.append(result)
+    return windows
+
+
+def beacon_fit(m, sites, rho, jump, bounded, trusted=True):
+    if (not trusted or len(m) != 4 or None in m or len(sites) != 2 or
+            rho is None or jump is None or not 0 <= rho < RATE or jump < 0):
+        return ()
+    pieces = []
+    for label, offsets in enumerate(beacon_windows(sites, rho, jump)):
+        for j in range(4):
+            bins = []
+            for i, (k, (l, h, pad)) in enumerate(zip(m, offsets)):
+                if j == i and not bounded:
+                    continue
+                extra = pad if i == j else 0
+                bins.append((960*k+l-extra, 960*k+h+extra))
+            low = max(b[0] for b in bins)
+            high = min(b[1] for b in bins)
+            if low <= high:
+                pieces.append((label, low, high))
+    return tuple(pieces)
+
+
+def beacon_decision(pieces, sites, v, margin):
+    if not pieces:
+        return 0, None, None
+    labels = {p[0] for p in pieces}
+    positions = {sites[k] for k in labels}
+    y = 0
+    if v is not None:
+        if v+margin < min(p[1] for p in pieces):
+            y = -1
+        if v-margin > max(p[2] for p in pieces):
+            y = 1
+    return (y, next(iter(labels)) if len(labels) == 1 else None,
+            next(iter(positions)) if len(positions) == 1 else None)
+
+
+def beacons():
+    from math import acos, degrees
+    counts = defaultdict(lambda: [0]*11)
+    gaps = [F(0)]+[k*y*E for k in (1, 64, 384, 896, 1536) for y in (-1, 1)]
+    cases = [("direct", -1, 0)]
+    cases += [(tag+str(i), i, shift) for tag, shift in (("early", -4), ("late", 4))
+              for i in range(4)]
+    for name, pair in BEACONS.items():
+        for sign in (-1, 1):
+            sites = tuple((R, sign*q) for R, q in pair)
+            width = degrees(abs(acos(sites[0][1])-acos(sites[1][1])))
+            for true, (R, q) in enumerate(sites):
+                for arm, r, u, a, cut in schedules(-1, 1024, F(3, 2), 64):
+                    rho, jump = abs(r), abs(a)
+                    margin = 960*(E+rho*(34+E/RATE)+jump/2)
+                    ref = int(cut is not None and cut <= 0)
+                    for i in range(-2, 2):
+                        s = F(16*i+3, 64)
+                        mid = 960*(s+a*(F(1, 2)-ref))
+                        movements = [960*(s+d+u*(34+d/RATE)
+                                     +a*(int(cut is not None and d >= cut)-ref))
+                                     for d in gaps]
+                        for pick, bad, error in cases:
+                            m = observed(R, q, s, 34, r, a, cut, error, bad)
+                            for rule in ("any", "bound"):
+                                row = counts[name, sign, true, arm, pick, rule]
+                                args = sites, rho, jump, rule == "bound"
+                                pieces = beacon_fit(m, *args)
+                                assert not beacon_fit(m, *args, trusted=False)
+                                assert not beacon_fit(m, sites, None, jump, args[-1])
+                                masks = [beacon_fit(m[:j]+(None,)+m[j+1:], *args)
+                                         for j in range(4)]
+                                lost = not any(k == true and l <= mid <= h
+                                               for k, l, h in pieces)
+                                excluded = 2-len({p[0] for p in pieces})
+                                for d, v in zip(gaps, movements):
+                                    y, label, position = beacon_decision(pieces, sites, v, margin)
+                                    stats = (1, bool(y), bool(y and y*d <= E),
+                                             label is not None, label not in (None, true),
+                                             position is not None, position not in (None, sites[true]),
+                                             lost, excluded)
+                                    for k, value in enumerate(stats):
+                                        row[k] += value
+                                    if not excluded:
+                                        row[9] = max(row[9], width)
+                                    for masked in masks:
+                                        decision = beacon_decision(masked, sites, v, margin)
+                                        row[10] += decision != (0, None, None)
+    for key, row in sorted(counts.items()):
+        assert row[0] == (44 if key[3] == "sync" else 1056)
+        print("BEACON", *key, *row)
+
+
 if __name__ == "__main__":
     check()
-    if sys.argv[1:] == ["--pairs"]:
+    if sys.argv[1:] == ["--beacons"]:
+        beacons()
+    elif sys.argv[1:] == ["--pairs"]:
         pairs()
     elif sys.argv[1:] == ["--audit"]:
         audit()
