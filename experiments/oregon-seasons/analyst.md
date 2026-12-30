@@ -1,3 +1,52 @@
+# Does the program agree with a person? Where sperm whales were marked yes, where nothing was marked no
+
+29 December 2026, @lemonleks. [The plan](#the-plan) stands below as it was written before any of these files was fetched. Counted once, on 29 December at 23:51 UTC ([output](analyst.txt)).
+
+**Two of the three aims were missed. In April 2018 the rule marks 213 of 215 recordings in which a person had marked sperm whales. But it also marks 287 of 900 (32%) that stand in the person's table as "Vocalizations Absent".** So the two cannot take each other's place, and a mark of the rule is no sperm whale. Which of the two is right, the count itself does not tell.
+
+| Marked by the person | The rule marks | Asked were | |
+| --- | ---: | --- | --- |
+| Sperm whales | 213 of 215 | 151 or more | held |
+| "Vocalizations Absent" | **287 of 900** | at most 11 | **not held** |
+| Dolphins | **39 of 175** | at most 17 | **not held** |
+| Humpback or fin whales | 56 of 200 | told beside it | |
+| A passing ship | 9 of 20 | told beside it | |
+
+If each of the 900 stands for the 4.6 files that it was drawn from, the person had marked sperm whales in about 13 of 100 recordings that the rule marks. This is how far the two agree in that table. It is not how often the rule is right.
+
+**The two AI judges, by the plan:** both say sperm whale for 10 of 10 recordings that the rule and the person mark, for none of 10 that neither marks, and for 8 of 20 that only the rule marks, 7 of 15 among those that stand as empty ([answers](analyst-judged.csv)). They saw the loudest train that the rule had found, not the whole recording.
+
+## What are the marks that the person does not have? Looked at after the count
+
+**Some may be sperm whale encounters of the table that go on. Most of them we cannot name.** We asked two more things of the 900, with the answers known ([`analyst_after.py`](analyst_after.py), [output](analyst-after.txt)). They are a screen and no test.
+
+**1. How far is the nearest recording that the person marked with sperm whales? And is there a repeated spacing inside the clicks?** A click of a sperm whale is a series of pulses. The time from one to the next, the spacing, is often fairly stable over a train and grows with the body. Angle, other clicks and echoes can change what we measure. We look for 5 to 10 ms, which fits sperm whales of about 12 m and more. At least 16 clicks must be more than 12 dB over the sound just before them, and the peaks for all of these clicks, the odd and the even ones must lie within 0.08 ms ([`pulses.py`](pulses.py)).
+
+| Hours to the nearest recording that the person marked with sperm whales | "Vocalizations Absent", read here | marked by the rule | with 16 loud clicks in a train | with a spacing of 5 to 10 ms |
+| --- | ---: | ---: | ---: | ---: |
+| up to half an hour | 74 | 50 (68%) | 32 | **24** |
+| up to 2 | 117 | 62 (53%) | 30 | **19** |
+| up to 6 | 176 | 43 (24%) | 6 | 5 |
+| up to 24 | 320 | 71 (22%) | 3 | 0 |
+| more | 213 | 61 (29%) | 11 | 3 |
+
+- **Within two hours of a marked encounter** more than half of the empty recordings are marked by the rule, and 43 of 191 have such a spacing. On nine days with both, 66 of 74 trains from the empty recordings (48 recordings) lie within 0.05 ms of a marked train of the same day. If the day to compare with is drawn at random, the true one among them, it is 29.4 of 74 in the mean. So they may belong to the same encounters. Neither the spacing nor the date identifies a whale
+- **More than six hours from any** the rule still marks 132 of 533, one recording in four. Three of them have such a spacing, all on 27 April, all near 8.9 ms. **What these marks are we do not know:** ships, an echosounder, other animals, rain, chance or faint whales. Of the 20 recordings with a ship the rule marks nine
+- **The spacing agrees with the person better than the marks do, and not well:** with the same weighting as above, the person had marked sperm whales in about 39 of 100 recordings that pass this screen (156 of an estimated 399). This too is agreement and no accuracy
+
+**2. Can other loud sounds have such a spacing?** April gives no answer: of 100 recordings without a train only two have 16 loud sounds, and none of them a spacing ([`analyst-others.csv`](analyst-others.csv)). Of 60 recordings of all years in which the station's own frame knocks twelve have enough loud sounds ([`knocks.csv`](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/knocks.csv)). Five of these gave 2.0 to 3.0 ms, four no spacing, and three 7.6 to 8.5 ms. These three also hold trains that pass the rule, and we did not set the knocks apart from them. So this is a weak control. **A loud sound that comes back from a wall after 5 to 10 ms would pass.** One such echo of the station cannot explain the days above, on which the spacings are 7.2, 7.9, 8.0, 8.4 and 8.9 ms and change with the marked whales.
+
+**What it does not tell:** only 82 of the 287 marked recordings have a train with enough loud clicks for this question. For the other 205 the screen says nothing. The first and the last half of the clicks agree, too, in 199 of the 326 trains that pass.
+
+**Why the table can lack whales** we can only guess. PAMGuard's class for usual clicks asked for a peak between 5 and 12 kHz, and an analyst sorted what it had found. The authors write that they are "confident that all possible sounds from marine mammals" were marked. They did not mark echosounders. Recordings with fewer calls than the mean were left out of the table, not called empty.
+
+## What follows for the other pages
+
+- **What we had called "recordings with a sperm whale" on them are marks of the rule.** The share of false ones is not known, and in April 2018 it can be large. It may change with the season, and trains laid into the sound do not measure that
+- **The spacing is a second question to every mark, and no rescue of this test.** Without it nothing is said. With it a sperm whale is likely to us, and nobody has shown it
+
+<a id="the-plan"></a>
+
 # Plan: does the program agree with a person?
 
 29 December 2026, @lemonleks. Written before any of these files was fetched.

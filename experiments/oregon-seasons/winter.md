@@ -2,13 +2,15 @@
 
 29 December 2026, @lemonleks. The second question of [T-5004](README.md). [The plan](plan-winter.md) was public before the count. Counted once, on 1,046 recordings of 2016 to 2017 and 2021 to 2023 that the first count had not used.
 
-If the whales went north for the summer and south for the winter, we would hear more off Oregon in summer. That was our prediction.
+**Read this first, added on 30 December: a detection here is a mark of a program, and no proof of a sperm whale.** Against a person's marks for April 2018 the rule [missed two of three aims](analyst.md): it also marks a third of the recordings that the person's table calls empty. **With a repeated spacing of 5 to 10 ms inside the clicks** ([`pulses.py`](pulses.py), a screen that we chose after the count) the summers do not lie clearly above the winters either: 7.9 against 4.2%, 15.1 against 12.6% and 9.1 against 8.4% of the recordings, mean of the days, with the damaged files as they are ([`winter-pulses.csv`](winter-pulses.csv)).
+
+If this slope were a place for the summer, and the whales went south for the winter, we would hear more in summer. That was our prediction. Oregon could also be a place that they pass in spring and autumn.
 
 **By the plan the question stays open.** It asked for more detections in summer in all three years and for more than 15 points in the mean. In the winter of 2022 our test of hearing failed, because for two weeks [the archive's files are damaged](plan-winter.md#what-the-test-of-hearing-said-and-what-we-add-before-the-count).
 
-**With the damaged files mended the summers do not lie above the winters:** whales in 21% of the recordings of summer and in 25% of winter, −3 points. With only the recordings that both AI reviewers confirm it is +2 points, and −5 to 9 in 95% of the draws when the days are drawn anew. This part is exploratory. We chose the mending after the test of hearing and before the count was read.
+**With the damaged files mended the summers do not lie above the winters:** marks in 21% of the recordings of summer and in 25% of winter, −3 points. With only the recordings that both AI reviewers confirm it is +2 points, and −5 to 9 in 95% of the draws when the days are drawn anew. This part is exploratory. We chose the mending after the test of hearing and before the count was read.
 
-**The months may show why. In all three years the detections rise from February to March, and in the mean they are much higher from March to July (39%) than from September to February (11%).** Our two quarters cut through that: March is the best month of all three winters, and the summers hold September. We saw this after the count, so it is a lead and no result. It has become [a question with a plan of its own](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/plan-season.md), for three other years. The few days of them that we had seen are left out of its verdict.
+**The months may show why. In all three years the detections rise from February to March, and in the mean they are much higher from March to July (39%) than from September to February (11%).** Our two quarters cut through that: March is the best month of all three winters, and the summers hold September. We saw this after the count, so it was a lead and no result. It became [a question with a plan of its own](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/plan-season.md), for three other years. **[They do not show it by that plan](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/season.md):** March to July lies above September to February by 9 points in the mean and not by 29, and in one of the three years not at all.
 
 ![Month by month from August to July in three years. Off Oregon the share of recordings with sperm whales is under 20% from September to February in nearly all months, and mostly between 21 and 67% from March to July. With only those that both AI reviewers confirm it is 0 to 16% and 5 to 40%. Off Monterey the share of days with sperm whales mostly goes the other way](months.png)
 
@@ -25,7 +27,7 @@ The hydrophone is replaced every summer. So each line is one instrument, and its
 | 2023, and parts of 2022 and 2023 | 29.2% | 15.6% | 12.7% | 18.6% | **−13.6** |
 | Mean | 24.6% | 21.3% | 5.6% | 37.3% | **−3.2** |
 
-*The share of a day's recordings of five minutes in which the rule hears a sperm whale, two or three a day, then the mean over the days, as in [the first count](README.md#what-came-out). The summers with the ears of the winter: taken times 0.94, 1.00 and 0.86, by how often trains that we laid into the recordings are found again. 35 recordings of 28 January to 10 February 2022 are mended.*
+*The share of a day's recordings of five minutes that the rule marks, two or three a day, then the mean over the days, as in [the first count](README.md#what-came-out). The summers with the ears of the winter: taken times 0.94, 1.00 and 0.86, by how often trains that we laid into the recordings are found again. 35 recordings of 28 January to 10 February 2022 are mended.*
 
 - **As the plan has it, nothing mended:** winter 2022 has 27.7%, and no difference can be given for this year, because only 48% of the loudest trains were found there and half were asked ([all numbers](winter-told.txt))
 - **As counted, without the correction for hearing:** +2.6, +2.3 and −11.1 points, in the mean −2.1
@@ -36,7 +38,7 @@ The hydrophone is replaced every summer. So each line is one instrument, and its
 
 Both counts together, 742 days ([`months.csv`](months.csv), [`months.py`](months.py)):
 
-| Recordings with a whale | September to February | March to July |
+| Marked recordings | September to February | March to July |
 | --- | ---: | ---: |
 | July 2016 to August 2017 | 6% on 122 days | 35% on 112 days |
 | August 2021 to August 2022 | 7% on 113 | 49% on 89 |
@@ -44,13 +46,13 @@ Both counts together, 742 days ([`months.csv`](months.csv), [`months.py`](months
 
 From February to March the share goes from 8 to 28%, from 13 to 67% and from 22 to 44%. August changes from year to year: 1% in 2016, 0% in 2017, 7% in 2021, 49% in 2022 and 18% in 2023.
 
-Other recordings of the same days, opened first for the two tests of hearing whatever they hold, say the same: whales in 50 of 130 from March to July and in 17 of 136 from September to February ([`tried.csv`](tried.csv), `python3 months.py tried`).
+Other recordings of the same days, opened first for the two tests of hearing whatever they hold, say the same: the program marks 50 of 130 from March to July and in 17 of 136 from September to February ([`tried.csv`](tried.csv), `python3 months.py tried`).
 
-**The two places go against each other month by month.** Over 33 months, without the Decembers, the shares off Oregon and off Monterey have r = −0.49. Off Monterey these are all days of a month that have an answer, for 2023 only the days that we have scanned. That is more than two opposite seasons: if we put other years of Monterey beside our three, in all 336 ways, r is −0.08 in the middle, and only 3 of the 336 are as low as the right one, itself among them ([`mirror.py`](mirror.py), [output](mirror.txt)). But the most of it comes from 2016 to 2017 (r = −0.77). Without this year −0.28 is left. We looked for this after we had seen the picture, so it is a lead as well.
+**The two places go against each other month by month.** Over 33 months, without the Decembers, the shares off Oregon and off Monterey have r = −0.49. Off Monterey these are all days of a month that have an answer, for 2023 only the days that we have scanned. That is more than two opposite seasons: if we put other years of Monterey beside our three, in all 336 ways, r is −0.08 in the middle, and only 3 of the 336 are as low as the right one, itself among them ([`mirror.py`](mirror.py), [output](mirror.txt)). But the most of it comes from 2016 to 2017 (r = −0.77). Without this year −0.28 is left. We looked for this after we had seen the picture. **[In three other years](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/season.md) it did not come again:** r = +0.37 over 22 months. So we take it back as a hint at whales that move between the two places.
 
 ## Can we trust it?
 
-**Are they sperm whales?** GPT-6.3 Astra and Claude Fable 5.2 looked at pictures of all 245 recordings with a whale by our rule, mixed with 93 without, and knew neither date nor season ([the brief](brief.md), answers in [`winter-judged.csv`](winter-judged.csv), [`winter-judged-rest.csv`](winter-judged-rest.csv) and [`winter-judged-mended.csv`](winter-judged-mended.csv)). No person has listened yet. Each picture shows 20 seconds. Both confirm 123 of the 245: 51 of 122 in winter, 72 of 123 in summer. Of the 93 without a whale by our rule they call 2 sperm whale.
+**Are they sperm whales?** GPT-6.3 Astra and Claude Fable 5.2 looked at pictures of all 245 marked recordings, mixed with 93 others, and knew neither date nor season ([the brief](brief.md), answers in [`winter-judged.csv`](winter-judged.csv), [`winter-judged-rest.csv`](winter-judged-rest.csv) and [`winter-judged-mended.csv`](winter-judged-mended.csv)). No person has listened to them. Each picture shows 20 seconds. Both call 123 of the 245 sperm whale: 51 of 122 in winter, 72 of 123 in summer. Of the 93 without a whale by our rule they call 2 sperm whale.
 
 | Only what both confirm, with the ears of the winter | Winter | Summer | Difference |
 | --- | ---: | ---: | ---: |
@@ -67,7 +69,7 @@ The season by months stays: both confirm a whale in 19% of the recordings from M
 
 **The age of the instrument.** From March to July each instrument is older than from September to February. So a season by months could also be the instrument's. At the same winds the sea is as loud in its recordings in both halves, within 0 to 1.3 dB. And in July 2017 the detections end while the same instrument stands there: whales in 77% of the recordings on 17 days until the 19th, and in 3% on 13 days from the 22nd to 9 August.
 
-**A rhythm like a machine's** is in 4 of the 241 recordings with a whale before the mending, all from July to September 2022 ([`winter-strict.csv`](winter-strict.csv)). Three have the rhythms that we know from the spring, 2.007 and 2.250 s.
+**A rhythm like a machine's** is in 4 of the 241 recordings that were marked before the mending, all from July to September 2022 ([`winter-strict.csv`](winter-strict.csv)). Three have the rhythms that we know from the spring, 2.007 and 2.250 s.
 
 **Off Monterey on the same days** whales are heard on 50, 36 and 48% of the days of winter and on 36, 35 and 27% of summer. With only the days of 23 recorded hours or more the second pair is even, 36.5 and 37.0% ([all parts](winter-monterey.txt)). Of these days 244 are from the table of Oestreich and others, 50 from [our recount of 2016](https://github.com/DenisSergeevitch/whales2human/pull/4915) and 106 of 2023 from our copy of their detector ([`winter-monterey.csv`](winter-monterey.csv)). Compare the direction with Oregon and not the size: there it is days, here recordings.
 
@@ -75,8 +77,8 @@ The season by months stays: both confirm a whale in 19% of the recordings from M
 
 ## What it does not tell
 
-- **Where the whales are from September to February.** They may have left, or click less, or be heard less far
-- **That March to July is the season in other years.** T-1778 found 10% in the autumn of 2023, 40% in the spring and 48% in the summer of 2024 with the same station, but we knew these numbers before
+- **Where the whales are from September to February,** if it is whales. They may have left, or click less, or be heard less far
+- **That March to July is the season in other years.** In [three that we asked](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/season.md) it is not, by our rule. T-1778 found 10% in the autumn of 2023, 40% in the spring and 48% in the summer of 2024 with the same station, but we knew these numbers before
 - One hydrophone, three years. The ranges speak of other days in these years, not of other years, other reviewers or another test of hearing
 
 ## Run it

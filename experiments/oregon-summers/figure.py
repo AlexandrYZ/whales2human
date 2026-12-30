@@ -1,4 +1,4 @@
-"""python3 figure.py OUT.png: the days of the five summers, from files.csv. A day has a whale or a large one if any recording read on it has"""
+"""python3 figure.py OUT.png: the days of the five summers, from files.csv. A day has a mark or a large whale if any recording read on it has"""
 
 import sys
 
@@ -21,8 +21,8 @@ def main(out):
     rows = {y: n for n, y in enumerate(sorted(d.year.unique()))}
     d["row"] = d.year.map(rows)
     for k, kind in (
-        (d.heard == 0, dict(marker="_", color=QUIET, s=45, label="a day with sound, no sperm whale")),
-        ((d.heard == 1) & (d.large == 0), dict(marker="o", facecolor="white", edgecolor=LARGE, linewidth=1.8, s=70, label="sperm whales, none measured as large")),
+        (d.heard == 0, dict(marker="_", color=QUIET, s=45, label="a day with sound, no mark")),
+        ((d.heard == 1) & (d.large == 0), dict(marker="o", facecolor="white", edgecolor=LARGE, linewidth=1.8, s=70, label="marked by the program, none measured as large")),
         (d.large == 1, dict(marker="o", color=LARGE, s=80, label="clicks that fit 14.5 to 18.3 m")),
     ):
         a.scatter(d.day[k], d.row[k], zorder=3, **kind)
