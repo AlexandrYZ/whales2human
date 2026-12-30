@@ -176,7 +176,7 @@ May we ask two things?
 
 All 758, with links: https://github.com/DenisSergeevitch/whales2human/blob/main/experiments/perth-canyon/marks.csv
 
-Something that may help you: in 13 hours of late 2016 sets 3444 and 3445 hold some of the same clicks. They stand 78 s earlier in the file of 3445 in October and 90 to 92 s earlier on 21 December, as if the clocks had drifted apart. Do you have the clock corrections for these two sets?
+Something that may help you: in 13 hours of late 2016 sets 3444 and 3445 hold some of the same clicks. They stand 78 s earlier in the file of 3445 on 22 October and 90 to 92 s earlier on 21 December, as if the clocks had drifted apart. If you have corrections for these two clocks, we will add them to our table.
 
 "It is something else" would help us as much as a yes.
 

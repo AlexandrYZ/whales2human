@@ -1,12 +1,12 @@
-# Rows of clicks in the open sound of the Perth Canyon: a program marks them on 269 of 2,289 days, 2008 to 2017
+# Rows of clicks in the open sound of the Perth Canyon, 2008 to 2017: 758 recordings that nobody has checked
 
 30 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). A table, and one count by [a plan](plan.md) that was public before.
 
-**These may be sperm whales, and nobody has checked it yet.** The rows look like the clicks of a hunting sperm whale. But no person has listened to them, and **our program failed the test against people:** off California it marked 78 of 105 recordings with sperm whales, but also 12 of 500 (2.4%) in which people had marked none, and 1% was allowed. So all numbers here count rows of clicks, not whales.
+**A program marks 758 of 56,315 recordings, on 269 of 2,289 days.** Each of the 56,315 is the first recording of an hour of an instrument. The rows look like the clicks of a hunting sperm whale, and the paper on the sounds of this place reports no toothed whales. One mark is a known fault of a recorder. Without it there are 757 marks on 268 days.
 
-**The program marks 758 of 56,315 recordings, one recording for each hour of each instrument.** The paper on the sounds of this place reports no toothed whales. In late 2016 two instruments listened 2.4 km apart. They mark 14 hours in common, and in 13 of these some of the same clicks stand in both recordings. So these clicks were in the sea and not in an instrument.
+**These are recordings to check, not whales that we found.** No person has listened to them. And **our program failed the test against people:** off California it marked 78 of 105 recordings from encounters with sperm whales, but also 12 of 500 with no sperm whale marked near by. At most five were allowed.
 
-**Is there a season? The count leaves it open.** People have seen sperm whales near Perth in summer and autumn. The planned test marks 1.44% of the recordings from December to May and 1.03% of those from June to November, p = 0.46.
+**Are there more marks from December to May than from June to November? That stays open.** People have seen sperm whales near Perth in summer and autumn. The planned test marks 1.44% of the recordings from December to May and 1.03% of those from June to November, p = 0.46.
 
 ![Share of the recordings with a marked row of clicks, in each month from March 2008 to August 2017](months.png)
 
@@ -14,9 +14,9 @@
 
 ## What it is good for
 
-- **Whoever studies sperm whales off Western Australia** can begin with 758 recordings instead of 227,224. [marks.csv](marks.csv) has them with the seconds and the address of the sound, the highest scores first. [`hours/`](hours) has every recording that was read, marked or not, with its noise
+- **Whoever studies sperm whales off Western Australia** can begin with 758 recordings. We read one of about four in the archive, not all 227,224. [marks.csv](marks.csv) has them with the seconds and the address of the sound, the highest scores first. [`hours/`](hours) has every recording that was read, marked or not, with its noise
 - **Whoever plans to listen there.** [Johnson and others 2016](https://doi.org/10.3389/fmars.2016.00167) heard sperm whales near Perth from a boat in 2001 and 2002, think that they use the canyon by season, and recommend a listening program for them with another sampling rate. If a person finds sperm whales in this list, the recordings of 2008 to 2017 can already be used for it
-- **What it needs is a person** who knows the sounds of this place. [clearest.csv](clearest.csv) has the twenty highest scores, one for a day of an instrument at the most. `python3 read.py wav 3154/20130315/raw/51428EA1.DAT OUT.wav` makes a sound file of the first
+- **What it needs is a person** who knows the sounds of this place. [clearest.csv](clearest.csv) has the twenty highest scores, one for a day of an instrument at the most. [A command](#run-it-again) makes a sound file of each
 
 **How to read the tables.** `begin` is the clock of the instrument in UTC. `start`, `end` and `interval` are seconds. `noise` is the middle loudness between 1 and 2.75 kHz in dB of recorder counts, 24 dB are about 16 counts. It is no sound pressure in micropascal, for that IMOS has a calibration file for each instrument. `over` is how far the clicks stand above the noise around them. The sound files have their lows taken out and their loudness changed.
 
@@ -28,7 +28,8 @@
 
 - **A mark** needs a row of ten or more clicks between 1 and 2.75 kHz, 0.4 to 1.5 s from click to click in the middle, a score of 15 or more, and intervals that change by half a percent or more. We read the first 200 s of one recording for each hour. The middle one of the marked rows lasts 37 s, a third of them last a minute or more
 - **They come in groups.** 203 with no pause of more than 24 hours at an instrument, 97 of them with a single mark. Seven of 71 months with 480 recordings or more have no mark at all
-- **The same clicks at two places.** From 24 September to 30 December 2016 the two instruments mark 24 and 27 recordings, 14 of them in the same hour. Three hours earlier and later it is 5 and 6, a day earlier and later 1 and 0. After the count we compared the whole recordings of these 14 hours, 300 s from each instrument ([two.csv](two.csv)). In 13 pairs some of the clicks fit on each other much better at one shift than at any other. In wrong pairs, an hour apart or with time turned round, nothing like it comes. These clicks are not always those of the marked row. They stand 78 s earlier in the file of 3445 on 22 October and 90 to 92 s earlier on 21 December. Sound needs 1.6 s at most from one to the other, so it seems that the clocks drifted apart. We do not know how far each of them was from the true time
+- **Two instruments, 2.4 km apart.** From 24 September to 30 December 2016 they mark 24 and 27 recordings, 14 of them in the same hour. After the count we laid the two recordings of each of these hours over each other ([two.csv](two.csv)). In 13 of the 14 the clicks fit 1.8 to 7.1 times better at one shift than at any other. In wrong pairs, from different hours or with one of them turned round in time, it is 1.4 times at the most. So in these hours both instruments heard some of the same clicks. They are not always those of the marked row, and it does not say what made them
+- **The clocks of these two seem to drift apart.** The common clicks stand 78 s earlier in the file of 3445 on 22 October and 90 to 92 s earlier on 21 December. Sound needs 1.6 s at most from one to the other. We do not know how far each clock was from the true time
 - **At least one mark is a fault of the recorder.** In 3444, 3 December 2016, 03:00, 99% of the samples of the marked seconds have one and the same value. Without it there are 757 marks on 268 days
 - **What else could make them?** We do not know of another sound here that goes on like this for minutes. But that is a reason and no test. The chorus near 2.2 kHz, probably of lanternfish, is made of [short pulses](https://doi.org/10.1121/1.4964108), and a program does not hear the difference as a person does
 
@@ -53,6 +54,8 @@ Six encounters with suspect dates were left out before, four of them with sperm 
 
 The planned test keeps 48,357 recordings of eight instruments: 391 of 27,147 are marked from December to May (1.44%) and 219 of 21,210 from June to November (1.03%). It compares recordings of the same instrument with the same noise, and turns the calendar round to see what chance does ([output](told.txt)). The first half has 0.26 points more, 1.24 times as much, p = 0.46. A verdict needed p < 0.05 and 1.5 times.
 
+**One group of marks from the pilot is in the test.** The plan leaves out the days of the pilot and those beside them. But the group of 14 to 19 May 2009 at 2823 goes on, and 10 marks in 72 recordings of 17 to 19 May are counted. Without these three days it is 1.22 times, p = 0.50, and still open. We saw this after the count.
+
 The answer hangs on a few instruments. Without 2823 (2009) it is 1.05 times, without 3154 (2012 to 2013) 1.52. On made-up whales that come on 15 and on 8 of 100 days the test finds the season in 33 to 87% of the tries, depending on how long a visit lasts. **So the marks show no season, and they do not rule one out.**
 
 **How well the ear hears** ([hearing.csv](hearing.csv)): of rows of clicks that we laid in 6 dB over the noise it finds 400 of 519 from December to May (77.1%) and 288 of 371 from June to November (77.6%). At no height do the halves differ by the 10 points that would have stopped the count.
@@ -66,8 +69,20 @@ Seen beside it, with no test ([output](also.txt)): from July to September 0.3% o
 
 ## Run it again
 
-The commands stand [at the end of the plan](plan.md#run-it-again). `python3 -B read.py check hours` holds the tables against [their digests](hours/digests.csv), `python3 -B season.py tell OUT` gives the verdict, `python3 -B also.py OUT` the numbers beside it, in seconds and without any sound. `python3 -B two.py WORK` fetches 28 recordings and compares the two instruments. We changed one thing after the plan was public and before the count: a recording that begins a second before the full hour counts to that hour.
+Seconds. Only the last two commands fetch sound. Nothing is written into the repository:
+
+```sh
+cd experiments/perth-canyon
+export NUMBA_CACHE_DIR="$(mktemp -d)" work="$(mktemp -d)"
+python3 -B read.py check hours             # the tables are those of hours/digests.csv
+python3 -B season.py tell "$work/told"     # told.txt, the verdict
+python3 -B also.py "$work/also"            # also.txt, months.csv, marks.csv, clearest.csv
+python3 -B two.py "$work/two"              # two.csv: 28 recordings, 100 MB, each held against its MD5
+python3 -B read.py wav 3154/20130315/raw/51428EA1.DAT "$work/row.wav"
+```
+
+This repeats the count from our tables. [The end of the plan](plan.md#run-it-again) has the commands that make the tables from the sound, 137 GB, and `cmp` holds the names and MD5 of all recordings against ours. We used Python 3.12, numpy 2.5, scipy 1.18, pandas 3.1, numba 0.68, matplotlib 3.11 and soundfile 0.14. We changed one thing after the plan was public and before the count: a recording that begins a second before the full hour counts to that hour.
 
 **Places and faults of the instruments:** [the list of IMOS](https://geoserver-123.aodn.org.au/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=imos:anmn_acoustics_map&outputFormat=csv) and [a published table](https://doi.org/10.1371/journal.pone.0208619.t001). They differ for 2802, and the published place seems to be right. IMOS notes faults of 2802 and 3318.
 
-**Credit:** the recordings are from IMOS, made by the Centre for Marine Science and Technology, Curtin University. The finder of rows is that of [T-1778](../oregon-pair/README.md) by @yesetsissenov. IMOS (2026), IMOS - National Mooring Network - Passive Acoustic Observatory at Perth Canyon, WA (PAPCA), [catalogue](https://researchdata.edu.au/imos-national-mooring-wa-papca/476472), accessed 30 December 2026, CC BY 4.0. Data was sourced from Australia's Integrated Marine Observing System (IMOS) – IMOS is enabled by the National Collaborative Research Infrastructure strategy (NCRIS). The recordings off California: Scripps Institution of Oceanography 2024. DCLDE 2015 Datasets. NOAA National Centers for Environmental Information. https://doi.org/10.25921/shcg-1p67, accessed 30 December 2026.
+**Credit:** the recordings are from IMOS, made by the Centre for Marine Science and Technology, Curtin University. The finder of rows is that of [T-1778](../oregon-pair/README.md) by @yesetsissenov. IMOS (2026), IMOS - National Mooring Network - Passive Acoustic Observatory at Perth Canyon, WA (PAPCA), [catalogue](https://researchdata.edu.au/imos-national-mooring-wa-papca/476472), accessed 30 December 2026, CC BY 4.0. Data was sourced from Australia’s Integrated Marine Observing System (IMOS) – IMOS is enabled by the National Collaborative Research Infrastructure strategy (NCRIS). The recordings off California: Scripps Institution of Oceanography 2024. DCLDE 2015 Datasets. NOAA National Centers for Environmental Information. https://doi.org/10.25921/shcg-1p67, accessed 30 December 2026.

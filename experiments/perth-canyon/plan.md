@@ -81,12 +81,12 @@ python3 -B read.py check hours                             # the tables are thos
 python3 -B season.py try "$work/worlds"                    # worlds.txt, some minutes
 python3 -B season.py tell "$work/told"
 python3 -B also.py "$work/also"
-# The test against people: 27 GB from NOAA, about an hour
+# The test against people: 37 GB or more from NOAA, about an hour. cmp: the tables of the analysts give the same list
 python3 -B people.py choose "$work/people" && cmp people-list.csv "$work/people/people-list.csv"
 python3 -B people.py read "$work/people" 0 1 && python3 -B people.py tell "$work/people"
 # All of it again: 137 GB from IMOS, some five hours of one processor
-python3 -B read.py list "$work" && python3 -B read.py choose "$work" && python3 -B read.py read "$work" 0 1 && python3 -B read.py table "$work" "$work/hours"
+python3 -B read.py list "$work" && python3 -B read.py choose "$work" && python3 -B read.py read "$work" 0 1 && python3 -B read.py table "$work" "$work/hours" && cmp hours/digests.csv "$work/hours/digests.csv"
 python3 -B hearing.py run hours "$work/hearing" 0 1 && python3 -B hearing.py table hours "$work/hearing"
 ```
 
-Data: IMOS (2026), IMOS - National Mooring Network - Passive Acoustic Observatory at Perth Canyon, WA (PAPCA), [catalogue](https://researchdata.edu.au/imos-national-mooring-wa-papca/476472), accessed 30 December 2026. Data was sourced from Australia's Integrated Marine Observing System (IMOS) – IMOS is enabled by the National Collaborative Research Infrastructure strategy (NCRIS).
+Data: IMOS (2026), IMOS - National Mooring Network - Passive Acoustic Observatory at Perth Canyon, WA (PAPCA), [catalogue](https://researchdata.edu.au/imos-national-mooring-wa-papca/476472), accessed 30 December 2026. Data was sourced from Australia’s Integrated Marine Observing System (IMOS) – IMOS is enabled by the National Collaborative Research Infrastructure strategy (NCRIS).
