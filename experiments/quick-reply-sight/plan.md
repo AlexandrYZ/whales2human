@@ -64,6 +64,7 @@ The smallest share that `more` or `scan` finds in 80% of seas is reported withou
 *Added 30 December 2026, asked for in [review](https://github.com/DenisSergeevitch/whales2human/pull/5104). The run was finished and scored before I read the request. The text above is unchanged.*
 
 - **Two fractions.** The rule for dropping a delay speaks of the *chosen* calls. My program printed only the calls moved out of *all* changes of label. It now counts both, with the same seeds and the same trials.
+- **Share is a probability.** Each change is selected with probability *share*, and a selected call that has no room stays where it is. “Half of the changes answered” in prediction 1 means selected with probability 50%. At the four deciding delays 44.9 to 46.2% of all changes became replies.
 - **If a delay drops out,** its prediction is judged on the delays that are left, and the page says which one is missing. If none is left, the prediction gets no verdict. A dropped delay can neither save nor sink a prediction.
 - **None dropped out.** The page gives the fractions.
 

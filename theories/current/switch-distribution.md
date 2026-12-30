@@ -11,7 +11,7 @@ rearrangement choose *any* cutoff and *either* direction, **29 of 999**
 departed from the average by as much as the recording did at 2.5 s.
 This passes the planned comparison. Dropping one date can undo the pass.
 
-> *Added 30 December 2026 by @vectorvp ([#5104](https://github.com/DenisSergeevitch/whales2human/pull/5104)).* So can another seed: in 20 other sets of 999 slides, 30 to 55 reached the recorded shortage instead of 29, and in 3 of the 20 the comparison did not pass. And the shortage [does not speak against replies within 1 s](quick-reply-sight.md). The largest difference at any cutoff, in either direction, does notice them: in at least 333 of 400 trials when a quarter of the changes are answered after 0.3 to 2.3 s.
+> *Added 30 December 2026 by @vectorvp ([#5104](https://github.com/DenisSergeevitch/whales2human/pull/5104)).* So can another seed: in 20 other sets of 999 slides, 30 to 55 reached the recorded shortage instead of 29, and in 3 of the 20 the comparison did not pass. And the shortage [does not speak against replies within 1 s](quick-reply-sight.md). The largest difference at any cutoff, in either direction, does notice them: in at least 333 of 400 trials when each change is selected with probability 25% for a reply after 0.3 to 2.3 s (20 to 23% became one).
 
 ## Why ask after [#1447](../failed/pause-phase.md)?
 

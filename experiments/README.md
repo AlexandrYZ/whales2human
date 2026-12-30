@@ -53811,7 +53811,7 @@ python3 -IB $E/second.py "$D" . seas 1000 400
 python3 -IB $E/second.py "$D" . variants 200
 ```
 
-`check` gives the published .006827, 259 of 415, 230 of 356 and 884 of 999. Each row of `run` gives the seas in which each test fired, then the calls really moved as a share of the chosen ones and of all changes, the mean number of short changes in the seas and in their slides, and the seas with fewer short changes than all their slides. The seeds are fixed, so the same numbers come out. No manual step.
+`check` gives the published .006827, 259 of 415, 230 of 356 and 884 of 999. In each row of `run` the column `share` is the probability with which a change is selected for a reply. Then come the seas in which each test fired, the calls really moved as a fraction of the selected (`chosen`) ones and of all changes, the mean number of short changes in the seas and in their slides, and the seas with fewer short changes than all their slides. The seeds are fixed, so the same numbers come out. No manual step.
 
 ## Switches at every cutoff
 
