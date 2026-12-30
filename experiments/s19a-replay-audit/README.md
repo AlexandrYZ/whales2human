@@ -111,3 +111,10 @@ Expect “All five tables match”. The command prints its scratch directory
 containing private working tables, logs and daily scores. Keep those local.
 The capture step checks that logging day values leaves each JSON unchanged.
 The historical execution ledger is separate from this replay.
+
+## Additional diagnostic replay
+
+Keep the printed scratch directory for the [nine diagnostic programs](coverage.md#replay-the-nine-diagnostics).
+Their [second command](diagnostics.sh) requires S04, S06 and S429C as well as S01.
+It compares four versions per program and independently recounts the
+[historical status totals](ledger.txt) from the two published ledgers.
