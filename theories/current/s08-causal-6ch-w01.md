@@ -94,6 +94,10 @@ Verdict (`UNDERPOWERED / INCONCLUSIVE`) and progress bar (`Hear 3/4`, `Pattern 3
 - `recount.py` (stdlib only, zero shared imports) checked manifest disjointness (dates, files, `field_encounters`, MD5 length), recounted every row, outcome, peer match, and LOEO minimum across `STRATUM_A`, `STRATUM_B`, and `A+B`, and returned **`ALL CHECKS PASS`** with exact parity to `score.py`.
 - **Why `Stratum B` had `0` W01 openings despite `36,830` detected 6-ch clicks:** Unlike pre-midnight `2017-07-31` (`< 86400 s`, used in `T-1564`, which had `97` codas and `4` W01 rapid openings in `T-1539`), the post-midnight `2017-08-01` segment (`>= 86400 s`, our `Stratum B` `1706-121` blocks) had **`212` codas (`29` with `>= 9` clicks) in `T-1539` — every single one a slow coda (`median(g[:6]) = 111.7–375.2 ms`, `0` rapid W01 openings)**. Across all 5 `Stratum B` encounters (`310` min), `T-1539` records `260` codas (`31` with `>= 9` clicks) and **`0` W01 openings**.
 
+## Follow-up on Reader 2 comparison windows
+
+[W01 audit #4635](../../experiments/w01-r2-coverage/README.md) showed that Reader 2 can look past a 600 ms pause after its own slowdown trigger while stopping before the same pause has ended after an ordinary click. The same three planted arrivals were counted as 3 vs 0, against 3 vs 3 under equal one-second windows. No matched peers were available in these S08 strata and the underpowered verdict stands. A new matched analysis needs the same one-second follow-up from each control and forecast anchor.
+
 ### Reader 2 channel-support diagnostic
 
 In a [paired synthetic replay](../../experiments/s08-reader2-channel-support/README.md), Reader 2 returned exactly the same three continuation times and loudness scores for pulses confirmed at all three phones and pulses present on only one phone. Its template vote uses the aligned channel average. The follower's output cannot certify simultaneous support across phones after the first nine seeded clicks. Field prevalence remains unknown.
