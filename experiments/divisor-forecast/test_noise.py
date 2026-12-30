@@ -164,5 +164,71 @@ class RecordTests(unittest.TestCase):
         self.assertTrue(table.endswith(study.fmt([1, 1, 4], 12)))
 
 
+class ComparisonTests(unittest.TestCase):
+    def test_paired_losses_and_control_subtraction(self):
+        a = np.array([[4., 1., 3.], [2., 0., 2.]])
+        b = np.array([[5., 3., 2.], [2., 0., 2.]])
+        y = np.array([[4., 0., 4.], [1., .5, .5]])
+        errors, gains, d = study.metrics(a, b, y)
+        study.close(errors[:, 0], y-a)
+        study.close(errors[:, 1], y-b)
+        study.close(errors[:, 2], y-study.FIXED)
+        study.close(gains[0, 0], [1., 8., 3.])
+        study.close(d[0], [1., 4., 1.])
+        study.close(gains[:, 1]-gains[:, 2], gains[:, 0])
+        study.close(gains[1, 0], np.zeros(3))
+
+    def test_half_disagreement_is_variance_on_all_independent_draws(self):
+        # Enumerate the product distribution, including equal draws.
+        choices = np.array([-1., 1., 6.])
+        a, b = np.meshgrid(choices, choices)
+        study.close(((a-b)**2).mean()/2, choices.var())
+
+    def test_bounds_use_record_count_and_family(self):
+        from scipy.stats import t
+
+        x = np.array([[1., -2.], [2., 1.], [3., 4.]])
+        for m in (1, 2, 4):
+            half = np.array([1., 3.])*t.ppf(1-.025/m, 2)/np.sqrt(3)
+            study.close(study.bounds(x, m), np.column_stack(([2., 1.], [2., 1.]-half,
+                                                             [2., 1.]+half)))
+        self.assertIsNone(study.bounds(x[:1]))
+
+    def test_strict_bounds_and_missing_record(self):
+        ci = np.ones((2, 3))
+        self.assertEqual(study.verdict(ci), "supported")
+        self.assertEqual(study.verdict(ci, 1), "unresolved")
+        self.assertEqual(study.verdict(None), "unresolved")
+        ci[0] = [1, 0, 2]
+        self.assertEqual(study.verdict(ci), "unresolved")
+        ci[1] = [-1, -2, 0]
+        self.assertEqual(study.verdict(ci), "unresolved")
+        ci[1] = [-2, -3, -1]
+        self.assertEqual(study.verdict(ci), "contradicted")
+
+    def test_omission_rechecks_eligibility(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+
+        with redirect_stdout(StringIO()) as out:
+            study.decisions(np.ones((4, 3, 3)), 1)
+        self.assertIn("Primary B-A unresolved", out.getvalue())
+        self.assertIn("Stable False", out.getvalue())
+        self.assertIn("Omissions supported 1", out.getvalue())
+        self.assertIn("Omissions unresolved 4", out.getvalue())
+
+    def test_incomplete_or_different_pairs_stop_scoring(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+
+        with self.assertRaises(ValueError):
+            study.output([], [])
+        row = (np.array([1, 1, 0]), np.array([[1, 2]]), np.array([0]), None)
+        other = (row[0], np.array([[1, 3]]), row[2], None)
+        with patch.object(study, "SIZE", 1), redirect_stdout(StringIO()):
+            with self.assertRaises(AssertionError):
+                study.output([row], [other])
+
+
 if __name__ == "__main__":
     unittest.main()
