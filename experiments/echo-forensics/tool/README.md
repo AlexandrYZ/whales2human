@@ -31,7 +31,7 @@ See [the result](../../../theories/current/echo-forensics.md). `python3 -I ../re
 | `check` | finds 18 of the 19 calls of T-3791 again, with two new ones |
 | `mark` | same rule as T-4250: 71 of 87 marked clicks of known origin are echoes, 118 more unknown |
 | `ear` | port of T-3251: 127 of its 128 minutes the same. Not on landers (T-4254): the late copies there do not shift as a seabed copy must. Up or down is not proven |
-| `place` | with the click times of T-4611 it gives the same answer as the scored Python in 95 of 96 places, .93 and .98 within 200 m. When it also sorts the clicks: .84 and .98, against .54 and .87 without echoes. One fjord system |
+| `place` | with the click times of T-4611 it gives the same answer as the scored Python in 95 of 96 places, .93 and .98 within 200 m. Automatic sorting accuracy remains unverified. One fjord system |
 | `head` | our own test: .375 of sperm whale groups, .049 of dolphin groups on 8 days. Not in this repository, so take it as our word |
 | `ship` | **no verdict**: 2 of 4 fresh ships heard, none passed |
 

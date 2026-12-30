@@ -204,15 +204,16 @@ impl Flat {
 pub struct Spot { pub x: f64, pub y: f64, pub area: f64, pub edge: bool }
 pub struct Whale { pub t: f64, pub clicks: usize, pub at: Vec<[f64; 3]>, pub echoes: Spot, pub alone: Spot, pub control: Spot, pub map: Vec<f32> }
 /// Best place and the size in km2 of the smallest area of `step` squares that holds 90%. `p` = probability on the fine grid.
-fn spot(p: &[f64], m: usize, n: usize, mid: (f64, f64), s: &Set) -> (Spot, Vec<f32>) {
-    let f = s.step / FINE as f64; let a: f64 = p.iter().sum::<f64>().max(1e-300);
+fn spot(p: &[f64], m: usize, n: usize, mid: (f64, f64), s: &Set) -> Option<(Spot, Vec<f32>)> {
+    let f = s.step / FINE as f64; let a: f64 = p.iter().sum();
+    if !a.is_finite() || a <= 0.0 { return None; }
     let b = (0..p.len()).max_by(|&i, &j| p[i].total_cmp(&p[j]).then(j.cmp(&i))).unwrap();
     let mut c = vec![0f64; n * n];
     for i in 0..m { for j in 0..m { c[(i + FINE / 2) / FINE * n + (j + FINE / 2) / FINE] += p[i * m + j] / a; } }
     let mut o = c.clone(); o.sort_by(|a, b| b.total_cmp(a));
     let (mut u, mut k) = (0.0, 0); while k < o.len() && u < 0.9 { u += o[k]; k += 1; }
     let least = o[k - 1]; let (i, j) = (b / m, b % m); let e = 3 * FINE;
-    (Spot { x: mid.0 - s.half + f * i as f64, y: mid.1 - s.half + f * j as f64, area: k as f64 * s.step * s.step / 1e6, edge: i < e || j < e || i + e >= m || j + e >= m }, c.iter().map(|&v| if v >= least { v as f32 } else { 0.0 }).collect())
+    Some((Spot { x: mid.0 - s.half + f * i as f64, y: mid.1 - s.half + f * j as f64, area: k as f64 * s.step * s.step / 1e6, edge: i < e || j < e || i + e >= m || j + e >= m }, c.iter().map(|&v| if v >= least { v as f32 } else { 0.0 }).collect()))
 }
 /// Arrival times are sharp to about 3 m, echoes to about 50 m: times are worked out on a grid this many times finer, and every 5 m of depth. On the coarse grid the 90% areas came out too small.
 const FINE: usize = 5;
@@ -246,7 +247,7 @@ pub fn whales(groups: &[(f64, Vec<[f64; 3]>)], mics: &[Mic; 3], fs: f64, map: &M
     let m = (n - 1) * FINE + 1; let fz: Vec<f64> = (1..=76).map(|i| 5.0 * i as f64).collect();
     let kz: Vec<(usize, f32)> = fz.iter().map(|&z| { let k = (0..nz - 1).rfind(|&k| GZ[k] <= z).unwrap(); (k, ((z - GZ[k]) / (GZ[k + 1] - GZ[k])) as f32) }).collect();
     let mut out: Vec<Option<Whale>> = groups.iter().map(|_| None).collect();
-    let w: Vec<(usize, Whale)> = good.iter().zip(&echo).map(|(&g, e)| {
+    let w: Vec<(usize, Whale)> = good.iter().zip(&echo).filter_map(|(&g, e)| {
         let (t, c) = &groups[g]; let b: Vec<(f64, f64)> = mics.iter().map(|m| m.at(*t)).collect();
         let r: Vec<f64> = (0..3).map(|k| median(&c.iter().map(|q| q[k] - (q[0] + q[1] + q[2]) / 3.0).collect::<Vec<_>>())).collect();
         // the largest echo term of each kind is taken off first, so that nothing overflows
@@ -267,8 +268,8 @@ pub fn whales(groups: &[(f64, Vec<[f64; 3]>)], mics: &[Mic; 3], fs: f64, map: &M
             }
         });
         let one = |k: usize| spot(&p.iter().map(|v| v[k]).collect::<Vec<_>>(), m, n, mid, s);
-        let (echoes, area) = one(0);
-        (g, Whale { t: *t, clicks: c.len(), at: c.clone(), echoes, alone: one(2).0, control: one(1).0, map: area })
+        let (echoes, area) = one(0)?;
+        Some((g, Whale { t: *t, clicks: c.len(), at: c.clone(), echoes, alone: one(2)?.0, control: one(1)?.0, map: area }))
     }).collect();
     for (g, v) in w { out[g] = Some(v); }
     out

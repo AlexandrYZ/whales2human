@@ -67,10 +67,8 @@ Three ships had to be heard. Two were, and neither passed: the good one did as w
 | --- | ---: | ---: |
 | Same clicks as T-4611: alone, control, **echoes** | .65, .72, **.93** | .80, .75, **.98** |
 | The Python there on the same 5 m grid | .65, .72, .97 | .81, .75, .98 |
-| From sound alone, own sorting: alone, control, **echoes** | .54, .70, **.84** | .87, .82, **.98** |
-| Checkable places, tracks (own sorting) | 39, 10 | 39, 10 |
 
-`check_place.py` counts the first two rows again. **This is a port on sound already used, no new evidence.** On 11 January only the seconds around the checked clicks were on our disk (91% of each half minute).
+`check_place.py` checks both rows. Automatic sorting accuracy is withdrawn pending a per-track replay. **This is a port on sound already used, no new evidence.** On 11 January only the seconds around the checked clicks were on our disk (91% of each half minute).
 
 **The idea is not ours.** Tiemann, Thode and others ([2006](https://doi.org/10.1121/1.2335577), [2008](https://jcaa.caa-aca.ca/index.php/jcaa/article/view/1993)) placed a sperm whale with one microphone by comparing its echoes with those a seabed map predicts for every place. [Skarsoulis and others 2022](https://doi.org/10.3389/fmars.2022.873888) used three microphones and surface echoes. Ours is the combination, three microphones with the raw echo energy of surface and seabed and no echo picked out first, and its test in T-4611.
 

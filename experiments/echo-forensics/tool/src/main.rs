@@ -293,11 +293,11 @@ fn main() -> Res<()> {
             if off * 100 > all { writeln!(out, "# CAUTION: {:.0}% of the searched square lies off the seabed map. No whale can be placed there, and one that is there gets a WRONG place inside the map. Give a larger map or a smaller half=", 100.0 * off as f64 / all as f64)?; }
             if dry * 100 > all { writeln!(out, "# {:.0}% of the searched square is land or has no depth in the map", 100.0 * dry as f64 / all as f64)?; }
             writeln!(out, "# id second clicks | x y area_km2 (with echoes) | x y (arrival times alone) | x y (control: sound before the clicks) | note")?;
-            writeln!(out, "# Tested on two dates in one fjord: with echoes 97 and 98% within 200 m of the place that four microphones gave, arrival times alone 65 and 81%. When this program also sorted the clicks: 84 and 98%, alone 54 and 87%. area: meant to hold 90%, held 100 and 92%; it stays a long strip, the echoes choose the point on it. No depth: not tested. A place is not a whale's name: rows can be one whale")?;
+            writeln!(out, "# Supplied clicks, 11 Jan 2024 and 29 Dec 2023, equal track weights, within 200 m of four-buoy estimate. Rust with echoes 93/98%, arrivals alone 65/80%. Python with echoes 97/98%, arrivals alone 65/81%. Area targets 90%. Rust coverage and automatic sorting accuracy unverified. No depth: not tested. A place is not a whale's name: rows can be one whale")?;
             let mut areas = o.get("areas").map(|p| std::fs::File::create(p).map(std::io::BufWriter::new)).transpose()?;
             let n = (2.0 * s.half / s.step).round() as usize + 1;
             for (q, w) in g.iter().zip(&v) {
-                let Some(w) = w else { writeln!(out, "{} {:.0} {} | - - - | - - | - - | no answer: under 8 usable clicks at a microphone, or too near the end of the sound", q.0, q.1 + from, q.2.len())?; continue };
+                let Some(w) = w else { writeln!(out, "{} {:.0} {} | - - - | - - | - - | no answer: under 8 usable clicks at a microphone, too near the end of the sound, or no usable location weights on the map", q.0, q.1 + from, q.2.len())?; continue };
                 let (e, l, c) = (w.echoes, w.alone, w.control);
                 let far = |a: place::Spot, b: place::Spot| (a.x - b.x).hypot(a.y - b.y);
                 let note = if e.edge { "EDGE: the whale may be outside, raise half=" } else if far(e, l) < 200.0 { "echoes agree with the arrival times" } else if far(e, c) < 200.0 { "careful: the control moves the place just as far" } else { "echoes move the place" };

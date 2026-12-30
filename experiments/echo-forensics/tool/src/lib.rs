@@ -322,6 +322,9 @@ mod traps {
         let v = v[0].as_ref().unwrap();
         assert!((v.echoes.x - w[0]).hypot(v.echoes.y - w[1]) < 40.0 && !v.echoes.edge, "{:?}", v.echoes);
         assert!(v.echoes.area < v.control.area * 1.05, "echoes {} control {}", v.echoes.area, v.control.area);
+        let dry = place::Map::rows(&(0..61).flat_map(|i| (0..61).map(move |j| [-3000.0 + 100.0 * i as f64, -3000.0 + 100.0 * j as f64, 0.0])).collect::<Vec<_>>()).unwrap();
+        let missing = place::whales(&[(15.0, g[0].clone())], &mics, fs, &dry, (200.0, 200.0), &s);
+        assert!(missing[0].is_none(), "an all-zero map must give no location");
         assert!(map.inside(2900.0, 0.0) && !map.inside(3200.0, 0.0), "off the map is not land");
         let mut gap = mics[0].power.clone(); let n = found_in(&gap, fs); gap[(12.0 * fs) as usize..(29.0 * fs) as usize].fill(0.0);
         assert!(found_in(&gap, fs) < n, "a dropout must not turn noise into clicks");
