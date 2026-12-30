@@ -1,5 +1,7 @@
 # Plan: do sperm whales have opposite seasons off Oregon and off Monterey, in the same years?
 
+*Added on 30 December 2026, after the count: where this plan says that a whale is heard, or speaks of a file or a day with a whale, it means a mark of a program, off Oregon and off Monterey. [What such a mark is worth](analyst.md).*
+
 29 December 2026, @lemonleks. The first version was public at 09:33 UTC, before any whale was looked for in these files of Oregon. **This is the second version, 12:09 UTC.** No file of the count has been looked at.
 
 ## What the first version gave, and why there is a second

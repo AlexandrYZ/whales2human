@@ -71,7 +71,7 @@ The season by months stays: both call the picture sperm whale in 19% of the reco
 
 **A rhythm like a machine's** is in 4 of the 241 recordings that were marked before the mending, all from July to September 2022 ([`winter-strict.csv`](winter-strict.csv)). Three have the rhythms that we know from the spring, 2.007 and 2.250 s.
 
-**Off Monterey on the same days** whales are heard on 50, 36 and 48% of the days of winter and on 36, 35 and 27% of summer. With only the days of 23 recorded hours or more the second pair is even, 36.5 and 37.0% ([all parts](winter-monterey.txt)). Of these days 244 are from the table of Oestreich and others, 50 from [our recount of 2016](https://github.com/DenisSergeevitch/whales2human/pull/4915) and 106 of 2023 from our copy of their detector ([`winter-monterey.csv`](winter-monterey.csv)). Compare the direction with Oregon and not the size: there it is days, here recordings.
+**Off Monterey on the same days** the detector marks 50, 36 and 48% of the days of winter and 36, 35 and 27% of summer. With only the days of 23 recorded hours or more the second pair is even, 36.5 and 37.0% ([all parts](winter-monterey.txt)). Of these days 244 are from the table of Oestreich and others, 50 from [our recount of 2016](https://github.com/DenisSergeevitch/whales2human/pull/4915) and 106 of 2023 from our copy of their detector ([`winter-monterey.csv`](winter-monterey.csv), [the files of 2023](monterey-scan.csv)). Compare the direction with Oregon and not the size: there it is days, here recordings.
 
 **The other checks of the plan,** with the damaged files mended: with each month at the same weight +2.8, +3.0 and −9.7 points, among recordings with the same noise +3.0, −1.0 and −19.3, only from 03:00 to 12:59 UTC −3.5, −7.8 and −17.6, only at other hours +5.7, +5.1 and −9.3. Before the mending they stand in [the output](winter-told.txt).
 
@@ -86,8 +86,8 @@ The season by months stays: both call the picture sperm whale in 19% of the reco
 From the tables here, without any sound, in this folder:
 
 ```sh
-work=$(mktemp -d)
-export PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR="$work/numba"
+work="$(mktemp -d)"
+export TMPDIR="$work" PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR="$work/numba" MPLCONFIGDIR="$work/mpl"    # new tables come to $work/oregon-seasons
 python3 winter.py count                   # winter-told.txt
 python3 winter.py judged                  # the plan's last step
 python3 winter.py seen                    # winter-seen.txt, all recordings looked at
@@ -98,7 +98,7 @@ python3 winter.py monterey winter-monterey.csv winter-hours.csv
 
 `python3 mirror.py PRESENCE.csv YEAR2016.csv` needs the two tables that [`monterey.py`](monterey.py) names, and `python3 weather.py FOLDER winter` the wind.
 
-From the sound, 40 GB, each file checked by its SHA-256:
+From the sound, 40 GB, each file checked by its SHA-256, in the same shell:
 
 ```sh
 python3 fetch.py winter.csv "$work/raw"
@@ -106,6 +106,12 @@ python3 measure.py run winter.csv "$work/raw" "$work/out" && python3 measure.py 
 python3 winter.py mend "$work/raw" "$work/out3" && python3 winter.py mend-table "$work/out3"                    # winter-mended-files.csv
 ```
 
-The test of hearing is made with `python3 winter.py lay` and `pilot`, after the mending with `lay-mended` and `pilot-mended`. It needs the files of 2024 of [T-1778](../oregon-pair/README.md) too. The head of [`winter.py`](winter.py) tells how.
+The test of hearing, with the eight files of 2024 that [`plants.csv`](plants.csv) names in the folder `$raw2024`, as [`oregon-lengths`](../oregon-lengths/README.md) fetches them. The mended files of winter 2022 take the place of the damaged ones:
 
-*Sources, credit and licences as on [the page of the first question](README.md#run-it). This one adds HYDBBA105 from July 2016 to August 2017, August 2021 to August 2022 and January to August 2023.*
+```sh
+python3 winter.py lay "$raw2024" "$work/raw" "$work/pilot" && python3 winter.py pilot "$work/pilot"                         # winter-pilot-plants.csv
+cp -r "$work/pilot" "$work/pilot2" && rm "$work/pilot2/winter 2022 "*.csv
+python3 winter.py lay-mended "$raw2024" "$work/raw" "$work/pilot2" && python3 winter.py pilot-mended "$work/pilot2"    # winter-mended-plants.csv
+```
+
+*Sources, credit, hashes and licences as on [the page of the first question](README.md#run-it). This one adds HYDBBA105 from July 2016 to August 2017, August 2021 to August 2022 and January to August 2023.*

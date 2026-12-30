@@ -6,13 +6,13 @@
 
 **A second question gives the same direction. We asked it after the count, so it is a screen and rescues nothing.** Does a train have a repeated spacing of 5 to 10 ms inside its clicks, as the pulses of a sperm whale have ([`pulses.py`](pulses.py))? Off Oregon 9 of 444 recordings of October to December pass, and 43 of 415 of April to June, more in spring in each of the three pairs ([below](#by-the-spacing-inside-the-clicks)).
 
-**In three pairs of seasons a program marked more recordings off Oregon in April to June (31 to 47%) than in the October to December before (7 to 19%). On the same 333 days the detections off Monterey, 880 km further south, went the other way: whales on 55 to 60% of the autumn days and on 20 to 47% of the spring days.** This is exploratory. Most of the half of Monterey was known before.
+**In three pairs of seasons a program marked more recordings off Oregon in April to June (31 to 47%) than in the October to December before (7 to 19%). On the same 333 days the detections off Monterey, 880 km further south, went the other way: the detector there marks 55 to 60% of the autumn days and 20 to 47% of the spring days.** This is exploratory. Most of the half of Monterey was known before.
 
 **The direction holds in every check, the size that the plan asked for does not.** It asked for more than 15 points of difference off Oregon in the mean. As counted there are 25.9. The plan's last step, with a correction for hearing and up to ten pictures of each season shown to two AI reviewers, gave 15.5. So by the plan the rule held, by half a point. Then, on the advice of @cheack, the same reviewers looked at all 201 marked recordings. They call 88 of them sperm whale, and with these 12.6 points are left.
 
 **It is no picture of every year.** We asked the same station about three other years, by [a plan of its own](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/plan-season.md). There March to July lies above September to February by 9 points in the mean and not by 29 as in these three, and in one year not at all. The months of Oregon and Monterey did not go against each other either ([page](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/season.md)).
 
-![Three pairs of seasons. Off Monterey the share of days with sperm whales falls from autumn to spring, from 60 to 39%, 55 to 20% and 56 to 47%. Off Oregon the share of recordings that the program marks rises, from 7 to 31%, 7 to 47% and 19 to 33%. With only those that both AI reviewers confirm, it rises from 2 to 14%, 1 to 23% and 8 to 15%](seasons.png)
+![Three pairs of seasons. Off Monterey the share of days that the detector marks falls from autumn to spring, from 60 to 39%, 55 to 20% and 56 to 47%. Off Oregon the share of recordings that the program marks rises, from 7 to 31%, 7 to 47% and 19 to 33%. With only those that both AI reviewers confirm, it rises from 2 to 14%, 1 to 23% and 8 to 15%](seasons.png)
 
 ## What came out
 
@@ -23,7 +23,7 @@
 | 2022 and 2023 | 19.4% | 32.7% | **+13.3** | 56.5% | 47.2% | −9.3 |
 | Mean | | | **+25.9** | | | −21.5 |
 
-*Oregon: the share of a day's recordings of five minutes that the rule marks, two or three a day, then the mean over the days. Monterey: the share of days with sperm whales in 23 hours of sound or more, by the detector and the rule of Oestreich and others 2024 ([paper](https://doi.org/10.1186/s40462-024-00500-x), [open copy](https://pmc.ncbi.nlm.nih.gov/articles/PMC11421108/)). So compare the direction, not the size.*
+*Oregon: the share of a day's recordings of five minutes that the rule marks, two or three a day, then the mean over the days. Monterey: of the days with 23 recorded hours or more, the share that the detector and the rule of Oestreich and others 2024 mark ([paper](https://doi.org/10.1186/s40462-024-00500-x), [open copy](https://pmc.ncbi.nlm.nih.gov/articles/PMC11421108/)). So compare the direction, not the size.*
 
 | Mean difference off Oregon | Points |
 | --- | ---: |
@@ -125,14 +125,14 @@ The last pair is the weakest. In October 2022 the program marks 34% of the recor
 
 Does the program mark more recordings in July to September than in January to March? This was [a second question with its own plan](winter.md). **By that plan it stays open,** because the test of hearing failed for the winter of 2022, when files of the archive are damaged. With these mended the summers do not lie above the winters: −3 points by our rule, +2 with only what both reviewers confirm (−5 to 9 when the days are drawn anew).
 
-![Month by month from August to July in three years. Off Oregon the share of recordings that the program marks is low from September to February and high from March to July. Off Monterey the share of days with sperm whales mostly goes the other way](months.png)
+![Month by month from August to July in three years. Off Oregon the share of recordings that the program marks is low from September to February and high from March to July. Off Monterey the share of days that the detector marks mostly goes the other way](months.png)
 
 **The months may show why: in all three years the detections off Oregon rise from February to March, and in the mean they are 39% from March to July and 11% from September to February.** We saw that after both counts. [Three other years](https://github.com/lemonleks/whales2human/blob/research/oregon-days/experiments/oregon-days/season.md) do not show it by the marks as clearly as we had asked.
 
 ## Take the data
 
 - [`slots-files.csv`](slots-files.csv): a row for each of the 870 recordings: marked or not, knocking, number and loudness of the trains, noise. [`slots-inputs.csv`](slots-inputs.csv): their names, sizes and SHA-256. In 38 of June 2023 all packets carry the same time (`back`). The sound runs on from one to the next without a jump, so we took them in their order
-- [`monterey.csv`](monterey.csv): yes or no off Monterey for the same days, and by whom
+- [`monterey.csv`](monterey.csv): yes or no off Monterey for the same days, and by whom. [`monterey-scan.csv`](monterey-scan.csv): MBARI's files behind the answers of 2023, with size and ETag
 - [`pilot2-plants.csv`](pilot2-plants.csv), [`pilot2-inputs.csv`](pilot2-inputs.csv): each train that we laid in, and each recording that we tried for it
 - April 2018 against a person's marks: [`analyst-files.csv`](analyst-files.csv), [`analyst-judged.csv`](analyst-judged.csv), and after the count [`analyst-pulses.csv`](analyst-pulses.csv), [`analyst-others.csv`](analyst-others.csv)
 - What the programs printed: [`analyst.txt`](analyst.txt), [`analyst-after.txt`](analyst-after.txt), [`told.txt`](told.txt), [`judged.txt`](judged.txt), [`after.txt`](after.txt), [`weather.txt`](weather.txt), [`pilot2.txt`](pilot2.txt), and of the failed test [`pilot.txt`](pilot.txt)
@@ -142,8 +142,8 @@ Does the program mark more recordings in July to September than in January to Ma
 From the tables here, without any sound, in this folder. The programs write nothing into the repository:
 
 ```sh
-work=$(mktemp -d)
-export PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR="$work/numba"
+work="$(mktemp -d)"
+export TMPDIR="$work" PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR="$work/numba" MPLCONFIGDIR="$work/mpl"    # new tables come to $work/oregon-seasons
 python3 tell.py oregon               # the rule for Oregon
 python3 tell.py judged               # the same after the two reviewers
 python3 tell.py both monterey.csv    # the same days off Monterey
@@ -155,7 +155,7 @@ python3 figure.py "$work/seasons.png"
 
 `python3 weather.py FOLDER` needs the wind of five years, whose addresses and checksums it holds.
 
-From the sound, 33 GB, each file checked by its SHA-256. A processor needs about 18 seconds and 1.3 GB of memory for a file:
+From the sound, 33 GB, each file checked by its SHA-256, in the same shell, because `table` and `pulses.py` write under fixed names into `TMPDIR`. A processor needs about 18 seconds and 1.3 GB of memory for a file:
 
 ```sh
 python3 fetch.py slots.csv "$work/raw"
@@ -163,7 +163,9 @@ python3 measure.py run slots.csv "$work/raw" "$work/out" && python3 measure.py t
 python3 pulses.py slots-files.csv "$work/out"      # slots-pulses.csv, the spacing inside the clicks
 ```
 
-We used Python 3.12, numpy 2.5.5, scipy 1.18.1, pandas 3.1.2, numba 0.68.1, obspy 1.5.2 and matplotlib 3.11.2. `days.py`, `pilot.py`, `judges.py` and `monterey.py` made the lists, the test of hearing, the pictures and `monterey.csv`, and say at their head how. The days, and yes or no off Monterey, replay from the tables here. OOI's list of files of 29 December 2026 and our scan of MBARI's sound of 2023 are not supplied for a rebuild from the source. The scan is that of [#4915](https://github.com/DenisSergeevitch/whales2human/pull/4915) at [08c12c814a](https://github.com/lemonleks/whales2human/tree/08c12c814afea2dd531d563c4fe45c76f77a5bc0/experiments/monterey-2016).
+We used Python 3.12, numpy 2.5.5, scipy 1.18.1, pandas 3.1.2, numba 0.68.1, obspy 1.5.2 and matplotlib 3.11.2. `days.py`, `pilot.py`, `judges.py` and `monterey.py` made the lists, the test of hearing, the pictures and `monterey.csv`, and say at their head how. The days, and yes or no off Monterey, replay from the tables here. OOI's list of files of 29 December 2026 and our scan of MBARI's sound of 2023 are too large for the repository. The files that were taken stand in the lists here. The scan is that of [#4915](https://github.com/DenisSergeevitch/whales2human/pull/4915) at [08c12c814a](https://github.com/lemonleks/whales2human/tree/08c12c814afea2dd531d563c4fe45c76f77a5bc0/experiments/monterey-2016).
+
+**Source records,** with terms, hashes and what each file was used for: [the sound off Oregon](../../SOURCES.md#s-ooi-oregon-offshore-hydrophones), [the person's marks for April 2018](../../SOURCES.md#s5004f-a-persons-marks-for-april-2018), [the detections](../../SOURCES.md#s470o-monterey-catalogue) and [the sound off Monterey](../../SOURCES.md#s470m-monterey-recordings), [the wind](../../SOURCES.md#s5004n-wind-off-oregon), [whales off Washington](../../SOURCES.md#s5004r-whales-off-washington) and [the length from the pulses](../../SOURCES.md#s-pub-published-findings).
 
 *Sound off Oregon: [Ocean Observatories Initiative](../../SOURCES.md#s-ooi-oregon-offshore-hydrophones), HYDBBA105, October 2016 to June 2017 and October 2021 to June 2023. Wind: its buoy Waldport Offshore, by the [National Data Buoy Center](https://www.ndbc.noaa.gov/station_page.php?station=46098), station 46098. The rule and the first count of this station are by @yesetsissenov ([T-1778](../oregon-pair/README.md)). Off Monterey: the table of William K. Oestreich and others ([MIT](https://github.com/woestreich/cachalot_seasonal/blob/3b83f194c4cbd3851865e5a922436273975a0b54/LICENSE)) for 228 days, our repeat of 2016 for 52, and our copy of their detector for the 57 of 2023. The person's marks for April 2018: [Ferguson, Clayton and Sakai 2023](https://doi.org/10.3389/fmars.2023.1025464), supplement 1, CC BY 4.0. Pacific Ocean Sound Recordings was accessed on 29 December 2026 from https://registry.opendata.aws/pacific-sound. It is by the Monterey Bay Aquarium Research Institute, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 

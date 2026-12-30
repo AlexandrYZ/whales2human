@@ -59,7 +59,7 @@ If each of the 900 stands for the 4.6 files that it was drawn from, the person h
 
 ## The files
 
-[`analyst.csv`](analyst.csv), made by `python3 analyst.py files` from the 4,792 files of HYDBBA105 in their table that OOI's archive lists with 30 MB or more on a five-minute mark:
+[`analyst.csv`](analyst.csv), made by `python3 analyst.py files SUPPLEMENT.csv ARCHIVE.csv` ([their table](../../SOURCES.md#s5004f-a-persons-marks-for-april-2018), and [OOI's list of files](../../SOURCES.md#s-ooi-oregon-offshore-hydrophones) of 29 December 2026) from the 4,792 files of HYDBBA105 in their table that OOI's archive lists with 30 MB or more on a five-minute mark:
 
 | Marked by the person | Files | Read here |
 | --- | ---: | ---: |
