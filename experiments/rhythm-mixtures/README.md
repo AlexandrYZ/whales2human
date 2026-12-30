@@ -1,0 +1,44 @@
+# Reproducing the D2 and D3 mixture comparison
+
+30 December 2026 · @eugeneasib with OpenAI Codex · synthetic methods only
+
+[Question and results](../../theories/current/rhythm-mixtures.md) · [Plan](plan.md) · [Implementation decisions](decisions.md) · [Calibrated floors](calibration.txt) · [Frozen candidate](selection.txt)
+
+## Inputs and provenance
+
+The only inputs are arrays generated here. Use CPython 3.12.7 (64-bit Windows), NumPy 2.3.5 and SciPy 1.16.3, with assertions enabled and a single BLAS thread. Keep LF line endings for byte hashes. NumPy floating-point behavior can vary between builds. Preserve the environment and compare discrete counts before interpreting a replay. No dependency on a field collection or a random seed outside the code. No sensor is presented as an animal.
+
+[Source S4955M](../../SOURCES.md#s4955m) from @eugeneasib (2026), repository MIT terms. We copied [scenes.py, estimate.py and cross_reader.py](https://github.com/eugeneasib/whales2human/tree/9feb737ed08f992886b6dae8ea268aab53d3f7af/experiments/rhythm-delay) from [T-5118](https://github.com/DenisSergeevitch/whales2human/pull/5118). The comparison uses the variable-span reader and the second label column. The old split keys in scenes.py are unused. The five competing offsets are fixed. Jitter applies to the three internal target times only.
+
+[panels.py](panels.py) creates each background and all its derivatives. [compare.py](compare.py) shuffles windows, runs the readers with a batch of 45 windows at a time, verifies decisions and writes a local archive per split. [d3.py](d3.py) takes only four channels and the method settings. [independent.py](independent.py) calculates D3 with a single-window complex projection and explicit assignments. [recount.py](recount.py) reconstructs the contingency tables using scalar decisions. [score.py](score.py) rebuilds them with array operations and stops at disagreement, then applies the selection rule. [audit.py](audit.py) checks all joint tables and ranks methods in exact rational arithmetic.
+
+## Commands
+
+Use a clean copy of this directory for each replay. Run in its root with the packages installed. All code and chosen settings are included. Keep the four local .npz archives out of the PR. The code refuses to overwrite an existing decision archive. The reference commands below use a POSIX-style shell with byte-preserving redirection. The original run used an isolated Python launcher with the package paths added explicitly.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+for split in check cal dev
+do
+    python -B compare.py "$split" &&
+    python -B recount.py "$split.npz" > "$split-independent.txt" &&
+    python -B score.py "$split" &&
+    python -B audit.py "$split" || exit 1
+done
+python -B compare.py test &&
+python -B recount.py test.npz test-limits.txt > test-independent.txt &&
+python -B score.py test &&
+python -B audit.py test &&
+python -B verify_report.py
+```
+
+Record the output from each invocation. Expect 8, 100, 120 and 400 backgrounds. Calibration must select A3.75, B4.25 and C4.25. Development must select B4.25. Keep the stated thresholds and all failures. The check split has no vote. The calibration and selection files also contain the SHA-256 digests of the code used to read and score the comparison. The additional rational-arithmetic audit works on the tables after scoring.
+
+## Reading the files
+
+- [Calibration](cal-counts.txt), [development](dev-counts.txt) and [evaluation](test-counts.txt) contain one row per method, regime and rhythm family. Each row represents n paired backgrounds. The first five numeric columns sum to n. Forward and reverse indicate that only that direction was correct and the other was refused. Any wrong full result takes precedence. RR to WW is the complete 3 by 3 table with forward first, R for refusal including partial, C for correct and W for wrong. One-sided issuance includes RW and WR too.
+- Abstain uses 2n complete windows. The denominator for right, span_ok and the six pairwise sign error counts s12 through s34 is issued_f plus issued_r. Swaps have n opportunities in each direction and each miss column has 2n. The shared background and endpoints-only controls have n each. Under overlap, the background retains the second train. Check individual positions before interpreting the pooled omission rate.
+- Lost and gained are relative to D2 on matched backgrounds in the same cell. A cell can lose some pairs and gain others. [Evaluation rates](test-rates.txt) give numerators, denominators, percentages and descriptive percentile limits, resampling whole backgrounds within level. The false column pools 10n omission windows for description only. Each of the five positions is tested separately. The repeated background and endpoint controls are counted once per regime.
+- The [evaluation partials](test-partials.txt) file separates partial readings of complete targets and omitted targets. A correct slot refers only to the omitted position. Unique counts infinite margins when no second distinct fit remained. The margin measures separation in the finite hypothesis set. It has no probability interpretation. The generated `*-failures.txt` lists every missed limit and `*-rank.txt` the criterion values. The test summary includes both minima, their difference and the two percentile limits.
+
+[verify_report.py](verify_report.py) is an additional post-scoring check of the manuscript totals and descriptive breakdowns. It uses all ordered gap comparisons, counts the missing slots on complete P5 trains, checks uniqueness of every reported peak assignment and literally removes each background for the sensitivity range. We also tallied D2 separately before comparing methods. A fresh replay can omit the two optional local control tables. All the control counts are present in test-counts.txt and test-rates.txt.
