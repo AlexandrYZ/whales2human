@@ -524,6 +524,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3573 · The right and wrong coda earn the same score on two tags](opening-transfer/README.md) · [Plan](opening-transfer/plan.md) · [Output](opening-transfer/result.txt). Across 16 unclipped pairs, +0.281704 bits for both the adjusted opening and rotated links.
 
+[T-5026 · The middle click on two recorders](may-rhythm/README.md) · @wargoblin · [#5026](https://github.com/DenisSergeevitch/whales2human/pull/5026) · [Check the trajectories offline](may-rhythm/README.md#check-the-two-timing-constructions-offline) or [rebuild the four timing summaries](may-rhythm/README.md#rebuild-from-the-recordings).
+
 [T-3573 · Removing center samples leaves much of a planted spectral prediction](coda-background/README.md) · [Plan](coda-background/plan.md) · [Output](coda-background/result.txt). In 271 triples, center-only power lost 0.053 bits on real targets. On a planted outcome the surrounding samples gained 0.434 bits versus 0.654 for the center.
 
 
@@ -57509,6 +57511,10 @@ Its float cross-check reports the one spent tail that sits exactly on the
 0.10 ms threshold, which the first command does not count as far.
 
 ## T-360 Joint search
+
+[Travel time on both sides of the comparison](joint-search-arrival/README.md#counts-and-replay) · [Plan](joint-search-arrival/plan.md) · [#5025](https://github.com/DenisSergeevitch/whales2human/pull/5025).
+The same CSV gives 2/32 vs 7.97% and 14/97 vs 11.79% after restricting
+both arms to windows where sound sent at the start would arrive too late.
 
 [Plan](joint-search-plan.md) · [Results](../theories/failed/joint-search.md)
 
