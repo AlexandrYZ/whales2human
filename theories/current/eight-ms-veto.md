@@ -12,11 +12,11 @@ T-5110 · [#5110](https://github.com/DenisSergeevitch/whales2human/pull/5110) ·
 
 ## What we found
 
-**The cause.** All [16 conflicts of T-4710](../../experiments/eight-ms-veto/conflicts.txt) differ by 8.06 to 11.81 ms and pass both the distance limit and the ±2 s window. So do all seven conflicts on the other dates. The physical checks therefore cost nothing at this step, and the whole 1.91-point loss was recoverable with them in place.
+**The cause.** All [16 conflicts of T-4710](../../experiments/eight-ms-veto/conflicts.txt) differ by 8.06 to 11.81 ms and pass both the distance limit and the ±2 s window. The seven conflicts on the other dates also come from the cutoff alone, with wider gaps of 8.25 to 13.31 ms. The physical checks therefore cost nothing at this step, and the whole 1.91-point loss was recoverable with them in place.
 
 **Why falling back loses.** A hit means landing within 4 ms. Two estimates more than 8 ms apart cannot both be hits, but one can. In T-4710 one witness was right in 15 of 16 conflicts, witness 1 in seven and witness 2 in eight. Local tempo was right once.
 
-**These are not 16 separate events** (added after the first version of this page, [counts](../../experiments/eight-ms-veto/odd_buoy.txt)). In the 15 conflicts one buoy was off while the other was right, and the same odd mark spoiled the estimate for several targets. Counting that mark once leaves **eight separate clicks on three dates**. On each date it was always the same buoy: A on 18 December, D on 29 December, B on 2 January. The other dates add two separate clicks on 15 December, one at B and one at C. We do not know why a buoy goes off. It may have picked a reflection or a different pulse. The slot number carries no information about which witness to trust, it is only the cyclic order of the buoys.
+**These are not 16 separate events** (added after the first version of this page, [counts](../../experiments/eight-ms-veto/odd_buoy.txt)). In the 15 conflicts one buoy was off while the other was right, and the same odd mark spoiled the estimate for several targets. Counting that mark once leaves **eight separate clicks on three dates**. On each date it was always the same buoy: A on 19 December, D on 29 December, B on 2 January, all in UTC. (The three marks at A are in the file dated 18 December. Its section begins at 23:59:51 UTC and they come more than 205 seconds later. The tables list them by file date.) The other dates add two separate clicks on 15 December, one at B and one at C. We do not know why a buoy goes off. It may have picked a reflection or a different pulse. The slot number carries no information about which witness to trust, it is only the cyclic order of the buoys.
 
 **On the dates that suggested the change** (after the fact, [counts](../../experiments/eight-ms-veto/old_dates.txt)), using witness 2 in a conflict gives 316 hits of 452 instead of 309, and a gain of 6.49 points over the best single rule instead of 4.58. Witness 1 gives 315 and 6.35. Both would clear the five-point goal, but these dates chose the rule and cannot confirm it.
 
@@ -24,7 +24,7 @@ T-5110 · [#5110](https://github.com/DenisSergeevitch/whales2human/pull/5110) ·
 
 | Date in December 2023 | Pairs | Conflicts | Old rule | Witness 2 in a conflict | Witness 1 in a conflict |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 7 | 3 | 2 | 2 | 1 | 1 |
+| 7 | 3 | 2 | 1 | 0 | 0 |
 | 15 | 134 | 5 | 102 | 104 | 104 |
 | 30 November, 10, 11 and 14 | 0 | 0 | | | |
 | Total | 137 | 7 | 103 | 104 | 104 |

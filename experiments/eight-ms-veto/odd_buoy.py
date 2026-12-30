@@ -27,7 +27,7 @@ for label,folder in (('T-4710 dates',HERE.parent/'buoy-votes'),('six other dates
             continue
         odd = 1 if right[0] else 0
         found.setdefault(r['file_date'],[]).append((r['w'+'12'[odd]],int(r['next'+'12'[odd]]),r['target']))
-    print(label)
+    print(label+', by file date')
     for day,z in sorted(found.items()):
         print(' ',day,'conflicts with one buoy right',len(z),'| odd buoy',
               ' '.join(f'{b}x{sum(x[0]==b for x in z)}' for b in sorted({x[0] for x in z})),
