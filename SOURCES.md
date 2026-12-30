@@ -10,6 +10,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-29 | @lemonleks · [#5004](https://github.com/DenisSergeevitch/whales2human/pull/5004) | [T-5004 · From autumn to spring a program marked more recordings off Oregon, and sperm whale detections fell off Monterey, in three pairs of seasons](experiments/oregon-seasons/README.md) | [S-OOI](#s-ooi-oregon-offshore-hydrophones), NSF Ocean Observatories Initiative, HYDBBA105, **each file by its use:** 870 for the first count, 1,046 for the second, 537 others tried for three tests of hearing, into which trains from eight files of 2024 were laid, 26 for the rhythm of the station's ping, and 1,510 of April 2018 to hold the rule against a person's marks. New: [S5004F](#s5004f-a-persons-marks-for-april-2018), Ferguson, Clayton and Sakai 2023, these marks, CC BY 4.0. The rule is that of [T-1778](experiments/oregon-pair/README.md) by @yesetsissenov. [S470O](#s470o-monterey-catalogue), Oestreich and others, MIT: `presence.csv` and `recording_time.mat`. [S470M](#s470m-monterey-recordings), MBARI, CC BY 4.0: 102 days of our [recount of 2016](experiments/monterey-2016/README.md) and 163 days of 2023 by our copy of their detector. New: [S5004N](#s5004n-wind-off-oregon), the wind of five years, NOAA NDBC and OOI. New: [S5004R](#s5004r-whales-off-washington), Rice and others 2021, and Growcott and others 2011 under [S-PUB](#s-pub-published-findings), read for comparison and for the length. No sound in the diff |
 | 2026-12-29 | @lemonleks · [#4622](https://github.com/DenisSergeevitch/whales2human/pull/4622) | [T-4622 · How long are the sperm whales off Monterey? Large males of 15 to 17 m, in winter and in summer](experiments/monterey-lengths/README.md) | [S470O](#s470o-monterey-catalogue), Oestreich and others, MIT: their daily tables of finds, 2015 to 2022 without 2016, for the times of the clicks. [S470M](#s470m-monterey-recordings), MBARI, CC BY 4.0: at 16,000 samples a second the sound of 6,840 even trains on 689 days and of 105 stretches on days without whales, [day and second of each train](experiments/monterey-lengths/trains.csv), [size and ETag of the 822 files](experiments/monterey-lengths/sound.csv), of 841 slow trains with [bytes and SHA-256](experiments/monterey-lengths/slow-trains.csv), and at 256,000 samples 33 minutes, [bytes and SHA-256](experiments/monterey-lengths/original.csv). The visits from 2019 on are reserved by [#1670](https://github.com/DenisSergeevitch/whales2human/pull/1670) for tests with a plan, this is one. [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): 60 recordings of Blake Escarpment with the lengths of [T-1978](discoveries/shared-pace.md) by @abarsegov. No sound copied |
 | 2026-12-29 | @vectorvp · [#4990](https://github.com/DenisSergeevitch/whales2human/pull/4990) | [T-4990, four verdicts without the faults found since](experiments/faults-since/README.md) | Reuse, as in [#2862](https://github.com/DenisSergeevitch/whales2human/pull/2862), [#2890](https://github.com/DenisSergeevitch/whales2human/pull/2890), [#2892](https://github.com/DenisSergeevitch/whales2human/pull/2892) and [#2966](https://github.com/DenisSergeevitch/whales2human/pull/2966), mended by the [list of known faults](tools/known-faults.csv): photographs of Konrad et al. [S1645B](#s1645b-dominica-sighting-records) (`10b03068…`, CC0), codas [S19A](#s19a-retagged-deployment) (`17b37605…`), click times of Marques and the tag teams [S429C](#s429c-click-times-of-tagged-sperm-whales), `clall.txt` (`26606776…`), dives and wear times of Jacobs et al. [S06](#s06-depth-and-posture) through two tables of this repository. Checked by SHA-256 before any change. Derived tables go to a temporary folder and are not published. No new source. Counts only. |
 | 2026-12-29 | @lemonleks · [#4930](https://github.com/DenisSergeevitch/whales2human/pull/4930) | [T-4930 · Does the warm front of the month tell more about where sperm whales are heard than the calendar does? Undecided](experiments/front-or-calendar/README.md) | [S470O](#s470o-monterey-catalogue), Oestreich and others, MIT: `presence.csv`, their monthly latitude of the front and their months of the Gulf of Alaska. [S2672G](#s2672g-gulf-of-alaska-recorders), Posdaljian and others, CC0: the hourly table. [S4930F](#s4930f-latitude-of-the-18-c-line): the sea surface. In the diff only the latitude of the line that we worked out |
@@ -8182,6 +8183,11 @@ in a quarter of the half-minutes checked. MBARI asks to cite
 John P. Ryan et al. (2016), [New Passive Acoustic Monitoring in Monterey
 Bay National Marine Sanctuary](https://doi.org/10.1109/OCEANS.2016.7761363).
 
+[T-5004](experiments/oregon-seasons/README.md) uses the daily 16 kHz files at the steps of the detector of S470O: 102 days of 2016 from
+[T-4915](experiments/monterey-2016/README.md), and 163 days from 1 January to 14 August 2023 for which there is no published
+table. [Name, size, ETag and the number of finds of each](experiments/oregon-seasons/monterey-scan.csv). The ETag is the bucket's mark for a version of a file and not its MD5.
+CC BY 4.0. No sound is copied.
+
 [#2734](https://github.com/DenisSergeevitch/whales2human/pull/2734) streams the daily 16 kHz files from 28 July 2015 to 1 December 2026,
 all 3,816 that hold a whole day (4,147,200,332 bytes each, 15.8 TB together). Dates of the
 [test](experiments/killer-whales-monterey/days-test.txt) and of the
@@ -8204,6 +8210,13 @@ Repository MIT, copyright 2023 Will Oestreich. Counted 770,517
 candidate marks by minute for sampling only. See their
 [processing](https://github.com/woestreich/cachalot_seasonal/blob/3b83f194c4cbd3851865e5a922436273975a0b54/code/1_processing/presence.R).
 The original recordings retain the separate S470M terms.
+
+[T-5004](experiments/oregon-seasons/README.md) reads two files of the same commit: the authors' answer for each day in
+[presence.csv](https://github.com/woestreich/cachalot_seasonal/blob/3b83f194c4cbd3851865e5a922436273975a0b54/outputs/files/acoustic_outputs/presence.csv)
+(SHA-256 `3d0ddc8f4825ee1089d56fed65c0bb86d9de4265a2be82ef44f9eb751b67d379`), for 2017, 2021 and 2022, and the recorded hours in
+[recording_time.mat](https://github.com/woestreich/cachalot_seasonal/blob/3b83f194c4cbd3851865e5a922436273975a0b54/data/recording_time.mat)
+(SHA-256 `c40b59c30c65a8d4d04304aaa85a8e53bacca46286df99a0a802141b6779f46c`). For 2016 it takes our recount,
+[T-4915](experiments/monterey-2016/README.md). A yes is a mark of their detector and rule, not a whale that somebody saw.
 
 [#1670](https://github.com/DenisSergeevitch/whales2human/pull/1670) checks the table
 for 2015 to 2018 ([card](experiments/monterey-accuracy-card.md)) and also uses the
@@ -13528,6 +13541,14 @@ accessed 2026-12-22.
   2026-12-23 from a live folder that OOI may change. Streamed, not kept.
 - **Also used, all slots listed for both hydrophones:** the 36 dates of [T-2782](theories/current/oregon-ends.md), 8,945 of 10,368
   slots, names, sizes and SHA-256 in [inputs.csv.gz](experiments/oregon-ends/inputs.csv.gz), read by program on 2026-12-24. 2024-08-02 and 2024-06-28 were read for development. 140 slots were read again on 2026-12-25, their arrivals and delays are in the branch.
+- **Used by [T-5004](experiments/oregon-seasons/README.md),** HYDBBA105 only, 2016 to 2018 and 2021 to 2024, each file by its use, with
+  its size and SHA-256. The first count: [870 files](experiments/oregon-seasons/slots-inputs.csv). The second count: [1,046](experiments/oregon-seasons/winter-inputs.csv).
+  Three tests of hearing, other files into which known trains were laid: [144](experiments/oregon-seasons/pilot-inputs.csv),
+  [194](experiments/oregon-seasons/pilot2-inputs.csv) and [199](experiments/oregon-seasons/winter-pilot-inputs.csv), the trains from [eight files](experiments/oregon-seasons/plants.csv)
+  of April to June 2024. The rhythm of the station's ping: [26](experiments/oregon-seasons/period-inputs.csv). To hold the rule against a
+  person's marks ([S5004F](#s5004f-a-persons-marks-for-april-2018)): [1,510 of April 2018](experiments/oregon-seasons/analyst-inputs.csv). They were chosen from OOI's list of
+  the files of this hydrophone, read folder by folder on 29 December 2026: 556,412 files, SHA-256 of our table
+  `2d4ea9a9dcaa60fb6fb18b86df86ac4001fcbc3ffed2810a28cf007779b60747`. The table is not in the repository, the lists of the files that were taken are.
 - **Terms:** "All OOI data are freely available to everyone who has an
   Internet connection. The only requirement for use of OOI data is to
   acknowledge OOI as its source, provide citations where appropriate,
@@ -13549,6 +13570,22 @@ accessed 2026-12-22.
   before fetching.
 - **Reserved, not opened:** 2024-01-08 to 2024-03-24 and all dates from
   2025-01-01, for a later repeat of #1651 and #1673.
+
+## S5004N Wind off Oregon
+
+**NOAA National Data Buoy Center (NDBC),** [historical standard meteorological data](https://www.ndbc.noaa.gov/data/historical/stdmet/), [station 46098](https://www.ndbc.noaa.gov/station_page.php?station=46098), OOI Waldport Offshore, owned and maintained by the NSF Ocean Observatories Initiative, about 1 km from the hydrophone HYDBBA105. Data of the US government, free to use. OOI's acknowledgement stands under [S-OOI](#s-ooi-oregon-offshore-hydrophones). Accessed 29 December 2026.
+
+- **Used by [T-5004](experiments/oregon-seasons/README.md):** the files `46098hYEAR.txt.gz` of 2016, 2017, 2021, 2022 and 2023, their SHA-256 in [weather.py](experiments/oregon-seasons/weather.py), which stops at another file. The wind nearest to each recording, to compare recordings with like winds. The buoy has no wind before October 2016. No file of theirs is copied
+
+## S5004F A person's marks for April 2018
+
+**Elizabeth L. Ferguson, Hannah M. Clayton and Taiki Sakai** (2023). Acoustic indices respond to specific marine mammal vocalizations and sources of anthropogenic noise, *Frontiers in Marine Science* 10, 1025464, [doi:10.3389/fmars.2023.1025464](https://doi.org/10.3389/fmars.2023.1025464), CC BY 4.0. [Supplement 1](https://ndownloader.figshare.com/files/39253103), SHA-256 `b606276be5a0213b1a32fe4b35067ba0d98a836ee9e542156f700c549cd247d5`: for files of five minutes of HYDBBA105 and other hydrophones of [OOI](#s-ooi-oregon-offshore-hydrophones) what an analyst found in them with PAMGuard.
+
+- **Used by [T-5004](experiments/oregon-seasons/analyst.md):** the marks for April 2018 at HYDBBA105, held against our rule in 1,510 recordings ([list](experiments/oregon-seasons/analyst.csv)). They are the control of the rule. They did not make it, and no count of the seasons uses them. The marks are a person's sorting of what a program had found, so an empty file is no proof that there was no whale
+
+## S5004R Whales off Washington
+
+**Ally Rice, Amanda J. Debich, Ana Širović, Erin M. Oleson, Jennifer S. Trickey, Leah M. Varga, Sean M. Wiggins, John A. Hildebrand and Simone Baumann-Pickering** (2021). Cetacean occurrence offshore of Washington from long-term passive acoustic monitoring, *Marine Biology* 168, 136, [doi:10.1007/s00227-021-03941-9](https://doi.org/10.1007/s00227-021-03941-9), CC BY 4.0. Cited in the [plan](experiments/oregon-seasons/plan.md) of T-5004 for the season of sperm whale clicks further north. No data and no figure of theirs is used
 
 ## S-OOI-PIONEER Pioneer moorings off North Carolina
 
