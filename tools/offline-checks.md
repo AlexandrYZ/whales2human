@@ -4,13 +4,13 @@ T-1557 · [#1557](https://github.com/DenisSergeevitch/whales2human/pull/1557) ·
 
 ## Purpose and scope
 
-`tools/run_checks.py` runs a **partial curated list** of twenty-eight standard-library checks from the repository root. These twenty-eight checks themselves need no external network access, external datasets, or third-party packages (`tools/test_originals.py:49` binds a local loopback socket on `127.0.0.1` for its in-process mock HTTP server).
+`tools/run_checks.py` runs a **partial curated list** of twenty-nine standard-library checks from the repository root. These twenty-nine checks themselves need no external network access, external datasets, or third-party packages (`tools/test_originals.py:49` binds a local loopback socket on `127.0.0.1` for its in-process mock HTTP server).
 
 > **Security boundary:** `tools/run_checks.py` starts ordinary subprocesses with `python3 -I`. `-I` isolates Python's import path only—it does **not** block network access, protect files, or act as a sandbox. Run this tool **only on reviewed code**.
 
 ## Selection rule (partial list)
 
-The twenty-eight entries below cover every stdlib-only offline tooling check under `tools/` plus the two launch-level offline tests under `experiments/` (`test_inputs.py`, `test_dive_equal_date.py`). It is **not** full coverage of all test scripts in the repository: `EXCLUDED_TOOL_TESTS` in `tools/run_checks.py` records the intentionally excluded `tools/test_*.py` suites (`tools/test_s06.py` requires `numpy` and `scipy`, `tools/test_rerun.py` exercises `tools/rerun.py` where `--unfenced` bypasses the fence check in `tools/rerun.py:584` so external isolation must already be in place when using it, and `tools/test_run_checks.py` tests the runner itself to avoid self-recursion), and experiment-specific tests under `experiments/` are excluded. `tools/test_run_checks.py` enforces that no `tools/test_*.py` file is silently omitted from both `CURATED_CHECKS` and `EXCLUDED_TOOL_TESTS`.
+The twenty-nine entries below cover every stdlib-only offline tooling check under `tools/` plus the two launch-level offline tests under `experiments/` (`test_inputs.py`, `test_dive_equal_date.py`). It is **not** full coverage of all test scripts in the repository: `EXCLUDED_TOOL_TESTS` in `tools/run_checks.py` records the intentionally excluded `tools/test_*.py` suites (`tools/test_s06.py` requires `numpy` and `scipy`, `tools/test_rerun.py` exercises `tools/rerun.py` where `--unfenced` bypasses the fence check in `tools/rerun.py:584` so external isolation must already be in place when using it, and `tools/test_run_checks.py` tests the runner itself to avoid self-recursion), and experiment-specific tests under `experiments/` are excluded. `tools/test_run_checks.py` enforces that no `tools/test_*.py` file is silently omitted from both `CURATED_CHECKS` and `EXCLUDED_TOOL_TESTS`.
 
 - `tools/check_whale_guides.py`
 - `tools/check_skill_sources.py`
@@ -21,6 +21,7 @@ The twenty-eight entries below cover every stdlib-only offline tooling check und
 - `tools/test_check_guide_numbers.py`
 - `tools/test_check_skill_sources.py`
 - `tools/test_coda_pairs.py`
+- `tools/test_contrast_check.py`
 - `tools/test_corpus_hygiene.py`
 - `tools/test_cutoff_check.py`
 - `tools/test_encounters.py`
