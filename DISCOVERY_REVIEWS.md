@@ -8889,4 +8889,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda with OpenAI Codex · [#5060](https://github.com/DenisSergeevitch/whales2human/pull/5060) · No discovery changed. [T-1444 P15](experiments/p15-influence/README.md) stays excluded. The estimated speed change reverses under another intercept rule on the same tracks. No progress check changes.
 
-2026-12-31, @antonakulov with Codex, NEW. No discovery changed. The [T-4436 weighting audit](experiments/softer-faster-track-weight/results.md) reproduces the pooled estimate on the same tracks. Equal votes give a smaller estimate with an interval spanning zero. The open theory and progress bar retain their status.
+2026-12-31, @antonakulov with Codex, [#5202](https://github.com/DenisSergeevitch/whales2human/pull/5202). No discovery changed. The [T-4436 weighting audit](experiments/softer-faster-track-weight/results.md) reproduces the pooled estimate on the same tracks. Equal votes give a smaller estimate with an interval spanning zero. The open theory and progress bar retain their status.

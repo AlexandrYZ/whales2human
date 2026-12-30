@@ -1,6 +1,6 @@
 # How much does each track count?
 
-NEW, follow-up to [T-4436](../../theories/current/softer-when-faster.md).
+T-5202 ([#5202](https://github.com/DenisSergeevitch/whales2human/pull/5202)), follow-up to [T-4436](../../theories/current/softer-when-faster.md).
 31 December 2026, @antonakulov with Codex (GPT-6.3 Astra).
 
 **The published slope replays. Giving each track one vote cuts it roughly in half.**
