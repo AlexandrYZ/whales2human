@@ -71300,6 +71300,18 @@ python3 experiments/midwater-three-ears/score.py
 python3 experiments/midwater-three-ears/score_wave2.py
 ```
 
+### T-4182 · Edge vs. interior interval ratio in Dominica 5R1 regular codas (S01) (NOT_SUPPORTED)
+
+[Result](../theories/failed/s01-5r1-edge-vs-interior-ratio.md) · [plan](s01-5r1-edge-vs-interior-ratio/plan.md) · [scorer](s01-5r1-edge-vs-interior-ratio/score.py) · [stdlib verifier](s01-5r1-edge-vs-interior-ratio/check.py). Reuses pinned `S01` (`DominicaCodas.csv`, SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`) outside the repository.
+
+```bash
+python3 -I experiments/s01-5r1-edge-vs-interior-ratio/score.py --self-test
+python3 -I experiments/s01-5r1-edge-vs-interior-ratio/score.py --data-dir "$D" --json-out "$D/t4182.json"
+python3 -I experiments/s01-5r1-edge-vs-interior-ratio/check.py --data-dir "$D" --score-json "$D/t4182.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0174`, `p = 0.0815`), and `CHECK_PASS max_diff=3.469e-18`.
+
 ### T-4171 · Same-caller vs. cross-caller lag-1 opening-interval (ICI1) persistence in S19A (NOT_SUPPORTED)
 
 [Result](../theories/failed/s19a-same-vs-cross-caller-ici1-lag1.md) · [plan](s19a-same-vs-cross-caller-ici1-lag1/plan.md) · [scorer](s19a-same-vs-cross-caller-ici1-lag1/score.py) · [stdlib verifier](s19a-same-vs-cross-caller-ici1-lag1/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
