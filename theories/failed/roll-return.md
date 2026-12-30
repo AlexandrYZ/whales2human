@@ -130,6 +130,16 @@ slopes. Moving the first to last instead gives −.018880 with none.
 We kept the original control. An independent implementation
 reproduced the shuffle means, tail counts and both rotations.
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [two faults in the rows of
+S19A](../../experiments/s19a-rows/README.md) repaired three checks turn.
+Calls rotated from last to first gain .0015 (with the joined codas cut
+apart too .0068), where they had lost. No omission of a date turns the
+loss into a gain any more, not that of 100a either (−.0098 and −.0140).
+And equal weight for every case loses forward too (−.0032 and −.0035).
+All of it speaks against the forecast, which fails as before.
+
 **One small date changes the result.** On 100a, S19A lines 2916 → 2917,
 the observed value was 3.1590. The baseline predicted 2.2382. Adding
 the flag lowered it to 2.1232. That pair gets the same date weight

@@ -11,6 +11,8 @@ rearrangement choose *any* cutoff and *either* direction, **29 of 999**
 departed from the average by as much as the recording did at 2.5 s.
 This passes the planned comparison. Dropping one date can undo the pass.
 
+*Added 29 December 2026 by @sergey-nechaev ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):* S19A lists some neighbouring codas as one row. With [these rows cut apart](../../experiments/s19a-rows/README.md) 240 of 366 changes of label followed pauses under 2.5 s, against 252, and 78 of 999 rearrangements lie as far off instead of 29. That does not pass the planned comparison. With every click listed once and nothing cut the numbers above stay as they are.
+
 ## Why ask after [#1447](../failed/pause-phase.md)?
 
 A pause can help identify a switch without there being unusually many
