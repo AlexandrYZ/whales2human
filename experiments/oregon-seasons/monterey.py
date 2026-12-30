@@ -1,6 +1,7 @@
 """Were sperm whales heard off Monterey on the days of slots.csv, or of other lists? Writes monterey.csv: date, yes, and whose answer it is
 
 python3 monterey.py PRESENCE.csv YEAR2016.csv SCAN [LIST.csv ...]
+python3 monterey.py files SCAN     monterey-scan.csv: the files of MBARI behind the answers and the recorded hours of 2023, with size and ETag, and the number of finds in SCAN. Added after the count
 
 PRESENCE.csv is outputs/files/acoustic_outputs/presence.csv of github.com/woestreich/cachalot_seasonal, commit 3b83f194c4, by Oestreich and others. YEAR2016.csv is 2016.csv of ../monterey-2016 (T-4915), 2016 counted again
 with the settings of the other years. SCAN is what ../monterey-2016/scan.py has made of the days of 2023, for which there is no published table. A day without an answer is left out.
@@ -8,8 +9,11 @@ with the settings of the other years. SCAN is what ../monterey-2016/scan.py has 
 
 import hashlib
 import pathlib
+import re
 import sys
+import urllib.request
 
+import numpy as np
 import pandas as pd
 
 from fetch import save
@@ -39,5 +43,22 @@ def main(presence, year, scan, *lists):
     print(len(q), "days:", q.by.value_counts().to_dict())  # no answer before the count
 
 
+def files(scan):
+    """The ETag is the bucket's mark for a version of a file, and not its MD5: these files came in many parts"""
+    there, rows = {}, []
+    for month in range(1, 9):
+        with urllib.request.urlopen(f"https://pacific-sound-16khz.s3.amazonaws.com/?list-type=2&prefix=2023/{month:02d}/", timeout=60) as f:
+            for key, changed, etag, size in re.findall(r"<Key>([^<]+)</Key><LastModified>([^<]+)</LastModified><ETag>&quot;([^&]+)&quot;</ETag>.*?<Size>(\d+)</Size>", f.read().decode()):
+                there[key.rsplit("-", 2)[1][:8]] = key, int(size), etag, changed
+    for d in sorted({d for f in ("hours.csv", "winter-hours.csv") for d in pd.read_csv(HERE / f).date if d >= "2023"}):
+        if (scan / f"{d}.npz").exists():
+            z = np.load(scan / f"{d}.npz")
+            rows.append((d, *there[d.replace("-", "")], len(z["NEW_start"]), round(24 * float(np.mean(z["OLD_noise"] > -29)), 2)))
+    save(pd.DataFrame(rows, columns=["date", "file", "bytes", "etag", "last_modified", "finds", "hours"]), "monterey-scan.csv")
+
+
 if __name__ == "__main__":
-    main(*map(pathlib.Path, sys.argv[1:]))
+    if sys.argv[1:2] == ["files"]:
+        files(pathlib.Path(sys.argv[2]))
+    else:
+        main(*map(pathlib.Path, sys.argv[1:]))
