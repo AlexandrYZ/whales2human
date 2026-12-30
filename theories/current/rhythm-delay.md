@@ -109,3 +109,54 @@ Two signal readers agreed on 345,000 evaluation windows, including 47,421 eligib
 [Commands and field definitions](../../experiments/rhythm-delay/README.md#follow-up--remove-one-competitor-pulse) · [Deletion and transition counts](../../experiments/rhythm-delay/near-test-counts.txt) · [Complete pairs and controls](../../experiments/rhythm-delay/near-test-pairs.txt)
 
 The nearest pulse can account for most of this lag contrast in this simulator. Removing it also changes interference and can move a beam, endpoint or screen decision. A selective deletion requires information unavailable to D2 on real mixtures. No source attribution or field performance follows. A fresh comparison against deleting a fixed, more distant competitor pulse (for example pulse 3 for these two vacancies) could test whether proximity matters beyond removing one pulse anywhere.
+
+## Nearest versus third on a new panel
+
+**At 4 ms, removing the nearest competing click prevented 322 false labels that remained after removing pulse 3. But removing pulse 5 raised errors on gap swaps from 4 to 50 per 1,000 compared with removing pulse 3.** A method that solves the missing-click challenge alone can still accept the wrong order.
+
+[Plan fixed before scoring](https://github.com/eugeneasib/whales2human/blob/c79544ac65977c2533e626e45fe82642f7531782/experiments/rhythm-delay/third-plan.md) · [Code and commands](../../experiments/rhythm-delay/README.md#pulse-3-as-a-comparison) · [Counts](../../experiments/rhythm-delay/third-test-counts.txt) · [Direct transitions](../../experiments/rhythm-delay/third-test-direct.txt) · [Complete pairs and controls](../../experiments/rhythm-delay/third-test-pairs.txt)
+
+The previous result (325 to 2 on omissions and 6 to 46 on swaps) motivated this test. All 12 development and 500 evaluation backgrounds are new. D2, the waveform model and the fixed cuts are unchanged. In matched copies of each mixture remove only pulse 3 or only the closest competing pulse. For these schedules the closest pulse always has the same index as the missing target click, including after the displacement. This comparison controls how many competing pulses remain. The pulses can differ in level, phase, local interference and whether they contribute an endpoint.
+
+### Missing clicks at 202 ms in P5
+
+Each row has 1,000 incomplete target windows split equally between the two orders. The last two columns count changes from removing pulse 3 to removing the nearest pulse.
+
+| Lag | Missing target | No competitor | Intact | Remove 3 | Remove nearest | Cleared | Added |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 4 ms | 4 | 1 | 202 | 202 | 0 | 202 | 0 |
+| 4 ms | 5 | 2 | 120 | 120 | 0 | 120 | 0 |
+| 8 ms | 4 | 1 | 1 | 1 | 1 | 0 | 0 |
+| 8 ms | 5 | 2 | 0 | 0 | 0 | 0 | 0 |
+
+At 4 ms, removing pulse 3 preserved all 322 false issuances on the same opportunities. All 202 for slot 4 were forward. The 120 for slot 5 split 84 forward and 36 reverse, including 33 backgrounds with both false. At 8 ms the one false report was the same reverse example (background 386) for both removals. A zero observed difference there provides no general equivalence bound.
+
+D is the rate after removing pulse 3 minus the rate after removing the nearest pulse, averaged over both orders and slots 4 and 5 within each background. D was **16.10 percentage points at 4 ms** and **0.00 at 8 ms**. The predeclared difference D(4) minus D(8) was **16.10 points** (95% paired percentile interval 14.40–17.80). This passed the two-point margin and positive lower limit. There were 212 positive, 288 zero and no negative background differences. The low and high target strata averaged 5.5 and 26.7 points. Deleting any one background gave 15.982–16.132 points. In 10,000 resamples within strata, D(4) had the same limits as the interaction and D(8) was zero in every resample.
+
+### Swapped gaps and the cost in complete pairs
+
+Swap gaps 2 and 3 before jitter. The last two target centers are unchanged. The table counts these controls separately from the unmodified complete pairs. Each row represents one physical edit, with no duplication of the pulse 3 control. Paired losses and gains compare each edit with the intact mixture. Both forms must have the right label and all six gap comparisons correct.
+
+| Lag | Removed | False swaps / 1,000 | Both correct / 500 | Forward only | Reverse only | Any error | Both refused | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Either | No competitor | 2 | 376 | 10 | 14 | 0 | 100 | — | — |
+| 4 ms | None | 5 | 166 | 17 | 38 | 0 | 279 | — | — |
+| 4 ms | 3 | 4 | 166 | 17 | 38 | 0 | 279 | 0 | 0 |
+| 4 ms | 4 | 2 | 217 | 4 | 3 | 0 | 276 | 4 | 55 |
+| 4 ms | 5 | 50 | 180 | 27 | 45 | 0 | 248 | 0 | 14 |
+| 8 ms | None | 6 | 216 | 4 | 3 | 0 | 277 | — | — |
+| 8 ms | 3 | 6 | 214 | 4 | 3 | 0 | 279 | 2 | 0 |
+| 8 ms | 4 | 2 | 216 | 4 | 3 | 0 | 277 | 0 | 0 |
+| 8 ms | 5 | 5 | 248 | 4 | 4 | 0 | 244 | 0 | 32 |
+
+Relative to **removing pulse 3**, switching to removal of pulse 4 at 4 ms lost four correct pairs and gained 55. Switching to pulse 5 lost none and gained 14. At 8 ms those two switches lost none and gained 2 and 34 respectively. Even the best edited cell reached only 248/500. Target-free and endpoint-only controls yielded no labels in these P5 cells.
+
+At 4 ms switching from pulse 3 to pulse 5 cleared one false swap label and added 47. All 50 false swap labels after pulse 5 removal were on the forward control. At 8 ms the same switch cleared five but added four. The nearly unchanged total masks the turnover. As an illustrative counterexample, on synthetic background 21 at 4 ms the swapped forward target spanned samples 660 to 3892. Removing pulse 3 gave a refusal. Removing pulse 5 yielded a forward P5 label with anchors 724 and 3892. The reported start coincides with the competing onset. This example does not identify a source.
+
+The proposed joint cost check passed 3/4 conditions for nearest removal and 2/4 for pulse 3. Neither passed all four. Pulse 3 failed the omission limit at 4 ms for both positions. Nearest removal failed the swap limit at 4 ms for slot 5 (5.0% versus the 2% budget). Every edited P5 condition at 202 ms also fell below the 50% coverage requirement.
+
+### Checks and limits
+
+Across W2 and P5, three durations and two slots, false reports on incomplete windows were 462 after removing pulse 3 versus 7 after nearest removal per 12,000 at 4 ms, and 11 versus 12 at 8 ms. Removing competitor pulse 5 at 4 ms gave 29, 31 and 50 false P5 swap labels per 1,000 at 198, 200 and 202 ms respectively. The largest gross loss against the intact mixture was 32/500 complete W2 pairs at 200 ms after that same removal. These comparisons reuse backgrounds and are descriptive.
+
+Both frozen signal implementations agreed on 219,000 evaluation windows, including 33,020 eligible timing and assignment checks. An independent tally matched all 96 rows of 27 fields. A separate calculation reproduced 12,000 schedules, 24 direct transition rows, the estimates, percentile limits and leave-one-background ranges. No exclusions or changes after scoring. All inputs are synthetic under [S4955M](../../SOURCES.md#s4955m). Selecting a pulse to remove requires information unavailable to D2. This tests a proposed mechanism within one simulator. A next test could hold the original onset and span fixed when pulse 5 is removed and check how many false swaps remain on new backgrounds.
