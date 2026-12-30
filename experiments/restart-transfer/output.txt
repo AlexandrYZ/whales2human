@@ -29,3 +29,23 @@ gain -0.037948 placements 20
 gain -0.037188 placements 10
 gain 0.007191 placements 10
 tail 2/3 minimum 1/6
+history minus history*stimulus
+omit none observed min max 0.040336 -0.030953 0.040336 at least observed 20 of 60
+stimulus gain -0.030953 placements 10
+stimulus gain -0.013114 placements 20
+stimulus gain -0.008232 placements 10
+stimulus gain 0.040336 placements 20
+omit 1 observed min max 0.032973 -0.062079 0.032973 at least observed 2 of 6
+stimulus gain -0.062079 placements 1
+stimulus gain -0.038294 placements 2
+stimulus gain -0.031784 placements 1
+stimulus gain 0.032973 placements 2
+omit 2 observed min max -0.023055 -0.092500 -0.023055 at least observed 10 of 20
+stimulus gain -0.092500 placements 10
+stimulus gain -0.023055 placements 10
+omit 3 observed min max 0.021170 -0.041330 0.021170 at least observed 20 of 30
+stimulus gain -0.041330 placements 10
+stimulus gain 0.021170 placements 20
+omit 4 observed min max 0.011409 -0.024702 0.011409 at least observed 30 of 60
+stimulus gain -0.024702 placements 30
+stimulus gain 0.011409 placements 30

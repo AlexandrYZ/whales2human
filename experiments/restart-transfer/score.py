@@ -21,7 +21,6 @@ def table(name):
 
 # Expand anonymous binary outcomes, without implying any order within cells.
 events = []
-strata = defaultdict(list)
 both = dict(table("both quiet"))
 before = dict(table("before"))
 for (g, d, m), (y, n) in table("quiet"):
@@ -30,7 +29,6 @@ for (g, d, m), (y, n) in table("quiet"):
     for h, hits, size in [(0, a, b), (1, y-a, n-b)]:
         assert 0 <= hits <= size
         for i in range(size):
-            strata[g, d, h].append(len(events))
             events.append((g, d, h, m, int(i < hits)))
 
 
@@ -81,16 +79,39 @@ for omit in range(1, 5):
     result = score([r for r in events if r[0] != omit])
     print("omit", omit, fmt(result), "gain", fmt([gain(result)]))
 
-# Each subset of matched indices counts once, even for identical outcomes.
-choices = [list(combinations(ids, sum(events[i][3] for i in ids))) for ids in strata.values()]
-null = Counter()
-for assignment in product(*choices):
-    matched = set().union(*assignment)
-    shuffled = [(g, d, h, int(i in matched), y)
-                for i, (g, d, h, _, y) in enumerate(events)]
-    null[gain(score(shuffled))] += 1
+def placements(rows):
+    # Within group, choosing matched indices also fixes the Short subset
+    # (its complement in groups 3 and 4). Count ties with multiplicity.
+    strata = defaultdict(list)
+    for i, (g, d, h, _, _) in enumerate(rows):
+        strata[g, d, h].append(i)
+    choices = [combinations(ids, sum(rows[i][3] for i in ids)) for ids in strata.values()]
+    for assignment in product(*choices):
+        matched = set().union(*assignment)
+        yield score([(g, d, h, int(i in matched), y)
+                     for i, (g, d, h, _, y) in enumerate(rows)])
+
+
+full = list(placements(events))
+null = Counter(map(gain, full))
 for value in sorted(null):
     print("gain", fmt([value]), "placements", null[value])
 total = sum(null.values())
 print("tail", Fraction(sum(n for v, n in null.items() if v >= gain(observed)), total),
       "minimum", Fraction(null[max(null)], total))
+
+
+def stimulus_gain(loss):
+    return loss[2] - loss[4]
+
+
+print("history minus history*stimulus")
+for omit in range(5):
+    rows = [r for r in events if r[0] != omit]
+    actual = stimulus_gain(score(rows))
+    gains = Counter(map(stimulus_gain, placements(rows) if omit else full))
+    tail = sum(n for v, n in gains.items() if v >= actual)
+    print("omit", omit or "none", "observed min max", fmt([actual, min(gains), max(gains)]),
+          "at least observed", tail, "of", sum(gains.values()))
+    for value, n in sorted(gains.items()):
+        print("stimulus gain", fmt([value]), "placements", n)
