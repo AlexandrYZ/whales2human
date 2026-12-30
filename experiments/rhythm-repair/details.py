@@ -3,6 +3,14 @@
 from pathlib import Path
 
 src = Path("followup.py").read_text()
+# The parent explains one S19 logit with pandas. The exports only use
+# the predictions, so omit that diagnostic just as extra.sh does.
+start = 'if version == "S19":\n\n    import pandas as pd'
+end = '\nx = np.array([v["x"] for v in r])'
+assert src.count(start) == 1
+left, right = src.split(start)
+src = left + end + right.split(end, 1)[1]
+assert "import pandas" not in src
 marker = 'print(version, "episode", g[ep], 2 ** plus[ep])'
 assert src.count(marker) == 1
 export = r"""

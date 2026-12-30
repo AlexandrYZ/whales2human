@@ -102,9 +102,10 @@ recreates the repair list and refits in a new temporary directory.
 It compares 16 expected files, including all 1,158 per-start predictions.
 Only scratch copies receive updated input hashes. For summed intervals
 the sw061b section lookup uses the S01 time within 1 ms while preserving
-the calculated forecast time. The 13-date repair run skips the original
-row-specific logit explanation. The export script stops before nested
-tuning to report the fixed-weight controls separately.
+the calculated forecast time. Both the 13-date repair run and the
+fixed-weight export skip the parent’s separate logit explanation for one
+row. That diagnostic uses pandas. This replay needs only NumPy and SciPy
+beyond the standard library. The export stops before nested tuning.
 
 [DSWP via Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment)
 provides the retagged events. [Sharma et al., S01](../../SOURCES.md#s01-dominica-dialogues)
