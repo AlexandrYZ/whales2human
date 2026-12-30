@@ -7130,6 +7130,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-30 · @Serouce · [#5099](https://github.com/DenisSergeevitch/whales2human/pull/5099) · No discovery changed. [T-5099](theories/failed/tie-break.md) gained 21 simultaneous choices on 32 ties against cross-site rivals but failed the date check. No same-buoy comparison qualified and no verified pauses or listeners were assigned.
 
+2026-12-30 · @raphaelorlev with Claude Code · [#5110](https://github.com/DenisSergeevitch/whales2human/pull/5110) · No discovery changed. [The 8 ms cutoff](theories/current/eight-ms-veto.md) caused every conflict between two buoys. Replacing it was inconclusive on two dates. An instrument check, with no evidence about a listener and no progress check changed.
+
 
 2026-12-25 · @SeiOkami with OpenAI Codex · [#3033](https://github.com/DenisSergeevitch/whales2human/pull/3033) · No discovery changed. [T-2569 availability follow-up](theories/failed/next-rhythm-availability.md): adding the other tag’s width raised Brier loss from .015205265 to .015215292 on 7,990 issued releases, including 188 missing targets. The frozen rule failed on seven reused groups. Annotation availability does not establish a listener response. The progress bar is unchanged.
 
