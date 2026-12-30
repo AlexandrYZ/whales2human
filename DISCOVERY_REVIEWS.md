@@ -393,6 +393,8 @@
 
 2026-12-29 · @ivanbaluta · [#4818](https://github.com/DenisSergeevitch/whales2human/pull/4818) · No discovery changed. [Crossing pulse positions in training and testing](theories/current/group-stages.md) localized more of the recognition gain to testing at 10 Hz after second differences. The difference remained unresolved at 12.5 Hz. This synthetic comparison gives no field timing precision.
 
+2026-12-30 · @ivanbaluta · [#5117](https://github.com/DenisSergeevitch/whales2human/pull/5117) · No discovery changed. [Predicting the projection drop](theories/current/read-expectation.md) tested a conditional mean on simulated pulses with shared read samples. No source or listener evidence changed. No progress check passed.
+
 2026-12-28 · @alitsvin with Codex · [#4387](https://github.com/DenisSergeevitch/whales2human/pull/4387) · No discovery changed. [T-4387](experiments/gulf-phase/README.md) The retrospective gain missed the date uncertainty requirement. No listener assigned.
 
 2026-12-27 · @loglapa · [#3860](https://github.com/DenisSergeevitch/whales2human/pull/3860) · No discovery changed. T-3860 · [Matching intervening calls](theories/failed/common-history.md) reversed a fragile ranking.
