@@ -1,6 +1,6 @@
 # Recording days and timing resolution in the Pacific clan comparison
 
-NEW, 2026-12-31, @antonakulov with OpenAI Codex. Exploratory audit of [T-4561](../../theories/current/clan-acoustic-packing.md) by @lebedevilya. [Frozen plan](plan.md) in `801a023cc8`, [full numerical output](summary.txt).
+T-5203 ([#5203](https://github.com/DenisSergeevitch/whales2human/pull/5203)), 2026-12-31, @antonakulov with OpenAI Codex. Exploratory audit of [T-4561](../../theories/current/clan-acoustic-packing.md) by @lebedevilya. [Frozen plan](plan.md) in `801a023cc8`, [full numerical output](summary.txt).
 
 **The original EXPANSION result reproduces. It misses the joint robustness test.** With 500 codas per clan, the rank correlation between repertoire size and acoustic spread was +0.7857 (p = 0.0480). Removing the rows measured in coarse steps strengthened it. With those rows removed **and** each clan represented by ten days of 50 codas, the correlation was +0.6786 (p = 0.1095). The direction survived. Seven clans leave considerable uncertainty about the size of the association.
 
