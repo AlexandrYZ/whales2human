@@ -8583,6 +8583,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @kviz781 · [#4461](https://github.com/DenisSergeevitch/whales2human/pull/4461) · No discovery or translation check changed. [T-4461 · Edge vs. interior interval ratio in 6-click Pacific codas (S02)](theories/failed/s02-6click-edge-vs-interior-ratio.md) — frozen 3-clan subset preserved; 7-clan recount (`PALI`, `PO`, `RI`, `SI`, `REG`, `SH`, `FP`) gives `P1 = 0.1798` (`U=130`, `N=2909`, `p=0.0001`).
 
+2026-12-30 · @astandrik with OpenAI Codex · [#5100](https://github.com/DenisSergeevitch/whales2human/pull/5100) · No discovery changed. [T-5100 · Depth differences](theories/failed/depth-and-identity.md) separates a group prediction from individual depth contrasts on the reused Blake records. [T-2331](discoveries/neighbour-forecast.md) used a different baseline and horizon. The fixed pair forecast fails its 5% criterion and supplies no new Listener check.
+
 2026-12-28 · @cheack · [#4486](https://github.com/DenisSergeevitch/whales2human/pull/4486) · [T-2331](discoveries/neighbour-forecast.md) is qualified and the progress bar is unchanged. [T-4486](theories/current/depth-companion-hour.md) scored the companion and a whale heard 20 to 90 minutes earlier on the same forecasts: the difference +7.0% (-2.5 to +16.8) is not shown, so the 21% for depth is not shown to be about the same minutes. One sentence added to the finding page and to its README row. Evidence: [output](experiments/depth-companion-hour/score.txt), [second program](experiments/depth-companion-hour/second.txt).
 
 
