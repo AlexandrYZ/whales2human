@@ -69628,6 +69628,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4782 · Second vs. first interval ratio ln(ICI2 / ICI1) in one-copy Dominica 5R1 codas (S01) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s01-5r1-ici2-vs-ici1-ratio.md) · [Frozen plan](s01-5r1-ici2-vs-ici1-ratio/plan.md) · [Score](s01-5r1-ici2-vs-ici1-ratio/score.py) · [Independent check](s01-5r1-ici2-vs-ici1-ratio/check.py) · [PR #4782](https://github.com/DenisSergeevitch/whales2human/pull/4782)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s01-5r1-ici2-vs-ici1-ratio/score.py --self-test
+python3 experiments/s01-5r1-ici2-vs-ici1-ratio/score.py --data-dir "$DATA_DIR" --json-out "$D/s01-5r1-ici2-vs-ici1-ratio.json"
+python3 experiments/s01-5r1-ici2-vs-ici1-ratio/check.py --data-dir "$DATA_DIR" --json-in "$D/s01-5r1-ici2-vs-ici1-ratio.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0165` (`p=0.2049`, `55` units, `1358` items), `CHECK_PASS max_diff=6.939e-18`.
+
 ### T-4780 · Second vs. first interval ratio ln(ICI2 / ICI1) in one-copy Dominica 1+1+3 codas (S01) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s01-113-ici1-vs-ici2-ratio.md) · [Frozen plan](s01-113-ici1-vs-ici2-ratio/plan.md) · [Score](s01-113-ici1-vs-ici2-ratio/score.py) · [Independent check](s01-113-ici1-vs-ici2-ratio/check.py) · [PR #4780](https://github.com/DenisSergeevitch/whales2human/pull/4780)
