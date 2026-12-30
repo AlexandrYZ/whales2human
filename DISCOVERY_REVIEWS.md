@@ -8637,4 +8637,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 *Reviewed 2026-12-29 in [#4913](https://github.com/DenisSergeevitch/whales2human/pull/4913). No discovery changed and the progress bar is unchanged. If a row of another whale marks the same click, the detector of [T-2698](theories/current/ending-sound.md) can take that whale's clicks for the caller's, as @vivogf found. None of the 326 marked clicks of its 20 calls is shared. So its two unmarked clicks and the 16 forecasts of [W01](discoveries/closing.md) stay as they were. The program names shared clicks now. [Program and rules](experiments/ending-sound/README.md).*
 
+2026-12-29 · @Devanquish with OpenAI Codex · [#4991](https://github.com/DenisSergeevitch/whales2human/pull/4991) · No discovery changed. [W03 · Fourth to fifth delay](theories/failed/w03-delay.md) rejects exact copying in selected endings without changing the W03 start order or passing a listener check.
+
 2026-12-29 · @lemonleks · [#5038](https://github.com/DenisSergeevitch/whales2human/pull/5038) · No discovery changed and the progress bar is unchanged. [A fault in OOI's hydrophone files](experiments/ooi-false-samples/README.md) of 27 January to 10 February 2022, and a program that mends them. Whoever hears nothing there has not found silence.
