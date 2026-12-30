@@ -40,7 +40,7 @@ Six encounters of 12 hours or more are left out, because their dates look wrong.
 - **"More from December to May"** if p < 0.05 and the share is 1.5 times as large or more. **"More from June to November"** if p < 0.05 and it is 1.5 times as large the other way round. **Else open**
 - **It also stays open if the ear does not hear alike:** if at any height over the noise the two halves of the year give back the added clicks at rates that differ by 10 points or more. This is a precaution. It does not show that the hearing is equal
 
-Tried on made-up whales in the real noise of these recordings , 300 worlds of each kind (`season.py try`):
+Tried on made-up whales in the real noise of these recordings , 300 worlds of each kind ([command](#run-it-again)):
 
 | Whales on so many of 100 days, December to May and June to November | Visits of 1.5 days | 3 days | 6 days |
 | --- | --- | --- | --- |
@@ -81,12 +81,15 @@ python3 -B read.py check hours                             # the tables are thos
 python3 -B season.py try "$work/worlds"                    # worlds.txt, some minutes
 python3 -B season.py tell "$work/told"
 python3 -B also.py "$work/also"
-# The test against people: 37 GB or more from NOAA, about an hour. cmp: the tables of the analysts give the same list
+# The test against people. Which recordings: from the tables of the analysts, some MB, and the list is the same
 python3 -B people.py choose "$work/people" && cmp people-list.csv "$work/people/people-list.csv"
+# Their sound: 37 GB or more from NOAA, about an hour
 python3 -B people.py read "$work/people" 0 1 && python3 -B people.py tell "$work/people"
-# All of it again: 137 GB from IMOS, some five hours of one processor
-python3 -B read.py list "$work" && python3 -B read.py choose "$work" && python3 -B read.py read "$work" 0 1 && python3 -B read.py table "$work" "$work/hours" && cmp hours/digests.csv "$work/hours/digests.csv"
-python3 -B hearing.py run hours "$work/hearing" 0 1 && python3 -B hearing.py table hours "$work/hearing"
+# Which recordings of the Perth Canyon: from the names in the bucket of IMOS, half an hour
+python3 -B read.py list "$work" && python3 -B read.py choose "$work"
+# Their sound: 137 GB from IMOS, some five hours of one processor
+python3 -B read.py read "$work" 0 1 && python3 -B read.py table "$work" "$work/hours" && cmp hours/digests.csv "$work/hours/digests.csv"
+python3 -B hearing.py run hours "$work/hearing" 0 1 && python3 -B hearing.py table hours "$work/hearing" && python3 -B hearing.py inputs hours "$work" "$work/hearing"
 ```
 
 Data: IMOS (2026), IMOS - National Mooring Network - Passive Acoustic Observatory at Perth Canyon, WA (PAPCA), [catalogue](https://researchdata.edu.au/imos-national-mooring-wa-papca/476472), accessed 30 December 2026. Data was sourced from Australia’s Integrated Marine Observing System (IMOS) – IMOS is enabled by the National Collaborative Research Infrastructure strategy (NCRIS).

@@ -2,9 +2,12 @@
 
 python3 hearing.py run HOURS WORK K N      WORK/laid-K.csv, every N-th of the recordings that `chosen` takes from the tables of read.py
 python3 hearing.py table HOURS WORK        WORK/laid.csv, all of them, and WORK/hearing.csv: for each height over the noise how many were found, in each half of the year
+python3 hearing.py inputs HOURS READ OUT   OUT/inputs.csv: the recordings of this test and of the picture, with their MD5 as read.py found it. READ: the folder of `read.py read`. Added after the count
 """
 
 import csv
+import json
+import pathlib
 import sys
 import zlib
 
@@ -15,6 +18,7 @@ import ear
 import read
 
 ROWS = ("2962/20110101/raw/4D1F6BA3", "2962/20110101/raw/4D1F5D81", "2823/20090515/raw/4A0D12EA", "2823/20090515/raw/4A0D20F1", "2823/20090315/raw/49BD8860", "2823/20090315/raw/49BC7D31", "2823/20090315/raw/49BD7A51")
+PICTURE = ("3154/20130315/raw/51428EA1", "2962/20110101/raw/4D1F6BA3")  # figure.py row
 OVER = (4, 6, 8, 10, 12, 14, 16, 18)  # dB over the noise, the middle of the clicks
 
 
@@ -94,5 +98,16 @@ def table(hours, work):
     print(a.round(3).to_string())
 
 
+def inputs(hours, work, out):
+    """use, recording, MD5 of the whole file, and how much of it is read"""
+    md5 = {r["key"]: r["etag"] for f in (pathlib.Path(work) / "days").glob("*.json") for r in json.loads(f.read_text())}
+    rows = [("clicks that are laid in", f"{r}.DAT", "all") for r in ROWS] + [("picture", f"{r}.DAT", "all") for r in PICTURE]
+    rows += [("sound into which they are laid", k.removeprefix(read.ROOT), "200 s") for k in chosen(hours).key]
+    q = pd.DataFrame(rows, columns=["use", "recording", "read"])
+    q.insert(2, "md5", [md5[read.ROOT + r] for r in q.recording])
+    q.to_csv(read.outside(out) / "inputs.csv", index=False)
+    print(q.use.value_counts().to_string())
+
+
 if __name__ == "__main__":
-    {"run": run, "table": table}[sys.argv[1]](*sys.argv[2:])
+    {"run": run, "table": table, "inputs": inputs}[sys.argv[1]](*sys.argv[2:])

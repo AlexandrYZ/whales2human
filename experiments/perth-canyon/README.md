@@ -4,7 +4,7 @@
 
 **A program marks 758 of 56,315 recordings, on 269 of 2,289 days.** Each of the 56,315 is the first recording of an hour of an instrument. The rows look like the clicks of a hunting sperm whale, and the paper on the sounds of this place reports no toothed whales. One mark is a known fault of a recorder. Without it there are 757 marks on 268 days.
 
-**These are recordings to check, not whales that we found.** No person has listened to them. And **our program failed the test against people:** off California it marked 78 of 105 recordings from encounters with sperm whales, but also 12 of 500 with no sperm whale marked near by. At most five were allowed.
+**These are recordings to check, not whales that we found.** No person has listened to them. And **our program failed the test against people:** off California it marked 78 of 105 recordings from encounters that analysts had marked as sperm whale, but also 12 of 500 with no such mark near by. At most five were allowed.
 
 **Are there more marks from December to May than from June to November? That stays open.** People have seen sperm whales near Perth in summer and autumn. The planned test marks 1.44% of the recordings from December to May and 1.03% of those from June to November, p = 0.46.
 
@@ -58,7 +58,7 @@ The planned test keeps 48,357 recordings of eight instruments: 391 of 27,147 are
 
 The answer hangs on a few instruments. Without 2823 (2009) it is 1.05 times, without 3154 (2012 to 2013) 1.52. On made-up whales that come on 15 and on 8 of 100 days the test finds the season in 33 to 87% of the tries, depending on how long a visit lasts. **So the marks show no season, and they do not rule one out.**
 
-**How well the ear hears** ([hearing.csv](hearing.csv)): of rows of clicks that we laid in 6 dB over the noise it finds 400 of 519 from December to May (77.1%) and 288 of 371 from June to November (77.6%). At no height do the halves differ by the 10 points that would have stopped the count.
+**How well the ear hears** ([hearing.csv](hearing.csv), [the recordings](inputs.csv)): of rows of clicks that we laid in 6 dB over the noise it finds 400 of 519 from December to May (77.1%) and 288 of 371 from June to November (77.6%). At no height do the halves differ by the 10 points that would have stopped the count.
 
 Seen beside it, with no test ([output](also.txt)): from July to September 0.3% of the recordings are marked, in every other month 1.0% or more. By a clock 8 hours ahead of UTC it is 2.0% from noon to 18:00 and 1.0 to 1.2% from 21:00 to 06:00. The early afternoon is also the quietest time and the late evening the loudest, when the fish chorus fills the same band.
 
@@ -82,6 +82,8 @@ python3 -B read.py wav 3154/20130315/raw/51428EA1.DAT "$work/row.wav"
 ```
 
 This repeats the count from our tables. [The end of the plan](plan.md#run-it-again) has the commands that make the tables from the sound, 137 GB, and `cmp` holds the names and MD5 of all recordings against ours. We used Python 3.12, numpy 2.5, scipy 1.18, pandas 3.1, numba 0.68, matplotlib 3.11 and soundfile 0.14. We changed one thing after the plan was public and before the count: a recording that begins a second before the full hour counts to that hour.
+
+**Source records,** with terms, hashes and what each recording was used for: [the sound of IMOS](../../SOURCES.md#s5097p-imos-perth-canyon), [the recordings off California](../../SOURCES.md#sdclde15-dclde-2015-california-harps) and [the papers](../../SOURCES.md#s5097r-papers-on-the-perth-canyon).
 
 **Places and faults of the instruments:** [the list of IMOS](https://geoserver-123.aodn.org.au/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=imos:anmn_acoustics_map&outputFormat=csv) and [a published table](https://doi.org/10.1371/journal.pone.0208619.t001). They differ for 2802, and the published place seems to be right. IMOS notes faults of 2802 and 3318.
 
