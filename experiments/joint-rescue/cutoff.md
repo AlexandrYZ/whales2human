@@ -139,3 +139,42 @@ python -IB cutoff_dispatch.py check --work DIR
 ```
 
 The check writes `dispatch.json` in DIR. The D training and calibration SHA-256 digests, in the same format as above, were `5fd37c86ed5341a77ee8e734ed84437d2a4da4aaed0bbb4a2db5bb1aeeb8cf23` and `dee69b2123860bff9b5104f2b68241aa7794bb4f00486e4039a5894545fdea9e`. This exact replay requires the L input digests above, the original LLL Variable score digest and the stated CPU flags. A different host can fail those checks. Preserve that discrepancy and report the versions and available digests. For an independent [single-machine calibration](https://github.com/DenisSergeevitch/whales2human/issues/4995#issuecomment-8217087679) use the original generator and local fit without changing the historical target. Keep the arrays local.
+
+## Equal spectra, different products
+
+30 December 2026 · [Plan saved before tracing](https://github.com/eugeneasib/whales2human/blob/c3d78bb198e289ed1c93929f1c9beffda2dbe297/experiments/joint-rescue/cutoff-products.md) · [Code](cutoff_products.py) · [Commands](cutoff-products.md#fixed-diagnostic)
+
+The [independent Windows x64 build by @ivanbaluta](https://github.com/DenisSergeevitch/whales2human/issues/4995#issuecomment-8217513038) reproduced both WWW digests, the N Silent ranks and all eight counts at 1093481. The strict cutoff 0.7126139513739126 gave 75 alarms on 32,000 views covering [49 distinct index values among the 4,000 repeated across cells](https://github.com/DenisSergeevitch/whales2human/issues/4995#issuecomment-8219511088). Counting the tie would give 21 alarms in N Silent. This confirms Windows calibration only.
+
+On the same Linux guest, the two dispatch settings give **different complex products on byte-identical inputs** in both paths. This is the first observed difference along the spectrum × phase path. The steering filter also differs before use, independently of those products. Thus the product check passes in both paths, while multiple numerical differences remain.
+
+| Stage on the fixed 160 windows | Differing entries | Compared |
+| --- | ---: | ---: |
+| Steering frequencies | 0 | 2,113 |
+| Steering filter coefficients | 3,440 | 8,452 |
+| Echo frequencies, indices, filter coefficients | 0, 0, 0 | 2,113, 1,345, 6,725 |
+| Steering spectrum, argument, phase (each) | 0 | 1,352,320 |
+| Steering spectrum × phase | 583,546 | 1,352,320 |
+| Low band, high band, folded sum | 1,687,361, 1,709,076, 1,743,708 | 2,703,360 each |
+| Inverse transform after crop, magnitude | 2,497,217, 1,893,265 | 2,621,440 each |
+| Selected echo spectrum, argument, phase (each) | 0 | 860,800 |
+| Echo spectrum × phase | 377,457 | 860,800 |
+| Echo channel sum, direct output | 109,430 each | 215,200 each |
+| Normalized beams | 1,788,393 | 2,457,600 |
+
+A complex entry counts once if either component differs. An independent component count gave 338,813 + 317,090 − 72,357 for steering and 211,387 + 214,203 − 48,133 for echo. Computing the real and imaginary parts with separate float32 products and sums gave zero L/D differences in either path, matching D exactly. The L differences against that calculation equal the two product counts. This diagnostic cannot identify a specific instruction.
+
+### What remains after substitution?
+
+Replace the indicated arrays in the receiving runtime and count feature differences against the donor. Each column covers the same 160 windows. Self-replacement reproduced the original bytes in both runtimes. There were zero entries with different bytes but equal numerical values in every reported comparison.
+
+| Receiver and replacement | Steering / 3,040 | Echo / 3,840 | Trim / 6,240 | Variable / 14,400 | Total / 27,520 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original L vs D | 2,258 | 1,951 | 3,385 | 7,842 | 15,436 |
+| L receives D waves | 1,719 | 1,951 | 550 | 1,332 | 5,552 |
+| D receives L waves | 1,757 | 1,951 | 583 | 1,527 | 5,818 |
+| Either receives the other beams | 2,258 | 0 | 3,385 | 7,842 | 13,485 |
+| L receives both | 1,719 | 0 | 550 | 1,332 | 3,601 |
+| D receives both | 1,757 | 0 | 583 | 1,527 | 3,867 |
+
+A separate scalar recount confirmed the block totals. Joint replacement eliminated the echo differences, yet all 160 windows retained at least one difference elsewhere in both directions. Downstream arithmetic also matters. These are exact comparisons on eight reused training blocks. No new fits, exclusions or old test scores. No sampling interval across machines is justified. The change in the full model cutoff cannot be attributed to either product alone. A build reproducing 0.71574856522715535 is still needed.
