@@ -50,6 +50,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4994 · Slope quarter-delay check](slope-quarter.md) · Can independently ranged pulses stay inside the geometric limits?
 
+[T-368 · Can a repeat buzz predict the other tag’s next start?](repeat-eligibility.md) The 1.36% saving depended on a small pair and its clock. Test stability on fresh pairs with measured arrivals. @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063)
+
 [T-4158 · Permutation-referenced lag-1 coda duration persistence across four ocean catalogues](cross-ocean-seq-duration-lag1-perm.md) · @kviz781 · [#4158](https://github.com/DenisSergeevitch/whales2human/pull/4158). Exploratory cross-ocean lag-1 persistence (`S02` `0.2850`, `S782M` `0.4887`, `S01` `0.5647`, `S03` `0.2154`, all `p < 0.01`). Next: Separate within-caller lag-1 persistence from cross-caller lag-1 persistence on independent multi-tag recordings.
 
 [T-4486 · Is the depth another whale tells about this moment?](depth-companion-hour.md) A companion takes away 19.5%, a whale of the hour 12.5%, on the same forecasts. The difference is not shown. It needs more days from another array.
@@ -97,6 +99,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [`< 3.74 ms` Social-coda dual-path IPI & `T-2994` bridge](social-coda-dual-ipi.md) · `@rskvazh` · [#4172](https://github.com/DenisSergeevitch/whales2human/pull/4172). Pre-registered blind 4-half test on `PIPAN_200` and `DCLDE 2018` (`4,920` screened, `120` full files, `0` errors) is `UNDERPOWERED` (`0/63` clean social tracks cleared `min(d1_q, d2_q) >= 2.0`, `0/11` Stratum C single calls verified), while secondary all-class diagnostics (concentrated in `ladd_d_03`) show `14/15` (`93.3%`) `q >= 1.5` echo agreement and `0` seabed-shifted tracks (`11/14` 2-half matches). Needs `>= 180–300 s` isolated foraging/mixed windows or single-click waveform IPI.
 
 [T-4573 · Does a two-channel lag identify the same click source?](pulse-lag-continuity.md) · @eugeneasib · [#4573](https://github.com/DenisSergeevitch/whales2human/pull/4573) · Synthetic test. Bound motion, clock drift and projected separation independently.
+
+[T-5048 · Can two plausible arrivals contradict one direct ray?](two-inner-arrivals.md) · @eugeneasib · [#5048](https://github.com/DenisSergeevitch/whales2human/pull/5048). Combine two interior arrival constraints on a synthetic straight line with four working channels. [Exact feasibility](../../experiments/two-inner-arrivals/exact.md) separates 19,859 possible triples from the remaining exclusions at half-sample tolerance.
 
 [T-4950 · Can a pulse screen ignore gap order?](rhythm-fold.md) · @eugeneasib · [#4950](https://github.com/DenisSergeevitch/whales2human/pull/4950) · On one synthetic pair the same backgrounds survived in both orders, with a loss of sensitivity. Another pair broke the symmetry.
 
@@ -743,6 +747,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-4242 · Can all recorders agree on the order and still rule out a reply?](buoy-order.md) Check the time needed to reach the second source. An incorrect match between recorders can also create a false exclusion.
 
+[T-5043 · Two depths, one surface echo?](surface-depth-gap.md) · @wargoblin with OpenAI Codex · [#5043](https://github.com/DenisSergeevitch/whales2human/pull/5043). A selected doublet misses the minimum deep gap in layered water. Check other paths on independent receivers.
+
 [T-4581 · Which timing exclusions have support on the other microphones?](layered-clock.md) · @astandrik · [#4581](https://github.com/DenisSergeevitch/whales2human/pull/4581). Seven of 44 layered exclusions passed the eight-mark check. Test the proposed links against independent arrivals near a receiver.
 
 [T-4228 · A pooled next-click test can miss a single responder](one-responder.md) · @weals-theater · [#4228](https://github.com/DenisSergeevitch/whales2human/pull/4228). On seven dates it recovered 39.8% with one train changed, versus 90% with separately changed scores on both sides. Test a known direction.
@@ -758,6 +764,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 [T-4241 · A faster control grid cannot rescue the depth-gap test](quiet-support.md) · @weals-theater · [#4241](https://github.com/DenisSergeevitch/whales2human/pull/4241). Only nine cues can have any match across the clock range. The test requires 20 with eight each.
 
 [T-4239 · What can one matched arrival tell us?](near-tag.md) In a specified geometry three extra receivers can identify range for a sufficiently close source without knowing the common speed. Test timing, location error and whether the same direct pulse was matched.
+
+[T-5041 · Forecasting again after a new wearer start](race-update.md) · [#5041](https://github.com/DenisSergeevitch/whales2human/pull/5041) · The published pairing forbids 161 supported repeat decisions if both delays predict the same stream. The two original aggregate fits still hold.
 
 [T-4238 · The break may be a missing start](rebuild-runs.md) At 28 bad listed rows, 117 missed starts can erase the positive excess if ten-second boundaries are recomputed. Verify timing and coverage at the breaks.
 
@@ -1118,7 +1126,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-3948 · A stationary neighbour can fill a pause](late-track.md) | Six later arrivals give five earlier clicks to the wrong track. Both extra checks can lose a genuine pause. Test continuation independently of the labels. |
 | [T-3558 · A simulated slowdown shifts later clicks](pace-gate.md) | The pace shortcut missed three synthetic changes. Rechecking all windows lowered estimated power for a 6% slowdown from 34% to 26%. |
 | [T-4666 · Three windows of hunting pace](pace-flanks.md) | The two sets of 69 starts share 53 with a common direction. Was the earlier pace restored, or did the call interrupt an ongoing acceleration? Check source continuity across all windows. |
-| [T-3946 · Choosing a baseline for hunting clicks](quiet-baseline.md) | Two fitted weights reduced error by 5.78% at control times. A fitted recent count alone saved 7.03% after review. After slow clicks, the fitted change was −5.31% [−15.42, +4.33]. Establish the arrival and the listener independently. |
+| [T-3946 · Choosing a baseline for hunting clicks](quiet-baseline.md) | Two fitted weights reduced error by 5.78% at control times. A fitted recent count alone saved 7.03% after review. After slow clicks, the fitted change was −5.31% [−15.42, +4.33]. In the [earlier-only audit](../../experiments/slow-onset-support/README.md), the extra saving at real starts reversed between seasons. Establish the arrival and the listener independently. |
 | [T-4442 · Later sound can hide an earlier peak](slow-inserts.md) | The original background estimate restored all 223 distant losses with 400 ms slow cuts. Test an estimate based on earlier samples alone on new instruments. |
 | [T-2493 · Can spaced photos cover more later companions?](photo-schedule.md) | Five dates qualified against the 12 required. Use timestamped visual follows with effort logs and more verified companions. |
 | [T-1842 · Weber's law in hunting clicks](hunt-weber.md) | Hunting clicks miss by about 2% of the gap at all lengths from 0.35 to 1.65 s. Fails as a law of time if slow clicks, which follow no target, miss by less than a third of that share. |
@@ -2019,7 +2027,7 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 
 [T-4409 · Forecasts with tied Pacific stamps](pacific-repeats.md) More same-type neighbors than session chance can coexist with a failed recency forecast. Exact bounds cover all nondecreasing weights on four completed stamps.
 
-[T-4487 · How far to move a vertical forecast](buzz-direction-bound.md) · A small adjustment helped on two reused pairs. Cue specificity remains open.
+[T-4487 · How far to move a vertical forecast](buzz-direction-bound.md) · A small adjustment helped against repetition on two reused pairs. [No weight also beat simple slowing](../failed/buzz-weight-controls.md) on either pair.
 
 [T-4549 · How many same-source lags settle excess switching?](lag-budget.md) For four roles with known shares and the recovered spectrum, true distances one and two suffice for the expected contrast at every block length.
 [T-4554 · Hidden and omitted marks](shared-denominator.md) Timing raises the minimum loss of pair agreements needed to make six recovery differences small from three to nine on a single date.
