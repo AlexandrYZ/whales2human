@@ -1,6 +1,7 @@
 """What plan.md tells beside the count, without a verdict, from half-minutes.csv.gz and read.csv
 
 python3 beside.py [FOLDER]        FOLDER has the two tables, or it is this one. Blake Escarpment only
+python3 beside.py after           looked at after the count and not in the plan: what the lander hears in each sixth of an octave, from spectra.csv.gz too
 """
 
 import pathlib
@@ -77,6 +78,56 @@ def also(title, q, column="edge"):
             print(f"  {way}: {len(v)} tracks, too few")
 
 
+DEPTHS = ((20, 120), (120, 220), (220, 320), (320, 450), (450, 600), (600, 868))  # m
+
+
+def sixths(q, way):
+    """The half minutes that count, with their power in dB in each sixth of an octave from 300 to 3,000 Hz, and the middle of each sixth in Hz"""
+    s = pd.read_csv(p.HERE / "spectra.csv.gz", dtype=dict(recording=str))
+    names = [c for c in s.columns if c.isdigit()]
+    s = s[s.way == {"straight": "straight", "by way of the surface": "their echoes"}[way]].drop(columns="way")
+    t = p.good(q).query("way == @way").merge(s, on=p.KEY, validate="one_to_one").sort_values(p.KEY, ignore_index=True)
+    return t, t[names].to_numpy() / 10 + 10 * np.log10(np.diff(p.EDGES)), np.sqrt(p.EDGES[1:] * p.EDGES[:-1])
+
+
+def by_depth(q, way):
+    """Share of the power between 420 and 3,000 Hz in each sixth, middle of the tracks at each depth"""
+    t, db, hz = sixths(q, way)
+    share = 10 ** (db / 10)
+    share = 100 * share / share[:, hz > p.PART[0]].sum(1, keepdims=True)
+    for a, b in DEPTHS:
+        k = ((t.z >= a) & (t.z < b)).to_numpy()
+        each = pd.DataFrame(share[k]).groupby([t[c].to_numpy()[k] for c in p.TRACK]).median()
+        yield a, b, len(each), each.median().to_numpy(), hz
+
+
+def weaker(q, way, n=2000):
+    """How much louder or weaker each sixth is at the end of the tracks that go 100 m deeper or more, in dB, with 95% limits, whole visits drawn"""
+    t, db, hz = sixths(q, way)
+    w, _ = p.count(q)
+    w = w[(w.way == way) & (w.told == 1) & (w.deeper >= p.STEP)]
+    parts, rng, visit = t.groupby(p.TRACK).indices, np.random.default_rng(3), w.visit.to_numpy()
+    change = np.array([np.median(db[m[last]], 0) - np.median(db[m[first]], 0) for m in (parts[k] for k in zip(*(w[c] for c in p.TRACK))) for first, last in [p.thirds(len(m))]])
+    each = [change[visit == v] for v in np.unique(visit)]
+    drawn = [np.median(np.concatenate([each[k] for k in rng.integers(len(each), size=len(each))]), 0) for _ in range(n)]
+    return w, hz, np.median(change, 0), *np.percentile(drawn, [2.5, 97.5], 0)
+
+
+def after():
+    q = pd.read_csv(p.HERE / "half-minutes.csv.gz", dtype=dict(recording=str))
+    q = q[q.lander.isin(p.NEW[:2])]
+    for way in p.WAYS:
+        w, hz, change, low, high = weaker(q, way)
+        t = p.good(q).query("way == @way").sort_values(p.KEY)
+        ends = np.array([[np.median(g.tone.to_numpy()[k]) for k in p.thirds(len(g))] for key, g in t.groupby(p.TRACK) if key in set(zip(*(w[c] for c in p.TRACK)))])
+        print(
+            f"{way}: {len(w)} tracks that go 100 m deeper or more, {w.deeper.median():.0f} m in the middle, {(w['last'] - w['first'] + p.WIDE).median() / 60:.1f} minutes long. Lower edge at the beginning {2 ** np.median(ends[:, 0]):.0f} Hz, at the end {2 ** np.median(ends[:, 1]):.0f} Hz"
+        )
+        print("  at the lander, end less beginning in dB: " + ", ".join(f"{f:.0f} Hz {c:+.1f} ({a:+.1f} to {b:+.1f})" for f, c, a, b in zip(hz, change, low, high)))
+        for a, b, n, share, _ in by_depth(q, way):
+            print(f"  {a} to {b} m, {n} tracks: strongest near {hz[share.argmax()]:.0f} Hz, under 1,000 Hz {share[(hz > p.PART[0]) & (hz < 1000)].sum():.0f}% of the power")
+
+
 def main(folder=p.HERE):
     folder = pathlib.Path(folder)
     q, done = (pd.read_csv(folder / n, dtype=dict(recording=str)) for n in ("half-minutes.csv.gz", "read.csv"))
@@ -100,4 +151,4 @@ def main(folder=p.HERE):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    after() if sys.argv[1:] == ["after"] else main(*sys.argv[1:])

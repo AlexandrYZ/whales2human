@@ -1,8 +1,8 @@
 """The two pictures of README.md
 
 python3 figure.py changes OUT.png [FOLDER]      the change of the depth and of the pitch, one dot for each track
-python3 figure.py spectra OUT.png [FOLDER]      the low part of the clicks at the beginning and at the end of the tracks that go 100 m deeper or more
-FOLDER has half-minutes.csv.gz and spectra.csv.gz, or it is this one
+python3 figure.py spectra OUT.png               the low part of the clicks at each depth, and what is louder or weaker when a whale has gone 100 m deeper or more
+FOLDER has half-minutes.csv.gz, or it is this one
 """
 
 import pathlib
@@ -15,6 +15,7 @@ import pandas as pd
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+import beside
 import pitch as p
 
 INK, BLUE, ORANGE, PALE = "#334155", "#1f5fa8", "#d97706", "#e2e8f0"
@@ -56,32 +57,29 @@ def changes(out, folder=p.HERE):
     fig.savefig(out, dpi=110)
 
 
-def spectra(out, folder=p.HERE):
-    q, s = half_minutes(folder), pd.read_csv(pathlib.Path(folder) / "spectra.csv.gz", dtype=dict(recording=str))
-    every, g, key = p.count(q)[0], p.good(q), ["lander", "recording", "whale"]
-    bands = [c for c in s.columns if c.isdigit()]
-    low = np.array([300 * 2 ** (k / 6) for k in range(len(bands) + 1)])
-    fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.4), sharey=True, layout="constrained")
-    for a, (way, title) in zip(axes, WAYS.items()):
-        t = g[g.way == way].drop(columns="way").merge(s[s.way == ("straight" if way == "straight" else "their echoes")], on=[*key, "second"]).sort_values("second")
-        parts = dict(list(t.groupby(key)))
-        first, last = [], []
-        for r in every[(every.way == way) & (every.told == 1) & (every.deeper >= p.STEP)].itertuples():
-            v = 10 ** (parts[r.lander, r.recording, r.whale][bands].to_numpy() / 100) * np.diff(low)  # power in each sixth of an octave
-            v = 100 * v / v.sum(1, keepdims=True)
-            a_, b_ = p.thirds(len(v))
-            first.append(np.median(v[a_], 0))
-            last.append(np.median(v[b_], 0))
-        for v, colour, say in ((first, BLUE, "at the beginning"), (last, ORANGE, "at the end, 100 m deeper or more")):
-            a.plot(np.sqrt(low[1:] * low[:-1]), np.median(v, 0), color=colour, lw=2.5, label=say)
+def spectra(out):
+    q = half_minutes(p.HERE)
+    fig, (left, right) = plt.subplots(1, 2, figsize=(10.5, 4.8), layout="constrained")
+    for (a, b, n, share, hz), colour in zip(beside.by_depth(q, "straight"), plt.cm.viridis(np.linspace(0, 0.85, len(beside.DEPTHS)))):
+        left.plot(hz, share, color=colour, lw=2, label=f"{a} to {b} m")
+    left.set_title("Clicks of whales at each depth, straight", loc="left", fontsize=11)
+    left.set_ylabel("Power in each sixth of an octave, %")
+    left.set_ylim(0, None)
+    left.legend(frameon=False, loc="upper left", fontsize=10)
+    for (way, title), colour in zip(WAYS.items(), (BLUE, ORANGE)):
+        w, hz, change, low, high = beside.weaker(q, way)
+        right.fill_between(hz, low, high, color=colour, alpha=0.15, lw=0)
+        right.plot(hz, change, color=colour, lw=2.5, label=f"{title}, {len(w)} tracks")
+    right.axhline(0, color="#94a3b8", lw=1)
+    right.set_title("When a whale has gone 100 m deeper or more", loc="left", fontsize=11)
+    right.set_ylabel("Louder or weaker at the lander, dB")
+    right.legend(frameon=False, loc="lower right", fontsize=10)
+    for a in (left, right):
         a.set_xscale("log", base=2)
         a.set_xticks([300, 500, 1000, 2000, 3000], ["300", "500", "1,000", "2,000", "3,000"])
-        a.set_title(f"{title}: {len(first)} tracks", loc="left", fontsize=11)
         a.set_xlabel("Hz")
         a.grid(color=PALE, lw=0.7)
-    axes[0].set_ylim(0, None)  # when both are drawn, for they share it
-    axes[0].set_ylabel("Power in each sixth of an octave, %")
-    axes[0].legend(frameon=False, loc="upper left")
+        a.set_axisbelow(True)
     fig.savefig(out, dpi=110)
 
 
