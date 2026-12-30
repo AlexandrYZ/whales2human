@@ -81,6 +81,7 @@ def main(root):
     assert np.array_equal(rival >= 0, (labels & 2) != 0)
     frames = (centers[:, None] + 424 - OFFSETS[None, :, None, None]) // F
     packed = (frames[..., 3:] == frames[..., :-3]).any(-1)
+    five_together = frames[..., 0] == frames[..., 4]
     dense_pair = np.broadcast_to((labels[:, None] & 6) == 6, packed.shape)
     assert (dense_pair.sum((1, 2)) == 8).all()
     # The first two grid cutoffs at or after the fifth center are exactly the timely ones.
@@ -115,10 +116,13 @@ def main(root):
         print(name, "shared threshold, differing emission ticks / bearings by view",
               ((base >= 0) != (shared >= 0)).sum((1, 2, 3)),
               ((base >= 0) & (shared >= 0) & (base != shared)).sum((1, 2, 3)))
-        for group, mask in (("all", np.ones_like(full)), ("dense overlap", dense_pair)):
-            print(group, "full crossing / selection losses / storage losses / of which packed",
+        for group, mask in (("all", np.ones_like(full)), ("dense overlap", dense_pair),
+                            ("dense overlap with all five together", dense_pair & five_together)):
+            print(group, "full crossing / full selection losses / storage losses / of which packed",
                   (full & mask).sum(), (selection & mask).sum(), (lost[r] & mask).sum(),
                   (lost[r] & packed & mask).sum())
+        print("dense overlap storage and full selection both lost",
+              (dense_pair & lost[r] & selection).sum())
 
     diff = (good[0].astype(int) - good[1]) * dense_pair
     print("full only / three only", (diff > 0).sum(), (diff < 0).sum())
@@ -128,22 +132,20 @@ def main(root):
         print(metric, y.mean(), "95% interval", np.percentile(y[draws].mean(1), (2.5, 97.5)),
               "leave-one-out", loo.min(), loo.max())
 
-    for sign in (1, -1):
-        choices = np.argwhere(diff == sign)
-        if not len(choices):
-            continue
-        s, h, j = next((q for q in choices if lost[1][tuple(q)]), choices[0])
+    # Descriptive checks added after the first recount. Indices are zero-based.
+    for s, h, j in ((0, 0, 0), (7, 0, 3), (21, 2, 0), (191, 0, 1)):
         b = target[s, j]
         ticks = tick[s, h, j]
         ends = OFFSETS[h] + (ticks + 8) * F
-        print("gain sign", sign, "stream / offset / event", s, OFFSETS[h], j,
+        print("stream / offset / event", s, OFFSETS[h], j,
               "target / rival", b, rival[s, j], "centers", centers[s, j],
               "frames", frames[s, h, j], "cutoffs", ends)
+        print("success by grid (rows) and reader (columns)", np.stack(good, -1)[s, :, j].astype(int))
         with np.load(root / f"1-{s}.npz", allow_pickle=False) as z:
             t, p = z[f"t0_{b}"], z[f"p0_{b}"]
         for k, end in zip(ticks, ends):
             above = (t > end - 8*F) & (t <= end) & (p >= full_cut)
-            print("tick", end, "positive scores by bearing, full and three", x[:2, 0, s, h, k],
+            print("tick", end, "positive scores by bearing, full / three / four", x[:3, 0, s, h, k],
                   "target peaks above full threshold (center, frame, score)",
                   [(int(t0)-425, int(t0-OFFSETS[h]-1)//F, float(p0))
                    for t0, p0 in zip(t[above], p[above])])
