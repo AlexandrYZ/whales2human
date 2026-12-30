@@ -2001,6 +2001,8 @@ python3 -I experiments/peak-spacing/report.py experiments/peak-spacing/slots.csv
 
 [T-2813 · Last hunting buzz opening (T-2660 cross-ocean replication)](../theories/failed/last-buzz-opening.md) · [Plan](last-buzz-opening/plan.md) · [Results JSON](last-buzz-opening/results.json) · [Check](last-buzz-opening/check.py) (zero `S590Z` overlap; `FAIL` on `open_gap_15`, pure-Python verifier `PASS max_err=4.547e-13`).
 
+[T-2660 · Early to terminal marked depth](first-to-last-mark-depth/README.md) · [Frozen plan](first-to-last-mark-depth/plan.md) · [Independent checker](first-to-last-mark-depth/check.py). Eleven scored dives, 192.974 m MAE under each of three forecasts. Each fold selected its entire training set.
+
 [T-3345 · Can a single path catch up without fixed links?](../theories/current/free-path.md) · [Replay](free-path/README.md). Allow every click to change partners and compare the best count with and without the unused marks.
 
 [T-2978 · Descent click-onset vs. ascent cessation depth (`S429C`)](s429c-ascent-descent-depth-span/plan.md) · [`score.py`](s429c-ascent-descent-depth-span/score.py) · [`check.py`](s429c-ascent-descent-depth-span/check.py) · [Report](../theories/current/s429c-ascent-descent-depth-span.md).

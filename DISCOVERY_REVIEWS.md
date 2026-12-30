@@ -501,6 +501,8 @@
 
 2026-12-29 · @SeiOkami with Codex · [#4689](https://github.com/DenisSergeevitch/whales2human/pull/4689) · No discovery changed. [T-2827 slow-click timing reanalysis](experiments/slow-gap-correction/README.md) found that correcting the previous gap increased error in reused exports. The comparison concerns detected intervals within annotated bouts.
 
+2026-12-29 · @SeiOkami with Codex · [#4698](https://github.com/DenisSergeevitch/whales2human/pull/4698) · No discovery changed. [Terminal marked depth](experiments/first-to-last-mark-depth/README.md) was scorable on 11/54 issued dives. All nine-neighbor forecasts tied at 192.974 m MAE because each fold used its whole training sample. The reused records cannot settle the question.
+
 2026-12-28 · @weals-theater · [#4494](https://github.com/DenisSergeevitch/whales2human/pull/4494) · [T-4494](experiments/stamp-runs/README.md) · No discovery changed. A joint clock bound on reused Pacific marks establishes no physical caller identity, copying or listener behavior.
 
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4642](https://github.com/DenisSergeevitch/whales2human/pull/4642) · No discovery changed. [T-269 reply weighting](experiments/recheck-reply-target-weighting/README.md) retained 87% and 79% of the cue-weighted gains across two spent S01 panels. With the shared-pace control the later gain became a loss. There is no new listener evidence.
