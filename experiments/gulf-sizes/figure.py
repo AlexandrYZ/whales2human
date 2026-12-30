@@ -28,14 +28,14 @@ for a, (name, title) in zip(axes, TITLES.items()):
         a.vlines(x[k_], w[0.25][k_], w[0.75][k_], color=colour, alpha=0.35, lw=3)
         a.plot(x[k_], w[0.5][k_], "o", color=colour, ms=6.5)
     a.set_title(f"{title}: {len(g):,} tracks".replace(",", " ", 0), loc="left", fontsize=11)
-    a.set(ylim=(4.2, 8.8), xlim=(0, 366))
+    a.set(ylim=(4.2, 8.8), xlim=(59, 400))
     a.grid(axis="y", color=PALE, lw=0.7)
     a.set_axisbelow(True)
     metres = a.secondary_yaxis("right", functions=(lambda ms: 1.258 * ms + 5.736, lambda m: (m - 5.736) / 1.258))
     metres.set_ticks([11, 12, 13, 14, 15, 16])
     metres.spines["right"].set_visible(False)
-first = [pd.Timestamp(2022, m, 1).dayofyear - 1 for m in range(1, 13)]
-axes[2].set_xticks(first, ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], ha="left")
+first = [(pd.Timestamp(2022, 1, 1) + pd.DateOffset(months=m) - pd.Timestamp(2022, 1, 1)).days for m in range(2, 13)]
+axes[2].set_xticks(first, ["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan"], ha="left")
 axes[1].set_ylabel("Time between the pulses of a click, ms")
 fig.text(1.005, 0.5, "Length by the formula of Growcott and others 2011, m", rotation=270, va="center", ha="left")
 fig.savefig(sys.argv[1], dpi=110, bbox_inches="tight")

@@ -49,7 +49,7 @@ def ways(w, gap=GAP, calendar=False):
         if not 0 < len(real) < len(names):
             continue
         if calendar:
-            day = w.date.dt.dayofyear.to_numpy()
+            day = w.date.dt.day_of_year.to_numpy()
             span = {g: (day[k & (group == g)].min(), day[k & (group == g)].max()) for g in names}
             found = {tuple(g for g in names if span[g][0] >= s and span[g][1] < s + 92) for s in range(-91, 367) if all(b < s or a >= s + 92 or (a >= s and b < s + 92) for a, b in span.values())}
             every = [real] + sorted(c for c in found if len(c) == len(real) and c != real)

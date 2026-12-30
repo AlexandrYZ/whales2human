@@ -26,16 +26,17 @@ def main():
     noise = pd.concat([pd.read_csv(sizes.HERE.parent / "whale-minutes/recordings" / f"{r}.csv.gz", dtype=dict(recording=str)).assign(recorder=r) for r in sizes.SEASONS])
     k = k.merge(noise[["recorder", "recording", "noise"]], on=["recorder", "recording"], how="left")
     test = k[k.recorder != "2022"]
-    print("Which sizes? Of the tallest good peaks from 4.3 ms on, by season and time of the year. Then the days with such a peak out of all days with tracks")
-    for r, g in k.groupby("recorder"):
+    print("Which sizes? Of the tallest good peaks from 4.3 ms on, April to December of each year: the share of the tracks, and the mean of the shares of the days, where a day with many tracks counts no more than one with few")
+    for r, g in k[k.recording.str[:4] == k.recorder].groupby("recorder"):
         for title, months in PERIODS.items():
             q = g[g.month.isin(months)]
-            t = q.tallest.dropna()
-            if len(t):
-                share = ", ".join(f"{name} {100 * ((t > a) & (t <= b)).mean():.0f}%" for name, (a, b) in CLASSES.items())
-                days = ", ".join(f"{q.day[(q.tallest > a) & (q.tallest <= b)].nunique()}" for a, b in CLASSES.values())
-                recorded = noise[(noise.recorder == r) & noise.recording.str[4:6].astype(int).isin(months)].recording.str[:8].nunique()
-                print(f"  {r}, {title}: middle {t.median():.1f} ms of {len(t)} tracks. {share} | days {days} of {q.day.nunique()} with tracks, {recorded} recorded")
+            t = q.dropna(subset=["tallest"])
+            size = {name: (t.tallest > a) & (t.tallest <= b) for name, (a, b) in CLASSES.items()}
+            tracks = ", ".join(f"{name} {100 * v.mean():.0f}%" for name, v in size.items())
+            days = ", ".join(f"{100 * v.groupby(t.day).mean().mean():.0f}%" for v in size.values())
+            some = ", ".join(f"{t.day[v].nunique()}" for v in size.values())
+            recorded = noise[(noise.recorder == r) & (noise.recording.str[:4] == r) & noise.recording.str[4:6].astype(int).isin(months)].recording.str[:8].nunique()
+            print(f"  {r}, {title}: {len(t)} tracks, middle {t.tallest.median():.1f} ms. {tracks} | by days {days} | {some} of {t.day.nunique()} days have one, {recorded} days recorded")
     print("Which months carry it? 2023 and 2024 without one month, the two readings")
     for m in range(4, 13):
         print(f"  without month {m}: {both(test[test.month != m])}")
