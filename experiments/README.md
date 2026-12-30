@@ -71962,3 +71962,64 @@ python3 -I $E/from_sound.py compare $D            # a second: scored/from_sound.
 ```
 
 It runs the steps of [hear.py](coda-listeners/hear.py) and [longer.py](coda-listeners/longer.py) `clicks`, which made the table. Expect 46,412 clicks, all of them the same in all 12 columns, and the same listeners. We had Python 3.15, numpy 2.5.5, scipy 1.18.1 and numba 0.68.1 on an Apple processor. If a click comes out otherwise on another one, the last step says so.
+## A deep coda and the time left at depth
+
+[Failed theory (exploratory)](../theories/failed/caller-deep-stay.md) · [plan](caller-deep-stay-plan.md) · @aklto.
+
+At every wearer coda deeper than 100 m, does one property of the coda
+add to a movement rival for the log time until the wearer next reaches
+10 m? The property is picked on the development dates from fast
+opening, ln duration and click count. The later dates were already
+scored (see [Which recordings count](#which-recordings-count)): #876
+printed the return times that close 15 of the 18 held-out excursions,
+so the study is exploratory. Two of the 18 returns came after the tag
+had left the whale. The last command reruns the study without them.
+
+The study uses [S19A](../SOURCES.md#s19a-retagged-deployment) and
+[S06](../SOURCES.md#s06-depth-and-posture), with the depth, window and
+exclusion rules of `caller_dive.py` (#1937). The recount is written
+separately and imports neither scorer. It needs NumPy, SciPy and pandas.
+The post hoc review script also reads the
+[S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV, because it runs
+#876's `w02_later.py` selection.
+
+`$D` is a local copy of the source files listed in SOURCES.md. It holds
+`S01/retag.csv`, `S01/sperm-whale-dialogues.csv` and `S06/*.mat`.
+
+```sh
+python3 -I experiments/caller_deep_stay.py "$D/S01/retag.csv" "$D/S06" experiments/w02-later.sha256 --dev
+python3 -I experiments/caller_deep_stay.py "$D/S01/retag.csv" "$D/S06" experiments/w02-later.sha256 --held
+python3 -I experiments/caller_deep_stay.py "$D/S01/retag.csv" "$D/S06" experiments/w02-later.sha256 --held --corrected-clock   # post hoc
+python3 -I experiments/caller_deep_stay_recount.py "$D/S01/retag.csv" "$D/S06" experiments/w02-later.sha256
+python3 -I experiments/caller_deep_stay_review.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/retag.csv" "$D/S06" experiments/w02-later.sha256   # post hoc, second review
+python3 -I experiments/caller_deep_stay_wear.py "$D/S01/retag.csv" "$D/S06" experiments/w02-later.sha256   # post hoc, returns within documented wear
+```
+
+Each run takes a few seconds. Expected results:
+
+- The chosen cue is `log_dur`, with a development mean of +0.01171.
+- Held out: 128 codas in 18 excursions. Squared error is 0.03430 for
+  the rival and 0.04832 with the cue, gain −0.01402, interval −0.04440
+  to +0.00804, 2 of 5 dates positive. The verdict is `FAILED`.
+- With `--corrected-clock`: 210 development codas, gain −0.01210,
+  interval −0.03971 to +0.00808.
+- Post hoc after review, `--held` also prints the gain without each
+  held-out date (without 2016-04-12: +0.00380, 2 of 4 dates). It prints
+  the gain without the held-out tags of TBB and JOCASTA, the two whales
+  also tagged in development (−0.02201, 11 excursions). The line is
+  labelled "whales not tagged on a development date", but it keeps
+  sw103a, whose whale is unidentified.
+- The recount checks the planned run only.
+- The review script's output is saved as
+  [caller-deep-stay-review-output.txt](caller-deep-stay-review-output.txt):
+  15 of 18 excursions (107 of 128 codas) close at a visit #876 printed;
+  15 clusters and −0.04411 to +0.00836 under the plan's wording; gain
+  −0.01398 with unweighted standardization; 44 of 214 development codas
+  on tags without a release flag; without the pitch columns of the
+  rival, `log_dur` still chosen and gain −0.02133.
+- Returns within documented wear
+  ([caller-deep-stay-wear-output.txt](caller-deep-stay-wear-output.txt)):
+  116 codas in 16 excursions, gain −0.02377 (−0.05617 to −0.00418), 1
+  of 5 dates positive, `FAILED`. The page's other checks follow for both
+  runs, for example −0.03535 without the pitch columns.
+
