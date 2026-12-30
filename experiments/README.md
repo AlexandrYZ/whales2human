@@ -69628,6 +69628,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4720 · Vertical speed (vspeed_mean) vs. body acceleration (odba_rms) in focal pre-sonar S299R RC trains (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s299r-focal-rc-vspeed-vs-odba.md) · [Frozen plan](s299r-focal-rc-vspeed-vs-odba/plan.md) · [Score](s299r-focal-rc-vspeed-vs-odba/score.py) · [Independent check](s299r-focal-rc-vspeed-vs-odba/check.py) · [PR #4720](https://github.com/DenisSergeevitch/whales2human/pull/4720)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s299r-focal-rc-vspeed-vs-odba/score.py --self-test
+python3 experiments/s299r-focal-rc-vspeed-vs-odba/score.py --data-dir "$DATA_DIR" --json-out "$D/s299r-focal-rc-vspeed-vs-odba.json"
+python3 experiments/s299r-focal-rc-vspeed-vs-odba/check.py --data-dir "$DATA_DIR" --json-in "$D/s299r-focal-rc-vspeed-vs-odba.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0703` (`p=0.2847`, `12` units, `3024` items), `CHECK_PASS max_diff=2.776e-17`.
+
 ### T-4719 · Mean pitch (pitch_mean) vs. body acceleration (odba_rms) in focal pre-sonar S299R RC trains (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s299r-focal-rc-pitch-mean-vs-odba.md) · [Frozen plan](s299r-focal-rc-pitch-mean-vs-odba/plan.md) · [Score](s299r-focal-rc-pitch-mean-vs-odba/score.py) · [Independent check](s299r-focal-rc-pitch-mean-vs-odba/check.py) · [PR #4719](https://github.com/DenisSergeevitch/whales2human/pull/4719)
