@@ -87,7 +87,7 @@ If the original run failed its count check after writing the scores, keep the fa
 
 ## Peak polarity under interference
 
-[Plan](pulse-sign-plan.md) · [Results and replay](pulse-sign.md) · [#5171](https://github.com/DenisSergeevitch/whales2human/pull/5171). On 16,000 weak views, misses fell from 15,974 to 15,945 as alarms rose from 39 to 98 per 32,000. At 39 alarms both rules found the same 26 targets. The unsigned path saturated. See the [control](pulse-check-control.txt) and [paired counts](pulse-check.txt) before interpreting the sign.
+[Plan](pulse-sign-plan.md) · [Results and replay](pulse-sign.md) · [#5171](https://github.com/DenisSergeevitch/whales2human/pull/5171). On 16,000 weak views, misses fell from 15,974 to 15,945 as alarms rose from 39 to 98 per 32,000. At 39 alarms both rules found the same 26 targets. With the same background, 17 of 19 extra alerts persisted without the target. The unsigned path saturated. See the [control](pulse-check-control.txt) and [paired counts](pulse-check.txt) before interpreting the sign.
 
 ## Sources and credit
 

@@ -97,7 +97,7 @@ On 30 December we followed up on [@abarsegov’s question](https://github.com/De
 
 30 December 2026 · @eugeneasib with OpenAI Codex · [#5171](https://github.com/DenisSergeevitch/whales2human/pull/5171) · [S4992M](../../SOURCES.md#s4992m).
 
-Inverting the synthetic waveform preserved all 172 Variable inputs in 320 of 320 views. The signed peak score changed in every one. It can distinguish inputs that the magnitude rules treat equally. But a rival can share the same polarity, and the unsigned path could never exceed its own cutoff. [Frozen comparison](../../experiments/joint-rescue/pulse-sign.md). On 16,000 weak views, misses fell from 15,974 to 15,945 as alarms rose from 39 to 98 per 32,000. At 39 alarms both rules found the same 26 targets. Failed the 30% target and matched-cost test. Check whether the same alerts persist on matched backgrounds without a target.
+Inverting the synthetic waveform preserved all 172 Variable inputs in 320 of 320 views. The signed peak score changed in every one. It can distinguish inputs that the magnitude rules treat equally. But a rival can share the same polarity, and the unsigned path could never exceed its own cutoff. [Frozen comparison](../../experiments/joint-rescue/pulse-sign.md). On 16,000 weak views, misses fell from 15,974 to 15,945 as alarms rose from 39 to 98 per 32,000. At 39 alarms both rules found the same 26 targets. With the same background, 17 of 19 extra alerts persisted without the target. Failed the 30% target and matched-cost test. Test an unsaturated envelope control and evidence across multiple peaks on fresh groups.
 
 ## Does Variable depend on the sampling grid?
 
