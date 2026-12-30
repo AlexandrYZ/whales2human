@@ -211,6 +211,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4291 · Wait for a feeding buzz](buzz-wait.md) · @ormeilu · [#4291](https://github.com/DenisSergeevitch/whales2human/pull/4291). Three encounters supplied matches, four required. Resolve the clock on 259a and verify faint trains on new pairs. The [comparison audit](../failed/buzz-opportunity.md) found that 38 of the 82 controls could hold no start.
 
+[T-5018 · Five half intervals after row repair](pulse-repair.md) · [#5018](https://github.com/DenisSergeevitch/whales2human/pull/5018) · One sampling key survives a May replay. Five halves give 5.63% originally and an extrapolated 6.09% after repair, with three new large disagreements unread.
+
 [T-4097 · Which voices should we verify?](role-audit.md) · @astandrik · [#4097](https://github.com/DenisSergeevitch/whales2human/pull/4097). [T-3814](../failed/return-horizon.md) already flagged a clip with zero forecasts. [Which pairs of changes matter](role-audit.md#which-role-changes-count) depends on the timing assumptions.
 
 [T-4041 · Disputed duplicate rows](ambiguous-links.md) · [#4041](https://github.com/DenisSergeevitch/whales2human/pull/4041). All choices of the listed rows leave a positive opening-to-closing gain in S01 and S19A. Test alternative name assignments and segment boundaries with localized callers.
@@ -389,6 +391,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3585 · Counting isolated sounds before hunting trains can change the sign](isolated-start.md). Test isolated sounds with independently resolved tracks and orientation. [Matched gaps](../../experiments/isolated-ray/README.md) leave one angular discrepancy in 38 high-quality pairs.
 
 [T-4427 · When can we predict a secondary peak?](secondary-arrivals.md) · Matching peaks occurred in 286/657 short forecasts vs 4 and 4 at shifted times. A rapid train fits two apparent echoes in a selected recording. [#4427](https://github.com/DenisSergeevitch/whales2human/pull/4427)
+
+[T-5008 · Surface echo or second source?](hawaii-array.md) · Two source assignments predict the same times for 36 selected marks. A proposed vertical measurement separates them under stated bounds. @wargoblin · [#5008](https://github.com/DenisSergeevitch/whales2human/pull/5008)
 
 [T-3875 · Early pairs and late echoes](echo-filter.md) · The filter found 210/348 copies and rejected 18/348 distinct trains as echoes. Correlation found 60 copies and rejected 50 distinct trains. No tested condition met both limits. Measure naturally reflected and independently emitted pulses with external timing before vetoing a second path. @eugeneasib · [#3875](https://github.com/DenisSergeevitch/whales2human/pull/3875) Review update. No planned condition reached 80% recall. The primary filter found 210/348 copies and called 18/348 distinct trains echoes. Interleaving frequencies post hoc raised recall to 256/348 (73.6%), still short. Post hoc review by [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3875#pullrequestreview-6521544270).
 
@@ -700,6 +704,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 [T-4315 · How tightly do calls start together?](pause-exchange.md) Of 134 movable pairs below 300 ms, 73 fall below 150 ms against 70.92 conditional. Repeat on new encounters with independent timing checks.
 
 [T-4299 · Two views of shared calls](shared-script.md) A fixed renaming costs 63 links on five reused dates. At least 23 successive shared boundaries disagree about a change. Pooling and changing maps remain open.
+
+[T-5016 · Which gaps to check together?](bridge-checks.md) · [#5016](https://github.com/DenisSergeevitch/whales2human/pull/5016) · Five jointly decisive checks on the original and repaired rosters, ten with one loss. All need verified coverage.
 
 [T-4286 · Where missing calls must fit](hidden-intervals.md) At the 195-omission limit of #4238, one outer edge must hold at least 14 consecutive missing opposite labels. Check coverage around one-label lists.
 
