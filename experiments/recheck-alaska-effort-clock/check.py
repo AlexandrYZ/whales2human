@@ -81,7 +81,8 @@ def read_rows():
 
 
 def make_roster(hourly):
-    years = sorted({stamp.year for site in hourly.values() for stamp in site})
+    source_years = {stamp.year for site in hourly.values() for stamp in site}
+    years = range(min(source_years), max(source_years) + 1)
     candidates = Counter()
     eligible = {}
     excluded = {}
@@ -207,12 +208,12 @@ def save_details(directory, eligible, excluded, views, held):
             for schedule in range(1, len(MASKS) + 1):
                 view = by_key.get((target, schedule))
                 if view is None:
-                    writer.writerow((*target, schedule, 0, "", "", outcome, "no-hit"))
+                    writer.writerow((*target, schedule, 0, "", "", outcome, "no-hit", "", "", "", ""))
                     continue
                 prediction = found.get(view)
                 prefix = (*target, schedule, view.positives, view.negative_hours, view.lag, outcome)
                 if prediction is None:
-                    writer.writerow((*prefix, "unsupported"))
+                    writer.writerow((*prefix, "unsupported", "", "", "", ""))
                     continue
                 p, q = prediction.baseline, prediction.elapsed
                 writer.writerow((*prefix, p, q, prediction.elapsed_only, int(p >= 0.5), int(q >= 0.5)))
@@ -261,9 +262,9 @@ def run(details=None):
     reduced_average = tuple(mean(values) for values in zip(*reduced_losses))
     print(f"delete_site {largest} years={len(reduced_losses)} sites={reduced_sites} {formatted(reduced_average)}")
     support = len(gains) >= 4 and len(sites) >= 2 and len(reduced_losses) >= 4 and reduced_sites >= 2
-    improves = (mean(gains) >= 0.005 and 4 * sum(gain > 0 for gain in gains) >= 3 * len(gains)
+    improves = (support and mean(gains) >= 0.005 and 4 * sum(gain > 0 for gain in gains) >= 3 * len(gains)
                 and min(year_deletions) > 0 and reduced_average[0] > reduced_average[1])
-    if support and improves:
+    if improves:
         verdict = "USEFUL"
     elif support and mean(gains) <= 0:
         verdict = "NO_AVERAGE_GAIN"
