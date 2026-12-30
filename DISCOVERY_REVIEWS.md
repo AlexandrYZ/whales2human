@@ -292,6 +292,8 @@
 
 2026-12-29 · @weals-theater · [#4557](https://github.com/DenisSergeevitch/whales2human/pull/4557) · [T-4557](experiments/hidden-boundary/README.md) · No discovery changed. The 10% saving failed without the largest date. The constraints on hypothetical omissions do not verify coverage, individual callers or a response.
 
+2026-12-29 · @weals-theater · [#5016](https://github.com/DenisSergeevitch/whales2human/pull/5016) · [T-5016 · Which gaps to check together?](experiments/bridge-checks/README.md) · No discovery or progress change. The [optimal schedules](experiments/bridge-checks/certificate.md) describe hypothetical negative checks. There is no new recording coverage and the omission test still fails without March 2.
+
 2026-12-28 · @weals-theater · [#4399](https://github.com/DenisSergeevitch/whales2human/pull/4399) · [T-4399](experiments/hidden-share/README.md) · No discovery changed. The [threshold](experiments/hidden-share/proof.md) and [sample cost](experiments/hidden-share/power.md) concern constructed observation models. No caller, listener or field prevalence was identified.
 
 2026-12-29 · @weals-theater · [#4554](https://github.com/DenisSergeevitch/whales2human/pull/4554) · [T-4554](experiments/shared-denominator/README.md) · No discovery changed. Recovery differences are conditional on alignment and the absence of false marks. One Dominica date supplies all three triples. The looser allowance gives no observed omission at the optimum. No new source, listener or behavioral inference.

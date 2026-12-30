@@ -703,6 +703,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-4299 · Two views of shared calls](shared-script.md) A fixed renaming costs 63 links on five reused dates. At least 23 successive shared boundaries disagree about a change. Pooling and changing maps remain open.
 
+[T-5016 · Which gaps to check together?](bridge-checks.md) · [#5016](https://github.com/DenisSergeevitch/whales2human/pull/5016) · Five jointly decisive checks on the original and repaired rosters, ten with one loss. All need verified coverage.
+
 [T-4286 · Where missing calls must fit](hidden-intervals.md) At the 195-omission limit of #4238, one outer edge must hold at least 14 consecutive missing opposite labels. Check coverage around one-label lists.
 
 [T-4283 · Arrival order and uncertain labels](delay-order.md) At 0.2 s the excess survives all tested delays, yet the label-error threshold falls from 104 to 63. Measure both errors on the same starts.
