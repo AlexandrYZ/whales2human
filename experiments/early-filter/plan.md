@@ -78,3 +78,27 @@ is no assumption of independent trials or uniform arrival density.
 Run `python3 -I experiments/early-filter/audit.py "$D"` with the
 two inputs from #5081, Python 3.12 and NumPy 2.2.6. Check the
 counts with a second implementation.
+
+## 30 December 2026 - check the boat side separately
+
+The planned tag audit at `e95783052` found 896 unique times and
+zero removals. L, C and R were all zero. That settles the original
+test. It leaves open whether a *boat* time was dropped. We already
+know 109 unique boat times gave 101 after selection. We have not
+checked discarded boat partners. This is a post hoc diagnostic on
+the same encounter, with no change to the primary verdict.
+
+Keep the 101 reference times, their origin, early labels and all
+shifts above. Count the 109 before and after the 180 s cap. Recover
+from the S120 first-click rows of D15_20150331_170946 only the unique
+times inside the cap skipped by 150 ms thinning. For each original
+early pair, hold the tag mark fixed. Could any skipped boat time
+replace the original boat partner in L, C or R? Use the same residual,
+with the skipped boat time in place of the kept one. Count once per
+early pair per band, even if several candidates qualify. Test the
+entire set of skipped boat times because a better boat partner would
+precede the kept one. Include the new band boundaries in the shift
+sweep. Report N, L, C and R for every distinct outcome, plus the
+number of distinct skipped boat times reaching the core against
+*any* kept tag mark. This last count includes possible additional
+matches outside the early group. Never refit or promote a link.
