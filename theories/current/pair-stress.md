@@ -22,7 +22,17 @@ misses those two assignments by 222.212 and 0.258 ms respectively.
 alternative pairs. The clock screen ties at 100 m and we do not
 know the number of truly shared marked arrivals.
 
-**Decisive next check.** Compare candidate arrivals on both original
+[Allowing one change in clock correction](../../experiments/pair-stress/jump.md)
+gives a competing explanation. Pair all 15 B marks in order with
+15 of the 16 A marks, allowing one shared arrival per other B row.
+At 20 m and 50 ppm, keeping the first pair requires leaving out the
+second A mark and adding at least 193.706665 ms (rounded) between
+the first two B marks. This change works with one linear drift.
+Keeping each B row intact leaves only the shift that omits the
+first A mark. Both calculations reuse one encounter.
+
+**Decisive next check.** Check the sample clock across the first
+152.65 ms on B. Compare candidate arrivals on both original
 recordings with independent clock anchors and evidence for the first
 direct arrival, retaining competing paths. The 5 ms alternative was
 selected after seeing the problem. Neither that choice nor deleting

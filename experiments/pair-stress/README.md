@@ -30,6 +30,10 @@ audio to establish the actual assignment.
   of 43 other B rows to share even one marked arrival with A.
   A constant offset admits all 43 and the 15 shifted matches.
   At 100 m the timing comparison no longer separates them.
+* [Allow one clock change](jump.md). Requiring all 15 B marks to
+  match in order with 15 of the 16 A marks leaves a rival at 20 m.
+  It needs a change of about +194 ms between the first two B marks.
+  The shifted match works without a change.
 * [Predict from 83 earlier pairs](offset_early.md) in @ivanbaluta's
   [#4365](https://github.com/DenisSergeevitch/whales2human/pull/4365).
   On the same date, over four hours later, the absolute timing
@@ -130,9 +134,10 @@ while read -r digest file; do
     cp "$file" "$D/$file"
 done < "$E/inputs.sha256"
 (cd "$D" && sha256sum -c -) < "$E/inputs.sha256"
-for test in cap cap_check ray_direct ray_curve ray_speed world world_fit schedule offset offset_check offset_rivals; do
+for test in cap cap_check ray_direct ray_curve ray_speed world world_fit schedule offset offset_check offset_rivals jump order jump_verify; do
     python3 -IB "$E/$test.py" "$D" | diff -u "$E/$test.txt" -
 done
+python3 -IB "$E/jump_verify.py" "$D" order | diff -u "$E/order_verify.txt" -
 python3 -IB "$E/offset_early.py" "$D" "$D/experiments/coda-clock-transfer/run.py" | diff -u "$E/offset_early.txt" -
 for test in radius radius_check; do
     python3 -IB "$E/$test.py" "$D" "$E" "$E/radius.json" | diff -u "$E/$test.txt" -

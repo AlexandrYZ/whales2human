@@ -97,6 +97,11 @@ each row at each endpoint and separately monitors whether all
 
 ## What remains unresolved
 
+The [one-step follow-up](jump.md) quantifies one clock alternative.
+At 20 m the first match can fit all 15 ordered pairs and the other
+43 rows with about +194 ms of correction added in the first B gap.
+The rival ceilings above assume a continuous correction.
+
 A late arrival, two sources, a clock jump, a true spacing above
 the cap, an unmarked click or too few shared rows would change
 the interpretation. The [new trajectory](radius.md) checks
