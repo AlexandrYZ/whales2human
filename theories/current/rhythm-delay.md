@@ -54,3 +54,58 @@ Two implementations agreed on all 540,000 evaluation windows and on the 62,320 e
 ## What would separate the explanations?
 
 Keep the 4 and 8 ms challenges on new backgrounds and vary only the competing click nearest the vacant slot versus its other clicks. Preserve the target endpoints and count both lost complete pairs and residual false labels. That test could distinguish support near the missing position from changes elsewhere in the window. See the [start detection guide](start-detection-guide.md) and the [request for existing public validation summaries](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8215953410). Independent timing, source and blind completeness checks on disjoint groups remain open.
+
+## Follow-up on fresh backgrounds
+
+**Removing the single competing click nearest a vacancy reduced false reports at 4 ms from 325 to 2 per 2,000. At 8 ms the count rose from zero to three.** This is the [second plan](https://github.com/eugeneasib/whales2human/blob/8900b2bb990e9177c03bb6bc1711c01cb9a2eccb/experiments/rhythm-delay/nearest-plan.md), frozen after the sweep above. It used another 12 development and 500 evaluation backgrounds and the same D2 reader. The original 365 and 2 were on the earlier panel.
+
+For P5 at 202 ms, omit target click 4 or 5 in each direction. At each lag match the competing center closest to the jittered vacancy, with earlier centers winning ties. In these four challenges every nearest index matched the missing slot. We removed only that competing pulse before adding the target. Building the same background directly from the four remaining pulses gave identical samples in every case. The generator knows the vacancy and the source. D2 sees only the waveform and fixed calibration.
+
+### False complete labels
+
+Each row has 1,000 incomplete target windows (500 per order). Kept counts labels issued both times. The column without competition is a reference on the same backgrounds. The intact and edited mixes share noise, target and competing pulse parameters.
+
+| Lag | Missing slot | No competitor | Intact | Edited | Cleared | Added | Kept | Neither |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 ms | 4 | 1 | 201 | 0 | 201 | 0 | 0 | 799 |
+| 4 ms | 5 | 3 | 124 | 2 | 123 | 1 | 1 | 875 |
+| 8 ms | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 1,000 |
+| 8 ms | 5 | 3 | 0 | 3 | 0 | 3 | 0 | 997 |
+
+At 4 ms all 201 errors with click 4 missing concerned the forward order. With click 5 missing, forward reports fell from 86 to one and reverse reports from 38 to one. The two remaining reports came from the same background (index 460). At 8 ms the three new reports came from indices 314 and 460. In particular, three reports do not represent three independent backgrounds.
+
+### How large was the reduction?
+
+Each background contributes four incomplete windows per lag. R is the intact false rate minus the edited rate. Use 10,000 paired resamples of intact backgrounds stratified by target level. Units below are percentage points.
+
+| Quantity | Estimate | 95% percentile interval | Range omitting one background |
+|---|---:|---:|---:|
+| R at 4 ms | 16.15 | 14.45 to 17.90 | 16.032 to 16.182 |
+| R at 8 ms | −0.15 | −0.40 to 0.00 | −0.150 to −0.050 |
+| **R at 4 minus R at 8** | **16.30** | **14.60 to 18.05** | **16.182 to 16.333** |
+| Edited rate at 4 minus 8 | −0.05 | −0.15 to 0.00 | −0.050 to 0.000 |
+
+The primary contrast cleared the predeclared two-point margin and positive lower limit. It was positive for 207 backgrounds and zero for 293. It averaged 4.7 points for low targets and 27.9 for high targets. The small residual difference does not establish equivalence.
+
+### Cost on complete pairs
+
+Restore the target click in both orders. Remove the same competitor pulse from both members of the pair. Each row has 500 paired backgrounds. Count an exact label and all six correct gap comparisons in **both** orders. Losses and gains are gross transitions from the intact mixture. The last two columns compare with the 362 correct pairs without competition.
+
+| Lag | Pulse removed | Intact correct | Edited correct | Lost | Gained | Lost vs solo | Gained vs solo |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 4 ms | 4 | 153 | 202 | 0 | 49 | 161 | 1 |
+| 4 ms | 5 | 153 | 168 | 1 | 16 | 194 | 0 |
+| 8 ms | 4 | 198 | 198 | 0 | 0 | 166 | 2 |
+| 8 ms | 5 | 198 | 241 | 0 | 43 | 127 | 6 |
+
+The loss at 4 ms after removing pulse 5 occurred on background 52. The forward order failed the screen while the reverse order remained correct. All four cells met the two proposed cost limits (at most 20 residual false reports per 1,000 and 10 gross losses per 500). **All four still missed 50% coverage.** At 4 ms after removing pulse 5 there were 28 forward-only and 41 reverse-only readings, 263 double refusals and zero wrong complete pairs. False readings on gap swaps rose from 6 to 46 per 1,000, exceeding the 2% control limit. This shows why success on deletions alone is insufficient.
+
+### Scope and independent checks
+
+Across both families, all three durations and all five missing positions, 4 ms yielded 500 to 35 false reports per 30,000, with 490 cleared and 25 added. At 8 ms the change was 22 to 57, with 12 cleared and 47 added. Each of the 60 post-removal deletion rates met the 2% limit. Complete-pair loss can be greater elsewhere. For 200 ms W2 at 4 ms, removing the fifth competitor pulse lost 30 correct pairs per 500. These broader comparisons are descriptive and share the same 500 backgrounds.
+
+Two signal readers agreed on 345,000 evaluation windows, including 47,421 eligible timing vectors and assignment counts. The independent [scalar recount](../../experiments/rhythm-delay/near_check.py) agreed on 120 rows of 28 fields. A separate [integer-weighted calculation](../../experiments/rhythm-delay/near_verify.py) verified all 12,000 target schedules and reproduced the estimates, intervals and influence ranges. No exclusions or scoring changes.
+
+[Commands and field definitions](../../experiments/rhythm-delay/README.md#follow-up--remove-one-competitor-pulse) · [Deletion and transition counts](../../experiments/rhythm-delay/near-test-counts.txt) · [Complete pairs and controls](../../experiments/rhythm-delay/near-test-pairs.txt)
+
+The nearest pulse can account for most of this lag contrast in this simulator. Removing it also changes interference and can move a beam, endpoint or screen decision. A selective deletion requires information unavailable to D2 on real mixtures. No source attribution or field performance follows. A fresh comparison against deleting a fixed, more distant competitor pulse (for example pulse 3 for these two vacancies) could test whether proximity matters beyond removing one pulse anywhere.
