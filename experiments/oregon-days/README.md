@@ -2,7 +2,7 @@
 
 30 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). Trains of clicks that a program found in open sound from the sea floor off Oregon, and how far one can trust them.
 
-**This is a list of sounds to look at, not a calendar of whales.** The program marks a recording of five minutes if a train of clicks in it passes its rule and the station does not seem to knock. **A mark is no proof of a sperm whale:** against a person's table of April 2018 on the same hydrophone the rule marked 213 of 215 recordings with sperm whales, but also 287 of 900 that the table calls "Vocalizations Absent" ([how, and what we make of it](../oregon-seasons/analyst.md)). Two more columns help to choose what to look at first. Two AI models both say sperm whale for 337 of the 742 marked recordings. And 236 have a repeated spacing of 5 to 10 ms inside the clicks, which would fit the pulses of a sperm whale of 12 m or more. **Neither is a proof** ([all controls](controls.md)).
+**This is a list of sounds to look at, not a calendar of whales.** The program marks a recording of five minutes if a train of clicks in it passes its rule and the station does not seem to knock. **A mark is no proof of a sperm whale:** of the recordings of April 2018 that a person labelled on the same hydrophone the rule marked 213 of 215 with sperm whales, but also 287 of 900 with the label "Vocalizations Absent" ([how, and what we make of it](../oregon-seasons/analyst.md)). Two more columns help to choose what to look at first. Two AI models both say sperm whale for 337 of the 742 marked recordings. And 236 have a repeated spacing of 5 to 10 ms inside the clicks, as the pulses of a sperm whale's click can have. **Neither is a proof** ([all controls](controls.md)).
 
 **Take it:** [`recordings.csv`](recordings.csv), a row for each of the 3,928 recordings that were read · [`trains.csv`](trains.csv), a row for each train of clicks that passes, with its seconds, its spacing and the address of the sound · [`days.csv`](days.csv), a row for each day · [`months.csv`](months.csv)
 
@@ -13,7 +13,7 @@
 | `gpt_6_3_astra`, `claude_fable_5_2` | What two AI models said of a picture of 20 seconds: sperm whale, not, cannot tell. All marked recordings were shown, and 242 others. Blank: not shown |
 | `with_spacing` | 1: in a marked recording the loud clicks of a train agree on a spacing of 5 to 10 ms. It is a candidate, and tells neither the species nor the size. 0 says little: it takes 16 loud clicks, and only 447 of the 742 have a train with so many |
 
-- **Look at one yourself, and listen to it:** `python3 read.py one 2024-08-02T03:20:00Z FOLDER` fetches a recording (40 MB), reads it again and writes 20 seconds of it as a picture and as a WAV file. That one has a spacing of 8.8 ms, and both models say sperm whale. `2017-04-03T12:40:00Z` is marked, and the models disagree. `2016-06-06T10:40:00Z` is not marked. If you know these sounds and say something else, we would like to know
+- **Look at one yourself, and listen to it:** `read.py one` ([below](#how-it-was-made)) fetches a recording (40 MB), reads it again and writes 20 seconds of it as a picture and as a WAV file. `2024-08-02T03:20:00Z` has a spacing of 8.8 ms, and both models say sperm whale. `2017-04-03T12:40:00Z` is marked, and the models disagree. `2016-06-06T10:40:00Z` is not marked. If you know these sounds and say something else, we would like to know
 - **Place:** hydrophone HYDBBA105 of the Ocean Observatories Initiative, 44.37° north, 124.95° west, on the slope, 578 to 583 m deep. A day has an answer if two of its recordings count, so it stands for 10 to 15 minutes of 24 hours. From 10 March 2019 to 26 August 2021 there is none
 
 ![Every day from September 2015 to December 2024, one line for each year. The blue is the share of its recordings that the program marks, an orange dot stands for a repeated spacing of 5 to 10 ms inside the clicks. Both gather from March to August](days.png)
@@ -22,8 +22,8 @@
 
 ## Before you join it with something else
 
-- **Say marks, not whales.** In April 2018 the rule marked one recording in four even when the person had marked no sperm whale within six hours. It also marked 9 of 20 recordings that the person had marked with a ship, five of them more than six hours from any sperm whale. How this share changes with the season nobody has measured
-- **Take `counts` = 1, and join by `begin_utc`.** Make one row for each recording of `trains.csv` first, 404 of the 742 marked recordings have more than one train. Keep the recordings without a train, or you lose nearly every 0. For the spacing use `with_spacing`: `trains.csv` also has such trains from eight recordings that are not marked or too short. The spacing need not be that of the train that the models saw (`shown_to_models`)
+- **Say marks, not whales.** In April 2018 the rule marked one recording in four even when the person had marked no sperm whale within six hours. And of 20 other recordings, with the label of a ship, it marked nine, five of them more than six hours from any sperm whale. How this share changes with the season nobody has measured
+- **Take `counts` = 1, and join by `begin_utc`.** First make one row for each `begin_utc` of `trains.csv`: 404 of the 742 marked recordings have more than one train. Then join it to `recordings.csv` and keep every row of that, or you lose nearly every 0. For the spacing use `with_spacing`: `trains.csv` also has such trains from eight recordings that are not marked or too short. The spacing need not be that of the train that the models saw (`shown_to_models`)
 - **Set a ship, a tag or a tide beside the five minutes, not beside the day.** The times and the place are those of the hydrophone, not of a whale
 - **Do not compare "any mark today" between days with two and with three recordings.** If marks were in every fifth recording at random, a day with two would show one in 36% of the cases and a day with three in 49%. Use the percent columns, or the recordings. 709 days have two: 292 were planned so, on 400 the third is not in the archive, and on 17 it does not count
 - **The days are UTC.** By the clock of Oregon 1,217 recordings belong to the day before (`oregon_date`). To work with local days group the recordings anew, do not move the days
@@ -45,7 +45,7 @@
 | Marked, and a train has the 16 loud clicks that a spacing takes | 337 (20.7%) | 70 (3.6%) |
 | These, with a spacing of 5 to 10 ms | 184 (11.3%) | 26 (1.3%) |
 
-- **The difference is large before any spacing is measured.** Recordings with a loud train are almost six times as frequent from March to July. A spacing is then found in 184 of 337, against 26 of 70. So something makes more loud trains of clicks in spring. The table does not say that it is whales
+- **The difference is large before any spacing is measured.** Recordings in which the program finds a train with 16 loud clicks are almost six times as frequent from March to July. A spacing is then found in 184 of 337, against 26 of 70. The table does not say what makes these trains, or whether more are made in spring or they are only heard better
 - **It stays when the table is split** by the seven deployments that heard both parts of the year, and by the noise of the first minute in five steps. That says nothing on short noise, on machines that have a season, or on how far a sound carries
 - **One fixed echo cannot make all of it.** Take away, for each instrument and month from March to July, the one band of 0.16 ms that removes most recordings: 99 are left, against all 26 of the other half. Several echoes or a boat could still do it
 - **It would not be new.** Off Washington sperm whales are heard most in late spring and early summer ([Rice and others 2021](https://doi.org/10.1007/s00227-021-03941-9)), and the HALO project finds them off Oregon [all year](https://www.birds.cornell.edu/ccb/marine-mammal-biodiversity-off-the-oregon-coast/). This table cannot tell how many whales there were, where they went, or that there are none in winter
@@ -58,14 +58,20 @@
 - The plan had called the column `whale`. After the comparison with the person it is called `marked`, and `with_spacing` came in. Both on 30 December, with the answers known
 - 8 January to 24 March 2024 and everything from 2025 on is closed: the author of T-1778 keeps it for a later test
 
+In this folder, with numpy, pandas, scipy, numba and matplotlib, and obspy for the sound:
+
 ```sh
-python3 read.py again                        # days.csv and months.csv from recordings.csv, and trains.csv held against it. It stops if they do not fit
-python3 facts.py                             # the main numbers of this page and of controls.md, from the tables: facts.txt
-python3 figure.py OUT.png                    # the picture, from days.csv. OUT.png outside the repository
+work=$(mktemp -d)
+export PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR="$work/numba"    # so that nothing is written into the repository
+python3 read.py one 2024-08-02T03:20:00Z "$work/one"              # one recording for your eyes and ears, as a PNG and a WAV file in $work/one
+python3 read.py again                                             # makes the days and months from recordings.csv and holds all four tables against each other. It stops if they do not fit
+python3 facts.py                                                  # prints the main numbers of this page and of controls.md, as in facts.txt
+python3 season.py count                                           # prints the verdict of season.md
+python3 figure.py "$work/days.png"                                # the picture, from days.csv
 ```
 
-From the sound, 153 GB, with obspy, in folders outside the repository: `python3 ../oregon-seasons/fetch.py grid.csv RAW`, `python3 read.py run RAW OUT`, `python3 read.py wind BUOY`, `python3 read.py table OUT BUOY`. [`grid-inputs.csv`](grid-inputs.csv) has the names, sizes and SHA-256 of all 3,928 files.
+From the sound, 153 GB, in folders outside the repository: `python3 ../oregon-seasons/fetch.py grid.csv RAW`, `python3 read.py run RAW OUT`, `python3 read.py wind BUOY`, `python3 read.py table OUT BUOY`. [`grid-inputs.csv`](grid-inputs.csv) has the names, sizes and SHA-256 of all 3,928 files.
 
-*Sound: [Ocean Observatories Initiative](../../SOURCES.md#s-ooi-oregon-offshore-hydrophones), HYDBBA105 at Oregon Offshore. Wind: NOAA's National Data Buoy Center, stations 46050 and 46098. The rule for the trains is by @yesetsissenov (T-1778). The person's marks: Ferguson, Clayton and Sakai 2023, [supplement 1](https://doi.org/10.3389/fmars.2023.1025464), CC BY 4.0. GPT-6.3 Astra said what a biologist would get wrong with the first three versions of this page.*
+*Sound: [Ocean Observatories Initiative](../../SOURCES.md#s-ooi-oregon-offshore-hydrophones), HYDBBA105 at Oregon Offshore. Wind: [Stonewall Bank, 46050](https://www.ndbc.noaa.gov/station_page.php?station=46050), of NOAA's National Data Buoy Center, and [Waldport Offshore, 46098](https://www.ndbc.noaa.gov/station_page.php?station=46098), owned and maintained by the Ocean Observatories Initiative, both from the archive of the National Data Buoy Center. The SHA-256 of the 17 files stand in `read.py` and in [`weather.py`](../oregon-seasons/weather.py). The rule for the trains is by @yesetsissenov (T-1778). The person's marks: Ferguson, Clayton and Sakai 2023, [supplement 1](https://doi.org/10.3389/fmars.2023.1025464), CC BY 4.0. GPT-6.3 Astra said what a biologist would get wrong with the first three versions of this page.*
 
 *This material is based upon work supported by the Ocean Observatories Initiative (OOI), a major facility fully funded by the US National Science Foundation under Cooperative Agreement No. 2244833, and the Woods Hole Oceanographic Institution OOI Program Office.*
