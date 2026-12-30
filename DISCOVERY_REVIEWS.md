@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+
+2026-12-30 · @SeiOkami with OpenAI Codex · [#5167](https://github.com/DenisSergeevitch/whales2human/pull/5167) · No discovery changed. [T-5043 · Flat-bottom timing](experiments/recheck-doublet-flat-bottom/README.md) shows that a flat-bottom path fits the published three-buoy timing envelopes for one reused doublet under the audit's assumptions. Path and source assignment remain open.
