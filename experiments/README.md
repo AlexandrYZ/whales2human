@@ -611,6 +611,25 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [Page](oregon-seasons/README.md), [plan](oregon-seasons/plan.md), outputs [told.txt](oregon-seasons/told.txt), [judged.txt](oregon-seasons/judged.txt), [after.txt](oregon-seasons/after.txt) and [pilot2.txt](oregon-seasons/pilot2.txt). In `experiments/oregon-seasons`: `python3 tell.py oregon`, `python3 tell.py judged`, `python3 tell.py both monterey.csv` and `python3 after.py`, ten seconds each, from the tables there. Expect +24.1, +40.4 and +13.3 points off Oregon and −20.3, −35.0 and −9.3 off Monterey, and with all recordings looked at a mean of +12.6 off Oregon. numpy, scipy, pandas, numba. The second question: [page](oregon-seasons/winter.md), [plan](oregon-seasons/plan-winter.md), `python3 winter.py count`, `python3 winter.py seen` and `python3 months.py table`, expect −3.2 and +2.0 points. With the sound: `fetch.py` (33 GB for the first count and 40 GB for the second, checked by SHA-256) and `measure.py`, with obspy.
 
+## T-5013 When sperm whales are heard from Alaska to California
+
+[Guide](../theories/current/northeast-pacific-summary.md), [months.csv](northeast-guide/months.csv). The programs check each of the seven tables by its SHA-256 ([inputs.sha256](northeast-guide/inputs.sha256)) and write nothing into the repository. A few seconds, no sound. numpy, pandas, matplotlib. First save `AllSites_HourlyBinaryData.csv` from [Dryad](https://doi.org/10.5061/dryad.4tmpg4fg2), which may ask for a login, and give its folder as `DRYAD`. Then in `experiments/northeast-guide`:
+
+```sh
+work="$(mktemp -d)"
+raw=https://raw.githubusercontent.com
+cp "$DRYAD/AllSites_HourlyBinaryData.csv" ../whales-and-food/days.csv "$work"
+for f in data/goa_perc.csv outputs/files/acoustic_outputs/presence.csv; do
+  curl -fsSL -o "$work/$(basename $f)" "$raw/woestreich/cachalot_seasonal/3b83f194c4cbd3851865e5a922436273975a0b54/$f"
+done
+curl -fsSL -o "$work/2016.csv" "$raw/lemonleks/whales2human/08c12c814afea2dd531d563c4fe45c76f77a5bc0/experiments/monterey-2016/2016.csv"
+for f in slots-files hours; do
+  curl -fsSL -o "$work/$f.csv" "$raw/lemonleks/whales2human/4de7ccb9013cb01f45d29f6b569640573f0896d1/experiments/oregon-seasons/$f.csv"
+done
+python3 months.py table "$work" "$work/months.csv" && cmp "$work/months.csv" months.csv
+MPLCONFIGDIR="$work/mpl" python3 months.py picture "$work" "$work/months.png"
+```
+
 ## T-4622 Lengths of sperm whales off Monterey
 
 [Page](monterey-lengths/README.md), [plan](monterey-lengths/plan.md), [output](monterey-lengths/told.txt), [every measured whale](monterey-lengths/whales.csv), [every train](monterey-lengths/trains.csv). In `experiments/monterey-lengths`: `lengths.py` fetches the sound of the trains and counts, `original.py` compares with the sound at 256,000 samples a second, `blake.py` tries the program on small whales. Needs numpy, scipy, pandas, numba and matplotlib.
@@ -71150,6 +71169,21 @@ python3 -I experiments/norway-call-turns/turns.py rehearse experiment_clean.RDat
 python3 -I experiments/norway-call-turns/turns.py score    experiment_clean.RData   # seen +0.375, foretold +0.294, chance 0.1428; writes days.csv
 python3 -I experiments/norway-call-turns/second.py score   experiment_clean.RData   # the same by a second program, chance 0.1437
 python3 -I experiments/norway-call-turns/early.py clocks   experiment_clean.RData   # after the score: matched before the coda, +0.153 by our weights, +0.17185 by those of T-4475
+```
+
+## T-5017 · Azores test of T-4413 · After its own coda, does a whale go down?
+
+[Result](../theories/failed/azores-coda-dives.md) · [What was public before the count](who-turns-azores/README.md) · [rules](who-turns/plan.md#other-whales). One input: the thesis of [S300Z](../SOURCES.md#s300z-azores-overlap-and-short-depth-bins), kept outside the repository. Needs Python 3.10 or later, NumPy and poppler. Counted with poppler 24.02.0, which gives page68.svg another checksum than 26.04.0. The programs note it. T-2139 comes out of that file as published.
+
+```sh
+W=experiments/who-turns-azores
+pdftocairo -svg -f 68 -l 68 thesis.pdf page68.svg
+python3 -I $W/run.py . states page68.svg         # 30 codas on 4 days, foretold +0.525 and +0.488
+python3 -I $W/run.py . rehearse page68.svg 400   # half a minute
+python3 -I $W/run.py . score page68.svg          # +0.092, chance 0.0365, and +0.130, chance 0.0090
+python3 -I $W/second.py . page68.svg             # the same by a second program
+python3 -I $W/after.py . page68.svg              # after the score: 13.2% of studies without effect are as high
+python3 -I $W/days_out.py . page68.svg           # after the score: whole days left out, +0.060 to +0.116
 ```
 
 ## Seven starting times that are an hour early
