@@ -4,6 +4,7 @@ python3 lengths.py open RAW2024 OUT [K N]       the 294 files of 2023 and 2024 o
 python3 lengths.py control RAW2024 OUT [K N]    the 30 recordings from the Atlantic of its control, each with small whales, laid into the same three files off Oregon without whales
 python3 lengths.py fresh RAW2024 OUT [K N]      32 other recordings on 32 other dates, each laid into another file off Oregon without whales. Not to be run before the rule is fixed
 python3 lengths.py tell OUT                     what the rule makes of them
+python3 lengths.py controls                     controls.csv: the 62 recordings of both controls, their SHA-256, the times from pulse to pulse of their whales, and the file off Oregon into which each is laid. Opens no sound. Added after the count
 python3 lengths.py match OUT                    calibration.csv: each train of 2023 and 2024 that the rule calls large, and the train of T-4927 that lies over it, one for one. Added after the count
 
 With K and N a worker takes the K-th of every N files. OUT is a folder outside the repository.
@@ -102,6 +103,17 @@ def recordings(which):
     return known, list(zip(new, f.date, f.time))
 
 
+def controls():
+    sums, pins = pd.read_csv(HERE.parent / "dive-starts" / "recordings.csv").set_index("recording").sha256, two.slots("spring")[1]
+    rows = []
+    for which in ("control", "fresh"):
+        known, some = recordings(which)
+        for a, date, time in some:
+            ms = sorted(known.spacing[(known.recording == a) & (known.clear == 1)])
+            rows.append((which, a, pd.Timestamp(a.split(".")[1][:8]).date(), " ".join(f"{s:.3f}" for s in ms), sums[f"{a}.flac"], date, time, pins.loc[105, date, time].sha256))
+    save(pd.DataFrame(rows, columns=["set", "recording", "recorded_on", "spacings_ms", "sha256", "oregon_date", "oregon_time", "oregon_sha256"]), "controls.csv")
+
+
 def laid(which, raw, out, k=0, n=1):
     """As control() of T-4927: seconds 60 to 360 of the first channel, as loud as the sound off Oregon at 3 to 7.4 kHz, are added to it"""
     import lander
@@ -194,7 +206,9 @@ def match(out):
 if __name__ == "__main__":
     step, *a = sys.argv[1:]
     folders = [pathlib.Path(x) for x in a[:2]]
-    if step in ("tell", "match"):
+    if step == "controls":
+        controls()
+    elif step in ("tell", "match"):
         {"tell": tell, "match": match}[step](folders[0])
     else:
         (outside(folders[1]) / step).mkdir(parents=True, exist_ok=True)
