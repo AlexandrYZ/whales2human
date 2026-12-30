@@ -14,11 +14,17 @@ These tests copy only the class of A’s clicks visible strictly before B starts
 
 [Row repair sensitivity](../../experiments/count-repair/README.md) · On the same seven dates, the proposed S19A repairs leave the best constant copying weight at zero and reduce the context loss to .00229 bits with S01 starts.
 
+[T-4576](../failed/ordered-rhythm.md) used the most recent eligible nonfocal prefix. Only clicks before the focal onset counted, with a required gap of 0.35 to 5 seconds since the last visible click. Adding its ordered interval shares to count, duration and recency cost 0.025 bits per focal onset on 595 pairs across 14 reused dates.
+
 A *coda* is a short sequence of clicks. Some studies group codas by count alone. Others distinguish rhythms within a count. A and B are labels in recordings. They can pool animals, and the recorder picking up A does not establish that B heard A. Most tests below ask **which coda B made, given a recorded return**. For whether or when B calls, see [pauses](pause-summary.md) and [joint starts](joining-summary.md).
 
 **Does a match last?** A [follow-up to T-3092](retained-count.md) traced the next call too. Of 19 exact matches with follow-up, 15 repeated, 13 of those at five. Only one change could be compared with and without a match in the same section. B went from five to four and repeated four both times. The stricter screen left no matches.
 
+**If A changes pace more than the gap ratio, does B do the same?** On [483 listed openings in T-4986](../failed/opening-axis.md), no positive fraction of the final correction improved on the uncorrected forecast with equal date weights. In the subgroup where A’s last two changes disagreed, removing two overlapping examples together reversed the gain. Count distinct histories before treating a subgroup as support.
+
 **What if B kept its count?** In a [follow-up to T-1887](../failed/rhythm-at-fixed-count.md), moving towards the latest opening raised date-balanced error for the relative length of the middle gap from .06019 to .06712 on 129 returns. The increase was 11.5% with equal weight per date and 2.6% with equal weight per return. A stricter sample reversed the result. Without its single 16 April example the gain over repeating B was 0.48%.
+
+**Which gap came first?** At A’s third click, A’s observed order raised error from .04396 to .04691 against B’s own earlier order with the same cue magnitude. This [T-1887 follow-up](../failed/uneven-opening-order.md) used 65 listed returns on seven reused dates, with no final count required. The earlier unsigned forecast is identical under either order.
 
 ## Which prediction are you testing?
 
