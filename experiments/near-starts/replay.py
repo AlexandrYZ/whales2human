@@ -59,7 +59,7 @@ def read(path, found=None):
     with gzip.open(path, "rt") as f:
         rows = list(csv.DictReader(f))
     lag = np.array([float(r["lag"]) for r in rows])
-    count = [collections.Counter(r["end"] for r, g in zip(rows, (lag >= a) & (lag < a + 1), strict=True) if g) for a in range(3)]
+    count = [collections.Counter(r["end"] for r, g in zip(rows, (lag >= a) & ((lag < a + 1) | (a == 2)), strict=True) if g) for a in range(3)]
     print(f"{len(rows)} plants. Planted in second:".ljust(42), "".join(f"{b:>16}" for b in BINS[:3]))
     print("all".ljust(42), "".join(f"{sum(c.values()):>16}" for c in count))
     for e in ENDS:

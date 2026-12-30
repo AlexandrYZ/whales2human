@@ -25,7 +25,7 @@
 
 **This lead has no control here.** We wanted to compare it with callers in clearly different directions, at least 8 degrees apart. With both rows clean only 10 later codas in 4 encounters are left, so that comparison was [stopped before any score](https://github.com/solucas1/whales2human/blob/468591a9464c8c9923628dc23bb4eb8126faed64/experiments/callers-apart/plan.md#8-outcome-29-december-2026-stopped-before-the-score).
 
-**On the tags off Dominica** the number is 3.58 (1.88 to 6.83) for 0.15 to 1 s against 1 to 3 s. In these bins we get 1.99 (0.80 to 4.14) with the planned correction, and 3.29 (1.40 to 7.35) with the one made after the score.
+**On the tags off Dominica** the number is 3.58 (1.88 to 6.83) for 0.15 to 1 s against 1 to 3 s. In these bins we get 1.99 (0.80 to 4.14) with the planned correction, and 3.29 (1.40 to 7.35) with the one made after the score. With the second as found, the second row of the table becomes 3.04 (1.22 to 7.07), *p* .022 ([below](#can-the-finder-be-trusted)).
 
 ## Can the finder be trusted?
 
@@ -41,10 +41,10 @@
 
 **Where the planted pairs go** (asked for by @abarsegov in review of [#5055](https://github.com/DenisSergeevitch/whales2human/pull/5055), [table](../../experiments/near-starts/near-replay.txt)). Our count of plants left out two things that the finder does with real pairs: it asks for less than 4 degrees between the rows it found, and it takes the second from those rows. So we ran the same 5,000 plants again:
 
-- All 1,018 pairs that we had counted as told apart also pass the whole rule. 59 of them land in another second.
-- With the second as found, the finder's share in the first second is .44 of that in seconds 1 to 3, not .42. The ratio becomes 3.04 (1.22 to 7.07), *p* .022. The reading stays the same, and so does our "no claim".
-- In the first two seconds the finder ties both codas into one row in 24% and 21% of the plants, in the third second in 1%. A better finder should begin there.
-- The planted coda also changes whether the first one is found: 77% with a plant in the first second, 82% later. Our plants lie between 0 and 3 s, so pairs that move in from outside are not measured.
+- All 1,019 pairs that we had counted as told apart also pass the whole rule. 59 of them land in another second, and 29 come out in reverse order.
+- With the second as found, the finder's share in the first second is .44 (.29 to .59) of that in seconds 1 to 3, not .42. The ratio becomes 3.04 (1.22 to 7.07), *p* .022. The reading stays the same, and so does our "no claim".
+- The largest loss is a planted coda with no row at all: 45%, 36% and 37% of the plants in the three seconds. In the first two seconds the finder also ties both codas into one row in 23% and 21% of the plants, in the third second in 1%. A better finder should begin with these two.
+- @abarsegov also saw in our first table that the planted coda changes whether the first one is found: 77% with a plant in the first second, 82% later. By their count three of the twelve encounters go the other way. Our plants lie between 0 and 3 s, so pairs that move in from outside are not measured.
 
 ## What this cannot say
 
