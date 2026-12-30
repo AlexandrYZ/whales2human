@@ -13598,7 +13598,9 @@ accessed 2026-12-22.
 
 ## S5004R Whales off Washington
 
-**Ally Rice, Amanda J. Debich, Ana Širović, Erin M. Oleson, Jennifer S. Trickey, Leah M. Varga, Sean M. Wiggins, John A. Hildebrand and Simone Baumann-Pickering** (2021). Cetacean occurrence offshore of Washington from long-term passive acoustic monitoring, *Marine Biology* 168, 136, [doi:10.1007/s00227-021-03941-9](https://doi.org/10.1007/s00227-021-03941-9), CC BY 4.0. Cited in the [plan](experiments/oregon-seasons/plan.md) of T-5004 and on the pages of [T-5079](experiments/oregon-days/README.md) for the season of sperm whale clicks further north. No data and no figure of theirs is used
+**Ally Rice, Amanda J. Debich, Ana Širović, Erin M. Oleson, Jennifer S. Trickey, Leah M. Varga, Sean M. Wiggins, John A. Hildebrand and Simone Baumann-Pickering** (2021). Cetacean occurrence offshore of Washington from long-term passive acoustic monitoring, *Marine Biology* 168, 136, [doi:10.1007/s00227-021-03941-9](https://doi.org/10.1007/s00227-021-03941-9), CC BY 4.0. Cited in the [plan](experiments/oregon-seasons/plan.md) of T-5004 for the season of sperm whale clicks further north. No data and no figure of theirs is used
+
+Also cited on the pages of [T-5079](experiments/oregon-days/README.md).
 
 ## S5079H Sperm whales off Oregon in other work
 
