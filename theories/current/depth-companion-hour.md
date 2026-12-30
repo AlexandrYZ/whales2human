@@ -41,4 +41,6 @@ The plan asked for both differences above zero. Neither is ([output](../../exper
 
 ## What would settle it
 
+The [pooled-donor reanalysis](../../experiments/recheck-depth-hour-pooling/README.md) issues one forecast per arm on these same dates. After distance adjustment and refitting, the pooled companion saved 18.67% of squared error and the pooled hour saved 22.82%. The gap of −4.16 percentage points (−14.16 to +4.80) leaves the pooled ordering unresolved. A new array can test that fixed comparison. @SeiOkami · [#5165](https://github.com/DenisSergeevitch/whales2human/pull/5165)
+
 The same comparison on more days with depth from another array. A difference above zero in a plan fixed before, with the usual depth at the distance taken out, would say that the clicks of a whale of the same minutes tell more than the hour does.

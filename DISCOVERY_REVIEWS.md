@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+
+2026-12-30 · [#5165](https://github.com/DenisSergeevitch/whales2human/pull/5165) · @SeiOkami with OpenAI Codex · No discovery changed. [T-4486 pooling](experiments/recheck-depth-hour-pooling/README.md) shifts the distance-adjusted companion gap to −4.158 pp (−14.157 to +4.795) from +4.448 pp for one random donor. The ordering is unresolved on the same forecast dates.
