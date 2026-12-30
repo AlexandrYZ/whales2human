@@ -1427,6 +1427,8 @@ at each rotation. Use global_id across files and cycle within each.
 
 [T-4427 · When a fourth pulse predicts a second peak](secondary-arrivals/README.md) · @wargoblin · [#4427](https://github.com/DenisSergeevitch/whales2human/pull/4427) · [Recount offline or replay the sound](secondary-arrivals/README.md#replay). On 56 selected MBARC dates, 286/657 short forecasts matched vs 4 and 4 at ±1.5 ms. [A rapid train](secondary-arrivals/example.txt) also fits two predicted peaks. [Open question](../theories/current/secondary-arrivals.md).
 
+[T-5008 · Surface echo or second source?](hawaii-array/README.md) · @wargoblin · [#5008](https://github.com/DenisSergeevitch/whales2human/pull/5008) · [Rebuild the 36 marks](hawaii-array/README.md#one-minute) or [check the vertical design offline](hawaii-array/design.md).
+
 **T-3875 · Early pairs and late echoes** · @eugeneasib · [#3875](https://github.com/DenisSergeevitch/whales2human/pull/3875) · The filter found 210/348 copies and rejected 18/348 distinct trains as echoes. Correlation found 60 copies and rejected 50 distinct trains. No tested condition met both limits. [Report and replay](echo-filter/README.md) · [Plan](echo-filter/plan.md) · [Output](echo-filter/result.txt). Review update. No planned condition reached 80% recall. The primary filter found 210/348 copies and called 18/348 distinct trains echoes. Interleaving frequencies post hoc raised recall to 256/348 (73.6%), still short. Post hoc review by [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/3875#pullrequestreview-6521544270).
 
 ## Directional timing corrections
@@ -1809,6 +1811,8 @@ Both commands report 605 joint dives, 205 dorsal clusters, five frozen dorsal op
 [T-3797 · Signed pitch at the third click](../theories/failed/pitch-clock.md) · [Replay and sources](pitch-clock/README.md) · [Plan](pitch-clock/plan.md). Compare a cycle fitted before a call to recent movement, then add gap order. Change training and testing selection separately. Move all sensor times while keeping cases fixed.
 
 [T-4421 · Random review depth](random-reviews/README.md) · [Plan](random-reviews/plan.md) · [Calibration check](random-reviews/calibration.md) · [#4421](https://github.com/DenisSergeevitch/whales2human/pull/4421). How often must a search ask for more votes to estimate true adjacency at finite variance?
+
+[T-5018 · Five half intervals after row repair](pulse-repair/README.md) · Stereo replay, May sampling reconstruction, case locators, unresolved ranges and a one-lag boundary test.
 
 [T-3808 · Moving source at fixed radius](axis-tolerance/README.md) · [Plan](axis-tolerance/plan.md) · [Result](../theories/current/axis-tolerance.md). Verify posture error bounds and continuous motion with all 226 paired arrivals.
 
@@ -7240,6 +7244,8 @@ See the [T-1869 matched-dive buzz follow-up](../theories/current/orca-buzz-catch
 [Sixteen tags that came off at depth](tag-off/README.md)
 
 [T-4389 · Codas that one tag logged after it came off](tag-off/late-codas.md)
+
+[One mark for two whales: which results depend on it?](shared-click/README.md) · [Plan](shared-click/plan.md) · [Every program](shared-click/results.csv)
 
 [T-1894 · An even step from click to click](scan-step/README.md)
 
@@ -52443,6 +52449,8 @@ eligible coda IDs per sharp case.
 
 [Held-encounter centering audit](recheck-norway-pace-centering/README.md) replays the secondary pace gain and compares early predictions after a suffix-only edit. It runs on the pinned 4,774 pace rows without audio.
 
+[T-1171 · Large changes in click pace](pace-break-risk/README.md) · [#4996](https://github.com/DenisSergeevitch/whales2human/pull/4996). Run `python3 -IB experiments/pace-break-risk/score.py` with NumPy on the same table. Expect 897/2,604 and loss .215117 vs .215047. The [independent check](pace-break-risk/certificate.py) covers missing outcomes for a separate, earlier selection.
+
 **Verify from repository tables alone (no audio or external files required).** Derived per-pair-minute beat scores (`2,601` rows), all `4,774` scored 10-second pace steps (`pace-rows.csv`), and all `999` shifted draws (`shifts.csv`) live in [`experiments/norway-beat/`](norway-beat/README.md) under S09's CC BY 4.0 licence (crediting Rychen et al., WhaleSonic, ETH Zurich, DOI `10.3929/ethz-b-000722140`):
 
 ```sh
@@ -69727,6 +69735,18 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4143 · Overlapping vs. non-overlapping exchange coda duration in S19A (NOT_SUPPORTED)
+
+[Result](../theories/failed/s19a-overlap-vs-nonoverlap-coda-duration.md) · [plan](s19a-overlap-vs-nonoverlap-coda-duration/plan.md) · [scorer](s19a-overlap-vs-nonoverlap-coda-duration/score.py) · [stdlib verifier](s19a-overlap-vs-nonoverlap-coda-duration/check.py). Reuses pinned `S19A` (`S19A.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, one tag view per date) outside the repository.
+
+```bash
+python3 -I experiments/s19a-overlap-vs-nonoverlap-coda-duration/score.py --self-test
+python3 -I experiments/s19a-overlap-vs-nonoverlap-coda-duration/score.py --data-dir "$D" --json-out "$D/t4143.json"
+python3 -I experiments/s19a-overlap-vs-nonoverlap-coda-duration/check.py --data-dir "$D" --score-json "$D/t4143.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.1881`, `p = 0.0070`), and `CHECK_PASS max_diff=0.000e+00`.
+
 ### T-4897 · Closing step ratio ln(ICI6 / ICI5) vs. total duration in 7-click Pacific codas (S02) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s02-7click-ici65-vs-dur.md) · [Frozen plan](s02-7click-ici65-vs-dur/plan.md) · [Score](s02-7click-ici65-vs-dur/score.py) · [Independent check](s02-7click-ici65-vs-dur/check.py) · [PR #4897](https://github.com/DenisSergeevitch/whales2human/pull/4897)
@@ -71021,6 +71041,7 @@ cmp beside.txt experiments/hour-early/beside.txt
 [T-4549 · Same-source lags](lag-budget/README.md) · [Plan](lag-budget/plan.md) · [Proof](lag-budget/proof.md) · [Mixed comparison](lag-budget/mixture.md). Worst-case counts of distinct lag probabilities and examples with over 99% label accuracy.
 [T-4554 · Hidden and omitted marks](shared-denominator/README.md) · [Plan](shared-denominator/plan.md). [Integer bounds](shared-denominator/method.md), [alignment sensitivity](shared-denominator/tradeoff-plan.md) and [counts alone](shared-denominator/relaxation-plan.md).
 [T-4557 · Isolated omissions](hidden-boundary/README.md) · [Plan](hidden-boundary/plan.md). Exact costs for merging blocks, ranked reconstructions, essential gaps on 2 March and a check of the split S19A rows.
+[T-5016 · Which gaps to check together?](bridge-checks/README.md) · [Plan](bridge-checks/plan.md) · [Certificate](bridge-checks/certificate.md) · [Replay](bridge-checks/README.md#replay). Ten checks withstand one lost window and a single contiguous loss shorter than 35.2274 s.
 [T-4559 · Hidden and rejected peaks](held-peaks/README.md) · [Plan](held-peaks/plan.md). Predict a hidden mark on a second recorder, test a one-period error and [add the four omitted recordings](held-peaks/review-plan.md).
 [T-3974 · Role switches under errors](switch-margin/README.md) · [Result](../theories/current/switch-margin.md) · [#3974](https://github.com/DenisSergeevitch/whales2human/pull/3974). Recompute the reference after each edit. Shortest ordered evidence with or without block totals. S19A and Python.
 [T-4890 · Travel time after rotating a source](turning-ray/README.md) · [Plan](turning-ray/plan.md) · [Proof](turning-ray/proof.md) · [Independent check](turning-ray/verify.py). A lower bound from T-4535 and a [frequency disagreement](turning-ray/bands.md).
@@ -71441,3 +71462,61 @@ python3 -I experiments/min-ici-refractory-floor/render_docs.py --check
 ```
 Expect `SELF_TEST_PASS`, `VERDICT=COMPRESSES_BEYOND_IID` (`meta_delta=-0.3387`, `CI95=[-0.5699, -0.1076]`, `p=4.072e-03`, `9/12` negative, `I2=96.1%`), `CHECK_PASS`, and `RENDER_CHECK_PASS`.
 
+## T-3198 What does a hunting whale do after a coda
+
+[Result](../theories/failed/coda-answer.md) · [plan](coda-answer/plan.md) · [rows](coda-answer/rows.csv) · [program](coda-answer/answer.py) · [list](coda-answer/rows.py) by @lemonleks · [inputs with SHA-256](coda-answer/inputs.csv) · [what it can find](coda-answer/gate.txt) and [more of it](coda-answer/more.txt) · [rehearsal](coda-answer/rehearsal.txt) · [outputs of the score](coda-answer/scored/README.md)
+
+**Scored once,** on 28 December 2026 by @lemonleks's team. The first steps look at nothing within 20 s of a true moment. The [last ones](#t-3198-the-score-again) repeat the score. Python 3.9 or later with numpy, scipy and duckdb. 222 MB of click tables are fetched into your folder.
+
+```sh
+E=experiments/coda-answer; D=your-folder
+python3 -I $E/answer.py fetch $D
+python3 -I $E/answer.py gate $D          # eleven minutes, six processes, gate.txt
+python3 -I $E/answer.py detector $D      # a quarter of a minute, detector.txt
+python3 -I $E/answer.py rehearse $D      # a minute, rehearsal.txt and two lists of listeners and courses
+python3 -I $E/more.py $D your-work-folder # 45 minutes, more.txt: other lists, late answers, more tries, the moments never looked at alone
+python3 -I $E/unseen.py rehearse $D      # a minute, unseen.txt: the moments that somebody had looked at apart from the others
+python3 -I $E/aside.py planted $D        # half a minute, the first part of aside.txt: silent, or gone to the side?
+python3 -I $E/aside.py rehearse $D       # two minutes, its second part
+python3 -I $E/neighbour.py $D            # half a minute, neighbour.txt: can a neighbour's clicks fill a real pause?
+```
+
+Expect `Moved moments only. 129 recordings, 445 rows, 27 encounters`. No manual step. `answer.py list` makes the rows with a slow end again and `rows.py` adds those found without asking for a rhythm. The lists that they need are named in [inputs.csv](coda-answer/inputs.csv), with [seconds.csv](coda-answer/seconds.csv).
+
+### T-3198 the score again
+
+```sh
+E=experiments/coda-answer; D=your-folder          # the folder made by fetch
+python3 -I $E/answer.py score $D                  # a minute: scored/answer.txt
+python3 -I $E/same_rows.py score $D               # a minute: scored/same_rows.txt
+python3 -I $E/unseen.py score $D                  # a minute: scored/unseen.txt
+python3 -I $E/aside.py score $D                   # a minute: scored/aside.txt
+PLAN=$E DATA=$D python3 -I $E/scored/second.py real # two minutes, needs numba too: scored/second.txt
+```
+
+Each prints its file in [scored](coda-answer/scored/README.md), byte for byte. `answer.py score` also writes `score-listeners.csv` and `score-courses.csv` beside itself, equal to those in `scored`. `second.py` leaves its counts, 17 MB, in `scored/real-counts.npz`.
+
+### T-3198 the spread of chance and the corrected p, without any clicks
+
+[encounters.csv.gz](coda-answer/scored/encounters.csv.gz) has the sum and the number of cases of every encounter, for each outcome, at the true times and at each of the 999 shifts.
+
+```sh
+E=experiments/coda-answer; D=your-folder          # D only for the last two steps
+python3 -I $E/encounters.py check                 # a second: scored/encounters.txt
+python3 -I $E/encounters.py make $D               # half a minute: the table again, from the clicks
+python3 -I $E/encounters.py second $D             # two minutes, needs numba: scored/encounters-second.txt
+```
+
+Expect `12 of these 12 lines stand in scored/answer.txt`.
+
+### T-3198 the clicks of 18 recordings from the sound
+
+111 of the 129 recordings are in the tables of [T-2986](#who-clicked-when). The other 18, with 84 of the 445 codas, 77 of the 402 listeners and 23 of the 72 silences, are in the table `blake-codas-clicks.parquet` of [T-3099](#t-3099-listeners-on-the-sea-floor). [sound.csv](coda-answer/sound.csv) names their files in NOAA's public bucket `noaa-passive-bioacoustic`, with size, MD5 as the bucket gives it and SHA-256.
+
+```sh
+E=experiments/coda-answer; D=your-folder          # with the tables that answer.py fetch has put there
+python3 -I $E/from_sound.py make $D 3             # half a minute, 452 MB pass through, no sound is kept. Needs numba and soundfile too
+python3 -I $E/from_sound.py compare $D            # a second: scored/from_sound.txt
+```
+
+It runs the steps of [hear.py](coda-listeners/hear.py) and [longer.py](coda-listeners/longer.py) `clicks`, which made the table. Expect 46,412 clicks, all of them the same in all 12 columns, and the same listeners. We had Python 3.15, numpy 2.5.5, scipy 1.18.1 and numba 0.68.1 on an Apple processor. If a click comes out otherwise on another one, the last step says so.
