@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
+from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 import hashlib
@@ -36,7 +37,7 @@ def load_rows():
     if hashlib.sha256(raw).hexdigest() != SHA256:
         raise ValueError("Pinned export digest mismatch")
     reader = csv.DictReader(io.StringIO(raw.decode("utf-8")), delimiter="\t")
-    required = set(KEY_COLUMNS) | {"iso_week"}
+    required = set(KEY_COLUMNS) | {"iso_week", "block_utc"}
     required.update(f"{half}_{field}" for half in HALVES
                     for field in ("ipi_ms", "q", "alt_ms", "alt_q"))
     if not required.issubset(reader.fieldnames or ()):
@@ -125,6 +126,23 @@ def make_case(line, row):
     }
 
 
+def recording_week_diagnostic(rows, cases):
+    """Check published group labels against actual block UTC, without changing groups."""
+    development = []
+    mismatches = []
+    for (_, row), case in zip(rows, cases, strict=True):
+        year, week, _ = datetime.fromisoformat(row["block_utc"]).isocalendar()
+        label = f"{year}-W{week:02}"
+        if label in DEV_WEEKS[case["ocean"]]:
+            development.append(case)
+        if label != case["week"]:
+            mismatches.append(case)
+    print(f"Known development-week seam: all={len(development)}"
+          f" complete={sum(case['clear'] == 4 for case in development)}")
+    print(f"Printed week differs from block UTC: all={len(mismatches)}"
+          f" complete={sum(case['clear'] == 4 for case in mismatches)}")
+
+
 def panel(cases):
     grouped = defaultdict(list)
     for case in cases:
@@ -174,7 +192,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", action="store_true", help="print track classifications as JSON lines")
     args = parser.parse_args()
-    cases = [make_case(line, row) for line, row in load_rows()]
+    rows = load_rows()
+    cases = [make_case(line, row) for line, row in rows]
     if args.cases:
         for case in cases:
             print(json.dumps(case, sort_keys=True, separators=(",", ":")))
@@ -207,9 +226,7 @@ def main():
         harmonic = sum(case["harmonic"] for case in members)
         print(f"{category} diagnostics: n={len(members)} alternate_clear={len(members) - alt_counts['incomplete']}"
               f" alternate_same={alt_counts[category]} harmonic={harmonic}")
-    development = [case for case in cases if case["week"] in DEV_WEEKS[case["ocean"]]]
-    print(f"Known development-week seam: all={len(development)}"
-          f" complete={sum(case['clear'] == 4 for case in development)}")
+    recording_week_diagnostic(rows, cases)
 
     weeks = omissions(complete, "week")
     deployments = omissions(complete, "deployment")

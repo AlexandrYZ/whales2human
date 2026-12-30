@@ -8743,3 +8743,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-30 · @SeiOkami with Codex · [#5179](https://github.com/DenisSergeevitch/whales2human/pull/5179) · No discovery changed. [T-3412 · Path and time in pulse-spacing discrepancies](theories/current/dual-path-ipi-modes.md) found 51 concordant and 10 unresolved tracks out of 61 four-clear tracks, with zero resolving as either path or chronological changes. Same published sample as #4842.
