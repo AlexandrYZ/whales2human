@@ -137,11 +137,12 @@ Use the [pinned repair directory](https://github.com/sergey-nechaev/whales2human
 from #4592. Only mend.py and rows.csv are needed from that directory.
 Keep this checkout’s experiments/foreign-history/score.py for the cross-check.
 
-```sh
+```bash
+set -o pipefail
 d=experiments/foreign-boundary
 python3 -I "$d/recount.py" /path/dswp-2014-2016-retagged-maor-2025.csv \
-  /path/sperm-whale-dialogues.csv /path/s19a-rows > /tmp/foreign-recount.txt
-diff -u "$d/result.txt" /tmp/foreign-recount.txt
+  /path/sperm-whale-dialogues.csv /path/s19a-rows |
+  diff -u "$d/result.txt" -
 ```
 
 The program checks all four SHA-256 digests, runs the repairs in a
