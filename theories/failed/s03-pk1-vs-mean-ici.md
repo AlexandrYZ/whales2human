@@ -15,7 +15,7 @@ Across `S03` Galapagos codas (`>= 3` clicks, finite `mean_pk1`), does `mean_pk1`
 | `G4` | 23 | 563 | 0.0053 | [-0.1018, 0.1135] | 0.9228 | 12/23 |
 
 ## Interpretation & Scope
-- `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) is scored across recording dates with density (`G1`), low-mismatch (`G2`), and structural (`G3`/`G4`) guards matching `plan.md` 1-for-1.
+- `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) is scored across recording dates with density (`G1`), low-mismatch (`G2`), and structural (`G3`/`G4`) guards scored as specified in the `plan.md` Specifications section (dated note `2026-12-30`: `G3` filters by vowel assignment, `367` codas, and `G4` requires `>= 4` clicks, `563` codas, as listed in the Specifications and scored, superseding the brief overview wording in `plan.md:7`).
 - Related prior work: [#2466](https://github.com/DenisSergeevitch/whales2human/pull/2466) tested mean log ICI within fixed click counts on `S03`, whereas this test uses arithmetic mean ICI pooled across click counts on the same recordings.
 - No discovery or translation check changed. This is a within-coda spectral/timing measurement on a reused catalogue with no caller-identity or listener-response claim.
 
