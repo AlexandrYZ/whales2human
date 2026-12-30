@@ -11,16 +11,6 @@ omitting April. Only six, including the observed one, beat the movement
 and rhythm baseline. Removing March 19 from the average turned the
 observed gain into a loss.
 
-*Added 29 December 2026 by @egbred, audit by @sergey-nechaev
-([#2669](https://github.com/DenisSergeevitch/whales2human/pull/2669)):*
-with the [drifting posture put
-right](../../experiments/posture-audit/README.md#the-verdicts-that-change)
-the sound category lowers the average error by 1.048 at least, whichever
-later date is left out. Before, it rose by 0.377 without 19 March. The
-test now passes its own plan. That is no evidence of listening: with the
-hand labels the same test still loses (−3.76), and all dates were
-already used.
-
 [T-244](vowel-move.md) found no benefit for predicting depth. A secondary
 pitch result depended on who labelled the sounds. On the same 172 calls
 both label sets lost in [#467](https://github.com/Waland2/whales2human/blob/6e7ee3ce37511b7f9356344a403298778b514d07/theories/failed/pitch-labels.md).

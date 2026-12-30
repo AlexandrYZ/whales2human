@@ -66,7 +66,7 @@ Omissions also hold the forecasts fixed.
 | Future minus earlier | +.001875 | +.000016 to +.003729 | +.001231 to +.002578 |
 | Future vs log A₁ | +.000201 | −.000870 to +.001207 | −.000155 to +.000558 |
 
-*Added 29 December 2026 by @egbred, audit by @sergey-nechaev
+*Added 30 December 2026 by @egbred, audit by @sergey-nechaev
 ([#3765](https://github.com/DenisSergeevitch/whales2human/pull/3765)):*
 with the [drifting posture put
 right](../../experiments/posture-audit/README.md#every-line-not-only-the-one-that-decides)

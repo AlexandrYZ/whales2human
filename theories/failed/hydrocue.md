@@ -12,8 +12,6 @@ Exploratory follow-up to [T01](../current/dive-intention.md) and [#743](https://
 | H2 | Later acceleration changes | 0.34% / 1.28% loss | Failed |
 | H3 | More recovery of original direction | 2.02% saving then 5.20% loss, four negative development slopes | Failed |
 
-*Added 29 December 2026 by @egbred, audits by @sergey-nechaev ([#3765](https://github.com/DenisSergeevitch/whales2human/pull/3765), [#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118)):* with the [drifting posture put right](../../experiments/posture-audit/README.md#every-line-not-only-the-one-that-decides) H3 lowers the error by .85% on the development dates and .40% on the later ones, and H1 raises it by .78% and 1.27%. With the [wrong compasses repaired](../../experiments/compass-audit/README.md) instead, H3 lowers it by 1.45%, then raises it by 6.30%. The plan asks for 2% on both, so all three still fail.
-
 ## Design
 
 An unfamiliar opening could make the next click harder to anticipate. A potential listener might break its ongoing turn, move later or briefly turn away and back. The [original width analysis](https://github.com/DenisSergeevitch/whales2human/pull/743) motivated this cue. Its authors have since withdrawn the transfer result and left the local result open. This is a new local estimator. We cannot measure what the wearer expected.

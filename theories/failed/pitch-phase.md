@@ -153,7 +153,7 @@ verify a direct path, rule out echoes or establish hearing.
   development pairs and fell to −.1054 on 30 later pairs. Only one
   development match and **no** later match had a partner credit left.
 
-  *Added 29 December 2026 by @egbred, audit by @sergey-nechaev
+  *Added 30 December 2026 by @egbred, audit by @sergey-nechaev
   ([#3765](https://github.com/DenisSergeevitch/whales2human/pull/3765)):*
   with the [drifting posture put
   right](../../experiments/posture-audit/README.md#every-line-not-only-the-one-that-decides)

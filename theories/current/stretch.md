@@ -66,7 +66,7 @@ inconclusive category. Dropping dates in table order left −0.009°,
 +0.060° and +0.068°. These are sensitivity checks on three encounters.
 Repeated calls and two recordings per call do not supply extra dates.
 
-*Added 29 December 2026 by @egbred, audit by @sergey-nechaev
+*Added 30 December 2026 by @egbred, audit by @sergey-nechaev
 ([#3765](https://github.com/DenisSergeevitch/whales2human/pull/3765)):*
 with the [drifting posture put
 right](../../experiments/posture-audit/README.md#every-line-not-only-the-one-that-decides)
