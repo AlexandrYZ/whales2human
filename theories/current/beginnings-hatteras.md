@@ -36,6 +36,8 @@ Intervals are 95% over whole weeks. A standard-library recount gave the same cal
 
 The published beginning list was rebuilt from the click file before scoring. Both lists have the same 214 starts, and every field agrees. The published list was scored.
 
+On 30 December 2026, after the [maintainer review](https://github.com/DenisSergeevitch/whales2human/pull/4988#pullrequestreview-6555381632), the input check was changed to skip the pins of two guides that no program reads, because one of them had been edited. The checksums stay on record, every table and program is still checked, and a full replay gave the same results ([notes](../../experiments/hatteras-beginnings/notes.md)).
+
 Without days of empty `kind`, the uncounted corrected share is 65.2% of 139. Without July and August 2019 it is 70.8% of 156. Without the largest week, 25 beginnings from 25 to 31 July 2019, it is 69.9% of 189. The odd weeks give 70.5% and the even weeks 70.7%. Vote 2 would not carry over even if calibration had passed: the published list has 22 beginnings under the rougher rule, below the floor of 50.
 
 ## What this does not show

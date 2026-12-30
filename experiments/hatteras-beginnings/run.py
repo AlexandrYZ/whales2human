@@ -1,14 +1,18 @@
 """Run T-3944's search unchanged at HAT2018-501. Start in the root of the repository.
 
     python3 experiments/hatteras-beginnings/run.py check CLICKS
+    python3 experiments/hatteras-beginnings/run.py guides
     python3 experiments/hatteras-beginnings/run.py pick  CLICKS WORK
     python3 experiments/hatteras-beginnings/run.py cut   WORK JOBS
     python3 experiments/hatteras-beginnings/run.py search CLICKS WORK OUT JOBS
     python3 experiments/hatteras-beginnings/run.py around CLICKS OUT
 
 CLICKS holds HAT2018-501.parquet. WORK is a folder outside the repository for the cut sound.
-OUT receives odd/ and even/ with the tables of gate.py, beside.py, other.py and near.py."""
-import csv, gzip, hashlib, json, multiprocessing, pathlib, sys
+OUT receives odd/ and even/ with the tables of gate.py, beside.py, other.py and near.py.
+
+check stops if any data or program pin of inputs.sha256 differs. It skips the two guides, which no program reads.
+guides compares those two pins with the text at the main revision the plan was based on (needs git history)."""
+import csv, gzip, hashlib, json, multiprocessing, pathlib, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "turn-to-starter")]
@@ -23,11 +27,27 @@ for m in (gate, beside, near):
 gate.SOUND = SOUND
 HALVES = ("even", "odd")
 HOSTS = 75
+GUIDES = ("tools/whale-minutes.md", "tools/whale-north.md")
+PINNED_AT = "8eceb7bbb24ce91930b75a7c737e2b0a26f79d09"
+
+
+def pins():
+    return [line.split("  ") for line in (HERE / "inputs.sha256").read_text().splitlines()]
+
+
+def guides():
+    for digest, path in pins():
+        if path not in GUIDES: continue
+        old = subprocess.run(["git", "show", f"{PINNED_AT}:{path}"], capture_output=True)
+        if old.returncode: sys.exit(f"revision {PINNED_AT} is not in this clone; fetch it to check {path}")
+        if hashlib.sha256(old.stdout).hexdigest() != digest: sys.exit(f"guide differs at {PINNED_AT}: {path}")
+        now = hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+        print(f"{path} as pinned at {PINNED_AT[:10]};", "unchanged here" if now == digest else f"edited since, now {now}")
 
 
 def check(clicks):
-    for line in (HERE / "inputs.sha256").read_text().splitlines():
-        digest, path = line.split("  ")
+    for digest, path in pins():
+        if path in GUIDES: continue
         p = pathlib.Path(clicks) / path[7:] if path.startswith("CLICKS/") else pathlib.Path(path)
         if hashlib.sha256(p.read_bytes()).hexdigest() != digest:
             sys.exit(f"changed input: {path}")
@@ -100,6 +120,6 @@ def search(clicks, work, out, jobs):
 
 
 if __name__ == "__main__":
-    steps = dict(check=check, pick=pick, cut=cut, search=search, around=around)
+    steps = dict(check=check, guides=guides, pick=pick, cut=cut, search=search, around=around)
     if len(sys.argv) < 2 or sys.argv[1] not in steps: sys.exit(__doc__)
     steps[sys.argv[1]](*sys.argv[2:])
