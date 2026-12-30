@@ -14,7 +14,9 @@ T-5110 · [#5110](https://github.com/DenisSergeevitch/whales2human/pull/5110) ·
 
 **The cause.** All [16 conflicts of T-4710](../../experiments/eight-ms-veto/conflicts.txt) differ by 8.06 to 11.81 ms and pass both the distance limit and the ±2 s window. So do all seven conflicts on the other dates. The physical checks therefore cost nothing at this step, and the whole 1.91-point loss was recoverable with them in place.
 
-**Why falling back loses.** A hit means landing within 4 ms. Two estimates more than 8 ms apart cannot both be hits, but one can. In T-4710 one witness was right in 15 of 16 conflicts, witness 1 in seven and witness 2 in eight. Local tempo was right once. The slot number carries no information about which witness to trust, it is only the cyclic order of the buoys.
+**Why falling back loses.** A hit means landing within 4 ms. Two estimates more than 8 ms apart cannot both be hits, but one can. In T-4710 one witness was right in 15 of 16 conflicts, witness 1 in seven and witness 2 in eight. Local tempo was right once.
+
+**These are not 16 separate events** (added after the first version of this page, [counts](../../experiments/eight-ms-veto/odd_buoy.txt)). In the 15 conflicts one buoy was off while the other was right, and the same odd mark spoiled the estimate for several targets. Counting that mark once leaves **eight separate clicks on three dates**. On each date it was always the same buoy: A on 18 December, D on 29 December, B on 2 January. The other dates add two separate clicks on 15 December, one at B and one at C. We do not know why a buoy goes off. It may have picked a reflection or a different pulse. The slot number carries no information about which witness to trust, it is only the cyclic order of the buoys.
 
 **On the dates that suggested the change** (after the fact, [counts](../../experiments/eight-ms-veto/old_dates.txt)), using witness 2 in a conflict gives 316 hits of 452 instead of 309, and a gain of 6.49 points over the best single rule instead of 4.58. Witness 1 gives 315 and 6.35. Both would clear the five-point goal, but these dates chose the rule and cannot confirm it.
 
@@ -27,7 +29,9 @@ T-5110 · [#5110](https://github.com/DenisSergeevitch/whales2human/pull/5110) ·
 | 30 November, 10, 11 and 14 | 0 | 0 | | | |
 | Total | 137 | 7 | 103 | 104 | 104 |
 
-The plan required ten conflicts on three dates, and pairs on five dates. We have seven on two, and pairs on two. **Both planned questions are inconclusive.** With equal weight per date the new rule scores 15.92 points lower, which is one lost hit among the three pairs of 7 December. Without that date it is 1.49 points higher. Neither number should be used. One witness was right in four of the seven conflicts, local tempo in one.
+The plan required ten conflicts on three dates, and pairs on five dates. It counted trials, which was too lenient, because one odd mark can produce several. We have seven on two, and pairs on two. **Both planned questions are inconclusive.** With equal weight per date the new rule scores 15.92 points lower, which is one lost hit among the three pairs of 7 December. Without that date it is 1.49 points higher. Neither number should be used. One witness was right in four of the seven conflicts, local tempo in one.
+
+**Can the remaining buoy tell which one is off?** Also after the fact, [counts](../../experiments/eight-ms-veto/third_buoy.txt). It had an unambiguous history and an offer in only 5 of 23 conflicts. Within 8 ms it supported just the right witness in three, both witnesses in one, and in the last neither witness was right. That is too few to judge, and coverage is the main obstacle.
 
 ## Limits
 
@@ -35,4 +39,6 @@ The six dates are new for this rule, not untouched. We had scored [another rule]
 
 ## What would settle it
 
-Take dates used in neither study with at least three working buoys. Count side-only conflicts first, and open the fourth channel only once there are ten on three dates. Conflicts were 16 of 452 and 7 of 137 pairs, so expect to need a few hundred pairs. A better rule would say *which* witness to trust from information available before the outcome, for example how steadily each one tracked the previous three intervals. Always taking a fixed slot can recover only about half of these cases.
+At least ten **separate** odd marks on three new dates, counted from the side channels before the fourth is opened. The useful question is no longer which slot to trust but which buoy is off, for example by checking whether it disagrees with several neighbours at once.
+
+This archive probably cannot supply that. Of the dates used neither here nor in T-4710 or T-4908, its [catalogue](../../SOURCES.md#s09-whalesonic) mentions sperm whales with at least three buoys on only three: 21 December (isolated clicks), 22 December (three buoys, so none remains to arbitrate) and 12 January (speaker tests). We have not opened them. More minutes from dates already used would add pairs, not independent dates. Another array with four or more synchronized receivers would be a better test.
