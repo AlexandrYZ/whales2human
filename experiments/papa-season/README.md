@@ -56,9 +56,11 @@ None of this has a verdict ([output](told.txt), [after the count](after.txt)):
 
 ## What is in the count
 
-Of the 3,450 files of these summers and winters 18 lie outside the dates that the makers call good. The other 3,432 give 13,728 pieces, the first 800 s of each file of four hours. 68 were set aside: 6 at the end of the scale, 33 with the beat of a clock, 30 with a thump, one of them for two reasons. 379 of August 2020 are not compared, 16 days with a new instrument. That leaves 13,281.
+Of the 3,450 files of these summers and winters 18 lie outside the dates that the makers call good. The other 3,432 give 13,728 pieces, the first 800 s of each file of four hours. 68 were set aside: 6 at the end of the scale, 33 that fit a steady beat, 30 with a thump, one of them for two reasons. 379 of August 2020 are not compared, 16 days with a new instrument. That leaves 13,281.
 
 Two rules that the plan does not say clearly: the summer of 2022 ends on 23 August, a day before the good sound does, and a noise is rounded down to its class of 1 dB. Rounded to the nearest the difference is +8.4 points.
+
+The steady beat was meant to find clocks. But a short even row fits one, too, [as we saw later](../perth-canyon/README.md#what-the-rows-are-like). With the 33 pieces in the count the difference is +8.4 points as well.
 
 ## What it cannot tell
 
