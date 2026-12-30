@@ -9,8 +9,9 @@ the checkout. The numbers in commands.csv are those of main at 4ba6d7d26. About 
 of disk for the copies of the repository in WORK. A few of the programs start several processes of their own.
 
 CAUTION: this runs programs of many authors. On macOS they have no network and write only to their own folder, but they can open every file
-that you can open, except in six folders of your home (.ssh, .aws, .config, .claude, Library/Keychains, Documents). On other systems nothing
-stops them. Run only commands that you trust, on a machine or in a container without credentials. For a new audit take tools/rerun.py.
+that you can open, except in six folders of your home (.ssh, .aws, .config, .claude, Library/Keychains, Documents), and the keychain can
+give them passwords. On other systems nothing stops them. Run only commands that you trust, on a machine or in a container without
+credentials. For a new audit take tools/rerun.py.
 """
 import csv
 import json
@@ -262,6 +263,21 @@ def run_block(work, root, names, all_steps):
             for k, s in enumerate(todo)]
 
 
+MARK, MADE = "made-by.txt", "experiments/fault-audit/audit.py of whales2human made this folder. It writes and removes files in it.\n"
+
+
+def ours(work):
+    """Did this audit make the folder? Then MARK says so. A WORK from before 30 December 2026 has no MARK, but results in `runs`, and all have the
+    form that this audit gives them."""
+    try:
+        if (work / MARK).exists():
+            return (work / MARK).read_text() == MADE
+        found = [json.loads(f.read_text()) for f in (work / "runs").glob("*.json")]
+        return bool(found) and all(r.keys() == {"page", "line", "steps"} and {"raw", "mended"} <= r["steps"][0].keys() for r in found)
+    except (OSError, ValueError, LookupError, TypeError, AttributeError):
+        return False
+
+
 def run(root, work, part=""):
     direct, depth, programs = readers()
     all_blocks, number = blocks(depth, programs)
@@ -270,9 +286,11 @@ def run(root, work, part=""):
     for f in root.rglob("*"):
         names.setdefault(f.name, f)
     wanted = {n for k, n in number.items() if part in k[0]}
-    if work.exists() and any(work.iterdir()) and not (work / "runs").is_dir():
-        sys.exit("WORK is not empty and was not made by this audit. Take a new folder.")      # the audit removes folders in it
-    (work / "runs").mkdir(parents=True, exist_ok=True)
+    if work.is_dir() and any(work.iterdir()) and not ours(work):
+        sys.exit("WORK is not empty and was not made by this audit. Take a new folder.")      # the audit writes and removes files in it
+    work.mkdir(parents=True, exist_ok=True)
+    (work / MARK).write_text(MADE)
+    (work / "runs").mkdir(exist_ok=True)
     if not (work / "repo").exists():
         (work / "repo").mkdir()
         tar = subprocess.run(["git", "archive", "HEAD"], capture_output=True, check=True).stdout

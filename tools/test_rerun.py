@@ -1,4 +1,5 @@
-"""Checks rerun.py on a small made-up repository. Run from anywhere: python3 tools/test_rerun.py [--unfenced]"""
+"""Checks rerun.py on a small made-up repository, and that it and our two audits leave folders alone that they did not make. Run from
+anywhere: python3 tools/test_rerun.py [--unfenced]"""
 import csv
 import hashlib
 import json
@@ -9,6 +10,7 @@ import tempfile
 from pathlib import Path
 
 TOOL = Path(__file__).resolve().with_name("rerun.py")
+FAULT, OFF = (TOOL.parents[1] / "experiments" / n / "audit.py" for n in ("fault-audit", "off-whale-audit"))
 GOOD, OTHER, FIXED = "1\n2\n3\n", "7\n8\n", "1\n2\n4.0\n"
 HASH = hashlib.sha256(GOOD.encode()).hexdigest()
 PROGRAMS = {
@@ -51,6 +53,9 @@ PROGRAMS = {
     "links.py": "import os,sys\nopen(sys.argv[1]).read()\nos.symlink(sys.argv[2],os.environ['TMPDIR']+'/link.txt')\n"
                 "try: print(open(sys.argv[2]).read())\nexcept OSError: print('closed')\n",
     "over.py": "import sys\nprint('over',open(sys.argv[1]).read())\n",
+    # asks a keychain of a Mac for a password
+    "keys.py": "import subprocess,sys\nopen(sys.argv[1]).read()\nask=['/usr/bin/security','find-generic-password','-s','made-up','-w',sys.argv[2]]\n"
+               "print(subprocess.run(ask,capture_output=True,text=True).stdout if sys.platform=='darwin' else 'no Mac')\n",
     # asks for the input in capitals, and for its published size: a Mac opens a.txt for that
     "capitals.py": "import os,sys\nf=sys.argv[1].replace('a.txt','A.TXT')\nassert os.path.getsize(f)==6\nprint(open(f).read())\n",
     "leak.py": "import sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\ntry: Path(sys.argv[1]).write_text('spoiled'); print('wrote')\nexcept OSError: print('kept')\n",
@@ -58,7 +63,7 @@ PROGRAMS = {
 PAGE = """# Page
 ```sh
 D=/path/to/inputs
-""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py", "folder.py", "handed.py", "alone.py", "own.py", "links.py", "over.py")) + """
+""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py", "folder.py", "handed.py", "alone.py", "own.py", "links.py", "over.py", "keys.py")) + """
 python3 experiments/other.py "$D/b.txt"
 python3 experiments/folder.py S09
 python3 experiments/handed.py experiments/load9.py "$D/a.txt"
@@ -66,6 +71,7 @@ python3 experiments/own.py "$D/a.txt" S09_NEW
 python3 experiments/make.py "$D/a.txt" /tmp/made.txt
 python3 experiments/use.py /tmp/made.txt
 python3 experiments/slow.py "$D/a.txt" | python3 experiments/after.py
+python3 experiments/keys.py "$D/a.txt" KEYCHAIN
 python3 experiments/links.py "$D/a.txt" SECRET
 python3 experiments/over.py "$D/a.txt" > /tmp/link.txt
 ```
@@ -73,7 +79,7 @@ python3 experiments/over.py "$D/a.txt" > /tmp/link.txt
 EXPECT = {"mean.py": "differs", "pinned.py": "differs", "pinned2.py": "differs", "sized.py": "differs", "count.py": "same", "other.py": "not read", "chance.py": "same",
           "make.py": "differs", "use.py": "differs", "stops.py": "stops", "pool.py": "differs", "broken.py": "error", "leak.py": "same", "sets.py": "same", "temp.py": "same", "deep.py": "error", "folder.py": "differs",
           "pins.py": "differs", "load9.py": "differs", "bypath.py": "differs", "handed.py": "differs", "own.py": "differs",
-          "slow.py": "too slow", "after.py": "too slow", "links.py": "same", "over.py": "differs"}
+          "slow.py": "too slow", "after.py": "too slow", "links.py": "same", "over.py": "differs", "keys.py": "same"}
 
 with tempfile.TemporaryDirectory() as t:
     t = Path(t).resolve()
@@ -86,7 +92,8 @@ with tempfile.TemporaryDirectory() as t:
     home = t / "home"                                              # stands for the home of the reader, with a file that no program may see
     home.mkdir()
     (home / "secret.txt").write_text("a made-up secret\n")
-    (repo / "page.md").write_text(PAGE.replace("SECRET", str(home / "secret.txt")))
+    chain = t / "made-up.keychain-db"                              # a keychain made for this test, with one made-up password, outside that home
+    (repo / "page.md").write_text(PAGE.replace("SECRET", str(home / "secret.txt")).replace("KEYCHAIN", str(chain)))
     (inputs / "a.txt").write_text(GOOD)
     (inputs / "b.txt").write_text(OTHER)
     alike = (inputs / "A.TXT").exists()                            # are names that differ only in capitals one file here?
@@ -98,7 +105,13 @@ with tempfile.TemporaryDirectory() as t:
     git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false"]
     for c in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "x"]):
         subprocess.run(git + c, cwd=repo, check=True)
-    run = lambda *a: subprocess.run([sys.executable, str(TOOL), *a], cwd=repo, capture_output=True, text=True, env={**os.environ, "HOME": str(home)})
+    start = lambda *a: subprocess.run([sys.executable, *map(str, a)], cwd=repo, capture_output=True, text=True, env={**os.environ, "HOME": str(home)})
+    run = lambda *a: start(TOOL, *a)
+    security = lambda *a: subprocess.run(["/usr/bin/security", *a, str(chain)], capture_output=True, text=True, env={**os.environ, "HOME": str(home)})
+    if sys.platform == "darwin":
+        security("create-keychain", "-p", "x")
+        security("add-generic-password", "-s", "made-up", "-a", "x", "-w", "a made-up password")
+        assert "a made-up password" in security("find-generic-password", "-s", "made-up", "-w").stdout, "no keychain could be made for the test"
     for fix in (f"fixed={fixed}", f"nothing={nothing}"):           # the second is added to the runs of the first
         r = run("run", str(t / "work"), str(inputs), fix, "--jobs", "2", "--limit", "12", *sys.argv[1:])
     assert r.returncode == 0, r.stdout + r.stderr
@@ -115,7 +128,9 @@ with tempfile.TemporaryDirectory() as t:
     assert (inputs / "a.txt").read_text() == GOOD and (fixed / "a.txt").read_text() == FIXED
     assert (home / "secret.txt").read_text() == "a made-up secret\n", "written through a link"
     if "--unfenced" not in sys.argv:
-        assert not [f.name for f in (t / "work/runs").iterdir() if "a made-up secret" in f.read_text()], "read through a link"
+        printed = [f.read_text() for f in (t / "work/runs").iterdir()]
+        assert not [x for x in printed if "a made-up secret" in x], "read through a link"
+        assert not [x for x in printed if "a made-up password" in x], "read from a keychain"
     assert "+mean 2.3" in run("show", str(t / "work"), "fixed", "mean").stdout
     assert now["own.py"]["note"].startswith("partly tested: S09_NEW"), now["own.py"]
     if alike:                                                      # a WORK from before #4618 holds the name as the program asked for it
@@ -133,8 +148,39 @@ with tempfile.TemporaryDirectory() as t:
     bad.mkdir()
     (bad / "typo.txt").write_text("")
     assert "not in INPUTS" in run("run", str(t / "work2"), str(inputs), f"bad={bad}", *sys.argv[1:]).stderr
-    mine = t / "mine/w0/OUT/notes.txt"                             # a folder of the reader with the names that the tool uses
-    mine.parent.mkdir(parents=True)
-    mine.write_text("keep")
-    assert "Take a new folder" in run("run", str(t / "mine"), str(inputs), f"fixed={fixed}", *sys.argv[1:]).stderr and mine.read_text() == "keep"
+
+    # Folders of the reader with the names that the programs use: each program refuses them and changes nothing in them
+    held = lambda d: {str(f.relative_to(d)): f.read_text() for f in d.rglob("*") if f.is_file()}
+    fix, mark = [f"fixed={fixed}", *sys.argv[1:]], "made-by.txt"
+    calls = {"runner": lambda d: run("run", d, inputs, *fix), "fault audit": lambda d: start(FAULT, "run", inputs, d),
+             "off-whale audit": lambda d: start(OFF, "run", inputs, inputs, d), "its table": lambda d: start(OFF, "table", d),
+             "its copy": lambda d: start(OFF.with_name("cut.py"), "make", inputs, d)}
+    plain = {"w0/OUT/notes.txt": "keep", "w0/repo/notes.txt": "keep", "inputs.json": '["keep"]', "commands.csv": "keep"}
+    result = {"page": "page.md", "line": 3, "steps": [{"id": [0]}]}
+    for n, more in enumerate(({}, {"runs/notes.txt": "keep"}, {"runs/0000.json": '{"loss": 1}', "changed.json": '{"plain": []}', "plain.hashes": "{}"},
+                              {"runs/0000.json": json.dumps(result), "changed.json": '["keep"]'}, {"runs/notes.txt": "keep", mark: "keep"})):
+        for f, text in (plain | more).items():
+            (t / f"mine{n}" / f).parent.mkdir(parents=True, exist_ok=True)
+            (t / f"mine{n}" / f).write_text(text)
+        for name, call in calls.items():
+            r = call(t / f"mine{n}")
+            assert r.returncode and ("Take a new folder" in r.stderr or "Nothing was written" in r.stderr) and held(t / f"mine{n}") == plain | more, (name, more, r)
+
+    # Its own folder goes on, also one from before 30 December 2026, which has no mark. The folder of another program does not
+    before = held(t / "work/runs")
+    assert (t / "work" / mark).exists()
+    (t / "work" / mark).unlink()
+    r = run("run", t / "work", inputs, *fix)
+    assert r.returncode == 0 and ", 0 blocks to run" in r.stdout and (t / "work" / mark).exists() and held(t / "work/runs") == before, r
+    for name, passes in (("fault audit", ("raw", "mended")), ("off-whale audit", ("whole", "cut", "equal"))):
+        d = t / name.replace(" ", "-")
+        for old in (False, True):
+            if old:
+                (d / "runs/0000.json").write_text(json.dumps(result | {"steps": [dict.fromkeys(("id", "program", *passes))]}))
+                (d / mark).unlink()
+            r = calls[name](d)
+            assert r.returncode == 0 and "0 blocks to run" in r.stdout and (d / mark).exists(), (name, old, r)
+        assert "Take a new folder" in run("run", d, inputs, *fix).stderr and "Take a new folder" in calls[name](t / "work").stderr, name
+    if sys.platform == "darwin":
+        security("delete-keychain")
 print("ok")

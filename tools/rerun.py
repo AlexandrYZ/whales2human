@@ -40,7 +40,7 @@ FENCE = ('(version 1)(allow default)(deny network*)(deny file-write*)(allow file
 
 
 def closed(work):
-    """Rules to add to FENCE: the keychain does not answer, and in the reader's home nothing can be opened but WORK, this tool and the
+    """Rules to add to FENCE: the keychain gives out no password, and in the reader's home nothing can be opened but WORK, this tool and the
     folders of Python. A guard against accidents: what lies outside the home stays open, and a program can still ask for the size of
     a file in the home whose name it knows."""
     python = {Path(p).resolve() for p in (sys.prefix, sys.base_prefix, *sys.path) if p and Path(p).exists()}
@@ -414,12 +414,31 @@ def run_block(home, work, names, all_steps, changed, limit, passes):
     return dict(steps=[dict(id=s["id"], program=s["program"]) for s in todo], passes=passes)
 
 
+MARK, MADE = "made-by.txt", "tools/rerun.py of whales2human made this folder. It writes and removes files in it.\n"
+
+
+def ours(work):
+    """Did this tool make the folder? Then MARK says so. A WORK from before 30 December 2026 has no MARK, but its two lists and all results in
+    `runs` have the form that this tool gives them, and the hashes of every correction are there."""
+    try:
+        if (work / MARK).exists():
+            return (work / MARK).read_text() == MADE
+        changed, inputs = (json.loads((work / f"{n}.json").read_text()) for n in ("changed", "inputs"))
+        names = lambda x: isinstance(x, list) and all(isinstance(y, str) for y in x)
+        return (changed["plain"] == [] and names(inputs) and all(names(v) and (work / f"{k}.hashes").is_file() for k, v in changed.items())
+                and all({"page", "line", "done", "passes"} <= json.loads(f.read_text()).keys() for f in (work / "runs").glob("*.json")))
+    except (OSError, ValueError, LookupError, TypeError, AttributeError):
+        return False
+
+
 def run(work, inputs, fixes, reads, only, limit, jobs):
     programs, wanted, alone = chosen(reads, only)
     all_blocks, number = blocks(wanted, programs)
-    if work.exists() and any(work.iterdir()) and not (work / "runs").is_dir():
-        sys.exit("WORK is not empty and was not made by this tool. Take a new folder.")       # the tool removes folders in it
-    (work / "runs").mkdir(parents=True, exist_ok=True)
+    if work.is_dir() and any(work.iterdir()) and not ours(work):
+        sys.exit("WORK is not empty and was not made by this tool. Take a new folder.")       # the tool writes and removes files in it
+    work.mkdir(parents=True, exist_ok=True)
+    (work / MARK).write_text(MADE)
+    (work / "runs").mkdir(exist_ok=True)
     place, changed = trees(inputs, fixes, work)
     old = work / "changed.json"
     old.write_text(json.dumps({**(json.loads(old.read_text()) if old.exists() else {}), **changed}))
