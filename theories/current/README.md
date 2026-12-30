@@ -1598,6 +1598,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T-679 · Spectral runs](streak.md) | Test new dates with labels computed on truncated audio. |
 | [T-680 · Opening shapes and categorical form profiles across areas](crossclan.md) | The S02 follow-up favors same-clan cross-area form profiles by 1.378 nats/coda (95% date interval 1.196–1.567; exploratory, 76 dates). Test with clan labels assigned independently of target repertoires. |
 | [T-680 · Support for the opening-shape label shuffle](../../experiments/s02-crossclan-coarse-target-vs-donor-permutation/README.md) | The shared three-block roster moved from 33/288 to 35/288 after coarse donor deletion. Seek independently assigned clans and earlier local recordings with comparable timing precision. |
+| [T-680 · Pacific same-type pairing](crossclan.md#does-excess-type-pairing-travel-across-areas) | Donor overlap yielded one area. Repeat the marginal and concentration comparisons on several areas with independently assigned clans. |
 | [T-690 · Matched donor histories](donorpairs.md) | Determine clans without using the test repertoire on new surveys. |
 | [T-692 · Spectral change location](hinge.md) | Use new dates with labels assigned blind to gap lengths. |
 | [T-694 · Masked continuation matching](spliced.md) | Check additional dates with independent continuation labels. |

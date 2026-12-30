@@ -33567,6 +33567,10 @@ for improvement including the observed assignment.
 
 [T-2489](galapagos-edge-labels/README.md) uses the same catalogue to compare the mixed-label sensitivity of endpoint and interior code deletions.
 
+## Pacific same-type pairing across areas
+
+[T-680 follow-up](pacific-pair-transfer/README.md) · [Frozen plan](pacific-pair-transfer/plan.md). Use a local copy of [S02 Pacific v2](../SOURCES.md#s02-pacific-codas) with the two standard-library replay commands. Expect 45 cells on 24 dates in one area. The independent check matches Brier losses of 0.253665, 0.261698 and 0.318993 for the marginal model, clan correction and local correction, respectively.
+
 ## Opening shapes across areas and clans
 
 [T-680 plan](crossclan-plan.md) · [Report](../theories/current/crossclan.md).
