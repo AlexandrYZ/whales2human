@@ -29,7 +29,7 @@ theories/current/chance-summary.md
   line 132: 392 has no linked file on its line
 
 What a found number is worth
-  numbers of one or two digits: on a file linked on another line of the guide 23222 of 56565 (41%); still found with the last digit raised by one 259 of 408 (63%)
+  numbers of one or two digits: on a file linked on another line of the guide 23227 of 56565 (41%); still found with the last digit raised by one 259 of 408 (63%)
   numbers of three digits or more: on a file linked on another line of the guide 2007 of 34460 (6%); still found with the last digit raised by one 33 of 248 (13%)
 
 1 pages, 2 numbers or links to look at by hand.
