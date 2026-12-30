@@ -45,8 +45,8 @@ have the wrong source. A different day rules out a common emission.
   coverage. All files come from the previously inspected #3063 panel.
   Header, activity and overlap information known. No extension scores
   on these cuts examined before this plan.
-* 36 pairs on six dates absent from #4968 (Oct 29 and Nov 8–12 of
-  2019), 26 other pairs on nine shared dates. The table flags two
+* 37 pairs on six dates absent from #4968 (Oct 29 and Nov 8–12 of
+  2019), 25 other pairs on nine shared dates. The table flags two
   pairs in [#3326](../ble-missing-middle/cases.csv), one also in
   [#4350](../../theories/failed/ble-beat-loss.md). Treat simultaneous
   views, repeated marks and all excerpts of each date as dependent.
@@ -222,3 +222,8 @@ lookups, repeat decisive waveform checks from decoded samples, test
 constructed boundary cases and publish a small offline recount using
 `python -I experiments/beat-context/score.py`. Stop after these checks.
 An unresolved or negative result will keep its original score.
+
+**Pre-score arithmetic correction, 30 December 2026.** Counting the
+frozen table gives 21 + 1 + 1 + 6 + 5 + 3 = 37 pairs on the six
+non-overlapping dates and 25 on shared dates. The first commit said
+36 and 26. No file, date assignment or decision changed.
