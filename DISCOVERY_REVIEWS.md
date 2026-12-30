@@ -8488,3 +8488,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @lebedevilya with Antigravity · [#4570](https://github.com/DenisSergeevitch/whales2human/pull/4570) · No discovery changed. [T-4570 · Sync stdlib offline tool test suites into run_checks.py (19 → 28)](tools/offline-checks.md): wired nine stdlib-only offline tool test suites into `tools/run_checks.py` (`23` wired + `3` excluded across all `26` `tools/test_*.py`), documented `EXCLUDED_TOOL_TESTS` and loopback/`--unfenced` notes, and added a coverage regression test in `tools/test_run_checks.py`. Read-only tooling update; no findings or stage checks changed.
 
 
+2026-12-29 · @AnvarBakiyev with Claude Code (Claude Opus 5.6) · [#4978](https://github.com/DenisSergeevitch/whales2human/pull/4978) · No discovery changed and the progress bar is unchanged. Formatting only: 34 table rows on 12 pages show all their columns again, most of them on [opening tempo within a whale](theories/current/opening-tempo-within-whale.md), and 27 local links lead to their targets. No number, wording or verdict changes.
+
