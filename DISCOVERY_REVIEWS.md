@@ -8434,6 +8434,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @SeiOkami with Codex · [#4752](https://github.com/DenisSergeevitch/whales2human/pull/4752) · No discovery changed. In the [four-click replay](experiments/idcall-opening-group/README.md), same-group donor history missed the threshold against other groups on 338 matched calls in eight reused catalogue components.
 
+2026-12-29 · @ivanbaluta · [#4914](https://github.com/DenisSergeevitch/whales2human/pull/4914) · No discovery changed. [Isolated late pulse reads](theories/failed/pulse-neighbors.md) failed to preserve the positive per-mark contrast at 10 Hz after second differences. The effect of neighbors changed sign at 12.5 Hz. No field inference.
+
 2026-12-28 · @kviz781 · [#4450](https://github.com/DenisSergeevitch/whales2human/pull/4450) · No discovery or translation check changed. [T-4450 · Body acceleration vs. ICI_med in pre-sonar S299R RC trains](theories/current/s299r-rc-odba-vs-ici-med.md) — 3,172 distinct pre-sonar trains across 15 tags / 12 dates (`P1 = -0.4216`, `p_day = 0.0005`, all four guards negative on every date; `SUPPORTED`). Stage 3 individual biosonar/kinematics; no listener or translation check changed.
 
 2026-12-29 · @ivanbaluta · [#4609](https://github.com/DenisSergeevitch/whales2human/pull/4609) · No discovery changed. [The newest depth reading](theories/failed/depth-age.md) missed the planned gain over the previous minute and its trend on one reused encounter. The earlier ten-minute contrast stands. No caller or response identified.
