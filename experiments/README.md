@@ -68716,6 +68716,20 @@ python3 second.py > second.txt                         # the four fits again, wi
 
 Expected: the files as committed. `count.txt`, `power.txt` and `score-before-fix.txt` were made before a rounding error was corrected (see the page) and are kept as they were; no command here writes them. `power.txt` is the run the plan's note quotes, made before the score. `power-after-fix.txt` was made later: with an own share of 0.5 and nothing from others rule 3 says "little or nothing" in 52% of worlds and is open in 40%, against 53% and 39% before.
 
+## T-4429 again, with whales known as T-2310 knew them
+
+[Page](../theories/current/own-other-adeon.md#asked-again-with-whales-known-as-t-2310-knew-them), [plan](own-other-screen/plan.md). Needs `peaks.csv.gz` of [#5144](https://github.com/DenisSergeevitch/whales2human/pull/5144), not merged, pinned by commit and digest; the other inputs are the committed [whale tables](../tools/whale-minutes.md). Python 3 and numpy; `after.py` also needs pandas. Some minutes.
+
+```sh
+git fetch origin pull/5144/head
+git show 75ac2d6ff7:experiments/whale-minutes/peaks.csv.gz > /tmp/peaks.csv.gz
+cd experiments/own-other-screen
+python3 -B screen.py count /tmp/peaks.csv.gz > count.txt
+OMP_NUM_THREADS=1 python3 -B screen.py power /tmp/peaks.csv.gz > power.txt
+OMP_NUM_THREADS=1 python3 -B screen.py score /tmp/peaks.csv.gz > score.txt
+python3 -B after.py /tmp/peaks.csv.gz > after.txt
+```
+
 ## Other codas during the forecast
 
 [T-3975 plan](window-codas/plan.md) · [Replay](window-codas/README.md) · [Report](../theories/failed/window-codas.md). Split the scores of #3937 by other marks.
