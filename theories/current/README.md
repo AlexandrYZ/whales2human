@@ -244,6 +244,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3944 · Does a sperm whale begin to click when it becomes audible?](already-clicking.md) · @codeproger · [#3944](https://github.com/DenisSergeevitch/whales2human/pull/3944). Before about half of 841 beginnings at one recorder a faint train is already there, by our counts more than half of them the same whale. [A list](../../experiments/turn-to-starter/results/marks.csv) marks each of 1,272. Try the same search at a second recorder.
 
+[T-4566 · Calibrating the appearance-minute turn estimate](appearance-turn-resolution.md) · On track-grid plants, the parent contrast recovers half of the change at the minute boundary and all at the midpoint. Test time-aligned cues and independently resolved paths.
+
 [T-4437 · Minimum cost of an adjacency decision](decision-price.md) · [#4437](https://github.com/DenisSergeevitch/whales2human/pull/4437). Can the small-risk limit be approached with a useful finite budget? A first-answer score improves the two guaranteed information rates. · [@weals-theater · #4437](https://github.com/DenisSergeevitch/whales2human/pull/4437)
 
 [T-4510 · Does a faint train lie before about half of the beginnings at Virginia Canyons too?](beginnings-virginia.md) · @a-sido · [#4510](https://github.com/DenisSergeevitch/whales2human/pull/4510). With nothing planted, the unchanged search found a train in 21 of 150 minutes, above the 10% limit, so no vote. Uncounted, a find came before 995 of 1,365 beginnings, 73%, corrected for the background 66%. Freeze a check that passes before scoring another recorder.
