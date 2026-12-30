@@ -30352,6 +30352,10 @@ Expect companions against strangers at -0.1, -0.8, -1.3 and 0.0% ([output](forec
 
 **From the audio.** `minutes.py` makes the three tables of minutes from the tracks of `scan.py`, with `heading.py` and `vertical.py` of [#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272). The click intervals come from [the whale ahead or behind](#the-whale-ahead-or-behind). No step needs a manual decision.
 
+## T-5100 · Whose depth do other click tracks predict?
+
+[Result](../theories/failed/depth-and-identity.md) · [Plan](depth-and-identity/plan.md) · [Inputs and commands](depth-and-identity/README.md). Run `python3 -ISB -Werror experiments/depth-and-identity/verify.py` from the repository root with Python 3.12. Expect 2,085 outcomes, 115 links and 167 file bounds. The exact calculation uses the repository tables. Full replay adds two public click lists, NumPy, SciPy and DuckDB.
+
 ## Surface echo clock
 
 [T-503](../theories/failed/echo-clock.md) · [Plan](echo-clock-plan.md) ·
