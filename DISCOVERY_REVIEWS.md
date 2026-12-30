@@ -335,6 +335,8 @@
 
 2026-12-28 · @weals-theater · [#4495](https://github.com/DenisSergeevitch/whales2human/pull/4495) · [T-4495](experiments/switch-range/README.md) · No discovery changed. The sharp range assumes exact population tables and a binary model. No new role assignments or behavioral evidence were obtained.
 
+2026-12-29 · @SeiOkami with Codex · [#4973](https://github.com/DenisSergeevitch/whales2human/pull/4973) · No discovery changed. The [T-2681 Hellenic comparison](theories/current/s782m-opening-length.md) gave 0.6288 AUC versus 0.5000 across 22 reused dates, with both chance and the useful effect inside the interval. The outcome is catalogue click count.
+
 2026-12-27 · @weals-theater · [#3895](https://github.com/DenisSergeevitch/whales2human/pull/3895) · No discovery changed. [T-3895](theories/current/clock-couplings.md) bounds the change in a joint reference distribution. It does not alter T-429’s decision or establish a listener effect.
 
 2026-12-28 · @weals-theater · [#4550](https://github.com/DenisSergeevitch/whales2human/pull/4550) · [T-4550](experiments/louder-train/README.md) · No discovery changed. The two-site reversal prediction failed. A donor threshold can depend on the background. No new estimate of earlier activity, attribution or hearing.
