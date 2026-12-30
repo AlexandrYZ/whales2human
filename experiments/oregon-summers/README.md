@@ -2,6 +2,8 @@
 
 29 December 2026, @lemonleks, [#5040](https://github.com/DenisSergeevitch/whales2human/pull/5040). [The plan](plan.md) was public before any click of these summers was measured. Counted once.
 
+**Added on 30 December: "sperm whales" by our program are marks.** Against a person's marks for April 2018 the program for one hydrophone also marked a third of the recordings that the person's table calls empty ([page](https://github.com/lemonleks/whales2human/blob/research/oregon-seasons/experiments/oregon-seasons/analyst.md)). The days with whales below can hold such marks. The days with clicks that fit a large whale ask for more: a spacing of 7 to 10 ms between the pulses that comes out the same for all clicks, for the odd, the even, the first and the last ones. That is far stricter ([how it was tried](plan.md)), and nobody has checked it by ear.
+
 **Do large males use the slope off Oregon every summer?** In July and August 2024 we had measured [clicks that fit whales of 15 to 17 m](../oregon-lengths/README.md) there on 25 days. That is the size of grown males. Females are hardly ever longer than 12.5 m: of 5,680 that the Soviet fleet took in the North Pacific in 1969 two were ([Ivashchenko and Clapham 2015](https://doi.org/10.1098/rsos.150177)). Nobody saw these whales: their size is worked out from the pulses in their clicks. We asked the same of five other summers, in four weeks of each.
 
 **In 2017, 2022 and 2023 such clicks came on seven to nine days each. In 2016 and 2018 our program heard sperm whales on one and on two days only,** and clicks of a large one on one and on none. The plan asked for four of the five summers. **So by the plan the answer stays open.**
