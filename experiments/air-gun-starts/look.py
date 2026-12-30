@@ -11,14 +11,16 @@ import gzip
 import pathlib
 import sys
 
-import loud
 import matplotlib
 import numpy as np
-import starts as s
 from scipy import signal
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+# isort: split
+import loud
+import starts as s
 
 g = s.g
 LONG = 20.0  # s in a picture
