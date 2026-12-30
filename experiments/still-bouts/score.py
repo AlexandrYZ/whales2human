@@ -224,7 +224,7 @@ def report(label, cases):
     summary(label+'-residual-diff', pairs, lambda p: p[0].residual-p[1].residual)
 
 
-def main(folder):
+def main(folder, omit=frozenset()):
     paths = sources(folder)
     deployments = {r['tag']: r for r in table(ROOT/'experiments/behaviour-labels/deployments.csv')}
     flagged = {int(r[k]) for name in ('shared-clicks', 'coda-pairs')
@@ -234,7 +234,7 @@ def main(folder):
     for i, row in enumerate(table(paths.pop('codas')), 2):
         counts['records'] += 1
         tag = row['Tag']
-        if tag not in paths or not row['Focal'] or float(row['nClicks']) < 3:
+        if i in omit or tag not in paths or not row['Focal'] or float(row['nClicks']) < 3:
             counts['not_used'] += 1
             continue
         start = float(row['TsTo'])
