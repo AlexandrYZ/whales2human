@@ -90,7 +90,7 @@ direction and issues within a row.
 | Any qualifying target | 88 | 17 | 7 | 6 | 21 |
 | Only first eligible target | 88 | 7 | 3 | 3 | 10 |
 | Non-overlapping windows | 64 | 13 | 6 | 5 | 19 |
-| No qualifying peak in preceding 30 ms | 38 | 7 | 4 | 4 | 8 |
+| No qualifying peak in preceding 30 ms | 38 | 7 | 2 | 1 | 8 |
 
 [All rows, including development](results/diagnostics.tsv). Feedback
 adds only earlier outcomes whose measurement has finished. The four
