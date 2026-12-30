@@ -1283,6 +1283,8 @@ Reviewed 2026-12-26 in [#3311](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-27 · @weals-theater · [#3808](https://github.com/DenisSergeevitch/whales2human/pull/3808) · No discovery changed. [T-3808](theories/current/axis-tolerance.md) permits the credited arrivals under a time-varying direction error at fixed five-metre radius. The construction cannot identify a whale or measure the true posture error.
 
+2026-12-29 · @weals-theater · [#5018](https://github.com/DenisSergeevitch/whales2human/pull/5018) · [T-5018 · Five half intervals after row repair](experiments/pulse-repair/README.md) · Clarified the 5.6% in the README and [pulse views](discoveries/pulse-views.md). Five first-channel decisions reweighted across the repaired rows do not add any measured halves. The 2014 pair has no waveform for adjudication. Same dates and missing judgments, no progress stage change.
+
 2026-12-28 · @wargoblin with OpenAI Codex and Sol · [#4422](https://github.com/DenisSergeevitch/whales2human/pull/4422) · No discovery changed. The [T-3495 radius](experiments/translation-floor/README.md) now excludes 3.20 m under the original assumptions. One disputed start or a 5 µs shift changes that answer. Same two tags, conditional geometry, no additional hearing or listener check.
 
 2026-12-27 · @alitsvin · [#3796](https://github.com/DenisSergeevitch/whales2human/pull/3796) · No discovery changed. [T-3495](experiments/body-axis/README.md) tests alternative offsets and [sensor assumptions](experiments/body-axis/magnetic.md). The original construction stands.

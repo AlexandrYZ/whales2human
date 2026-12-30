@@ -211,6 +211,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4291 · Wait for a feeding buzz](buzz-wait.md) · @ormeilu · [#4291](https://github.com/DenisSergeevitch/whales2human/pull/4291). Three encounters supplied matches, four required. Resolve the clock on 259a and verify faint trains on new pairs. The [comparison audit](../failed/buzz-opportunity.md) found that 38 of the 82 controls could hold no start.
 
+[T-5018 · Five half intervals after row repair](pulse-repair.md) · [#5018](https://github.com/DenisSergeevitch/whales2human/pull/5018) · One sampling key survives a May replay. Five halves give 5.63% originally and an extrapolated 6.09% after repair, with three new large disagreements unread.
+
 [T-4097 · Which voices should we verify?](role-audit.md) · @astandrik · [#4097](https://github.com/DenisSergeevitch/whales2human/pull/4097). [T-3814](../failed/return-horizon.md) already flagged a clip with zero forecasts. [Which pairs of changes matter](role-audit.md#which-role-changes-count) depends on the timing assumptions.
 
 [T-4041 · Disputed duplicate rows](ambiguous-links.md) · [#4041](https://github.com/DenisSergeevitch/whales2human/pull/4041). All choices of the listed rows leave a positive opening-to-closing gain in S01 and S19A. Test alternative name assignments and segment boundaries with localized callers.
