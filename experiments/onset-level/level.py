@@ -207,7 +207,7 @@ def reading(way):
                 p = ways(num, cases, p_range)[way]
                 draws = sorted(ob.dot(c, num) / ob.dot(c, cases) / ob.MINUTE for c in ob.draws(len(num)) if ob.dot(c, cases))
                 scores[records, part, key] = (score, p)
-                lines.append(f"  {records:12s} {part:15s} {key:3s} {100 * score:+.2f} points, {way}: p = {p:.3f}{' FOUND' if is_found(p, way) else ''}"
+                lines.append(f"  {records:12s} {part:15s} {key:3s} {100 * score:+.2f} points, {way}: p = {p:.3f}{' FOUND' if part == 'all recordings' and is_found(p, way) else ''}"
                              f" | P: p = {p_range:.3f}, 95% range {100 * draws[25]:+.2f} to {100 * draws[974]:+.2f}"
                              f" | {sum(cases)} cases at {beginnings} beginnings in {len(num)} weeks")
     return lines, scores
@@ -307,19 +307,19 @@ def main(argv):
 
     # ------------------------------------------------------------------ the chosen way
     count = lambda label, w, key, way: sum(found(resp[label, w], key, way))
-    chosen, usable = {}, {}
+    chosen, usable, near = {}, {}, NEAR * n_resp // 5000
     print("\n\nThe chosen way: among J, F and C those that keep their level, the one that finds the silence at 5% in U most often, F before J before C")
     for key in KEYS:
         able = [way for way in ORDER if keeps[key, way]]
         chosen[key] = max(able, key=lambda way: count(SILENCES[0], "U", key, way)) if able else None
         ends = ENDS if key == "H2" else ENDS[:2]
         far = [f"{label} in {w} ({count(label, w, key, chosen[key]) - count(label, 'U', key, chosen[key]):+d})"
-               for label in SILENCES for w in ends if abs(count(label, w, key, chosen[key]) - count(label, "U", key, chosen[key])) >= NEAR * n_resp // 5000] if chosen[key] else []
+               for label in SILENCES for w in ends if abs(count(label, w, key, chosen[key]) - count(label, "U", key, chosen[key])) >= near] if chosen[key] else []
         usable[key] = bool(chosen[key]) and not far
         print(f"  {key:3s} keep their level: {', '.join(able) or 'none'}. Silence at 5% in U: " + ", ".join(f"{way} {count(SILENCES[0], 'U', key, way)}" for way in ORDER)
               + f". Chosen: {chosen[key] or 'none'}.")
         if chosen[key]:
-            print(f"      sight at the ends {', '.join(ends)}, both silences, {NEAR} studies or more from U: {', '.join(far) or 'none'}. "
+            print(f"      sight at the ends {', '.join(ends)}, both silences, {near} studies or more from U: {', '.join(far) or 'none'}. "
                   + (f"{key} is {'usable' if usable[key] else 'NOT usable'}." if key == "H2" else "Printed only; decides nothing."))
         elif key == "H2":
             print("      H2 is NOT usable.")

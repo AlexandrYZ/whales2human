@@ -59552,7 +59552,7 @@ python3 -I experiments/onset-lean/recount.py --own-seeds --jobs 8     # its own 
 [T-5134](../tools/onset-level.md) takes the p of H and H2 of the section above in three other ways, judges their level on 4,000 fresh studies a world, and reads H2 once on the tables as they are. [Plan](onset-level/plan.md). The program [`level.py`](onset-level/level.py) makes H and H2 with the program of the section above and the worlds with [`tools/onset_bench.py`](../tools/onset_bench.py), and reads the nine tables of [`slow-listeners/`](slow-listeners/), each checked by SHA-256. It stops without a table unless the present p gives the 64 counts that T-5080 kept for H and H2. Expect [its output](onset-level/output.txt): 415 lines.
 
 ~~~sh
-python3 -I experiments/onset-level/test_level.py                                                  # 22 tests on made-up numbers
+python3 -I experiments/onset-level/test_level.py                                                  # 24 tests on made-up numbers
 python3 -I experiments/onset-level/level.py --jobs 8 | diff experiments/onset-level/output.txt -   # 40 cells, 6 minutes on eight cores
 python3 -I experiments/onset-level/level.py --quick                                                # a tenth of the studies, no check on the kept output, nothing read at the end
 ~~~

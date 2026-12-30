@@ -93,6 +93,15 @@ class Flipped(unittest.TestCase):
         self.assertGreater(p, 0.4)
         self.assertLess(p, 0.6)
 
+    def test_a_tie_within_the_room_counts(self):
+        # every set is as far as the score within 1e-9: a week of 4e-10 moves the sum by 8e-10 at most
+        self.assertEqual(level.p_flipped([1.0, 4e-10]), 1.0)
+
+    def test_beyond_the_room_is_no_tie(self):
+        p = level.p_flipped([1.0, 4e-9])
+        self.assertGreater(p, 0.4)
+        self.assertLess(p, 0.6)
+
 
 class Found(unittest.TestCase):
     def test_cut_offs(self):

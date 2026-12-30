@@ -1,7 +1,10 @@
-"""T-5134, counted after the first run, from the kept outputs. Nothing here was in the plan, and no study is made.
+"""T-5134, counted after the first run. Nothing here was in the plan. pooled, agree and seeds read the kept outputs and
+other reads the tables as they are. small, equal and shared make studies: small 36,000 from the tables of 2023,
+equal and shared those of the two programs again, with the same seeds.
 
     python3 -I experiments/onset-level/extra.py            all parts, 3 minutes on eight cores
     python3 -I experiments/onset-level/extra.py pooled     one of them: pooled, agree, seeds, other, small, equal, shared
+    python3 -I experiments/onset-level/extra.py --jobs 4   with 4 processes (default: all cores)
 
 pooled    For H and H2 and each way: the fresh studies found with nothing there in the eight worlds together, of 32,000,
           and the same with the old 2,000 a world added, of 48,000. The worlds share their seeds, so this is no test.
@@ -20,7 +23,9 @@ equal     J and F at one level. In U, each way is cut to the largest p at which 
 shared    How far the worlds are one world. Of the fresh studies that a way finds for H2 in U with nothing there, those
           that it also finds with the same seed in each other world. The second program counted this first.
 """
+import argparse
 import math
+import os
 import random
 import re
 import sys
@@ -256,15 +261,17 @@ def shared(jobs):
 
 
 def main(argv):
-    jobs = 8
-    if "--jobs" in argv:
-        k = argv.index("--jobs")
-        jobs, argv = int(argv[k + 1]), argv[:k] + argv[k + 2:]
     names = ("pooled", "agree", "seeds", "other", "small", "equal", "shared")
-    parts = argv or list(names)
-    if any(part not in names for part in parts):
-        sys.exit("a part is one of " + ", ".join(names))
-    print("$ python3 -I experiments/onset-level/extra.py" + "".join(" " + part for part in argv))
+    a = argparse.ArgumentParser(description="Counts made after the first run of level.py.", allow_abbrev=False)
+    a.add_argument("parts", nargs="*", help=f"which to run, of {', '.join(names)} (default: all, in this order)")
+    a.add_argument("--jobs", type=int, default=os.cpu_count(), help="processes to use (default: all cores)")
+    asked = a.parse_args(argv)
+    if any(part not in names for part in asked.parts):
+        a.error("a part is one of " + ", ".join(names))
+    if asked.jobs < 1:
+        a.error("--jobs must be 1 or more")
+    parts, jobs = asked.parts or names, asked.jobs
+    print("$ python3 -I experiments/onset-level/extra.py" + "".join(" " + part for part in asked.parts))
     if "pooled" in parts:
         pooled()
     if "agree" in parts:

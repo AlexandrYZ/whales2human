@@ -407,7 +407,7 @@ The reading of the tables as they are: H2 with J (one week left out, t), and H b
   development  5 minutes       H2  +0.32 points, J: p = 0.791 | P: p = 0.794, 95% range -2.03 to +2.38 | 93 cases at 40 beginnings in 16 weeks
   development  5 minutes       H   +1.18 points, J: p = 0.364 | P: p = 0.328, 95% range -1.24 to +3.35 | 93 cases at 40 beginnings in 16 weeks
   development  9 minutes       H2  -1.08 points, J: p = 0.053 | P: p = 0.082, 95% range -2.00 to +0.14 | 466 cases at 170 beginnings in 24 weeks
-  development  9 minutes       H   -1.17 points, J: p = 0.050 FOUND | P: p = 0.076, 95% range -2.12 to +0.22 | 466 cases at 170 beginnings in 24 weeks
+  development  9 minutes       H   -1.17 points, J: p = 0.050 | P: p = 0.076, 95% range -2.12 to +0.22 | 466 cases at 170 beginnings in 24 weeks
   By the length of the recording the four scores of H2 have not one sign: the two sets are not alike.
 
 What it could have seen on the test set, H2 with J: per cent of 5000 studies
