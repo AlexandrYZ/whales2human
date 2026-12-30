@@ -21,6 +21,22 @@ def both(k):
     return " | ".join(out)
 
 
+def without_weeks(g, column, months):
+    """sizes.turned without the weeks whose middle day lies in these months"""
+    whole = sizes.weeks
+
+    def some(day, ms, start):
+        v, middle = whole(day, ms, start)
+        k = ~pd.to_datetime(middle, unit="D").month.isin(months)
+        return v[k], middle[k]
+
+    sizes.weeks = some
+    try:
+        return sizes.turned(g.day.to_numpy(), g[column].to_numpy())
+    finally:
+        sizes.weeks = whole
+
+
 def main():
     k = sizes.tracks()
     k["month"] = k.recording.str[4:6].astype(int)
@@ -45,6 +61,12 @@ def main():
     print("Which months carry it? 2023 and 2024 without one month, the two readings")
     for m in range(4, 13):
         print(f"  without month {m}: {both(test[test.month != m])}")
+    print("  The same by the middle day of the week, as @cheack asked in #5152, with the two seasons apart")
+    for title, months in (("without the weeks of April and May", (4, 5)), ("June to October alone", (1, 2, 3, 4, 5, 11, 12))):
+        for c, name in sizes.READINGS.items():
+            turns = [without_weeks(g.dropna(subset=[c]), c, months) for _, g in test.groupby("recorder")]
+            d, low, _ = sizes.together(turns)
+            print(f"  {title}, {name}: {d:+.2f} ms ({', '.join(f'{t[0]:+.2f}' for t in turns)}), {100 * low:.1f}% of the turns")
     print("Which sizes carry it?")
     for title, f in (("without all up to 5 ms", lambda v: v > 5), ("without all over 6.5 ms", lambda v: v <= 6.5)):
         q = test.copy()

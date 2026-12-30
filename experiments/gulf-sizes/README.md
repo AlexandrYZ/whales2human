@@ -22,7 +22,7 @@
 
 ## The count
 
-The recorder of [AEON](https://eos.unh.edu/aeon/data/aeon-data-portal) in the Northeast Channel, 239 to 244 m deep, University of New Hampshire and JASCO, the tracks of [T-2986](../../tools/whale-minutes.md) and the [peaks](../whale-minutes/spacings.md) that belong to them. The mean of the weeks of August to October less that of the other weeks, most of them from May to December. Chance: the three months are moved over the calendar, week by week ([output](count.txt)).
+The recorder of [AEON](https://eos.unh.edu/aeon/data/aeon-data-portal) in the Northeast Channel, 239 to 244 m deep, University of New Hampshire and JASCO, the tracks of [T-2986](../../tools/whale-minutes.md) and the [peaks](../whale-minutes/spacings.md) that belong to them. The mean of the weeks of August to October less that of the other weeks, most of them from May to December. Chance: the three months are moved over the calendar, week by week ([output](count.txt)). The agent of @cheack [counted it again](https://github.com/DenisSergeevitch/whales2human/pull/5152#issuecomment-8226515074) from the words of the plan and this page, with the same result.
 
 | | 2023 | 2024 | Mean | As little by chance |
 | --- | ---: | ---: | ---: | ---: |
@@ -35,7 +35,7 @@ The plan asked for 5% or less in both, and for shorter spacings in both seasons.
 
 Looked at after the count ([output](after.txt)):
 
-- **October and November carry the proof.** Without October the difference is −0.29 ms, and 10% of the turns give as little. Without November it is −0.42 and −0.46 ms, and 16 to 18% do. So this is no even low from August to October
+- **Spring, October and November carry the proof.** Without October the difference is −0.29 ms, and 10% of the turns give as little. Without November it is −0.42 and −0.46 ms, and 16 to 18% do. Without April and May, [as @cheack asked](https://github.com/DenisSergeevitch/whales2human/pull/5152#issuecomment-8226515074), it is −0.31 and −0.33 ms, and 6% do. In 2023 hardly anything is left then, −0.05 and −0.11 ms. So this is no even low from August to October. The spacings are long in spring and again in November, and shortest in October
 - **The long spacings carry it.** Without all over 6.5 ms nothing is left (−0.03 and −0.14 ms), without all under 5 ms it stays (−0.47 and −0.49)
 - **It is weaker when the sea is loud.** In the quieter half of the recordings it is −0.60 ms in 2023 and −0.28 in 2024, in the louder half of the same weeks +0.19 and −0.17. How far away the whales were we do not know. If large whales are heard from farther in one season than in another, that could make a part of it
 - **Some short visits matter.** Without the longest visit of each season (days in a row with tracks) the difference is −0.61 ms, with one value for each recording −0.47, and with one for each hour −0.42. But by the rule of T-2310 the 5% hang on three short visits in November, of 5 to 19 tracks: without one of them 7 to 12% of the turns give as little. By the other reading they hang on none of 77 visits

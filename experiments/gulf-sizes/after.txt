@@ -24,6 +24,11 @@ Which months carry it? 2023 and 2024 without one month, the two readings
   without month 10: -0.29 ms, 9.7% of the turns | -0.29 ms, 9.6% of the turns
   without month 11: -0.42 ms, 15.9% of the turns | -0.46 ms, 17.6% of the turns
   without month 12: -0.53 ms, 0.8% of the turns | -0.58 ms, 0.9% of the turns
+  The same by the middle day of the week, as @cheack asked in #5152, with the two seasons apart
+  without the weeks of April and May, the tallest good peak from 4.3 ms on: -0.31 ms (-0.05, -0.56), 6.3% of the turns
+  without the weeks of April and May, the rule of T-2310: -0.33 ms (-0.11, -0.55), 5.5% of the turns
+  June to October alone, the tallest good peak from 4.3 ms on: -0.23 ms (+0.05, -0.51), 30.7% of the turns
+  June to October alone, the rule of T-2310: -0.36 ms (-0.17, -0.55), 21.8% of the turns
 Which sizes carry it?
   without all up to 5 ms: -0.47 ms, 1.8% of the turns | -0.49 ms, 1.4% of the turns
   without all over 6.5 ms: -0.03 ms, 45.1% of the turns | -0.14 ms, 33.1% of the turns
