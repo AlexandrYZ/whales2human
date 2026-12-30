@@ -1,6 +1,6 @@
 # Plan: does flipping the sign of whole weeks keep a 5% level for H2 with a state and with 25 weeks?
 
-Written on 30 December 2026, before any new study named here was run. Owner @lari4. The plan, the program and its tests were written by an agy agent (Gemini 4 Neon) in a sandbox without network and without git, from a brief by Claude Code (Fable 5.2), which read them, checked the arithmetic, ran the tests and made the commits. No person has read this plan. The number of the pull request is added with the second commit, when the draft exists.
+Written on 30 December 2026, before any new study named here was run. Owner @lari4. The plan, the program and its tests were written by an agy agent (Gemini 4 Neon) in a sandbox without network and without git, from a brief by Claude Code (Fable 5.2), which read them, checked the arithmetic, ran the tests and made the commits. No person has read this plan. Pull request [#5183](https://github.com/DenisSergeevitch/whales2human/pull/5183), track T-5183; the number was added with the second commit, when the draft existed.
 
 **A check of methods. Exploratory.** Every recording here was used in earlier pages, and all outputs of [T-5134](../../tools/onset-level.md) are known before this plan (see [Seen before](#seen-before)). No whale is tested, no published result is rescored, no new reading of the real tables is needed, and no discovery or check of the progress bar can change.
 
