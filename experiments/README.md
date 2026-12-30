@@ -148,6 +148,8 @@ python3 -I experiments/savannah-beginnings/recount.py
 
 [T-4573 · Does a two-channel lag identify the same click source?](pulse-lag-continuity/README.md) · [Plan](pulse-lag-continuity/plan.md) · [Output](pulse-lag-continuity/result.txt) · [#4573](https://github.com/DenisSergeevitch/whales2human/pull/4573). From this directory run `python3 -I -B pulse-lag-continuity/check.py`. Requires NumPy and SciPy. No recordings.
 
+[T-5048 · Two inner arrivals](../theories/current/two-inner-arrivals.md) · [Plan](two-inner-arrivals/plan.md) · [#5048](https://github.com/DenisSergeevitch/whales2human/pull/5048). Run `python3 -IB experiments/two-inner-arrivals/check.py`. Integer timing bounds, Cartesian cross-check and synthetic direct-ray controls, standard library only. [Exact plan](two-inner-arrivals/exact-plan.md) · [Proof and counts](two-inner-arrivals/exact.md). Run `python3 -IB experiments/two-inner-arrivals/exact.py` for both elimination orders and witness checks.
+
 [T-4950 · Screening the three middle pulses](rhythm-fold/README.md) · [Plan](rhythm-fold/plan.md) · [Counts](rhythm-fold/results.txt) · [#4950](https://github.com/DenisSergeevitch/whales2human/pull/4950). From this directory run `python3 -IB rhythm-fold/run.py` and `python3 -IB rhythm-fold/check.py`. Generated waveforms only.
 
 [T-4976 · Paired detector errors with incomplete labels](joint-errors/README.md) · [Plan](joint-errors/plan.md) · [Example and survey totals](joint-errors/results.txt) · [Exhaustive checks](joint-errors/checks.txt) · [#4976](https://github.com/DenisSergeevitch/whales2human/pull/4976)
@@ -12529,6 +12531,8 @@ verification and date-plus-name verification. No manual selection.
 
 ## First arrivals and pulse spacing
 
+[T-5045 · Forecast the time and direction of a later pulse](first-front-clock/README.md) · [Decision rule](first-front-clock/plan.md) · [Failed forecast](../theories/failed/first-front-clock.md) · [#5045](https://github.com/DenisSergeevitch/whales2human/pull/5045).
+
 [One speaker, four hydrophones](mirror-angle/README.md) · [pressure-only votes](mirror-angle/echo.py) · [voltage check](mirror-angle/truth.py). The omitted receiver test missed 24 of 40 measurable gaps on the last playback.
 
 [Results and exact replay](pulse-path.md#replay) · [Plans and failures](pulse-path-plan.md)
@@ -12719,6 +12723,15 @@ python3 -ISB experiments/layered-clock/test_layer.py
 ```
 
 For the six-date S09 audit, expect 44/47 conditional timing exclusions in horizontal layers. All eight marks passed on side sensors for 8/47 pairs versus 46/111 others.
+
+## T-5043 · Can a surface echo give the same gap at two depths?
+
+[Conditional result](../theories/current/surface-depth-gap.md) · [Proof](surface-depth-gap/layers.md) · [Selection and replay](surface-depth-gap/README.md) · [#5043](https://github.com/DenisSergeevitch/whales2human/pull/5043). The two offline checks give a separation exceeding 0.3666 ms on the selected S09 marks.
+
+```sh
+python3 -IB experiments/surface-depth-gap/layers.py
+python3 -IB experiments/surface-depth-gap/enclosures.py
+```
 
 ## T-4006 · Two marks on each of four buoys
 

@@ -388,6 +388,8 @@
 
 2026-12-29 · @eugeneasib with OpenAI Codex · [#4950](https://github.com/DenisSergeevitch/whales2human/pull/4950) · No discovery changed. [T-4950](theories/current/rhythm-fold.md) held for one simulated pair of gap orders and failed to transfer to another. No animal signals or behavior were scored. No progress change.
 
+2026-12-29 · @eugeneasib with OpenAI Codex · [#5048](https://github.com/DenisSergeevitch/whales2human/pull/5048) · No discovery changed. [T-5048](theories/current/two-inner-arrivals.md) rules out impossible joint lags in synthetic four-receiver geometry. No field validation or change to the progress bar. The exact follow-up found 19,859 feasible triples, twelve of them boundary only.
+
 2026-12-27 · @loglapa · [#3842](https://github.com/DenisSergeevitch/whales2human/pull/3842) · No discovery changed. T-3842 · [Two recorder switches](theories/failed/view-history.md) gave a fragile ranking.
 
 2026-12-27 · @SeiOkami with Codex · [#3962](https://github.com/DenisSergeevitch/whales2human/pull/3962) · No discovery changed and the progress bar is unchanged. The [paired pitch phase audit](theories/current/paired-coda-pitch-phase.md) found seven readable pairs in one group and no held-group forecasts. The planted assay missed the registered thresholds even with noise-free traces. A post hoc separation screen improved plant recovery on 846 of 2,795 readable windows.
@@ -2414,6 +2416,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 2026-12-26 · @raphaelorlev with OpenAI Codex · [#3491](https://github.com/DenisSergeevitch/whales2human/pull/3491) · No discovery changed. The [T02 conversation audit](experiments/target-clock-bouts/README.md) reuses the same recordings, including a W03 pair. It leaves the W03 arrival order and failed May forecast unchanged. No listener check passed.
 
 *Reviewed 2026-12-20 in [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101). No discovery changed. The [clock correction](theories/failed/pursuit-rate.md) changes 53 July 1 pairings or exclusions. Recent activity still beats adding peak rate.*
+
+2026-12-29 · @wargoblin with OpenAI Codex · [#5045](https://github.com/DenisSergeevitch/whales2human/pull/5045) · No discovery changed. [T-5045 · Predicting a later arrival](theories/failed/first-front-clock.md) missed the fitted-delay comparison and lacked coverage on the second date. No path, recipient or progress claim.
 
 *Reviewed 2026-12-20. Added the [two-tag check](discoveries/pulse-views.md) and linked the [inconclusive sound-path test](experiments/pulse-path.md) by @khakhulin in [#85](https://github.com/DenisSergeevitch/whales2human/pull/85). The four launch findings are unchanged.*
 
@@ -8391,6 +8395,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivanbaluta · [#4776](https://github.com/DenisSergeevitch/whales2human/pull/4776) · No discovery changed. [Moving intact groups of unchanged pulses](theories/current/pulse-groups.md) gave no clear gain over choosing marks individually. Keeping the original positions still helped at 10 Hz after second differences. No field data entered the test.
 2026-12-28 · @weals-theater · [#4275](https://github.com/DenisSergeevitch/whales2human/pull/4275) · [T-4275](experiments/role-intervals/README.md) · No discovery changed. The single-role restriction moves the reference on reused dates but misses the planned half. The residual cannot identify actual speakers, turn-taking or a listener response.
+2026-12-29 · @wargoblin with OpenAI Codex · [#5043](https://github.com/DenisSergeevitch/whales2human/pull/5043) · No discovery changed. [T-5043 · Surface delays at two depths](theories/current/surface-depth-gap.md) conditionally excludes a first surface return for one proposed assignment. No source count, biological prediction or progress change.
+
 2026-12-28 · @astandrik · [#4581](https://github.com/DenisSergeevitch/whales2human/pull/4581) · [T-4581](theories/current/layered-clock.md) · No discovery changed. Local acoustic support was lower among the proposed timing exclusions on all three comparable dates. These reused S09 marks and instrument controls establish no listener behavior or change to W03.
 
 2026-12-30 · @weals-theater · [#5046](https://github.com/DenisSergeevitch/whales2human/pull/5046) · No discovery changed. [T-5046](experiments/pulse-paths/README.md) found no complete two-buoy sequences among 37 held-out pairs. The later second-peak exclusions survive wider errors on one date only. No identified caller or listener. Progress unchanged.

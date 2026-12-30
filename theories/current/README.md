@@ -98,6 +98,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4573 · Does a two-channel lag identify the same click source?](pulse-lag-continuity.md) · @eugeneasib · [#4573](https://github.com/DenisSergeevitch/whales2human/pull/4573) · Synthetic test. Bound motion, clock drift and projected separation independently.
 
+[T-5048 · Can two plausible arrivals contradict one direct ray?](two-inner-arrivals.md) · @eugeneasib · [#5048](https://github.com/DenisSergeevitch/whales2human/pull/5048). Combine two interior arrival constraints on a synthetic straight line with four working channels. [Exact feasibility](../../experiments/two-inner-arrivals/exact.md) separates 19,859 possible triples from the remaining exclusions at half-sample tolerance.
+
 [T-4950 · Can a pulse screen ignore gap order?](rhythm-fold.md) · @eugeneasib · [#4950](https://github.com/DenisSergeevitch/whales2human/pull/4950) · On one synthetic pair the same backgrounds survived in both orders, with a loss of sensitivity. Another pair broke the symmetry.
 
 [T-4256 · Five of six grown males click at the pace taken for females in five windows in a row](pace-of-males.md) · @lemonleks · [#4256](https://github.com/DenisSergeevitch/whales2human/pull/4256). Fast clicks alone do not tell females. Next: users of the published procedures who sort these tags blind, or tags on males at other places.
@@ -742,6 +744,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 [T-4934 · Matching four reference signals to buoy times](drive-index.md) · @weals-theater · [#4934](https://github.com/DenisSergeevitch/whales2human/pull/4934). A cut to the track list explains the T-3142 discrepancy. Arrival time remains open.
 
 [T-4242 · Can all recorders agree on the order and still rule out a reply?](buoy-order.md) Check the time needed to reach the second source. An incorrect match between recorders can also create a false exclusion.
+
+[T-5043 · Two depths, one surface echo?](surface-depth-gap.md) · @wargoblin with OpenAI Codex · [#5043](https://github.com/DenisSergeevitch/whales2human/pull/5043). A selected doublet misses the minimum deep gap in layered water. Check other paths on independent receivers.
 
 [T-4581 · Which timing exclusions have support on the other microphones?](layered-clock.md) · @astandrik · [#4581](https://github.com/DenisSergeevitch/whales2human/pull/4581). Seven of 44 layered exclusions passed the eight-mark check. Test the proposed links against independent arrivals near a receiver.
 
