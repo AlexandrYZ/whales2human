@@ -26,6 +26,7 @@ def main():
     k["month"] = k.recording.str[4:6].astype(int)
     noise = pd.concat([pd.read_csv(sizes.HERE.parent / "whale-minutes/recordings" / f"{r}.csv.gz", dtype=dict(recording=str)).assign(recorder=r) for r in sizes.SEASONS])
     k = k.merge(noise[["recorder", "recording", "noise"]], on=["recorder", "recording"], how="left")
+    hours = pd.concat([pd.read_csv(sizes.HERE.parent / "whale-minutes/hours" / f"{r}.csv.gz", dtype=dict(hour=str)).assign(recorder=r) for r in sizes.SEASONS])
     test = k[k.recorder != "2022"]
     print("Which sizes? Of the tallest good peaks from 4.3 ms on, April to December of each year: the share of the tracks, and the mean of the shares of the days, where a day with many tracks counts no more than one with few")
     for r, g in k[k.recording.str[:4] == k.recorder].groupby("recorder"):
@@ -36,8 +37,11 @@ def main():
             tracks = ", ".join(f"{name} {100 * v.mean():.0f}%" for name, v in size.items())
             days = ", ".join(f"{100 * v.groupby(t.day).mean().mean():.0f}%" for v in size.values())
             some = ", ".join(f"{t.day[v].nunique()}" for v in size.values())
-            recorded = noise[(noise.recorder == r) & (noise.recording.str[:4] == r) & noise.recording.str[4:6].astype(int).isin(months)].recording.str[:8].nunique()
-            print(f"  {r}, {title}: {len(t)} tracks, middle {t.tallest.median():.1f} ms. {tracks} | by days {days} | {some} of {t.day.nunique()} days have one, {recorded} days recorded")
+            h = hours[(hours.recorder == r) & (hours.hour.str[:4] == r) & hours.hour.str[4:6].astype(int).isin(months)]
+            heard = h[h.listened > 0]
+            print(
+                f"  {r}, {title}: {len(t)} tracks, middle {t.tallest.median():.1f} ms. {tracks} | by days {days} | {some} of {t.day.nunique()} days have one. Listened to {len(heard):,} of {len(h):,} hours, on {heard.hour.str[:8].nunique()} of {h.hour.str[:8].nunique()} days"
+            )
     print("Which months carry it? 2023 and 2024 without one month, the two readings")
     for m in range(4, 13):
         print(f"  without month {m}: {both(test[test.month != m])}")
@@ -47,9 +51,10 @@ def main():
         for c in sizes.READINGS:
             q[c] = q[c].where(f(q[c]))
         print(f"  {title}: {both(q)}")
-    print("One value for each recording, the middle of its tracks")
-    one = test.groupby(["recorder", "recording"], as_index=False).agg(day=("day", "first"), tallest=("tallest", "median"), by_2310=("by_2310", "median"))
-    print(f"  {both(one)}")
+    for title, by in (("recording", test.recording), ("hour", test.recording.str[:11])):
+        print(f"One value for each {title}, the middle of its tracks")
+        one = test.assign(by=by).groupby(["recorder", "by"], as_index=False).agg(day=("day", "first"), tallest=("tallest", "median"), by_2310=("by_2310", "median"))
+        print(f"  {both(one)}")
     print("Without the longest visit of each season (days in a row with tracks)")
     longest = test.groupby(["recorder", "visit"]).size().groupby("recorder").idxmax()
     print(f"  {both(test[~test.visit.isin([v for _, v in longest])])}, left out {', '.join(v for _, v in longest)}")

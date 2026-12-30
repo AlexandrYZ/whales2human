@@ -12,7 +12,7 @@
 | 2023 | **78%** (18, 72) | 38% (33, 355) | 38% (56, 1,250) | **33%** (18, 80) | 50% (18, 63) |
 | 2024 | **60%** (3, 9) | 40% (50, 563) | 39% (42, 561) | **30%** (10, 32) | 63% (13, 62) |
 
-*A track is a row of steady clicks that a program follows from one direction. One whale can give many, so each day counts once here, also a day without one over 6.5 ms. We made this table after the count ([output](after.txt)), the plan does not have it.*
+*A track is a row of steady clicks that a program follows from one direction. One whale can give many, so each day counts once here, also a day without one over 6.5 ms. We made this table after the count ([output](after.txt)), the plan does not have it. It speaks of the hours that were listened to, those with enough clicks in their first 45 seconds: 4 to 8% of all hours in April and May, 23 to 38% in August and September.*
 
 ![The middle spacing of each week in three seasons, one panel for each. In all three it is near 7 ms in April and May, mostly between 5 and 6.5 ms from August to October, and up to 7 ms again in November](weeks.png)
 
@@ -29,7 +29,7 @@ The recorder of [AEON](https://eos.unh.edu/aeon/data/aeon-data-portal) in the No
 | The tallest good peak from 4.3 ms on, 3,057 tracks | −0.29 ms | −0.70 ms | **−0.49 ms** | 1.3% |
 | The rule of [T-2310](../../discoveries/own-pace.md) by @abarsegov, 1,428 tracks | −0.39 ms | −0.62 ms | **−0.50 ms** | 1.8% |
 
-The plan asked for 5% or less in both, and for shorter spacings in both seasons. In 2022 the same two readings gave −0.76 and −0.97 ms. @abarsegov had already written that in 2022 whales with 7.0 ms were common in July and those with 4.9 ms from August on.
+The plan asked for 5% or less in both, and for shorter spacings in both seasons. It turns each season by itself. If both are turned alike, which the plan has as a number without a vote, it is 2.7% and 6.1%. In 2022 the same two readings gave −0.76 and −0.97 ms. @abarsegov had already written that in 2022 whales with 7.0 ms were common in July and those with 4.9 ms from August on.
 
 ## What it hangs on
 
@@ -38,7 +38,7 @@ Looked at after the count ([output](after.txt)):
 - **October and November carry the proof.** Without October the difference is −0.29 ms, and 10% of the turns give as little. Without November it is −0.42 and −0.46 ms, and 16 to 18% do. So this is no even low from August to October
 - **The long spacings carry it.** Without all over 6.5 ms nothing is left (−0.03 and −0.14 ms), without all under 5 ms it stays (−0.47 and −0.49)
 - **It is weaker when the sea is loud.** In the quieter half of the recordings it is −0.60 ms in 2023 and −0.28 in 2024, in the louder half of the same weeks +0.19 and −0.17. How far away the whales were we do not know. If large whales are heard from farther in one season than in another, that could make a part of it
-- **Some short visits matter.** Without the longest visit of each season (days in a row with tracks) the difference is −0.61 ms, and with one value for each recording −0.47. But by the rule of T-2310 the 5% hang on three short visits in November, of 5 to 19 tracks: without one of them 7 to 12% of the turns give as little. By the other reading they hang on none of 77 visits
+- **Some short visits matter.** Without the longest visit of each season (days in a row with tracks) the difference is −0.61 ms, with one value for each recording −0.47, and with one for each hour −0.42. But by the rule of T-2310 the 5% hang on three short visits in November, of 5 to 19 tracks: without one of them 7 to 12% of the turns give as little. By the other reading they hang on none of 77 visits
 
 An error of the reading that comes with the season, such as an echo that is taken for a pulse, would look the same. The two readings use the same clicks and cannot exclude it. And a whale gives a track only if it clicks steadily and can be followed. If large and small whales differ in this by season, the mix of the tracks changes without a change of the whales.
 
