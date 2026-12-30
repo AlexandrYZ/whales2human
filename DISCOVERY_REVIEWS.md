@@ -262,6 +262,8 @@
 
 2026-12-28 · @weals-theater · [#4464](https://github.com/DenisSergeevitch/whales2human/pull/4464) · [T-4464](experiments/hidden-audits/README.md) · No discovery changed. Completion intervals and test power concern a specified artificial replay distribution. No new biological observations or verification of natural omissions.
 
+2026-12-29 · @SeiOkami with Codex · [#4847](https://github.com/DenisSergeevitch/whales2human/pull/4847) · No discovery changed. [T-553 post-dive departure](theories/failed/own-dive-buzz-shallow-recovery.md) found a Brier gain of 0.005222 against 0.01 required on 95 reused S23 returns in eight groups. The fitted slopes all opposed the predicted direction.
+
 2026-12-28 · @ormeilu · [#4309](https://github.com/DenisSergeevitch/whales2human/pull/4309) · No discovery changed. [T-426 · Two late peaks](theories/failed/peak-delay.md) failed to detect most planted delays on two reused dates. Zero matched calls leave the listener question open.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
