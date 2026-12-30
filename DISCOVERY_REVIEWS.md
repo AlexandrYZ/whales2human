@@ -8904,6 +8904,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-30 · @vectorvp with Claude Code · [#5113](https://github.com/DenisSergeevitch/whales2human/pull/5113) · No discovery changed and the progress bar is unchanged. [Five late reports](experiments/late-reports/README.md) that others wrote after a merge are now on their pages. The yes of [T-3707](theories/current/slow-owners.md) says almost nothing for one male. For [personal timing](theories/failed/personal-cycle.md) identity versus precision is undecided. A credit in [T-213](theories/failed/next-turn.md), a definition for [T-1577](theories/current/next-move.md) and a file count for [T-1406](experiments/which-ear/README.md) are mended. None of these pages is in the discovery table.
 
-
-
 2026-12-30 · @cheack with Claude Code · [#5149](https://github.com/DenisSergeevitch/whales2human/pull/5149) · No discovery changed and the progress bar is unchanged. [T-4429 asked again](theories/current/own-other-adeon.md#asked-again-with-whales-known-as-t-2310-knew-them) with T-2310's way of knowing a whale: an earlier track of one spacing tells more than a track of another, whether another whale adds stays open, and the same spacing weeks earlier also tells, so it is not shown to be the same whale. Exploratory, on reused paces.
