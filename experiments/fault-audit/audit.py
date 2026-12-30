@@ -267,18 +267,10 @@ MARK, MADE = "made-by.txt", "experiments/fault-audit/audit.py of whales2human ma
 
 
 def ours(work):
-    """Did this audit make the folder? Then MARK says so. A WORK from before 30 December 2026 has no MARK. It is taken only if there are results in
-    `runs`, and all can be read and have the fields and types that this audit gives them."""
-    ran = lambda r: (type(r["code"]) in (int, str) and type(r["out"]) is type(r["err"]) is str and type(r["files"]) is type(r["opened"]) is dict
-                     and type(r["first"]) is list)
-    step = lambda s: type(s["program"]) is str and type(s["id"]) in (str, type(None)) and ran(s["raw"]) and ran(s["mended"])
+    """Did this audit make the folder? Then MARK says so. A WORK from before 30 December 2026 has no MARK and is refused like any other folder."""
     try:
-        if (work / MARK).exists():
-            return (work / MARK).read_text() == MADE
-        found = sorted((work / "runs").glob("*.json"))
-        return bool(found) and all(r.keys() == {"page", "line", "steps"} and type(r["page"]) is str and type(r["line"]) is int
-                                   and type(r["steps"]) is list and r["steps"] != [] and all(map(step, r["steps"])) for r in (json.loads(f.read_text()) for f in found))
-    except (OSError, ValueError, LookupError, TypeError, AttributeError):
+        return (work / MARK).read_text() == MADE
+    except (OSError, ValueError):
         return False
 
 

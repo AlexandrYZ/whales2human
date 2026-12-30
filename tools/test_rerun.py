@@ -4,6 +4,8 @@ import csv
 import hashlib
 import json
 import os
+import runpy
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -59,12 +61,13 @@ PROGRAMS = {
                "print(subprocess.run(ask,capture_output=True,text=True).stdout if sys.platform=='darwin' else 'no Mac')\n",
     # asks for the input in capitals, and for its published size: a Mac opens a.txt for that
     "capitals.py": "import os,sys\nf=sys.argv[1].replace('a.txt','A.TXT')\nassert os.path.getsize(f)==6\nprint(open(f).read())\n",
+    "capital.py": "import sys\nprint(open(sys.argv[1].replace('a.txt','A.TXT')).read())\n",
     "leak.py": "import sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\ntry: Path(sys.argv[1]).write_text('spoiled'); print('wrote')\nexcept OSError: print('kept')\n",
 }
 PAGE = """# Page
 ```sh
 D=/path/to/inputs
-""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py", "folder.py", "handed.py", "alone.py", "own.py", "links.py", "over.py", "keys.py")) + """
+""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py", "folder.py", "handed.py", "alone.py", "own.py", "links.py", "over.py", "keys.py", "capital.py")) + """
 python3 experiments/other.py "$D/b.txt"
 python3 experiments/folder.py S09
 python3 experiments/handed.py experiments/load9.py "$D/a.txt"
@@ -75,6 +78,10 @@ python3 experiments/slow.py "$D/a.txt" | python3 experiments/after.py
 python3 experiments/keys.py "$D/a.txt" KEYCHAIN
 python3 experiments/links.py "$D/a.txt" SECRET
 python3 experiments/over.py "$D/a.txt" > /tmp/link.txt
+```
+Alone in its block:
+```sh
+python3 experiments/capital.py "$D/a.txt"
 ```
 """
 EXPECT = {"mean.py": "differs", "pinned.py": "differs", "pinned2.py": "differs", "sized.py": "differs", "count.py": "same", "other.py": "not read", "chance.py": "same",
@@ -121,7 +128,7 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
     (inputs / "a.txt").write_text(GOOD)
     (inputs / "b.txt").write_text(OTHER)
     alike = (inputs / "A.TXT").exists()                            # are names that differ only in capitals one file here?
-    EXPECT["capitals.py"] = "differs" if alike else "error"
+    EXPECT["capitals.py"] = EXPECT["capital.py"] = "differs" if alike else "error"
     (fixed / "a.txt").write_text(FIXED)
     (nothing / "a.txt").write_text(GOOD)
     for p, text in ((inputs, GOOD), (fixed, FIXED), (nothing, GOOD)):
@@ -159,14 +166,21 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
         assert not [x for x in printed if "a made-up password" in x], "read from a keychain"
     assert "+mean 2.3" in run("show", str(t / "work"), "fixed", "mean").stdout
     assert now["own.py"]["note"].startswith("partly tested: S09_NEW"), now["own.py"]
+    def result(name, program):
+        run("table", str(t / "work"), name, str(t / "l.csv"))
+        return [x["result"] for x in csv.DictReader(open(t / "l.csv")) if x["program"].endswith(program)]
     if alike:                                                      # a WORK from before #4618 holds the name as the program asked for it
-        f = t / "work/runs/0000.json"
-        old = json.loads(f.read_text())
-        old["passes"]["plain"][[s["program"].endswith("capitals.py") for s in old["steps"]].index(True)]["opened"] = ["A.TXT"]
-        f.write_text(json.dumps(old))
+        for f, program in ((t / "work/runs/0000.json", "capitals.py"), (t / "work/runs/0001.json", "capital.py")):
+            old = json.loads(f.read_text())
+            old["passes"]["plain"][[s["program"].endswith(program) for s in old["steps"]].index(True)]["opened"] = ["A.TXT"]
+            if program == "capital.py":                            # alone in its block, it never ran on a correction
+                old["passes"] = {"plain": old["passes"]["plain"]}
+            f.write_text(json.dumps(old))
         run("run", str(t / "work"), str(inputs), f"later={fixed}", "--jobs", "2", "--limit", "12", *sys.argv[1:])
-        run("table", str(t / "work"), "later", str(t / "l.csv"))
-        assert "differs" in [x["result"] for x in csv.DictReader(open(t / "l.csv")) if x["program"].endswith("capitals.py")]
+        assert result("later", "capitals.py") == result("later", "capital.py") == result("fixed", "capitals.py") == ["differs"]
+        assert result("fixed", "capital.py") == [], "in the table of a correction on which it never ran"
+        run("run", str(t / "work"), str(inputs), f"fixed={fixed}", f"nothing={nothing}", "--jobs", "2", "--limit", "12", *sys.argv[1:])
+        assert result("fixed", "capital.py") == ["differs"] and result("nothing", "capital.py") == ["same"]
     found, _, alone = run("list", "--reads", "S09").stdout.partition("no command in a page")
     names = {w for w in PROGRAMS if f"experiments/{w} " in found}
     assert names == {"pins.py", "load9.py", "bypath.py", "handed.py", "folder.py", "own.py"} and "experiments/alone.py" in alone, (names, alone)
@@ -193,37 +207,75 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
             r = call(t / f"mine{n}")
             assert r.returncode and ("Take a new folder" in r.stderr or "Nothing was written" in r.stderr) and texts(t / f"mine{n}") == plain | more, (name, more, r)
 
-    # Its own folder goes on, also one from before 30 December 2026, which has no mark. If a list, a hash or a result in that one is broken, it is
-    # refused and nothing in it changes. The folder of another program is refused as well
+    # Its own folder goes on, also one from before 30 December 2026, which has no mark. If anything in that one is missing or broken, or if it holds
+    # the results of other commands, it is refused and nothing in it changes
     work = t / "work"
     (work / mark).unlink()
     whole = held(work)
-    first = json.loads(whole["runs/0000.json"])
+    first, hashes, changed = (json.loads(whole[f]) for f in ("runs/0000.json", "fixed.hashes", "changed.json"))
     other = lambda **x: json.dumps(first | x)
+    lacks = lambda name: other(passes={k: p for k, p in first["passes"].items() if k != name})
     step = lambda **x: other(passes=first["passes"] | {"fixed": [r | x for r in first["passes"]["fixed"]]})
-    for f, text in (("fixed.hashes", whole["fixed.hashes"][:99]), ("fixed.hashes", "{}"), ("fixed.hashes", '["keep"]'), ("inputs.json", whole["inputs.json"][:9]),
-                    ("changed.json", json.dumps(json.loads(whole["changed.json"]) | {"fixed": "a.txt"})),
-                    ("runs/0000.json", whole["runs/0000.json"][:99]), *(("runs/0000.json", x) for x in (other(line="3"), other(done=["gone"]), other(passes=[]), other(steps=[]), step(out=None), step(files=["keep"])))):
+    names_only = json.dumps({k: v for k, v in hashes.items() if type(v) is int})                      # and the published sizes, but no digest
+
+    def swap(f, text):                                             # a new file, because one in WORK/in is a second name of the reader's own file
+        (work / f).unlink()
         (work / f).write_text(text)
+    for f, text in (("fixed.hashes", whole["fixed.hashes"][:99]), ("fixed.hashes", "{}"), ("fixed.hashes", '["keep"]'), ("fixed.hashes", names_only),
+                    ("inputs.json", whole["inputs.json"][:9]), ("changed.json", json.dumps(changed | {"fixed": "a.txt"})), ("in/fixed/a.txt", "keep"),
+                    *(("runs/0000.json", x) for x in (whole["runs/0000.json"][:99], lacks("plain"), lacks("fixed"), lacks("again"), step(out=None),
+                                                      step(files=["keep"]), other(line="3"), other(line=4), other(done=["gone"]), other(passes=[])))):
+        swap(f, text)
         r = run("run", work, inputs, *fix)
         assert "Take a new folder" in r.stderr and held(work) == whole | {f: text}, (f, text[:99], r)
+        swap(f, whole[f])
+    assert "Take a new folder" in run("run", work, inputs, *fix, "--only", "mean").stderr and held(work) == whole, "the same block with other commands"
+    (work / "runs/0099.json").write_text(whole["runs/0000.json"])
+    assert "Take a new folder" in run("run", work, inputs, *fix).stderr and held(work) == whole | {"runs/0099.json": whole["runs/0000.json"]}, "a block too many"
+    (work / "runs/0099.json").unlink()
+
+    # Now every single entry of its lists, hashes and results is left out, one at a time. The tool can miss it only if the entry says what a program has
+    # opened or written, or if it is a correction that a block has not needed: that one is tried again
+    def without(x, at=()):
+        for k in list(x) if isinstance(x, dict) else range(len(x)) if isinstance(x, list) else ():
+            with_ = (lambda *y: {a: b for a, b in x.items() if a != k} | {k: z for z in y}) if isinstance(x, dict) else (lambda *y: [*x[:k], *y, *x[k + 1:]])
+            yield (*at, k), with_()
+            yield from ((way, with_(y)) for way, y in without(x[k], (*at, k)))
+    tool, tried = runpy.run_path(str(TOOL)), 0
+    assert tool["ours"](work)
+    for f in sorted(k for k in whole if k.endswith(".hashes") or k in ("changed.json", "inputs.json") or k.startswith("runs/")):
+        x = json.loads(whole[f])
+        for way, less in without(x):
+            if way[-2:-1] in (("opened",), ("files",), ("first",)) or way[0] == "done" and way[1:] and x["done"][way[1]] not in x["passes"]:
+                continue
+            (work / f).write_text(json.dumps(less))
+            assert not (tool["whole"](less, changed) if f.startswith("runs/") else tool["ours"](work)), (f, way)
+            tried += 1
         (work / f).write_text(whole[f])
+    assert tried > 1000, tried
+    (work / "w1/repo/experiments/mean.py").unlink()                # an earlier version had broken off while it copied the repository
     r = run("run", work, inputs, *fix)
-    assert r.returncode == 0 and ", 0 blocks to run" in r.stdout and (work / mark).exists() and held(work / "runs") == {k[5:]: x for k, x in whole.items() if k.startswith("runs/")}, r
-    one = dict(code=0, sec=1, out="", err="", files={}, opened={}, args="", first=[])
-    for name, a, b in (("fault audit", "raw", "mended"), ("off-whale audit", "whole", "cut")):
+    assert r.returncode == 0 and ", 0 blocks to run" in r.stdout and (work / mark).exists() and (work / "w1/repo/experiments/mean.py").exists(), r
+    assert held(work / "runs") == {k[5:]: x for k, x in whole.items() if k.startswith("runs/")}
+    (work / "runs/0001.json").rename(work / "runs/0001.json.part")  # and one had broken off before a result was whole
+    (work / "runs/0001.json.part").write_text("{")
+    r = run("run", work, inputs, *fix)
+    assert ", 1 blocks to run" in r.stdout and tool["whole"](json.loads((work / "runs/0001.json").read_text()), changed) and not [*work.rglob("*.part")], r
+
+    # In a marked folder the files of a correction are used again only if they are those of this call, with all their hashes
+    (work / "fixed.hashes").write_text(names_only)
+    assert "a new name" in run("run", work, inputs, *fix).stderr
+    (work / "fixed.hashes").write_text(whole["fixed.hashes"])
+    assert "a new name" in run("run", work, inputs, f"fixed={nothing}", *fix[1:]).stderr and held(work / "in") == {k[3:]: x for k, x in whole.items() if k.startswith("in/")}
+
+    # The two audits take a new folder and their own, by the mark alone
+    for name in ("fault audit", "off-whale audit"):
         d = t / name.replace(" ", "-")
-        older = lambda **x: json.dumps(result | {"steps": [{"id": "0000", "program": "x.py", a: one, b: one | x, "equal": True}]})
-        for n, text in enumerate((None, "", older()[:99], older(out=None), older(files=[]), older())):       # a new folder, its own, three broken ones, a whole one
-            if text:
-                (d / "runs/0000.json").write_text(text)
-                (d / mark).unlink(missing_ok=True)
-            before = held(d) if d.exists() else {}
+        for _ in range(2):
             r = calls[name](d)
-            if n in (2, 3, 4):
-                assert "Take a new folder" in r.stderr and held(d) == before, (name, text, r)
-                assert name == "fault audit" or calls["its table"](d).returncode and held(d) == before, text
-            else:
-                assert r.returncode == 0 and "0 blocks to run" in r.stdout and (d / mark).exists(), (name, text, r)
+            assert r.returncode == 0 and "0 blocks to run" in r.stdout and (d / mark).exists(), (name, r)
         assert "Take a new folder" in run("run", d, inputs, *fix).stderr and "Take a new folder" in calls[name](work).stderr, name
+        (d / mark).unlink()
+        before = held(d)
+        assert "Take a new folder" in calls[name](d).stderr and held(d) == before, name
 print("ok")
