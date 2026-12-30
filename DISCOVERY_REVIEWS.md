@@ -537,6 +537,8 @@
 
 2026-12-28 · @weals-theater · [#4446](https://github.com/DenisSergeevitch/whales2human/pull/4446) · [T-4446](experiments/shared-review/README.md) · No discovery changed. Artificial additions give known labels on one reused panel. The conditional limits do not establish natural omission rates, identified callers or a listener outcome.
 
+2026-12-29 · @eugeneasib with OpenAI Codex · [#4976](https://github.com/DenisSergeevitch/whales2human/pull/4976) · No discovery changed. [T-4976](theories/current/joint-errors.md) bounds error differences when shared labels are missing. The counterexample is constructed and [the recount](experiments/joint-errors/results.txt) reuses the marks in #3386. No new encounter or progress check. On 2026-12-30 the [review](https://github.com/DenisSergeevitch/whales2human/pull/4976#pullrequestreview-6550497417) resolved the allocation of the two equal-budget losses. The pooled count is unchanged.
+
 2026-12-27, @antonakulov, [#3828](https://github.com/DenisSergeevitch/whales2human/pull/3828). No discovery changed. [Stereo returns at short pulse spacings](experiments/ipi-stereo-return/results.md) failed the recurrence rule on one reused tag. Neither Hear nor Caller gains a check.
 
 2026-12-26 · @loglapa · [#3516](https://github.com/DenisSergeevitch/whales2human/pull/3516) · No discovery changed. T-3516 · [Timing and activity interactions](theories/failed/paired-incremental.md) · All forecasts lost to speed alone on three reused dates. No progress check changed.
