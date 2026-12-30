@@ -320,6 +320,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3854 · Missing neighbours on paired tags](missing-neighbour.md) · Both rules caught 642/642 single deletions on one S19A recorder, rejected 0/738 intact pairs and missed all 642 shared losses. Equal-date gain was zero. Select windows independently of the middle row and check continuous audio. @eugeneasib · [#3854](https://github.com/DenisSergeevitch/whales2human/pull/3854) Review update. The 642 single deletions cover 322 known links. Selection fixes the outcome. Two one-click S01 rows explain the extra order flags. Requiring three clicks removes them. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3854#issuecomment-8121855913).
 
+[T-4977 · Earliest role returns after repair](early-race.md) · [#4977](https://github.com/DenisSergeevitch/whales2human/pull/4977) · Matching the early count depends on the allowed timing of solo and joint returns, and on the unit of weighting.
+
 [T-4936 · Which rhythm survives detection?](rhythm-selection.md) · @eugeneasib · [#4936](https://github.com/DenisSergeevitch/whales2human/pull/4936) · A short-period detector favored one order of the same four gaps on paired synthetic backgrounds. The recovery difference on independently labeled recordings is open.
 
 [T-4279 · Does older order help with the latest call fixed?](last-fixed.md) A gain against shuffled histories can coexist with a loss against the blind forecast. The joint prediction on two archives failed.
