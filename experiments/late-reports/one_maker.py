@@ -3,15 +3,18 @@
     python3 -I one_maker.py
 
 Made-up encounters. Whales a and b lie 300 m apart, d m apart in depth, and each makes slow
-clicks in short series. a truly answers eight clicks of b. The rule of T-3707: at t = 0, 2, 4, ...
+clicks in short series. Eight answers of a to clicks of b are proposed. One that comes too close to
+another click of a is dropped, or drops that click. The rule of T-3707: at t = 0, 2, 4, ...
 b clicked in [t-4, t-2), not in [t-2, t), a not in [t-14, t). Hit: a's first click in [t, t+10).
 Then: is there an owner for every click, at least 2.2 s between two clicks of one whale, such that
-one whale made both clicks of a hit (each alone), or of all hits at once (any whale for each, or b
-for all, as on the page)? That is a 2-SAT problem.
+one whale made cue and target of a hit (each alone), or of all hits at once (any whale for each, or
+b for all, as on the page)? That is a 2-SAT problem. A hit can end on a planted answer without
+starting from the click it answers, so the exact pairs are counted too.
 Last line, a control: answers after 0.5 to 1.5 s, which the rule never counts, taken directly.
 """
 import random
 from bisect import bisect_left as left
+from collections import Counter
 from math import hypot
 
 GAP, HOURS, ENCOUNTERS = 2.2, 20, 200
@@ -114,20 +117,25 @@ def encounter(rng, reply, step, answered, direct=False):
     every = satisfiable(n, base + [q for h in hits for q in same(*h)])
     by_b = [(v, v) for c, k in hits for v in (2 * where["b", b[c]] + 1, 2 * where["a", a[k]] + 1)]
     real = [ok for ok, h in zip(alone, hits) if hits[h]]
-    return sum(alone), len(alone), sum(real), len(real), every, satisfiable(n, base + by_b)
+    pairs = {(c, x) for c, x in zip(cues, true) if x in a}
+    exact = [ok for ok, (c, k) in zip(alone, hits) if (b[c], a[k]) in pairs]
+    return (sum(alone), len(alone), sum(real), len(real), sum(exact), len(exact), every,
+            satisfiable(n, base + by_b), len(pairs))
 
 
 if __name__ == "__main__":
-    print("answers after, steps in a series, true answers: one maker possible for hits, "
-          "for true answers among them, for all hits of an encounter at once, b for all of them")
+    print("answers after, steps in a series, answers proposed: one maker possible for hits, "
+          "for those that end on a planted answer, for exact pairs of cue and answer, "
+          "for all hits of an encounter at once, b for all of them; answers kept")
     for reply in ((4, 8), (2.2, 5)):
         for step in ((5, 8), (3, 5)):
             for answered in (8, 0):
                 rng = random.Random(f"{reply}{step}{answered}")
                 rows = [encounter(rng, reply, step, answered) for _ in range(ENCOUNTERS)]
-                s = [sum(r[i] for r in rows) for i in range(6)]
+                s = [sum(r[i] for r in rows) for i in range(9)]
                 print(f"{reply} s, {step} s, {answered}: {s[0]} of {s[1]}, {s[2]} of {s[3]}, "
-                      f"{s[4]} of {ENCOUNTERS}, {s[5]} of {ENCOUNTERS}")
+                      f"{s[4]} of {s[5]}, {s[6]} of {ENCOUNTERS}, {s[7]} of {ENCOUNTERS}; {s[8]}, "
+                      f"by encounter {sorted(Counter(r[8] for r in rows).items())}")
     rng = random.Random("control")
     rows = [encounter(rng, (0.5, 1.5), (5, 8), 8, True) for _ in range(ENCOUNTERS)]
     print(f"control: {sum(r[0] for r in rows)} of {sum(r[1] for r in rows)}")

@@ -1,9 +1,10 @@
-"""T-1828 with references of equal size. Reads the saved output of experiments/personal-cycle/run.py.
+"""T-1828 with references of similar and of equal size. Reads the saved output of experiments/personal-cycle/run.py.
 
     python3 -I matched.py OUTPUT
 
 For each of the 26 cells every reference (own at the other depth, other whales at the same depth,
-other whales at the other depth) is cut to the same number of cells, averaged over all such cuts.
+other whales at the other depth) is cut to at most the number of own cells, or all three to the smallest of the three pools,
+averaged over all such cuts.
 """
 import sys
 from collections import defaultdict
@@ -24,7 +25,7 @@ def cut(pool, n, y):
     return fmean(abs(median(c) - y) for c in combinations(pool, n))
 
 
-for rule in ("all cells", "as many as own", "as many as the smallest"):
+for rule in ("all cells", "at most as many as own", "all three equal"):
     loss, sizes = defaultdict(lambda: defaultdict(list)), []
     for (day, whale, kind, deep), y in cells.items():
         ref = [(w, z, v) for (d, w, k, z), v in cells.items() if k == kind and apart(d, day)]
@@ -33,7 +34,7 @@ for rule in ("all cells", "as many as own", "as many as the smallest"):
                  [v for w, z, v in ref if w == whale and z != deep])
         if not all(pools):
             continue
-        own = len(pools[2]) if rule == "as many as own" else min(map(len, pools))
+        own = len(pools[2]) if rule == "at most as many as own" else min(map(len, pools))
         n = [len(p) if rule == "all cells" else min(own, len(p)) for p in pools]
         loss[whale][day].append([cut(p, m, y) for p, m in zip(pools, n)])
         sizes.append([len(p) for p in pools])
@@ -57,5 +58,7 @@ for rule in ("all cells", "as many as own same depth"):
     total = [fmean(fmean(fmean(r[i] for r in rows) for rows in days.values())
                    for days in loss.values()) for i in range(2)]
     print(f"own history, {rule}: same depth %.5f, both depths together %.5f" % tuple(total))
+print("cells in which a pool of others is smaller than the own pool:",
+      sum(min(s[:2]) < s[2] for s in sizes))
 print("reference cells, median:", *(median(s[i] for s in sizes) for i in range(3)),
       "own from one cell:", sum(s[2] == 1 for s in sizes))

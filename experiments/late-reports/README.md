@@ -25,7 +25,18 @@ The page asks whether male b, who gave the cues, could also have made all the ap
 - The swap breaks the 2.2 s rule only if cue and target were less than 2.2 s apart where they were made. The rule keeps them two seconds apart, and the way between the whales adds or takes a few tenths of a second.
 - Swap again at the next hit, and so on. Then every hit has one maker, though not always the same one. For b to make all of them the names must also be swapped back between two hits, which a dense stretch of clicks can prevent.
 
-[one_maker.py](one_maker.py) tests this on made-up encounters: whales 300 m apart, about as many slow clicks as on the Norwegian tags in 20 hours, eight true answers after 4 to 8 s or 2.2 to 5 s, or none. In [1,600 encounters](one-maker.txt) one maker was possible for each of 10,870 hits, 9,424 of them on a true answer. **Male b could have made all hits of an encounter in 744 of the 800 with true answers** and in 798 of the 800 without. So the check says yes in 93% of the encounters in which the other whale really answers. As a control, for answers after 0.5 to 1.5 s, which the rule never counts, one maker was possible in none of 1,600.
+[one_maker.py](one_maker.py) tests this on made-up encounters: whales 300 m apart, about as many slow clicks as on the Norwegian tags in 20 hours, and true answers after 4 to 8 s or 2.2 to 5 s, or none. Eight answers are proposed for each of 800 encounters. An answer that comes within 2.2 s of an earlier click of the same whale is dropped, so 6,392 are kept: eight in 792 encounters, seven in 8. The other 800 encounters have none.
+
+| In the [output](one-maker.txt) | Count | One maker possible |
+| --- | ---: | ---: |
+| Hits, all 1,600 encounters | 10,870 | 10,870 |
+| of these in the 800 encounters with true answers | 10,125 | 10,125 |
+| of these ending on a planted answer | 9,424 | 9,424 |
+| of these from the very click that it answers | 4,806 | 4,806 |
+
+A planted answer can end several hits, and a hit can start from another cue than the one it answers. That is why 9,424 exceeds the 6,392 answers.
+
+**In 744 of the 800 encounters with true answers b could have made the cue and the target of every hit,** and in 798 of the 800 without. So the check says yes in 93% of the encounters in which the other whale really answers. This is a statement on the clicks at both ends of the hits, not on every click of the lists. As a control, for answers after 0.5 to 1.5 s, which the rule never counts, one maker was possible in none of 1,600.
 
 @crimeacs found 504 of 509 and 553 of 556 hits, and all hits at once in 45 and 48 of 50 encounters, with a click pattern of their own. Not modelled here: whales that change their distance, and the marks, depths and controls of the real night.
 
@@ -37,15 +48,15 @@ Python 3 without other packages, half a minute, fixed seeds.
 
 ## T02, personal cycle
 
-[matched.py](matched.py) reads the output of the published program and cuts every reference to the same number of cells, averaged over all such cuts. [Output](matched.txt).
+[matched.py](matched.py) reads the output of the published program and cuts the references to fewer cells, averaged over all such cuts. [Output](matched.txt). There are two ways to cut. *Capped* leaves each pool of others at most as many cells as the own reference has. In 2 of the 26 cases, 5151 on 19 and 26 March 2015, the pool in the same band has only one cell and the own two, so the sizes still differ there. *Equal* cuts all three to the smallest pool.
 
-| Reference | All cells, as published | As many cells as the own reference |
-| --- | ---: | ---: |
-| Others, same depth band | .10614 | .17015 |
-| Others, other band | .13747 | .18177 |
-| **Own, other band** | .18585 | .18585 |
+| Reference | All cells, as published | Capped at the own count | **Equal** |
+| --- | ---: | ---: | ---: |
+| Others, same depth band | .10614 | .17015 | .17015 |
+| Others, other band | .13747 | .18177 | .18349 |
+| **Own, other band** | .18585 | .18585 | .18585 |
 
-Cut to the smallest of the three pools, the second row is .18349. All of these are the numbers of @siriusfreak and @Nafarion. The two programs share only the published list of intervals.
+The capped numbers are those of @siriusfreak, the equal ones those of @Nafarion. The two programs share only the published list of intervals.
 
 ```sh
 python3 -I experiments/personal-cycle/run.py "$D" > "$D/cycle.txt"
