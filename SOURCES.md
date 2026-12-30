@@ -14703,7 +14703,7 @@ Read for the [rows](experiments/testable-questions/rows.md) of [T-5071](theories
 - **E.** Whitehead 2016, [SLEAD](#slead-who-begins-a-dive). Watkins and Schevill 1977 and Miller and others 2004, [S-PUB](#s-pub-published-findings). Irvine and others 2019, [S-GOC](#s-goc-gulf-of-california-depth-tags). The report of the Sperm Whale Seismic Study, [S174G](#s174g-gulf-trio), and a thesis on the same three tags, [S344L](#s344l-three-tag-distances)
 - **F.** Curé and others 2013, [S-PUB](#s-pub-published-findings). Oestreich and others 2024, [S470O](#s470o-monterey-catalogue). Frantzis and Alexiadou 2008, [S-FA08](#s-fa08-codas-of-males-in-context)
 - **G.** Oliveira and others 2013, [S378O](#s378o-male-slow-clicks), and the plots of [S300F](#s300f-norwegian-depth-plots)
-- **H and I.** Schulz and others 2008, [S-Schulz-2008](#s-schulz-2008). The two days of May 2015, [S04](#s04-may-recordings)
+- **H and I.** Schulz and others 2008, [S-Schulz-2008](#s-schulz-2008). Two days off Dominica, 20 and 23 May 2018, [S04](#s04-may-recordings)
 - **J.** Beguš and others 2025, [S-B25](#s-b25-dialogue-locators). The table that the program reads is that of 2026, S58B
 - **K.** Gero, Whitehead and Rendell 2016, [S24G](#s24g-identity-cues)
 - **L.** Gero and others 2014, [S2511G](#s2511g-dominica-family-table). Miller and others 2008, [S1632L](#s1632l-dive-phase-and-vertical-rest-rules)
