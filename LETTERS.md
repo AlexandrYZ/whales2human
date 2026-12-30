@@ -167,16 +167,16 @@ https://github.com/DenisSergeevitch/whales2human
 
 Dear Professors Erbe, McCauley and Gavrilov,
 
-Thank you for the open recordings of the Perth Canyon. Your paper of 2015 reports no toothed whales there. In the same archive a program of ours marks rows of clicks between 1 and 2.8 kHz, mostly 0.4 to 0.8 s apart, in 758 of the 56,315 recordings that it read, one for each hour. They look to us like the low part of sperm whale clicks. But no person has listened to them, and in a test against analysts off California the program marked too much.
+Thank you for the open recordings of the Perth Canyon. Your paper of 2015 reports no toothed whales there. In the same archive a program of ours marks rows of clicks between 1 and 2.8 kHz, mostly 0.4 to 0.8 s apart, in 758 of the 56,315 recordings that we kept for the count, one for each hour. They look to us like the low part of sperm whale clicks. But no person has listened to them, and in a test against analysts off California the program marked too much.
 
 May we ask two things?
 
 1. What do you hear in these three? Set 3154, 15 March 2013, 03:00:01 UTC, from second 18. Set 2884, 18 January 2010, 00:00:01, from the start. Set 3376, 25 June 2014, 19:05:00, from second 21.
-2. On 1 January 2011 at 18:00:19 UTC, in set 2962, a second arrival falls from 25 to 135 ms behind the clicks within four minutes, as if the source went down. Your calibration folder also names sets 2963, 2964 and 2965. Did they listen near 2962 at that time, and are their recordings kept? A second receiver could show how deep the source was.
+2. On 1 January 2011 at 18:00:19 UTC, in set 2962, a second arrival falls from 25 to 135 ms behind the clicks within four minutes, as if the source went down. Your calibration folder also names sets 2963, 2964 and 2965. Did they listen near 2962 at that time, and are their recordings kept? Another recording might tell us whether the second arrival was an echo from the surface.
 
 All 758, with links: https://github.com/DenisSergeevitch/whales2human/blob/main/experiments/perth-canyon/marks.csv
 
-Something that may help you: in 13 hours of late 2016 sets 3444 and 3445 hold the same clicks. By these clicks the two clocks stood 78 s apart in October and 90 to 92 s on 21 December.
+Something that may help you: in 13 hours of late 2016 sets 3444 and 3445 hold some of the same clicks. They stand 78 s earlier in the file of 3445 in October and 90 to 92 s earlier on 21 December, as if the clocks had drifted apart. Do you have the clock corrections for these two sets?
 
 "It is something else" would help us as much as a yes.
 

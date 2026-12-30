@@ -4,7 +4,7 @@
 
 **These may be sperm whales, and nobody has checked it yet.** The rows look like the clicks of a hunting sperm whale. But no person has listened to them, and **our program failed the test against people:** off California it marked 78 of 105 recordings with sperm whales, but also 12 of 500 (2.4%) in which people had marked none, and 1% was allowed. So all numbers here count rows of clicks, not whales.
 
-**The program marks 758 of 56,315 recordings, one recording for each hour of each instrument.** The paper on the sounds of this place reports no toothed whales. In late 2016 two instruments listened 2.4 km apart. Both mark 14 hours, and in 13 of them the two recordings hold the same clicks. So these clicks were in the sea and not in an instrument.
+**The program marks 758 of 56,315 recordings, one recording for each hour of each instrument.** The paper on the sounds of this place reports no toothed whales. In late 2016 two instruments listened 2.4 km apart. They mark 14 hours in common, and in 13 of these some of the same clicks stand in both recordings. So these clicks were in the sea and not in an instrument.
 
 **Is there a season? The count leaves it open.** People have seen sperm whales near Perth in summer and autumn. The planned test marks 1.44% of the recordings from December to May and 1.03% of those from June to November, p = 0.46.
 
@@ -18,21 +18,21 @@
 - **Whoever plans to listen there.** [Johnson and others 2016](https://doi.org/10.3389/fmars.2016.00167) heard sperm whales near Perth from a boat in 2001 and 2002, think that they use the canyon by season, and recommend a listening program for them with another sampling rate. If a person finds sperm whales in this list, the recordings of 2008 to 2017 can already be used for it
 - **What it needs is a person** who knows the sounds of this place. [clearest.csv](clearest.csv) has the twenty highest scores, one for a day of an instrument at the most. `python3 read.py wav 3154/20130315/raw/51428EA1.DAT OUT.wav` makes a sound file of the first
 
-**How to read the tables.** `begin` is the clock of the instrument in UTC. `start`, `end` and `interval` are seconds. `noise` is the middle loudness between 1 and 2.75 kHz in dB of recorder counts, 24 dB are about 16 counts. Add 72 to 75 dB for micropascal, by the calibration files of IMOS. `over` is how far the clicks stand above the noise around them. The sound files have their lows taken out and their loudness changed.
+**How to read the tables.** `begin` is the clock of the instrument in UTC. `start`, `end` and `interval` are seconds. `noise` is the middle loudness between 1 and 2.75 kHz in dB of recorder counts, 24 dB are about 16 counts. It is no sound pressure in micropascal, for that IMOS has a calibration file for each instrument. `over` is how far the clicks stand above the noise around them. The sound files have their lows taken out and their loudness changed.
 
 ## What the rows are like
 
 ![Left: 30 seconds with a row of clicks from 0.5 to 2.8 kHz. Right: a second signal behind many of the clicks, by 25 ms at first and by 135 ms four minutes later](row.png)
 
-*Left: 15 March 2013, the highest score, clicks some 0.65 s apart. Right: 1 January 2011, the whole recording of 400 s, each line the mean of five clicks. A second signal often follows, later and later. The echo from the surface would do that if an animal goes down. Other echoes could do it too, so it is no proof.*
+*Left: 15 March 2013, the highest score, clicks some 0.65 s apart. Right: a part of the 400 s of 1 January 2011, each line the mean of five neighbouring clicks. A second signal often follows, later and later. The echo from the surface would do that if an animal goes down. Other echoes could do it too, so it is no proof.*
 
 - **A mark** needs a row of ten or more clicks between 1 and 2.75 kHz, 0.4 to 1.5 s from click to click in the middle, a score of 15 or more, and intervals that change by half a percent or more. We read the first 200 s of one recording for each hour. The middle one of the marked rows lasts 37 s, a third of them last a minute or more
 - **They come in groups.** 203 with no pause of more than 24 hours at an instrument, 97 of them with a single mark. Seven of 71 months with 480 recordings or more have no mark at all
-- **The same clicks at two places.** From 24 September to 30 December 2016 the two instruments mark 24 and 27 recordings, 14 of them in the same hour. Three hours earlier and later it is 5 and 6, a day earlier and later 1 and 0. In 13 of the 14 hours the clicks of one recording fit on those of the other at one shift and at no other ([two.csv](two.csv)). That shift is the difference of the clocks: 78 s in October and 90 to 92 s on 21 December. So the times in our tables can be wrong by a minute and a half
+- **The same clicks at two places.** From 24 September to 30 December 2016 the two instruments mark 24 and 27 recordings, 14 of them in the same hour. Three hours earlier and later it is 5 and 6, a day earlier and later 1 and 0. After the count we compared the whole recordings of these 14 hours, 300 s from each instrument ([two.csv](two.csv)). In 13 pairs some of the clicks fit on each other much better at one shift than at any other. In wrong pairs, an hour apart or with time turned round, nothing like it comes. These clicks are not always those of the marked row. They stand 78 s earlier in the file of 3445 on 22 October and 90 to 92 s earlier on 21 December. Sound needs 1.6 s at most from one to the other, so it seems that the clocks drifted apart. We do not know how far each of them was from the true time
 - **At least one mark is a fault of the recorder.** In 3444, 3 December 2016, 03:00, 99% of the samples of the marked seconds have one and the same value. Without it there are 757 marks on 268 days
 - **What else could make them?** We do not know of another sound here that goes on like this for minutes. But that is a reason and no test. The chorus near 2.2 kHz, probably of lanternfish, is made of [short pulses](https://doi.org/10.1121/1.4964108), and a program does not hear the difference as a person does
 
-GPT-6.3 Astra drew 15 marks and 10 recordings without a mark by lot and looked at their pictures. It saw a row of pulses in each of the 15, one of them made of pairs, and in none of the 10. It is no judge of species.
+GPT-6.3 Astra drew 15 marks and 10 recordings without a mark by lot and looked at their pictures. It saw rows like clicks in all 15, one of them made of pairs, and no such row in the 10. It is no judge of species.
 
 ## What the paper on this place says
 
