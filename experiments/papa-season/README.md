@@ -41,6 +41,8 @@ None of this has a verdict ([output](told.txt), [after the count](after.txt)):
 
 - **Loud rows in a quiet sea.** Rows that arrive at 60 dB or more, in pieces with less than 52 dB of noise, are 3 points more common in summer (−8 to +13). How far clicks carry changes with the season, too, and equal noise does not take that away
 - **The last winter carries what is left.** With classes of 0.5 or 2 dB, or a score of 12, 20 or 30, the difference stays between +7.0 and +8.5 points. Without the summer of 2019 it is +10.5, without that of 2020 +4.5, without that of 2021 +9.8
+- **The two summers of the first instrument point opposite ways.** Against the winter between them and at equal noise, 2019 has 14 points fewer marks and 2020 has 4 points more
+- **Counted again.** @cheack wrote an own program from the plan and [got the same numbers](https://github.com/DenisSergeevitch/whales2human/pull/5170#issuecomment-8232187676) from the table. Without any one of the 40 fortnights the difference stays between +6.8 and +9.7 points
 - **Airguns.** A low thump under the clicks sets a piece aside, because minke whales can make one. Of the 30 such pieces 27 fall into 21 July to 20 August 2021. In these weeks the ship Marcus G. Langseth shot [59 lines](https://www.marine-geo.org/tools/events/4478) near the Queen Charlotte fault, 717 to 1,047 km from Papa, and by the time that sound needs the middle of 26 of the 27 falls into a line. So does that of 77% of the 734 pieces of these days that no clock and no end of the scale sets aside ([output](ship.txt)). In three that we looked at, low pulses come every 21, 24 and 65 s. So the rule probably met airguns. With these pieces the difference is +8.5 points
 - **Do two readers see the rows?** Two AI agents of different makers judged 80 pictures without knowing which pieces were marked ([answers](looks-02-12-1-2-6-7-8.csv)). Of the 20 marked pieces of winter they called 17 and 15 a row, of the 20 of summer 18 and 17. Of 20 unmarked ones of winter they called 1 and 1 a row, of summer 6 and 4: the program also misses rows. This does not prove that it is equally right in both seasons
 
@@ -55,6 +57,8 @@ None of this has a verdict ([output](told.txt), [after the count](after.txt)):
 ## What is in the count
 
 Of the 3,450 files of these summers and winters 18 lie outside the dates that the makers call good. The other 3,432 give 13,728 pieces, the first 800 s of each file of four hours. 68 were set aside: 6 at the end of the scale, 33 with the beat of a clock, 30 with a thump, one of them for two reasons. 379 of August 2020 are not compared, 16 days with a new instrument. That leaves 13,281.
+
+Two rules that the plan does not say clearly: the summer of 2022 ends on 23 August, a day before the good sound does, and a noise is rounded down to its class of 1 dB. Rounded to the nearest the difference is +8.4 points.
 
 ## What it cannot tell
 
