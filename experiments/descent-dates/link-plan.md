@@ -115,3 +115,99 @@ capacity proves insufficient support for that panel, irrespective of
 outcomes. Otherwise the bound is inconclusive. The third gate of at
 least three starts is unobserved. These are deterministic bounds, with
 no p-value, claimed response, generalization or progress change.
+
+## 28 December · Independent verification after the first score
+
+The original arithmetic produced upper bounds of 5, 5 and 6. Check
+tightness as a **post hoc** diagnostic, without changing any input or
+gate. Use integer row numbers and exact decimal CSV times in a second
+implementation. Build time-bin matches by direct comparison and check
+contested marks against all other rows on each tag. Compare complete
+directed sets using hash digests of the sorted pairs. For each panel
+print witnesses for the caps if possible, with no row reuse, enforcing
+35 s between every pair of selected openings on each recipient and
+900 s within comparisons. A certificate must exhibit the cap size.
+If it falls short, report only the original upper bound and the best
+witness found. Do not infer motion eligibility from a witness.
+
+Implementation note: the first artificial boundary test stopped before
+any S01 score. In binary64, 70.001 minus 35.001 exceeds 35. Replaced
+that test with exactly representable 70.125 and 35.125. No selection
+criterion or observed input changed. Check decimal arithmetic explicitly.
+
+## 28 December · Tight bound and second solver
+
+The first search found no four-comparison witness for 090a to 090b
+in the original list. As planned, the recount now tries smaller sizes
+in decreasing order. It finds three in that direction and one in the
+reverse direction. Keep the primary 5/5/6 upper bounds. Independently
+check the post hoc 4/4/6 maxima by a 0–1 optimization for each tag
+direction. Include one variable for each fast/slow comparison within
+900 s. Forbid pairs of selected endpoints (including those within one
+comparison) within 35 s in first-arrival order, and prohibit any row
+reuse. Maximize the number chosen. Require an optimal solution and
+check its integral objective and constraints. If there is a discrepancy,
+report it before quoting a tight maximum. No adjustments to #14.
+
+## 28 December · Check against the parent coverage code
+
+@Billibonk with OpenAI Codex. Exploratory check after observing the
+4/4/6 maxima and both earlier sensitivity analyses. The first caller
+tick in step 4 was a deliberate relaxation. Review of the parent
+[screen and movement functions](../paired_descent.py) identifies two
+additional restrictions. The caller needs coverage through click five.
+The parent's release buffers also shorten some nominal tag records.
+Can either restriction remove any accepted link, including a witness?
+
+Reuse the same seven development dates, CSV versions, three panels,
+provisional directions, spacing and matching rules above. All views
+overlap. Compare the earlier boundaries with this stricter envelope.
+Start with exactly the retained lists. Require floor(10 × first) ≥ 154
+on both tags, floor(10 × fifth) on A and floor(10 × fifth) + 350 on B
+strictly below ten times the following exclusive limits, in seconds.
+Use the earlier of the tag end in step 4 and the parent's STOP minus
+30 seconds where specified. Keep the 078c step cutoff. The resulting
+limits are 119a 33440, 119b 31580, 078a 35570, 078c 16346, 090a 36851,
+090b 32455. Check each link at zero and at the four combinations of
+independent ±5 s tag translations, applied before flooring. Keep links
+fixed. Report minimum remaining ticks on both sides, counts of losses
+and whether the six original forecast links survive.
+
+Verify the original 97 directed row pairs against the reviewed #14
+read_calls and link functions at 2 ms, before movement. Compare the
+boundary checks in decimal arithmetic and binary64 using the original
+source marks. If a link is lost, report its row numbers and recompute
+the affected optimum under the stricter envelope. If the two lists
+are identical, the old feasible sets certify the same maxima. Preserve
+any disagreement and withhold the stronger claim until resolved.
+This bounds time support only. Missing samples, actual sensor lengths,
+depth, corrected orientation, direct paths and roles remain untested.
+
+## 28 December 2026 · Line 3514 check before inspecting the changed screen
+
+@Billibonk with OpenAI Codex. The original capacities and deletion
+checks are known. At the evening reference revision the [fault list](../../tools/known-faults.csv)
+adds dialogue-extra-gap. See [the published disagreement](../../theories/current/gap-deadline.md)
+and [#14](../../theories/current/paired-descent.md). This is a sensitivity
+check on S01, 29 April 2014, tag 119b, paired with 119a. Same seven
+development dates, views and versions as above. No new encounter,
+outcome, held-out date or sensor evidence.
+
+Use the published six-click reading of CSV line 3514 as baseline.
+Set only that row's click count to five in memory. Keep the partner
+line 3419, all other rows, recording codes, time origins and the
+published T-3074 list fixed. Compare opening features (first five marks,
+role and tempo) and the set of contested openings on 119b using
+link_bound.openings. Check the only removed mark independently in
+decimal seconds. Compare its time with every first-five mark of every
+other eligible opening on 119b. Report the nearest distance and all
+lines strictly under 0.002 s, including cases already contested.
+Do not round before testing.
+
+The sixth mark cannot change a first-four-gap match or the fifth
+decision time, but it might veto a different opening. If the opening
+records and conflict set agree and the decimal check finds no collision,
+the existing directed sets and spacing certificates still apply.
+If not, identify the affected rows, check for redundant vetoes and
+withhold invariance for any affected panel until verified. Do not
+rebuild an alternative T-3074 catalogue or infer which reading is true.
