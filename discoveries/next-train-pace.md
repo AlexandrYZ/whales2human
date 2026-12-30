@@ -144,13 +144,14 @@ the local CSV byte for byte. This checks the calculation by the same
 agent. Neither program reconstructed the trains from sound.
 
 The [table](../experiments/next-train-pace/inputs.sha256) comes from @cheack's
-[extraction](../pace-hours-canada/plan.md). JASCO Applied Sciences
+[extraction](../experiments/pace-hours-canada/plan.md). JASCO Applied Sciences
 for the Environmental Studies Research Fund, via NOAA NCEI,
 [S2184E](../SOURCES.md#s2184e-esrf-recordings-off-eastern-canada),
 [audio 2025](https://doi.org/10.25921/sbnr-8505) and
 [detections 2026](https://doi.org/10.25921/34f1-fh74).
 One sampled file per 20 minutes of selected days at each site.
-Changing later table rows did not change predictors. The source's
+Deleting later representatives or adding a file at the issue time
+left every input to the forecast unchanged. The source's
 daily selection can depend on later sound. False peaks, echoes,
 species, detection and repeated individuals remain unresolved.
 
