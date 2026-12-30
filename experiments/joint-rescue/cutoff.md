@@ -209,3 +209,26 @@ Only XX reproduced all L products and only SS reproduced all D products. Their d
 Run `python -IB cutoff_rounding.py DIR` after the [product commands](cutoff-products.md#fixed-diagnostic). The check forms binary32 products exactly in binary64, then uses the residual of each sum to resolve potential double rounding on a midpoint. A separate local recount decoded binary32 values as signed integers in units of 2⁻¹⁴⁹, computed products in units of 2⁻²⁹⁸ and rounded with integer quotients and remainders. It agreed on all 36 counts, both component totals per comparison and the two sets of changed complex entries. No private arrays are required from another participant.
 
 These are exact comparisons on eight reused training blocks. They locate one difference between two dispatch settings on the same Linux guest. They do not explain the separate filter discrepancy or the residuals after intermediate substitution. The historical Linux threshold remains unreproduced. No model was refitted and no test set was opened.
+
+## Does one NumPy setting suffice on the traced inputs?
+
+30 December 2026 · [Single-option plan](https://github.com/eugeneasib/whales2human/blob/e5d2b18bf050d7d2bc4669d8f056ef698d4e39d7/experiments/joint-rescue/cutoff-fma-plan.md) · [Code](cutoff_fma.py)
+
+**Yes, for these 160 synthetic windows.** We started a fresh process on the same Linux guest and disabled only FMA3 in NumPy (F). NumPy still listed AVX, F16C and AVX2. The only difference in the enabled list from default L was FMA3. Both original settings L and D first reproduced their own stored values byte for byte.
+
+| Stored quantity | Entries | F vs L differences | F vs D differences |
+|---|---:|---:|---:|
+| Steering filter | 8,452 | 3,440 | 0 |
+| Steering complex products | 1,352,320 | 583,546 | 0 |
+| Steering waves | 2,621,440 | 2,497,217 | 0 |
+| Echo complex products | 860,800 | 377,457 | 0 |
+| Normalized beams | 2,457,600 | 1,788,393 | 0 |
+| Steering features | 3,040 | 2,258 | 0 |
+| Echo features | 3,840 | 1,951 | 0 |
+| Trim features | 6,240 | 3,385 | 0 |
+| Variable additions | 14,400 | 7,842 | 0 |
+| Complete features | 27,520 | 15,436 | 0 |
+
+All 26 comparisons against D matched exactly, including operands, constants, transforms, products and feature blocks. The outputs in the F vs L column match the previous D vs L counts. Substituting D waves and beams into F left zero differences against D in all 27,520 features. All three self-substitution checks passed. Separate component and sign-bit counts agreed with direct element and byte counts, with no extra signed-zero differences.
+
+Run the [three commands](cutoff-fma-plan.md#single-intervention) after the earlier product diagnostic. The private JSON files record each stage as numeric changes, entry count and extra byte-only changes. This isolates a **NumPy dispatch setting** on one machine. It can affect several kernels together. It does not show that every discrepancy came from one arithmetic operation. The eight blocks alone cannot establish equality after fitting or reproduce the historical calibration.
