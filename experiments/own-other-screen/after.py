@@ -83,3 +83,23 @@ for lag in ((24, 72), (72, 168), (168, 720), (720, 8760)):
     a, b = fit(D)
     q = lambda u: " to ".join(f"{p:+.2f}" for p in np.percentile(u, [2.5, 97.5]))
     print(f"  {lag[0]} to {lag[1]} hours: {len(D)} targets, {D.week.nunique()} recorder-weeks, \"own\" {a:+.2f} ({q(x)}), other {b:+.2f} ({q(z)})")
+print("recent own and 1 to 30 days old, in one fit on the same targets (asked by @Beefeater84 in review):")
+for need_other in (False, True):
+    out = []
+    for w in rows:
+        have = list(w[w.spacing.notna()].itertuples())
+        for a in have:
+            recent = [b for b in have if 0.2 + 1e-9 < a.t - b.t < 1.5 - 1e-9]
+            own = [b.z for b in recent if round(abs(b.spacing - a.spacing), 6) < 0.1]
+            old = [b.z for b in have if 24 < a.t - b.t <= 720 and round(abs(b.spacing - a.spacing), 6) < 0.1]
+            other = [b.z for b in recent if round(abs(b.spacing - a.spacing), 6) > 0.3 and not trace(a, b) and not trace(b, a)]
+            if own and old and (other or not need_other):
+                out.append((f"{a.recorder} {int(a.t // 168)}", a.z, np.mean(own), np.mean(old)))
+    D = pd.DataFrame(out, columns=["week", "y", "own", "other"])  # "other" holds the old tracks here, so that fit() can be used
+    v = np.array([[(g.own * g.own).sum(), (g.own * g.other).sum(), (g.other * g.other).sum(), (g.own * g.y).sum(), (g.other * g.y).sum()] for _, g in D.groupby("week")])
+    aa, ab, bb, ay, by = v[np.random.default_rng(0).integers(len(v), size=(4000, len(v)))].sum(1).T
+    det = aa * bb - ab * ab
+    x, z = (bb * ay - ab * by) / det, (aa * by - ab * ay) / det
+    a, b = fit(D)
+    q = lambda u: " to ".join(f"{p:+.2f}" for p in np.percentile(u, [2.5, 97.5]))
+    print(f"  {'with an other too' if need_other else 'all with both'}: {len(D)} targets, {D.week.nunique()} recorder-weeks, recent {a:+.2f} ({q(x)}), old {b:+.2f} ({q(z)})")

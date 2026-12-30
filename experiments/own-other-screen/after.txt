@@ -13,3 +13,6 @@ own looked for days earlier, where the same spacing is a whale of one size and m
   72 to 168 hours: 64 targets, 14 recorder-weeks, "own" +0.79 (+0.10 to +1.99), other +0.23 (-0.17 to +0.66)
   168 to 720 hours: 206 targets, 34 recorder-weeks, "own" +0.53 (+0.18 to +0.85), other +0.23 (+0.02 to +0.49)
   720 to 8760 hours: 275 targets, 35 recorder-weeks, "own" -0.09 (-0.42 to +0.05), other +0.34 (+0.19 to +0.54)
+recent own and 1 to 30 days old, in one fit on the same targets (asked by @Beefeater84 in review):
+  all with both: 348 targets, 61 recorder-weeks, recent +0.64 (+0.39 to +0.80), old +0.29 (+0.04 to +0.57)
+  with an other too: 125 targets, 23 recorder-weeks, recent +0.47 (+0.04 to +0.74), old +0.49 (+0.14 to +1.18)

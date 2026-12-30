@@ -50,7 +50,25 @@ The first run compared differences of pulse spacings without rounding, so that a
 
 **So an earlier track of the same spacing tells much more than a track of another spacing, without using direction to pick it.** Whether another whale adds a little is still open: the upper end is above the 0.2 of the plan. In [made-up worlds](../../experiments/own-other-screen/power.txt) with an own share of 0.5 and nothing from others, rule 3 said "little or nothing" in only 43%.
 
-**It still does not show that "own" is the same whale.** Made after the score ([output](../../experiments/own-other-screen/after.txt)): a track of the same spacing from **7 to 30 days** earlier also foretells the pace, +0.53 (0.18 to 0.85) on 206 targets, and one from more than 30 days earlier does not, -0.09 (-0.42 to +0.05) on 275. These rows score other targets than the main one, so their sizes are not to be set side by side closely. Whatever goes with the spacing lasts some weeks at a recorder: the same whales staying, a group of like size, or something else. These tables cannot tell which.
+**It still does not show that "own" is the same whale.** Made after the score ([output](../../experiments/own-other-screen/after.txt)): a track of the same spacing from days earlier, mostly not the same whale, often foretells the pace too. All four ranges of the check:
+
+| "Own" taken from | Targets | "Own" |
+| --- | ---: | ---: |
+| 1 to 3 days earlier | 97 | +0.16 (-0.04 to +1.11) |
+| 3 to 7 days earlier | 64 | +0.79 (+0.10 to +1.99) |
+| 7 to 30 days earlier | 206 | +0.53 (+0.18 to +0.85) |
+| more than 30 days earlier | 275 | -0.09 (-0.42 to +0.05) |
+
+The sizes jump about and the first range includes 0. These rows score other targets than the main one. Whatever goes with the spacing seems to last some weeks at a recorder: the same whales staying, a group of like size, or something else. These tables cannot tell which.
+
+**Both at once, on the same targets** (exploratory, asked by [@Beefeater84](https://github.com/DenisSergeevitch/whales2human/pull/5149#issuecomment-8232536060), who counted it first):
+
+| Targets that have | Recent track, 12 to 90 minutes | Same spacing, 1 to 30 days earlier |
+| --- | ---: | ---: |
+| both, 348 in 61 recorder-weeks | +0.64 (+0.39 to +0.80) | +0.29 (+0.04 to +0.57) |
+| both and an "other", 125 in 23 | +0.47 (+0.04 to +0.74) | +0.49 (+0.14 to +1.18) |
+
+So the recent track of the same spacing tells something beyond the older tracks of that spacing. That still does not prove one whale: a group of like-sized whales that stays for an hour would look the same.
 
 ## What would settle it
 
