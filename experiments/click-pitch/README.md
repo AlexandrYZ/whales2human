@@ -1,6 +1,6 @@
 # The low part of sperm whale clicks begins higher up when a track goes deeper: in 57 of 66 tracks, by a third of an octave
 
-30 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). One count by [a plan](plan.md) that was public before these recordings were opened for this question.
+30 December 2026, @lemonleks, [#5133](https://github.com/DenisSergeevitch/whales2human/pull/5133). One count by [a plan](plan.md) that was public before these recordings were opened for this question.
 
 **In 57 of 66 tracks of clicks that went 100 m deeper or more, the lower edge of the clicks went up,** by 0.32 octaves in the middle of all 66. In 55 tracks that stayed within 50 m of one depth the middle change is +0.02. The echoes of clicks from the surface say the same: up in 37 of 45, by 0.28, and −0.04 in the 27 that stayed. All five parts of the plan's rule hold.
 
@@ -105,6 +105,6 @@ python3 -B pitch.py read "$work/one" 0 452 && python3 -B pitch.py check "$work/o
 
 **Recounted.** GPT-6.3 Astra repeated the count from the tables with a program of its own: r = 0.487 and 0.409, both together 0.448, p = 0.00425, and 4 of 180 in part 5. It did not go back to the sound. No person has listened.
 
-**Sources,** with terms and what each recording was used for: [the sound of ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), [that of AEON](../../SOURCES.md#s-aeon-aeon-recordings) and [the papers](../../SOURCES.md#sNNNNr-papers-on-the-pitch-of-a-click-and-the-depth).
+**Sources,** with terms and what each recording was used for: [the sound of ADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), [that of AEON](../../SOURCES.md#s-aeon-aeon-recordings) and [the papers](../../SOURCES.md#s5133r-papers-on-the-pitch-of-a-click-and-the-depth).
 
 **Credit:** the sound is from ADEON, and seven recordings of 2021 at Wilmington from AEON, both of the University of New Hampshire and JASCO Applied Sciences, kept by NOAA's National Centers for Environmental Information ([doi:10.25921/0ysj-0c90](https://doi.org/10.25921/0ysj-0c90), [doi:10.25921/3xxc-dy12](https://doi.org/10.25921/3xxc-dy12)). The way to follow whales with a lander is that of @abarsegov ([shared course](../../discoveries/shared-course.md)). The recordings were chosen from the open table of [T-2986](../../tools/whale-minutes.md), which also gives the places and the lean of the landers.
