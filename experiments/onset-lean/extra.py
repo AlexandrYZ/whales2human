@@ -1,7 +1,7 @@
 """Counts made after the first run of lean.py. T-5080. The plan does not have them.
 
     python3 -I experiments/onset-lean/extra.py                 all parts, 3 minutes on ten cores
-    python3 -I experiments/onset-lean/extra.py bands           one of them: bands, away, share, agree
+    python3 -I experiments/onset-lean/extra.py bands           one of them: bands, away, share, agree, length
 
 bands     Why G2 says "found" in 60% of studies with nothing there. In U, with nobody responding, 500 studies with seeds
           0 to 499: how far the score of A lies from the middle of each band (G, G2, G3), how that distance varies from
@@ -18,6 +18,9 @@ share     How much of a silence the line takes with it. In R and in U: the mean 
 agree     The two programs side by side, from output.txt and recount.txt as they are kept. With the seeds of the plan:
           every count of studies found at p <= .05 for H, H2, G2 and G3 in the 32 cells. With the seeds of the second
           program: its counts with nothing there beside those here, and both together.
+length    The reading of the tables as they are, split by the length of the recording: the score of H, its cases and its
+          beginnings, for 2022 with 2024 and for 2023. The split was first made by another contributor who recounted the
+          reading, after the result was known. No range and no p.
 """
 import argparse
 import os
@@ -210,13 +213,29 @@ def agree():
             print(f"  {key:4s}" + "".join(f"{mine[w, label, key]:10d}{own[w, label, key]:6d}    " for w in worlds))
 
 
+def length():
+    print("\nlength. H on the tables as they are, by the length of the recording. Points of active steps.")
+    for records in ob.RECORDS:
+        parts = {}
+        for u in lean.state.own(records).units:
+            for i in u.marks.at:
+                for key in (f"recordings of {u.seconds} s", "all"):
+                    d = parts.setdefault(key, [0.0, 0, 0])
+                    d[0] += lean.line(u.table).residuals(i)[0]
+                    d[1] += u.table.cases
+                    d[2] += 1
+        for key in sorted(parts, reverse=True):
+            total, cases, beginnings = parts[key]
+            print(f"  {records:12s} {key:20s} H {100 * total / cases / ob.MINUTE:+.2f} points, {cases:4d} cases at {beginnings:3d} beginnings")
+
+
 def main(argv):
     a = argparse.ArgumentParser(description="Counts made after the first run of lean.py.", allow_abbrev=False)
-    a.add_argument("parts", nargs="*", help="which to run, of bands, away, share, agree (default: all, in this order)")
+    a.add_argument("parts", nargs="*", help="which to run, of bands, away, share, agree, length (default: all, in this order)")
     a.add_argument("--jobs", type=int, default=min(os.cpu_count(), 10))
     asked = a.parse_args(argv)
-    if any(part not in ("bands", "away", "share", "agree") for part in asked.parts):
-        a.error("a part is one of bands, away, share, agree")
+    if any(part not in ("bands", "away", "share", "agree", "length") for part in asked.parts):
+        a.error("a part is one of bands, away, share, agree, length")
     print("$ python3 -I experiments/onset-lean/extra.py" + ("" if not asked.parts else " " + " ".join(asked.parts)))
     if not asked.parts or "bands" in asked.parts:
         bands(asked.jobs)
@@ -226,6 +245,8 @@ def main(argv):
         share(asked.jobs)
     if not asked.parts or "agree" in asked.parts:
         agree()
+    if not asked.parts or "length" in asked.parts:
+        length()
 
 
 if __name__ == "__main__":
