@@ -6,7 +6,7 @@ We counted how often sperm whales were noted on both of two drifting recorders i
 
 ![Share of hours with sperm whales on both recorders, by distance, in three areas](spacing.png)
 
-Take every hour with regular clicks of sperm whales noted on at least one of the two recorders. In how many were they noted on both?
+Take every hour in which both recorders listened all the time and have a place, and in which regular clicks of sperm whales were noted on at least one of the two. Hours that touch a stretch masked by noise are not left out, as [#441](../../theories/failed/adrift-hours.md) did. In how many were they noted on both?
 
 | km apart | groups | hours, one or both | both | range | each group the same weight | without the strongest group | 3 to 12 hours earlier or later | without silent recorders |
 | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: |
@@ -17,7 +17,7 @@ Take every hour with regular clicks of sperm whales noted on at least one of the
 | 40 to 80 | 5 | 86 | 0% | none | 0% | 0% | 1% | 0% |
 
 - **Group**: recorders of one site whose times overlap, 2 to 8 of them. There are 22. Six had no detection on any pair, so they are in no row. Two of the other 16 are off San Francisco. Some groups have only one or two hours in a row.
-- **Hours** are counted once for each pair. The 1,576 in the table come from 411 different hours.
+- **Hours** are counted once for each pair. The 1,576 in the table come from 411 different hours of a group.
 - **Range**: whole groups drawn again 5,000 times, with replacement (a group can come twice or not at all), the middle 95%. With so few groups the true doubt is larger.
 - **Strongest group**: the one that changes the share most when it is left out.
 - **3 to 12 hours earlier or later**: one recorder's hour against the other's hours at that distance in time. It is a rough comparison: 34% of these cross local midnight, 14% fall in another row of distance, they mix day and night, and both hours can lie in the same long encounter.
