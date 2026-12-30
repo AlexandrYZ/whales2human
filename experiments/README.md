@@ -7496,6 +7496,8 @@ See the [T-1869 matched-dive buzz follow-up](../theories/current/orca-buzz-catch
 
 [T-3444 · One schedule for the paired arrivals](emission-schedule/README.md) · [Result](../theories/current/emission-schedule.md). Verify timing ceilings before and after all 42 series omissions and recheck a published geometric example.
 
+[T-5051 · Nine physical checks](pair-stress/README.md) · Compare both split clocks and every new single-pair omission. [Replay](pair-stress/README.md#replay). [Clock support](pair-stress/offset.md), [one correction change across all 15 marks](pair-stress/jump.md) and [251-pair refit](pair-stress/radius.md).
+
 [T-1985 · A long call to begin with](long-hello/README.md)
 
 [T-3445 · Which turn predictions survive disagreement?](turn-consensus/README.md) · [Result](../theories/current/turn-consensus.md). Always choosing the earlier position beats the gap rule by 19–32 hits in 116 windows. Separate decisions permit ten three-label windows, a coherent history at most eight.
