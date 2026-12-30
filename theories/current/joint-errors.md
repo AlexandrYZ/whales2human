@@ -60,9 +60,14 @@ on 16 dates enter two different comparisons at 4 ms tolerance.
   shared 255 hits, lost two and gained seven, leaving 192 joint misses.
   The combined list missed 192/199 (96.48%) of original misses versus
   194/456 (42.54%) overall. With independence within each survey the
-  product reference is 91.67 joint misses. In all three feasible splits
-  of the losses the conditional fraction is at least 163/169 in CCES
-  and 27/30 in PASCAL. This comparison uses labels to set the budget.
+  product reference is 91.67 joint misses. The survey totals alone
+  permit three allocations of the two losses. As [DenisSergeevitch
+  pointed out in review](https://github.com/DenisSergeevitch/whales2human/pull/4976#pullrequestreview-6550497417),
+  the published evidence requires one loss on each of two different
+  CCES dates (7 and 15 November 2018). This accounts for both losses.
+  With zero losses in PASCAL the conditional miss fractions are
+  163/169 (96.45%) in CCES and 29/30 (96.67%) in PASCAL. Together
+  they still give 192/199. This comparison uses labels to set the budget.
   The shifted list alone did better than both on these same marks.
 
 These are two versions of related screens. They share sound, difficult

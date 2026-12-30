@@ -54,11 +54,11 @@ def surveys():
     print("\nPublished T-3386 totals. Same marks, different comparisons")
     marked("14 dB original/shifted", 456, 268-13, 268-3, 3, 13)
     marked("equal unmatched original/combined", 456, 257, 262, 2, 7)
-    # Losses unknown by survey. These are possible tables, not recovered rows.
+    # First ignore the extra date evidence and enumerate from survey totals alone.
     totals = [(422, 253, 257), (34, 4, 5)]
     expected = sum(F((n-a)*(n-b), n) for n, a, b in totals)
     print(f"Product reference within surveys {float(expected):.3f} joint misses")
-    print("Possible PASCAL losses | joint misses CCES PASCAL | conditional miss %")
+    print("From survey totals alone: possible PASCAL losses | joint misses CCES PASCAL | conditional miss %")
     for losses in range(3):
         both = []
         for (n, a, b), lost in zip(totals, (2-losses, losses)):
@@ -72,6 +72,12 @@ def surveys():
             assert sum(both) == 192
             c, p = both
             print(f"{losses}  {c}  {p}  {100*c/169:.3f}  {100*p/30:.3f}")
+            # Review #4976 identified two distinct CCES loss dates out of two losses.
+            if losses == 0:
+                supported = c, p
+    assert supported == (163, 29)
+    c, p = supported
+    print(f"With date evidence (CCES losses 2, PASCAL losses 0): {c}/169 and {p}/30")
 
 
 if __name__ == "__main__":
