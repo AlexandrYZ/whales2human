@@ -3616,6 +3616,10 @@ Expect `VERDICT: NULL_OR_NO_COUPLING`, `118` listed tags / `838` dives / `2,035,
 
 [Plan](across-the-gap/plan.md) · [Rebuild from audio](across-the-gap/README.md) · [Result](../theories/current/across-the-gap.md). With NumPy, `python3 -I experiments/across-the-gap/score.py` gives 1,172 matches vs 534 for local pace in 1,439 gaps. The date deletion range is +43.26 to +44.98 percentage points.
 
+## T-4683 · Waveforms in four-second gaps
+
+[Result](../theories/current/gap-sound.md) · [Plan](gap-sound/plan.md) · [Full replay](gap-sound/README.md). Run `python3 -I experiments/gap-sound/score.py` with NumPy for the [timing screen](gap-sound/results.txt), and `python3 -I experiments/gap-sound/count_directions.py` with the standard library for the [extra direction check](gap-sound/bearings.txt).
+
 ## T-3313 · Can a third hydrophone check a predicted sequence of arrivals?
 
 [Plan](third-hydrophone-check/plan.md) · [Replay](third-hydrophone-check/README.md) · [Result](../theories/current/third-hydrophone-check.md)
