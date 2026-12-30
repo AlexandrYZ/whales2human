@@ -72107,3 +72107,7 @@ python3 -I experiments/recheck-drifting-posture/posthoc_review.py --data "$D/S06
 
 Expect the same ten drifting files as `nose-axis/corners.txt` and a side slope of −0.002 (−0.061 to +0.042) over 44 dives on 8 tags ("sat still" by my planted line 0.364 and by 0.34). Accelerometer beats give +0.091 (−0.116 to +0.701), undecided. The 133a sliding windows are in [results.txt](recheck-drifting-posture/results.txt). Post hoc: `--off-end` with `--out` set to `results_offend.txt` takes later off times (46 dives, same slope). `posthoc_review.txt` has the checks made after review, among them +0.716 (+0.650 to +0.790) when the same 44 dives are made to slide as their files say. No manual step.
 
+## The late copy at the ADEON landers
+
+[T-4254](../theories/failed/lander-copy.md). `python3 -I experiments/lander-copy/check.py`, standard library, 5 seconds. Expect [check.txt](lander-copy/check.txt), with `F5, the reading that counts -0.34 (-0.684 to 0.008) whales 114, days 34`. [Rules](lander-copy/plan.md) · [From the sound](lander-copy/README.md) · [The commands `ear` and `head`](lander-copy/tool/README.md).
+

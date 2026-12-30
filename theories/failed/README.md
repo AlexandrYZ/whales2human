@@ -28,6 +28,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-4254 · Distance from two echoes on the ADEON landers](lander-copy.md) | Measured shifts as a group fail the predicted seabed relation. The origin remains open. | Check a copy at two heights before using it for distance. |
 | [T-4414 · Two callers grow more alike](partner-closing.md) | Tempo and shape both missed the comparison with the partner moved in time. Too weak to rule the effect out. | Shape on unused days, with that comparison as the one score, callers followed inside one conversation. |
 | [T-4416 · A quick answer to the diving call](diving-answer.md) | Others start no more calls in the 4 s after it than after the same whale's other calls. | A fixed rule for overlapping calls, then unused paired tags. |
 | [T-4168 · Same-caller vs. cross-caller lag-1 coda duration persistence in S19A](s19a-same-vs-cross-caller-duration-lag1.md) · @kviz781 · [#4168](https://github.com/DenisSergeevitch/whales2human/pull/4168) (`P1 = 0.3842`, `p = 0.0014`, `NOT_SUPPORTED`, reused `S19A`). | Reused dataset failed pre-registered gate | Test on new independent multi-tag recordings |
