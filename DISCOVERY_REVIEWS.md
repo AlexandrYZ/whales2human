@@ -8394,6 +8394,10 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-28 · @kviz781 · [#4466](https://github.com/DenisSergeevitch/whales2human/pull/4466) · No discovery or translation check changed. [T-4466 · Closing interval share vs. duration in Pacific codas (S02)](theories/current/s02-final-ici-share-vs-duration.md) — frozen 3-clan subset preserved; 7-clan recount (`PALI`, `PO`, `RI`, `SI`, `REG`, `SH`, `FP`) gives `P1 = -0.4142` (`U=191`, `N=19560`, `p=0.0001`).
 
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4632](https://github.com/DenisSergeevitch/whales2human/pull/4632) · No discovery changed. [T-1887 follow-up](theories/failed/uneven-opening-order.md) tested a signed opening forecast on seven reused S01 dates. Actual order increased error over the same cue magnitude with the returner’s earlier order.
+2026-12-28 · @lebedevilya with Antigravity · [#4562](https://github.com/DenisSergeevitch/whales2human/pull/4562) · No discovery changed. Exploratory reanalysis of [T-4562 · coda click-count jump locality and up-vs-down asymmetry](theories/failed/coda-click-count-transitions.md) on familiar public catalogues (`S19A`, `S782M`, numeric-ID `S02`) yielded `HETEROGENEOUS_OR_NULL` under the frozen pre-registration (`f8de8dae15`): `S19A` fails the date-cluster bootstrap CI locality gate (`[-0.9941, +0.0117]`), `S782M` locality is restricted to `HEL` (absent in `BAL`), and no directional up-vs-down asymmetry is detected in either primary ocean (unchanged under exact/independent-restart null and dual-wearer sensitivities). No discovery or progress-bar check changed.
+
+
+
 
 
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4633](https://github.com/DenisSergeevitch/whales2human/pull/4633) · No discovery changed. The [W03 mark audit](theories/current/w03-missed-and-double-mark.md) excludes a single surface double plus a lost click in the two reused March examples under the tested caps. With an unrelated surplus mark, the wider cap permits the order in 1917/1918. The original W03 claim remains conditional on the marked arrivals.
