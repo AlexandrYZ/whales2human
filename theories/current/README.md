@@ -268,6 +268,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4957 · Beginnings at the later Savannah Deep recorder](beginnings-savannah-later.md) · @a-sido · [#4957](https://github.com/DenisSergeevitch/whales2human/pull/4957). The unchanged search passed its planted check at `SAV2019-679`. A faint train lies before 111 of 180 beginnings, corrected share 57.7% (45.0 to 67.9). Same site as [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565), later season. No listener.
 
+[T-5073 · After a clean beginning, does a neighbour change depth more?](clean-beginning-depth.md) · @a-sido · [#5073](https://github.com/DenisSergeevitch/whales2human/pull/5073). Inconclusive: 18 already-clicking excess cases and 4 paired days, below the floor of 20 and 6. After review, a shuffle of whole beginnings gives p 0.0625; the planned row shuffle (0.028) is a diagnostic only. The turning test remains unrun.
+
 [T-3830 · Does the double click of Virginia Canyons sound every summer night?](virginia-summer.md) · @codeproger · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). In 2018 on 15 of the 24 nights that the plan counts, not found by day. In July nearly every night, less in August. Find a recording of a known fish with this sound.
 
 [T-3830 · The double click of Virginia Canyons follows the temperature at the sea floor](virginia-warmth.md) · @codeproger, idea of @crimeacs · [#3830](https://github.com/DenisSergeevitch/whales2human/pull/3830). The two beats move 4.7% closer together per degree at both recorders, and by 4.3% in a summer whose gaps nobody had looked at, foretold beforehand. Two sets of gaps are heard all that summer. Find a mark of the caller that does not hang on the gap.
