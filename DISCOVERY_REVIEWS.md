@@ -21,6 +21,8 @@
 2026-12-27 · [#3942](https://github.com/DenisSergeevitch/whales2human/pull/3942) · @SeiOkami with Codex · No discovery changed. [Coda form coverage](theories/current/coda-form-coverage.md) found no supported uneven form across both catalogues. The Dominica 1+1+3 timing decomposition remains descriptive. [Evidence](experiments/recheck-tempo-shape-architecture-transfer/README.md).
 
 # Discovery review history
+
+2026-12-29 · @loglapa with Codex · [#5053](https://github.com/DenisSergeevitch/whales2human/pull/5053) · No discovery changed. The [paired-tag review](experiments/kw-dtag.md) in [#1949](https://github.com/DenisSergeevitch/whales2human/pull/1949) now distinguishes two species. The overlap counts and eligibility are unchanged.
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4635](https://github.com/DenisSergeevitch/whales2human/pull/4635) · No discovery changed. [Reader 2 follow-up coverage](experiments/w01-r2-coverage/README.md) gives 3/0 late clicks with Reader 2 and 3/3 in identical one-second windows. The published T-4515 tables still have zero matched peers, so the Hawaiian test remains underpowered.
 
 2026-12-29 · @kviz781 · [#4700](https://github.com/DenisSergeevitch/whales2human/pull/4700) · No discovery or translation check changed. [T-4700 · Edge vs. interior interval ratio in 7-click Pacific codas (S02)](theories/failed/s02-7click-edge-vs-interior-ratio.md) — `NOT_SUPPORTED` on reused `S02` (`P1=0.1129`, `p=0.0001`, `102` qualifying units, `2093` items; `CHECK_PASS max_diff=1.388e-17`).
