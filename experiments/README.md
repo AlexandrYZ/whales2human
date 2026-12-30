@@ -64552,6 +64552,41 @@ python3 $E/second.py $D/clicks 2022 2023 2024 VAC2018-506 VAC2018-510 VAC2019-51
 
 In a forecast table `half_minute` is the moment, counted from the start of the recording, and `bearing` the last one of the whale. `last`, `long` and `next` are its drifts over the two and four minutes before and the two after, in degrees a minute. `neighbours` and `older` list bearing:drift of the other whales. The tables hold 10,026 forecasts, of which the score leaves out 1,305 on dates used by T-1254 or T-1522 or shared by two recorders of one place.
 
+## T-4784 Depth from clicks
+
+[Finding](../discoveries/depth-from-clicks.md) · [Plan and dates](depth-from-clicks/plan.md)
+· [Input hashes](depth-from-clicks/inputs.sha256)
+· [Choice](depth-from-clicks/development.md) · [Further checks](depth-from-clicks/checks.md)
+
+From the repository root with CPython 3.10 and the standard library.
+Use a new folder outside the checkout. Both programs verify all 14
+[minute table](../tools/whale-minutes.md) inputs at 273e5f634ca09fb6b9900fbf0cec730cccaa318a.
+No downloads, audio processing or manual steps.
+
+```sh
+out=$(mktemp -d)
+python3 -I experiments/depth-from-clicks/score.py develop
+python3 -I experiments/depth-from-clicks/score.py evaluate --rows "$out/cases.csv"
+python3 -I experiments/depth-from-clicks/check.py --rows "$out/cases.csv"
+```
+
+Expect `chosen 1` from 1,115 development targets. Evaluation repeats
+development and prints `test 2085 334 23 178.27 155.767 155.976 136.981 0.236527 0.061431 0.228728`,
+`depth lead` and `attenuation passes`. The second program checks
+3,583 issued forecasts and reports `2085 334 155.7672 180.3086`
+for actual and other-day root errors, then time shifts and missing data.
+
+In the local CSV, rec and file identify the recorder and UTC file start.
+Day is the Gregorian ordinal, block the first consecutive issue date.
+B and peers are file-local directions at the end of zero-based minute m.
+Suffix 0 denotes the previous minute. Gap is in seconds, level in dB,
+height in degrees. A is mean companion depth, current B's own depth,
+cold flags no B depth so far. H and E use B's clicks without and with
+its elevation, P and Q also use A. Forecasts and targets are in metres.
+Blank y or late means no measured depth one or two full minutes ahead.
+Gain is H minus P squared loss and other_day_mse the mean loss after
+replacing A, both in square metres.
+
 ## T-4415 Competing neighbours
 
 [Result](../theories/failed/competing-neighbours.md) · [Plan and dates](competing-neighbours/plan.md)
