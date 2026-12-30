@@ -127,7 +127,7 @@ def read_tracks(rows, correction):
         tracks = places[site, recorder]
         key = recording, whale
         if key not in tracks:
-            tracks[key] = Track(recording, whale, site, datetime.strptime(stamp, "%Y%m%dT%H%M%S"))
+            tracks[key] = Track(recording, whale, site, datetime.strptime(stamp[:15], "%Y%m%dT%H%M%S"))
         track = tracks[key]
         depth = float(row["depth"])
         if site in correction:
@@ -329,7 +329,8 @@ def evaluate(label, fit, evaluation, details):
         raise ValueError("Aggregate variance identity failed")
     print(f"Change from single donor: variance {gaps[1] - gaps[0]:+.3f} pp, "
           f"refit {gaps[2] - gaps[1]:+.3f} pp")
-    print(f"Pooled 95% interval: {interval(by_block)[0]:+.3f} to {interval(by_block)[1]:+.3f} pp "
+    lower, upper = interval(by_block)
+    print(f"Pooled 95% interval: {lower:+.3f} to {upper:+.3f} pp "
           f"({len(by_block)} UTC blocks)")
     biggest = min(by_block.values(), key=lambda values: (-values[-1], values[0]))
     without = 100 * ((ph - biggest[7]) - (pc - biggest[6])) / (base - biggest[1])
