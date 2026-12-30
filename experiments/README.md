@@ -12834,6 +12834,8 @@ on these later pairs. The sum of the gains is at most .003923.
 
 [T-4934 · Four misplaced references](drive-index/README.md) · [Time lookup](drive-index/roster.tsv) · [Plans and replay](drive-index/replay.md). Audit the November source labels or recount the close-input and pressure checks offline.
 
+[T-5046 · Pulse paths at two buoys](pulse-paths/README.md#replay) · Check the three S09 minutes, paired tracks, geometric power and the later single-peak test.
+
 ## T-4581 · Four buoys and the other microphones
 
 [Study](../theories/current/layered-clock.md) · [Proof](layered-clock/proof.md) · [Plan and full replay](layered-clock/README.md) · [#4581](https://github.com/DenisSergeevitch/whales2human/pull/4581).

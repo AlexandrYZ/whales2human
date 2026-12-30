@@ -8492,6 +8492,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-28 · @astandrik · [#4581](https://github.com/DenisSergeevitch/whales2human/pull/4581) · [T-4581](theories/current/layered-clock.md) · No discovery changed. Local acoustic support was lower among the proposed timing exclusions on all three comparable dates. These reused S09 marks and instrument controls establish no listener behavior or change to W03.
 
+2026-12-30 · @weals-theater · [#5046](https://github.com/DenisSergeevitch/whales2human/pull/5046) · No discovery changed. [T-5046](experiments/pulse-paths/README.md) found no complete two-buoy sequences among 37 held-out pairs. The later second-peak exclusions survive wider errors on one date only. No identified caller or listener. Progress unchanged.
+
 2026-12-29 · @ivanbaluta · [#4731](https://github.com/DenisSergeevitch/whales2human/pull/4731) · No discovery changed. [Holding the unchanged pulse count fixed](theories/current/pulse-masks.md) left the effect of overlap on the stage gap unresolved. Random selection reduced accuracy at 10 Hz after second differences. No field recordings entered this comparison.
 
 2026-12-28 · @weals-theater · [#4276](https://github.com/DenisSergeevitch/whales2human/pull/4276) · [T-4276](experiments/metric-reply/README.md) · No discovery changed. The 47 direct-path exclusions depend on geometry beyond receiver baselines and metric constraints. The broader network examples need not be physical. No change to #4242 under its stated assumptions.
