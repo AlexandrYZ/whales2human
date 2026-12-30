@@ -16007,6 +16007,7 @@ Used for eligibility only. I read the Dryad landing-page README and the paper's 
   - the first 200 s of 56,881 recordings, one for each hour of each instrument: names, times, noise and rows of clicks in [ten tables](experiments/perth-canyon/hours). [digests.csv](experiments/perth-canyon/hours/digests.csv) has for each day the SHA-256 of the names and MD5 of its recordings. 48,357 of them are in the planned count
   - the test of hearing and the pictures: [inputs.csv](experiments/perth-canyon/inputs.csv) names 7 recordings that give the clicks, 890 into which they are laid, and 2 that are drawn, each with its MD5
   - the match of two instruments: 28 whole recordings of 3444 and 3445, their MD5 in [two.csv](experiments/perth-canyon/two.csv). The same 28 in wrong pairs and turned round are its control
+  - two later checks of the marks: the first 200 s of the 758 marked recordings once more, [each one](experiments/perth-canyon/later.csv)
   - to check the ear and the clocks without the archive: [sample.csv](experiments/perth-canyon/sample.csv), address, size and SHA-256 of 17 whole recordings, 67 MB
 - No sound is copied
 
@@ -16014,6 +16015,7 @@ Used for eligibility only. I read the Dryad landing-page README and the paper's 
 
 Read for [T-5097](experiments/perth-canyon/README.md) on 30 December 2026. Statements and numbers in words, no data and no figure of theirs is copied.
 
+- **Denise Risch, Christopher W. Clark, Peter J. Dugan, Marian Popescu, Ursula Siebert and Sofie M. Van Parijs** (2013). Minke whale acoustic behavior and multi-year seasonal and diel vocalization patterns in Massachusetts Bay, USA, *Marine Ecology Progress Series* 489, 279–295, [doi:10.3354/meps10426](https://doi.org/10.3354/meps10426). For the low pulses of minke whales, which a later check looks for under the marks
 - **Christine Erbe, Arti Verma, Robert McCauley, Alexander Gavrilov and Iain Parnum** (2015). The marine soundscape of the Perth Canyon, *Progress in Oceanography* 137, 38–51, [doi:10.1016/j.pocean.2015.05.015](https://doi.org/10.1016/j.pocean.2015.05.015), [open copy](https://hdl.handle.net/20.500.11937/10794). Its section 4.2 says that no toothed whales were recorded there. Two sentences are quoted
 - **Christopher M. Johnson, Lynnath E. Beckley, Halina Kobryn, Genevieve E. Johnson, Iain Kerr and Roger Payne** (2016). Crowdsourcing modern and historical data identifies sperm whale (*Physeter macrocephalus*) habitat offshore of south-western Australia, *Frontiers in Marine Science* 3, 167, [doi:10.3389/fmars.2016.00167](https://doi.org/10.3389/fmars.2016.00167). For the whales seen and heard near Perth, and the season that the planned question asks for
 - **David K. Mellinger, Kathleen M. Stafford and Christopher G. Fox** (2004). Seasonal occurrence of sperm whale (*Physeter macrocephalus*) sounds in the Gulf of Alaska, 1999–2001, *Marine Mammal Science* 20, 48–62, [doi:10.1111/j.1748-7692.2004.tb01140.x](https://doi.org/10.1111/j.1748-7692.2004.tb01140.x). Sperm whales in recordings that end below 500 Hz, checked by hand
