@@ -499,6 +499,47 @@ def show_mixed():
             print(b, *(z or ("incompatible",)))
 
 
+SHARED_PLAN = """Can a single group error erase a positive comparison?
+30 December 2026. @eugeneasib with OpenAI Codex. T-5044 synthetic sensitivity.
+Use all the paired rules and the mixed grid above, previously scored at
+03ddc8235b079a48f36c1351fda342faa706a79c. No recordings, split, fit,
+new exclusions or forecast. Keep known distinct A and B and the assigned
+five clicks (+ increasing vs - reversed, same gaps and duration), new dive
+start in (0,10] s from first arrival, even during the train. Unknown
+movements stay unknown. Keep all eight intact one-of-each pairs. No causal
+design is inferred. A shared cause can still explain an apparent response.
+
+Previously, one wrong field cost one. A reversed sign convention could
+instead affect every report from one group. For each of H and L allow one
+optional inversion of ALL known order reports in that group for cost one.
+Keep movements and missing fields in place. Each remaining mismatch of a
+known order or binary movement field costs one. Use the same single cap b
+over all choices, b=0..4, including inversions of both groups if affordable.
+Protecting a group rules out its common inversion only. Compare neither,
+only H, only L and both protected. The last is the old field model.
+Weights, 85 tables, all 3^8 masks, strict cutoffs 0 and 1/20 (pilot)
+and the subset with all three digits are unchanged. Report sharp endpoints,
+not a confidence interval. Under consistency alone retain the causal
+limits above. Count combinations, not probabilities.
+
+Primary: X 22101111 at h=2/3 and b=1 previously cleared 1/20. We expect
+that a shared error can remove the guarantee even with every sign read.
+Test whether either direction can be guaranteed with two exposed groups
+and one spare error. Also test X 21201111 and perfect concordance (eight
+10 pairs, mask 22222222). For each weight and cap count mixed rows above
+1/20 by protection policy. Check the extremes of the prior mixed design,
+including the three conflict examples, all movements unknown and b=0.
+Test for shared errors hidden by pooling equal weights: at h=1/2, b=1
+and mask 22222222, use four 10 pairs and four 00 pairs. Compare 4+0 vs
+2+2 allocation of the 10 pairs across H and L with neither protected.
+Try a different implementation from complete movement and sign assignments.
+Reject on any different endpoint, loss of a field-only possibility, budget
+reuse, or treating a mandatory conflict as a free correction. Withhold
+if pairing, source, times or the one-of-each design are unsupported.
+Repeat: python3 -IB experiments/unread-orders/weighted.py --shared
+"""
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--mixed"]:
         show_mixed()
