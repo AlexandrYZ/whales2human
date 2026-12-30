@@ -8641,6 +8641,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ignatnikitenko · [#4994](https://github.com/DenisSergeevitch/whales2human/pull/4994) · No discovery changed. [T-4994](theories/current/slope-quarter.md) bounds a proposed timing check using synthetic paths only. No progress check changed.
 
+2026-12-30 · @ignatnikitenko · [#5122](https://github.com/DenisSergeevitch/whales2human/pull/5122) · No discovery changed. [T-5122](theories/failed/pm05-joins.md) rules out joining successive PM05 files. The earlier within-file controls stand and no progress check changes.
+
 2026-12-28 · @cheack · [#4486](https://github.com/DenisSergeevitch/whales2human/pull/4486) · [T-2331](discoveries/neighbour-forecast.md) is qualified and the progress bar is unchanged. [T-4486](theories/current/depth-companion-hour.md) scored the companion and a whale heard 20 to 90 minutes earlier on the same forecasts: the difference +7.0% (-2.5 to +16.8) is not shown, so the 21% for depth is not shown to be about the same minutes. One sentence added to the finding page and to its README row. Evidence: [output](experiments/depth-companion-hour/score.txt), [second program](experiments/depth-companion-hour/second.txt).
 
 
