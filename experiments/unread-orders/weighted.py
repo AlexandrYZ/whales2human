@@ -248,6 +248,65 @@ def run():
     return output
 
 
+MIXED_PLAN = """Which pairs lost their signs? Follow-up fixed before scoring.
+30 December 2026. T-5044, @eugeneasib with OpenAI Codex. Synthetic sensitivity.
+Use the paired specification at the top of this file, through the budgets,
+from faf554665649a66c389d18b9c04f9abc03333e9f in #5044.
+We saw its uniform-mode results and the post-score one-sign shortcut.
+Reuse #5115, 06e55fdbd9c2c385ac724edc90cb12d5bc70ab8e, credited above.
+No new recordings, split, fit, exclusions or animal claim. A shared cause
+remains possible. Only the mix of readable signs and its summary are new.
+
+Keep all eight intact pairs, two independent groups, four equal settings,
+one true + and one true - per pair, the first-arrival (0,10] s outcome,
+all five h values and caps b=0..4. Each wrong known order or movement field
+costs one against a SINGLE total. Missing fields are free. The first and
+second encounter slots are fixed before inspecting outcomes. A mask lists
+H1..H4 then L1..L4. Digit 0 reports no signs, 1 reports only + in slot one,
+2 reports + then -. Without a reported sign either orientation is free.
+A single reported - in slot two gives the same costs as 1. Reindex slots
+to this convention when needed. Neither identity nor timing is inferred.
+
+Use all 81 four-field variations and X,Y above. Add J and K with L as in X,
+H3=H4=(0,0), and H1,H2 equal to (0,0),(?,?) in J and (?,0),(0,?) in K.
+Enumerate every mask in {0,1,2}^8. Count masks containing every digit
+separately. Use exact extrema of the weighted paired contrast. Report
+strict lower >0 and >1/20 (pilot only, ties fail), plus causal limits
+under consistency alone. Counts across masks are combinatorial, not odds.
+
+Primary: in X at h=2/3 and b=1 compare 21201111 with 22101111. Each group
+has the same numbers of 0,1,2 reads and the same movements. We expect
+different strict sign decisions despite these matching separate summaries.
+Second: J versus K at h=2/3, b=0, mask 00121111. Even within weight and
+read-count classes compare movement margins by slot and counts of (1,0)
+and (0,1) pairs. We expect agreement in those summaries but different
+strict sign decisions. A mismatch of the designated inputs or equal sign
+decisions defeats the respective counterexample. Show the budget paths
+and compare giving each group its own full cap for the primary example.
+
+Proposed sufficient information within each weight class:
+0 signs: number of pairs and number of completely observed equal movements.
+1 sign: counts of 0,1,? per slot and of paired (1,0),(0,1).
+2 opposite signs: counts of 0,1,? per slot. Also test two like signs
+(++ or --), outside the digit grid. Charge one mandatory error per such
+pair and then treat it as unread. Withhold if the cap cannot pay for all.
+Test + + and - - on H2 separately in X with mask 22101111 and both H2,H3
+in X with mask 22201111 (both ++). Include budgets below the required cost.
+
+Use the free minimum and maximum of each class and rank adverse or favorable
+changes by weight across groups. An unread observed tie costs one to break.
+Other unread pairs can differ freely. For one sign use the shortcut above.
+With two opposite signs allow movement edits at unit cost. Compare against
+independent enumeration of true movements and orientations under the shared
+cap. A single discrepancy rejects the shortcut. Check the three uniform
+masks against the earlier method, complementing movements, all movements
+missing, monotonicity and zero causal compatibility. Stop on discrepancies.
+Report counts clearing each threshold for mixed masks by weight and budget.
+Repeat with Python 3.11+ standard library from the repository root:
+python3 -IB experiments/unread-orders/weighted.py --mixed
+"""
+
+
 if __name__ == "__main__":
     result = run()
     if sys.argv[1:] == ["--json"]:
