@@ -69707,6 +69707,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4848 · Closing-to-opening ratio ln(ICI7 / ICI1) vs. duration in 8-click Pacific codas (S02) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s02-8click-ici71-vs-dur.md) · [Frozen plan](s02-8click-ici71-vs-dur/plan.md) · [Score](s02-8click-ici71-vs-dur/score.py) · [Independent check](s02-8click-ici71-vs-dur/check.py) · [PR #4848](https://github.com/DenisSergeevitch/whales2human/pull/4848)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s02-8click-ici71-vs-dur/score.py --self-test
+python3 experiments/s02-8click-ici71-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s02-8click-ici71-vs-dur.json"
+python3 experiments/s02-8click-ici71-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s02-8click-ici71-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.2319` (`p=0.0005`, `78` units, `1817` items), `CHECK_PASS max_diff=6.939e-17`.
+
 ### T-4844 · Closing-to-opening ratio ln(ICI6 / ICI1) vs. duration in 7-click Pacific codas (S02) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s02-7click-ici61-vs-dur.md) · [Frozen plan](s02-7click-ici61-vs-dur/plan.md) · [Score](s02-7click-ici61-vs-dur/score.py) · [Independent check](s02-7click-ici61-vs-dur/check.py) · [PR #4844](https://github.com/DenisSergeevitch/whales2human/pull/4844)
