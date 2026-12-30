@@ -386,9 +386,139 @@ def batch(pool, start, stop, predict):
     return list(pool.map(record, range(start, stop), [predict]*(stop-start)))
 
 
+MARGIN = .002
+MEASURES = FORECAST + ("DY", "JY", "Error", "RivalError", "Gain")
+PRIMARY = ("Error", "JY")
+TESTED = ("L", "Net8")
+
+
+def locked(predictions, path):
+    if forecasts(predictions) + "\n" != path.read_text(encoding="utf-8"):
+        raise ValueError("predictions differ from the published table")
+
+
+def metrics(prediction, observation):
+    # Square the errors of the record averages, never the pair errors.
+    dy, jy = observation[5], observation[3]
+    error, rival = dy-prediction[0], dy-prediction[1]
+    return np.vstack([prediction, dy, jy, error, rival, rival**2-error**2])
+
+
+def bounds(x, family=1):
+    n = len(x)
+    mean = x.mean(axis=0)
+    if n == 1:
+        return mean[..., None]
+    half = t.ppf(1-.025/family, n-1)*x.std(axis=0, ddof=1)/np.sqrt(n)
+    return np.stack([mean, mean-half, mean+half], axis=-1)
+
+
+def equivalence(ci):
+    if ci.shape[-1] < 3:
+        return "unresolved"
+    low, high = ci[..., 1], ci[..., 2]
+    if np.all((low > -MARGIN) & (high < MARGIN)):
+        return "supported"
+    if np.any((low > MARGIN) | (high < -MARGIN)):
+        return "contradicted"
+    return "unresolved"
+
+
+def verdict(primary, missing):
+    if missing or len(primary) < 2:
+        return "unresolved"
+    return equivalence(bounds(primary, 4))
+
+
+def advantage(ci):
+    if ci.shape[-1] == 3:
+        if np.all(ci[..., 1] > 0):
+            return "supported"
+        if np.any(ci[..., 2] < 0):
+            return "contradicted"
+    return "unresolved"
+
+
+def decisions(rows, missing):
+    # Records, endpoints, streams. Keep C8 descriptive.
+    tested = rows[:, :, [0, 2]]
+    primary = tested[:, [7, 6]]
+    print("Primary simultaneous 95%, m=4, mean lower upper, margin", MARGIN)
+    for name, row in zip(PRIMARY, bounds(primary, 4), strict=True):
+        print(name, "unresolved" if missing else equivalence(row))
+        for stream, ci in zip(TESTED, row, strict=True):
+            excludes = "NA" if len(ci) < 3 else ci[1] > 0 or ci[2] < 0
+            print(name, stream, fmt(ci), "excludes zero", excludes)
+
+    full = verdict(primary, missing)
+    omitted = [verdict(np.delete(primary, i, axis=0), missing) for i in range(len(rows))]
+    if missing:
+        omitted.extend([verdict(primary, missing-1)]*missing)
+    print("Joint", full, "stable", omitted.count(full) == len(omitted))
+    for key in sorted(set(omitted)):
+        print("Omissions", key, omitted.count(key))
+    if len(rows) > 1:
+        means = (primary.sum(axis=0)-primary)/(len(rows)-1)
+        if missing:
+            means = np.concatenate([means, primary.mean(axis=0, keepdims=True)])
+        for name, row in zip(PRIMARY, means.swapaxes(0, 1), strict=True):
+            for stream, col in zip(TESTED, row.T, strict=True):
+                print("Omitted means", name, stream, fmt([col.min(), col.max()]))
+
+    gain = bounds(tested[:, 9], 2)
+    print("Secondary simultaneous 95%, m=2, mean lower upper", advantage(gain))
+    for i, stream in enumerate(TESTED):
+        rmse = np.sqrt((tested[:, 7:9, i]**2).mean(axis=0))
+        print("Gain", stream, fmt(gain[i]), "RMSE Full W0", fmt(rmse),
+              "better equal worse", *terms.signs(tested[:, 9, i]))
+
+
+def output(predictions, observations):
+    if len(predictions) != SIZE or len(observations) != SIZE:
+        raise ValueError("incomplete batch")
+    r, w, ties = np.sum([row[0] for row in observations], axis=0)
+    n = sum(len(row[1]) for row in observations)
+    print("Replay", REPLAY, "through", FIRST-1, "passed")
+    print("Fresh runs", FIRST, "through", FIRST+SIZE-1)
+    print("R W ties pairs unmatched R W", r, w, ties, n, r-n, w-n)
+    print("Original strata NN NF FN FF",
+          *np.bincount(np.concatenate([r[2] for r in observations]), minlength=4))
+    print("Run R W ties pairs,", *MEASURES[5:], "each L C8 Net8")
+    rows, runs = [], []
+    for rep, (pred, obs) in enumerate(zip(predictions, observations, strict=True), FIRST):
+        for a, b in zip(pred[:3], obs[:3], strict=True):
+            np.testing.assert_array_equal(a, b)
+        if not len(obs[1]):
+            print(rep, *obs[0], 0, "NA")
+            continue
+        row = metrics(streams(pred[3]).mean(axis=(1, 2)), streams(obs[3]).mean(axis=(1, 2)))
+        if not np.isfinite(row).all():
+            raise ValueError("nonfinite summary")
+        rows.append(row)
+        runs.append(rep)
+        print(rep, *obs[0], len(obs[1]), fmt(row[5:]))
+    print("Nonempty records", len(rows), "missing", SIZE-len(rows))
+    if not rows:
+        print("Joint unresolved, no pairs")
+        return
+    rows = np.stack(rows)
+    decisions(rows, SIZE-len(rows))
+    k = np.argmax(abs(rows[:, 7, 2]))
+    print("Largest absolute Net8 error, run and signed value", runs[k], fmt(rows[k, 7, 2]))
+    print("Descriptive 95%, mean lower upper, signs + 0 -")
+    for name, x in zip(MEASURES, rows.swapaxes(0, 1), strict=True):
+        for stream, ci, col in zip(STREAMS, bounds(x), x.T, strict=True):
+            print(name, stream, fmt(ci), *terms.signs(col))
+
+
 if __name__ == "__main__":
-    if sys.argv[1:] != ["--predict"]:
-        raise SystemExit("Use --predict to prepare the numerical forecasts")
+    if sys.argv[1:] not in ([], ["--predict"]):
+        raise SystemExit("Usage: expect.py [--predict]")
     with ProcessPoolExecutor(max_workers=5) as pool:
         replay(batch(pool, REPLAY, FIRST, False))
-        print(forecasts(batch(pool, FIRST, FIRST+SIZE, True)))
+        predictions = batch(pool, FIRST, FIRST+SIZE, True)
+        if sys.argv[1:]:
+            print(forecasts(predictions))
+        else:
+            locked(predictions, Path(__file__).with_name("forecast.txt"))
+            output(predictions, batch(pool, FIRST, FIRST+SIZE, False))

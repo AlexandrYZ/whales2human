@@ -125,5 +125,59 @@ class PredictionTests(unittest.TestCase):
             study.divisor(np.ones((2, 15)), -np.ones((2, 15)))
 
 
+class RecordTests(unittest.TestCase):
+    def test_forecast_lock_and_incomplete_batch(self):
+        with self.assertRaises(ValueError):
+            study.forecasts([])
+        record = (np.array([1, 1, 0]), np.array([[1, 2]]), np.array([0]),
+                  np.ones((5, 2, 1, 9)))
+        with patch.object(study, "SIZE", 1):
+            table = study.forecasts([record])
+            with patch.object(Path, "read_text", return_value=table+"\n"):
+                study.locked([record], Path("forecast.txt"))
+            with patch.object(Path, "read_text", return_value=table.replace("1.", "2.")+"\n"):
+                with self.assertRaises(ValueError):
+                    study.locked([record], Path("forecast.txt"))
+
+    def test_paired_gain_uses_the_adjusted_record(self):
+        pred = np.zeros((5, 3))
+        pred[0] = [2, 1, 1]
+        pred[1] = [4, 2, 2]
+        obs = np.zeros((9, 3))
+        obs[5] = [4, 3, 1]
+        obs[3] = [1, 0, 1]
+        scores = study.metrics(pred, obs)
+        study.close(scores[5:7], obs[[5, 3]])
+        study.close(scores[7:], [[2, 2, 0], [0, 1, -1], [-4, -3, 1]])
+
+    def test_joint_margin_is_strict(self):
+        m = study.MARGIN
+        self.assertEqual(study.equivalence(np.array([0, -m/2, m/2])), "supported")
+        for edge in ([0, -m, m/2], [0, 0, m], [m, 0, 2*m]):
+            self.assertEqual(study.equivalence(np.array(edge)), "unresolved")
+        for sign in (-1, 1):
+            x = np.zeros((3, 2, 2))
+            x[:, 1, 0] = sign*2*m
+            self.assertEqual(study.verdict(x, 0), "contradicted")
+
+    def test_missing_data_and_singletons(self):
+        x = np.zeros((3, 2, 2))
+        self.assertEqual(study.verdict(x, 0), "supported")
+        self.assertEqual(study.verdict(x, 1), "unresolved")
+        self.assertEqual(study.verdict(x[:1], 0), "unresolved")
+        self.assertEqual(study.bounds(x[:1]).shape, (2, 2, 1))
+        with self.assertRaises(ValueError):
+            study.output([], [])
+
+    def test_secondary_comparison(self):
+        gain = np.array([[1., 4.], [1., 4.]])
+        self.assertEqual(study.advantage(study.bounds(gain, 2)), "supported")
+        gain[:, 1] = 0
+        self.assertEqual(study.advantage(study.bounds(gain, 2)), "unresolved")
+        gain[:, 1] = -1
+        self.assertEqual(study.advantage(study.bounds(gain, 2)), "contradicted")
+        self.assertEqual(study.advantage(study.bounds(gain[:1], 2)), "unresolved")
+
+
 if __name__ == "__main__":
     unittest.main()
