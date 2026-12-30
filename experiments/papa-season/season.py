@@ -336,8 +336,9 @@ def tell(out):
 
 
 def months():
-    """What was heard in each month. Days count if all six files are there, so that a day without a mark is one that was listened to"""
+    """What was heard in each month. Days count if all six files are there, so that a day without a mark is one that was listened to. Without 16 August 2020: with 27 to 33 dB of noise the new instrument was hardly at its place yet"""
     q = pd.concat([pieces(n)[0] for n in (LEARN, TEST)]).sort_values("at", ignore_index=True)
+    q = q[q.day != "2020-08-16"]
     q["month"] = q["at"].dt.strftime("%Y-%m")
     g = q.groupby(["month", "deployment"])
     t = g.agg(days=("day", "nunique"), pieces=("mark", "size"), noise_db=("noise", "median"), marked_percent=("mark", lambda x: 100 * x.mean()))
