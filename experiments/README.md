@@ -585,7 +585,15 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 ## T-5071 How many occasions do open recordings hold for twelve questions?
 
-[Page](../theories/current/testable-questions.md), [rows](testable-questions/rows.md), output [told.txt](testable-questions/told.txt). From `experiments/testable-questions`, with IN a fresh folder outside the repository: `python3 -B fetch.py IN` gets 18 inputs (11 MB), then `for f in a_dive b_return f_alarm g_slow_clicks h_overlap i_who_answers j_vowel l_rest; do python3 -B $f.py IN; done` prints what stands in `told.txt`, about a second each. pandas and numpy. Coverage only, no outcome is read. Nothing is written into the repository.
+[Page](../theories/current/testable-questions.md), [rows](testable-questions/rows.md), output [told.txt](testable-questions/told.txt). Coverage only, no outcome is read. The programs check each input by its SHA-256 and write nothing into the repository. pandas and numpy. In `experiments/testable-questions`, 11 MB and about a second for each program, prints what stands in `told.txt`:
+
+```sh
+IN="$(mktemp -d)"
+python3 -B fetch.py "$IN"
+for f in a_dive b_return f_alarm g_slow_clicks h_overlap i_who_answers j_vowel l_rest; do
+  python3 -B "$f.py" "$IN"
+done
+```
 
 ## T-4930 Sperm whales and the 18 °C line, without the usual season
 

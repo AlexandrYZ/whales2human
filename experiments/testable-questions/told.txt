@@ -1,4 +1,4 @@
-$ python3 -B a_dive.py IN
+$ python3 -B a_dive.py "$IN"
 S19A aab40e2; start gaps <= 60s. Counts below are tag views, not independent observations.
 3+ marks: 128 views on 14 dates
 All 1+1+3: 23 views on 6 dates
@@ -39,7 +39,7 @@ No date, hence no fresh date, with both anchored role classes. No sign test.
 Before paired coverage, minimum two-sided p treating dates as independent: 1
 Verified caller identities and exhaustive voice coverage missing. True contrast count unknown.
 
-$ python3 -B b_return.py IN
+$ python3 -B b_return.py "$IN"
 S19A aab40e2 / T-3074 links: 461 multi-recorder components: 450
 Without split-mark components: 448
 Exactly one credited wearer, all other views explicitly non-focal: 213
@@ -52,7 +52,7 @@ Even if all blocks yielded valid contrasts, minimum two-sided exact sign p: 0.25
 Credits are not verified callers. Independent range in quiet and complete coda coverage missing.
 Separated pairs not already closing, quiet matches, eligible encounters and fresh subset unknown.
 
-$ python3 -B f_alarm.py IN
+$ python3 -B f_alarm.py "$IN"
 Monterey, T-2734, screened alarms (not exposures at whales)
 Either window: 38 ; both blind image readers positive: 21
 Hour after: prior train, coverage and background screen: 32
@@ -65,7 +65,7 @@ Killer-whale playback starts: 5 ; tagged subjects: 5 ; deployment days: 5
 Subjects also given noise (not the same threat): 2
 S23 coda and group records missing. Caller, matched, independent and fresh contrasts unknown.
 
-$ python3 -B g_slow_clicks.py IN
+$ python3 -B g_slow_clicks.py "$IN"
 S09 WhaleSonic, T-1439, original holdout (real stream means not shifted, NOT verified)
 Candidate slow-click bouts: 69 ; four buoys: 30
 All active second-direction rows: 16 ; distinct date/onsets: 14 ; dates: 2023-12-01 2023-12-29 2024-01-11
@@ -79,7 +79,7 @@ Modelled times within 5s on repeated occasions >1 min apart: 2 [('sw17_182a', 's
 S299R has no slow-click labels. Marked S300F plots do not identify callers.
 Matched quiet ascents with known pair geometry, independent and fresh contrasts: unknown.
 
-$ python3 -B h_overlap.py IN
+$ python3 -B h_overlap.py "$IN"
 S19A views 3933 on 14 dates
 T-3074 links 461 on 5 dates
 One whole link only 445 on 5 dates
@@ -107,7 +107,7 @@ Provisional only, no gap or echo mask: #1437 30s blocks with two signatures: 67 
 30 s plus near directions only proxy dates (not proven animals): 5 ; new: none; minimum two-sided exact sign p: 0.0625
 Schulz pp. 5–6 PDF, adjacent shares from printed counts: 6.6% 7.0%
 
-$ python3 -B i_who_answers.py IN
+$ python3 -B i_who_answers.py "$IN"
 S19A views, tags, dates: 3933 23 14
 Days with at least three annotated tags (not evidence of synchrony): 1
 T-3074 links: 461 on 5 days
@@ -125,7 +125,7 @@ Omit largest day, external cues: 31
 Independent caller localisation, three-whale presence and range, continuous response coverage and matched quiet: missing.
 Eligible and fresh trio-follows: unknown. Four dates in the weaker T02 #1063 screen: minimum two-sided exact sign p = 0.125
 
-$ python3 -B j_vowel.py IN
+$ python3 -B j_vowel.py "$IN"
 S58B metadata records: 1375 ; focal: 1375
 S19A views: 3933 ; wearer: 1423 ; wearer with manual category and duration check: 1142
 Same-day tag pairs: 10 on 8 dates
@@ -157,7 +157,7 @@ Decoy dates without largest: 0 ; minimum two-sided exact sign p: 1
 No calibrated aspect or complete audibility in these tables. Decoys match rhythm, not depth or aspect.
 Prior use: compare date list to theories/current/vowel-match.md:74–75. No new recordings in this join.
 
-$ python3 -B l_rest.py IN
+$ python3 -B l_rest.py "$IN"
 Dominica S06 v2 / T-1632 contiguous drift stretches (one potential edge per side): 67 on 10 tags, 7 dates, 6 blocks of dates
 Hours of labelled drift: 9.13
 Drift stretches on S01 deployments: 67 on 10 tags, 7 dates, 6 blocks of dates
