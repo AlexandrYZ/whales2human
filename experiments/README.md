@@ -69707,6 +69707,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4868 · Interval CV vs. total duration in single-view 4-click S19A codas (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s19a-4click-cv-vs-duration.md) · [Frozen plan](s19a-4click-cv-vs-duration/plan.md) · [Score](s19a-4click-cv-vs-duration/score.py) · [Independent check](s19a-4click-cv-vs-duration/check.py) · [PR #4868](https://github.com/DenisSergeevitch/whales2human/pull/4868)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s19a-4click-cv-vs-duration/score.py --self-test
+python3 experiments/s19a-4click-cv-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-4click-cv-vs-duration.json"
+python3 experiments/s19a-4click-cv-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-4click-cv-vs-duration.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0906` (`p=0.7500`, `3` units, `274` items), `CHECK_PASS max_diff=2.776e-17`.
+
 ### T-4867 · Edge-to-interior interval ratio vs. duration in single-view 5-click S19A codas (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s19a-5click-edge-vs-int-dur.md) · [Frozen plan](s19a-5click-edge-vs-int-dur/plan.md) · [Score](s19a-5click-edge-vs-int-dur/score.py) · [Independent check](s19a-5click-edge-vs-int-dur/check.py) · [PR #4867](https://github.com/DenisSergeevitch/whales2human/pull/4867)
