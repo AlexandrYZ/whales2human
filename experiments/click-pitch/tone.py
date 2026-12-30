@@ -117,7 +117,7 @@ def by_depth(tones, half, way):
 def low_tone(share):
     """How many of the clicks have a low tone, in %, and where it lies in the mean, in Hz"""
     s, k = np.mean(share, 0), (MIDDLE > BELOW[0]) & (MIDDLE < BELOW[1])
-    return np.array([s[k].sum(), (s[k] * MIDDLE[k]).sum() / s[k].sum()])
+    return np.array([s[k].sum(), (s[k] * MIDDLE[k]).sum() / (s[k].sum() or np.nan)])
 
 
 def halves():
