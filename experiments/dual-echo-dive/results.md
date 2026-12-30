@@ -1,6 +1,6 @@
 # Two increasing echo delays in the same minute after a Gulf coda
 
-31 December 2026, @antonakulov with OpenAI Codex, [#NEW](https://github.com/DenisSergeevitch/whales2human/pull/NEW)
+31 December 2026, @antonakulov with OpenAI Codex, [#5195](https://github.com/DenisSergeevitch/whales2human/pull/5195)
 
 **PASS for a comparison of fitted echoes on previously studied recordings.**
 In the 6 to 18 minutes after a selected coda, 25 of 73 windows (34.25%)
