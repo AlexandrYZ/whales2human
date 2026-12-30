@@ -411,6 +411,8 @@
 
 2026-12-29 · @ivanbaluta · [#4951](https://github.com/DenisSergeevitch/whales2human/pull/4951) · No discovery changed. [Expected weights by fractional sample position](theories/current/pulse-phase.md) reproduced the direction of the local weighting effect at 10 Hz after second differences. This synthetic comparison does not establish a timing cue in whales.
 
+2026-12-30 · @ivanbaluta · [#5107](https://github.com/DenisSergeevitch/whales2human/pull/5107) · No discovery changed. [Interpolated values and normalization](theories/current/read-values.md) separated three contributions to an offline synthetic score at a fixed waveform. No source or listener evidence changed. No progress check passed.
+
 2026-12-27 · @alitsvin · [#3758](https://github.com/DenisSergeevitch/whales2human/pull/3758) · No discovery changed. [T-1514](experiments/nor-control/README.md) found a shared click order on distinct wearers after excluding a suspect export. [Late queries](experiments/nor-control/coverage.md) lacked documented overlap. No caller assigned.
 
 2026-12-27 · @weals-theater with OpenAI Codex · [#3794](https://github.com/DenisSergeevitch/whales2human/pull/3794) · No discovery changed. [T-3794](theories/failed/moving-bottom.md) reproduces the [T-3412](https://github.com/DenisSergeevitch/whales2human/pull/3412) counts. Motion can fool the disjoint estimator on controlled inputs with assigned onsets. No field misclassification or progress change.
