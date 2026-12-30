@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import subprocess
 from bisect import bisect_left, bisect_right
 from collections import Counter
 from math import ceil
@@ -16,7 +17,8 @@ from scipy.io import loadmat
 
 VIEWS = {"sw14_119a": (697, 33363), "sw15_085a": (0, 34153)}
 EXPECTED = {"sw14_119a": (100, 0), "sw15_085a": (111, 5)}
-MANIFEST = Path(__file__).resolve().parents[1] / "coda-in-progress/inputs.tsv"
+MANIFEST = "experiments/coda-in-progress/inputs.tsv"
+BASE = "39df4cc25ff3271bc66df2bb73a8aa34e459c36d"
 CALLS = "S01/sperm-whale-dialogues.csv"
 SHIFTS = (0, -5, 5)
 CLASSES = ("underway", "after", "boundary", "ambiguous", "missing")
@@ -32,8 +34,13 @@ class Case(NamedTuple):
 
 
 def verified(root, key):
-    with MANIFEST.open(encoding="utf-8", newline="") as stream:
-        pin = next(row for row in csv.DictReader(stream, delimiter="\t") if row["path"] == key)
+    checkout = Path(__file__).resolve().parents[2]
+    manifest = checkout / MANIFEST
+    raw = (
+        manifest.read_text(encoding="utf-8") if manifest.is_file()
+        else subprocess.check_output(["git", "show", f"{BASE}:{MANIFEST}"], cwd=checkout, text=True)
+    )
+    pin = next(row for row in csv.DictReader(raw.splitlines(), delimiter="\t") if row["path"] == key)
     path = root / key
     if path.stat().st_size != int(pin["bytes"]):
         raise ValueError(f"Unexpected size for {key}")
