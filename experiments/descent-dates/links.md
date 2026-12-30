@@ -13,6 +13,12 @@ recordings cannot reach the first two thresholds on those links,
 even if every movement measurement is usable and every earlier
 movement history matches. The listener question remains open.
 
+**30 December follow-up.** [What if the caller labels could be resolved?](roles.md)
+With the original single credits held fixed, the favorable timing
+limit rises to 18 on three dates. The only possible fast opening on
+19 March was a published miss. A positive contrast on every date
+would still be impossible under the published role and outcome.
+
 ## Why four?
 
 A link joins two tag views of one marked opening. A comparison uses

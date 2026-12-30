@@ -130,3 +130,25 @@ is the main rival. We do not observe prior motion, three required starts
 or a listener outcome. No response test, power claim, p-value, progress
 change or translation is possible. Independent synchronized encounters
 with verified roles and prior movement are still needed.
+
+## 30 December · After seeing the timing counts
+
+The first two implementations gave 4, 1 and 13 as the primary maxima.
+Both 19 March comparisons used 1350/1501. The published outcome for
+that opening was already known. The implication for the daily sign
+condition below is **post hoc**, not part of the original feasibility
+decision. This note precedes the additional checks on the local branch.
+
+Try to refute the implication. Enumerate *every* feasible 19 March fast
+endpoint and its slower alternatives under the primary rule, also with
+the competing-mark veto removed. Delete the shared fast link, each
+alternative and both alternatives together. Check the two possible
+binary outcomes of the slower control against the published result for
+the fast call in [#14](../../theories/current/paired-descent.md#what-counted).
+A different feasible fast link, an additional contributing date, or a
+different outcome on the original role would defeat this argument.
+Show what changes on allowing reversal of the single credit. Do not
+transfer the published outcome to a different tag or to a new clock.
+Leave all dates, rules and the original decision criterion unchanged.
+No sensor data will be read. This check is conditional on the published
+outcome and does not establish the true state of the animal.
