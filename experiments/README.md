@@ -72213,3 +72213,16 @@ python3 $A/replay.py "$D" WORK --page theories/failed/axis-memory.md
 
 Expect `3933 rows, 77 changed: 24 cut, 27 new` for the first repair and `54 changed` for the second. `links.py` says `3960 rows, 3785 on another line, 3438 with another link` for the repaired table and gives the published one back byte for byte. The four sums begin with `8351d107d0d365eb`, `58f7b080d641f9a0`, `d8b266bf68c2402c` and `c0d4a56941e9c25c`. `check.py` prints the counts of the page. `openers.py` prints a gain of +17.65% for T-2937, and +42.04% for the published table. `WORK` is a new folder outside the checkout and takes about 2 GB. `replay.py` needs a git checkout, because some pages run a program as it stood at an earlier commit. [choose.py](s19a-rows/choose.py) drew the list of programs, in a clean checkout of `c311eadb09`. Fixed seeds. Which sentences no longer hold was decided by reading.
 
+
+### NEW, minimum gap after removing whole-coda tempo
+
+[Plan](min-ici-tempo-norm/plan.md), [results and input links](min-ici-tempo-norm/results.md),
+[summary](min-ici-tempo-norm/summary.txt). Follow-up to [T-4569](min-ici-refractory-floor/report.md).
+Both programs use the same five external CSVs as the parent. Set `WHALES_DATA_DIR`
+to their root. Expect identical output and FAIL for persistence of the excess
+slope after mean normalization (−0.33874 to +0.03046).
+
+```sh
+OMP_NUM_THREADS=1 nice -n 10 python3 -I -B experiments/min-ici-tempo-norm/analyze.py | cmp - experiments/min-ici-tempo-norm/summary.txt
+OMP_NUM_THREADS=1 nice -n 10 python3 -I -B experiments/min-ici-tempo-norm/recount.py | cmp - experiments/min-ici-tempo-norm/summary.txt
+```

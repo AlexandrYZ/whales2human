@@ -8852,3 +8852,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @lemonleks · [#5071](https://github.com/DenisSergeevitch/whales2human/pull/5071) · No discovery changed and the progress bar is unchanged. [Twelve questions about sperm whale communication](theories/current/testable-questions.md), each with its smallest test and the candidates that public recordings hold for it. No qualifying comparison could be verified.
 
+
+2026-12-31, @antonakulov with Codex, NEW. No discovery changed. The [T-4569 tempo audit](experiments/min-ici-tempo-norm/results.md) reproduces the original result but finds no comparable pooled excess after within-coda normalization. Same recordings, no progress check.
