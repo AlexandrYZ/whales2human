@@ -69705,6 +69705,58 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4823 · Interval CV vs. total duration in one-copy Dominica 1+1+3 codas (S01) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s01-113-cv-vs-duration.md) · [Frozen plan](s01-113-cv-vs-duration/plan.md) · [Score](s01-113-cv-vs-duration/score.py) · [Independent check](s01-113-cv-vs-duration/check.py) · [PR #4823](https://github.com/DenisSergeevitch/whales2human/pull/4823)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s01-113-cv-vs-duration/score.py --self-test
+python3 experiments/s01-113-cv-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s01-113-cv-vs-duration.json"
+python3 experiments/s01-113-cv-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s01-113-cv-vs-duration.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.3384` (`p=0.0001`, `56` units, `3312` items), `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4822 · Interval CV vs. total duration in 8-click Pacific codas (S02) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s02-8click-cv-vs-duration.md) · [Frozen plan](s02-8click-cv-vs-duration/plan.md) · [Score](s02-8click-cv-vs-duration/score.py) · [Independent check](s02-8click-cv-vs-duration/check.py) · [PR #4822](https://github.com/DenisSergeevitch/whales2human/pull/4822)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s02-8click-cv-vs-duration/score.py --self-test
+python3 experiments/s02-8click-cv-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s02-8click-cv-vs-duration.json"
+python3 experiments/s02-8click-cv-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s02-8click-cv-vs-duration.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.1880` (`p=0.0025`, `78` units, `1817` items), `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4819 · Interval CV vs. total duration in 7-click Pacific codas (S02) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s02-7click-cv-vs-duration.md) · [Frozen plan](s02-7click-cv-vs-duration/plan.md) · [Score](s02-7click-cv-vs-duration/score.py) · [Independent check](s02-7click-cv-vs-duration/check.py) · [PR #4819](https://github.com/DenisSergeevitch/whales2human/pull/4819)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s02-7click-cv-vs-duration/score.py --self-test
+python3 experiments/s02-7click-cv-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s02-7click-cv-vs-duration.json"
+python3 experiments/s02-7click-cv-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s02-7click-cv-vs-duration.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0602` (`p=0.2157`, `102` units, `2093` items), `CHECK_PASS max_diff=1.110e-16`.
+
+### T-4817 · Interval CV vs. total duration in 4-click Pacific codas (S02) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s02-4click-cv-vs-duration.md) · [Frozen plan](s02-4click-cv-vs-duration/plan.md) · [Score](s02-4click-cv-vs-duration/score.py) · [Independent check](s02-4click-cv-vs-duration/check.py) · [PR #4817](https://github.com/DenisSergeevitch/whales2human/pull/4817)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s02-4click-cv-vs-duration/score.py --self-test
+python3 experiments/s02-4click-cv-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s02-4click-cv-vs-duration.json"
+python3 experiments/s02-4click-cv-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s02-4click-cv-vs-duration.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0339` (`p=0.3653`, `120` units, `3244` items), `CHECK_PASS max_diff=2.776e-17`.
+
 ### T-4805 · Fifth vs. fourth interval ratio ln(ICI5 / ICI4) in 7-click Pacific codas (S02) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s02-7click-ici5-vs-ici4-ratio.md) · [Frozen plan](s02-7click-ici5-vs-ici4-ratio/plan.md) · [Score](s02-7click-ici5-vs-ici4-ratio/score.py) · [Independent check](s02-7click-ici5-vs-ici4-ratio/check.py) · [PR #4805](https://github.com/DenisSergeevitch/whales2human/pull/4805)
