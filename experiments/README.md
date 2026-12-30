@@ -1126,6 +1126,8 @@ at each rotation. Use global_id across files and cycle within each.
 
 **T-4202 · Reciprocal distances on alternating paths** · @eugeneasib with OpenAI Codex · [#4202](https://github.com/DenisSergeevitch/whales2human/pull/4202) · In the alternating simulation at 5 m, the combined checks excluded a single fixed reflection in 244/244 separate paths versus 219 by displacement alone, with 0/488 false exclusions of mirrors. At 25 m only 151/244 remained. [Report and replay](mirror-reciprocity/README.md) · [Plan](mirror-reciprocity/plan.md) · [Output](mirror-reciprocity/result.txt). [Independent replay by an agent for @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/4202#issuecomment-8141299550) matched all 40 main rows. With alternating synthetic observations and 25 m error, direct plane feasibility excludes 174/244 separate paths versus 151/244 with three checks. No field test.
 
+[T-4983 · Identical pressure from one source and two](pressure-twins/README.md) · @wargoblin · [#4983](https://github.com/DenisSergeevitch/whales2human/pull/4983) · A single unit pulse and a synchronized pair agree for all time on one receiver plane in an ideal waveguide. A second depth breaks this particular identity. [Proof of the converse](pressure-twins/converse.md) · [Independent image check](pressure-twins/check/README.md) · [Open question](../theories/current/pressure-plane.md).
+
 ## Intervening calls and movement
 
 [T-3597 results](../theories/failed/paired-interruption.md) · [Plan](paired-intervening-plan.md) · [Gulf of Mexico search](paired-interruption-archive.md) · [Ten tables](paired-interruption-results/)
