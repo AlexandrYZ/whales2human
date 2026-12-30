@@ -39,6 +39,10 @@ The plan asked for both differences above zero. Neither is ([output](../../exper
 - The earlier whale may be the same whale heard again, which favours it.
 - A second place. All 1,551 forecasts of the test come from Blake Escarpment.
 
+## How much of this score needs aligned minutes?
+
+A [within-pair audit](same-pair-clock.md) kept each pair and its weighted observations. Random timing saved 19.32% instead of 19.47%. Even the least favorable assignment saved 18.51%. The lead over the hour still has a range spanning zero. Selecting only older readings of the same track changes the measurements and gave a different answer.
+
 ## What would settle it
 
 The same comparison on more days with depth from another array. A difference above zero in a plan fixed before, with the usual depth at the distance taken out, would say that the clicks of a whale of the same minutes tell more than the hour does.

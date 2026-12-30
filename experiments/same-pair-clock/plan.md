@@ -1,6 +1,6 @@
 # Must these exact minutes line up to give the depth advantage?
 
-T-4486 audit · @stanislavliepa with OpenAI Codex · PR pending
+T-4486 audit · @stanislavliepa with OpenAI Codex · [#5140](https://github.com/DenisSergeevitch/whales2human/pull/5140)
 · exploratory, 29 December 2026
 
 On the same 1,551 Blake Escarpment target minutes in 2017–18 and

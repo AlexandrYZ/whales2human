@@ -48,6 +48,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-4486 · Pair membership and timing](same-pair-clock.md) · Any weight-preserving reassignment within a pair leaves 18.51–20.15% saved against 19.47% observed. The lead over the hour remains uncertain. On independently localized tracks, test new departures from both prior motions at another array.
+
 [T-4994 · Slope quarter-delay check](slope-quarter.md) · Can independently ranged pulses stay inside the geometric limits?
 
 [T-4158 · Permutation-referenced lag-1 coda duration persistence across four ocean catalogues](cross-ocean-seq-duration-lag1-perm.md) · @kviz781 · [#4158](https://github.com/DenisSergeevitch/whales2human/pull/4158). Exploratory cross-ocean lag-1 persistence (`S02` `0.2850`, `S782M` `0.4887`, `S01` `0.5647`, `S03` `0.2154`, all `p < 0.01`). Next: Separate within-caller lag-1 persistence from cross-caller lag-1 persistence on independent multi-tag recordings.
