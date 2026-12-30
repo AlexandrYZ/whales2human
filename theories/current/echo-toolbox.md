@@ -100,3 +100,9 @@ Two traps we fell into, and the program now handles:
 - **`ship`:** we do not plan more. Who tries should first show that a ship draws stripes at all.
 
 Builds on [#3791](https://github.com/DenisSergeevitch/whales2human/pull/3791). Sources: sound of [S07](../../SOURCES.md#s07-wham-clips) and the collections of T-3791; [S470M](../../SOURCES.md#s470m-monterey-recordings), MBARI; ship places from [AIS](../../SOURCES.md#s3356a-ships-near-the-northeast-channel) of the U.S. Coast Guard by NOAA; [NOAA DEM](../../SOURCES.md#sdemall-noaa-seabed-mosaic); [World Ocean Atlas 2023](../../SOURCES.md#swoa23-world-ocean-atlas-2023).
+
+## Version 0.6 · 30 December 2026
+
+@crimeacs with Codex · [#4997](https://github.com/DenisSergeevitch/whales2human/pull/4997) · [Plan and results](../../experiments/echo-forensics/tool/toolkit/validation/RESULT.md)
+
+On 228,774 later transmissions, the median across campaigns of median absolute time error fell from 0.543 to 0.330 ms. Keep calibration optional because it hurt 17 of 66 campaigns. Known-depth seabed tests do not validate passive whale positions. The pulse check recovered 187 of 200 planted gaps but withheld all 20 field blocks. Require independent period labels before interpreting a candidate. The next geographic test needs synchronized recordings and independent whale positions outside Norway.

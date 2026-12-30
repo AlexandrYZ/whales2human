@@ -330,3 +330,6 @@ mod traps {
         assert!(found_in(&gap, fs) < n, "a dropout must not turn noise into clicks");
     }
 }
+
+pub mod ipi;
+pub mod calibration;

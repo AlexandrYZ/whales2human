@@ -206,6 +206,7 @@ pub struct Whale { pub t: f64, pub clicks: usize, pub at: Vec<[f64; 3]>, pub ech
 /// Best place and the size in km2 of the smallest area of `step` squares that holds 90%. `p` = probability on the fine grid.
 fn spot(p: &[f64], m: usize, n: usize, mid: (f64, f64), s: &Set) -> Option<(Spot, Vec<f32>)> {
     let f = s.step / FINE as f64; let a: f64 = p.iter().sum();
+    // An empty search must not turn into a corner fix and a full-grid area.
     if !a.is_finite() || a <= 0.0 { return None; }
     let b = (0..p.len()).max_by(|&i, &j| p[i].total_cmp(&p[j]).then(j.cmp(&i))).unwrap();
     let mut c = vec![0f64; n * n];
@@ -273,4 +274,36 @@ pub fn whales(groups: &[(f64, Vec<[f64; 3]>)], mics: &[Mic; 3], fs: f64, map: &M
     }).collect();
     for (g, v) in w { out[g] = Some(v); }
     out
+}
+
+#[cfg(test)]
+mod placement_tests {
+    use super::*;
+
+    #[test]
+    fn no_probability_mass_means_no_position() {
+        let s = Set::default();
+        assert!(spot(&[0.0], 1, 1, (0., 0.), &s).is_none());
+        assert!(spot(&[f64::NAN], 1, 1, (0., 0.), &s).is_none());
+        let (_, cells) = spot(&[1e-310], 1, 1, (0., 0.), &s).unwrap();
+        assert_eq!(cells, vec![1.0]);
+    }
+
+    #[test]
+    fn all_zero_seabed_returns_no_fix_even_with_usable_clicks() {
+        let s = Set { half: 100., ..Default::default() };
+        let map = Map::rows(&[[-100., -100., 0.], [-100., 100., 0.],
+                              [100., -100., 0.], [100., 100., 0.]]).unwrap();
+        let times: Vec<_> = (0..8).map(|i| 1. + i as f64 * 0.1).collect();
+        let mut power = vec![0f32; 144000];
+        for &t in &times { power[(t * 48000.) as usize] = 1.; }
+        assert!(stack(&power, 48000., &times).is_some());
+        let mics = [(0., 0.), (50., 0.), (0., 50.)].map(|(x, y)| Mic {
+            way: vec![(0., x, y)], depth: 10., power: power.clone(),
+        });
+        let groups = [(1.35, times.iter().map(|&t| [t; 3]).collect())];
+        let result = whales(&groups, &mics, 48000., &map, (0., 0.), &s);
+        assert_eq!(result.len(), 1);
+        assert!(result[0].is_none());
+    }
 }
