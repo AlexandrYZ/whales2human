@@ -1,9 +1,9 @@
-"""Does a program answer each known fault of the tables it opens? Reads programs as text and never runs them.
+"""Optional diagnostic for known faults of tables named in a program. Reads programs as text and never runs them.
 
     python3 -I tools/answer_faults.py experiments/mine/score.py    one or more programs
     python3 -I tools/answer_faults.py --base origin/main           programs that this branch adds or changes in experiments/
 
-Exit 1 until every fault has an answer. An answer is a comment line of at least four words in the program:
+Exit 1 reports unanswered prompts. Exit 0 says nothing about correctness. An answer is a comment line of at least four words in the program:
     # fault coda-two-dates: what the program does about it, or why it does not matter here
 Standard library only, Python 3.9 or later. What it cannot see: tools/answer-faults.md."""
 import argparse
@@ -46,7 +46,7 @@ def unanswered(text, rows, known):
 
 def changed(base, root=ROOT):
     """Programs under experiments/ that are new or changed since base. Tests are left out."""
-    out = subprocess.run(["git", "-C", str(root), "diff", "--name-only", "-z", "--diff-filter=AM", f"{base}...HEAD", "--", "experiments"],
+    out = subprocess.run(["git", "-C", str(root), "diff", "--name-only", "-z", "--no-renames", "--diff-filter=AM", f"{base}...HEAD", "--", "experiments"],
                          check=True, capture_output=True, text=True).stdout
     return [root / p for p in out.split("\0") if p.endswith(".py") and not Path(p).name.startswith("test_")]
 

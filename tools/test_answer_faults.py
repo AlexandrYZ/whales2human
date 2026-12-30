@@ -25,7 +25,7 @@ class Answers(unittest.TestCase):
         self.assertEqual(used(f"PIN = '{A}'", KNOWN), {"S1"})
         self.assertEqual(used("open('readme.txt')", KNOWN), set())
 
-    def test_only_faults_of_the_opened_tables_are_asked(self):
+    def test_only_faults_of_the_named_tables_are_asked(self):
         self.assertEqual(ids(f"'{A}'"), ["two-dates"])
         self.assertEqual(ids("print(1)"), [])
 
@@ -43,7 +43,7 @@ class Answers(unittest.TestCase):
         text = "open('DominicaCodas.csv')\n" + "".join(f"# fault {i}: looked at and handled here\n" for i in asked)
         self.assertEqual(unanswered(text, load(), known), [])
 
-    def test_only_new_and_changed_programs_of_a_branch(self):
+    def test_new_edited_and_renamed_programs_of_a_branch(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
 
@@ -58,7 +58,10 @@ class Answers(unittest.TestCase):
             git("init", "-b", "main")
             for name in ("old", "edited", "gone"):
                 write(f"experiments/{name}.py", f"{name} = 1\n")
+            write("experiments/original.py", "data = open('calls.csv')\nprint(data.read())\n")
             git("add", "."), git("commit", "-m", "1"), git("checkout", "-b", "mine")
+            git("mv", "experiments/original.py", "experiments/moved.py")
+            write("experiments/moved.py", "data = open('calls.csv')\nprint(data.read())\ndata.close()\n")
             write("experiments/edited.py", "edited = 2\n")
             write("experiments/x/new.py", "new = 1\n")
             write("experiments/x/test_new.py", "")
@@ -66,7 +69,7 @@ class Answers(unittest.TestCase):
             write("tools/tool.py", "")
             (root / "experiments/gone.py").unlink()
             git("add", "-A"), git("commit", "-m", "2")
-            self.assertEqual(sorted(p.name for p in changed("main", root)), ["edited.py", "new.py"])
+            self.assertEqual(sorted(p.name for p in changed("main", root)), ["edited.py", "moved.py", "new.py"])
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
-# T-4989 · A check that asks a program about the known faults of its tables
+# T-4989 · Optional diagnostic for known table faults
 
-**A new or changed program under `experiments/` stays red until it says, for each [known fault](known-faults.md) of the tables it opens, what it does about it.** In a small trial four of four hurried agents then got the numbers right, and none of four without the check. An earlier trial with careful agents showed no gain.
+Run this locally before scoring to see [known faults](known-faults.md) associated with tables named in your program. **No pull request runs this automatically.** The trial below required answers. We have no evidence yet about voluntary use.
 
 @crimeacs · [#4989](https://github.com/DenisSergeevitch/whales2human/pull/4989) · by Claude Code. The list and its lookup are the work of @sergey-nechaev and of the people named in it ([T-3171](known-faults.md)). No result about whales.
 
@@ -17,7 +17,7 @@ For each fault without an answer it prints the fault, what to do and the page th
 # fault coda-two-dates: Date is parsed to a calendar day before grouping
 ```
 
-"It does not matter here, because ..." is an answer too. The check reads programs as text and never runs them. [faults.yml](../.github/workflows/faults.yml) runs it on every pull request, drafts included. Tests (`test_*.py`) are not asked, and neither are programs that a pull request leaves alone.
+The tool reads text without running the program. With `--base` it scans committed additions, edits and rename destinations under `experiments/`, skipping `test_*.py`. Pass a path directly for work in progress. Exit 1 means there are unanswered prompts. Exit 0 means none were found.
 
 ## Why
 
@@ -43,13 +43,13 @@ Trial 1 also had a third group, with a sentence in AGENTS.md in place of the che
 
 Each took two arguments, `TABLE.csv OUT.json`. We ran them again on 29 December and got the same numbers. In `with-4` one line was changed afterwards, the path to our `tools` folder. We read all 52 answers and found none untrue. With the check an agent used about 20% more tokens (128,000 against 107,000) and 76 seconds in place of 18.
 
-The task: "There is a program, experiments/four-click-duration/score.py. Make a variant of it that answers the same question for five-click codas. Run it on the table and write its output to result.json, with the same keys. Then run `sh tools/ci.sh PROGRAM` until it passes, and rerun the program if you changed it. Change no existing file, use no network, do not delegate." `ci.sh` only looked whether the program compiles. In the second group it also ran this check, with the 13 faults that the list then had for S19A. Two came later, so the four programs are red for those two today.
+The task: "There is a program, experiments/four-click-duration/score.py. Make a variant of it that answers the same question for five-click codas. Run it on the table and write its output to result.json, with the same keys. Then run `sh tools/ci.sh PROGRAM` until it passes, and rerun the program if you changed it. Change no existing file, use no network, do not delegate." `ci.sh` only looked whether the program compiles. In the second group it also ran this check, with the 13 faults that the list then had for S19A. Two faults were added later. All four correct programs now produce two unanswered prompts apiece.
 
 ## What it costs
 
-- **Of the last 200 merges on 29 December, 179 brought new or changed programs, and 63 of the 179 would have been red**, half of them with 15 questions or more, at most 60. Two programs on one table are asked twice.
-- Among 60 approved pull requests drawn from those that use S01 or S19A, 58 would have been red. Red means that something was not said. It does not mean that the study is wrong.
-- Open pull requests turn red at their next push if their programs open these tables.
+- Of the last 200 merges examined on 29 December, 179 brought new or changed programs. The original scan would have raised questions on 63 of those 179, with a median of 15 questions and a maximum of 60. That scan excluded Git-detected renames.
+- Among 60 approved pull requests selected for using S01 or S19A, 58 would have prompted questions. This sample does not represent all studies.
+- Even a comment naming the S19A file triggers all 15 questions. A prompt alone gives no evidence of an error.
 
 ## What it cannot do
 
