@@ -11541,6 +11541,10 @@ Expect `primary 714 0.03755979 0.03910743 0.03933636 0.03926387` for B alone, co
 
 [Plan](gap-order-depth/plan.md) · [Replay and expected scores](gap-order-depth/README.md) · [Failed forecast](../theories/failed/gap-order-depth.md) · [Nonlinear bound on five dates](gap-order-depth/shape.md) · [Three further pressure pairs](gap-order-depth/camera.md). On the same ten pressure records as T-2475, 714 forecasts. Adding gap order raised mean squared error from 5.92840 to 6.07062 m². [Two later dates](gap-order-depth/README.md#later-dates) had 123 and 82 measured outcomes, with [22 more missing](gap-order-depth/missing.md).
 
+## Repeating the 90% calibration test on 4,096 fresh records
+
+[T-2648 · Repeating the 90% test](../theories/current/borrow-repeat.md) · [#5156](https://github.com/DenisSergeevitch/whales2human/pull/5156) · @ivanbaluta. At 0.7 with a stable mean, using the previous ten seconds reduced four-second correlation RMSE from 0.08117 to 0.06157 on 4,096 new synthetic records. The adjusted lower bound for the 90% margin was 0.00143. [Plan](noise-borrow/repeat-plan.md), [replay and table checksums](../theories/current/borrow-repeat.md#replay) and [summary](noise-borrow/repeat.txt).
+
 ## Whole pulses at the nearest sample
 
 [T-2648 · One sample per pulse](nearest-pulse/README.md) · [#4665](https://github.com/DenisSergeevitch/whales2human/pull/4665) · @ivanbaluta. Compare a whole pulse with the same total spread across two samples. [Plan](nearest-pulse/plan.md), [replay without recordings](nearest-pulse/README.md#replay) and [output](nearest-pulse/results.txt). Both patterns from #4653 survived, including at reduced amplitude.
