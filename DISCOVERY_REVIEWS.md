@@ -8889,3 +8889,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda with OpenAI Codex · [#5060](https://github.com/DenisSergeevitch/whales2human/pull/5060) · No discovery changed. [T-1444 P15](experiments/p15-influence/README.md) stays excluded. The estimated speed change reverses under another intercept rule on the same tracks. No progress check changes.
 
+
+2026-12-31, @antonakulov, NEW. No discovery changed. The [T-4561 follow-up](experiments/clan-packing-resolution-dates/results.md) reproduces the exploratory association on S02. It misses the threshold after matching days and removing coarse rows. No new encounters or progress checks.
