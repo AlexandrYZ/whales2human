@@ -140,9 +140,9 @@ def main(out):
             writer.writerow(columns)
             writer.writerows(rows)
         print(stem, len(rows), "rows")
-        dest = HERE / (stem+".csv")
+        dest = HERE / ("cases.csv.gz" if stem == "cases" else "flow.csv")
         if dest.exists():
-            assert flac.rows(dest) == flac.rows(out / dest.name)
+            assert flac.rows(dest) == flac.rows(out / (stem+".csv"))
 
 
 if __name__ == "__main__":

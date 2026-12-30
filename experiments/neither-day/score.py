@@ -1,6 +1,9 @@
 """Recount the decisions from times in cases.csv. Requires only NumPy."""
 from collections import Counter
 import csv
+import gzip
+import hashlib
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -9,7 +12,12 @@ HERE = Path(__file__).resolve().parent
 
 
 def rows(stem):
-    with (HERE / (stem + ".csv")).open(encoding="ascii") as f:
+    path = HERE / (stem + ".csv")
+    opener = open
+    if stem == "cases":
+        path = HERE / "cases.csv.gz"
+        opener = gzip.open
+    with opener(path, "rt", encoding="ascii") as f:
         return list(csv.DictReader(f))
 
 
@@ -86,6 +94,10 @@ def summary(panel, order, group):
         print(" ", label, *counts(ties))
     thin = [d for d in group if d["keep"]]
     print("  disjoint", *counts(thin), "rejected", *counts([d for d in thin if d["rejected"]]))
+    if order == "first":
+        overlap = Counter((bool(d["combined"]), bool(d["both"])) for d in group if d["rejected"])
+        print("  either only, both rules, stricter only", overlap[True, False],
+              overlap[True, True], overlap[False, True])
     if panel == "T" and order == "first":
         for label, part in [("all", group), ("triple rejection",
                             [d for d in group if d["rejected"] and d["paired"]["rejected"]])]:
@@ -143,6 +155,47 @@ def uncertainty(group):
     print("inconclusive" if not covered else "held" if passed else "failed")
 
 
+def extra(group):
+    # Exploratory checks after scoring. No new search or selection of rivals.
+    primary = [d for d in group if d["rejected"]]
+    for rule in ("combined", "both"):
+        print(rule, "target dates with a false choice", len({d["dates"][0] for d in primary if d[rule]}))
+    print("equal target date weight", round(100*np.mean([
+        np.mean([bool(d["combined"]) for d in primary if d["dates"][0] == day])
+        for day in sorted({d["dates"][0] for d in primary})]), 3))
+    for arm in (group, list(decisions("T", "first"))):
+        panels = [arm]
+        if "paired" in arm[0]:
+            panels.append([d["paired"] for d in arm])
+        for part in panels:
+            votes = Counter(d["combined"] if d["combined"] == d["both"] else 0 for d in part)
+            print(arm[0]["view"][0], "agreement only, witness 1 / 2 / neither", votes[1], votes[2], votes[0])
+
+
+def labelled(primary):
+    source = HERE.parent / "whale-minutes/days.csv"
+    digest = hashlib.sha256(source.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    assert digest == "9a61e5c85bd87e064be5030c5e51b713e939624bb27d5ac643f7237a7854d308"
+    with source.open(encoding="utf8") as f:
+        tags = {(r["recorder"], r["day"]) for r in csv.DictReader(f) if r["kind"] == "sperm"}
+    devices = ("BLE2018-384", "BLE2019-705", "BLE2019-705")
+    subset = [d for d in primary if all((unit, day.replace("-", "")) in tags
+                                       for unit, day in zip(devices, d["dates"]))]
+    print("exploratory, all three dates tagged sperm", *counts(subset))
+
+
+def by_day():
+    writer = csv.writer(sys.stdout, lineterminator="\n")
+    writer.writerow("panel date common base combined rejected added early late both agreement".split())
+    for p in "ET":
+        group = list(decisions(p, "first"))
+        for day in sorted({d for k, d in DAYS.items() if k.startswith(p)}):
+            part = [d for d in group if d["dates"][0] == day]
+            ties = [d for d in part if d["rejected"]]
+            writer.writerow([p, day, *counts(part)[:3], len(ties), *counts(ties)[2:6],
+                             sum(bool(d["combined"]) and d["combined"] == d["both"] for d in ties)])
+
+
 def main():
     flow = rows("flow")
     print(*flow[0])
@@ -158,7 +211,13 @@ def main():
                 assert len(group) == sum(int(r["common"]) for r in flow if r["view"].startswith(p))
     primary = [d for d in decisions("E", "first") if d["rejected"]]
     uncertainty(primary)
+    extra(list(decisions("E", "first")))
+    if "--labels" in sys.argv:
+        labelled(primary)
 
 
 if __name__ == "__main__":
-    main()
+    if "--days" in sys.argv:
+        by_day()
+    else:
+        main()
