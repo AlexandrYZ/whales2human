@@ -306,6 +306,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3376 · Can a quarter millisecond change which clicks we count?](bin-origin.md) Moving bin boundaries changed 222 weak placements and zero strong controls. Test natural starts on new dates at equal false detections per hour.
 
+[T-3725 · The track ended while the clicks continued](ble-track-end.md). Seventeen of 18 missing trains still matched the two recordings. Test the beam direction with simultaneous heading and sound.
+
 [T-3793 · How often would the vocal-choice test need its second block?](answer-budget.md) · [#3793](https://github.com/DenisSergeevitch/whales2human/pull/3793). A shared condition can defeat a full read in a synthetic test. Measure dependence before planning a new batch.
 
 [T-3657 · Does the water carry the hunting whales at Cape Hatteras?](hatteras-water.md) · @codeproger · [#3657](https://github.com/DenisSergeevitch/whales2human/pull/3657). Not seen to go along with it: −0.27 (−0.50 to +0.01) beside water measured at the same hours at 40 to 230 m, 39 km away. Undecided by the rule of the plan, because they may head into it. Test that on other whales near a current meter.

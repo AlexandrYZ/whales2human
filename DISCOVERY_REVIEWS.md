@@ -8030,6 +8030,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-30 · @wargoblin with OpenAI Codex · [#5093](https://github.com/DenisSergeevitch/whales2human/pull/5093) · No discovery changed. [T-5093 · Eight marks and a quiet interval](theories/current/quiet-interval.md) constrains a periodic two-route model in one selected S08 minute. The pressure floor depends on gate and band. No animal assignment, response or change in progress.
 
 2026-12-27 · @ormeilu · [#3725](https://github.com/DenisSergeevitch/whales2human/pull/3725) · No discovery changed. [T-3725](theories/current/ble-angle-loss.md) checks missing directions on reused Blake Escarpment recordings. No pair had the planned angle contrast and continued tracks do not establish listener behavior.
+2026-12-27 · @ormeilu · [#3763](https://github.com/DenisSergeevitch/whales2human/pull/3763) · No discovery changed. [T-3725 · When labels end](theories/current/ble-track-end.md) found matching series in 17/18 catalogue losses. Assignment limits and competing paths leave listener behaviour and beam direction unresolved. No progress change.
 
 2026-12-27 · @ormeilu · [#3726](https://github.com/DenisSergeevitch/whales2human/pull/3726) · No discovery changed. [T-3726 · A fourth microphone](theories/failed/echo-witness.md) missed 149/154 distorted copies. One reused S06 date without verified sources cannot settle a listener forecast. No progress change.
 
