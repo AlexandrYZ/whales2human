@@ -34,7 +34,7 @@ We tried this judge on lines off the United States that four microphones had alr
 
 ## What was tested
 
-103 recordings with a whale's rhythm in a quick look at 45 seconds of each: 19 recorders at 8 places, 828 to 3,630 m deep, on 81 days from October 2005 to April 2009. Beside them 40 quiet recordings from the same recorders, drawn by lot, without a vote. All 143 could be read. The mended version has two mends more than in T-4607, both made on known sound: it leaves out the [ticks of recorders](../experiments/california-four/no_ticks.py) and the [beats of ships](../experiments/california-four/no_beat.py). Both only take something away. No weight and no limit was changed.
+103 recordings with a whale's rhythm in a quick look at 45 seconds of each: 19 recorders at 8 places, 828 to 3,630 m deep, on 81 recorder-days (one recorder, one date). Those fall on 73 different dates, 23 October 2005 to 2 April 2009: on seven dates two or three places share the day, on 15 January 2009 the sites E, G2 and N ([every shared date](../experiments/california-four/coverage.txt)). The ranges below are drawn by weeks of one recorder, as planned, and count two recorders in the same week as separate. Beside them 40 quiet recordings from the same recorders, 30 December 2005 to 28 April 2009, drawn by lot, without a vote. All 143 could be read. The mended version has two mends more than in T-4607, both made on known sound: it leaves out the [ticks of recorders](../experiments/california-four/no_ticks.py) and the [beats of ships](../experiments/california-four/no_beat.py). Both only take something away. No weight and no limit was changed.
 
 | Step | What had to come out | Version 3 | Mended version 4 | Verdict |
 | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ We tried this judge on lines off the United States that four microphones had alr
 | clicks of 18 dB and more at confirmed lines gone, less those 40 ms later | more | 31.4 of 7,719 | 43.4; +12.0 (+4.4 to +20.4) | yes |
 | the same clicks where no line is, lost | at most 3 of 100, surely not 1 more than before | 0.7 of 54,154 | 0.7; 0.0 (−0.2 to +0.4) | yes |
 | **3 Distance** | no vote | 3.1 km in the middle | 3.5 km | none |
-| **4 Waves,** tail against steepness | chance .01 or less | +.28 (.065) | +.33 (.051), 34 days | **not passed** |
+| **4 Waves,** tail against steepness | chance .01 or less | +.28 (.065) | +.33 (.051), 34 recorder-days | **not passed** |
 | **5 Ground** | no vote | 5 whales can be used | 8 | none |
 
 *Ranges hold 95 of 100 draws of weeks of a recorder. "Confirmed lines" in step 2 are those of both versions together, in one piece of each of 82 recordings. In the row of equal reliability the mended version did not need to be made stricter, because more of its lines are confirmed anyway. That is why its number stays 1,311.*
@@ -99,7 +99,7 @@ The version with the first three mends finds confirmed lines in 3,017 half-minut
 
 ## The waves
 
-The tail of an echo is longer when the sea is rougher. T-4607 had asked for the height of the waves and not shown it. Afterwards the steepness looked better, so this was its planned test, and it did not pass: +.33, chance .051, with 34 days of 10 recorders. With the days kept in their order the chance is .084.
+The tail of an echo is longer when the sea is rougher. T-4607 had asked for the height of the waves and not shown it. Afterwards the steepness looked better, so this was its planned test, and it did not pass: +.33, chance .051, with 34 recorder-days of 10 recorders, on 33 different dates. With the days kept in their order the chance is .084.
 
 The height, only shown beside, comes out at +.60 (chance .0013, in order .0007). For version 3 it is +.22 (.12). **We will not turn that into a yes.** Twice now the measure that we had not asked for looked better than the one we had. Which of the two it is must be settled on other sound, with one of them named beforehand.
 
