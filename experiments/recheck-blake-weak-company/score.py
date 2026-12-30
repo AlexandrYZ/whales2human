@@ -104,8 +104,8 @@ def collect(method, source):
     anchor = (len(original), sum(c[-1] is not None for c in original), len(blocks), len(parent))
     if anchor != (95, 72, 28, 21):
         raise ValueError(f"#4840 eligibility did not reproduce: {anchor}")
-    expected_pooled = "+2.977"
-    actual = tuple(f"{100 * value:+.3f}" for value in method["combine"](list(parent.values())))
+    expected_pooled = "+2.9765"
+    actual = tuple(method["fmt"](value) for value in method["combine"](list(parent.values())))
     if actual[2] != expected_pooled:
         raise ValueError(f"#4840 pooled effect did not reproduce: {actual}")
 
@@ -225,7 +225,7 @@ def report(method, cases, blocks, label, uncertainty=True):
     material = (pooled is not None and lower is not None and abs(pooled) >= method["MARGIN"]
                 and lower * upper > 0 and all(value is not None and value * pooled > 0 for value in omitted))
     bounded = lower is not None and -method["MARGIN"] < lower <= upper < method["MARGIN"]
-    print(f"{label} material sensitivity: {material}; shift bounded within margin: {bounded}")
+    print(f"{label} material sensitivity: {material}; pooled shift bounded within margin: {bounded}")
 
 
 def main():
