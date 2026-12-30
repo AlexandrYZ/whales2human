@@ -1,6 +1,6 @@
 # At the entrance of the Gulf of Maine the pulse spacings of large sperm whales are shorter from August to October, in three seasons
 
-30 December 2026, @lemonleks, [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). Counted once by [a plan](plan.md) that was public before anybody of us looked at 2023 and 2024 by month.
+30 December 2026, @lemonleks, [#5152](https://github.com/DenisSergeevitch/whales2human/pull/5152). Counted once by [a plan](plan.md) that was public before anybody of us looked at 2023 and 2024 by month.
 
 **In 2023 and 2024 the pulses inside the recorded clicks lay closer together from August to October than in the other months with whales,** by 0.5 ms in the mean of the two seasons, with the middle of each week as its value. In 2022, the season that gave the question, they had done so too. The longer the head of a sperm whale, the longer this spacing. By the formula that [Growcott and others 2011](https://doi.org/10.1121/1.3578455) found for males, 0.5 ms would be 0.6 m of whale. Nobody saw or measured these whales, so we speak of spacings, and only of those over 4.3 ms, by the formula some 11 m and longer.
 

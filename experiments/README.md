@@ -621,6 +621,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [T-3775 · The sign of a dive response](../theories/current/dive-sign.md) · [Plan](dive-sign/plan.md) · [Results](dive-sign/result.txt). Run `python3 -I experiments/dive-sign/paths.py` and `python3 -I experiments/dive-sign/check.py` with no inputs. The forward tree and separate risk calculation agree on both horizons. Four mechanisms share all 23,700 recorded probabilities.
 
+## T-5152 At the entrance of the Gulf of Maine the pulse spacings of large sperm whales are shorter from August to October, in three seasons
+
+[Page](gulf-sizes/README.md), [plan](gulf-sizes/plan.md), [second plan](gulf-sizes/plan-inside.md), [104 measured sperm whales](gulf-sizes/catches.csv). In `experiments/gulf-sizes`, with numpy and pandas: `python3 -B sizes.py count` gives the count in five seconds, expect "BY THE PLAN: shorter from August to October".
+
 ## T-5144 At the entrance of the Gulf of Maine short pulse spacings do not clearly repeat in the next hours, so do not read them as small whales
 
 [Page](whale-minutes/spacings.md), [the peaks of 12,574 tracks](whale-minutes/peaks.csv.gz), outputs [spacings.txt](whale-minutes/spacings.txt) and [spacings-5128.txt](whale-minutes/spacings-5128.txt). In `experiments/whale-minutes`, with numpy and pandas: `python3 -B spacings.py tell` gives all numbers in five seconds, expect "its spacing under 3.3 ms: 93 of 93 (80 tracks), the other has the same in 4, by chance 2.1".
