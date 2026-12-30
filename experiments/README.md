@@ -52556,6 +52556,18 @@ python3 calls.py pulses FOUND.csv LISTS test.csv 1
 python3 calls.py company FOUND2.csv 1 20190101 20201231 KEPT     # after the score
 ```
 
+## T-5055 · Whales side by side at Blake Escarpment start codas together (UNDETERMINED)
+
+[Result](../theories/current/near-starts.md) · [plan](near-starts/plan.md) · [programs and files](near-starts/README.md)
+
+```bash
+cd experiments/near-starts
+python3 plants.py read plants.csv.gz
+python3 plants.py read plants-near.csv.gz
+```
+
+Expect a recovery of 0.68 and `GATE 4: pass`, then 0.42 and `GATE 4: stop`. The score itself needs the sound, 285 GB streamed.
+
 ## T-3312 Where are the whales that call
 
 [Plan](caller-place/plan.md) · [program](caller-place/callers.py), [ways of the sound](caller-place/paths.py) · [calls](caller-place/calls.csv) and [rows without clear pulses](caller-place/unproven.csv) · recorded [calls](caller-place/open.txt), [test](caller-place/test.txt), [rows of 2018](caller-place/early.txt), [after the score](caller-place/after.txt), [near and far listeners of T-3198](caller-place/near-far.txt), whose [program](https://github.com/lemonleks/whales2human/tree/298ad713dfc3b8eea5aa1d991bdf51012d6885d5/experiments/coda-answer/scored/second/split.py) needs the files of [that run](https://github.com/lemonleks/whales2human/tree/298ad713dfc3b8eea5aa1d991bdf51012d6885d5/experiments/coda-answer/scored) · [result](../theories/current/caller-place.md).
