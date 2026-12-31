@@ -89,3 +89,18 @@ The page, plan, tables and programs of T-2563 with all its outcomes. The log row
 **Doubtful outcomes.** Where a page itself takes back or weakens its frozen verdict, or a verdict hangs on one reading, columns `for` and `against` hold the other call. The planned verdict counts, with corrections of errors, as in T-2563. So one test that passed by a program that broke its plan (A88) counts as no pass.
 
 **The second reader** is two new agents, one for each half. They have the promises and the repository, not my calls.
+
+## Added on 31 December 2026, 17:36 UTC, after the second reader and before any score
+
+**The second reader agrees on 84 of 88** ([second_reader.csv](second_reader.csv)). The four others, settled by the texts:
+
+- **A23, one whale from two sides:** I had "passed", it is not counted. The plan asked for 40 tracks in 12 weeks or more. In its sample 14 tracks in 5 weeks came. The page passes with two more samples that were added after the first was read.
+- **A34, pace of whales heard at once:** I had "passed", it is not counted. The plan that holds the promise asked for 15 days, and 5 came. What passed is a second plan, which gives no chance of passing.
+- **A56, winter off Oregon:** stays not counted. The reader called it no pass, because the count was made. Its plan says that without a passed test of hearing the rule stays open.
+- **A88, how fast neighbours come nearer:** stays no pass. The reader took the first score. By the rule of T-2563 corrections count.
+
+So 79 tests count: 31 passed and 48 did not. Two wait for their score, seven were stopped by a number that their plan had asked for. In the note above I had five.
+
+**Taken out:** the column `back` with the sizes that came back. No question uses it, and the two readers did not give it in the same units.
+
+**A second program** ([second.py](second.py)) for the three questions was written before the score, from the words of the plan, and tried on made-up outcomes only.
