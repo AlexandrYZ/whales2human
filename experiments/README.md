@@ -8,6 +8,8 @@
 
 [T-5072 · Tempo at fixed count](still-tempo/README.md) · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · [Plan](still-tempo/plan.md) · [Pairs](still-tempo/result.txt)
 
+[T-2639 · Cross call clocks](cross-clock/README.md) · [#5442](https://github.com/DenisSergeevitch/whales2human/pull/5442) · Piece clocks recovered 23 starts versus one with continuous time.
+
 [T-5278 · Cross A02 pause](cross-pause/README.md) · [#5413](https://github.com/DenisSergeevitch/whales2human/pull/5413) · Four +100 µs matches around a 20-minute recorder gap.
 
 [T-5072 · First sustained change of depth](still-exit/README.md) checks first crossings and every smaller weight on gap order.

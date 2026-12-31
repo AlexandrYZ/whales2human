@@ -9567,3 +9567,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2027-01-01 · @TeaOwl with Codex · [#5437](https://github.com/DenisSergeevitch/whales2human/pull/5437) · No discovery changed. [T-1774 Pressure transfer](theories/current/partner-retrace.md) had only two blocks with ten matches.
 2027-01-01 · @TeaOwl with Codex · [#5440](https://github.com/DenisSergeevitch/whales2human/pull/5440) · No discovery changed. [T-3401 Turn ranking bounds](experiments/turn-rank-bounds/README.md) finds no within-file prior contrast in Mauritius.
 
+2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5442](https://github.com/DenisSergeevitch/whales2human/pull/5442) · No discovery changed. [T-2639 · Cross call clocks](experiments/cross-clock/README.md) confirms 23 published timestamps within 1 ms. It cannot verify dive direction or caller identity.
+
