@@ -197,6 +197,7 @@ In the [first-start check](../failed/buzz-entry.md), 27 of 81 positive targets w
 
 ## Traps, each met on several pages
 
+- **One mark cannot verify a series.** On 100a/b the [Three-click search](../../experiments/copy-shape/README.md) gave no local fit on either tag in 41 windows. The separate list misses the credited-side control too.
 - **A missing coda mark can leave movement fully observed.** In [T-3737](../failed/listing-motion.md) all 83 unmatched marks had pressure through 330 s. No sustained dive began in 120 s after these or the 225 matched marks. The two tables cannot count calls missing from both. On a [different pair](missing-copy-clock.md), all 41 missing copies had pressure and 25 had a click listed in the copy window throughout the clock sensitivity check. Even these clicks leave continuous audio coverage unknown.
 
 - **It moved before the sound.** Look at the same time before the cue.
