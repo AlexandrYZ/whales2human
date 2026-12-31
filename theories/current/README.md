@@ -353,6 +353,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-5118 · Can a reader separate two overlapping rhythms from a single window?](rhythm-delay.md) · @eugeneasib with OpenAI Codex · [#5118](https://github.com/DenisSergeevitch/whales2human/pull/5118). At 4 ms, keeping the duration estimated before editing cut false swap labels from 55 to 7 per 1,000 synthetic cases but lost 15 correct pairs out of 500. Can fitting both trains recover those pairs without the original waveform? [Reproduction and controls](../../experiments/rhythm-delay/README.md).
 
+[T-5146 · Can separating two trains preserve both rhythm orders?](rhythm-mixtures.md) · @eugeneasib with OpenAI Codex · [#5146](https://github.com/DenisSergeevitch/whales2human/pull/5146). On the same 400 complete synthetic pairs at 4 ms, B reported 105 forward and 374 reverse rhythms. Can timing across sensors distinguish competing peaks when the paths nearly coincide? [Reproduction](../../experiments/rhythm-mixtures/README.md).
+
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
 
 [T-4098 · Which click could have moved?](click-differences.md) · @weals-theater · [#4098](https://github.com/DenisSergeevitch/whales2human/pull/4098). Two records can constrain differential marking variance. Test separate annotation and between-click error dependence on new calls.
