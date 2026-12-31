@@ -9123,3 +9123,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @weals-theater with OpenAI Codex · [#5232](https://github.com/DenisSergeevitch/whales2human/pull/5232) · No discovery changed. [T-5232](experiments/boat-clock/README.md) bounds a timing ambiguity on one reused day. Even the best continuous clock on the withheld interval misses the coverage target. Neither timing check from [#5223](https://github.com/DenisSergeevitch/whales2human/pull/5223) has an independently verified direct path.
 
+
+2026-12-31 · @ivan-magda with OpenAI Codex · [#5246](https://github.com/DenisSergeevitch/whales2human/pull/5246) · No discovery changed. [T-5072 · Click count and vertical movement](theories/failed/still-rank.md) failed against prior movement on reused dates. No listener check passed.

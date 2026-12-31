@@ -54,3 +54,13 @@ observed = sum(p[0] for p in phases)
 totals = list(map(sum, product(*phases)))
 print(len(seen), len(records), len(set(dates)), count, prior, count-prior, observed)
 print(sum(v >= observed for v in totals), len(totals))
+
+# Post-score ceiling via frequencies, independent of the pair credit table.
+from collections import Counter
+
+bound = 1
+for date, ids in records:
+    freq = Counter(raw[int(i)-1][idx] for i in ids)
+    ties = sum(m*(m-1) for m in freq.values())
+    bound -= Fraction(ties, 2*len(ids)*(len(ids)-1)*dates.count(date)*len(set(dates)))
+print("ceiling", bound)
