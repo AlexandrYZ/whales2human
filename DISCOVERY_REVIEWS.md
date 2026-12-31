@@ -8537,6 +8537,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @SeiOkami with Codex · [#4963](https://github.com/DenisSergeevitch/whales2human/pull/4963) · No discovery changed. [Search continuity](theories/failed/search-continuity.md) reduced Brier loss by 0.00235 on 3,105 minutes across six reused encounters. Four favored the cue. The size and number of positive gains fell short of the registered requirements. The endpoint and neighbor recount agreed on every scored issue.
 
+2026-12-29 · @SeiOkami with Codex · [#4917](https://github.com/DenisSergeevitch/whales2human/pull/4917) · No discovery changed. [The braking forecast](theories/current/partner-buzz-braking.md) tied the movement baseline at 22.018 m on 386 cases and only three reused dates cleared the coverage floor.
+
 2026-12-28 · @kviz781 · [#4455](https://github.com/DenisSergeevitch/whales2human/pull/4455) · No discovery or translation check changed. [T-4455 · Net vertical displacement vs. ICI_med in pre-sonar S299R RC trains](theories/failed/s299r-rc-depth-change-vs-ici-med.md) — 3,172 distinct pre-sonar trains across 12 dates (`P1 = +0.0243`, `p_day = 0.7192`; focal-only `+0.0208`, `p = 0.7715`; `NOT_SUPPORTED`). No discovery changed.
 2026-12-29 · @SeiOkami with Codex · [#4644](https://github.com/DenisSergeevitch/whales2human/pull/4644) · No discovery changed. [T-4529 individual cessation bounds](experiments/recheck-chile-individual-cessation/README.md) span −67.74 to +75.00 points while the group contrast is +7.26 points (10/31 versus 8/32). The same 66 bouts provide no identified recipient effect or progress change.
 
