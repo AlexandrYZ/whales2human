@@ -45,7 +45,7 @@ faults = {r["id"]: r for r in bf.load()}
 tried = [c for c in lot[0] if c in faults]
 assert len(tried) == 14
 seen = matter = missed = idle_all = idle_short = unknown = 0
-split = {True: [0, 0], False: [0, 0]}
+split = {"changes": [0, 0], "stops": [0, 0], "unchanged": [0, 0]}      # of the pairs that matter, of these missed
 absent, by_fault = [], {f: [0, 0, 0, 0] for f in tried}              # matters, of these missed, does not, of these asked
 for r in lot:
     path = ROOT / r["program"]
@@ -57,14 +57,14 @@ for r in lot:
     read, _ = bf.sort_faults([faults[f] for f in tried], {"S19A"}, mine, bf.modules(path, ROOT))
     asked = {x[0]["id"] for x in read}
     for f in tried:
-        if r[f].startswith("stops") and "+" not in r[f] or not r[f]:
+        if r[f].startswith("stops") and "+" not in r[f] or not r[f]:       # + goes before stops: the fault is in another table too
             unknown += 1
         elif r[f].startswith("changes") or "+" in r[f]:
             by_fault[f][0] += 1
             by_fault[f][1] += f not in asked
-            changes = r[f].startswith("changes")
-            split[changes][0] += 1
-            split[changes][1] += f not in asked
+            kind = next((k for k in ("changes", "stops") if r[f].startswith(k)), "unchanged")
+            split[kind][0] += 1
+            split[kind][1] += f not in asked
             if args.each and f not in asked:
                 print(f"missed: {r['n']} {r['program']} {f} ({r[f]})")
         else:
@@ -75,7 +75,12 @@ print(f"programs {args.first} to {args.last}: {seen} read, {len(absent)} not on 
 print(f"pairs of program and fault: {matter} matter, {idle_all} do not, {unknown} unknown")
 print(f"missed by the short list: {missed} of {matter}, {missed / matter:.1%} (at most 5%)")
 print(f"questions that do not matter: {idle_short} instead of {idle_all}, {1 - idle_short / idle_all:.1%} fewer (at least 25%)")
-print(f"  chosen after the score, decides nothing: the output changes in {split[True][0]}, missed {split[True][1]}. Only another table has the fault in {split[False][0]}, missed {split[False][1]}")
+print("  chosen after the score, decides nothing. What happens to the output when the fault is put right in S19A alone:")
+print(f"    it changes in {split['changes'][0]}, missed {split['changes'][1]}")
+print(f"    it stays, but another table has the fault too (+), in {split['unchanged'][0]}, missed {split['unchanged'][1]}")
+print(f"    unknown, the program stops, but another table has the fault too (+), in {split['stops'][0]}, missed {split['stops'][1]}")
+some, lost = matter - split["stops"][0], missed - split["stops"][1]
+print(f"  + goes before stops in the count above. Without any program that stops: {lost} of {some}, {lost / some:.1%}")
 print("fault: matters, of these missed | does not matter, of these asked")
 for f, v in by_fault.items():
     print(f"  {f}: {v[0]}, {v[1]} | {v[2]}, {v[3]}")

@@ -38,9 +38,9 @@ class Borrowed(unittest.TestCase):
         path.write_text(text, encoding="utf-8")
         return path
 
-    def ask(self, path, parent=None, source=(), against=None):
+    def ask(self, path, parent=None, source=(), against=None, folder=()):
         text = Path(path).read_text(encoding="utf-8")
-        args = argparse.Namespace(parent=str(parent) if parent else None, source=list(source), against=against or self.dir / "old")
+        args = argparse.Namespace(parent=str(parent) if parent else None, source=list(source), against=against or self.dir / "old", folder=list(folder))
         return "\n".join(bf.report(Path(path).resolve(), bf.Program(text), args))
 
     def test_a_faulty_variant_is_asked_about_both_planted_faults(self):
@@ -96,10 +96,75 @@ class Borrowed(unittest.TestCase):
         self.write("beside.py", f'TABLE = "{S19A}"\ndef load(rows):\n    return [r["Date"] for r in rows]\n')
         self.write("shelf/deep.py", 'def ipi(r):\n    return r["IPI"]\n')
         mine = self.write("mine.py", 'import sys\nfrom pathlib import Path\nsys.path.insert(0, str(Path(__file__).parent / "shelf"))\nimport beside, deep\nprint(beside.TABLE)\n')
-        out = self.ask(mine)
+        out = self.ask(mine, folder=[self.dir])
         self.assertIn(f"S19A: the module beside.py names {S19A}", out)
         self.assertIn("coda-two-dates, through beside.py", out)
         self.assertIn("coda-ipi-of-others, through deep.py", out)
+
+    def repository(self):
+        """An invented repository, and beside it a folder with a program that names S19A and reads IPI."""
+        listed = (bf.ROOT / "experiments/inputs.sha256").read_text(encoding="utf-8")
+        (self.dir / "repo/experiments").mkdir(parents=True)
+        (self.dir / "private").mkdir()
+        self.write("repo/experiments/inputs.sha256", listed)
+        self.write("private/secret.py", f'T = "{S19A}"\ndef f(r):\n    return r["IPI"]\n')
+        self.addCleanup(setattr, bf, "ROOT", bf.ROOT)
+        bf.ROOT = self.dir / "repo"
+
+    def closed(self, mine, folder=()):
+        out = self.ask(mine, folder=folder)
+        self.assertIn("Tables: unknown", out)
+        self.assertNotIn("S19A", out)
+        self.assertNotIn("coda-ipi-of-others", out)
+        return out
+
+    def test_a_path_that_leaves_the_repository(self):
+        self.repository()
+        for name in ("../../private/secret.py", str(self.dir / "private/secret.py")):
+            mine = self.write("repo/experiments/mine.py", f'import runpy\nrunpy.run_path("{name}")\n')
+            self.assertIn(f"NOT read, outside the repository: {name}.", self.closed(mine))
+            self.assertIn("coda-ipi-of-others, through secret.py", self.ask(mine, folder=[self.dir / "private"]))
+        for name in ("../../private", str(self.dir / "private")):          # a folder for imports
+            mine = self.write("repo/experiments/mine.py", f'import sys\nsys.path.insert(0, "{name}")\nimport secret\n')
+            self.closed(mine)
+            self.assertIn("coda-ipi-of-others, through secret.py", self.ask(mine, folder=[self.dir / "private"]))
+
+    def test_a_module_that_leaves_the_repository(self):
+        self.repository()
+        self.write("repo/experiments/middle.py", 'import runpy\nrunpy.run_path("../../private/secret.py")\n')
+        self.assertIn("NOT read, outside the repository: ../../private/secret.py.", self.closed(self.write("repo/experiments/mine.py", "import middle\n")))
+
+    def test_a_link_that_leaves_the_repository(self):
+        self.repository()
+        try:
+            (self.dir / "repo/experiments/link.py").symlink_to(self.dir / "private/secret.py")
+            (self.dir / "repo/experiments/shelf").symlink_to(self.dir / "private", target_is_directory=True)
+            (self.dir / "repo/experiments/ring.py").symlink_to(self.dir / "repo/experiments/ring.py")
+        except OSError:
+            self.skipTest("no links here")
+        self.closed(self.write("repo/experiments/mine.py", "import link\nimport ring\n"))
+        self.assertIn("NOT read, outside the repository: shelf/secret.py.", self.closed(self.write("repo/experiments/mine.py", 'print("shelf/secret.py")\n')))
+        mine = self.write("repo/experiments/mine.py", 'import sys\nsys.path.insert(0, "shelf")\nimport secret\n')
+        self.closed(mine)
+        self.assertIn("coda-ipi-of-others, through secret.py", self.ask(mine, folder=[self.dir / "private"]))
+        (self.dir / "repo/experiments/ring.py").unlink()               # the search for a parent stops at a ring
+        self.write("private/secret.py", "a = 1\nb = 2\nc = 3\nd = 4\ne = 5\nf = 6\n")
+        mine = self.write("repo/experiments/mine.py", "a = 1\nb = 2\nc = 3\nd = 4\ne = 5\nf = 6\n")
+        self.assertIn("Parent: unknown", self.ask(mine, against=self.dir / "repo/experiments"))
+
+    def test_a_program_outside_the_repository(self):
+        """Only the program itself was named, not what lies beside it."""
+        self.repository()
+        mine = self.write("private/mine.py", "import secret\n")
+        self.assertIn("Modules beside your program were NOT read", self.closed(mine))
+        out = self.ask(mine, folder=[self.dir / "private"])
+        self.assertIn("coda-ipi-of-others, through secret.py", out)
+        self.assertNotIn("NOT read", out)
+
+    def test_no_note_for_an_address_or_a_long_string(self):
+        self.repository()
+        mine = self.write("repo/experiments/mine.py", f'A = "https://example.org/a/b.py"\nB = "{"x" * 5000}"\nC = "{"y" * 5000}.py"\n')
+        self.assertNotIn("NOT read", self.closed(mine))
 
     def test_a_table_that_only_the_parent_names(self):
         old = self.write("old/a.py", f'T = "{S19A}"\nx = 1\ny = 2\nz = 3\n')

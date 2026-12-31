@@ -4,7 +4,11 @@ programs 1 to 20: 20 read, 0 not on main
 pairs of program and fault: 127 matter, 126 do not, 27 unknown
 missed by the short list: 1 of 127, 0.8% (at most 5%)
 questions that do not matter: 58 instead of 126, 54.0% fewer (at least 25%)
-  chosen after the score, decides nothing: the output changes in 104, missed 0. Only another table has the fault in 23, missed 1
+  chosen after the score, decides nothing. What happens to the output when the fault is put right in S19A alone:
+    it changes in 104, missed 0
+    it stays, but another table has the fault too (+), in 20, missed 1
+    unknown, the program stops, but another table has the fault too (+), in 3, missed 0
+  + goes before stops in the count above. Without any program that stops: 1 of 124, 0.8%
 fault: matters, of these missed | does not matter, of these asked
   s19a-click-twice: 14, 0 | 3, 2
   s19a-joined-codas: 15, 0 | 1, 1
@@ -39,7 +43,11 @@ programs 21 to 60: 40 read, 0 not on main
 pairs of program and fault: 247 matter, 232 do not, 81 unknown
 missed by the short list: 13 of 247, 5.3% (at most 5%)
 questions that do not matter: 117 instead of 232, 49.6% fewer (at least 25%)
-  chosen after the score, decides nothing: the output changes in 175, missed 3. Only another table has the fault in 72, missed 10
+  chosen after the score, decides nothing. What happens to the output when the fault is put right in S19A alone:
+    it changes in 175, missed 3
+    it stays, but another table has the fault too (+), in 52, missed 9
+    unknown, the program stops, but another table has the fault too (+), in 20, missed 1
+  + goes before stops in the count above. Without any program that stops: 12 of 227, 5.3%
 fault: matters, of these missed | does not matter, of these asked
   s19a-click-twice: 28, 0 | 3, 2
   s19a-joined-codas: 22, 0 | 2, 2

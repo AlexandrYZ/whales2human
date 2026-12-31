@@ -4,9 +4,11 @@
     python3 -I tools/borrowed_faults.py experiments/mine/score.py --parent experiments/x.py     you know the parent
     python3 -I tools/borrowed_faults.py experiments/mine/score.py --parent 1a2b3c4d:experiments/x.py    in that version
     python3 -I tools/borrowed_faults.py experiments/mine/score.py --source S19A                 the table is known, but the code does not name it
+    python3 -I tools/borrowed_faults.py ../draft/score.py --folder ../draft                     modules outside the repository, only where you allow it
 
 Every known fault of the tables is shown, those that touch what the code reads first. A shared line is a lead and no proof
 that a mistake was copied. No fault shown does not mean that the program is right.
+What your code names is opened only inside this repository or a --folder, links followed.
 Standard library only, Python 3.9 or later. What it cannot see: tools/borrowed-faults.md."""
 from __future__ import annotations
 
@@ -86,8 +88,19 @@ def columns(field: str) -> tuple[str, ...]:
     return tuple(dict.fromkeys(out))
 
 
-def modules(path: Path, root: Path) -> dict[Path, Program]:
-    """Programs of this repository that a program imports or names, and those that they import."""
+def within(path: Path, places) -> Path | None:
+    """The real path, links followed, if it lies in one of the places. Otherwise nothing, not even whether the file exists."""
+    try:
+        real = path.resolve()
+    except (OSError, RuntimeError):         # links in a ring
+        return None
+    return real if any(real.is_relative_to(p) for p in places) else None
+
+
+def modules(path: Path, root: Path, folders=(), outside: set[str] | None = None) -> dict[Path, Program]:
+    """Programs that a program imports or names, and those that they import. The code decides which, so only inside the
+    repository and the folders that the user allows. Names of programs that point elsewhere are put into outside."""
+    places = [p.resolve() for p in (root, *folders)]
     found, todo = {}, [path]
     while todo:
         here = todo.pop()
@@ -97,16 +110,25 @@ def modules(path: Path, root: Path) -> dict[Path, Program]:
         code = "\n".join(found[here].code.values())
         wanted = {m + ".py" for line in re.findall(r"(?m)^\s*(?:import|from)\s+([\w. ,]+)", code) for m in re.findall(r"\w+", line)}
         wanted |= set(re.findall(r"[\w./-]+\.py\b", code))
-        folders = [here.parent, root / "experiments", root / "tools", root]
-        for name in set(re.findall(r"""["']([\w./-]+)["']""", code)):       # sys.path.insert(0, … / "closing-word")
-            folders += [f for f in (here.parent / name, here.parent.parent / name, root / name, root / "experiments" / name) if name.strip("./") and f.is_dir()]
-        for name in wanted:
-            for base in folders:
-                if (base / name).is_file():
-                    todo.append((base / name).resolve())
-                    break
+        bases = [here.parent, root / "experiments", root / "tools", root]
+        for name in sorted(set(re.findall(r"""["']([\w./-]+)["']""", code))):       # sys.path.insert(0, … / "closing-word")
+            if name.strip("./"):
+                bases += [f for f in (here.parent / name, here.parent.parent / name, root / name, root / "experiments" / name) if is_kind(within(f, places), Path.is_dir)]
+        for name in sorted(wanted):
+            real = next((r for r in (within(b / name, places) for b in bases) if is_kind(r, Path.is_file)), None)
+            if real:
+                todo.append(real)
+            elif outside is not None and "/" in name and not name.startswith("//") and within(here.parent / name, places) is None:
+                outside.add(name)
     found.pop(path, None)
     return found
+
+
+def is_kind(path: Path | None, test) -> bool:
+    try:
+        return path is not None and test(path)
+    except OSError:                         # a string too long for a name
+        return False
 
 
 def shared(mine: list[str], parent: list[str]) -> list[tuple[int, int, int]]:
@@ -162,10 +184,14 @@ def main(argv=None) -> int:
     ap.add_argument("program", type=Path)
     ap.add_argument("--parent", metavar="FILE|COMMIT:FILE")
     ap.add_argument("--source", action="append", default=[], help="an ID of SOURCES.md, if the code does not name the table")
+    ap.add_argument("--folder", action="append", default=[], type=Path, help="a folder outside the repository whose modules may be read too")
     ap.add_argument("--against", type=Path, default=ROOT / "experiments", help="where to look for a parent")
     args = ap.parse_args(argv)
     if not args.program.is_file():
         ap.error(f"there is no program {args.program}")
+    for f in args.folder:
+        if not f.is_dir():
+            ap.error(f"there is no folder {f}")
     path = args.program.resolve()
     mine = Program(path.read_text(encoding="utf-8", errors="replace"))
     print("\n".join(report(path, mine, args)))
@@ -180,7 +206,8 @@ def report(path: Path, mine: Program, args) -> list[str]:
         parents = [(args.parent, Program(text), now)]
         out.append(f"Parent: {args.parent}, named by you.")
     else:
-        for hit in pws.stdlib_clone_scan(path, args.against, LEAD, 3):
+        hits = pws.stdlib_clone_scan(path, args.against, LEAD, 1000)
+        for hit in [h for h in hits if within(Path(h["file"]), [args.against.resolve()])][:3]:        # no links that lead out
             parents.append((hit["file"], Program(Path(hit["file"]).read_text(encoding="utf-8", errors="replace")), None))
         out.append("Parent: unknown. No program shares enough lines. If you had one in mind, name it with --parent." if not parents else
                    "Parent: not named. These programs share lines with yours. That is a lead and no proof that you copied from them:")
@@ -199,7 +226,12 @@ def report(path: Path, mine: Program, args) -> list[str]:
         copied = {a for a in map(tuple, ANSWER.findall(mine.text)) if a in set(map(tuple, ANSWER.findall(parent.text)))}
         if copied:
             out.append("    Answers taken over word for word, no evidence for your program: " + ", ".join(sorted(a for a, _ in copied)))
-    others = modules(path, ROOT)
+    outside: set[str] = set()
+    others = modules(path, ROOT, args.folder, outside)
+    if within(path, [p.resolve() for p in (ROOT, *args.folder)]) is None:
+        out.append("Modules beside your program were NOT read, because it lies outside the repository. Allow its folder with --folder.")
+    if outside:
+        out.append("NOT read, outside the repository: " + ", ".join(sorted(outside)) + ". Allow a folder with --folder.")
     sources, notes = set(args.source), [f"{s}: named by you" for s in args.source]
     listed = {s for r in load() for s in r["sources"].split()}
 
