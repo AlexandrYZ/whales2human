@@ -12148,6 +12148,10 @@ release expect 17 among 31 and context, latest and older errors of
 
 [T-2648 · Does the preferred weight change?](../theories/current/shift-reversal.md) · [#5249](https://github.com/DenisSergeevitch/whales2human/pull/5249) · @ivanbaluta. Zero gave lower error at 0.50. The winner at 0.45 was uncertain on 63,859 pairs. [Plan](noise-borrow/turn-plan.md), [summary](noise-borrow/turn.txt) and [replay and checksum](../theories/current/shift-reversal.md#replay).
 
+## Comparing the frozen switch with a constant trained at 0.45
+
+[T-2648 · Fitting the constant at 0.45](../theories/failed/local-constant.md) · [#5336](https://github.com/DenisSergeevitch/whales2human/pull/5336) · @ivanbaluta. The 14.859% constant trained at 0.45 reduced RMSE by 0.0353% relative to the frozen switch at the same shift. [Plan](noise-borrow/local-plan.md), [weight](noise-borrow/local-fit.txt), [summary](noise-borrow/local.txt) and [replay](../theories/failed/local-constant.md#replay).
+
 ## Matching noise histories on the current RMS gap
 
 [T-2648 · Matched current RMS gaps](../theories/current/matched-gap.md) · [#5293](https://github.com/DenisSergeevitch/whales2human/pull/5293) · @ivanbaluta. In 52,031 pairs with nearly identical gaps at 0.50, dropping older noise helped both groups. A larger benefit for entrants remains unresolved. [Plan](noise-borrow/near-plan.md), [summary](noise-borrow/near.txt) and [replay and checksum](../theories/current/matched-gap.md#replay).
@@ -12155,6 +12159,10 @@ release expect 17 among 31 and context, latest and older errors of
 ## Comparing the RMS switch with a tuned constant
 
 [T-2648 · Comparing the RMS switch with a tuned constant](../theories/failed/tuned-weight.md) · [#5326](https://github.com/DenisSergeevitch/whales2human/pull/5326) · @ivanbaluta. A constant 7.806% weight beat the switch at a shift of 0.50. [Plan](noise-borrow/tuned-plan.md), [training](noise-borrow/tune.py), [summary](noise-borrow/tuned.txt) and [replay](../theories/failed/tuned-weight.md#replay).
+
+## Training both switch weights at 0.45
+
+[T-2648 · Two weights trained at 0.45](../theories/current/local-switch.md) · [#5338](https://github.com/DenisSergeevitch/whales2human/pull/5338) · @ivanbaluta. At a shift of 0.45 the 14.792% and 15.360% weights reduced RMSE by 0.000885% against a constant 14.859%. [Plan](noise-borrow/split45-plan.md), [weights](noise-borrow/split45-fit.txt), [summary](noise-borrow/split45.txt) and [replay](../theories/current/local-switch.md#replay).
 
 ## Predicting another spectrum
 

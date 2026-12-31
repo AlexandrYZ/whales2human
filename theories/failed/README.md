@@ -30,6 +30,8 @@
 
 [T-2648 · Comparing the RMS switch with a tuned constant](tuned-weight.md) · [#5326](https://github.com/DenisSergeevitch/whales2human/pull/5326) · @ivanbaluta. A constant 7.806% weight beat the switch at a shift of 0.50. Test two separately fitted weights with the threshold held fixed.
 
+[T-2648 · Fitting the constant at 0.45](local-constant.md) · [#5336](https://github.com/DenisSergeevitch/whales2human/pull/5336) · @ivanbaluta. The 14.859% constant trained at 0.45 reduced RMSE by 0.0353% relative to the frozen switch at the same shift. Fit both branches on the same training histories and retest against 14.859%.
+
 [T-4956 · Matching the first two peaks by order](lake-depth.md) · [#4956](https://github.com/DenisSergeevitch/whales2human/pull/4956). No stop recovered both speaker settings on both windows. Keep the [span bound](../../experiments/lake-depth/bounds.md).
 
 [T-2648 · Matching the RMS gap to the earlier false switch rate](rms-window.md) · [#5222](https://github.com/DenisSergeevitch/whales2human/pull/5222) · @ivanbaluta. The RMS gap lowered RMSE by 2.08% against the signed mean gap but lost by 0.134% to ten seconds. The paired stable switch difference met the planned one percentage point margin.

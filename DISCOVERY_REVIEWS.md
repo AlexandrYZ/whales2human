@@ -8688,9 +8688,13 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ivanbaluta · [#5249](https://github.com/DenisSergeevitch/whales2human/pull/5249) · No discovery changed. [T-2648 · Two weights at shifts of 0.45 and 0.50](theories/current/shift-reversal.md) confirmed a difference in the effects of dropping older noise but left the reversal unresolved. No click or listener test.
 
+2026-12-31 · @ivanbaluta · [#5336](https://github.com/DenisSergeevitch/whales2human/pull/5336) · No discovery changed. [T-2648 · Fitting the constant at 0.45](theories/failed/local-constant.md) tested synthetic calibration only. The 14.859% constant trained at 0.45 reduced RMSE by 0.0353% relative to the frozen switch at the same shift. No click matching or listener outcomes were measured.
+
 2026-12-31 · @ivanbaluta · [#5293](https://github.com/DenisSergeevitch/whales2human/pull/5293) · No discovery changed. [T-2648 · Matched current RMS gaps](theories/current/matched-gap.md) found lower calibration error with zero weight in both groups. The difference between benefits remains unresolved. No clicks or listener outcomes tested.
 
 2026-12-31 · @ivanbaluta · [#5326](https://github.com/DenisSergeevitch/whales2human/pull/5326) · No discovery changed. [T-2648 · Comparing the RMS switch with a tuned constant](theories/failed/tuned-weight.md) tested synthetic calibration only. A constant 7.806% weight beat the switch at a shift of 0.50. No clicks or listener behavior tested.
+
+2026-12-31 · @ivanbaluta · [#5338](https://github.com/DenisSergeevitch/whales2human/pull/5338) · No discovery changed. [T-2648 · Two weights trained at 0.45](theories/current/local-switch.md) tested synthetic calibration only. At a shift of 0.45 the 14.792% and 15.360% weights reduced RMSE by 0.000885% against a constant 14.859%. No click matching or listener outcomes were measured.
 
 2026-12-28 · @weals-theater · [#4235](https://github.com/DenisSergeevitch/whales2human/pull/4235) · No discovery changed. [T-4235](experiments/turn-average/README.md) reproduced [T-2648](discoveries/click-imprint.md) on the original acceleration vectors. A two-channel measure of the spread required by rotation averaging missed the order criteria. Neither the filter nor the emitter was identified. No progress check changed.
 
