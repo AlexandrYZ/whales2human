@@ -8,6 +8,7 @@
 - **Mended filter, 39 new recordings with a ship within 1 km: passed, all four marks.** Of 5,561 known whale lines the finder has 4,673 instead of 4,546. Of the lines that harmful ships add 46 of 100 are left.
 - **The gain is small,** 2.3 of 100 known lines (0.5 to 4.4). Most ships do not trouble the finder. In 13 of the 39 recordings the filter hears no engine, but 12 of these add nothing: 2.0 other lines in a mix, as without any ship (2.1). The thirteenth is one of the eight that harm.
 - **The mark on the ship's lines held narrowly and is fragile.** It allowed 50 of 100. With the eight ships drawn again it is 18 to 71, over 50 in 38 of 100 draws. So it held as planned, but we have not measured that the filter halves these lines.
+- **All numbers are for made mixtures.** We added loudness curves, each measured over its own noise, and not the sounds themselves. A loud ship that drowns a whale is not in this test.
 - **Nothing here is about what whales do.** It is a test of a tool.
 
 ![Eight ships that harm, one row each. Without a filter 8 to 14 lines in a mix are not the whale's. With the mended filter three ships fall to about the level without any ship, three fall about halfway, and two do not change](../experiments/engine-filter/close.png)
@@ -26,7 +27,11 @@
 
 **Not our filter.** @lemonleks laid the radio positions of ships beside the direction from which four microphones hear the sound ([T-3158](../tools/whale-north.md)). We took the recordings in which at least half of the 5 s blocks sound from within 20 degrees of the ship.
 
-**Nearly none of them has a known whale, so we laid known whales in:** eight recordings of eight recorders, as loud as they were recorded. A *known whale line* is one that the finder has in the whale recording alone and that the four microphones back. An *other line* is one that it does not have there. Other lines are not all wrong and not all the ship's: without any ship 2.1 come up in a mix, too.
+**Nearly none of them has a known whale, so we laid known whales in:** eight recordings of eight recorders. What we add are not the sounds but their loudness curves. Each curve says how far the sound stands over the noise of its own recording, within a second to both sides.
+
+**So the levels of the recordings are not kept.** Take a click ten times as strong as its noise, and a ship whose steady noise is ten times stronger than that. In our mixture the click still stands 10 times over the noise. If the two sounds were added, it would be 20/11, less than 2 times. The maintainer showed this in the [review](https://github.com/DenisSergeevitch/whales2human/pull/5337#pullrequestreview-6575854218). In a real sea a loud ship hides whales that our mixture still shows. The numbers below hold for these mixtures only.
+
+A *known whale line* is one that the finder has in the whale recording alone and that the four microphones back. An *other line* is one that it does not have there. Other lines are not all wrong and not all the ship's: without any ship 2.1 come up in a mix, too.
 
 ## The first test
 
@@ -69,7 +74,8 @@ Every reported recording with a ship within 1 km that the archive holds in one f
 
 ## What it does not show
 
-- **How it does with faint whales.** The eight whales are loud enough to be known.
+- **How many whales are found beside a real ship.** The mixtures do not show how the ship's noise covers a click (above). That can change every number here, with the filter and without it.
+- **How it does with faint whales.** The eight whales were chosen because they are known.
 - **How it does with real hunts beside a ship.** The rows are made up. A steady row of 90 s was often taken for an engine in practice (58 of 100 clicks lost).
 - **That it works in other waters.** The recordings and passages are new to our tools. The recorders are not, others have read this sound, and seven ships and 15 dates of the second test were in the first one.
 - **That a ship without a beat can be taken out.** Many ships only hiss. The filter can do nothing there.
@@ -93,4 +99,4 @@ GitHub's own list of pushes shows the times: `gh api "repos/Tenischev/whales2hum
 - **The ships and the directions:** @lemonleks ([T-3158](../tools/whale-north.md)). They also found [propellers among the whales](../tools/whale-minutes.md#some-are-the-propeller-of-a-ship) of the common tables by another way, from the times of the clicks. Use their flag for whales that are already in the tables. Our filter is for sound that nobody has read yet.
 - **The sound:** ADEON, University of New Hampshire and JASCO Applied Sciences ([SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)).
 - **The order,** engine first and clicks after, and the hint that a near engine has an echo of its own, are @Tenischev's.
-- **Next:** the filter in front of the finder on sound where ships and whales are both real, not laid in.
+- **Next:** the same recordings with the sounds themselves added, each at its recorded level, and then sound in which ship and whale are both real.

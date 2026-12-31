@@ -70981,6 +70981,136 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4811 · Within-coda interval CV vs. click count in Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-cv-vs-nclicks.md) · [Frozen plan](s782m-cv-vs-nclicks/plan.md) · [Score](s782m-cv-vs-nclicks/score.py) · [Independent check](s782m-cv-vs-nclicks/check.py) · [PR #4811](https://github.com/DenisSergeevitch/whales2human/pull/4811)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-cv-vs-nclicks/score.py --self-test
+python3 experiments/s782m-cv-vs-nclicks/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-cv-vs-nclicks.json"
+python3 experiments/s782m-cv-vs-nclicks/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-cv-vs-nclicks.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.1852` (`p=0.0002`, `62` units, `3943` items), `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4810 · Log ratio ln(ICI4 / ICI1) vs. total duration in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-5click-ici41-vs-dur.md) · [Frozen plan](s782m-5click-ici41-vs-dur/plan.md) · [Score](s782m-5click-ici41-vs-dur/score.py) · [Independent check](s782m-5click-ici41-vs-dur/check.py) · [PR #4810](https://github.com/DenisSergeevitch/whales2human/pull/4810)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-5click-ici41-vs-dur/score.py --self-test
+python3 experiments/s782m-5click-ici41-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-5click-ici41-vs-dur.json"
+python3 experiments/s782m-5click-ici41-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-5click-ici41-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.3791` (`p=0.0001`, `29` units, `444` items), `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4809 · Log ratio ln(ICI3 / ICI1) vs. total duration in 4-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-4click-ici31-vs-dur.md) · [Frozen plan](s782m-4click-ici31-vs-dur/plan.md) · [Score](s782m-4click-ici31-vs-dur/score.py) · [Independent check](s782m-4click-ici31-vs-dur/check.py) · [PR #4809](https://github.com/DenisSergeevitch/whales2human/pull/4809)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-4click-ici31-vs-dur/score.py --self-test
+python3 experiments/s782m-4click-ici31-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-4click-ici31-vs-dur.json"
+python3 experiments/s782m-4click-ici31-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-4click-ici31-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0832` (`p=0.1920`, `78` units, `3181` items), `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4808 · Log ratio ln(ICI3 / ICI2) vs. total duration in 4-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-4click-ici32-vs-dur.md) · [Frozen plan](s782m-4click-ici32-vs-dur/plan.md) · [Score](s782m-4click-ici32-vs-dur/score.py) · [Independent check](s782m-4click-ici32-vs-dur/check.py) · [PR #4808](https://github.com/DenisSergeevitch/whales2human/pull/4808)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-4click-ici32-vs-dur/score.py --self-test
+python3 experiments/s782m-4click-ici32-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-4click-ici32-vs-dur.json"
+python3 experiments/s782m-4click-ici32-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-4click-ici32-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.1252` (`p=0.0419`, `78` units, `3181` items), `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4807 · Log ratio ln(ICI2 / ICI1) vs. total duration in 4-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-4click-ici21-vs-dur.md) · [Frozen plan](s782m-4click-ici21-vs-dur/plan.md) · [Score](s782m-4click-ici21-vs-dur/score.py) · [Independent check](s782m-4click-ici21-vs-dur/check.py) · [PR #4807](https://github.com/DenisSergeevitch/whales2human/pull/4807)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-4click-ici21-vs-dur/score.py --self-test
+python3 experiments/s782m-4click-ici21-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-4click-ici21-vs-dur.json"
+python3 experiments/s782m-4click-ici21-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-4click-ici21-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0233` (`p=0.5743`, `78` units, `3181` items), `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4794 · Interval CV vs. total duration in single-view 5-click S19A codas (SUPPORTED)
+
+- [Theory note](../theories/current/s19a-5click-cv-vs-duration.md) · [Frozen plan](s19a-5click-cv-vs-duration/plan.md) · [Score](s19a-5click-cv-vs-duration/score.py) · [Independent check](s19a-5click-cv-vs-duration/check.py) · [PR #4794](https://github.com/DenisSergeevitch/whales2human/pull/4794)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s19a-5click-cv-vs-duration/score.py --self-test
+python3 experiments/s19a-5click-cv-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-5click-cv-vs-duration.json"
+python3 experiments/s19a-5click-cv-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-5click-cv-vs-duration.json"
+```
+
+Expect: `SUPPORTED`, `P1=0.5353` (`p=0.0004`, `14` units, `2382` items), `CHECK_PASS max_diff=0.000e+00`.
+
+### T-4792 · Log interval ratio ln(ICI3 / ICI2) vs. duration in single-view 5-click S19A codas (SUPPORTED)
+
+- [Theory note](../theories/current/s19a-5click-ici32-vs-dur.md) · [Frozen plan](s19a-5click-ici32-vs-dur/plan.md) · [Score](s19a-5click-ici32-vs-dur/score.py) · [Independent check](s19a-5click-ici32-vs-dur/check.py) · [PR #4792](https://github.com/DenisSergeevitch/whales2human/pull/4792)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s19a-5click-ici32-vs-dur/score.py --self-test
+python3 experiments/s19a-5click-ici32-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-5click-ici32-vs-dur.json"
+python3 experiments/s19a-5click-ici32-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-5click-ici32-vs-dur.json"
+```
+
+Expect: `SUPPORTED`, `P1=-0.5668` (`p=0.0001`, `14` units, `2382` items), `CHECK_PASS max_diff=1.110e-16`.
+
+### T-4779 · Log interval ratio ln(ICI2 / ICI1) vs. total duration in 3-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-3click-ratio-vs-duration.md) · [Frozen plan](s782m-3click-ratio-vs-duration/plan.md) · [Score](s782m-3click-ratio-vs-duration/score.py) · [Independent check](s782m-3click-ratio-vs-duration/check.py) · [PR #4779](https://github.com/DenisSergeevitch/whales2human/pull/4779)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-3click-ratio-vs-duration/score.py --self-test
+python3 experiments/s782m-3click-ratio-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-3click-ratio-vs-duration.json"
+python3 experiments/s782m-3click-ratio-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-3click-ratio-vs-duration.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0904` (`p=0.2651`, `22` units, `336` items), `CHECK_PASS max_diff=0.000e+00`.
+
+### T-4778 · Interval CV vs. total duration in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-5click-cv-vs-duration.md) · [Frozen plan](s782m-5click-cv-vs-duration/plan.md) · [Score](s782m-5click-cv-vs-duration/score.py) · [Independent check](s782m-5click-cv-vs-duration/check.py) · [PR #4778](https://github.com/DenisSergeevitch/whales2human/pull/4778)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-5click-cv-vs-duration/score.py --self-test
+python3 experiments/s782m-5click-cv-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-5click-cv-vs-duration.json"
+python3 experiments/s782m-5click-cv-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-5click-cv-vs-duration.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.4100` (`p=0.0001`, `29` units, `444` items), `CHECK_PASS max_diff=1.110e-16`.
+
+### T-4777 · Fourth vs. third interval ratio ln(ICI4 / ICI3) in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-5click-ici4-vs-ici3-ratio.md) · [Frozen plan](s782m-5click-ici4-vs-ici3-ratio/plan.md) · [Score](s782m-5click-ici4-vs-ici3-ratio/score.py) · [Independent check](s782m-5click-ici4-vs-ici3-ratio/check.py) · [PR #4777](https://github.com/DenisSergeevitch/whales2human/pull/4777)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-5click-ici4-vs-ici3-ratio/score.py --self-test
+python3 experiments/s782m-5click-ici4-vs-ici3-ratio/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-5click-ici4-vs-ici3-ratio.json"
+python3 experiments/s782m-5click-ici4-vs-ici3-ratio/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-5click-ici4-vs-ici3-ratio.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.3142` (`p=0.0001`, `29` units, `444` items), `CHECK_PASS max_diff=5.551e-17`.
+
 ### T-4775 · Third vs. second interval ratio ln(ICI3 / ICI2) in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s782m-5click-ici3-vs-ici2-ratio.md) · [Frozen plan](s782m-5click-ici3-vs-ici2-ratio/plan.md) · [Score](s782m-5click-ici3-vs-ici2-ratio/score.py) · [Independent check](s782m-5click-ici3-vs-ici2-ratio/check.py) · [PR #4775](https://github.com/DenisSergeevitch/whales2human/pull/4775)
