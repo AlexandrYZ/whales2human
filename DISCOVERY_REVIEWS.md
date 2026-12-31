@@ -1,3 +1,5 @@
+2026-12-31 · @TeaOwl with Codex · [#5384](https://github.com/DenisSergeevitch/whales2human/pull/5384) · No discovery changed. [Pace matching](theories/failed/slow-level.md#matching-the-other-whales-pace) failed on reused groups. Progress unchanged.
+
 2026-12-31 · @ivan-magda with OpenAI Codex · [#5242](https://github.com/DenisSergeevitch/whales2human/pull/5242) · No discovery changed. [T-5072 · Caller labels and median depth corrections](experiments/still-median/README.md) lost to pooled correction on reused dates and reversed under stricter screens. No progress check.
 
 2026-12-30 · @stanislavliepa with OpenAI Codex · [#5140](https://github.com/DenisSergeevitch/whales2human/pull/5140) · No discovery changed. [T-4486, Pair membership and timing](theories/current/same-pair-clock.md). The linked qualification in the T-2331 discussion applies to the T-4486 subset. It leaves the README finding intact. The companion advantage over the hour remains uncertain outside these reused observations. No progress change.
