@@ -29654,6 +29654,8 @@ delay difference for 79/80. Phase gives rank 2/126 (.153870 vs
 
 ## One forecast per ascent
 
+[T-553 Partner buzz order](partner-buzz-order/README.md) holds out each 2019 pair and compares timing with count, reverse order and all count-preserving placements.
+
 [T-553](../theories/failed/surface-budget.md) · [Plan](surface-budget-plan.md)
 · [Additional checks](surface-budget-checks.md) · [Code](surface_budget.py).
 Use the original data links in [S148M](../SOURCES.md#s148m-norwegian-minute-records)
