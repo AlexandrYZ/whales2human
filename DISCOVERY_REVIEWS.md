@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+
+2026-12-31 · @SeiOkami with OpenAI Codex · [#5307](https://github.com/DenisSergeevitch/whales2human/pull/5307) · T-2706 · No discovery changed. The [Gulf passage density audit](experiments/recheck-ship-passage-click-density/README.md) did not reject the ordinary detected-density explanation on reused events and leaves the sound source unresolved.
