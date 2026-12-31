@@ -28,7 +28,7 @@ For context apply the same one-return rule to every stereo file in
 [the manifest](inputs.sha256), IDs 1204–1422 at 120 kHz, IDs 777–816
 and 1202–1203 at 96 kHz. Count files separately by rate. Include
 the target, reused cuts and overlapping recordings. No independent
-replication or training split. No missing recording means silence.
+replication or training split. Allow unobserved earlier sound wherever coverage ends.
 
 ## From PCM to marked packets
 
@@ -122,3 +122,32 @@ A nonnegative sum alone settles nothing. Check constructive examples
 by exact fractions for all pairs on each path, the energy condition,
 time tolerances and actual delay bounds. No geometry, emitted
 intensity or waveform identity is inferred.
+
+## 31 December 2026 UTC · retrospective control details
+
+After seeing the survey we also retained the following checks and
+the documented correction to the expected number of detections.
+Times count stereo frames, with sample zero at file start.
+
+* **Constructed controls.** Take ±120 frames inclusive around 60004
+  or 81645 in 1387. Remove each channel's own mean, multiply by
+  0.6 times min(1,i/30,(240−i)/30) at local index i, round to
+  nearest integer. In 180000 silent stereo frames place these
+  packets at u = 58000, 68431, 85219, 118624, 143129. Place their
+  channel-exchanged copies at u + round(22200+(u−58000)r/1000),
+  multiplying by 1 or 0.25 and rounding again. Use r = −12, 0,
+  +12. For each combination omit nothing, omit the third return or
+  omit the second direct sound. Test q = 1, 10, 10000 and 100000.
+  The original assertion expected all planted centres. At zero
+  drift, two are only 2305 frames apart. Count one fewer whenever
+  the fourth return and last direct are ≤2400 frames apart. Only
+  the count assertion changed.
+* **Nested windows.** Check both channels of 1217 against the
+  same-length segment of 1241 at offset 28609 frames. This
+  offset was already known from waveform alignment. Compare the
+  results on the original complete crops with the original detector.
+* **Timing proof.** To verify the grid change independently, also
+  use the four-inequality calculation at 11 frames. Recompute the
+  connected components after widening. Their indices can change
+  when neighboring intervals merge. Keep the 12-frame construction
+  independent of that exclusion.
