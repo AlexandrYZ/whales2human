@@ -38,3 +38,20 @@ peaks inside this band. One accepted pair with both outside on the same
 side defeats universal transfer. Borderline pairs remain unresolved.
 Report each date, repeat without each date, and independently check peaks
 by direct dot products. No population interval from this selected inventory.
+
+## 31 December follow-up after the box average failed
+
+All six peaks were at zero but every pair missed 0.7 at least once.
+Keep those abstentions. A box average both leaks high frequencies and
+places its center 9.5 original samples late. To separate the two, repeat
+the identical score on the same three pairs with a low-pass filter centered
+at 20i+9.5 and at 20i for copy sample i. Use a unit-sum Hann-windowed
+sinc with 4 kHz cutoff, 400 taps for half-integer centers and 401 for
+integer centers (symmetric, endpoints zero, zero pad outside the prefix).
+For distance d in original samples use sinc(0.04d), sinc(x) = sin(πx)/(πx).
+Predict higher correlation at zero lag with the centered-at-20i filter
+than with either alternative in both windows on each date. One tie or
+reversal defeats uniform improvement. Report each filter's original
+decision too. A frequency effect alone should improve the late filter
+without a further gain from moving the center. Exploratory diagnosis
+only. Recheck the prefix digests and original scores on rerun.
