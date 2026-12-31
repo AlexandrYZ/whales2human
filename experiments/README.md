@@ -1,5 +1,9 @@
 # Reproduce the findings
 
+[T-5356 · Whole train loss](train-loss/README.md) · [Plan](train-loss/plan.md) · [#5356](https://github.com/DenisSergeevitch/whales2human/pull/5356) · Run `python3 -I experiments/train-loss/replay.py` with NumPy. Expect INCONCLUSIVE.
+
+[T-5355 · Gulf burst recurrence](gulf-cycle/README.md) · [#5355](https://github.com/DenisSergeevitch/whales2human/pull/5355) · [Frozen plan](gulf-cycle/plan.md) · [Result](../theories/current/gulf-cycle.md)
+
 [T-5072 · Tempo at fixed count](still-tempo/README.md) · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · [Plan](still-tempo/plan.md) · [Pairs](still-tempo/result.txt)
 
 [T-5278 · Cross Seamount timing](cross-offset/README.md) · [#5340](https://github.com/DenisSergeevitch/whales2human/pull/5340) · [Plan](cross-offset/plan.md) · [Scores](cross-offset/output.txt)
@@ -64,6 +68,8 @@ python3 -I experiments/clan-repertoire-evenness/render_docs.py --check
 [T-4611 · Echoes and microphones](echo-places/README.md) · Recounts for [three](echo-places/check3.py) and [two](echo-places/check.py) microphones, standard library. Expect `new PASS` and `29dec PASS` for three, `PASS` for two on 1 January 2024 and `NOT PASSED` on 11 January 2024.
 
 [T02 · Short overlapping codas and next listed role](incumbent-early-ending/README.md) · [#4638](https://github.com/DenisSergeevitch/whales2human/pull/4638) · [Frozen plan](incumbent-early-ending/plan.md) · [Independent replay](incumbent-early-ending/check.py). The pinned S01 replay gives 25 issued, 20 scored and no overlap shortfalls. Equal-date Brier 0.277688 → 0.240553 reverses without 2 March.
+
+[T-5354 · Quiet clicks](quiet-midpoint/README.md) · [Plan](quiet-midpoint/plan.md) · [Retired](../theories/failed/quiet-midpoint.md) · [#5354](https://github.com/DenisSergeevitch/whales2human/pull/5354)
 
 [T-5034 · Bearing scatter](bearing-scatter/README.md) · [Plan](bearing-scatter/plan.md) · [Retired](../theories/failed/bearing-scatter.md). Run `python3 -I experiments/bearing-scatter/replay.py` with NumPy for the two date bootstraps.
 
@@ -4561,6 +4567,10 @@ python3 -I experiments/three-tag-history/check.py DATA
 ## Shuffling direction agreement at similar RMS gaps
 
 [T-2648 · Shuffling direction agreement](../theories/current/matched-angle.md) · [#5243](https://github.com/DenisSergeevitch/whales2human/pull/5243) · @ivanbaluta. Of 1,048,576 histories, 173,432 qualified. The RMSE interval included zero after matching the drop count within each RMS bin. [Plan](noise-borrow/shuffle-plan.md), [summary](noise-borrow/shuffle.txt) and [replay and checksum](../theories/current/matched-angle.md#replay).
+
+## Shared test of 30 frozen switches
+
+[T-2648 · Shared test of 30 frozen switches](../theories/current/shared-panel.md) · [#5360](https://github.com/DenisSergeevitch/whales2human/pull/5360) · @ivanbaluta. Mean RMSE fell by 0.00476% on one shared sample. Run 22 reversed its earlier loss and run 11 remained uncertain. [Plan](noise-borrow/same30-plan.md), [weights](noise-borrow/same30-fit.txt), [figure](noise-borrow/same30.svg), [results](noise-borrow/same30.txt) and [replay](../theories/current/shared-panel.md#checks-and-replay).
 
 ## T-2547 Names from photographs
 
@@ -12177,6 +12187,10 @@ release expect 17 among 31 and context, latest and older errors of
 
 [T-2648 · Matched current RMS gaps](../theories/current/matched-gap.md) · [#5293](https://github.com/DenisSergeevitch/whales2human/pull/5293) · @ivanbaluta. In 52,031 pairs with nearly identical gaps at 0.50, dropping older noise helped both groups. A larger benefit for entrants remains unresolved. [Plan](noise-borrow/near-plan.md), [summary](noise-borrow/near.txt) and [replay and checksum](../theories/current/matched-gap.md#replay).
 
+## Thirty independent refits at a shift of 0.45
+
+[T-2648 · Thirty independent refits at a shift of 0.45](../theories/current/refit-runs.md) · [#5351](https://github.com/DenisSergeevitch/whales2human/pull/5351) · @ivanbaluta. At a shift of 0.45 the switch won 28 of 30 runs and lowered mean RMSE by 0.00473% relative to the fitted constant. [Plan](noise-borrow/refits-plan.md), [weights](noise-borrow/refits-fit.txt), [test results](noise-borrow/refits.txt) and [replay](../theories/current/refit-runs.md#replay).
+
 ## Comparing the RMS switch with a tuned constant
 
 [T-2648 · Comparing the RMS switch with a tuned constant](../theories/failed/tuned-weight.md) · [#5326](https://github.com/DenisSergeevitch/whales2human/pull/5326) · @ivanbaluta. A constant 7.806% weight beat the switch at a shift of 0.50. [Plan](noise-borrow/tuned-plan.md), [training](noise-borrow/tune.py), [summary](noise-borrow/tuned.txt) and [replay](../theories/failed/tuned-weight.md#replay).
@@ -13089,6 +13103,12 @@ verification and date-plus-name verification. No manual selection.
 ## First arrivals and pulse spacing
 
 [T-5045 · Forecast the time and direction of a later pulse](first-front-clock/README.md) · [Decision rule](first-front-clock/plan.md) · [Failed forecast](../theories/failed/first-front-clock.md) · [#5045](https://github.com/DenisSergeevitch/whales2human/pull/5045).
+
+[T-5353 · Two rhythms and another tag’s clock](tag-clock/README.md) · [Plan](tag-clock/plan.md) · [#5353](https://github.com/DenisSergeevitch/whales2human/pull/5353). Search the timing lists from original audio, check 71 windows and compare all local four-pulse rows. Supply the [pinned files](tag-clock/inputs.sha256) locally.
+
+```sh
+python3 -IB experiments/tag-clock/check.py audio s19a.csv clall.txt s01.csv
+```
 
 [One speaker, four hydrophones](mirror-angle/README.md) · [pressure-only votes](mirror-angle/echo.py) · [voltage check](mirror-angle/truth.py). The omitted receiver test missed 24 of 40 measurable gaps on the last playback.
 
@@ -19453,6 +19473,8 @@ python3 -I experiments/killer-whale-flight/check.py DIR
 Each takes under about a minute. The first program stops if a file has another checksum. Expect `VERDICT: yes to a playback, kind open` and `main +0.45 m/s, p 0.0021`. Fixed seeds, no manual step.
 
 [Path-component reanalysis](recheck-killer-whale-path-components/result.md) ([#3055](https://github.com/DenisSergeevitch/whales2human/pull/3055)) uses the same two checked inputs with the [standard-library scorer](recheck-killer-whale-path-components/score.py) and [independent calculation](recheck-killer-whale-path-components/check.py). Six pilot trials give +0.402 m/s from faster sampled steps and +0.072 m/s from sampled straightness against matched ordinary windows. [Post-score intervals](recheck-killer-whale-path-components/intervals.py) span zero for the speed advantage, so the ordering beyond those trials remains undecided.
+
+[Course-change reanalysis](recheck-killer-whale-course-reset/README.md) ([#5362](https://github.com/DenisSergeevitch/whales2human/pull/5362)) uses the same supplements to compare direction before and during playback. The [standard-library replay](recheck-killer-whale-course-reset/README.md#replay) gives +36.78° against ordinary movement on five pilot dates. The placebo and paired noise comparisons fall below their coverage floors.
 
 ## Positive control
 
@@ -33498,6 +33520,8 @@ difference below 5 × 10⁻⁹ in printed features, targets and forecasts.
 This repeats the calculation on the same observations.
 
 ## Hidden click time
+
+[T-5357 · Five-click calls](../theories/failed/bracket-click.md#replay) · [Plan](bracket-click/plan.md) · [Results](bracket-click/score.txt). Run `python3 -I experiments/bracket-click/score.py "$D/codas.csv"` on S782M. Expect 112 Balearic and 405 Hellenic calls, `joint retire`.
 
 [Reconstruction](../theories/failed/hidden-time.md) · [plan](hidden-time-plan.md).
 Use [Sharma et al.](../SOURCES.md#s01-dominica-dialogues) at
@@ -52873,6 +52897,8 @@ python3 look.py draw test.npz development-lines mbari/labels/labels_2018_04_orca
 python3 look.py tell test.npz pictures/key.csv one.csv two.csv
 ```
 
+[T-2565 · Detections after isolated seismic shots](recheck-airgun-quiet-carryover/README.md) · [Plan](recheck-airgun-quiet-carryover/plan.md) · @SeiOkami · [#5365](https://github.com/DenisSergeevitch/whales2human/pull/5365). The primary 235 matched pairs give −4.32 points (−10.35 to +1.06). Run `python -I -B experiments/recheck-airgun-quiet-carryover/check.py` offline.
+
 ## Air guns over eleven minutes
 
 [Plan](air-gun-pause/plan.md) · [result](../discoveries/air-guns.md) · [score](air-gun-pause/score.txt) · [second program](air-gun-pause/second/second.py) with [its result](air-gun-pause/second/output.txt) · [#2565](https://github.com/DenisSergeevitch/whales2human/pull/2565). Python 3.13, numpy 2.5.5, scipy 1.18.1, soundfile 0.14.0.
@@ -67708,6 +67734,8 @@ python3 -I after.py scale.py "$IN" "$CODE" T2629-output.txt T2746-output.txt   #
 Expect `PREDICTION 1 ... UNDECIDED`, `PREDICTION 2 ... HELD`, `PREDICTION 3 ... FAILED`, and in `corrected.txt` `half of it x3.91 11 / 24 / 27 | 10 / 23 / 27`, and in `without_420.txt` `half of the first x3.91 9 / 22 / 26`. Fixed seeds. By hand: the 45 rows of `whales.csv` were copied from their pages.
 
 ## T-2765 Penguin answer
+
+[T-2765 · Penguin onset-only follow-up](recheck-penguin-prefix-vocalization/README.md) · [Fixed plan](recheck-penguin-prefix-vocalization/plan.md) · [#5363](https://github.com/DenisSergeevitch/whales2human/pull/5363). Reuse the pinned S2765P table for the 5-second cue audit and date-held-out comparison.
 
 [Result](../theories/current/penguin-answer.md) · [plan](penguin-answer/plan.md) · [program](penguin-answer/penguin.py), [score](penguin-answer/output.txt), [counts before the plan](penguin-answer/count.txt), [made-up groups](penguin-answer/trial.txt) · [checks after the score](penguin-answer/after.py), [output](penguin-answer/after.txt) · [plain recount](penguin-answer/check.py), [output](penguin-answer/check.txt) · [second agent](penguin-answer/check_second.py), [output](penguin-answer/check_second.txt) · [rows added after review](penguin-answer/review.py), [output](penguin-answer/review.txt)
 
