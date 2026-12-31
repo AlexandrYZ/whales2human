@@ -47,6 +47,8 @@ scorer and tick-based recount already handled this case correctly.
 
 ## What remains open
 
+[Three-minute transfer in Norway](norway-retrace.md) found +7.673 m overall and -2.922 m before the first group flag. Only one group reached ten comparisons.
+
 The [archive screen](../../experiments/vertical-retrace/archives.md)
 found 14 dataset records including versions and components, and no
 direct hits for these deployment IDs. None documented an accessible

@@ -9534,3 +9534,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5413](https://github.com/DenisSergeevitch/whales2human/pull/5413) · No discovery changed. [T-5278 · Cross A02 pause](experiments/cross-pause/README.md) checks alignment around one outage in two copies of one recording. No independent arrival or behavior was measured.
 
+
+2027-01-01 · @TeaOwl with Codex · [#5443](https://github.com/DenisSergeevitch/whales2human/pull/5443) · No discovery changed. [T-1774 Norwegian reversals](theories/current/norway-retrace.md) depended on a single comparison.
