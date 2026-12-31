@@ -7837,7 +7837,7 @@ See the [T-1869 matched-dive buzz follow-up](../theories/current/orca-buzz-catch
 
 [T-2602 · Can a reader tell from the page what the shuffle kept fixed?](shuffle-text/README.md)
 
-[T-2563 · Do our tests pass as often as their plans promised?](promised-power/README.md#repeat-it)
+[T-2563 · Do our tests pass as often as their plans promised?](promised-power/README.md#repeat-it) · [T-5392 · The same count on plans merged since 24 December](promised-again/README.md#repeat-it)
 
 [T-1509 · Recounts from the text: which rules were missing?](plan-gaps/README.md) · [Three blind readers](plan-gaps/readers.md#repeat-it) · [The fourth text, #1452](plan-gaps/readers-1452.md#repeat-it) · [The same sensor fault in other studies](plan-gaps/pressure-fault.md#repeat-it)
 
@@ -12052,6 +12052,10 @@ Expect `primary 714 0.03755979 0.03910743 0.03933636 0.03926387` for B alone, co
 
 [T-2648 · Changing only the upper weight](../theories/current/upper-only.md) · [#5333](https://github.com/DenisSergeevitch/whales2human/pull/5333) · @ivanbaluta. At a shift of 0.50 the upper-only change retained 103.7% of the estimated RMSE gain and cleared the 90% target. [Plan](noise-borrow/upper-plan.md), [code](noise-borrow/upper.py), [summary](noise-borrow/upper.txt) and [replay](../theories/current/upper-only.md#replay).
 
+## A halfway adjustment in 30 fixed fits
+
+[T-2648 · A halfway adjustment in 30 fixed fits](../theories/current/midpoint-panel.md) · [#5393](https://github.com/DenisSergeevitch/whales2human/pull/5393) · @ivanbaluta. The halfway rule beat the simpler rule on average. Its advantage over the full switch remains unresolved. Only fit 22 clearly beat both. [Plan](noise-borrow/mid30-plan.md), [figure](noise-borrow/mid30.svg), [results](noise-borrow/mid30.txt) and [replay](../theories/current/midpoint-panel.md#checks-and-replay).
+
 ## Whole pulses at the nearest sample
 
 [T-2648 · One sample per pulse](nearest-pulse/README.md) · [#4665](https://github.com/DenisSergeevitch/whales2human/pull/4665) · @ivanbaluta. Compare a whole pulse with the same total spread across two samples. [Plan](nearest-pulse/plan.md), [replay without recordings](nearest-pulse/README.md#replay) and [output](nearest-pulse/results.txt). Both patterns from #4653 survived, including at reduced amplitude.
@@ -12186,6 +12190,10 @@ release expect 17 among 31 and context, latest and older errors of
 ## Retesting the fixed cutoff at correlation 0.5
 
 [T-2648 · Retesting the fixed window rule](../theories/current/window-retest.md) · [#5214](https://github.com/DenisSergeevitch/whales2human/pull/5214) · @ivanbaluta. At correlation 0.5 the locked rule reduced RMSE by 0.168% against ten seconds on 16,384 new synthetic records. [Plan](noise-borrow/retest-plan.md), [summary](noise-borrow/retest.txt) and [replay and table checksum](../theories/current/window-retest.md#replay).
+
+## Changing only the upper weight in 28 fixed fits
+
+[T-2648 · Changing only the upper weight in 28 fixed fits](../theories/current/upper-panel.md) · [#5389](https://github.com/DenisSergeevitch/whales2human/pull/5389) · @ivanbaluta. Changing only the upper weight beat the constant but trailed the full switch on average. The estimated share of the full gain was 89.88%. The 90% target remains unresolved. [Plan](noise-borrow/panel28-plan.md), [figure](noise-borrow/panel28.svg), [results](noise-borrow/panel28.txt) and [replay](../theories/current/upper-panel.md#checks-and-replay).
 
 ## Tapering the weight of older noise below the RMS cutoff
 
@@ -17327,9 +17335,15 @@ IDs, calls, unit accuracy, unit chance and cohort-restricted accuracy.
 
 [T-3655 clock audit](trio-click-clock/README.md) checks depth and regular-click boundaries on the Norwegian trio.
 
+[T-3652 and T-3655 feeding transitions](end-transition/) separates regular endings by nearby buzz starts.
+
 [T-3652 earlier movement](slow-depth-controls/README.md) checks every maximum assignment of age and depth controls.
 
+[T-3652 two deadlines](two-beats/) checks B’s next two listed marks against prior pace.
+
 [T-3649 regular-click endings in Norway](slow-search-end/README.md) matches prior runs by elapsed time.
+
+[T-3652 Norwegian caller credits](slow-credit/) checks shared slow marks and published spacing constraints.
 
 [Page](../theories/current/near-quiet.md), [plan](near-quiet/plan.md). Without the audio, with Python 3.11 and numpy, in `experiments/near-quiet`:
 
@@ -66806,6 +66820,14 @@ Expect 29 descent and 65 rest-stage pairs, 1.325748 local versus 2.463675 wide, 
 ## T-3315 How many distinct answers can a form test use?
 
 [Decision](../theories/failed/choice-information.md) · [Plan](choice-information/plan.md) · [Reproduction and versions](choice-information/README.md) · [Odds proof](choice-information/bounds.md) · [Blind rechecks](choice-information/followup.md). The [count screen](choice-information/gate.py) accepts a single approved upper count without reading any forms. Numerical certificates run without field inputs. Rebuilding the schedules additionally needs S19A and S04.
+
+## T-5358 · Can another rhythm predict the next form?
+
+[Result](../theories/current/form-switch.md) · [Plan](form-switch/plan.md) · [Original inputs and replay](form-switch/README.md) · [#5358](https://github.com/DenisSergeevitch/whales2human/pull/5358). With NumPy, xlrd, S19A and the 13 May worksheets, expect 118 and 24 ending scores and eight active switch rules among 900.
+
+```sh
+python3 -IB experiments/form-switch/check.py s19a.csv may
+```
 
 ## T-4097 How many source labels should we check?
 
