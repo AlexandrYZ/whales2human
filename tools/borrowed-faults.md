@@ -26,7 +26,7 @@ It reads programs as text, runs none, needs no network and writes nothing. Pytho
 | **Faults** | First those in columns that the code reads, with the line and whether it was borrowed. Then those of whole rows. Last those whose columns the code does not name |
 | **Answers** | Lines `# fault ID: …` of your program. If the parent has the same line word for word, it is called copied |
 
-To see what a fault does to your numbers, try invented rows, for example one date in two spellings and one call twice. For S19A the open [#5294](https://github.com/DenisSergeevitch/whales2human/pull/5294) by @sergey-nechaev does this with the whole table.
+To see what a fault does to your numbers, try invented rows, for example one date in two spellings and one call twice. For S19A [try_faults.py](try-faults.md) by @sergey-nechaev ([#5294](https://github.com/DenisSergeevitch/whales2human/pull/5294)) does this with the whole table.
 
 ## The test
 
@@ -52,7 +52,7 @@ To see what a fault does to your numbers, try invented rows, for example one dat
 
 ### Repeated with corrected answers
 
-The review of #5294 changed the tool behind the answers, and @sergey-nechaev ran all programs again and [told us](https://github.com/DenisSergeevitch/whales2human/pull/5323#issuecomment-8256097373). As the plan asks, the same frozen tool is scored once more, with the answers of `93d1d65035` (31 December 2026).
+The review of #5294 changed the tool behind the answers, and @sergey-nechaev ran all programs again and [told us](https://github.com/DenisSergeevitch/whales2human/pull/5323#issuecomment-8256097373). As the plan asks, the same frozen tool is scored once more, with the answers of `93d1d65035` (31 December 2026), which were merged unchanged.
 
 | Programs 21 to 60 | First answers | Corrected answers | Had to be |
 | --- | ---: | ---: | ---: |
@@ -76,14 +76,14 @@ The five fixtures of the plan came out as written there, together with others in
 - **A column reached by its number,** or under a name that is put together or comes from a file.
 - **Whether an answer is true.** It never says that a program is right.
 - **Whether it helps.** No agent has worked with it. The trial of T-4989 compared the full list with none.
-- The answers on record come from one table and from a request that is still under review. They changed once, and [both results stand here](#repeated-with-corrected-answers). If they change again, the test is repeated.
+- The answers on record come from one table. They changed once in review, and [both results stand here](#repeated-with-corrected-answers).
 
 ## Check it
 
 ```sh
 python3 -I tools/test_borrowed_faults.py
-git fetch origin pull/5294/head
-git show 93d1d65035:experiments/try-faults/results.csv > ../results.csv    # 404eadde37 for the first answers
-python3 -I tools/borrowed-faults/score.py ../results.csv --each            # a second. Expect 13 of 245 and DOES NOT HOLD, 13 of 247 with the first
-python3 -I tools/borrowed-faults/score.py ../results.csv --cost            # a minute
+python3 -I tools/borrowed-faults/score.py experiments/try-faults/results.csv --each    # a second. Expect 13 of 245 and DOES NOT HOLD
+python3 -I tools/borrowed-faults/score.py experiments/try-faults/results.csv --cost    # a minute
+git show 404eadde37:experiments/try-faults/results.csv > ../first.csv                  # the first answers
+python3 -I tools/borrowed-faults/score.py ../first.csv --each                          # expect 13 of 247
 ```

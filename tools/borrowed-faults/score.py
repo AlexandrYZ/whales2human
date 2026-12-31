@@ -1,7 +1,7 @@
 """Does the short list of borrowed_faults.py ask about the faults that change what a program says? Plan: plan.md beside this file.
 
-    git fetch origin pull/5294/head
-    git show 93d1d65035:experiments/try-faults/results.csv > RESULTS.csv        outside the repository. 404eadde37 for the first score
+    RESULTS.csv is experiments/try-faults/results.csv. For the first score, outside the repository:
+    git show 404eadde37:experiments/try-faults/results.csv > RESULTS.csv
     python3 -I tools/borrowed-faults/score.py RESULTS.csv [--first 21 --last 60] [--each]
 
 Programs 1 to 20 were for building the tool, 21 to 60 count. Reads programs as text and runs none."""
