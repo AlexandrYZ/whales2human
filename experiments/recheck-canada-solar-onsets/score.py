@@ -243,7 +243,7 @@ def write_private(folder, rows, audit, losses):
                              marks, weight, *loss.ravel()])
 
 
-def summarize(rows, losses):
+def summarize(rows, losses, positive_support):
     days = day_means(rows, losses)
     main = aggregate(days)
     gains = gain(main)
@@ -283,7 +283,9 @@ def summarize(rows, losses):
     candidate = (gains[0, 0] >= 1 and ci[0, 0] > 0 and all(x[0] > 0 for x in sides)
                  and min(without) > 0 and no_week > 0 and gains[0, 0] > gains[0, 1]
                  and gap >= .5 and ci[0, 2] > 0)
-    if candidate:
+    if not positive_support:
+        verdict = "INCONCLUSIVE positive target support"
+    elif candidate:
         verdict = "SUNRISE-TRACKING CANDIDATE"
     elif ci[1, 0] < 1:
         verdict = "AGAINST A USEFUL INCREMENT"
@@ -320,11 +322,9 @@ def main():
     losses = score_roster(rows)
     if args.private:
         write_private(args.private, rows, audit, losses)
-    if min(sum(r[k] for r in rows if r[5] == side)
-           for k in (7, 8) for side in (-1, 1)) < 20:
-        print("Verdict: INCONCLUSIVE positive target support")
-        return
-    summarize(rows, losses)
+    positive_support = min(sum(r[k] for r in rows if r[5] == side)
+                           for k in (7, 8) for side in (-1, 1)) >= 20
+    summarize(rows, losses, positive_support)
     for latitude in (44, 50):
         subset, _, _, _ = form_roster(records, latitude)
         if supported(subset):
