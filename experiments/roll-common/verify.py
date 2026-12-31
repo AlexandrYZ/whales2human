@@ -55,3 +55,11 @@ for curve in np.mean(values, axis=0):
         fit = linprog(sign*curve, A_eq=np.ones((1, 50)), b_eq=[.6], bounds=(0, .024))
         assert fit.success
         print(f"{sign*fit.fun:+.7f}")
+
+generic, specific = np.mean(values, axis=0)
+contrast = specific - generic
+early, late = contrast[:25].sum(), contrast[25:].sum()
+level = .024 * late / (late - early)
+shape = np.repeat([level, .024-level], 25)
+assert shape.min() >= 0 and abs(contrast @ shape) < 1e-10
+print("two-block tie", generic @ shape, specific @ shape)

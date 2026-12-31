@@ -119,6 +119,8 @@ def coefficients(data, specific, prior, isolated=False):
 
 
 def direct(data, specific, prior, shape):
+    if specific is None:
+        return direct(data, True, prior, shape) - direct(data, False, prior, shape)
     # Separate forward calculation, summing samples before differencing.
     triggers, anchors, _ = data
     trace = defaultdict(float)
@@ -176,17 +178,39 @@ def main(path):
     for prior in (1, 0):
         print("adjusted" if prior else "post", "generic min flat max | specific min flat max | gap")
         results = defaultdict(list)
+        curves = []
         for specific in (False, True):
             coefs = {}
             for t, d in data.items():
                 coefs[t] = coefficients(d, specific, prior)
                 own = coefficients(d, specific, prior, isolated=True)
                 assert all(abs(v - specific/50) < 1e-10 for v in own)
+            curves.append(coefs)
             for name, tags in groups.items():
                 results[name].extend(bounds(data, coefs, tags, specific, prior))
         results["vary"] = [fmean(results[t][j] for t in data) for j in range(6)]
         for name, row in results.items():
             print(name, *(f"{x:+.7f}" for x in row+[row[3]-row[2]]))
+
+        paired = {t: [x-y for x, y in zip(curves[1][t], curves[0][t])] for t in data}
+        if prior:
+            order = sorted(LAGS, key=lambda k: sum(paired[t][k] for t in data))
+            low = [CAP if k in order[:25] else 0 for k in LAGS]
+            flat = [.012]*50
+
+            def pooled(shape, model):
+                return fmean(direct(d, model, prior, shape) for d in data.values())
+
+            # Interpolate the negative endpoint toward the flat response.
+            fraction = pooled(flat, None)/(pooled(flat, None)-pooled(low, None))
+            tie = [fraction*x + (1-fraction)*y for x, y in zip(low, flat)]
+            assert 0 <= fraction <= 1 and abs(pooled(tie, None)) < 1e-10
+            print("equal score", pooled(tie, True), "high lags", sorted(order[:25]),
+                  "levels", min(tie), max(tie))
+        print("same shape: specific minus generic, min flat max")
+        for name, tags in groups.items():
+            row = bounds(data, paired, tags, None, prior)
+            print(name, *(f"{x:+.7f}" for x in row))
 
 
 if __name__ == "__main__":
