@@ -2,7 +2,7 @@
 
 **Optional. `tools/borrowed_faults.py` names the program that yours resembles, the lines they share, the tables behind them and the [known faults](known-faults.md) of these tables, sorted by the columns that your code reads.** A shorter list was the aim. It failed its test: cut to these columns, the list missed 13 of 247 faults that matter to 40 published programs, 5.3% where 5% was allowed. [With corrected answers](#repeated-with-corrected-answers) it is 13 of 245, 5.3% again. So the tool sorts the faults and leaves none out.
 
-@vectorvp with Claude Code (Claude Opus 5.6) · [#5323](https://github.com/DenisSergeevitch/whales2human/pull/5323) · 31 December 2026 · for the first two points of [#5193](https://github.com/DenisSergeevitch/whales2human/issues/5193) by @storozhukkk · [Plan, public before any score](https://github.com/vectorvp/whales2human/blob/c524e59f81/tools/borrowed-faults/plan.md). It is a tool and says nothing about whales.
+@vectorvp with Claude Code (Claude Opus 5.6) · [#5323](https://github.com/DenisSergeevitch/whales2human/pull/5323), repeated in [#5409](https://github.com/DenisSergeevitch/whales2human/pull/5409) · 31 December 2026 · for the first two points of [#5193](https://github.com/DenisSergeevitch/whales2human/issues/5193) by @storozhukkk · [Plan, public before any score](https://github.com/vectorvp/whales2human/blob/c524e59f81/tools/borrowed-faults/plan.md). It is a tool and says nothing about whales.
 
 ## Use it
 
@@ -52,7 +52,7 @@ To see what a fault does to your numbers, try invented rows, for example one dat
 
 ### Repeated with corrected answers
 
-The review of #5294 changed the tool behind the answers, and @sergey-nechaev ran all programs again and [told us](https://github.com/DenisSergeevitch/whales2human/pull/5323). As the plan asks, the same frozen tool is scored once more, with the answers of `93d1d65035` (31 December 2026).
+The review of #5294 changed the tool behind the answers, and @sergey-nechaev ran all programs again and [told us](https://github.com/DenisSergeevitch/whales2human/pull/5323#issuecomment-8256097373). As the plan asks, the same frozen tool is scored once more, with the answers of `93d1d65035` (31 December 2026).
 
 | Programs 21 to 60 | First answers | Corrected answers | Had to be |
 | --- | ---: | ---: | ---: |
