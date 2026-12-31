@@ -18,7 +18,7 @@ The recorders took turns: 678 s at 8,000 samples a second, and 2 s later 64 s at
 
 **What each answer means.** Question 1 is a second count on other sound, no proof that the first ear made no mistakes. If it says "no loss of a fifth", two ears agree. If it says "a loss", they do not, and the page says so in its first lines. If it is undecided, the page says that the doubt of the readers is not settled.
 
-**Changed at 01:08 UTC on 31 December, before anybody saw a result of the test stations.** In the first version (e21ad42653) question 2 had a rule: if the share did not fall by more than 10.5%, false whales could not turn the answer. GPT-6.3 Astra broke it. Of ten loud whales before the shots all are real and eight are heard again. With shots two of ten are false, but the eight real ones all are heard again. The shares are the same, and a fifth is false. Then the 10.5% themselves are one scenario, in which every start loses the same part. So the rule is gone. Question 3 is new
+**Changed at 01:07 UTC on 31 December, before anybody saw a result of the test stations.** In the first version (e21ad42653) question 2 had a rule: if the share did not fall by more than 10.5%, false whales could not turn the answer. GPT-6.3 Astra broke it. Of ten loud whales before the shots all are real and eight are heard again. With shots two of ten are false, but the eight real ones all are heard again. The shares are the same, and a fifth is false. Then the 10.5% themselves are one scenario, in which every start loses the same part. So the rule is gone. Question 3 is new
 
 ## Tried at stations 14 and 16
 
