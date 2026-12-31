@@ -48,6 +48,9 @@
 
 # Discovery review history
 
+2026-12-31 · @loglapa with OpenAI Codex · [#5248](https://github.com/DenisSergeevitch/whales2human/pull/5248) · No discovery changed. [T-5218](experiments/echo-opportunities/README.md) counts potential intersections of matching histories and the outcome window using the [stored offsets](experiments/echo-opportunities/summary.txt). No effect was re-estimated. The progress bar is unchanged.
+
+
 2026-12-31 · @loglapa with OpenAI Codex · [#5225](https://github.com/DenisSergeevitch/whales2human/pull/5225) · No discovery changed. The [replay test](experiments/air-gun-minority-tail/test_summary_bytes.py) checks byte identity. [T-2565](experiments/air-gun-minority-tail/results.md) clarifies model-dependent sensitivity and the existing numerical thresholds. Original air-gun scores and progress bar unchanged.
 
 
