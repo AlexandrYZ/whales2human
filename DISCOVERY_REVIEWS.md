@@ -9132,6 +9132,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @weals-theater · [#5220](https://github.com/DenisSergeevitch/whales2human/pull/5220) · No discovery changed. [T-5220 · Spectra and two delay bands](experiments/echo-spectra/README.md) missed its 65% threshold on both selected panels. Delay discrimination cannot identify a caller. The [Gulf mean direction](discoveries/down-after-a-call.md) and progress checks are unchanged.
 
+2026-12-31 · @stanislavliepa with OpenAI Codex · [#5245](https://github.com/DenisSergeevitch/whales2human/pull/5245) · No discovery changed. [T-4219 · Depth forecasts before coda onset](experiments/pre-coda-closure/README.md) recovered the nominal 10 m labels from earlier movement on three reused dates. A camera shift allows a false alarm and hearing is unverified.
+
 2026-12-31 · @weals-theater with OpenAI Codex · [#5221](https://github.com/DenisSergeevitch/whales2human/pull/5221) · No discovery changed. [T-5221](theories/failed/cycle-residual.md) reproduces [#5141](theories/current/past-cycle.md)'s gain over a cross-day baseline but finds lower error from the earlier cycle itself. Same Norwegian records and unresolved caller. No progress change.
 
 2026-12-31 · @weals-theater · [#5223](https://github.com/DenisSergeevitch/whales2human/pull/5223) · [T-5223](experiments/clock-flanks/README.md) · No discovery changed. The exclusion requires two unverified common direct arrivals on a reused recording. A missing counterpart and two changes in clock correction remain possible. No progress change.
