@@ -369,6 +369,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T02 · Who breaks a pause in May?](pause-race.md) | Changing only A reproduced every choice. B's gain .001697 missed .005. | Count both returns and windows with neither mark. |
 | [T-3788 · One faulty hydrophone](one-bad-ear.md) | Only 10/29 separated flags failed after dropping one local receiver. | Even two partial lists can force more contributing emissions than the anchor budget permits. |
 | [T-3818 · Four paired foraging forecasts](paired-foraging-four.md) | All four added cues worsened test-date loss on July 1; July 5 gains did not survive the planned criteria. | Verify arrivals on new paired tags, acoustic quality and prior movement. |
+| [T-3818 · Opening interval](opening-motion.md) | Next activity error fell on one date and rose on the other. | Check arrivals and movement on fresh pairs. |
 | [T-3816 · Order within a run](lag-runs.md) | Reversals widened the margin in both directions while worsening both models’ scores. | Preserve measured clock drift on new direct arrivals. |
 | [T-4932 · A 200 ms margin for window 9](window-clocks.md) | A conditional pressure bound reached 145.881 ms. | The same depths admit delays on both sides of 200 ms. Check horizontal range and clocks. |
 | [T-3828, Stereo delay returns at twice a short pulse interval](ipi-stereo-return.md) | Both returns came from one coda and no coda passed, as in both shifted searches. | Keep the two candidate clicks for a path check. |
