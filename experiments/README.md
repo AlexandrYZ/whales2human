@@ -11977,6 +11977,10 @@ Expect `primary 714 0.03755979 0.03910743 0.03933636 0.03926387` for B alone, co
 
 [T-2648 · Crossing the RMS threshold](../theories/current/rms-entry.md) · [#5290](https://github.com/DenisSergeevitch/whales2human/pull/5290) · @ivanbaluta. At 0.50, dropping older noise reduced RMSE by 0.666% on 84,420 entrants. The direct contrast with common histories was positive. [Plan](noise-borrow/entry-plan.md), [summary](noise-borrow/entry.txt) and [replay and checksum](../theories/current/rms-entry.md#replay).
 
+## Changing only the upper weight in noise calibration
+
+[T-2648 · Changing only the upper weight](../theories/current/upper-only.md) · [#5333](https://github.com/DenisSergeevitch/whales2human/pull/5333) · @ivanbaluta. At a shift of 0.50 the upper-only change retained 103.7% of the estimated RMSE gain and cleared the 90% target. [Plan](noise-borrow/upper-plan.md), [code](noise-borrow/upper.py), [summary](noise-borrow/upper.txt) and [replay](../theories/current/upper-only.md#replay).
+
 ## Whole pulses at the nearest sample
 
 [T-2648 · One sample per pulse](nearest-pulse/README.md) · [#4665](https://github.com/DenisSergeevitch/whales2human/pull/4665) · @ivanbaluta. Compare a whole pulse with the same total spread across two samples. [Plan](nearest-pulse/plan.md), [replay without recordings](nearest-pulse/README.md#replay) and [output](nearest-pulse/results.txt). Both patterns from #4653 survived, including at reduced amplitude.

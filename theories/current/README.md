@@ -227,6 +227,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Crossing the RMS threshold](rms-entry.md) · [#5290](https://github.com/DenisSergeevitch/whales2human/pull/5290) · @ivanbaluta. At 0.50 dropping older noise helped more among new qualifiers. Their current gaps were also smaller. Test whether the current gap alone can guide the choice of weight without a second version of each history.
 
+[T-2648 · Changing only the upper weight](upper-only.md) · [#5333](https://github.com/DenisSergeevitch/whales2human/pull/5333) · @ivanbaluta. At a shift of 0.50 the upper-only change retained 103.7% of the estimated RMSE gain and cleared the 90% target. Test the frozen rules at a shift of 0.45.
+
 [T-2648 · Choosing the noise window](select-window.md) · [#5212](https://github.com/DenisSergeevitch/whales2human/pull/5212) · @ivanbaluta. A cutoff of 0.14 on the observed mean gap divided by residual scale beat both fixed windows at 0.3. At 0.5 the gain over ten seconds remains uncertain. Retest against ten seconds at 0.5 on new records with the cutoff fixed.
 
 [T-2648 · Agreement between two directions](split-direction.md) · [#5238](https://github.com/DenisSergeevitch/whales2human/pull/5238) · @ivanbaluta. The two rules differed on 5,062 of 65,536 test histories. A gain over RMS alone remains unresolved. On new histories compare the locked angle rule with shuffled agreement at similar RMS gaps.
