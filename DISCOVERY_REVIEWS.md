@@ -8782,6 +8782,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ivanbaluta · [#5210](https://github.com/DenisSergeevitch/whales2human/pull/5210) · No discovery changed. [T-2648 · Ten or forty seconds of noise](theories/current/longer-mean.md) favored forty seconds at 0.3 in simulation. No field, click or listener outcome was tested.
 
+2026-12-31 · @ivanbaluta · [#5227](https://github.com/DenisSergeevitch/whales2human/pull/5227) · No discovery changed. [T-2648 · One fixed weight below the cutoff](theories/failed/fixed-weight.md) found slightly lower calibration error with a constant weight in simulated noise. No clicks or listener behavior tested.
+
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4641](https://github.com/DenisSergeevitch/whales2human/pull/4641). No discovery changed. [T-297 timing audit](experiments/which-side-onset-bound/README.md) finds that both an earlier and a later change can produce the published speeds in 9/9 windows on one reused pair, including 3/3 presumed listener wins.
 
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4662](https://github.com/DenisSergeevitch/whales2human/pull/4662) · No discovery changed. The exploratory [T-4219 attribution audit](experiments/deep-coda-gap-attribution/README.md) found 41/57 closures of at least 10 m, all attainable under continuation of both pre-cue movements. Three reused dates and no matched response comparison. The listener question stays open. [Post hoc review checks](experiments/deep-coda-gap-attribution/README.md#post-hoc-review-checks) retained 41/41 under caller continuation with the other wearer held, and 8/8 after cue spacing.
