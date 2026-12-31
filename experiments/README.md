@@ -73309,6 +73309,8 @@ The opposite array gave 1,009 matches in three blocks.
 
 [T-5231 · Pulse order within a coda](pulse-order/README.md) · [#5231](https://github.com/DenisSergeevitch/whales2human/pull/5231) · [Plan](pulse-order/plan.md) · [Independent replay](pulse-order/verify.py). Two channels scored 55.11% and 57.17% against adjacent swaps on one reused day.
 
+[T-5319 · Recover 71 known WhAM displacements from printed times and 137 links without file order](crop-frames/README.md) · [#5319](https://github.com/DenisSergeevitch/whales2human/pull/5319) · [Plan](crop-frames/plan.md) · [Calculation](crop-frames/milliseconds.md) · [Search without order](crop-frames/relink.md) · Reproduces all 71 displacements, without observing an absolute clock.
+
 [T-5232 · The same 79 matches admit zero or 43 in a gap](boat-clock/README.md) · [#5232](https://github.com/DenisSergeevitch/whales2human/pull/5232) · [Plan](boat-clock/plan.md) · [Sharp bounds](boat-clock/continuous.txt). A free search in twelve boat files cannot reach 66 of 110 withheld marks.
 
 
