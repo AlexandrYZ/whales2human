@@ -7,6 +7,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -511,8 +512,11 @@ days = str(len({r['Date'] for r in rows}))
 print(len(rows), 'codas', flush=True)
 """
         keeps = reads + "keep = Path(sys.argv[2])\nif not keep.exists(): keep.write_text(days)\nprint(keep.read_text(), 'days')"
+        (self.home / "duckdb.py").write_text("")
         for text, why in ((reads + "import random\nprint('p =', random.random() / int(days))", "1 of its lines differ between two runs on the published table"),
                           (reads + "import subprocess\nsubprocess.run([sys.executable, '-c', 'pass'])", "it starts another program"),
+                          (reads + "os.system('true')", "it starts another program"),
+                          (reads + "import duckdb", "it loads duckdb, which can open files past this tool"),
                           (keeps, "its second run did not write this again, or read it before that")):
             with self.subTest(why):
                 said = self.main("--only", "coda-two-dates", self.program(text), self.table, self.home / "kept.txt")
@@ -520,6 +524,19 @@ print(len(rows), 'codas', flush=True)
                 self.assertFalse(answer_faults.answered("coda-two-dates", said))
         said = self.main("--only", "coda-two-dates", self.program(keeps), self.table, "{out}/kept.txt")
         self.assertIn("3 days\n   -> 2 days", said)
+
+    def test_a_file_that_may_have_been_made_from_the_table_settles_nothing(self):
+        """The first step of a study writes a file, the second reads it beside the table. A repair of the table does not reach that file"""
+        made, sums = self.home / "made.csv", self.home / "inputs.sha256"
+        made.write_text("days\n3\n")
+        sums.write_text("0  made.csv\n")
+        program = self.program("print(len(open(sys.argv[1]).readlines()), [len(open(p).read()) for p in sys.argv[2:]])")
+        text = self.main("--only", "coda-two-dates", program, self.table, sums, made)
+        self.assertIn(f"\n  coda-two-dates\n  Because it also reads what is no published table. If that was made from S19A, the repairs do not reach it:\n      {os.path.realpath(made)}\n", text)
+        self.assertFalse(answer_faults.answered("coda-two-dates", text))
+        for harmless in (sums, t.ROOT / "tools/shared-clicks.csv", Path(os.__file__)):        # a list of checksums, a list that goes with the copy, a part of Python
+            with self.subTest(harmless):
+                self.assertTrue(answer_faults.answered("coda-two-dates", self.main("--only", "coda-two-dates", program, self.table, harmless)))
 
     def test_a_program_that_says_the_same_with_one_row_hears_that_nothing_can_be_tried(self):
         out = self.home / "out.txt"
@@ -545,7 +562,7 @@ print(len(rows), 'codas', flush=True)
         older.write_text("Date\n02/03/2015\n")
         program = self.program("rows = [list(csv.DictReader(open(p, encoding='utf-8'))) for p in sys.argv[1:]]; print(len(rows[0]), rows[1:])")
         real, faults = t.beside, "coda-two-dates,s19a-hour-early"
-        with mock.patch.object(t, "beside", lambda *a: {"S01/DominicaCodas.csv": {"Date"}} if str(older) in a[0] else {}):
+        with mock.patch.object(t, "beside", lambda r, *a: ({"S01/DominicaCodas.csv": {"Date"}} if str(older) in r["opened"] else {}, [])):
             alone, both = (self.main("--only", faults, program, self.table, *more) for more in ((), (older,)))
         self.assertEqual([answer_faults.answered(f, x) for x in (alone, both) for f in faults.split(",")], [True, True, False, True])
         self.assertIn("coda-two-dates: S01/DominicaCodas.csv", both)
@@ -557,9 +574,11 @@ print(len(rows), 'codas', flush=True)
             (repository / name).write_text(f"{hashlib.sha256(older.read_bytes()).hexdigest()}  S01/DominicaCodas.csv\n")
         (repository / "copy.csv").write_bytes(older.read_bytes())
         with mock.patch.object(t, "ROOT", repository):
-            for opened, copies, sources, found in (([older], [], "S01 S19A", {"S01/DominicaCodas.csv": {"Date"}}), ([older], [str(older)], "S01", {}), ([older], [], "S02", {}),
-                                                   ([self.table, repository / "copy.csv", self.home], [], "S01", {})):
-                self.assertEqual(real(["[another program]", *map(str, opened)], copies, [dict(sources=sources)]), found)
+            for opened, copies, sources, found, unknown in (([older], [], "S01 S19A", {"S01/DominicaCodas.csv": {"Date"}}, []), ([older], [str(older)], "S01", {}, []),
+                                                            ([older], [], "S02", {}, []), ([repository / "copy.csv", self.home], [], "S01", {"S01/DominicaCodas.csv": {"Date"}}, []),
+                                                            ([self.table], [], "S01", {}, [str(self.table)])):
+                r = dict(opened={"[another program]", *map(str, opened)}, files={})
+                self.assertEqual(real(r, copies, [dict(sources=sources)], self.work), (found, unknown))
 
     def test_a_table_without_the_field_does_not_share_the_fault(self):
         known = {r["id"]: r for r in t.module("tools/known_faults.py").load()}

@@ -14,6 +14,7 @@ nothing outside its own temporary folder.
 
 What it cannot see and how it was tested: tools/try-faults.md. Python 3.11 or later on macOS or Linux, standard library only."""
 import argparse
+import atexit
 import builtins
 import collections
 import csv
@@ -27,6 +28,7 @@ import os
 import re
 import shutil
 import signal
+import site
 import subprocess
 import sys
 import tempfile
@@ -56,6 +58,9 @@ LISTS = {                                                          # lists in th
 
 
 KEPT = "[kept] "                                                   # in the log of a run, before a file of an earlier run that it reads
+ENGINE, ENGINES = "[engine] ", ("duckdb", "polars", "pyarrow.csv")   # these open a table past Python
+STARTS = ("os.system", "os.exec", "os.posix_spawn", "pty.spawn")   # tools/rerun.py notes subprocess, these start another program as well
+NO_DATA = ("/dev", "/etc", "/private/etc", "/lib", "/proc", "/sys", "/usr", "/System", "/Library", "~/Library", "~/.cache", "~/.config", "~/.local", "~/.matplotlib")
 
 
 def module(path):
@@ -93,8 +98,11 @@ def child(log, hashes, swap, program, *arguments):
         builtins.open = io.open = opened
         os.open = lambda path, *a, **k: low(copy(path), *a, **k)
     log_to = low(log, os.O_WRONLY | os.O_APPEND)
+    atexit.register(lambda: [os.write(log_to, f"{ENGINE}{name}\n".encode()) for name in ENGINES if name in sys.modules])
 
     def hook(event, args):
+        if event in STARTS:
+            os.write(log_to, b"[another program]\n")
         path = args[1] if event == "os.rename" else args[0] if event == "open" else None
         if isinstance(path, (str, bytes, os.PathLike)):
             name = os.path.abspath(os.fsdecode(path))
@@ -364,19 +372,25 @@ class Runs:
         return wrong
 
 
-def beside(opened, copies, rows):
-    """{SOURCE/FILE: its columns, or None if it is no csv} for the other published tables that the program opened and that have faults on the list"""
+def beside(r, copies, rows, folder):
+    """What the program read besides the table in this run. First {SOURCE/FILE: its columns, or None if it is no csv} for the other published tables that
+    have faults on the list. Then the files that are no published table, no program and no list that goes with the copy: the table may be in them"""
     pins, sources = {}, {s for r in rows for s in r["sources"].split()}
     for name in ("experiments/inputs.sha256", "tools/sources.sha256"):
         pins.update(line.split("  ", 1) for line in (ROOT / name).read_text(encoding="utf-8").splitlines() if "  " in line)
-    ours, found = (ROOT, *(Path(p).resolve() for p in (sys.prefix, sys.base_prefix))), {}
-    for path in {Path(os.path.realpath(n)) for n in opened if n.startswith(os.sep) and os.path.isfile(n)}:
-        if str(path) not in copies and not any(o in path.parents for o in ours) and 0 < path.stat().st_size < 1e8:
-            data = path.read_bytes()
-            name = pins.get(hashlib.sha256(data).hexdigest(), "")
-            if name.split("/")[0] in sources:
-                found[name] = {*next(csv.reader([data.split(b"\n", 1)[0].decode("utf-8-sig").strip()]))} if name.endswith(".csv") else None
-    return dict(sorted(found.items()))
+    no_data = [Path(os.path.realpath(os.path.expanduser(p))) for p in (*NO_DATA, sys.prefix, sys.base_prefix, site.getusersitepackages(), folder)]
+    skip, found, others = {*copies, *(os.path.realpath(p) for p in (*r["files"], *(ROOT / name for name in LISTS)))}, {}, []
+    for path in sorted({Path(os.path.realpath(n)) for n in r["opened"] if n.startswith(os.sep) and os.path.isfile(n)}):
+        if (str(path) in skip or path.suffix in (".py", ".so", ".sha256") or "__pycache__" in path.parts or any(p in path.parents for p in no_data)
+                or not 0 < path.stat().st_size < 1e8):
+            continue
+        data = path.read_bytes()
+        name = pins.get(hashlib.sha256(data).hexdigest())
+        if not name:
+            others.append(str(path.relative_to(ROOT) if ROOT in path.parents else path))
+        elif name.split("/")[0] in sources:
+            found[name] = {*next(csv.reader([data.split(b"\n", 1)[0].decode("utf-8-sig").strip()]))} if name.endswith(".csv") else None
+    return dict(sorted(found.items())), others
 
 
 def shares(row, name, columns, ours):
@@ -529,6 +543,8 @@ def compared(rerun, plain, again):
                       "      Do: let it write to {out}, where each run finds an empty folder, under the same name in every run")
     if "[another program]" in plain["opened"]:
         doubts.append("it starts another program, and what that one reads stays as published.\n      Do: try the other program by itself")
+    if engines := sorted(n.removeprefix(ENGINE) for n in plain["opened"] if n.startswith(ENGINE)):
+        doubts.append(f"it loads {' and '.join(engines)}, which can open files past this tool.\n      Do: read the table with csv, NumPy or pandas and try again")
     return notes, doubts
 
 
@@ -637,7 +653,10 @@ def main():
             sys.exit("The program did not open the table a second time. Does it keep a copy of its own? Remove that and switch it off, then try again.")
         table = Table(copies)
         change, (notes, doubts) = changes(table.rows), compared(rerun, plain, again)
-        others = beside(plain["opened"], copies, listed)
+        others, unknown = beside(plain, copies, listed, folder)
+        if unknown:
+            doubts.append("it also reads what is no published table. If that was made from S19A, the repairs do not reach it:\n      "
+                          f"{', '.join(unknown[:3])}{f' and {len(unknown) - 3} more' * (len(unknown) > 3)}\n      Do: put the tool in front of the program that makes it, too")
         if others:
             sources = " ".join(sorted({n.split("/")[0] for n in others}))
             notes.append(f"your program also opens {short(others)}. What it takes from there stays as published. See tools/known_faults.py {sources}")
