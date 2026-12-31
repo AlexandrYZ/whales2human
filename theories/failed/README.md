@@ -1,8 +1,14 @@
 # Failed theories and what survived
 
+[T-5072 · Click count and vertical movement](still-rank.md) · [#5246](https://github.com/DenisSergeevitch/whales2human/pull/5246) · Count tied on 102 of 139 comparisons.
+
 [T02 · A late fifth click did not justify delaying the next forecast](fifth-direction.md) · [#5130](https://github.com/DenisSergeevitch/whales2human/pull/5130)
 
 [T-5072 follow-up · A fixed step deeper lost on 36 of 38 still-wearer forecasts](still-bouts.md) · [#5159](https://github.com/DenisSergeevitch/whales2human/pull/5159)
+
+[T-2736 · Within-caller repertoire shift did not dominate](named-repertoire-shift.md) · [#5256](https://github.com/DenisSergeevitch/whales2human/pull/5256). Across eight unit-year pairs the within-caller component was .1052 versus .1660 for shares and coverage.
+
+[T-2405 · The last companion dive did not improve the maximum-depth forecast](companion-dive-maximum.md) · @SeiOkami · [#5260](https://github.com/DenisSergeevitch/whales2human/pull/5260)
 
 [W03 · The fourth-click delay missed the fifth](w03-delay.md) · [#4991](https://github.com/DenisSergeevitch/whales2human/pull/4991)
 
@@ -15,6 +21,8 @@
 [T-5034 · Bearing scatter](bearing-scatter.md) · [#5034](https://github.com/DenisSergeevitch/whales2human/pull/5034). Extra deviations of 0.082° and 0.034° fell short of 0.2° at two arrays.
 
 [T-2648 · One fixed weight below the cutoff](fixed-weight.md) · [#5227](https://github.com/DenisSergeevitch/whales2human/pull/5227) · @ivanbaluta. The linear taper lost to a fixed weight of 0.24691 despite almost identical mean weights. The last quarter below the cutoff accounted for 98% of the net difference in squared error. Compare that weight with zero on either side of the cutoff.
+
+[T-2648 · Dropping older noise when directions disagree](drop-test.md) · [#5244](https://github.com/DenisSergeevitch/whales2human/pull/5244) · @ivanbaluta. For gaps of at least 0.475 and angles over 60 degrees, the fixed weight of 24.691% gave lower error than zero. The sign reversed descriptively at the largest imposed shift.
 
 [T-4956 · Matching the first two peaks by order](lake-depth.md) · [#4956](https://github.com/DenisSergeevitch/whales2human/pull/4956). No stop recovered both speaker settings on both windows. Keep the [span bound](../../experiments/lake-depth/bounds.md).
 
@@ -1058,6 +1066,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-478 follow-up · Scheduled sonar stop](sonar-offset.md) | Ten dates. First and repeat paired changes −10.63 [−53.40, +32.01] and −24.17 [−67.76, +21.07] marked s/min versus the interior and no-sonar controls. | The rebound was unsupported. Seek measured cue arrivals and independent evidence on acoustic masking and dive phase. |
 | [Positive control · Our listener design detects a known response](positive-control.md) | The frozen onset test scored only 1 of 31 exposures. The exploratory past-only rate follow-up scored 14 of 31 on six tags and met its effect and precision checks, but its required 20 periods were structurally unreachable (at most 15 of 31), so sensitivity remains inconclusive. | Report scorable cues and structural coverage ceilings beside every null. Freeze an adequately covered design before testing codas. |
 | [T-89 follow-up · Early fluking](sonar-fluke-onset.md) | Active versus silent onset was −0.217 strokes/minute across six encounter groups, versus −0.270 before onset. The registered reduction was unsupported. | Use counterbalanced passes with timed arrivals and movement measurements. |
+| [T-89 follow-up · Deep search in a buzz-free sonar window](positive-control.md#a-buzz-free-window-with-marked-deep-search) | One of two buzz-free active windows contained sustained marked RC in both halves at depth. The sole buzz-free matched baseline window did not meet that criterion. | Use continuous tag audio and received exposure timing to measure interrupted search separately from unmarked buzzes. |
 | [F04 · Coda type and dive state replicate](dive-state.md) | The six later dates missed the prespecified significance threshold. | Keep the failed test visible and seek independent encounters. |
 | [T-80 · Fast opening as a recipient next-start forecast](recipient-latency.md) | Retrospective original: 44/128 sign arrangements, rotation p = 0.4388, 80/127 misses. Filtered disputed-wearer sensitivity: 43/128, p = 0.4418, 77/126 misses. | Preserve both replays and seek independent synchronized encounters with a real-time frozen forecast. |
 | [T02 · More clicks, longer wait](wait-count.md) | Error rose on 10 of 13 dates. At 600 ms all 11 slopes pointed to a shorter wait. | Test on new localized pairs, with multiple counts per date. |
@@ -2024,6 +2033,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-896 · The heard coda predicts the wearer's next click count](heard-count.md) | Adding the last coda the wearer could have heard lost 0.140 bits per coda (needed +0.02; 188 of 200 shifted streams did as well). When the cue's class differed from the wearer's last, the wearer repeated itself 101 times and copied 21. | With heavier regularisation an unheard placebo coda beat the heard one. A failed threshold in one model family, not proof of no relationship; dropping 76 disputed wearer credits gives −0.135. Require any heard-coda gain to beat that placebo. |
 | [T-3883 · Five predicts switching to five](visible-five.md) | All eight comparisons tied within recording section and previous count. | Five pairs remained after section repair. Seek varying returns on new dates. |
 | [T-3092 · Half the repeat lead survives controlling for local count choices](count-roles.md) | Of 80 net hits, 7.13 remain above the rotation mean. Even the maximum possible excess is 9.13. | Only 18 of 156 returns belonged to groups where changing which role supplied which count could move the lead. Seek recordings where the choices often reverse. |
+| [T-3092 · An intervening count matches the following call more often](count-sides.md) | 42 forward vs 43 backward matches in 72 exchanges. | At all 18 shared focal calls the other counts were the same on both sides. |
 | [T-3378 · Copying the visible count helps at B’s first click](count-at-entry.md) | The 10% blend cost 0.01720 bits per return. | Later clicks changed 225/991 cue choices. Check real-time boundaries. |
 | [T-902 · The wearer starts after hearing another voice's onset](arrival-order.md) | On the wearer's own tag, other-voice onsets within 50–500 ms were twice the null (317 vs 155), and the excess before the wearer's start was itself above chance (+60), but the excess after it was larger (+102; asymmetry share 0.993). No before-over-after advantage, so a wearer-specific reaction is not supported, though not excluded. | The co-onset is real on these annotations. Separate simultaneous emission, a leader and follower, and reactions in both directions on two-tag pairs with credits made independently of timing. |
 | [T-1055 · A reply shortening the next coda](reply-shortening.md) | With another role's coda between two successive codas of one role, the second was 1.1% shorter than the first predicts; shuffled spread about ±4%, p .61, 262 against 309 pairs. Click counts did not drop. | A first version of the test mistook “a long coda draws a reply” for shortening on synthetic data and was replaced before scoring. Effects under about 5% untested. |
