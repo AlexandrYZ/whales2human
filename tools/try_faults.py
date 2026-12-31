@@ -728,8 +728,8 @@ def main():
             if any(os.path.realpath(n) in copies for n in one_row["opened"]):
                 doubts.append("it opens the table in a way that this tool cannot turn to the copy.\n      Do: open it with open(), NumPy or pandas and try again")
             if judge(rerun, plain, one_row, again)["result"] == "same":
-                sys.exit("With a table of one row your program still says the same. So this tool would not see a repair either, and nothing was tried. Perhaps the table is read by "
-                         "something other than Python, the numbers come from a copy, or the program says only a verdict.")
+                sys.exit("With a table of one row your program still says the same. So this tool would not see a repair either, and nothing was tried. Perhaps what it says "
+                         "comes from another table or from a copy, something other than Python reads this one, or the program says only a verdict.")
             for f in only:
                 ways[f], *second = change[f]
                 found[f] = attempt(ways[f], why="with other values there nothing changes" if f in DOUBT else "put right, it changes nothing here")
