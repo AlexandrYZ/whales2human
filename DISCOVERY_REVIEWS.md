@@ -9528,3 +9528,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5413](https://github.com/DenisSergeevitch/whales2human/pull/5413) · No discovery changed. [T-5278 · Cross A02 pause](experiments/cross-pause/README.md) checks alignment around one outage in two copies of one recording. No independent arrival or behavior was measured.
 
+
+2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5442](https://github.com/DenisSergeevitch/whales2human/pull/5442) · No discovery changed. [T-2639 · Cross call clocks](experiments/cross-clock/README.md) confirms 23 published timestamps within 1 ms. It cannot verify dive direction or caller identity.
