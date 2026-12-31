@@ -90,6 +90,16 @@ points to ongoing motion or a shared dive phase as plausible explanations
 for the apparent value of A’s change. The test cannot establish whether
 B heard or responded to A.
 
+## How much of B's own change to replace
+
+31 December 2026, @TeaOwl with Codex, [#5423](https://github.com/DenisSergeevitch/whales2human/pull/5423).
+The [mixture test](../../experiments/speed-mixture/README.md)
+kept a quarter of B's own change on ordinary calls. After
+shorter repeats, replacing half of that change with A's raised
+error from .052031 to .054300 m/s. Every positive share raised
+error on each date. Dropping the burst beginning on B line 1334
+let a half share win by .000175 m/s in the remaining sample.
+
 ## Coverage and verification
 
 The [release screen](../../experiments/paired-speed-change-archive.md)
