@@ -90,7 +90,7 @@ class Studies(Fixture):
 
     def test_a_plan_goes_with_the_page_that_links_to_it(self):
         out = self.ask("illumination of the lunar disc", prs=None)
-        self.assertIn("experiments/lunar-plan.md  |  Plan\n      same study: theories/failed/moon.md", out)
+        self.assertIn("theories/failed/moon.md  |  Moon phase\n      same study: experiments/lunar-plan.md", out)
 
     def test_plans_of_one_folder(self):
         _, studies = ps.load(self.root, True, None)
@@ -103,6 +103,22 @@ class Studies(Fixture):
         files = [f for s in studies.values() for f in s["files"]]
         self.assertEqual(len(files), len(set(files)))
         self.assertEqual(sorted(p["number"] for s in studies.values() for p in s["prs"]), [71, 72, 73])
+
+    def test_a_new_study_that_leaves_a_note_on_the_page_of_its_parent(self):
+        self.save(prs=[dict(PRS[0], files=["experiments/kelp/plan.md", "theories/current/tide-pace.md"])])
+        out = self.ask("does a kelp forest hide the seabed echo")
+        self.assertIn("#71 experiments/kelp/plan.md  |  Plan: kelp", out.split("open pull requests on other studies")[1])
+        self.assertNotIn("#71", self.ask("tide and pace", top=1).split("open pull requests on other studies")[0].split("Top 1")[1])
+
+    def test_a_request_on_a_study_that_is_not_listed_above_is_still_shown(self):
+        out = self.ask("storm surge", top=9)
+        self.assertNotIn("tide-pace.md  |", out.split("open pull requests on other studies")[0])
+        self.assertIn("#72 experiments/tide-pace/plan.md  |  T-22 Plan for tide and pace", out.split("open pull requests on other studies")[1])
+
+    def test_the_list_of_pages_is_the_one_without_the_options(self):
+        old, _, _ = pws.query_prior_work(self.root, "tide pace moon clicks", top_k=3)
+        rows = self.ask("tide pace moon clicks").split("closest studies with a page")[1].split("\n\n")[0]
+        self.assertEqual([h["path"] for h in old], [r.split("  ")[2] for r in rows.splitlines()[1:] if "tok=" in r])
 
     def test_the_query_leaves_out_its_own_study(self):
         out = self.ask("experiments/tide-pace/plan.md", top=20)
@@ -131,7 +147,9 @@ class Snapshots(Fixture):
         empty = self.ask("slowdown")
         self.assertIn("NOT searched, no snapshot given", none)
         self.assertIn("gone.json does not exist", gone)
-        self.assertIn("Open pull requests: 3 of some/where searched, snapshot of 2026-12-31 10:00 UTC, 0 of the studies below", empty)
+        self.assertIn("Open pull requests: 3 of some/where searched, snapshot of 2026-12-31 10:00 UTC.", empty)
+        self.assertIn("No match among open pull requests on other studies.", empty)
+        self.assertNotIn("No match among open pull requests", none + gone)
         self.assertNotIn("NOT searched", empty)
 
     def test_old_snapshot(self):
@@ -169,7 +187,24 @@ class Snapshots(Fixture):
         self.assertEqual(missing, ["#5 experiments/kelp/old-plan.md: HTTP 404"])
         self.assertFalse(any("run.py" in " ".join(a) for a in asked))
         self.snap.write_text(json.dumps(data), encoding="utf-8")
-        self.assertIn("#5 experiments/kelp/plan.md", self.ask("plan about kelp"))
+        out = self.ask("plan about kelp")
+        self.assertIn("#5 experiments/kelp/plan.md", out)
+        self.assertIn("INCOMPLETE SNAPSHOT: 1 items could not be read, first #5 experiments/kelp/old-plan.md: HTTP 404", out)
+
+    def test_a_dropped_connection_is_tried_again_and_saves_nothing(self):
+        def ends(*results):
+            return mock.patch.object(pr_snapshot.subprocess, "run", side_effect=list(results))
+        bad = lambda why: subprocess.CompletedProcess([], 1, "", why + "\n")
+        good = subprocess.CompletedProcess([], 0, "[]", "")
+        with ends(bad("read: operation timed out"), subprocess.TimeoutExpired("gh", 90), good) as run:
+            self.assertEqual((pr_snapshot.gh("x"), run.call_count), ("[]", 3))
+        with ends(bad("gh: Not Found (HTTP 404)"), good) as run, self.assertRaises(RuntimeError):
+            pr_snapshot.gh("x")
+        self.assertEqual(run.call_count, 1)
+        out = self.root.parent / "new.json"
+        with ends(*[bad("read: operation timed out")] * 3), self.assertRaises(SystemExit):
+            pr_snapshot.main([str(out)])
+        self.assertFalse(out.exists())
 
     def test_collector_keeps_the_snapshot_out_of_the_repository(self):
         with mock.patch.object(pr_snapshot, "gh", side_effect=AssertionError("asked GitHub")), \

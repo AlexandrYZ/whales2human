@@ -24,10 +24,19 @@ LIMIT, LONGEST = 1000, 400_000
 
 
 def gh(*args: str) -> str:
-    done = subprocess.run(["gh", *args], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
-    if done.returncode:
-        raise RuntimeError(done.stderr.strip().splitlines()[-1] if done.stderr.strip() else f"gh ended with {done.returncode}")
-    return done.stdout
+    """What gh prints. A dropped connection is tried three times, an answer such as 404 once."""
+    for _ in range(3):
+        try:
+            done = subprocess.run(["gh", *args], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False, timeout=90)
+        except subprocess.TimeoutExpired:
+            why = "no answer in 90 seconds"
+            continue
+        if not done.returncode:
+            return done.stdout
+        why = done.stderr.strip().splitlines()[-1] if done.stderr.strip() else f"gh ended with {done.returncode}"
+        if "HTTP 4" in why:
+            break
+    raise RuntimeError(why)
 
 
 def snapshot(repo: str, ask=gh, jobs: int = 6) -> tuple[dict, list[str]]:
@@ -64,7 +73,10 @@ def main(argv: list[str] | None = None) -> int:
     out = args.out.resolve()
     if Path(__file__).resolve().parents[1] in out.parents:
         parser.error("keep the snapshot outside the repository")
-    data, missing = snapshot(args.repo)
+    try:
+        data, missing = snapshot(args.repo)
+    except RuntimeError as error:
+        raise SystemExit(f"Error: the open pull requests could not be listed, nothing was saved ({error}).")
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(data['pull_requests'])} open pull requests, {sum(len(p['plans']) for p in data['pull_requests'])} plans, {data['captured']}")
     for line in missing:

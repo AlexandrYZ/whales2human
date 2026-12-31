@@ -1,7 +1,9 @@
 """Studies for prior_work_scan.py --plans and --prs: pages, plans and open pull requests, each study once.
 
 Python 3.9+ standard library only. Reads local files, writes nothing, opens no connection, runs nothing it reads.
-The scores are those of prior_work_scan.py. A study has the score of its best file.
+Three lists: the pages as prior_work_scan.py ranks them without these options, studies that have only plans,
+and open pull requests whose study is in neither list above them. The scores are those of prior_work_scan.py.
+One list for all lost more known studies than the plan allowed (tools/prior-plans/README.md).
 """
 from __future__ import annotations
 
@@ -96,7 +98,9 @@ def read_snapshot(path: Path) -> dict | None:
 
 
 def load(root: Path, plans: bool, snapshot: dict | None) -> tuple[list[tuple[str, str, str, str]], dict[str, dict]]:
-    """Texts as (study, name shown, title, text), and the studies with their files."""
+    """Texts as (study, name shown, title, text), and the studies with their files.
+
+    The texts of an open pull request stand under its number, also if it belongs to a study that is here."""
     texts, studies = [], defaultdict(lambda: {"files": [], "prs": [], "ids": []})
     pages = {p.relative_to(root).as_posix(): p.read_text(encoding="utf-8", errors="replace") for p in pws.iter_corpus_files(root)}
     stems = {}
@@ -131,13 +135,14 @@ def load(root: Path, plans: bool, snapshot: dict | None) -> tuple[list[tuple[str
         add(where[plan], plan, pws.extract_title(text, Path(plan).stem), text)
     for pr in snapshot["pull_requests"] if snapshot else ():
         touched = {where[f] for f in pr["files"] if f in where}
-        study = touched.pop() if len(touched) == 1 else f"#{pr['number']}"
         label = f"#{pr['number']}"
+        # A request with a page or plan of its own is a new study, even if it leaves a note on the page of its parent.
+        study = touched.pop() if len(touched) == 1 and all(f in where for f in pr["files"]) else label
         studies[study]["prs"].append(dict(number=pr["number"], url=plain(pr["url"]), head=plain(pr["head"])[:10], title=plain(pr["title"])))
         studies[study]["ids"] += [f"T-{n}" for n in ID.findall(pr["title"].split("]")[0])] if pr["title"].startswith("[") else []
-        add(study, label, pr["title"], pr["title"])
+        add(label, label, pr["title"], pr["title"])
         for plan in pr["plans"]:
-            add(study, f"{label} {plain(plan['path'])}", pws.extract_title(plan["text"], pr["title"]), pr["title"] + "\n" + plan["text"])
+            add(label, f"{label} {plain(plan['path'])}", pws.extract_title(plan["text"], pr["title"]), pr["title"] + "\n" + plan["text"])
     return texts, dict(studies)
 
 
@@ -180,6 +185,20 @@ def rank(texts, query: str, short: bool, skip: str | None = None) -> list[dict]:
     return sorted(best.values(), key=lambda r: (-r["score"], -r["shingle3"], r["study"]))
 
 
+def entry(hit: dict, study: dict) -> list[str]:
+    """One study: its closest file, its other files, its open pull requests and its IDs if they differ."""
+    out = [f"  {hit['score']:.4f} (3g={hit['shingle3']:.4f}, tok={hit['token_score']:.4f})  {hit['shown']}  |  {hit['title']}"]
+    others = [f for f in study["files"] if f != hit["shown"]]
+    if others:
+        out.append("      same study: " + ", ".join(others[:4]) + (f" and {len(others) - 4} more" if len(others) > 4 else ""))
+    for pr in study["prs"]:
+        out.append(f"      open pull request #{pr['number']} at {pr['head']}: {pr['url']}")
+    ids = sorted({i for i in study["ids"] if i})
+    if len(ids) > 1:
+        out.append("      its files give different IDs: " + ", ".join(ids))
+    return out
+
+
 def report(root: Path, query_arg: str, top: int, plans: bool, prs: Path | None, now: datetime | None = None) -> list[str]:
     """The lines that prior_work_scan.py prints with --plans or --prs."""
     root = root.resolve()
@@ -192,7 +211,6 @@ def report(root: Path, query_arg: str, top: int, plans: bool, prs: Path | None, 
         own = file.resolve().relative_to(root).as_posix()
         skip = next((s for s, v in studies.items() if own in v["files"]), None)
     short = file is None and len(pws.tokenize(query)) < 30
-    hits = rank(words(texts), query, short, skip)
     n_plans = sum(is_plan(f) for v in studies.values() for f in v["files"])
     n_pages = sum(is_page(f) for v in studies.values() for f in v["files"])
     out = [f"Searched: {n_pages} pages" + (f", {n_plans} plans" if plans else "") + "."]
@@ -204,30 +222,34 @@ def report(root: Path, query_arg: str, top: int, plans: bool, prs: Path | None, 
         out.append(f"Open pull requests: NOT searched, {prs} does not exist.")
     else:
         hours = ((now or datetime.now(timezone.utc)) - snapshot["captured"]).total_seconds() / 3600
-        shown = {h["study"] for h in hits[:top]}
-        listed = sum(bool(studies[s]["prs"]) for s in shown)
         out.append(f"Open pull requests: {len(snapshot['pull_requests'])} of {plain(snapshot['repository'])} searched, "
-                   f"snapshot of {snapshot['captured']:%Y-%m-%d %H:%M} UTC, {listed} of the studies below have one.")
+                   f"snapshot of {snapshot['captured']:%Y-%m-%d %H:%M} UTC.")
+        if snapshot.get("missing"):
+            out.append(f"  INCOMPLETE SNAPSHOT: {len(snapshot['missing'])} items could not be read, first {plain(snapshot['missing'][0])}")
         if hours > OLD_HOURS or hours < -1:
             out.append(f"  OLD SNAPSHOT: {hours:.0f} hours. Make a new one, others open pull requests every hour." if hours > 0
                        else "  The snapshot is from the future. Check the clock.")
     if skip:
         out.append(f"Left out as the study of the query itself: {skip}")
-    out.append(f"Top {len(hits[:top])} closest prior studies ({pws.SHORT_MODE if short else pws.LONG_MODE}):")
-    for h in hits[:top]:
-        study = studies[h["study"]]
-        out.append(f"  {h['score']:.4f} (3g={h['shingle3']:.4f}, tok={h['token_score']:.4f})  {h['shown']}  |  {h['title']}")
-        others = [f for f in study["files"] if f != h["shown"]]
-        if others:
-            out.append("      same study: " + ", ".join(others[:4]) + (f" and {len(others) - 4} more" if len(others) > 4 else ""))
-        for pr in study["prs"]:
-            out.append(f"      open pull request #{pr['number']} at {pr['head']}: {pr['url']}")
-        ids = sorted({i for i in study["ids"] if i})
-        if len(ids) > 1:
-            out.append("      its files give different IDs: " + ", ".join(ids))
-    left = hits[top:]
-    if hits[:top] and left and left[0]["score"] == hits[top - 1]["score"]:
-        out.append(f"  (+{sum(h['score'] == hits[top - 1]['score'] for h in left)} more tied at {hits[top - 1]['score']:.4f})")
-    if hits:
-        out.append("Read the closest ones. Then write down what differs in your test (sample, rival, information, rule) and which result would change theirs.")
+    lists = [("studies with a page", [x for x in texts if is_page(x[1])])]
+    if plans:
+        lists.append(("studies with a plan and no page", [x for x in texts if is_plan(x[0])]))
+    if snapshot:
+        lists.append(("open pull requests on other studies", [x for x in texts if x[0].startswith("#")]))
+    any_hit, seen = False, {skip}
+    for name, some in lists:
+        if name.startswith("open"):                  # not again what stands above under its study
+            above = {f"#{pr['number']}" for s in seen if s for pr in studies[s]["prs"]}
+            some = [x for x in some if x[0] not in above]
+        hits = rank(words(some), query, short, skip)
+        any_hit |= bool(hits)
+        out.append(f"\nTop {len(hits[:top])} closest {name} ({pws.SHORT_MODE if short else pws.LONG_MODE}):" if hits else f"\nNo match among {name}.")
+        for h in hits[:top]:
+            seen.add(h["study"])
+            out += entry(h, studies.get(h["study"]) or next(v for v in studies.values() if h["study"] in {f"#{pr['number']}" for pr in v["prs"]}))
+        left = hits[top:]
+        if hits[:top] and left and left[0]["score"] == hits[top - 1]["score"]:
+            out.append(f"  (+{sum(h['score'] == left[0]['score'] for h in left)} more tied at {left[0]['score']:.4f})")
+    if any_hit:
+        out.append("\nRead the closest ones. Then write down what differs in your test (sample, rival, information, rule) and which result would change theirs.")
     return out

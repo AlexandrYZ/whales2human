@@ -2,6 +2,7 @@
 
     python3 -I tools/prior-plans/measure.py [--pairs pairs.csv]      # some minutes, about 2 GB of memory
     python3 -I tools/prior-plans/measure.py --groups      # 40 plans joined to a page, to be read by hand
+    python3 -I tools/prior-plans/measure.py --prs FILE    # open plans that name another open request first
 """
 import argparse
 import csv
@@ -78,11 +79,31 @@ def one(job, lists):
     return row
 
 
+def requests(file):
+    """Does the plan of an open request find the other open request that it names first?"""
+    snapshot = studies.read_snapshot(file)
+    texts, _ = studies.load(ROOT, False, snapshot)
+    ready = list(studies.words(t for t in texts if t[0].startswith("#")))
+    numbers, places = {pr["number"] for pr in snapshot["pull_requests"]}, []
+    for pr in snapshot["pull_requests"]:
+        for plan in pr["plans"]:
+            named = [int(n) for n in re.findall(r"(?:/pull/|#)(\d+)", plan["text"]) if int(n) != pr["number"]]
+            if (ROOT / plan["path"]).exists() or not named or named[0] not in numbers or len(bare(plan["text"]).split()) < 30:
+                continue
+            places.append(place(studies.rank(ready, bare(plan["text"]), False, f"#{pr['number']}"), f"#{named[0]}"))
+            print(f"  #{pr['number']} names #{named[0]} first: place {places[-1]} of {len(numbers) - 1}")
+            break
+    print(f"{len(numbers)} open requests of {snapshot['captured']:%Y-%m-%d %H:%M} UTC, {len(places)} such plans, among the first {FIRST}: {sum(1 <= p <= FIRST for p in places)}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--pairs", type=Path)
     parser.add_argument("--groups", action="store_true")
+    parser.add_argument("--prs", type=Path)
     args = parser.parse_args()
+    if args.prs:
+        return requests(args.prs)
     texts, found = studies.load(ROOT, True, None)
     where = {f: s for s, v in found.items() for f in v["files"]}
     if args.groups:
