@@ -1,6 +1,6 @@
-# NEW · Take the ship's engine out before the search for whale clicks: the first filter misses one mark, the mended one holds all four
+# T-5337 · Take the ship's engine out before the search for whale clicks: the first filter misses one mark, the mended one holds all four
 
-31 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [First plan](../experiments/engine-filter/plan.md) · [Second plan](../experiments/engine-filter/plan-close.md) · [Replay](../experiments/README.md#the-engine-filter)
+31 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#5337](https://github.com/DenisSergeevitch/whales2human/pull/5337) · [First plan](../experiments/engine-filter/plan.md) · [Second plan](../experiments/engine-filter/plan-close.md) · [Replay](../experiments/README.md#the-engine-filter)
 
 **A ship's engine beats many times a second. Our echo tools can take one beat for a whale's click and the next beat for its echo. So a filter now listens for the engine first and takes its sounds out, and only then the search for whales begins. We tested it twice on ships that the project had already reported off the United States. Each time the plan, the programs and the list were public before a recording of the test was read.**
 
