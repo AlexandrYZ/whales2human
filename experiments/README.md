@@ -73194,3 +73194,17 @@ python3 -IB allocation.py "$D" | diff -u allocation.txt -
 python3 -IB audit.py "$D" | diff -u audit.txt -
 python3 -IB review.py "$D" | diff -u review.txt -
 ```
+
+## Matching after stillness
+
+[T-5300](../theories/failed/still-matches.md) · [#5300](https://github.com/DenisSergeevitch/whales2human/pull/5300) · @khakhulin with OpenAI Codex.
+[Instructions and hashes](still-matches/) for the [T-5072 follow-up](still-bouts/).
+Set `D` to the external directory holding S19A/ and S06/. Expect 328 eligible
+ends, 15 pairs, a minimum of +1.064 m with all three limits and empty diffs.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -IB experiments/still-matches/test.py
+python3 -IB experiments/still-matches/score.py "$D" | diff -u experiments/still-matches/results.txt -
+python3 -IB experiments/still-matches/audit.py "$D" | diff -u experiments/still-matches/audit.txt -
+```
