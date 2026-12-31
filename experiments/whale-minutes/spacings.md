@@ -61,6 +61,14 @@ In this folder, with numpy and pandas, in five seconds:
 python3 -B spacings.py tell | cmp - spacings.txt && echo "the same as here"
 ```
 
+**From the sound itself,** five recordings of 115 MB, half a minute, with numpy, pandas, scipy, numba and soundfile:
+
+```sh
+python3 -B spacings_sample.py
+```
+
+[spacings-sample.csv](spacings-sample.csv) has the address at NOAA, the size and the SHA-256 of each, and nothing is read before the hash is right. Two are those of 20 July 2023 at 00:41 and 01:01 above, three are small ones from other places. [listen.py](listen.py) finds the clicks, [spacings.py](spacings.py) the peaks, and all six tracks come out as in `peaks.csv.gz`. The one of 00:21 does not to the last digit: 7.566 ms and 8.9 times the scatter, in place of 7.565 and 9.4. The lean of this recorder was measured again after we had listened, and 166 of the 168 clicks of its track stayed.
+
 And #5128, in ten seconds, from a copy of its own at the commit that we used:
 
 ```sh
