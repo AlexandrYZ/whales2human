@@ -35727,6 +35727,14 @@ With your own readings the numbers will differ. Per-view values are not
 committed: S19A and S04 carry no dataset licence, so only aggregates are
 published.
 
+## T-5095 · Which marked train comes next?
+
+[Replay](may-next-start/README.md) · [Plan](may-next-start/plan.md) · [#5095](https://github.com/DenisSergeevitch/whales2human/pull/5095). Count changes in two S04 overlaps.
+
+```sh
+python3 -IB experiments/may-next-start/count.py
+```
+
 ## Two-tag arrival labels
 
 [Page](../theories/current/two-tag-labels.md) · [plan and attempts](two-tag-labels-plan.md) ·
@@ -73206,3 +73214,5 @@ python3 -IB allocation.py "$D" | diff -u allocation.txt -
 python3 -IB audit.py "$D" | diff -u audit.txt -
 python3 -IB review.py "$D" | diff -u review.txt -
 ```
+
+[T-5318 · Do echo comparisons use fits from the outcome they are meant to test?](separate-windows/README.md) · [#5318](https://github.com/DenisSergeevitch/whales2human/pull/5318) · [Plan](separate-windows/plan.md) · [Two readers](separate-windows/results.txt) agree on the shared fits. A positive excess does not persist across panels.
