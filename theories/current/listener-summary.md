@@ -37,6 +37,7 @@
 | | leave a fainter echo track at a coda? | Across 167 paired starts, strength fell by 0.199 units against two minutes earlier and by 0.211 counting each end separately. With a measured caller echo and separated tracks, only 13 pairs remained, six fainter and seven stronger. The listener is uncertain. | [T-2886 pairing audit](echo-pair-selection.md) |
 | | already be rising before the first click? | Seven of 18 rises retained half a metre gained before the listed start. Six survive all tested one-second shifts. | [Earlier rises](../../experiments/rise-prefix/README.md) |
 | | go deeper after 30 s at nearly constant depth? | Adding 2 m to prior movement lost on 36 of 38 calls. In a separate 15-pair comparison, the tag ended deeper relative to trend after other-labelled calls than after wearer-labelled calls under all schedules matching as closely overall per tag on five dates. Omitting 2 March allowed a reversal. | [T-5072 follow-up](../failed/still-bouts.md), [T-5300](../failed/still-matches.md) |
+| | follow the caller’s speed change after a shorter repeat? | On three dates the lowest error kept all weight on the recipient’s own change. One burst deletion reversed the pooled comparison. | [Speed mixture](../../experiments/speed-mixture/README.md) |
 | | move two metres sooner after a coda with tighter final gaps? | Travel and mean rate ranked 69.0% correctly. Adding the gap ratio gave 67.8% on five dates. | [T-5072 first crossing](../failed/still-exit.md) |
 | **has a coda listed on a second submerged recorder** | begin a deep dive? | With the 50 m split, only six of 172 marked windows share a date and companion depth class with a departure. On a clock using only the past the second recorder adds eight windows on two dates, none with a crossing. Who called and what the whale heard remain uncertain. | [T-4928](../failed/wet-recorder.md), [T-1577](next-move.md), [T-2863](dive-risk.md) |
 | **catches prey (buzz)** | make any next move? | Not shown. p = .30 in 2019 with clocks corrected, .13 in 2005 (.40 counting three tests) | [T-1655](../failed/buzz-next-move.md) |
@@ -86,7 +87,11 @@
 
 **Companion depth, 31 December 2026.** [Tempo correction](../failed/companion-tempo-step.md) increased ten-second depth error on each of three paired dates. Only one of 57 codas gave a different direction from always correcting toward the caller.
 
+**Shorter repeats on other pairs, 31 December 2026.** The [Speed transfer](../../experiments/speed-transfer/README.md) lost at nominal timing on 83 calls. Both dates allow either sign within their camera margins. On 114 rotating labels by one call beat the actual labels across the range.
+
 **Companion coda and vertical gap, 29 December 2026.** The gap closed by at least 10 m in 41 of 57 deep, separated windows on three reused Dominica dates. Continuing both animals' pre-coda movements also crossed 10 m in every one. Measure each wearer's own movement against its preceding trajectory and verify sound arrival on new synchronized tags. [T-4219 attribution audit](../../experiments/deep-coda-gap-attribution/README.md)
+
+**Earlier repeats, 31 December 2026.** [Previous repeat](../../experiments/repeat-lag/README.md) helped on 114, but the recipient’s own movement won on each of the other four dates at nominal alignment. The advantage on 114 can reverse after removing a burst.
 
 **Thirty seconds before the first click, 31 December 2026.** On those same three dates, [Advance forecasts](../../experiments/pre-coda-closure/README.md) using both previous trajectories classified 41 closures and 16 non-closures at nominal alignment. The average absolute error in the amount was 26.61 m. A different allowed camera offset can produce a false alarm. The windows are selected retrospectively. See [the two clock exceptions](../../experiments/pre-coda-closure/audit.txt) and [#5245](https://github.com/DenisSergeevitch/whales2human/pull/5245).
 
