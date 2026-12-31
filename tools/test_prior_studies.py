@@ -1,0 +1,199 @@
+"""Offline tests for prior_studies.py, pr_snapshot.py and the options --plans and --prs. All texts are invented."""
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest import mock
+
+TOOLS = Path(__file__).resolve().parent
+sys.path.insert(0, str(TOOLS))
+import pr_snapshot  # noqa: E402
+import prior_studies as ps  # noqa: E402
+import prior_work_scan as pws  # noqa: E402
+
+FILES = {
+    "discoveries/README.md": "# Index of purple buoys\n",
+    "discoveries/closing.md": "# A slowdown near the end\n\nT-11 · Long gaps come late.\n",
+    "theories/current/tide-pace.md": "# Tide and pace\n\nT-21 · [Plan](../../experiments/tide-pace/plan.md)\n\nDoes the tide change the pace of clicks?\n",
+    "theories/failed/moon.md": "# Moon phase\n\nT-31 · [Plan](../../experiments/lunar-plan.md) · Whales under a full moon.\n",
+    "theories/failed/order.md": "# Order of forms\n\nT-41 · Which form comes first?\n",
+    "experiments/tide-pace/plan.md": "# T-22 Plan for tide and pace\n\nCompare ebb and flood at one recorder.\n",
+    "experiments/tide-pace/PLAN-2.md": "# Second plan\n\nThe same at slack water.\n",
+    "experiments/lunar-plan.md": "# Plan\n\nIllumination of the lunar disc against hourly detections.\n",
+    "experiments/purple-buoy/plan.md": "# Plan: purple buoys\n\nDo purple buoys keep recorders from drifting apart?\n",
+    "experiments/purple-buoy/plan-2.md": "# Plan 2\n\nThe purple buoys again with a heavier anchor.\n",
+    "experiments/purple-buoy/order-plan.md": "# Plan: sequence\n\nIn which sequence were anchors dropped?\n",
+    "experiments/purple-buoy/README.md": "# Results on purple buoys\n",
+    "experiments/purple-buoy/explanation.md": "# Not one of them\n",
+}
+PRS = [
+    dict(number=71, title="[T-71] Kelp hides echoes", url="https://example.org/71", head="a" * 40, files=["experiments/kelp/plan.md"],
+         plans=[dict(path="experiments/kelp/plan.md", text="# Plan: kelp\n\nDoes a kelp forest hide the seabed echo?\n")]),
+    dict(number=72, title="[T-29] Tide and pace, a second look", url="https://example.org/72", head="b" * 40,
+         files=["theories/current/tide-pace.md", "experiments/tide-pace/plan.md"],
+         plans=[dict(path="experiments/tide-pace/plan.md", text="# T-22 Plan for tide and pace\n\nCompare ebb, flood and storm surge.\n")]),
+    dict(number=73, title="Notes on\x1b[31m many\npages", url="https://example.org/73", head="c" * 40,
+         files=["theories/failed/moon.md", "theories/failed/order.md"], plans=[]),
+]
+NOW = datetime(2026, 12, 31, 12, tzinfo=timezone.utc)
+
+
+class Fixture(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = (Path(folder.name) / "repo").resolve()
+        for name, text in FILES.items():
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        self.snap = self.root.parent / "open.json"
+        self.save()
+
+    def save(self, captured="2026-12-31T10:00:00Z", prs=PRS):
+        self.snap.write_text(json.dumps(dict(repository="some/where", captured=captured, pull_requests=prs)), encoding="utf-8")
+
+    def ask(self, query, plans=True, prs=True, top=3):
+        return "\n".join(ps.report(self.root, query, top, plans, self.snap if prs is True else prs, NOW))
+
+
+class Studies(Fixture):
+    def test_a_study_with_only_a_plan_is_found_and_only_with_plans(self):
+        self.assertIn("experiments/purple-buoy/plan.md", self.ask("do purple buoys keep recorders from drifting", prs=None).split("Top")[1].splitlines()[1])
+        old = pws.query_prior_work(self.root, "purple buoys drifting anchors")[0]
+        self.assertEqual(old, [])
+
+    def test_names_of_plans(self):
+        for name in ("plan.md", "PLAN.md", "plan-2.md", "PLAN-2.md", "order-plan.md", "order_plan_3.md"):
+            self.assertTrue(ps.is_plan(f"experiments/x/{name}"), name)
+        for name in ("explanation.md", "plane.md", "planted.md", "plan.txt", "airplan.md", "README.md"):
+            self.assertFalse(ps.is_plan(f"experiments/x/{name}"), name)
+        self.assertFalse(ps.is_plan("tools/plan.md"))
+
+    def test_page_plans_and_request_are_one_study(self):
+        out = self.ask("tide and pace compare ebb flood storm surge", top=9)
+        self.assertEqual(out.count("Tide and pace") + out.count("Plan for tide and pace") + out.count("Second plan"), 1)
+        self.assertIn("open pull request #72 at bbbbbbbbbb: https://example.org/72", out)
+        for name in ("theories/current/tide-pace.md", "experiments/tide-pace/plan.md", "experiments/tide-pace/PLAN-2.md"):
+            self.assertIn(name, out)
+
+    def test_different_ids_stay_visible(self):
+        self.assertIn("its files give different IDs: T-21, T-22, T-29", self.ask("tide and pace"))
+        self.assertNotIn("T-31, ", self.ask("illumination of the lunar disc", prs=None))
+
+    def test_a_plan_goes_with_the_page_that_links_to_it(self):
+        out = self.ask("illumination of the lunar disc", prs=None)
+        self.assertIn("experiments/lunar-plan.md  |  Plan\n      same study: theories/failed/moon.md", out)
+
+    def test_plans_of_one_folder(self):
+        _, studies = ps.load(self.root, True, None)
+        self.assertEqual(studies["experiments/purple-buoy/plan.md"]["files"], ["experiments/purple-buoy/plan-2.md", "experiments/purple-buoy/plan.md"])
+        self.assertEqual(studies["experiments/purple-buoy/order-plan.md"]["files"], ["experiments/purple-buoy/order-plan.md"])
+        self.assertEqual(studies["theories/failed/order.md"]["files"], ["theories/failed/order.md"])
+
+    def test_no_file_is_in_two_studies(self):
+        _, studies = ps.load(self.root, True, ps.read_snapshot(self.snap))
+        files = [f for s in studies.values() for f in s["files"]]
+        self.assertEqual(len(files), len(set(files)))
+        self.assertEqual(sorted(p["number"] for s in studies.values() for p in s["prs"]), [71, 72, 73])
+
+    def test_the_query_leaves_out_its_own_study(self):
+        out = self.ask("experiments/tide-pace/plan.md", top=20)
+        self.assertIn("Left out as the study of the query itself: theories/current/tide-pace.md", out)
+        self.assertNotIn("PLAN-2.md", out)
+
+    def test_same_scores_as_the_old_search_on_pages(self):
+        for query, short in (("tide and pace of clicks", True), ("which form comes first when whales click " * 8, False)):
+            old, mode, _ = pws.query_prior_work(self.root, query, top_k=9)
+            new = ps.rank(ps.words(ps.load(self.root, False, None)[0]), query, short)
+            self.assertEqual([(h["path"], h["score"], h["shingle3"], h["token_score"]) for h in old],
+                             [(h["study"], h["score"], h["shingle3"], h["token_score"]) for h in new])
+            self.assertEqual(mode == pws.SHORT_MODE, short)
+
+
+class Snapshots(Fixture):
+    def test_an_open_plan_from_another_branch(self):
+        self.assertFalse((self.root / "experiments/kelp").exists())
+        out = self.ask("does a kelp forest hide the seabed echo")
+        self.assertIn("#71 experiments/kelp/plan.md  |  Plan: kelp", out.split("Top")[1].splitlines()[1])
+        self.assertIn("open pull request #71 at aaaaaaaaaa: https://example.org/71", out)
+
+    def test_missing_snapshot_and_no_hit_read_differently(self):
+        none = self.ask("slowdown", prs=None)
+        gone = self.ask("slowdown", prs=self.root.parent / "gone.json")
+        empty = self.ask("slowdown")
+        self.assertIn("NOT searched, no snapshot given", none)
+        self.assertIn("gone.json does not exist", gone)
+        self.assertIn("Open pull requests: 3 of some/where searched, snapshot of 2026-12-31 10:00 UTC, 0 of the studies below", empty)
+        self.assertNotIn("NOT searched", empty)
+
+    def test_old_snapshot(self):
+        self.assertNotIn("OLD", self.ask("tide"))
+        self.save("2026-12-29T12:00:00Z")
+        self.assertIn("OLD SNAPSHOT: 48 hours", self.ask("tide"))
+        self.save("2027-01-02T12:00:00Z")
+        self.assertIn("from the future", self.ask("tide"))
+
+    def test_damaged_snapshot_stops(self):
+        for text in ("{", "[]", '{"repository": "a/b", "captured": "2026-12-31T10:00:00", "pull_requests": []}',
+                     '{"repository": "a/b", "captured": "2026-12-31T10:00:00Z", "pull_requests": [{"number": 1}]}'):
+            self.snap.write_text(text, encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                self.ask("tide")
+
+    def test_a_title_cannot_draw_on_the_screen(self):
+        out = self.ask("notes on many pages")
+        self.assertIn("Notes on [31m many pages", out)
+        self.assertNotIn("\x1b", out)
+
+    def test_collector(self):
+        asked = []
+
+        def gh(*args):
+            asked.append(args)
+            if args[0] == "pr":
+                return json.dumps([dict(number=5, title="[NEW] Kelp", url="https://example.org/5", headRefOid="d" * 40,
+                                        files=[dict(path=p) for p in ("experiments/kelp/plan.md", "experiments/kelp/old-plan.md", "experiments/kelp/run.py", "LOG.md")])])
+            if "old-plan" in args[-1]:
+                raise RuntimeError("HTTP 404")
+            return "# Plan: kelp\n"
+        data, missing = pr_snapshot.snapshot("some/where", gh)
+        self.assertEqual(data["pull_requests"][0]["plans"], [dict(path="experiments/kelp/plan.md", text="# Plan: kelp\n")])
+        self.assertEqual(missing, ["#5 experiments/kelp/old-plan.md: HTTP 404"])
+        self.assertFalse(any("run.py" in " ".join(a) for a in asked))
+        self.snap.write_text(json.dumps(data), encoding="utf-8")
+        self.assertIn("#5 experiments/kelp/plan.md", self.ask("plan about kelp"))
+
+    def test_collector_keeps_the_snapshot_out_of_the_repository(self):
+        with mock.patch.object(pr_snapshot, "gh", side_effect=AssertionError("asked GitHub")), \
+                contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            pr_snapshot.main([str(TOOLS / "open.json")])
+
+
+class CommandLine(Fixture):
+    def run_tool(self, *args):
+        return subprocess.run([sys.executable, "-I", str(TOOLS / "prior_work_scan.py"), "--root", str(self.root), *args],
+                              cwd=self.root.parent, capture_output=True, text=True, encoding="utf-8", check=False)
+
+    def test_options(self):
+        new = self.run_tool("--query", "purple buoys", "--plans", "--prs", "open.json")
+        self.assertEqual(new.returncode, 0, new.stderr)
+        self.assertIn("Searched: 4 pages, 6 plans.", new.stdout)
+        self.assertIn("experiments/purple-buoy/plan.md", new.stdout)
+        self.assertEqual(self.run_tool("--plans").returncode, 2)
+
+    def test_without_the_options_nothing_changes(self):
+        out = self.run_tool("--query", "tide pace").stdout
+        self.assertEqual(out.splitlines()[0], "Top 1 closest prior studies (0.5*3-gram containment + 0.5*IDF-weighted token containment):")
+        self.assertNotIn("experiments", out)
+
+
+if __name__ == "__main__":
+    unittest.main()
