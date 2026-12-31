@@ -34,8 +34,9 @@ def by_hand():
     whales = whales.merge(beats, how="left", on=["recorder", "recording", "whale"], validate="one_to_one")
     double = whales.recorder.str.startswith("VAC") & (whales.interval >= 1.4) & (whales.low >= 0.9)
     double |= (whales.uneven >= 8) & (whales.pop("power") >= 6)  # or a propeller
-    share = whales[~double].groupby(["recorder", "day"]).pulses.transform(lambda x: x.notna().mean())
-    whales.loc[share.index[(whales.kind[share.index] == "sperm") & (share < 0.15)], "kind"] = ""
+    share = whales[~double].groupby(["recorder", "day"]).pulses.agg(lambda x: x.notna().mean())
+    share = pd.MultiIndex.from_frame(whales[["recorder", "day"]]).map(share.to_dict())
+    whales.loc[(whales.kind == "sperm") & ~(share >= 0.15), "kind"] = ""
     likely = (whales.kind != "other") & (whales.fit >= 70) & ~double
     return whales, likely, likely & (whales.uneven >= 0.5) & (whales.uneven < 10) & (whales.steady >= 60)
 
@@ -67,8 +68,7 @@ class WhaleMinutes(unittest.TestCase):
         pd.testing.assert_frame_equal(w[old.columns.drop(["kind", *PLACE])], old.drop(columns=["kind", *PLACE]))
         same = w.recorder.ne(wm.DEEPER)
         pd.testing.assert_frame_equal(w.loc[same, PLACE], old.loc[same, PLACE])
-        machine = w.double | w.propeller
-        pd.testing.assert_series_equal(w.kind[~machine], old.kind[~machine])
+        pd.testing.assert_series_equal(w.kind, old.kind)
         self.assertTrue(w.likely.eq(likely).all() and w.paced.eq(paced).all())
         self.assertEqual([len(w), w.likely.sum(), w.paced.sum()], [15832, 15420, 13339])
 

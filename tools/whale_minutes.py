@@ -90,7 +90,7 @@ def whales():
     # The double click of Virginia Canyons is no hunting whale. 19 days were `sperm` by these clicks alone
     w["double"] = w.place.eq("Virginia Canyons") & w.interval.ge(1.4) & w.low.ge(0.9)
 
-    # The propeller of a ship: uneven clicks that all lie on one fine beat. tools/whale-minutes.md#some-are-the-propeller-of-a-ship
+    # The propeller of a ship: uneven clicks whose times favour one fast beat. tools/whale-minutes.md#some-are-the-propeller-of-a-ship
     beats = pd.read_csv(DATA / "beats.csv.gz", usecols=[*RECORDING, "whale", "power"], dtype={"recorder": str})
     w = w.merge(beats, on=[*RECORDING, "whale"], how="left", validate="one_to_one")
     whole(w.power, "beats.csv.gz")

@@ -1,10 +1,10 @@
 """Which whales of the tables are the propeller of a ship? The clicks of a whale come every half second or so, and each interval differs a little from the one before. The noise of a propeller swells and
-fades 4 to 42 times a second. The finder takes some of these peaks for clicks, two in a second or so, and they all lie on one fine beat. Page: tools/whale-minutes.md#some-are-the-propeller-of-a-ship
+fades 4 to 42 times a second. The finder takes some of these peaks for clicks, two in a second or so, and their times favour one fast beat. Page: tools/whale-minutes.md#some-are-the-propeller-of-a-ship
 
   python3 beat.py tell           the numbers of the page, from beats.csv.gz, in seconds
   python3 beat.py sound [N]      a check on the sound itself: does it beat between the clicks, too? For the first N whales of each side in beats-sample.csv, 110 MB for each N, or for all 44, 1.2 GB.
                                  Each file is held against its SHA-256 before it is read, and none is kept. Stops if a number is not the one of beats-sample.csv
-  python3 beat.py echoes         the one test of T-4607 (@Tenischev) that hangs on such recordings: whales found at equal reliability by the old and the new echo tool, with them and without, in seconds
+  python3 beat.py echoes         the condition of T-4607 (@Tenischev) that hangs on such recordings: whale-minutes found at equal reliability by the old and the new echo tool, with them and without, in seconds
   python3 beat.py read CLICKS    how beats.csv.gz was made: the best beat of each whale, from the clicks of the release `whale-minutes` in the folder CLICKS (870 MB, 6 minutes)
   python3 beat.py draw CLICKS FILES.json    how the sample was drawn. FILES.json is the list that listen.py makes
 
@@ -29,7 +29,7 @@ KEY, NAMES = ["recorder", "recording", "whale"], dict(recorder=str, recording=st
 HERTZ = np.arange(4, 42.001, 0.02)
 PIECE, LEAST = 20.0, 6  # seconds, and clicks that a piece needs
 SHIFT, TIMES = 0.125, 5  # by up to so many seconds each click is moved to see what chance gives, and how often
-UNEVEN, STRONG = 8, 6  # the rule: neighbouring intervals differ by 8% or more in the middle, and the beat has six times the power of clicks at random
+UNEVEN, STRONG = 8, 6  # the rule: neighbouring intervals differ by 8% or more in the middle, and the best beat has a power of 6.00 or more, with the two decimals of beats.csv.gz
 CLEAR = 20  # power from which we say that the sound has the beat
 
 
@@ -106,7 +106,7 @@ def draw(folder, listed):
 
 def tell():
     w = table()
-    print(f"{len(w):,} whales. Of {TIMES * len(w):,} copies with each click moved by up to {1000 * SHIFT:.0f} ms the best beat has a power of {w.chance.max():.1f} at most")
+    print(f"{len(w):,} whales. Of {TIMES * len(w):,} copies with each click moved by up to {1000 * SHIFT:.0f} ms the best beat has a power of {w.chance.max():.2f} at most")
     for title, some in ((f"neighbouring intervals differ by {UNEVEN}% or more in the middle", w.uneven.ge(UNEVEN)), ("they differ by less", ~w.uneven.ge(UNEVEN))):
         n = np.histogram(w[some].power, bins=[0, 3, 4, 5, 6, 10, 20, 100])[0]
         print(f"  {title}: {some.sum():,} whales. Power under 3 {n[0]:,}, 3 to 4 {n[1]}, 4 to 5 {n[2]}, 5 to 6 {n[3]}, 6 to 10 {n[4]}, 10 to 20 {n[5]}, 20 or more {n[6]}")
@@ -170,7 +170,7 @@ def sound(count):
             here = between(raw, r.first, r.last, t.get_group((r.recorder, r.recording, r.whale)).to_numpy(), r.hertz)
             if here != (r.sound_there, r.sound_best):
                 raise SystemExit(f"{r.recorder} {r.recording}: {here} here, {(r.sound_there, r.sound_best)} in beats-sample.csv")
-            print(f"{side:10} {r.recorder:12} {r.recording}, SHA-256 right: the clicks beat {r.hertz:.2f} times a second, power {r.power:.1f}. The sound between them has power {here[0]} there, {here[1]} at its best beat")
+            print(f"{side:10} {r.recorder:12} {r.recording}, SHA-256 right: the clicks beat {r.hertz:.2f} times a second, power {r.power:.2f}. The sound between them has power {here[0]} there, {here[1]} at its best beat")
 
 
 def echoes():
