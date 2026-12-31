@@ -9511,3 +9511,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-31 · @vectorvp · [#5409](https://github.com/DenisSergeevitch/whales2human/pull/5409) · No discovery changed and the progress bar is unchanged. [The test of the short fault list](tools/borrowed-faults.md#repeated-with-corrected-answers) is repeated with corrected answers and still fails. The [search for copied code](tools/prior-work-scan.md) no longer stops at broken links. It says nothing about whales.
 2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5412](https://github.com/DenisSergeevitch/whales2human/pull/5412) · No discovery changed. T-5076 [Catalogue holdouts](experiments/gap-catalogue/README.md) show a 0.00104 reduction in error that changes sign on dropping one test. Reused summaries leave the progress bar unchanged.
 
+2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5413](https://github.com/DenisSergeevitch/whales2human/pull/5413) · No discovery changed. [T-5278 · Cross A02 pause](experiments/cross-pause/README.md) checks alignment around one outage in two copies of one recording. No independent arrival or behavior was measured.
+
