@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+
+2026-12-31 · @SeiOkami · [#5308](https://github.com/DenisSergeevitch/whales2human/pull/5308) · [T-2543 · Galápagos fluke-up timing and provenance](experiments/recheck-galapagos-fluke-followup/README.md). No discovery changed. The visual coverage gate yielded one compatible onset and zero compatible controls. Exact fluke-up counts changed in 157 of 161 positive multi-bin source keys. The result is a check of annotations on reused survey dates.
