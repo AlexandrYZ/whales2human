@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4816 · Elapsed time between qualifying deep segments vs. next-segment maximum depth (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-elapsed-gap-vs-next-depth-max.md) · [Frozen plan](s429c-seg-elapsed-gap-vs-next-depth-max/plan.md) · [Score](s429c-seg-elapsed-gap-vs-next-depth-max/score.py) · [Independent check](s429c-seg-elapsed-gap-vs-next-depth-max/check.py) · [PR #4816](https://github.com/DenisSergeevitch/whales2human/pull/4816)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-elapsed-gap-vs-next-depth-max/score.py --self-test
+python3 experiments/s429c-seg-elapsed-gap-vs-next-depth-max/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-elapsed-gap-vs-next-depth-max.json"
+python3 experiments/s429c-seg-elapsed-gap-vs-next-depth-max/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-elapsed-gap-vs-next-depth-max.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0233` (`p=0.5815`, `86` units, `1024` items), `CHECK_PASS max_diff=8.674e-18`.
+
 ### T-4812 · Within-segment ICI IQR vs. segment duration in deep foraging segments (S429C) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s429c-seg-ici-iqr-vs-dur.md) · [Frozen plan](s429c-seg-ici-iqr-vs-dur/plan.md) · [Score](s429c-seg-ici-iqr-vs-dur/score.py) · [Independent check](s429c-seg-ici-iqr-vs-dur/check.py) · [PR #4812](https://github.com/DenisSergeevitch/whales2human/pull/4812)
