@@ -1,0 +1,14 @@
+id,table,column,was,now,found_by,why
+A17,promises.csv,open_then,,yes,@DenisSergeevitch,plan in a request that was open on 24 December
+A46,promises.csv,open_then,,yes,@DenisSergeevitch,plan in a request that was open on 24 December
+A77,promises.csv,open_then,,yes,@DenisSergeevitch,plan in a request that was open on 24 December
+A13,places.csv,tested,Blake Escarpment; Savannah Deep; Wilmington,Blake Escarpment,@storozhukkk,"the rule is read at Blake Escarpment alone, the two other places stand beside it without a verdict"
+A42,outcomes.csv,passed,no,,@storozhukkk,"gate 4 asked for plants from 15 encounters under the exact rules; 12 are left, and the page says that it should not have been scored"
+A42,outcomes.csv,note,"scored, though one of its gates was not met, as the page found later","not counted. Gate 4 was not met: plants of 12 encounters where 15 were asked, found after the score. With the right plants p = .016",@storozhukkk,as above
+A42,outcomes.csv,for,,yes,@storozhukkk,"p = .016 with the right plants, looked at after the score"
+A42,outcomes.csv,against,out,no,@storozhukkk,as scored
+A49,promises.csv,test,the switch beats a tuned constant weight,a tuned constant weight beats the switch,@storozhukkk,"the difference in training was -0.0000152, for the constant. The 99% are for finding that difference"
+A49,outcomes.csv,passed,no,yes,@storozhukkk,"the test gives -0.0000335 (-0.0000402 to -0.0000267), the same direction as in training"
+A49,outcomes.csv,note,,"the page asks if the switch wins, which had not been seen. The number is for the difference seen in training, which favoured the constant",@storozhukkk,as above
+A49,outcomes.csv,against,,no,@storozhukkk,the switch did not win
+A89,all,whole row,,added,@storozhukkk,"fifth step of the plan with a verdict of its own, overlooked. Outcome known when the row was added"

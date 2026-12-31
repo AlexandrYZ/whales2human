@@ -112,3 +112,21 @@ So 79 tests count: 31 passed and 48 did not. Two wait for their score, seven wer
 **The title of this plan is too wide.** The frame holds plans *merged* since then. A20, A21, A33, A34 and A63 come from plans begun before 06:20 UTC on 24 December, in requests opened after it. They are marked `early`. They count by the frame, and the result is shown without them.
 
 The power above was worked out for all 88 tests and stays as it was.
+
+## Added on 31 December 2026, 22:31 UTC, after a second review and before I read any answer of the three new readers
+
+@storozhukkk [checked the tables](https://github.com/DenisSergeevitch/whales2human/pull/5392#pullrequestreview-6578162659) at `2668a085b` and found faults in single rows. All of them hold against the files at `ceccb33f59`:
+
+- **A49** was scored against the wrong side. Its 99% are for the difference seen in training, and that favoured the constant weight, not the switch. The test found the same.
+- **A42** should not count. Gate 4 of its plan was not met, and its page says so. T-2563 lists such tests and does not count them.
+- **A89** was missing: the fifth step of [one-against-four](../one-against-four/plan.md), with a chance and a verdict of its own.
+- **A13** is decided at Blake Escarpment alone. The two other places stand beside it without a verdict.
+- **The search** catches 639 new files with 2,432 passages, not 635 and 2,427. Four files lay in folders that my copy did not have on disk: `plan-first/README.md`, `plan-kept/README.md`, `quiet-before-ascent/protocol.md` and `secondary-arrivals/protocol.md`. I have now read their five passages. None gives a chance that a test passes.
+
+**So every row is read again.** Three new agents, each with a third of the 85 tests, have the promises without my outcomes, places and calls. For each test they say if its plan holds another one that I missed, if a gate was not met, if the promise speaks of the same direction, and which places decide the verdict.
+
+**Rules for the correction, fixed before I read their answers:**
+
+- A row changes if the words of its plan or its page ask for it by the rules above, whichever way that moves the result. I name what I do not follow.
+- The three questions, their limits and the forecasts stay. Every change since the first score stands in [corrected.csv](corrected.csv).
+- Shown, deciding nothing: the owners who used the same recordings drawn as one ([links.csv](links.csv)), whole places drawn in place of owners, and the cut by place against the one cut of .368. The second review proposed the first and the last and has their results. I have seen all three with the corrections above.

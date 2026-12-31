@@ -11,7 +11,7 @@ A09,Antarctic minke whales,humpback whales
 A10,Dominica,Blake Escarpment
 A11,Dominica,Blake Escarpment
 A12,Dominica,Dominica
-A13,Blake Escarpment,Blake Escarpment; Savannah Deep; Wilmington
+A13,Blake Escarpment,Blake Escarpment
 A14,Gulf of Mexico,Gulf of Mexico
 A15,Gulf of Mexico,Gulf of Mexico
 A16,Northeast Channel; Blake Escarpment,eastern Canada
@@ -87,3 +87,4 @@ A85,fish,Virginia Canyons
 A86,Gulf of Mexico,Dominica
 A87,Gulf of Mexico,Dominica
 A88,Blake Escarpment,Blake Escarpment; Savannah Deep; Wilmington
+A89,Blake Escarpment; Savannah Deep; Wilmington,Blake Escarpment; Savannah Deep; Wilmington

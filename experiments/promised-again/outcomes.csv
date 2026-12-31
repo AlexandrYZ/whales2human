@@ -40,14 +40,14 @@ A38,no,theories/failed/ladc-sunrise.md,"+6% (−8 to +22), where about −25% wa
 A39,no,theories/failed/lemur-next.md,"It was right in 61.3% of 305 cases, p .07, where the plan asked for .05.",experiments/lemur-next/output.txt,VERDICT: a lasting order is not shown,,,
 A40,,experiments/monterey-sizes/README.md,**It is not a test yet.**,experiments/monterey-sizes/plan-pace.md,,waits for its score,,
 A41,yes,theories/current/near-quiet.md,By the rule fixed in advance it held:,experiments/near-quiet/test.txt,-> HELD,two checks after the score leave it undecided,,no
-A42,no,theories/current/near-starts.md,"- **By the plan the reading is ""undetermined"".**",experiments/near-starts/score.txt,READING: undetermined,"scored, though one of its gates was not met, as the page found later",,out
+A42,,theories/current/near-starts.md,"- **By the plan the reading is ""undetermined"".**",experiments/near-starts/score.txt,READING: undetermined,"not counted. Gate 4 was not met: plants of 12 encounters where 15 were asked, found after the score. With the right plants p = .016",yes,no
 A43,no,theories/failed/newborn-company.md,**No large loss was seen in five families,experiments/newborn-company/output.txt,"mean +0.047, 90% range -0.058 to +0.151: NOT AS IN F",,,
 A44,yes,discoveries/newcomer-course.md,with a slope of **+0.94 (0.76 to 1.28)**,experiments/newcomer-course/test.txt,VERDICT: 1. HOLDS · 2. HOLDS,,,
 A45,yes,discoveries/newcomer-course.md,"| **2. The test, hunters 200 m deeper and more** | **+0.85 (0.73 to 1.12)** | **0.64 to 1.30** | **.0001** |",experiments/newcomer-course/test.txt,VERDICT: 1. HOLDS · 2. HOLDS,,,
 A46,no,theories/current/next-collection.md,"**By our own rule the answer is ""undecided"".**",experiments/next-collection/output.txt,VERDICT UNDECIDED,"20 of 64 readings of open rules say ""general""",yes,
 A47,no,theories/current/next-way-elsewhere.md,**The planned test cannot tell.**,experiments/next-way-elsewhere/results/score.txt,BY THE PLAN: TOO UNCERTAIN TO TELL,,,
 A48,yes,theories/current/gap-choice.md,# A switch at 0.580 beat both constant weights in simulated noise,experiments/noise-borrow/choice.txt,Beats_both supported,,,
-A49,no,theories/failed/tuned-weight.md,**The switch failed against a tuned constant.**,experiments/noise-borrow/tuned.txt,winner constant,,,
+A49,yes,theories/failed/tuned-weight.md,**The switch failed against a tuned constant.**,experiments/noise-borrow/tuned.txt,winner constant,"the page asks if the switch wins, which had not been seen. The number is for the difference seen in training, which favoured the constant",,no
 A50,yes,theories/current/two-weights.md,using two fitted weights reduced error by 0.0164% relative to one fitted constant.**,experiments/noise-borrow/two.txt,winner adaptive,,,
 A51,yes,discoveries/one-against-four.md,"| **1 Find,** both: | | | **held** |",experiments/one-against-four/recount.txt,1 false lines: 58 of 1416 = 4.1 of 100,,,
 A52,yes,discoveries/one-against-four.md,"| **2 Take out,** all five: | | | **held** |",experiments/one-against-four/recount.txt,2 lines gone: 1246 of 1275 = 97.7 of 100,,,
@@ -87,3 +87,4 @@ A85,yes,theories/current/virginia-warmth.md,**Verdict by the plan: it follows.,e
 A86,no,theories/failed/who-goes-down.md,"| **1. The caller,** after its own call: **no difference shown** |",experiments/who-turns/score.txt,VERDICT: no difference shown,,,
 A87,no,theories/failed/who-goes-down.md,"| **2. A whale whose tag recorded it,** after another's call: **no difference shown** |",experiments/who-turns/score.txt,VERDICT: no difference shown,,,
 A88,no,theories/current/whole-velocity.md,**Not shown. The planned test does not meet its rule.**,experiments/whole-velocity/test.txt,-> NOT SHOWN,"passed as first scored, by a program that broke the plan in two places",yes,
+A89,yes,discoveries/one-against-four.md,"| **All four cleaned** | same direction 95 of 100, still heard 90 | 19,980 of 20,081 = 99.5 and 20,081 of 20,528 = 97.8 | **held** |",experiments/one-against-four/count.txt,all four: yes,,,

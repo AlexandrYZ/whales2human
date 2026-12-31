@@ -5,8 +5,7 @@ score.py power          what this comparison can see; uses the promises only
 score.py check REPO     every quote stands in its plan, on its page and in the printed output at the commit of the frame
 score.py order REPO     which promises stood in the plan before its outcome was there
 score.py score [FILE]   the three questions of plan.md, and what is shown beside them
-score.py first          the same as first scored, with the three tests whose plans were in open requests on
-                        24 December. plan.md leaves such plans out, and I had overlooked them
+score.py first          the same as first scored, before the corrections in corrected.csv
 
 FILE is outcomes.csv if not named. Reading of a promise and fit of the cut are those of
 ../promised-power/score.py, imported unchanged. Only the standard library.
@@ -25,6 +24,18 @@ SEED, DRAWS, GRID = 20261231, 10000, 200
 FROZEN, FLAT = .368, .29        # of T-2563, committed before any test of this sample was read
 PLACE = {'elsewhere': .18, 'same place': .58, 'some new places': .59}
 FEW_TESTS, FEW_OWNERS = 15, 5
+
+
+def rows(name, first_score=False):
+    """a table, or the table as it stood at the first score: corrected.csv holds every change since"""
+    t = S.rows(name)
+    if first_score:
+        for c in S.rows('corrected.csv'):
+            if c['column'] == 'whole row':
+                t = [r for r in t if r['id'] != c['id']]
+            elif c['table'] == name:
+                next(r for r in t if r['id'] == c['id'])[c['column']] = c['was']
+    return t
 
 
 def group(r, places={}):
@@ -160,12 +171,12 @@ def gap(t, draws=DRAWS, seed=SEED):
 
 
 def scored(name='outcomes.csv', flip=None, first_score=False):
-    out = {o['id']: o for o in S.rows(name)}
+    out = {o['id']: o for o in rows(name, first_score)}
     t = []
-    for r in S.rows('promises.csv'):
+    for r in rows('promises.csv', first_score):
         o = out.get(r['id'])
         v = o and ((flip and o.get(flip)) or o['passed'])
-        if v in ('yes', 'no') and not r['late'] and (first_score or not r['open_then']):
+        if v in ('yes', 'no') and not r['late'] and not r['open_then']:
             t.append((r, v == 'yes'))
     return t
 
@@ -192,11 +203,13 @@ def third(t):
 
 
 def score(name='outcomes.csv', first_score=False):
-    t, rs = scored(name, None, first_score), S.rows('promises.csv')
-    out = {o['id']: o for o in S.rows(name)}
+    if first_score:
+        group.__defaults__[0].update({p['id']: p for p in rows('places.csv', True)})
+    t, rs = scored(name, None, first_score), rows('promises.csv', first_score)
+    out = {o['id']: o for o in rows(name, first_score)}
     for r in rs:
         o = out.get(r['id'], {})
-        mark = 'late' if r['late'] else 'open then' if r['open_then'] and not first_score else {'yes': 'passed', 'no': 'no pass'}.get(o.get('passed'), 'not counted')
+        mark = 'late' if r['late'] else 'open then' if r['open_then'] else {'yes': 'passed', 'no': 'no pass'}.get(o.get('passed'), 'not counted')
         print(f"{r['id']} #{r['pr']:<5}{S.read(r)[0]:.2f} {mark:12}{group(r):16}| {r['test']}")
     print('\nFIRST QUESTION')
     say('all counted tests', t)
@@ -208,6 +221,11 @@ def score(name='outcomes.csv', first_score=False):
         say(k, [x for x in t if group(x[0]) == k])
     d = middle(gap(t))
     print(f'  same place less elsewhere: 95% {d[0]:+.2f} to {d[1]:+.2f}:', 'shown' if d[0] > 0 else 'not shown')
+    if not first_score:
+        print('  f rests on the tests that have a size. The others count as passed or not, but say nothing about f:')
+        for k in 'all', 'elsewhere', 'same place', 'some new places':
+            x = [(r, y) for r, y in t if r['scale'] and k in ('all', group(r))]
+            print(f'    {k:18}{len(x):3} tests, {sum(at(r, 1) for r, _ in x):5.1f} promised, {sum(y for _, y in x):3} passed')
     print('\nTHIRD QUESTION, mean squared error')
     third(t)
     print('\nSHOWN, DECIDING NOTHING')
@@ -225,7 +243,7 @@ def score(name='outcomes.csv', first_score=False):
     say('doubtful outcomes against a pass', scored(name, 'against', first_score))
     if not first_score:
         say('without plans begun before the cutoff', [x for x in t if not x[0]['early']])
-        say('as first scored, with three open plans', scored(name, None, True))
+        say('as first scored, see corrected.csv', scored(name, None, True))
     for o in sorted({r['owner'] for r, _ in t}):
         say(f'without {o}', [x for x in t if x[0]['owner'] != o])
 
