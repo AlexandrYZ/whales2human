@@ -44,8 +44,8 @@ def audited_population():
     after = pieces[["full", "clock", "thump", "noise", "score", "clicks"]]
     valid = np.isfinite(before).all(axis=1) & np.isfinite(after).all(axis=1) & (before.full < 1000)
     pieces = pieces[valid].query("piece > 0 and full < 1000 and clock == 0 and thump < -4").copy()
-    pieces["slot"] = pieces.ts.dt.hour // 4
-    pieces["band"] = np.floor(pieces.noise / 4).astype(int)
+    pieces["slot"] = (pieces.ts.dt.hour // 4).astype("int64")
+    pieces["band"] = np.floor(pieces.noise / 4).astype("int64")
     by_group = pieces.groupby(["slot", "band", "group"]).begin.nunique().unstack(fill_value=0)
     shared = (by_group >= 10).all(axis=1)
     kept = pieces.merge(shared[shared].rename("keep").reset_index()[["slot", "band"]], on=["slot", "band"])
