@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5072 · Tempo at fixed count](still-tempo/README.md) · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · [Plan](still-tempo/plan.md) · [Pairs](still-tempo/result.txt)
+
 [T-5072 · Count versus prior movement](still-rank/README.md) · [#5246](https://github.com/DenisSergeevitch/whales2human/pull/5246) · [Plan](still-rank/plan.md) · [Scores](still-rank/result.txt)
 
 [T-5203, T-4561 timing and date audit](clan-packing-resolution-dates/results.md), [plan](clan-packing-resolution-dates/plan.md), [output](clan-packing-resolution-dates/summary.txt). With S02 under WHALES_DATA_DIR run `python3 -I experiments/clan-packing-resolution-dates/analyze.py` and `python3 -I experiments/clan-packing-resolution-dates/recount.py`. Both reproduce EXPANSION and give joint FAIL (+0.6786, p = 0.1095).
@@ -549,6 +551,12 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 [T02 · Can the sea surface explain three arrivals in 45 ms?](../theories/current/phantom-echo.md#replay-and-limits) · [Plan](phantom-echo/plan.md). The closest pair depends on the depth allowance. No loud inverted copy in 41 searches.
 
 [T-5093 · Eight marks and a quiet interval](quiet-interval/README.md) · [Plan](quiet-interval/plan.md) · [#5093](https://github.com/DenisSergeevitch/whales2human/pull/5093). Run `python3 -IB quiet.py` from `experiments/quiet-interval` for the periodic check. The replay page covers tempo, additional assumptions and the original S08 recording.
+
+[T-5291 · A shortlist for eight arrivals](one-channel-split/README.md) · [Plan](one-channel-split/plan.md) · [#5291](https://github.com/DenisSergeevitch/whales2human/pull/5291). Recount two dates, including ties and the second receiver pair.
+
+```sh
+python3 -IB experiments/one-channel-split/check.py
+```
 
 [T-3585 · Counting isolated sounds before hunting trains can change the sign](isolated-start/README.md) · [Plan](isolated-start/plan.md) · [Output](isolated-start/result.txt). The planned direction check failed. With corrected directions and 2023 omitted, including isolated candidates changed the rate difference from +0.054 to −0.108 per 100 direction-minutes. [Matched dropout audit](isolated-ray/README.md) · [Plan](isolated-ray/plan.md) · [Summary](isolated-ray/summary.txt). Seven angular separations in 107 pairs versus none after artificial gaps.
 
@@ -54565,6 +54573,19 @@ It compares each count and maximum for the selected tags, all tags,
 the first two gaps and whole runs, then checks each date omission.
 Expect `Matched 4000 counts and maxima and 14 date omissions`.
 
+### Mixed coda boundaries
+
+[T-1268 audit](../theories/current/switch-distribution.md#mixed-coda-boundaries) · [Plan](recheck-short-switch-segmentation/plan.md) · [#5284](https://github.com/DenisSergeevitch/whales2human/pull/5284)
+
+From the repository root, pass the pinned [S19A and S01 files](../theories/current/switch-distribution.md#mixed-coda-boundaries) from a directory outside the worktree. The historical project pins must be available locally.
+
+```sh
+python -I -B experiments/recheck-short-switch-segmentation/score.py ../private/retag.csv ../private/sperm-whale-dialogues.csv
+python -I -B experiments/recheck-short-switch-segmentation/check.py ../private/retag.csv ../private/sperm-whale-dialogues.csv
+```
+
+Expect the original `356 short 230 mean 242.595` guard, `300 local states`, primary deficits `+12.369369` to `+13.568569`, and `INDEPENDENT PASS 300 local states`. For a per-state comparison, use `--cases ../private/cases.json` on both commands. The scorer writes the cases and the checker reads them. Keep this derived file private.
+
 ## Reply delays and a shared clock
 
 [T-1268 methods](../theories/current/reply-clocks.md) · [Plan](reply-clocks/plan.md) ·
@@ -55846,6 +55867,8 @@ Run from the repository root. Expect 6,216 supported contrasts out of 12,887 can
 [T-1298 report and replay](../theories/current/pacific-clan-area-tempo.md#replay) · [Frozen plan](pacific-clan-area-tempo-plan.md) · [#1719](https://github.com/DenisSergeevitch/whales2human/pull/1719).
 
 Match exact catalogue forms and donor years to compare same-clan tempo from elsewhere against local other-clan tempo. On pinned S02 v2, expect 204 supported cells on 75 dates and date-balanced absolute log errors .278827 and .415021.
+
+[T-1298 outside-area follow-up](../theories/current/pacific-outside-tempo.md#replay) · [Frozen plan](recheck-pacific-outside-tempo/plan.md) · [#5288](https://github.com/DenisSergeevitch/whales2human/pull/5288). On pinned S02 v2, expect 34 comparisons on 27 dates, absolute log errors 0.284199 for the nearer other-clan donor and 0.130558 for the farther same-clan donor.
 
 ## Order arrow
 
@@ -73210,6 +73233,8 @@ The opposite array gave 1,009 matches in three blocks.
 
 [T-5232 · The same 79 matches admit zero or 43 in a gap](boat-clock/README.md) · [#5232](https://github.com/DenisSergeevitch/whales2human/pull/5232) · [Plan](boat-clock/plan.md) · [Sharp bounds](boat-clock/continuous.txt). A free search in twelve boat files cannot reach 66 of 110 withheld marks.
 
+[T-5320 · A 100 ms gap every ten seconds cannot explain the missing boat matches](click-windows/README.md) · [#5320](https://github.com/DenisSergeevitch/whales2human/pull/5320) · [Plan](click-windows/plan.md) · [Counts](click-windows/windows.txt) · [Independent bound](click-windows/inverse.txt). No systematic time within 50 ms of a ten-second boundary. Allowing every missing boundary click still gives at most 43/110.
+
 
 [T-5235 · Two lengths fit but the clicks do not verify the rows](duration-traps/README.md) · [#5235](https://github.com/DenisSergeevitch/whales2human/pull/5235) · [Plan](duration-traps/plan.md) · [Replay](duration-traps/replay.md). Two different dates can pass on the same clip. A peak test gained 48.44 points over displaced marks but failed its transfer threshold.
 
@@ -73235,5 +73260,3 @@ python3 -IB allocation.py "$D" | diff -u allocation.txt -
 python3 -IB audit.py "$D" | diff -u audit.txt -
 python3 -IB review.py "$D" | diff -u review.txt -
 ```
-
-[T-5320 · A 100 ms gap every ten seconds cannot explain the missing boat matches](click-windows/README.md) · [#5320](https://github.com/DenisSergeevitch/whales2human/pull/5320) · [Plan](click-windows/plan.md) · [Counts](click-windows/windows.txt) · [Independent bound](click-windows/inverse.txt). No systematic time within 50 ms of a ten-second boundary. Allowing every missing boundary click still gives at most 43/110.
