@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5203, T-4561 timing and date audit](clan-packing-resolution-dates/results.md), [plan](clan-packing-resolution-dates/plan.md), [output](clan-packing-resolution-dates/summary.txt). With S02 under WHALES_DATA_DIR run `python3 -I experiments/clan-packing-resolution-dates/analyze.py` and `python3 -I experiments/clan-packing-resolution-dates/recount.py`. Both reproduce EXPANSION and give joint FAIL (+0.6786, p = 0.1095).
+
 [T02 · Pending-click control choice](recheck-pending-wait-controls/README.md) · [#5168](https://github.com/DenisSergeevitch/whales2human/pull/5168). Run `python -I experiments/recheck-pending-wait-controls/check.py` to reproduce −6.517080 to +5.536237 ms on all 102 matched cases.
 
 [T-4486 · Pooling companion and hour depths](recheck-depth-hour-pooling/README.md) · [Plan](recheck-depth-hour-pooling/plan.md). Run `python -I experiments/recheck-depth-hour-pooling/score.py` and `python -I experiments/recheck-depth-hour-pooling/check.py`. Expect 1,551 forecasts and adjusted pooled gap −4.158 pp.
@@ -71,7 +73,11 @@ Expect `scored_pairs 586`, `primary 5.883821`, `shift_p 0.4050` and `VERDICT inc
 
 [T-4584 · Four-channel synthetic replay](ocean-replay/README.md) · [Plan](ocean-replay/plan.md) · [Failed primary test](ocean-replay/result.txt) · [Outage follow-up](ocean-replay/outage.txt) · [#4584](https://github.com/DenisSergeevitch/whales2human/pull/4584). From this directory run `python3 -I -B ocean-replay/run.py` and `python3 -I -B ocean-replay/outage.py`. No recordings required.
 
+[T-5190 · How many peaks survive an overlapping train?](dense-bearing-search/README.md) · @storozhukkk · [#5190](https://github.com/DenisSergeevitch/whales2human/pull/5190). [Plan](dense-bearing-search/plan.md) · [Counts](dense-bearing-search/counts.csv). Replay four hidden bearings and distinguish discarded peaks from rival decisions.
+
 [T-4992 · What does recovering joint misses cost?](joint-rescue/README.md) · @eugeneasib · [#4992](https://github.com/DenisSergeevitch/whales2human/pull/4992). Run `python3 -IB experiments/joint-rescue/recount.py` for arithmetic. The offline simulator and [randomized threshold test](joint-rescue/mixture.py) explain the weak-target limit. [Review checks](joint-rescue/review.py) compare amplitudes, fixed cutoffs and cross-platform decisions. [Track](joint-rescue/track.md) compares weak detections and timing stress. [Numerical audit](joint-rescue/dispatch.md) crosses fit and evaluation inputs. [Grid check](joint-rescue/phase.md) varies the sampling origin for Variable.
+
+[T-5188 · When does a frame boundary hide a five-click train?](stream-peak-memory/README.md) · @storozhukkk · [#5188](https://github.com/DenisSergeevitch/whales2human/pull/5188). Replay four grid positions on continuous synthetic streams and independently recount delay, repeated triggers and losses from keeping two peaks per frame. [Plan](stream-peak-memory/plan.md) · [Counts](stream-peak-memory/counts.csv).
 
 [T02 · Close arrivals on four buoys](acoustic-frontier/README.md) · [Plan](acoustic-frontier/plan.md) · [#4602](https://github.com/DenisSergeevitch/whales2human/pull/4602). Four-buoy replay with two timing tables. Separate absent marks from near ties and count late successors.
 
@@ -687,6 +693,10 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [T-3775 · The sign of a dive response](../theories/current/dive-sign.md) · [Plan](dive-sign/plan.md) · [Results](dive-sign/result.txt). Run `python3 -I experiments/dive-sign/paths.py` and `python3 -I experiments/dive-sign/check.py` with no inputs. The forward tree and separate risk calculation agree on both horizons. Four mechanisms share all 23,700 recorded probabilities.
 
+## T-5170 Do sperm whales peak in summer at Ocean Station Papa? Not shown: matched for noise, the difference in rows of clicks shrinks from 32 to 8 points
+
+[Page](papa-season/README.md), [plan](papa-season/plan.md), [months](papa-season/months.csv). In `experiments/papa-season`, with numpy, pandas and scipy: `python3 -B season.py tell OUT` gives the count in some seconds, expect "BY THE PLAN: not shown". `python3 -B sample.py`, with numba and soundfile, checks twelve sealed parts of files from NOAA, 90 MB, and reads them again in a minute, expect "all 48 pieces, 31 of them marked, and 32 trials are the same". `read.py` reads any of NOAA's twelve reference stations.
+
 ## T-5097 Rows of clicks in the open sound of the Perth Canyon, 2008 to 2017: 758 recordings that nobody has checked
 
 [Page](perth-canyon/README.md), [plan](perth-canyon/plan.md), [every hour](perth-canyon/hours), [the marked ones](perth-canyon/marks.csv), outputs [told.txt](perth-canyon/told.txt), [also.txt](perth-canyon/also.txt), [people-told.txt](perth-canyon/people-told.txt). In `experiments/perth-canyon`, with numpy, pandas, scipy, numba and soundfile and a `NUMBA_CACHE_DIR` outside of the repository: `work="$(mktemp -d)" && python3 -B season.py tell "$work/told"` gives the verdict in seconds, expect "VERDICT: open", ratio 1.24, p = 0.4566. `python3 -B sample.py "$work/sample"` fetches 17 original recordings (67 MB), holds them against the SHA-256 in [sample.csv](perth-canyon/sample.csv) and compares the ear and the clocks with our tables. `python3 -B read.py one 3154/20130315/raw/51428EA1.DAT` reads one recording from IMOS, expect a score of 432.2.
@@ -842,6 +852,8 @@ Expect 4/9 and 9/12 graded, pair error 32.29867° and 69.07846°, site error 32.
 ## T-4436 Softer when faster
 
 [Page](../theories/current/softer-when-faster.md). In `softer-when-faster`: `python3 softer.py score` counts the planned test from [blocks.csv.gz](softer-when-faster/blocks.csv.gz) with numpy and pandas ([output](softer-when-faster/score.txt)), `python3 echoes.py slope` and `python3 after.py height` the looks afterwards. `blocks` and `pairs` make the two tables from the released clicks and the kept output of `whale-minutes/listen.py`.
+
+[T-5202, how much does each track count?](softer-faster-track-weight/results.md) Replaying T-4436 gives +1.54 dB pooled and +0.78 with equal track weights. The latter interval includes zero. [Plan](softer-faster-track-weight/plan.md), [analysis](softer-faster-track-weight/analyze.py), [independent recount](softer-faster-track-weight/recount.py) and [output](softer-faster-track-weight/summary.txt). Python 3.11+, standard library only.
 
 ## T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?
 
@@ -25791,6 +25803,8 @@ Expect 22,370 FLAC and 639 WAV files, two files with the value 192 throughout, a
 
 [T-2038 · Can a simulated pause remove its own evidence?](slow-silence-selection/README.md#replay) · [Plan](slow-silence-selection/plan.md). Recheck the 30-click minimum in the shift simulation. Expect 905 detections per 1,000 trials before selection and 897 after. [Post-review replay](slow-silence-selection/marks.md#reproduce-the-review-check) with T-2986 individual marks gives 893 for a minute and 779 for silence to file end.
 
+[T-5189 · Bouts or recordings?](slow-count/README.md) · [Plan](slow-count/plan.md). Run `python3 -I experiments/slow-count/audit.py` and `python3 -I experiments/slow-count/check_independent.py`. Expect 97/737 bouts in 42/615 occupied recordings. Standard library only.
+
 [T-3831 · Moving the listener grid](listener-grid/README.md#replay) · [Plan](listener-grid/plan.md). Rerun the one-minute test on both peak tables, then check six selected recordings from sound. Expect −1.25 to −1.07 points across grid origins and a local sign change with a shift of 0.040291°.
 
 [Page](../discoveries/slow-click-listeners.md), [plan](slow-listeners/plan.md). **Without the audio**, five minutes with Python 3.11, numpy, scipy, numba and matplotlib:
@@ -30982,6 +30996,8 @@ recount nor the historical dates supply independent biological evidence.
 ## After a call more echo lines sink
 
 [Page](../discoveries/down-after-a-call.md) · [Plan](group-turns/plan.md) · [Details](group-turns/details.md) · Output: [the count](group-turns/count.txt), [the same by a second program](group-turns/recount.txt), [side counts](group-turns/side.txt), [known and new sound together](group-turns/both.txt), [the blind look](group-turns/blind.txt), [strict comparisons and single recorders](group-turns/phase_turn.txt), [nothing struck out](group-turns/nolook.txt), [is the lot fair](group-turns/lot_check.txt) · Before the count: [known sound of the Gulf](group-turns/known.txt), [of the Pacific](group-turns/pacific.txt), [how often a test like this would pass](group-turns/power.txt) · Tables: [new](group-turns/new), [known](group-turns/known), [Pacific](group-turns/pacific), [every recording with size and SHA-256](group-turns/recordings.csv)
+
+[T-5195, two simultaneous Gulf echo delays](dual-echo-dive/results.md), [#5195](https://github.com/DenisSergeevitch/whales2human/pull/5195). From the repository root run `python3 -I -B experiments/dual-echo-dive/analyze.py` and independently `python3 -I -B experiments/dual-echo-dive/recount.py` (Python 3.11+, standard library only). Each reproduces [the summary](dual-echo-dive/summary.txt) with 25/73 vs 37/219 matched windows.
 
 [Level swimming at any range](gulf-level-swim/README.md) checks the same published encounters using a range-free geometric bound. Run `python -I experiments/gulf-level-swim/check.py`.
 
@@ -66870,7 +66886,7 @@ python -IB experiments/recheck-echo-speed/tighten_check.py
 
 ## T-2805 Chance summary
 
-[T-2805](../theories/current/chance-summary.md) · [Plan, with the note on the update](chance-summary/plan.md) · [Table of the 393 pages](chance-summary/pages.csv) · [Counts](chance-summary/count.txt) · [Lookup of the numbers](chance-summary/lookup.txt) · [Second reading of the update](chance-summary/attack-3.md). Python 3.11 or later, no packages, no input outside this repository
+[T-2805](../theories/current/chance-summary.md) · [Plan, with the note on the update](chance-summary/plan.md) · [Table of the 505 pages](chance-summary/pages.csv) · [Counts](chance-summary/count.txt) · [Lookup of the numbers](chance-summary/lookup.txt) · Second reading of the update [of 27 December](chance-summary/attack-3.md) and [of 30 December](chance-summary/attack-4.md). Python 3.11 or later, no packages, no input outside this repository
 
 ```sh
 python3 -I experiments/chance-summary/select.py
@@ -66879,9 +66895,11 @@ python3 -I experiments/chance-summary/count.py | diff - experiments/chance-summa
 
 **First reading, 25 December 2026.** Expect 269 pages listed, 261 by the opening and 8 by a link, at `a483215b1`. That is the first commit with the script, and it has the pages of `b580d8eb2`. Pages merged or edited later change the list. At `3a12df23e`, after the merge of `main` at `8e2e750d5`, it has 273, 263 by the opening and 10 by a link: five pages were added, and `theories/failed/memory-or-dive.md` left it when a correction rewrote its opening. The marks of that reading are 52 yes, 162 partly and 55 no. When it was merged, 60 pages of the table were linked on the guide and five linked pages were outside it, one of them the page of the lookup tool.
 
-**Update, 27 December 2026.** After the merge of `main` at `b33d2fa30` the rule lists 390 pages, 367 by the opening and 23 by a link. It lists the same 390 at `5b9dbeb7d`, the last commit merged before the pull request, and at `191248e73`, merged during its review. The table has 393 rows. The 269 of the first reading stand as they were, with `listed_by` as on 25 December. The 124 new ones were each read in full by one reader: 123 by readers 6 to 8 at `b1c0f9690`, where the rule listed 389, and `theories/failed/pulse-turn.md`, which came with the merge of `b33d2fa30`, by the writing agent as reader 9. Their marks are 32 yes, 67 partly and 25 no, which gives 84, 229 and 80 together. Three pages of the first reading are no longer listed, since a correction rewrote their opening: `theories/current/companion-stop.md`, `theories/current/joint-switch.md` and `theories/failed/memory-or-dive.md`. They stay in the table. `count.py` now runs the rule itself and prints what is listed and not in the table, and the reverse. 72 pages of the table are linked on the guide and fifteen linked pages are outside it, one of them the page of the lookup tool. At `35de5484a`, merged on 28 December after the maintainer's review, the rule lists 407 pages, 384 by the opening and 23 by a link. At `2b0d7aba3`, merged the same day, it lists 411, 388 by the opening and 23 by a link. The 21 that are not in the table were not read or marked, and `count.txt` names them. The `diff` above prints nothing on this branch after that second merge. Pages merged or edited later change the list again, and with it the lines of `count.py` on what the rule lists now and what the guide links.
+**Update, 27 December 2026.** After the merge of `main` at `b33d2fa30` the rule lists 390 pages, 367 by the opening and 23 by a link. It lists the same 390 at `5b9dbeb7d`, the last commit merged before the pull request, and at `191248e73`, merged during its review. The table has 393 rows. The 269 of the first reading stand as they were, with `listed_by` as on 25 December. The 124 new ones were each read in full by one reader: 123 by readers 6 to 8 at `b1c0f9690`, where the rule listed 389, and `theories/failed/pulse-turn.md`, which came with the merge of `b33d2fa30`, by the writing agent as reader 9. Their marks are 32 yes, 67 partly and 25 no, which gives 84, 229 and 80 together. Three pages of the first reading are no longer listed, since a correction rewrote their opening: `theories/current/companion-stop.md`, `theories/current/joint-switch.md` and `theories/failed/memory-or-dive.md`. They stay in the table. `count.py` now runs the rule itself and prints what is listed and not in the table, and the reverse. 72 pages of the table are linked on the guide and fifteen linked pages are outside it, one of them the page of the lookup tool. At `35de5484a`, merged on 28 December after the maintainer's review, the rule lists 407 pages, 384 by the opening and 23 by a link. At `2b0d7aba3`, merged the same day, it lists 411, 388 by the opening and 23 by a link. The 21 that were not in the table then were not read or marked for that update, and `count.txt` as it stood at `9340e4818e` names them. The `diff` above printed nothing on that branch after that second merge. Pages merged or edited later change the list again, and with it the lines of `count.py` on what the rule lists now and what the guide links.
 
-In the table `scope` and `kinds` are the judgement of agents, one per page. Readers 1 to 5 marked from the first 40 lines and were to read the pages marked yes or partly in full. Readers 6 to 9 read every page in full before marking it. The lookup is `python3 -I tools/check_guide_numbers.py theories/current/chance-summary.md --all --chance`, with [the tool](../tools/guide-numbers.md) of [#2796](https://github.com/DenisSergeevitch/whales2human/pull/2796). The attack reports are kept as written. The line numbers of the first two are those of the first draft, and those of the third are those of the draft of the update before its corrections.
+**Update, 30 December 2026.** At `0a9ec2fce7` the rule lists 502 pages, 475 by the opening and 27 by a link. The 112 that were not in the table, the 21 above among them, were each read in full by one agent, reader 10, and marked 51 yes, 28 partly and 33 no. The 393 earlier rows are unchanged, so the table has 505 rows: 135 yes, 257 partly and 113 no. After the merges of `main` at `9340e4818e` and at `c36c23c436` the rule lists 504, 477 by the opening and 27 by a link, and `count.txt` names the two that were not read. 91 pages of the table are linked on the guide and 23 linked pages are outside it: 20 with a row or passage, two only named and the page of the lookup tool. One question guide, `theories/current/own-move-summary.md`, is in the list and in the table against the rule that guides are left out; [the plan](chance-summary/plan.md#update-of-30-december-2026) gives the counts without it. The `diff` above prints nothing on this branch after the merge of `c36c23c436`.
+
+In the table `scope` and `kinds` are the judgement of agents, one per page. Readers 1 to 5 marked from the first 40 lines and were to read the pages marked yes or partly in full. Readers 6 to 10 read every page in full before marking it. The lookup is `python3 -I tools/check_guide_numbers.py theories/current/chance-summary.md --all --chance`, with [the tool](../tools/guide-numbers.md) of [#2796](https://github.com/DenisSergeevitch/whales2human/pull/2796). The attack reports are kept as written. The line numbers of the first two are those of the first draft, and those of the third and fourth are those of the drafts of their updates before the corrections.
 
 ## T-3587 Tests that still say yes when the partner's calls are moved
 
@@ -68331,6 +68349,16 @@ python3 -I $E/second_review.py --data $D --out second_review.txt  # added after 
 
 Expect [46 surfacings, 533 against 580.0 minutes, chance .1357, NOT HELD](slow-click-surface-dive/test.txt) and the same counts from the [second program](slow-click-surface-dive/recount.txt) (chance .1324, other random stream). second_review.py takes about a minute, the others less.
 
+## Can the onset-level reading be carried to other recorders?
+
+[Page](onset-elsewhere/README.md) · [Program](onset-elsewhere/design.py) · [Output](onset-elsewhere/design.txt) · @lari4 · [#5184](https://github.com/DenisSergeevitch/whales2human/pull/5184) · T-5184. Design counts only, no click counts read; checks whether the reading of T-5080 (#5080) and T-5134 (#5134) can be carried from T-2038 to other deployments using the minute tables of [T-2986](../tools/whale-minutes.md). Standard library only, no network, no manual step. From the repository root:
+
+```sh
+python3 -I -B experiments/onset-elsewhere/design.py | diff experiments/onset-elsewhere/design.txt -
+```
+
+Expect no output from `diff`, at most 68 independent minute-H cases (42 beginnings, 20 weeks; 51 at Virginia Canyons, 17 elsewhere), 70 with `AE22023-705`, 26 with both minutes present, 83 and 36 with short last minutes kept, and the SHA-256 digests of all 139 input tables read.
+
 ## T-3473 · Own-click masking as a natural experiment
 
 [Result](../theories/failed/own-click-mask.md) · [Plan](cause-own-click-mask/plan.md) · [Replay, commands and expected lines](cause-own-click-mask/README.md) · input [S19A](../SOURCES.md#s19a-retagged-deployment) SHA-256 `17b37605…`. All 14 S19A dates, all used before, so it is exploratory. Stage 5 `found` is not passed and the sample is too small. The [control with a random phase](cause-own-click-mask/posthoc3.txt) shows that the planned balance test fails even on a coin toss.
@@ -68858,6 +68886,37 @@ Expect 68 cases, 112 pairs, 86 distinct sets, no unavailable deletions,
 give gains in metres. fixed_n and refit_n count pairs yielding a gain
 ≤1e−10 m even for forecasts already nonpositive. Pair names are S19A
 CSV line numbers on A and B. The diagnostic includes a full-panel row.
+
+## T-5150 Next train pace
+
+[Finding](../discoveries/next-train-pace.md) · [Plan and split](next-train-pace/plan.md)
+· [Input hash](next-train-pace/inputs.sha256) · [Output by week](next-train-pace/results.txt)
+· [Further checks](next-train-pace/checks.md)
+
+From the repository root, CPython 3.10 with the standard library.
+Both programs verify the [T-4020 table](pace-hours-canada/clear-trains.csv.gz)
+at 26537f3b42a6ae776be4d55dd05fb5488e3223e5. No audio, downloads or manual steps.
+Choose a new output directory outside the checkout.
+
+```sh
+out=$(mktemp -d)
+python3 -I experiments/next-train-pace/score.py --rows "$out/cases.csv"
+python3 -I experiments/next-train-pace/check.py --rows "$out/cases.csv"
+```
+
+Expect `test 4139 2801 0.182938 0.177625 0.180106 0.176278 0.057243 0.042062`
+and `lead`. The second program should print `fit and test 4825 2003 8424 4139`,
+a maximum difference below 1e-8 and savings of 0.05724 and 0.04206.
+
+The local CSV contains all 8,424 test forecasts. A, B and donors
+are one-based data rows in the input, without the header. Issue
+is seconds since 2015-01-01 00:00 UTC, lag is file start difference
+in seconds and pulse_us is spacing within A's clicks in microseconds.
+Available counts file representatives in the horizon. Blank B and y
+mean no qualifying train. Strong requires both reported peaks to
+double their runner-up or better. H, P, R, Q and y are log seconds.
+Gain is H minus P squared loss. Other is P's mean squared loss with
+A's pace replaced by earlier-day matches, blank without B or donors.
 
 ## Hours apart off eastern Canada
 
@@ -72838,4 +72897,33 @@ python3 -IB audit.py | diff -u audit.txt -
 ## T-5043 · A seabed return for the three-buoy doublet
 
 [Report and replay](recheck-doublet-flat-bottom/README.md) · [#5167](https://github.com/DenisSergeevitch/whales2human/pull/5167). Joint timing fits 10/18 published recipes and 18/18 with up to 0.500 ms of late-mark adjustment, on the one doublet from [#5043](https://github.com/DenisSergeevitch/whales2human/pull/5043).
+
+### T-5199, minimum gap after removing whole-coda tempo
+
+[Plan](min-ici-tempo-norm/plan.md), [results and input links](min-ici-tempo-norm/results.md),
+[summary](min-ici-tempo-norm/summary.txt). Follow-up to [T-4569](min-ici-refractory-floor/report.md).
+Both programs use the same five external CSVs as the parent. Set `WHALES_DATA_DIR`
+to their root. Expect identical output and FAIL for persistence of the excess
+slope after mean normalization (−0.33874 to +0.03046).
+
+```sh
+OMP_NUM_THREADS=1 nice -n 10 python3 -I -B experiments/min-ici-tempo-norm/analyze.py | cmp - experiments/min-ici-tempo-norm/summary.txt
+OMP_NUM_THREADS=1 nice -n 10 python3 -I -B experiments/min-ici-tempo-norm/recount.py | cmp - experiments/min-ici-tempo-norm/summary.txt
+```
+
+## T-5200 Earlier recordings and next-minute depth
+
+[Results](lagged-depth-layer/results.md), [frozen plan and inputs](lagged-depth-layer/plan.md),
+[output](lagged-depth-layer/summary.txt). Reuse the 14 BLE tables
+from [T-4784](../discoveries/depth-from-clicks.md). Standard library
+Python 3.11+, no download. Both comparisons should exit silently.
+
+```sh
+OMP_NUM_THREADS=1 nice -n 10 python3 -I -B experiments/lagged-depth-layer/analyze.py | cmp - experiments/lagged-depth-layer/summary.txt
+OMP_NUM_THREADS=1 nice -n 10 python3 -I -B experiments/lagged-depth-layer/recount.py | cmp - experiments/lagged-depth-layer/summary.txt
+```
+
+Expect 2,085 parent scores and 2,050 same-recorder matches. Current
+depths saved 2.6185% against the earlier file, below 5% (FAIL).
+The opposite array gave 1,009 matches in three blocks.
 
