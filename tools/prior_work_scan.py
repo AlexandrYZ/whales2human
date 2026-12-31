@@ -179,11 +179,15 @@ def stdlib_clone_scan(target: Path, against: Path, threshold: float = 0.5, top_k
     t_sh = shingles(t_lines, 5)
     if not t_sh:
         return []
-    t_res = target.resolve()
+    t_res, top = target.resolve(), against.resolve()
     candidates = [against] if against.is_file() else sorted(against.rglob("*.py"))
     hits: list[dict] = []
     for p in candidates:
-        if p.resolve() == t_res:
+        try:
+            real = p.resolve()
+        except (OSError, RuntimeError):     # links in a ring
+            continue
+        if real == t_res or not real.is_relative_to(top):       # before reading: a link that leads out is not opened
             continue
         sh = shingles(_norm_lines(p), 5)
         sim = jaccard(t_sh, sh)
