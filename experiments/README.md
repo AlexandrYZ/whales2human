@@ -21,6 +21,8 @@
 
 [T-2830 · Older trio transitions](recheck-stale-trio-transitions/README.md) · [#5180](https://github.com/DenisSergeevitch/whales2human/pull/5180). Replay the two pinned Dominica workbooks for three exclusive cases, ordered Brier 0.250000 and pooled 0.222908, with an independent exact recount.
 
+[T-5261 · Nearest listed coda](../theories/current/s782m-subtype-adjacency.md#replay) · [Plan](recheck-s782m-subtype-adjacency/plan.md) · [Independent replay](recheck-s782m-subtype-adjacency/check.py). Expect 105 primary decisions, 43 dates and losses 1.023057, 0.930061 and 1.023057 on pinned S782M.
+
 [T-4994 · Slope quarter-delay bound](../theories/current/slope-quarter.md) · [Plan](slope-quarter/plan.md). Run `python3 -I experiments/slope-quarter/check.py` with standard Python 3.8 or newer.
 
 [T-5122 · PM05 file boundaries](../theories/failed/pm05-joins.md#replay) · [Plan](pm05-joins/plan.md). Archive replay and independent recount, 12,126 gaps over one second.
@@ -771,6 +773,10 @@ done
 ## T-5004 Marks of a program off Oregon and sperm whale detections off Monterey, from autumn to spring
 
 [Page](oregon-seasons/README.md), [plan](oregon-seasons/plan.md), outputs [told.txt](oregon-seasons/told.txt), [judged.txt](oregon-seasons/judged.txt), [after.txt](oregon-seasons/after.txt) and [pilot2.txt](oregon-seasons/pilot2.txt). In `experiments/oregon-seasons`: `python3 tell.py oregon`, `python3 tell.py judged`, `python3 tell.py both monterey.csv` and `python3 after.py`, ten seconds each, from the tables there. Expect +24.1, +40.4 and +13.3 points off Oregon and −20.3, −35.0 and −9.3 off Monterey, and with all recordings looked at a mean of +12.6 off Oregon. numpy, scipy, pandas, numba. The second question: [page](oregon-seasons/winter.md), [plan](oregon-seasons/plan-winter.md), `python3 winter.py count`, `python3 winter.py seen` and `python3 months.py table`, expect −3.2 and +2.0 points. With the sound: `fetch.py` (33 GB for the first count and 40 GB for the second, checked by SHA-256) and `measure.py`, with obspy.
+
+## T-5170 Ocean Station Papa click marks in a later year
+
+[Result and replay](../theories/current/papa-year-transfer.md) · [frozen plan](recheck-papa-year-transfer/plan.md). Run `python -I -B experiments/recheck-papa-year-transfer/check.py` from repository root with NumPy and the pinned Git objects. Expect a gain of +0.019084 nats and an unresolved verdict. Use the private audit option and `verify.py` for the independent recount.
 
 ## T-5013 When sperm whales are heard from Alaska to California
 
@@ -32929,6 +32935,8 @@ program for case details. No source data or manual edits required
 beyond the workbook above.
 
 ## Version 4 of the echo tools
+
+[T-4607 Atlantic cutoff audit](recheck-atlantic-finder-cutoff/README.md) · [#5251](https://github.com/DenisSergeevitch/whales2human/pull/5251). The propeller-screened, date-held recheck matches 333/736 whale-minutes with v4 and 236/736 with v3. Four-microphone backing does not settle the joint comparison. Replay uses pinned Git tables and Python only.
 
 [Page](../discoveries/version-4.md) · [Plan](echo-version-4/plan.md) · [Details](mended-finder/details.md) · Output of the test: [the count](echo-version-4/new/count.txt), [a second program](echo-version-4/new/recount.txt) · Second reading, with three mends: [plan](mended-finder/plan.md), [all three versions side by side](mended-finder/beside.txt), [a second program](mended-finder/recount.txt) · [The comparison at equal reliability, corrected after the review](mended-finder/whole_scores.txt) · [One microphone against four, without the sounder](mended-finder/without_beat.txt)
 
