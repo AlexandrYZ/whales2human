@@ -70316,6 +70316,32 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4751 · Mean ICI contrast between a-vowel and i-vowel Galapagos codas (S03) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s03-vowel-a-vs-i-mean-ici.md) · [Frozen plan](s03-vowel-a-vs-i-mean-ici/plan.md) · [Score](s03-vowel-a-vs-i-mean-ici/score.py) · [Independent check](s03-vowel-a-vs-i-mean-ici/check.py) · [PR #4751](https://github.com/DenisSergeevitch/whales2human/pull/4751)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s03-vowel-a-vs-i-mean-ici/score.py --self-test
+python3 experiments/s03-vowel-a-vs-i-mean-ici/score.py --data-dir "$DATA_DIR" --json-out "$D/s03-vowel-a-vs-i-mean-ici.json"
+python3 experiments/s03-vowel-a-vs-i-mean-ici/check.py --data-dir "$DATA_DIR" --json-in "$D/s03-vowel-a-vs-i-mean-ici.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0120` (`p=0.5371`, `15` units, `266` items), `CHECK_PASS max_diff=1.041e-17`.
+
+### T-4748 · First spectral peak (mean_pk1) vs. mean inter-click interval in Galapagos codas (S03) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s03-pk1-vs-mean-ici.md) · [Frozen plan](s03-pk1-vs-mean-ici/plan.md) · [Score](s03-pk1-vs-mean-ici/score.py) · [Independent check](s03-pk1-vs-mean-ici/check.py) · [PR #4748](https://github.com/DenisSergeevitch/whales2human/pull/4748)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s03-pk1-vs-mean-ici/score.py --self-test
+python3 experiments/s03-pk1-vs-mean-ici/score.py --data-dir "$DATA_DIR" --json-out "$D/s03-pk1-vs-mean-ici.json"
+python3 experiments/s03-pk1-vs-mean-ici/check.py --data-dir "$DATA_DIR" --json-in "$D/s03-pk1-vs-mean-ici.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0431` (`p=0.3870`, `23` units, `685` items), `CHECK_PASS max_diff=1.388e-17`.
+
 ### T-4734 · Within-coda IPI standard deviation vs. click count in single-view S19A codas (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s19a-ipi-sd-vs-nclicks.md) · [Frozen plan](s19a-ipi-sd-vs-nclicks/plan.md) · [Score](s19a-ipi-sd-vs-nclicks/score.py) · [Independent check](s19a-ipi-sd-vs-nclicks/check.py) · [PR #4734](https://github.com/DenisSergeevitch/whales2human/pull/4734)
