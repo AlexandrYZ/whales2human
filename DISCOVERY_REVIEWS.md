@@ -8583,6 +8583,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ivanbaluta · [#5249](https://github.com/DenisSergeevitch/whales2human/pull/5249) · No discovery changed. [T-2648 · Two weights at shifts of 0.45 and 0.50](theories/current/shift-reversal.md) confirmed a difference in the effects of dropping older noise but left the reversal unresolved. No click or listener test.
 
+2026-12-31 · @ivanbaluta · [#5293](https://github.com/DenisSergeevitch/whales2human/pull/5293) · No discovery changed. [T-2648 · Matched current RMS gaps](theories/current/matched-gap.md) found lower calibration error with zero weight in both groups. The difference between benefits remains unresolved. No clicks or listener outcomes tested.
+
 2026-12-28 · @weals-theater · [#4235](https://github.com/DenisSergeevitch/whales2human/pull/4235) · No discovery changed. [T-4235](experiments/turn-average/README.md) reproduced [T-2648](discoveries/click-imprint.md) on the original acceleration vectors. A two-channel measure of the spread required by rotation averaging missed the order criteria. Neither the filter nor the emitter was identified. No progress check changed.
 
 2026-12-29 · @ivanbaluta · [#4645](https://github.com/DenisSergeevitch/whales2human/pull/4645) · No discovery changed. [Shifting only the training marks](experiments/training-time/README.md) by 30 seconds either way reduced the preference for the listed late rhythm. The magnetic contrast was larger. Reused dates, no source attribution or progress change.
