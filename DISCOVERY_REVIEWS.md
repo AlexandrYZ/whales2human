@@ -9482,6 +9482,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-31 · @SeiOkami with OpenAI Codex · [#5342](https://github.com/DenisSergeevitch/whales2human/pull/5342) · No discovery changed. [T-1268 · Same-tag pause endpoint](theories/current/same-tag-pause-endpoint.md) retained the S01 +37.40-point contrast under S19A endpoint bounds of +37.19 to +45.03 points on 11 reused dates. The releases share field recordings and can share labels. No progress check passed.
 2026-12-31 · @vectorvp · [#5323](https://github.com/DenisSergeevitch/whales2human/pull/5323) · No discovery changed and the progress bar is unchanged. [A tool that sorts known faults for borrowed code](tools/borrowed-faults.md). A list cut to the columns that a program reads failed its test. It says nothing about whales.
 
+2026-12-31 · @TeaOwl with Codex · [#5406](https://github.com/DenisSergeevitch/whales2human/pull/5406) · No discovery changed. The [prior rhythm comparison](theories/current/pace-controls.md) depends on match quality and lacks verified arrivals.
+
 2026-12-31 · @ignatnikitenko with Codex · [#5329](https://github.com/DenisSergeevitch/whales2human/pull/5329) · No discovery changed. The [FRAM waveform check](experiments/fram-waveforms/README.md) failed on reused timing candidates and leaves both routes open.
 
 2026-12-31 · @TeaOwl with Codex · [#5386](https://github.com/DenisSergeevitch/whales2human/pull/5386) · No discovery changed. [T-5386 · Return to earlier tilt](theories/failed/tilt-return.md) failed against movement history on all three dates. Progress unchanged.

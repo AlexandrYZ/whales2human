@@ -17349,6 +17349,8 @@ IDs, calls, unit accuracy, unit chance and cohort-restricted accuracy.
 
 [T-3652 two deadlines](two-beats/) checks B’s next two listed marks against prior pace.
 
+[T-3652 prior rhythm](pace-controls/README.md) matches the five previous gaps and time since the last detection.
+
 [T-3649 regular-click endings in Norway](slow-search-end/README.md) matches prior runs by elapsed time.
 
 [T-3652 Norwegian caller credits](slow-credit/) checks shared slow marks and published spacing constraints.
