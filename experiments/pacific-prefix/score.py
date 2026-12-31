@@ -92,7 +92,7 @@ def inventory(source):
     return raw, panels, areas, days, targets
 
 
-def train(raw, panels, areas, days, loc, year):
+def train(raw, panels, areas, days, loc, year, *, mass_only=False):
     units = defaultdict(lambda: defaultdict(list))
     for (d, g), ids in sorted(panels.items()):
         if d[:4] == year or not days[d].isdisjoint(areas[loc]):
@@ -120,6 +120,8 @@ def train(raw, panels, areas, days, loc, year):
                     used[c, k].add(d)
                     campaigns[c, k].add((a, y))
     mass = sum(w.values(), Counter())
+    if mass_only:
+        return dict(mass)
     markers = {k for c in w for k, n in w[c].items()
                if 5*n >= 4*mass[k] and len(used[c,k]) >= 5 and len(campaigns[c,k]) >= 2}
     diverse = {k for k in markers if any(j != k and j[0] == k[0] for j in markers)}

@@ -57,7 +57,7 @@ def ingest(path):
     return db
 
 
-def reference(db, area, yr):
+def reference(db, area, yr, *, mass_only=False):
     # Exclude held area aliases and year before looking up donor clan labels.
     query = """
     with others as (
@@ -90,6 +90,8 @@ def reference(db, area, yr):
         span[n,k,c].add(d)
         places[n,k,c].add((a,y))
     mass={k:sum(h.values()) for k,h in weights.items()}
+    if mass_only:
+        return dict(mass)
     active=set()
     for (n,k),h in weights.items():
         top=max(h,key=h.get)
@@ -121,7 +123,7 @@ def timing(s):
     return (d-a)/(date(d.year+1,1,1)-a)
 
 
-def distribution(ref, prefix, day, restricted, hide):
+def distribution(ref, prefix, day, restricted, hide, only=None):
     keys,marks,_,controls,counts,prob=ref
     banned = marks.union(prefix)
     if restricted:
@@ -140,7 +142,8 @@ def distribution(ref, prefix, day, restricted, hide):
             freq[n,None if (n,k) in hide else k]+=v
         def see(k):
             return (k[0],None) if k in hide else k if k in keys else (k[0],"")
-        weight=loc*prod(freq[see(k)] for k in prefix)**(1/len(prefix))
+        weight=loc*prod(freq[see(k)] if only is None or i==only else dist.get(k,dist[k[0],""])
+                        for i,k in enumerate(prefix))**(1/len(prefix))
         for k in keys-banned:
             out[k]+=dist[k]*weight
     z=sum(out.values())
