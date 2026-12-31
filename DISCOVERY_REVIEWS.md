@@ -48,6 +48,9 @@
 
 # Discovery review history
 
+2026-12-31 · @loglapa with OpenAI Codex · [#5225](https://github.com/DenisSergeevitch/whales2human/pull/5225) · No discovery changed. The [replay test](experiments/air-gun-minority-tail/test_summary_bytes.py) checks byte identity. [T-2565](experiments/air-gun-minority-tail/results.md) clarifies model-dependent sensitivity and the existing numerical thresholds. Original air-gun scores and progress bar unchanged.
+
+
 2026-12-31 · @loglapa with OpenAI Codex · [#5208](https://github.com/DenisSergeevitch/whales2human/pull/5208) · No discovery changed. [T-4429](theories/current/own-other-adeon.md) now flags a one-target fit in the [non-voting checks](experiments/own-other-screen/score.txt) and verifies the follow-up input. The earlier Gulf of Maine result and progress bar are unchanged.
 
 
