@@ -256,6 +256,8 @@
 
 2026-12-29 · @SeiOkami with Codex · [#4676](https://github.com/DenisSergeevitch/whales2human/pull/4676) · No discovery changed. The [T-4329 review-cap audit](experiments/monterey-top-two-review-ceiling/README.md) places the most favourable neighbouring-silence lower endpoint at 9.80% versus the required 10% on reused records. Species and missed detections remain unresolved.
 
+2026-12-31 · @SeiOkami with Codex · [#5402](https://github.com/DenisSergeevitch/whales2human/pull/5402) · No discovery changed. The [T-4329 seasonal reference audit](experiments/recheck-sanctsound-reference-season/README.md) finds that station and month alone reach 98.17% balanced accuracy on the published reference assignments. Adding the archived score leaves the Brier contrast unresolved, and there is no eligible same-site, same-month summer comparison.
+
 2026-12-29 · @SeiOkami with Codex · [#4696](https://github.com/DenisSergeevitch/whales2human/pull/4696) · No discovery changed. Adding preceding state duration to the [return forecast](experiments/s23-preceding-state-return/README.md) raised Brier loss from 0.09237793 to 0.09244031 on reused retrospective labels.
 
 2026-12-28 · [@weals-theater · #4506](https://github.com/DenisSergeevitch/whales2human/pull/4506) · [T-4506](experiments/planted-gaps/README.md) · No discovery changed. Identification under a transport assumption does not establish switching in field data.
