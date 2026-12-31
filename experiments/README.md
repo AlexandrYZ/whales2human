@@ -65047,6 +65047,17 @@ python3 -I experiments/recheck-dolphin-individual-response/check.py FILE.xlsx
 
 Expect 19/20 versus 15/20 published visible responses and 28 versus 35 opportunities across 12 equally weighted males. The exact individual bounds are `-59/180` to `53/90` against a same-opportunity proxy of `17/60`. The second program independently enumerates trial assignments and checks all aggregate output. To regenerate the private assignment and coverage list, add `--cases PRIVATE_FILE.json` to the first command and keep that file outside the repository.
 
+## Does longer dolphin playback response survive responder selection?
+
+[T-2555 follow-up](../theories/current/who-calls.md#does-longer-response-survive-responder-selection) · [plan](recheck-dolphin-response-duration/plan.md) · [results and replay](recheck-dolphin-response-duration/README.md) · [#5301](https://github.com/DenisSergeevitch/whales2human/pull/5301). Run with Python 3.11+ and the pinned [S2555K workbook](../SOURCES.md#s2555k-dolphin-alliance-playbacks) outside the repository.
+
+```sh
+python -I -B experiments/recheck-dolphin-response-duration/score.py FILE.xlsx
+python -I -B experiments/recheck-dolphin-response-duration/check.py FILE.xlsx
+```
+
+Expect `duration [16.2889, 24.2889] s, equality retention 0.5266` across nine exact receiver rosters. The checker independently confirms the bounds and breakpoint.
+
 ## T-2707 Ashore together
 
 [Result](../theories/failed/ashore-together.md) · [plan](ashore-together/plan.md) · [program](ashore-together/strand.py), [score](ashore-together/output.txt), [made-up tables](ashore-together/plan-output.txt) · [checks](ashore-together/check.py), [output](ashore-together/check.txt) · [what could be missed](ashore-together/missed.py), [output](ashore-together/missed.txt) · [second reader](ashore-together/second-reader.py), [output](ashore-together/second-reader.txt) · [attacks](ashore-together/second-attack.py), [output](ashore-together/second-attack.txt) · [rows added after review](ashore-together/review-rows.py), [output](ashore-together/review-rows.txt). Python with NumPy. `second-reader.py` needs only the standard library.
