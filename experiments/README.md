@@ -100,6 +100,8 @@ python3 -I experiments/clan-repertoire-evenness/render_docs.py --check
 
 [T-4515 · Reader 2 channel support](s08-reader2-channel-support/README.md) · [#4671](https://github.com/DenisSergeevitch/whales2human/pull/4671) · [Plan](s08-reader2-channel-support/plan.md) · [Check](s08-reader2-channel-support/check.py). Matching beam sums gave identical R2 output with three-phone or one-phone pulses in one synthetic scene.
 
+[T-4329 · Seasonal reference audit](recheck-sanctsound-reference-season/README.md) · [#5402](https://github.com/DenisSergeevitch/whales2human/pull/5402). Station and month alone reach 98.17% balanced accuracy on 479 reused clips. Adding the archived acoustic score gives an unresolved Brier contrast. Run the scorer and checker offline against the pinned reference CSV.
+
 [T-4383 · Two Cabrera releases](paired-release-check/README.md) · [Plan](paired-release-check/plan.md). Run `python3 -I experiments/paired-release-check/check.py` with network access. Expect 6,147 FLAC fingerprint matches, no shared basenames and five flagged endpoint discrepancies.
 
 [T-1469 · Exact four-buoy branches](s09-tdoa-branches/README.md) · [Plan](s09-tdoa-branches/plan.md) · [Output](s09-tdoa-branches/results.txt). Run `python -I experiments/s09-tdoa-branches/check.py` offline. Expect `CHECK PASS: 140 windows x 4 panels` and 3 nominal straddles.
@@ -236,6 +238,8 @@ python3 -I experiments/savannah-beginnings/recount.py
 [T-5146 · Separating competing click trains](rhythm-mixtures/README.md) · [Plan](rhythm-mixtures/plan.md) · [Results](../theories/current/rhythm-mixtures.md) · [#5146](https://github.com/DenisSergeevitch/whales2human/pull/5146) · @eugeneasib with OpenAI Codex. In the hardest synthetic P5 condition, B recovered 103 correct pairs out of 400 against 114 for D2. With click 4 missing, false complete readings fell from 146 to 1 out of 800.
 
 [T-4252 · Long-window (`<= 300 s`) `< 3.74 ms` dual-path IPI on deep Pacific HARPs](long-window-maternal-ipi/README.md) (`@rskvazh`, [#4252](https://github.com/DenisSergeevitch/whales2human/pull/4252), follow-up to `T04` / [#4172](https://github.com/DenisSergeevitch/whales2human/pull/4172)) · [Report](../theories/current/long-window-maternal-ipi.md) · [Frozen plan](long-window-maternal-ipi/plan.md) · [Score](long-window-maternal-ipi/score.py) · [Independent check](long-window-maternal-ipi/check.py) · [Results](long-window-maternal-ipi/results/results.json). Instant stdlib replay on `127` blind `SPIPAN200` files (`66` untruncated tracks, `0` errors): expect `CHECK PASS (0 mismatches)`, `UNDERPOWERED` (`n_e_clear = 2`, `1/2` 4-half matched, `1/2` disagreed, `0` seabed shifts, `0/1` PR `#3794` at `h = 10 m`, `0/60` quiet noise; positive control `>= 3.74 ms`: `2/2` matched, `decoy = 0/2`).
+
+[T-1522 · Neighbour course after a focal bend](recheck-adeon-neighbour-course-bend-retention/README.md) · [#5403](https://github.com/DenisSergeevitch/whales2human/pull/5403). The fixed recent-course forecast lost to focal motion alone and to the same neighbour's earlier course on 54 cases across six reused blocks.
 
 [T-4258 · Neighbours of a buzz](../theories/failed/turn-to-hunter.md). `python3 turn-to-hunter/check.py` counts the numbers of the page from [minutes.csv](turn-to-hunter/minutes.csv) with numpy, in seconds and without the internet ([output](turn-to-hunter/check.txt)). Expect −4% and −14% of a full turn towards the other whale, and "no prompt turning towards it on balance".
 
@@ -12231,6 +12235,10 @@ release expect 17 among 31 and context, latest and older errors of
 
 [T-2648 · Two weights trained at 0.45](../theories/current/local-switch.md) · [#5338](https://github.com/DenisSergeevitch/whales2human/pull/5338) · @ivanbaluta. At a shift of 0.45 the 14.792% and 15.360% weights reduced RMSE by 0.000885% against a constant 14.859%. [Plan](noise-borrow/split45-plan.md), [weights](noise-borrow/split45-fit.txt), [summary](noise-borrow/split45.txt) and [replay](../theories/current/local-switch.md#replay).
 
+## Averaging the other 29 lower weights
+
+[T-2648 · Averaging the other 29 lower weights](../theories/current/other-lower.md) · [#5407](https://github.com/DenisSergeevitch/whales2human/pull/5407) · @ivanbaluta. Using the other 29 lower weights reduced mean RMSE against both the halfway rule and the full switch. The gain was under one millionth of a correlation unit. [Plan](noise-borrow/other29-plan.md), [figure](noise-borrow/other29.svg), [results](noise-borrow/other29.txt) and [replay](../theories/current/other-lower.md#checks-and-replay).
+
 ## Predicting another spectrum
 
 [Forecast plan](prefix-spectrum-plan.md) · [Reverse plan](reverse-spectrum-plan.md) ·
@@ -17345,6 +17353,8 @@ IDs, calls, unit accuracy, unit chance and cohort-restricted accuracy.
 
 [T-3652 two deadlines](two-beats/) checks B’s next two listed marks against prior pace.
 
+[T-3652 prior rhythm](pace-controls/README.md) matches the five previous gaps and time since the last detection.
+
 [T-3649 regular-click endings in Norway](slow-search-end/README.md) matches prior runs by elapsed time.
 
 [T-3652 Norwegian caller credits](slow-credit/) checks shared slow marks and published spacing constraints.
@@ -17378,6 +17388,8 @@ predicted IDs and credit for both models.
 ## Headings of tagged whales off Norway
 
 [T-3847](../theories/current/norway-heading.md) · [#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847) · [Table, programs and commands](tagged-course/norway/README.md) · [Plan of the test](tagged-course/norway/plan.md) · [Score](tagged-course/norway/score.txt).
+
+[T-3652 sonar flags](sonar-runs/README.md) checks paired regular runs before the first flagged minute and outside flagged windows.
 
 [T-3847 · Relative turns after a buzz](../theories/failed/relative-swimmer-turn.md) · [Plan](relative-swimmer-turn/plan.md) · [Two page ranges and replay](relative-swimmer-turn/README.md) · [Counts and controls](relative-swimmer-turn/results.txt).
 
@@ -19589,6 +19601,8 @@ python3 -I -X utf8 experiments/buzz-minute-count/check.py "$D/S148M/Manuscript_m
 ```
 
 Expect 150 annotated starts in 117 occupied out of 1,370 active-sonar minutes and 51 starts in 46 occupied out of 410 vessel-approach minutes.
+
+[T-1417 follow-up / Depth ranking of two pursuit measures](recheck-s2648r-depth-attack-rate-vs-positive-minute/README.md) compares positive minutes with marked starts per minute of search within 54 reused dives. @SeiOkami with Codex / [#5404](https://github.com/DenisSergeevitch/whales2human/pull/5404).
 
 ## Other voice count
 
