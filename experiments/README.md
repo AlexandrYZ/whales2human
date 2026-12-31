@@ -62327,6 +62327,20 @@ P="$D/env/bin/python"; E=experiments/shared-turn; G="$D/GOC/gps.csv"
 ```
 
 Each takes under a minute. Expect agreement +0.699, p .0001, `they change together`, and +0.057 for the same place on another day. `attack_turn.py` was written after the score.
+
+### GPS bearing and relative movement
+
+[T-1929 follow-up](../theories/current/gps-bearing-relative-motion.md) · @SeiOkami with OpenAI Codex · [#5381](https://github.com/DenisSergeevitch/whales2human/pull/5381) · [Plan](recheck-gps-bearing-relative-motion/plan.md).
+
+Place the pinned Movebank S-GOC `gps.csv` in `../private/` relative to the repository root, or pass another path to that file and a writable output path outside the checkout. Use Python 3.11+.
+
+```sh
+python -I -B -X utf8 experiments/recheck-gps-bearing-relative-motion/score.py ../private/gps.csv ../private/gps-bearing-cases.json
+python -I -B -X utf8 experiments/recheck-gps-bearing-relative-motion/check.py ../private/gps.csv ../private/gps-bearing-cases.json
+```
+
+Expect `primary weighted error: angular 0.285821, scaled 0.113710, reduction +0.172111` and `Independent primary: 440 hour dispositions, 2781 resolved orders agree`.
+
 ### Episode vs moment tempo agreement (`experiments/tempo-agreement-scale/`)
 
 - Plan (`3cc6d386d`): [plan.md](tempo-agreement-scale/plan.md) · Score: [score.py](tempo-agreement-scale/score.py) · Independent check: [check.py](tempo-agreement-scale/check.py) · Post-hoc falsification: [posthoc_falsify.py](tempo-agreement-scale/posthoc_falsify.py) · Report: [tempo-agreement-scale.md](../theories/current/tempo-agreement-scale.md)
