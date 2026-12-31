@@ -33,8 +33,13 @@ ROOT = HERE.parents[1]
 SHA, SIZE = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856", 2258170      # the published table
 KINDS = ("md5", "sha1", "sha256", "sha512")
 RIGHT = ("s19a-click-twice", "s19a-joined-codas", "dialogue-lost-clicks", "coda-two-dates", "coda-second-tag", "s19a-hour-early")
-CALLED = ("coda-numbers-restart", "coda-two-wearers", "s19a-133b-focal", "coda-after-tag-off")               # only if the program uses who called
-DOUBT = ("coda-loudness-label", "coda-ipi-of-others", "coda-shared-click", "s06-skipped-seconds")            # nobody knows the right value
+CALLED = ("coda-numbers-restart", "coda-two-wearers", "coda-after-tag-off")                                  # only if the program uses who called
+DOUBT = ("s19a-133b-focal", "coda-loudness-label", "coda-ipi-of-others", "coda-shared-click", "s06-skipped-seconds")    # nobody knows the right value
+OTHERWISE = {                                                      # a second way, for a program that deals with the fault itself and does it like this
+    "s19a-joined-codas": "if the rows are left out",
+    "coda-second-tag": "if of the two rows the one from the tag with fewer rows is left out",
+    "s19a-133b-focal": "if the tag is left out",
+}
 LISTS = {                                                          # lists in this repository that name lines of the table
     "tools/coda-pairs.csv": ("line", "other_line", "click_twice"),
     "tools/shared-clicks.csv": ("line", "other_line"),
@@ -135,6 +140,12 @@ def without(lines):
 
 # ---- what only asks whether a program uses a field that is in doubt
 
+def fewer(rows, links):
+    """of two rows of one coda the one from the tag with fewer rows"""
+    size, tag = collections.Counter(r["Tag"] for r in rows), {r["#"]: r["Tag"] for r in rows}
+    return {min(two, key=lambda n: (size[tag[n]], -n)) for two in links}
+
+
 def next_one(rows, group, names):
     """each row takes these fields from the next row of its group"""
     groups = collections.defaultdict(list)
@@ -157,6 +168,14 @@ def wearer(rows):
     for r in rows:
         if r["Focal"] and r["Whale"] in ("1", "2"):
             r["Focal"], r["Whale"], r["IDN"] = ("0.0", "2", "0") if r["Whale"] == "1" else ("1.0", "1", own.get(r["Tag"], "0"))
+
+
+def a_wearer(rows):
+    """the tag whose field is empty: whale 2 becomes the wearer. The voices stay apart as they were"""
+    name = next((r["IDN"] for r in rows if r["Whale"] == "1"), "0")
+    for r in rows:
+        if not r["Focal"]:
+            r.update(dict(Focal="1.0", Whale="1", IDN=name) if r["Whale"] == "2" else dict(Focal="0.0"))
 
 
 def pulses(rows):
@@ -186,25 +205,26 @@ def shared_clicks(rows):
 
 
 def changes(rows):
-    """{fault: what it does to the rows}"""
+    """{fault: what it does to the rows, and the second way where there is one}"""
     pairs, at = module("tools/coda_pairs.py"), {r["#"]: r for r in rows}
     links = [(r["line"], r["other_line"]) for r in pairs.listed("S19A")]
     both = {n for two in links if all(at[n]["Whale"] == "1" for n in two) for n in two}
+    joined = mended(rows, True)
     return {
-        "s19a-click-twice": mended(rows, False),
-        "s19a-joined-codas": mended(rows, True),
-        "dialogue-lost-clicks": lost_clicks,
-        "coda-two-dates": two_dates,
-        "coda-second-tag": without(pairs.second("S19A")),
-        "s19a-hour-early": hour_early,
-        "coda-numbers-restart": numbers_restart,
-        "coda-two-wearers": without(both),
-        "s19a-133b-focal": lambda rows: [r for r in rows if r["Focal"]],
-        "coda-after-tag-off": lambda rows: [r for r in rows if r["Tag"] != "sw106a" or float(r["TsTo"]) <= 30625],
-        "coda-loudness-label": wearer,
-        "coda-ipi-of-others": pulses,
-        "coda-shared-click": shared_clicks,
-        "s06-skipped-seconds": skipped_seconds,
+        "s19a-click-twice": [mended(rows, False)],
+        "s19a-joined-codas": [joined, without({r["from"] for r in joined(rows) if not r["#"]})],
+        "dialogue-lost-clicks": [lost_clicks],
+        "coda-two-dates": [two_dates],
+        "coda-second-tag": [without(pairs.second("S19A")), without(fewer(rows, links))],
+        "s19a-hour-early": [hour_early],
+        "coda-numbers-restart": [numbers_restart],
+        "coda-two-wearers": [without(both)],
+        "coda-after-tag-off": [lambda rows: [r for r in rows if r["Tag"] != "sw106a" or float(r["TsTo"]) <= 30625]],
+        "s19a-133b-focal": [a_wearer, lambda rows: [r for r in rows if r["Focal"]]],
+        "coda-loudness-label": [wearer],
+        "coda-ipi-of-others": [pulses],
+        "coda-shared-click": [shared_clicks],
+        "s06-skipped-seconds": [skipped_seconds],
     }
 
 
@@ -333,6 +353,26 @@ def content(data):
     return "file " + hashlib.sha256(data).hexdigest().translate(str.maketrans("0123456789", "ghijklmnop"))
 
 
+def flat(text):
+    """A JSON text as one line for each value with the way to it in front, any other text as it is"""
+    try:
+        found = json.loads(text) if text.lstrip()[:1] in ("{", "[") else None
+    except ValueError:
+        found = None
+    if not isinstance(found, (dict, list)):
+        return text
+    lines, open_still = [], [("", found)]
+    while open_still:
+        way, x = open_still.pop()
+        if isinstance(x, dict) and x:
+            open_still += [(f"{way}.{k}" if way else str(k), v) for k, v in reversed(x.items())]
+        elif isinstance(x, list) and any(isinstance(v, (dict, list)) for v in x):
+            open_still += [(f"{way}[{n}]", v) for n, v in reversed([*enumerate(x)])]
+        else:
+            lines.append(f"{way}: {json.dumps(x, ensure_ascii=False)}")
+    return "\n".join(lines)
+
+
 def last(r):
     return (r["err"].strip().splitlines() or ["it says nothing"])[-1][:200]
 
@@ -341,7 +381,7 @@ def differ(rerun, plain, new, again):
     """Pairs of lines that differ, and how many lines are left out because they differ between two runs on the published table as well"""
     pairs, chance, (a, b, c) = [], 0, (rerun.texts(r) for r in (plain, new, again))
     for name in sorted({*a, *b}):
-        x, y, z = (rerun.lines(t.get(name, "")) for t in (a, b, c))
+        x, y, z = (rerun.lines(flat(t.get(name, ""))) for t in (a, b, c))
         if len(x) == len(y) == len(z):
             chance += sum(p != r for p, r in zip(x, z))
             pairs += [(p, q) for p, q, r in zip(x, y, z) if p != q and p == r]
@@ -350,9 +390,21 @@ def differ(rerun, plain, new, again):
         chance += len({*x} - {*z})
         for kind, i, j, k, m in difflib.SequenceMatcher(None, x, y, autojunk=False).get_opcodes():
             if kind != "equal":
-                p, q = ([line for line in side if line not in noise] for side in (x[i:j], y[k:m]))
-                pairs += [(p[n] if n < len(p) else "", q[n] if n < len(q) else "") for n in range(max(len(p), len(q)))]
+                pairs += aligned(rerun, *([line for line in side if line not in noise] for side in (x[i:j], y[k:m])))
     return pairs, chance
+
+
+def shape(rerun, line):
+    """What a line says without its numbers and without the word of a verdict"""
+    return " ".join(rerun.NUMBER.sub("#", rerun.WORD.sub("?", re.sub(r"(?i)\bnot\s", "", line))).split())
+
+
+def aligned(rerun, p, q):
+    """Two pieces of text as pairs of lines: first those that say the same but for a number or a verdict, the others in their order"""
+    pairs, shapes = [], ([shape(rerun, line) for line in side] for side in (p, q))
+    for _, i, j, k, m in difflib.SequenceMatcher(None, *shapes, autojunk=False).get_opcodes():
+        pairs += [(p[i + n] if i + n < j else "", q[k + n] if k + n < m else "") for n in range(max(j - i, m - k))]
+    return pairs
 
 
 def words(rerun, line):
@@ -360,21 +412,33 @@ def words(rerun, line):
     return [w.lower() for w in rerun.WORD.findall(line)] + ["not"] * len(re.findall(r"(?i)\bnot\b", line))
 
 
+def chances(rerun, line):
+    """The p values in a line, also that of a line from a JSON text such as "test.p_value: 0.03" """
+    return rerun.P.findall(line) or re.findall(r"(?i)(?:^|[._ ])p(?:_?val(?:ue)?)?(?:_[a-z0-9_]+)?: (0?\.\d+|[01](?:\.0+)?|[\d.]+e-\d+)$", line)
+
+
 def weigh(rerun, pairs):
-    """What kinds of change there are, the largest change of one number as a share of the larger of the two, and the pair of lines that shows most"""
-    every, largest, best = set(), 0, (-1, 0, pairs[0])
+    """What kinds of change there are, the largest change of a number that keeps its sign, as a share of the larger of the two, and the pairs of lines
+    with the most telling first. Numbers are compared only between lines that say the same without them. The last value tells whether these are all, and
+    every number that changes is a whole one"""
+    every, order, whole = set(), [], True
     for p, q in pairs:
         kinds, size, numbers = set(), 0, [[float(n) for n in rerun.NUMBER.findall(line)] for line in (p, q)]
         if words(rerun, p) != words(rerun, q):
             kinds.add("word")
-        if any((float(u) <= t) != (float(v) <= t) for u, v in zip(rerun.P.findall(p), rerun.P.findall(q)) for t in (.05, .025, .01)):
+        if any((float(u) <= t) != (float(v) <= t) for u, v in zip(chances(rerun, p), chances(rerun, q)) for t in (.05, .025, .01)):
             kinds.add("p")
-        if len(numbers[0]) == len(numbers[1]):
-            size = max((abs(u - v) / max(abs(u), abs(v)) for u, v in zip(*numbers) if u != v), default=0)
+        if shape(rerun, p) == shape(rerun, q):
+            size = max((abs(u - v) / max(abs(u), abs(v)) for u, v in zip(*numbers) if u != v and u * v >= 0), default=0)
             if any(u * v < 0 and max(abs(u), abs(v)) > 1e-4 for u, v in zip(*numbers)):
                 kinds.add("sign")
-        every, largest, best = every | kinds, max(largest, size), max(best, (len(kinds), size, (p, q)), key=lambda b: b[:2])
-    return [k for k in WHAT if k in every], largest, best[2]
+            whole &= all(n.lstrip("+-").isdigit() for two in zip(*(rerun.NUMBER.findall(line) for line in (p, q))) if two[0] != two[1] for n in two)
+        else:
+            whole = False
+        every |= kinds
+        order.append((*(k in kinds for k in WHAT), size, (p, q)))
+    order.sort(key=lambda o: o[:-1], reverse=True)
+    return [k for k in WHAT if k in every], max(o[-2] for o in order), [o[-1] for o in order], whole
 
 
 WHAT = dict(word="a word such as held or true", p="a p across .05, .025 or .01", sign="a sign")
@@ -383,11 +447,11 @@ WHAT = dict(word="a word such as held or true", p="a p across .05, .025 or .01",
 def judge(rerun, plain, r, again):
     if r["code"] != 0:
         return dict(result="stops", note=last(r))
-    pairs, _ = differ(rerun, plain, r, again)
+    pairs = [*dict.fromkeys(differ(rerun, plain, r, again)[0])]    # a line that is printed and also written to a file counts once
     if not pairs:
         return dict(result="same")
-    kinds, size, (was, now) = weigh(rerun, pairs)
-    return dict(result="changes", kinds=kinds, size=size, lines=len(pairs), was=was.strip(), now=now.strip())
+    kinds, size, order, whole = weigh(rerun, pairs)
+    return dict(result="changes", kinds=kinds, size=size, whole=whole, lines=len(pairs), most=[[p.strip(), q.strip()] for p, q in order[:3]])
 
 
 # ---- the report
@@ -397,7 +461,8 @@ def said(r):
         return "nothing changes"
     if r["result"] == "stops":
         return f"cannot tell, the program stops: {r['note']}"
-    numbers = [f"numbers by up to {r['size']:.1%}" if r["size"] >= .0005 else "numbers in the last digits"] if r["size"] else []
+    kind = "only whole numbers" if r["whole"] and not r["kinds"] else "numbers"
+    numbers = [f"{kind} by up to {r['size']:.1%}" if r["size"] >= .0005 else f"{kind} in the last digits"] if r["size"] else []
     return f"changes {', '.join([WHAT[k] for k in r['kinds']] + numbers) or 'the text'}, in {r['lines']} line{'s' * (r['lines'] > 1)}"
 
 
@@ -408,24 +473,33 @@ def cut(p, q, most=150):
     return [("… " if start else "") + line[start:start + most] + (" …" if len(line) > start + most else "") for line in (p, q)]
 
 
+def strength(r):
+    """For the order of the report: the most telling change first, what stopped the program last"""
+    return r["result"] == "changes", *(k in r.get("kinds", ()) for k in WHAT), not r.get("whole"), r.get("size", 0)
+
+
 def report(program, run, seconds, whole, found, unused, elsewhere, known, notes):
-    order = sorted(found, key=lambda f: (found[f]["result"] == "stops", -len(found[f].get("kinds", ())), -found[f].get("size", 0)))
+    order = sorted(found, key=lambda f: strength(found[f]), reverse=True)
     print(f"{program}: {run} runs of about {seconds:.1f} s")
     for note in notes:
         print(f"NOTE: {note}")
     if whole:
-        print(f"\nAll repairs together: {said(whole)}")
+        print(f"\nAll repairs together{', without those that stop the program' if whole['without'] else ''}: {said(whole)}")
         if whole["result"] == "changes":
-            print("    {}\n -> {}".format(*cut(whole["was"], whole["now"])))
+            for pair in whole["most"]:
+                print("    {}\n -> {}".format(*cut(*pair)))
     for title, doubt in (("One at a time", False), ("In doubt, changed only to see whether your program uses it", True)):
         if group := [f for f in order if (f in DOUBT) == doubt and found[f]["result"] != "same"]:
             print(f"\n{title}")
         for f in group:
             print(f"  {f}: {said(found[f])}")
             if not doubt and found[f]["result"] == "changes":
-                print("      {}\n   -> {}".format(*cut(found[f]["was"], found[f]["now"])))
+                print("      {}\n   -> {}".format(*cut(*found[f]["most"][0])))
+            if "otherwise" in found[f]:
+                print(f"      {OTHERWISE[f][0].upper()}{OTHERWISE[f][1:]}: {said(found[f]['otherwise'])}")
             print(f"      Do: {known[f]['do']}")
-    quiet = dict.fromkeys((f for f in order if found[f]["result"] == "same"), "put right, it changes nothing here") | dict.fromkeys(unused, "the program does not use who called")
+    quiet = {f: "with other values there nothing changes" if f in DOUBT else "put right, it changes nothing here" for f in order if found[f]["result"] == "same"}
+    quiet |= dict.fromkeys(unused, "the program does not use who called")
     if still := [f for f in quiet if f in elsewhere]:
         print("\nNothing changes, but another table that your program opens has the same fault, and that table stayed as published")
         for f in still:
@@ -469,7 +543,7 @@ def main():
         copies = sorted({os.path.realpath(n) for n in plain["opened"] if os.path.isfile(n) and os.path.getsize(n) == SIZE
                          and hashlib.sha256(Path(n).read_bytes()).hexdigest() == SHA})
         if plain["seconds"] > 5:
-            print(f"One run takes {plain['seconds']:.0f} s. There will be up to {len(only) + 5}.", file=sys.stderr, flush=True)
+            print(f"One run takes {plain['seconds']:.0f} s. There will be up to {len(only) + len(OTHERWISE.keys() & {*only}) + 5}.", file=sys.stderr, flush=True)
         if not copies:
             sys.exit("The program did not open the published table of S19A where this tool can see it, so nothing was tried. See tools/try-faults.md.")
         again = run()
@@ -490,7 +564,7 @@ def main():
         if others:
             sources = " ".join(sorted({n.split("/")[0] for n in others}))
             notes.append(f"your program also opens {short(others)}. What it takes from there stays as published. See tools/known_faults.py {sources}")
-        found, unused, whole, called = {}, [], None, (*CALLED, "coda-loudness-label")
+        found, ways, unused, whole, called = {}, {}, [], None, (*CALLED, "s19a-133b-focal", "coda-loudness-label")
 
         def attempt(*repairs):
             return judge(rerun, plain, run(*table.write(repairs, folder)), again)
@@ -498,11 +572,17 @@ def main():
             if any(f in called for f in only) and attempt(callers)["result"] == "same":
                 unused = [f for f in only if f in called]
             tried = [f for f in only if f not in unused]
-            fixes = [f for f in able if f in tried and f not in DOUBT]
-            if len(fixes) > 1:
-                whole = attempt(*(change[f] for f in fixes))
             for f in tried:
-                found[f] = attempt(change[f])
+                ways[f], *second = change[f]
+                found[f] = attempt(ways[f])
+                if second and found[f]["result"] != "same":
+                    other = attempt(*second)
+                    if (other["result"] == "stops", strength(other)) < (found[f]["result"] == "stops", strength(found[f])):
+                        ways[f] = second[0]                        # with the others together goes the way that changes less
+                    found[f] = other if other["result"] == "same" else found[f] | dict(otherwise=other)
+            fixes = [f for f in able if f in tried and f not in DOUBT and found[f]["result"] != "stops"]       # one that stops the program would hide the others
+            if len(fixes) > 1:
+                whole = attempt(*(ways[f] for f in fixes)) | dict(without=[f for f in tried if f not in DOUBT and f not in fixes])
         finally:
             if plain["files"]:                                     # what the program writes is left as the published table gives it
                 run()

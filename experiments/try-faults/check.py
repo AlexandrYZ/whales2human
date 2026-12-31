@@ -101,7 +101,7 @@ def count(out):
             seconds.append(d["runs"] * d["seconds"])
             deep = lambda x: {*x.get("kinds", ())} & {"word", "p"}
             if deep(d["together"] or {}) and not any(deep(x) for x in d["faults"].values()):
-                only_together.append(f"{r['n']:>4} {r['program']}: {d['together']['was'][:150]} -> {d['together']['now'][:150]}")
+                only_together.append(f"{r['n']:>4} {r['program']}: " + " -> ".join(side[:150] for side in d["together"]["most"][0]))
         for audit, fault in answers:
             asked[r["lot"], fault] += 1
             if found[fault] != right(audit):
