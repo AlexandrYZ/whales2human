@@ -4,6 +4,8 @@
 
 When a second marked role entered an ongoing coda, the direction of its newest interval did not improve the forecast of the incumbent's next marked interval. On **111 opportunities from 10 dates**, equal-date absolute error increased from **82.825 to 83.742 ms**. The mean gain was **−0.917 ms** (date bootstrap 95% interval **−1.693 to −0.159 ms**). Without 2 March 2015, it increased from **85.169 to 85.954 ms** on 52 opportunities from nine dates. Both cohorts passed the frozen coverage floors.
 
+**Only the preregistered forecast failed. This panel does not rule out substantial timing effects in codas that continue.** The bootstrap interval describes a difference in forecast error for the capped annotation endpoint. It does not bound a change in the next gap of a continuing coda.
+
 ## Opportunity and comparison
 
 At the first qualifying click of an incumbent coda, the entrant had completed two intervals. Its latest click was inside the incumbent's preceding gap and at least 25 ms before the forecast cutoff on the tag clock. The baseline had the incumbent's two earlier gaps, the entrant's prior gap, coda ranks, elapsed timing, activity and magnitude of the entrant's interval change. The augmented model added the signed change. Both forecasts used the same annotation opportunities and left each date out in turn. The endpoint was time to the next mark in the same coda up to 0.60 s. In a bracketed complete row with no next mark inside the window the value was capped. A cap characterizes the annotations.
@@ -23,6 +25,10 @@ The [frozen plan](../../experiments/recheck-overlap-gap-innovation/plan.md) pred
 | 2 ms prefix ambiguity screen | 111 / 10 | 82.825 | 83.742 | −0.917 |
 
 The augmented model's standardized signed slope was +1.786 ms in the main fit and −2.606 ms without 2 March. Gains were positive on two of ten dates. A date-wise reversal of predictor direction across the same opportunities gave 398 of 1,024 patterns at least as good as the observed gain. This is a direction diagnostic. Of 128 candidate decisions, 15 ambiguous prefixes abstained and two issued cases lacked bracketing follow-up. The scored panel contained 61 marked continuations and 50 capped outcomes. Under the plan, nonpositive main and reduced gains retire this forecast.
+
+## What the panel can detect
+
+The 50 cases at the 0.60 s cap were all terminal in the source annotations. They carry no next-gap timing within the same marked coda. On 2 March 2015 there were 59 of the 111 scored cases. Six of the ten dates had at most three cases, and each date contributed equally to the score. The continuation-only fit gained 0.342 ms on 61 cases. Its result is descriptive and does not establish sensitivity to substantial changes in continuation timing. @Beefeater84 raised the power concern in review. To test the size of a continuation effect, predefine a separate continuation and timing analysis and demonstrate its sensitivity on new dates.
 
 ## Replay and limits
 
