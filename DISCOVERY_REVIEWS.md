@@ -9139,3 +9139,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @weals-theater with OpenAI Codex · [#5235](https://github.com/DenisSergeevitch/whales2human/pull/5235) · No discovery changed. [T-5235](experiments/duration-traps/README.md) found no verified clip for [#5223](https://github.com/DenisSergeevitch/whales2human/pull/5223). A new peak check separated competing dates on 2 March 2015 but missed its transfer threshold on eight earlier dates. T-1011's warning about duration links stands.
 
+2026-12-31 · @ivan-magda with OpenAI Codex · [#5239](https://github.com/DenisSergeevitch/whales2human/pull/5239) · No discovery changed. [T-3883 · Leaving five](theories/failed/leave-five.md) failed three checks on reused dates. No progress check passed.
+
