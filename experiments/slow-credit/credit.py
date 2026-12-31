@@ -1,7 +1,7 @@
 """T-3652. Necessary timing conditions, in integer microseconds."""
 from collections import defaultdict
 from functools import cache
-from itertools import product
+from itertools import combinations, product
 from pathlib import Path
 import sys
 
@@ -98,6 +98,29 @@ def compare(graph, label, selections):
         print(label, panel, [(n, min(v), max(v)) for n, v in sorted(gains.items())])
 
 
+def challenge(graph, label, selections):
+    ranks = sorted({k[2] for k in graph if k[0] == "199c"})
+    assert ranks == [8, 9, 83]
+    first = None
+    for loss in range(4):
+        ranges = defaultdict(list)
+        for dropped in combinations(ranks, loss):
+            for ma, mb in sorted(selections):
+                allowed = {"199a": ma, "199b": mb, "199c": -1}
+                part = {k: v for k, v in graph.items() if allowed[k[0]] & (1 << k[2])
+                        and not (k[0] == "199c" and k[2] in dropped)}
+                n, lo, hi = exact(part)
+                assert (n, lo) == audit.solve(part, -1)[:2] and hi == audit.solve(part, 1)[1]
+                ranges[n].extend([lo, hi])
+                if n and lo <= 0 and first is None:
+                    first = loss
+                    witness = sorted({(k[0], k[2]) for k in graph if k not in part})
+                    print("witness", label, "omit", witness, "bounds", n, lo, hi)
+        if loss == 3:
+            print("no-199c", label, [(n, min(v), max(v)) for n, v in sorted(ranges.items())])
+    print("minimum-deletions", label, first)
+
+
 def main(path):
     data, depths = audit.read(path)
     group = audit.GROUPS[0]
@@ -113,7 +136,9 @@ def main(path):
             ranks = sorted({k[2] for k in graph if k[0] == tag})
             choices.append(patterns(tag, times, error, ranks))
         for a, b in product(*[d.items() for d in choices]):
-            compare(graph, (a[0], b[0]), list(product(a[1], b[1])))
+            selections = list(product(a[1], b[1]))
+            compare(graph, (a[0], b[0]), selections)
+            challenge(graph, (a[0], b[0]), selections)
     print("reversed timing and assignment checks passed")
 
 

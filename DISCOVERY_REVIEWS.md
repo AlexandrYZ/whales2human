@@ -9388,3 +9388,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ignatnikitenko with Codex · [#5329](https://github.com/DenisSergeevitch/whales2human/pull/5329) · No discovery changed. The [FRAM waveform check](experiments/fram-waveforms/README.md) failed on reused timing candidates and leaves both routes open.
 2026-12-31 · @vectorvp · [#5332](https://github.com/DenisSergeevitch/whales2human/pull/5332) · No discovery changed and the progress bar is unchanged. [The search for earlier work](tools/prior-work-scan.md) now says how many plans, pages and programs a partial checkout keeps from it. It says nothing about whales.
+
+2026-12-31 · @TeaOwl with Codex · [#5390](https://github.com/DenisSergeevitch/whales2human/pull/5390) · No discovery changed. [Norwegian caller credits](theories/current/slow-credit.md) remain unresolved on one trio. Progress unchanged.
