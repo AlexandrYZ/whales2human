@@ -87,3 +87,13 @@ arrival remain unresolved. Dive stage, sonar and annotation boundaries
 could account for the pattern. Test new synchronized pairs with verified
 arrivals, recording enough earlier runs to match each gap and elapsed
 time within half a period before scoring the 15 s outcome.
+
+## What an ending measures
+
+In a [separate replay by @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/5406#issuecomment-8261377653),
+the same 15 pairs gave six versus two endings. Outside 2005 the
+11 pairs gave three versus one but five more listed detections
+after the slow marks. A boundary need not predict reduced clicking.
+[The exposure check](https://github.com/DenisSergeevitch/whales2human/pull/5408)
+also found incomplete minute coverage around 182a control 9 for
+run 163. The closest available control leaves exposure unresolved.
