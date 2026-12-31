@@ -35,6 +35,14 @@
 
 [T-5072 · Which side of the projected depth?](depth-components/README.md) · [#5240](https://github.com/DenisSergeevitch/whales2human/pull/5240) · Split 15 published pairs into upward and downward deviations.
 
+[Repertoire concentration, Pielou evenness & Zipf slope across three oceans](../theories/failed/clan-repertoire-evenness.md) (`@lebedevilya`, [#5077](https://github.com/DenisSergeevitch/whales2human/pull/5077)) · [Report](clan-repertoire-evenness/report.md) · [Frozen plan](clan-repertoire-evenness/plan.md) (`feee7df2ec`) · [Inputs SHA-256](clan-repertoire-evenness/inputs.sha256) · [Results JSON](clan-repertoire-evenness/results.json). Expect `MIXED_OR_DATE_DEPENDENT`, `11/11` cohorts verified at `tol=1e-12`, `J_sd=0.1222`, `ratio_boot=4.122` in the corrected run (`0.1221`, `4.129` in the frozen run), `rho_KJ=0.8455` (`p_perm=0.0016`; collapses to `+0.1000` under 1/date balancing; within-`S02` `ratio_boot=1.916`).
+
+```sh
+python3 -I experiments/clan-repertoire-evenness/score.py --s02 "$D/S02/pacific_coda_data.csv" --s782m "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --s01 "$D/S01/DominicaCodas.csv"
+python3 -I experiments/clan-repertoire-evenness/check.py --s02 "$D/S02/pacific_coda_data.csv" --s782m "$D/S782M/data_MedSpermWhales_AnalysedCodas.csv" --s01 "$D/S01/DominicaCodas.csv"
+python3 -I experiments/clan-repertoire-evenness/render_docs.py --check
+```
+
 [T-4617 · One review error across redraws](listener-audit-error-budget/README.md) · [Plan](listener-audit-error-budget/plan.md). Run `python3 -I experiments/listener-audit-error-budget/audit.py`. Expect 9.937% adaptive, 2.733% preassigned, and 2.514% clean.
 
 [T-5033 · One persistent review error across redraws](listener-persistent-review-label/README.md) · [Plan](listener-persistent-review-label/plan.md). Run `python3 -I experiments/listener-persistent-review-label/audit.py`. Expect 3.365% persistent, 2.514% clean and 9.937% adaptive.
