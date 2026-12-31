@@ -30,6 +30,7 @@ DATES = dict(
     )
 )
 TAGS = {f"sw{date[2:4]}_{tag}": date for tag, date in DATES.items()}
+TAG_ALIASES = {f"sw{suffix}": f"sw{date[2:4]}_{suffix}" for suffix, date in DATES.items()}
 LINKED_DATES = {"2015-03-19", "2015-03-26", "2015-03-31", "2015-04-01"}
 FIXED, BUFFER, CAP = Q(".750"), Q(".100"), Q("4.750")
 CLEARANCE, GAP = Q(".002"), Q(".015")
@@ -96,10 +97,12 @@ def catalogue(path):
     calls = defaultdict(list)
     wearer_ids = defaultdict(set)
     rejected = {}
+    seen = set()
     for line, row in source.items():
-        tag = row["Tag"]
+        tag = TAG_ALIASES.get(row["Tag"], row["Tag"])
         if tag not in TAGS:
             continue
+        seen.add(tag)
         onset = number(row["TsTo"])
         if onset is None:
             rejected[tag] = "unorderable tag"
@@ -125,6 +128,8 @@ def catalogue(path):
         calls[tag].append(Call(line, tag, (row["REC"], row["Bout"]), onset, role, idn,
                                tuple(gaps), tuple(clicks), count == len(clicks),
                                line in disputed))
+    if seen != TAGS.keys():
+        raise ValueError(f"Planned tags missing from release: {sorted(TAGS.keys() - seen)}")
     for tag in TAGS:
         if tag not in rejected and len(wearer_ids[tag]) != 1:
             rejected[tag] = "unresolved wearer"
