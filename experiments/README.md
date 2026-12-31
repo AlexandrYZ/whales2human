@@ -7837,7 +7837,7 @@ See the [T-1869 matched-dive buzz follow-up](../theories/current/orca-buzz-catch
 
 [T-2602 · Can a reader tell from the page what the shuffle kept fixed?](shuffle-text/README.md)
 
-[T-2563 · Do our tests pass as often as their plans promised?](promised-power/README.md#repeat-it)
+[T-2563 · Do our tests pass as often as their plans promised?](promised-power/README.md#repeat-it) · [T-5392 · The same count on plans merged since 24 December](promised-again/README.md#repeat-it)
 
 [T-1509 · Recounts from the text: which rules were missing?](plan-gaps/README.md) · [Three blind readers](plan-gaps/readers.md#repeat-it) · [The fourth text, #1452](plan-gaps/readers-1452.md#repeat-it) · [The same sensor fault in other studies](plan-gaps/pressure-fault.md#repeat-it)
 
@@ -66814,6 +66814,14 @@ Expect 29 descent and 65 rest-stage pairs, 1.325748 local versus 2.463675 wide, 
 ## T-3315 How many distinct answers can a form test use?
 
 [Decision](../theories/failed/choice-information.md) · [Plan](choice-information/plan.md) · [Reproduction and versions](choice-information/README.md) · [Odds proof](choice-information/bounds.md) · [Blind rechecks](choice-information/followup.md). The [count screen](choice-information/gate.py) accepts a single approved upper count without reading any forms. Numerical certificates run without field inputs. Rebuilding the schedules additionally needs S19A and S04.
+
+## T-5358 · Can another rhythm predict the next form?
+
+[Result](../theories/current/form-switch.md) · [Plan](form-switch/plan.md) · [Original inputs and replay](form-switch/README.md) · [#5358](https://github.com/DenisSergeevitch/whales2human/pull/5358). With NumPy, xlrd, S19A and the 13 May worksheets, expect 118 and 24 ending scores and eight active switch rules among 900.
+
+```sh
+python3 -IB experiments/form-switch/check.py s19a.csv may
+```
 
 ## T-4097 How many source labels should we check?
 
