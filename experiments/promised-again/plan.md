@@ -79,3 +79,13 @@ The page, plan, tables and programs of T-2563 with all its outcomes. The log row
 - A plan's own conversion of the size seen to its measure is used, as in [azores-afternoon](../azores-afternoon/plan.md), where odds of 2.8 "would look like 1.5 to 2.2".
 - Six promises can be read in more than one way (column `doubt`). I show the result without them.
 - If a promise turns out to have entered its plan with the outcome or after it, the row is dropped and named.
+
+## Added on 31 December 2026, 17:34 UTC, with my outcomes and before the second reader's calls and any score
+
+**My calls** ([outcomes.csv](outcomes.csv), a quote from the page and one from the printed output for each): 33 passed, 48 did not, 7 are not counted. Two of the seven wait for their score. Five were stopped by a number their plan had asked for: two for want of hydrophones, one of places, one of encounters, one by its test of hearing. All 81 promises stood in their plan at a version in which neither quote of the outcome was there (`score.py order`).
+
+**A wrong name.** The test that I called "the same, more than the moment tells" (A31) is the second question of its plan: do more whales leave the surface 6 to 12 minutes after a call? Its numbers were taken from the right columns. Only the name is changed.
+
+**Doubtful outcomes.** Where a page itself takes back or weakens its frozen verdict, or a verdict hangs on one reading, columns `for` and `against` hold the other call. The planned verdict counts, with corrections of errors, as in T-2563. So one test that passed by a program that broke its plan (A88) counts as no pass.
+
+**The second reader** is two new agents, one for each half. They have the promises and the repository, not my calls.
