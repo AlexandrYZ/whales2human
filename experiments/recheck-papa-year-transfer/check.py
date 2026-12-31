@@ -117,7 +117,7 @@ def common_support(eligible, excluded):
     files = defaultdict(set)
     for row in eligible:
         files[row["cell"], row["group"]].add(row["begin"])
-    cells = {cell for cell, _ in files if all(len(files[cell, g]) >= 10 for g in range(4))}
+    cells = {cell for cell, _ in files if all(len(files.get((cell, g), ())) >= 10 for g in range(4))}
     kept = []
     for row in eligible:
         if row["cell"] in cells:
