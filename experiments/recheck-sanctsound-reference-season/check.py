@@ -126,7 +126,9 @@ def independently_group(rows, predictions):
     combined = measures.sum(axis=0)
     by_label = combined[:, 1:] / combined[:, :1]
     counts_by_label = np.array([(~right[labels == label]).sum(axis=0) for label in (0, 1)])
-    dominant = int(np.argmax((measures[:, :, 0] / combined[:, 0]).sum(axis=1)))
+    # The common denominator is constant, so compare exact integer numerators.
+    relative_weight = measures[:, 0, 0] * combined[1, 0] + measures[:, 1, 0] * combined[0, 0]
+    dominant = int(np.argmax(relative_weight))
     return by_label.mean(axis=0), by_label[:, 2:].T, counts_by_label.T, measures, keys[dominant]
 
 

@@ -4,6 +4,7 @@ import csv
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
+from fractions import Fraction
 import hashlib
 import io
 import json
@@ -295,10 +296,12 @@ def report(clips, exclusions):
     predictions = cross_validate(clips)
     metrics = summarize(clips, predictions)
     intervals, omitted = bootstrap(clips, predictions)
-    weeks = defaultdict(float)
     weights = class_weights(clips)
-    for clip, weight in zip(clips, weights):
-        weeks[clip.week] += weight
+    day_keys = {(clip.week, clip.label, clip.station_day) for clip in clips}
+    class_days = Counter(label for _, label, _ in day_keys)
+    weeks = defaultdict(Fraction)
+    for week, label, _ in day_keys:
+        weeks[week] += Fraction(1, 2 * class_days[label])
     dominant = min(weeks, key=lambda week: (-weeks[week], week))
     reduced = [clip for clip in clips if clip.week != dominant]
     reduced_predictions = cross_validate(reduced)
@@ -306,7 +309,7 @@ def report(clips, exclusions):
         "opportunities": counts(clips), "week_count": len(weeks), "coverage": coverage(clips),
         "exclusions": dict(Counter(row["reason"] for row in exclusions)),
         "metrics": metrics, "intervals": intervals, "bootstrap_omitted": omitted,
-        "dominant": dominant, "dominant_weight": weeks[dominant],
+        "dominant": dominant, "dominant_weight": float(weeks[dominant]),
         "without_dominant": summarize(reduced, reduced_predictions),
     }
     cases = []
@@ -335,6 +338,9 @@ def show(result):
           f"gain {metric['gain']:+.6f} [{gain[0]:+.6f}, {gain[1]:+.6f}]")
     print(f"balanced accuracy: {metric['accuracy'][0]:.6%} -> {metric['accuracy'][1]:.6%}; "
           f"metadata 95% interval [{accuracy[0]:.6%}, {accuracy[1]:.6%}]")
+    for name in ("brier_0", "brier_1", "accuracy_1"):
+        lower, upper = result["intervals"][name]
+        print(f"{name} 95% interval [{lower:.6f}, {upper:.6f}]")
     print("class recall:", [[round(value, 6) for value in model] for model in metric["recall"]],
           "; clip misses:", metric["misses"])
     print(f"bootstrap omitted {result['bootstrap_omitted']} of 9999")
