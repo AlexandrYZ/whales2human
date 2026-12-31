@@ -70302,6 +70302,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4709 · Closing vs. opening interval ratio ln(ICI4 / ICI1) in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-5click-last-vs-first-ici.md) · [Frozen plan](s782m-5click-last-vs-first-ici/plan.md) · [Score](s782m-5click-last-vs-first-ici/score.py) · [Independent check](s782m-5click-last-vs-first-ici/check.py) · [PR #4709](https://github.com/DenisSergeevitch/whales2human/pull/4709)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-5click-last-vs-first-ici/score.py --self-test
+python3 experiments/s782m-5click-last-vs-first-ici/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-5click-last-vs-first-ici.json"
+python3 experiments/s782m-5click-last-vs-first-ici/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-5click-last-vs-first-ici.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.7852` (`p=0.0001`, `29` units, `444` items), `CHECK_PASS max_diff=2.220e-16`.
+
 ### T-4870 · Mean within-coda IPI vs. click count in single-view S19A codas (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s19a-ipi-mean-vs-nclicks.md) · [Frozen plan](s19a-ipi-mean-vs-nclicks/plan.md) · [Score](s19a-ipi-mean-vs-nclicks/score.py) · [Independent check](s19a-ipi-mean-vs-nclicks/check.py) · [PR #4870](https://github.com/DenisSergeevitch/whales2human/pull/4870)
