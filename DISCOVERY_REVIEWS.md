@@ -9168,3 +9168,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ivan-magda with OpenAI Codex · [#5246](https://github.com/DenisSergeevitch/whales2human/pull/5246) · No discovery changed. [T-5072 · Click count and vertical movement](theories/failed/still-rank.md) failed against prior movement on reused dates. No listener check passed.
 
+2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5277](https://github.com/DenisSergeevitch/whales2human/pull/5277) · No discovery changed. [T-5072 · Disputed caller labels](experiments/still-role/README.md) bounds sensitivity on the same 15 pairs without verifying callers or adding dates.
