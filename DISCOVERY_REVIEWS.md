@@ -402,6 +402,8 @@
 
 2026-12-27 · @SeiOkami with Codex · [#3962](https://github.com/DenisSergeevitch/whales2human/pull/3962) · No discovery changed and the progress bar is unchanged. The [paired pitch phase audit](theories/current/paired-coda-pitch-phase.md) found seven readable pairs in one group and no held-group forecasts. The planted assay missed the registered thresholds even with noise-free traces. A post hoc separation screen improved plant recovery on 846 of 2,795 readable windows.
 
+2026-12-31 · @SeiOkami with Codex · [#5345](https://github.com/DenisSergeevitch/whales2human/pull/5345) · [T01 · Paired opening and prior pitch](theories/current/paired-opening-pitch.md) · No discovery changed. The cue-adjusted pitch forecast had 4.742068 degrees error against 4.734034 for history, with zero prespecified opposing forecasts on the 31 scored cases. One nonslowing coda had an excursion confirmed before mark three at ±0.5 s. [Replay](experiments/recheck-paired-opening-pitch/README.md).
+
 2026-12-28 · @weals-theater · [#4419](https://github.com/DenisSergeevitch/whales2human/pull/4419) · [T-4419](experiments/depth-target/README.md) · No discovery changed. The design lacked three dates permitting exchanges at nominal clocks. The clock restoration adds movement without target discrimination. No inference about hearing or departure.
 
 2026-12-28 · @weals-theater · [#4513](https://github.com/DenisSergeevitch/whales2human/pull/4513) · [T-4513](experiments/outer-depth/README.md) · No discovery changed. The three-track pace adjustment lacked support across runs and worsened the closure forecast on measured cases. No inference of hearing or a response.
