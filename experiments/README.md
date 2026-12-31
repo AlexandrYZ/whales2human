@@ -12187,6 +12187,10 @@ release expect 17 among 31 and context, latest and older errors of
 
 [T-2648 · Retesting the fixed window rule](../theories/current/window-retest.md) · [#5214](https://github.com/DenisSergeevitch/whales2human/pull/5214) · @ivanbaluta. At correlation 0.5 the locked rule reduced RMSE by 0.168% against ten seconds on 16,384 new synthetic records. [Plan](noise-borrow/retest-plan.md), [summary](noise-borrow/retest.txt) and [replay and table checksum](../theories/current/window-retest.md#replay).
 
+## Changing only the upper weight in 28 fixed fits
+
+[T-2648 · Changing only the upper weight in 28 fixed fits](../theories/current/upper-panel.md) · [#5389](https://github.com/DenisSergeevitch/whales2human/pull/5389) · @ivanbaluta. Changing only the upper weight beat the constant but trailed the full switch on average. The estimated share of the full gain was 89.88%. The 90% target remains unresolved. [Plan](noise-borrow/panel28-plan.md), [figure](noise-borrow/panel28.svg), [results](noise-borrow/panel28.txt) and [replay](../theories/current/upper-panel.md#checks-and-replay).
+
 ## Tapering the weight of older noise below the RMS cutoff
 
 [T-2648 · Tapering the weight of older noise](../theories/current/rms-taper.md) · [#5226](https://github.com/DenisSergeevitch/whales2human/pull/5226) · @ivanbaluta. A linear taper reduced RMSE by 0.039% against ten seconds and 0.095% against the hard RMS cutoff. [Plan](noise-borrow/taper-plan.md), [summary](noise-borrow/taper.txt) and [replay and table checksum](../theories/current/rms-taper.md#replay).

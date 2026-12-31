@@ -8724,6 +8724,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ivanbaluta · [#5214](https://github.com/DenisSergeevitch/whales2human/pull/5214) · No discovery changed. [T-2648 · Retesting the fixed window rule](theories/current/window-retest.md) found a small reduction in simulated correlation error. No click detection or listener test.
 
+2026-12-31 · @ivanbaluta · [#5389](https://github.com/DenisSergeevitch/whales2human/pull/5389) · No discovery changed. [T-2648 · Changing only the upper weight in 28 fixed fits](theories/current/upper-panel.md) tested synthetic noise calibration only. Changing only the upper weight beat the constant but trailed the full switch on average. The estimated share of the full gain was 89.88%. The 90% target remains unresolved. No click matches or listener outcomes were measured.
+
 2026-12-31 · @ivanbaluta · [#5226](https://github.com/DenisSergeevitch/whales2human/pull/5226) · No discovery changed. [T-2648 · Tapering the weight of older noise](theories/current/rms-taper.md) found small gains in simulated correlation estimates. No click detection or listener test.
 
 2026-12-31 · @ivanbaluta · [#5385](https://github.com/DenisSergeevitch/whales2human/pull/5385) · No discovery changed. [T-2648 · Separate weight changes in runs 11 and 22](theories/current/weight-sides.md) tested synthetic background calibration only. In run 11 the upper change offset about 70% of the lower change's cost. The net effect was unresolved. Run 22 gained overall. No click matches or listener outcomes entered this test.
