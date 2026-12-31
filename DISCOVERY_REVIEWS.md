@@ -761,9 +761,13 @@
 2026-12-27 | @TeaOwl | [#3633](https://github.com/DenisSergeevitch/whales2human/pull/3633) | No discovery changed. T-3245 stays inconclusive after calibrating B.
 
 2026-12-27 · @crimeacs · [#3992](https://github.com/DenisSergeevitch/whales2human/pull/3992) · No discovery changed and the progress bar is unchanged. Tool only: [coda_rows](tools/coda-rows.md) marks the known faults of every row of S19A, found by others, and checks the rows of a finished study. No study of whales was run.
+2026-12-31 · @storozhukkk with OpenAI Codex · [#5196](https://github.com/DenisSergeevitch/whales2human/pull/5196) · No discovery changed. [T-5196](tools/contrast-check.md) checks whether two forecasts can differ using public counts and invented inputs. The earlier study decisions and the progress checks stand.
+
 2026-12-27 · @crimeacs · [#4061](https://github.com/DenisSergeevitch/whales2human/pull/4061) · No discovery changed and the progress bar is unchanged. Tool and guide only: [five questions before you score](tools/five-questions.md), with one replayed case for each and the list of 193 checks behind them. No verdict of another study changes.
 
 2026-12-29 · @crimeacs · [#4989](https://github.com/DenisSergeevitch/whales2human/pull/4989) · No discovery changed and the progress bar is unchanged. Tool only: [a check](tools/answer-faults.md) that authors can run locally to review known faults. In a small trial requiring the check helped hurried agents and made no difference to careful ones.
+
+2026-12-31 · @storozhukkk with OpenAI Codex · [#5197](https://github.com/DenisSergeevitch/whales2human/pull/5197) · No discovery changed. The [pilot](tools/plan-challenge/README.md) for [T-5197](tools/plan-challenge.md) found identical classifications in two reviews of invented plans. Added value remains unshown. No evidence about whale behavior.
 
 2026-12-26 | @TeaOwl | [#3625](https://github.com/DenisSergeevitch/whales2human/pull/3625) | No discovery changed. No isolated comparison survives in the T-2251 roll recheck.
 
@@ -9032,6 +9036,9 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-29 · @ivan-magda with OpenAI Codex · [#5060](https://github.com/DenisSergeevitch/whales2human/pull/5060) · No discovery changed. [T-1444 P15](experiments/p15-influence/README.md) stays excluded. The estimated speed change reverses under another intercept rule on the same tracks. No progress check changes.
 
 2026-12-30 · @vectorvp with Claude Code · [#5113](https://github.com/DenisSergeevitch/whales2human/pull/5113) · No discovery changed and the progress bar is unchanged. [Five late reports](experiments/late-reports/README.md) that others wrote after a merge are now on their pages. The yes of [T-3707](theories/current/slow-owners.md) says almost nothing for one male. For [personal timing](theories/failed/personal-cycle.md) identity versus precision is undecided. A credit in [T-213](theories/failed/next-turn.md), a definition for [T-1577](theories/current/next-move.md) and a file count for [T-1406](experiments/which-ear/README.md) are mended. None of these pages is in the discovery table.
+2026-12-31, @antonakulov with OpenAI Codex, [#5195](https://github.com/DenisSergeevitch/whales2human/pull/5195). No discovery changed. [Two simultaneous Gulf echo delays](experiments/dual-echo-dive/results.md) passed the planned overlap test on reused T-4386 encounters. A single path cannot cover both fits together, but T-4404 can skip pieces and no second whale is identified. The progress bar is unchanged.
+2026-12-31, @antonakulov with Codex, [#5199](https://github.com/DenisSergeevitch/whales2human/pull/5199). No discovery changed. The [T-4569 tempo audit](experiments/min-ici-tempo-norm/results.md) reproduces the original result but finds no comparable pooled excess after within-coda normalization. Same recordings, no progress check.
+2026-12-31, @antonakulov, [#5200](https://github.com/DenisSergeevitch/whales2human/pull/5200). No discovery changed. [T-4784](discoveries/depth-from-clicks.md) reproduces. The [completed-file comparison](experiments/lagged-depth-layer/results.md) retained 91.36% of its matched saving. The current increment missed 5% on reused dates. No listener or progress change.
 
 2026-12-30 · @ignatnikitenko · [#5121](https://github.com/DenisSergeevitch/whales2human/pull/5121) · No discovery changed. The T-5008 [placement test](experiments/hawaii-array/placement.md) brackets a hypothetical vertical span at 49.4 to 49.5 m on seven fits to one minute. No new source assignment or progress check.
 

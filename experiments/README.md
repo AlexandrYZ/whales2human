@@ -30993,6 +30993,8 @@ recount nor the historical dates supply independent biological evidence.
 
 [Page](../discoveries/down-after-a-call.md) · [Plan](group-turns/plan.md) · [Details](group-turns/details.md) · Output: [the count](group-turns/count.txt), [the same by a second program](group-turns/recount.txt), [side counts](group-turns/side.txt), [known and new sound together](group-turns/both.txt), [the blind look](group-turns/blind.txt), [strict comparisons and single recorders](group-turns/phase_turn.txt), [nothing struck out](group-turns/nolook.txt), [is the lot fair](group-turns/lot_check.txt) · Before the count: [known sound of the Gulf](group-turns/known.txt), [of the Pacific](group-turns/pacific.txt), [how often a test like this would pass](group-turns/power.txt) · Tables: [new](group-turns/new), [known](group-turns/known), [Pacific](group-turns/pacific), [every recording with size and SHA-256](group-turns/recordings.csv)
 
+[T-5195, two simultaneous Gulf echo delays](dual-echo-dive/results.md), [#5195](https://github.com/DenisSergeevitch/whales2human/pull/5195). From the repository root run `python3 -I -B experiments/dual-echo-dive/analyze.py` and independently `python3 -I -B experiments/dual-echo-dive/recount.py` (Python 3.11+, standard library only). Each reproduces [the summary](dual-echo-dive/summary.txt) with 25/73 vs 37/219 matched windows.
+
 [Level swimming at any range](gulf-level-swim/README.md) checks the same published encounters using a range-free geometric bound. Run `python -I experiments/gulf-level-swim/check.py`.
 
 **The counts need no sound,** only the tables here, Python 3.12, NumPy and SciPy, and Matplotlib for the picture. They take about two minutes on one core. Everything new goes into a fresh folder.
@@ -72891,4 +72893,33 @@ python3 -IB audit.py | diff -u audit.txt -
 ## T-5043 · A seabed return for the three-buoy doublet
 
 [Report and replay](recheck-doublet-flat-bottom/README.md) · [#5167](https://github.com/DenisSergeevitch/whales2human/pull/5167). Joint timing fits 10/18 published recipes and 18/18 with up to 0.500 ms of late-mark adjustment, on the one doublet from [#5043](https://github.com/DenisSergeevitch/whales2human/pull/5043).
+
+### T-5199, minimum gap after removing whole-coda tempo
+
+[Plan](min-ici-tempo-norm/plan.md), [results and input links](min-ici-tempo-norm/results.md),
+[summary](min-ici-tempo-norm/summary.txt). Follow-up to [T-4569](min-ici-refractory-floor/report.md).
+Both programs use the same five external CSVs as the parent. Set `WHALES_DATA_DIR`
+to their root. Expect identical output and FAIL for persistence of the excess
+slope after mean normalization (−0.33874 to +0.03046).
+
+```sh
+OMP_NUM_THREADS=1 nice -n 10 python3 -I -B experiments/min-ici-tempo-norm/analyze.py | cmp - experiments/min-ici-tempo-norm/summary.txt
+OMP_NUM_THREADS=1 nice -n 10 python3 -I -B experiments/min-ici-tempo-norm/recount.py | cmp - experiments/min-ici-tempo-norm/summary.txt
+```
+
+## T-5200 Earlier recordings and next-minute depth
+
+[Results](lagged-depth-layer/results.md), [frozen plan and inputs](lagged-depth-layer/plan.md),
+[output](lagged-depth-layer/summary.txt). Reuse the 14 BLE tables
+from [T-4784](../discoveries/depth-from-clicks.md). Standard library
+Python 3.11+, no download. Both comparisons should exit silently.
+
+```sh
+OMP_NUM_THREADS=1 nice -n 10 python3 -I -B experiments/lagged-depth-layer/analyze.py | cmp - experiments/lagged-depth-layer/summary.txt
+OMP_NUM_THREADS=1 nice -n 10 python3 -I -B experiments/lagged-depth-layer/recount.py | cmp - experiments/lagged-depth-layer/summary.txt
+```
+
+Expect 2,085 parent scores and 2,050 same-recorder matches. Current
+depths saved 2.6185% against the earlier file, below 5% (FAIL).
+The opposite array gave 1,009 matches in three blocks.
 
