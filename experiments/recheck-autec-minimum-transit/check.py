@@ -129,7 +129,7 @@ def fixtures():
                 for receiver in sensors]
         return b_time, min(gaps[:2]), min(gaps), b_time - abs(a - b)/c
     assert min(fixture(.8, (-200, -50, 1050))) > 0
-    assert fixture(.1, (-200, -50, -10))[:3] > (0, 0, 0)
+    assert min(fixture(.1, (-200, -50, -10))[:3]) > 0
     assert fixture(.1, (-200, -50, -10))[-1] < 0
     early, left, all_three, transit = fixture(.1, (-200, -50, 1050))
     assert early > 0 and left > 0 and all_three < 0 and transit < 0

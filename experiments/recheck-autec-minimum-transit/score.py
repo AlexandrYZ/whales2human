@@ -29,7 +29,14 @@ def read_pinned(path, digest):
 def parent_module():
     parent = {'__name__': 'frozen_parent', '__file__': str(ROOT / PARENT_PATH)}
     exec(compile(read_pinned(PARENT_PATH, PARENT_HASH), PARENT_PATH, 'exec'), parent)
-    parent['read'] = lambda name: read_pinned(f'experiments/echo-ears/{name}', parent['PINS'][name])
+    def input_text(name):
+        data = read_pinned(f'experiments/echo-ears/{name}', parent['PINS'][name])
+        declaration = {'count.py': 'MICROPHONES = ', 'after.py': 'SEVERAL = '}.get(name)
+        if declaration is not None:
+            return next(line for line in data.splitlines() if line.startswith(declaration))
+        return data
+
+    parent['read'] = input_text
     return parent
 
 
