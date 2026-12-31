@@ -24,6 +24,8 @@
 
 # Discovery review history
 
+2026-12-31 · @SeiOkami with OpenAI Codex · [#5371](https://github.com/DenisSergeevitch/whales2human/pull/5371) · No discovery changed. [T-5371](theories/failed/ascent-before-companion-pursuit.md) added a completed ascent onset to both wearers’ past histories. On 484 decisions over six reused encounters, next-pursuit log loss rose from 0.656983 to 0.657641 nats. The fixed forecast is retired. The progress bar is unchanged.
+
 2026-12-29 · @loglapa with Codex · [#5053](https://github.com/DenisSergeevitch/whales2human/pull/5053) · No discovery changed. The [paired-tag review](experiments/kw-dtag.md) in [#1949](https://github.com/DenisSergeevitch/whales2human/pull/1949) now distinguishes two species. The overlap counts and eligibility are unchanged.
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4635](https://github.com/DenisSergeevitch/whales2human/pull/4635) · No discovery changed. [Reader 2 follow-up coverage](experiments/w01-r2-coverage/README.md) gives 3/0 late clicks with Reader 2 and 3/3 in identical one-second windows. The published T-4515 tables still have zero matched peers, so the Hawaiian test remains underpowered.
 
