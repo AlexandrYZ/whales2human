@@ -56,6 +56,37 @@ class Controls(unittest.TestCase):
                        marks=a.marks[:row.e]+[1-k for k in a.marks[row.e:]])
             self.assertIn(row,direction('241',a2,b2,30_000)[0])
 
+    def test_partial_minutes_use_the_schedule_in_both_readers(self):
+        from rawcheck import panel, prep
+
+        def record(tag):
+            n=len(tag.ids)
+            return dict(t=tag.t0, ids=tag.ids, z=np.array(tag.z), f=np.array(tag.stroke),
+                        flag=np.array(tag.marks), buzz=np.array(tag.buzz), rc=tag.rc,
+                        base=np.array(tag.base), known=np.array([tag.usable(i) for i in range(n)]))
+
+        # Motion through e requires five complete minutes. A sixth, partial
+        # minute contributes only its schedule and timestamped starts.
+        for i,age,edge in [(6,30_000,5),(7,75_000,0)]:
+            for covered in (True,False):
+                tags=synthetic()
+                a,b=tags['241a'],tags['241b']
+                a.marks[edge]=-1
+                a.base[edge]=covered
+                with self.subTest(age=age,covered=covered):
+                    primary=[r for r in direction('241',a,b,age)[0] if r.i==i
+                             and any(r.flags[-3:-1])]
+                    data=prep({'a':record(a),'b':record(b)},(('a','b'),))
+                    check=[r for r in panel(data,age) if r[1]==b.ids[i]]
+                    self.assertEqual(len(primary),int(covered))
+                    self.assertEqual(len(check),len(primary))
+                    if covered:
+                        self.assertEqual(check[0][2],primary[0].x)
+
+    def test_zero_duration_keeps_a_start_but_adds_no_time(self):
+        self.assertEqual(regular_summary([(1000,5000),(8000,8000)],10000),(2,2,4))
+        self.assertEqual(regular_summary([(1000,5000),(10000,10000)],10000),(1,9,4))
+
     def test_fractional_guard(self):
         q=synthetic()
         x,y=q['241a'],q['241b']

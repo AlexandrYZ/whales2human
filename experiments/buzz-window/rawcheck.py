@@ -99,7 +99,8 @@ def archives(sw,early,osf):
                 j=(t-origin)//M
                 if 0<=j<len(idx):hist[j]+=1
             defined=np.isfinite([mark[j] for j in idx])
-            known=np.array([ok[j]==1 for j in idx]) & defined
+            base=np.array([ok[j]==1 for j in idx])
+            known=base & defined
             filled=(hist>0).astype(int)
             mismatch=[j for pos,j in enumerate(idx)
                       if defined[pos] and (mark[j]>0)!=bool(filled[pos])]
@@ -108,7 +109,7 @@ def archives(sw,early,osf):
             assert all(abs(round(ts[j]*1000)-(origin+pos*M))==0 for pos,j in enumerate(idx))
             out[name]=dict(t=origin,z=np.array([depth[j]for j in idx]),
                            f=np.array([stroke[j]for j in idx]),
-                           flag=filled,known=known,ids=[rid[j]for j in idx],
+                           flag=filled,known=known,base=base,ids=[rid[j]for j in idx],
                            buzz=np.array(pulse,dtype=np.int64),rc=rc)
     return out
 
@@ -145,9 +146,10 @@ def prep(tables,groups):
                     features=available[b][i]+B['flag'][i-5:i-3].tolist()+am+[abs(B['z'][i]-A['z'][e]),lag/1000]
                     rc=[(k-t,u-t)for k,u in B['rc'] if k<t-90000 and (k>=t-330000 or u>t-330000)]
                     bz=[int(k)-t for k in A['buzz'][(A['buzz']>=t-390000)&(A['buzz']<t-30000)]]
-                    ok0=bool(e>=6 and A['known'][e-6])
-                    ok1=bool(A['known'][e])
-                    # Check eligibility only for bins touched by the age in the score.
+                    # Only the baseline schedule applies to a partial extra minute.
+                    # A whole-minute mark there could include events after the cutoff.
+                    ok0=bool(e>=6 and A['base'][e-6])
+                    ok1=bool(A['base'][e])
                     records.append((group,b,i,lag,a,int(B['flag'][i]),B['ids'][i],features,
                                     bz,rc,ok0,ok1))
     return sorted(records,key=lambda r:r[:5])

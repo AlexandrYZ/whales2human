@@ -25,8 +25,9 @@ def baseline(tags):
         assert abs(out['equal'][k]-v)<1e-8,(k,out['equal'])
     q=build(tags,rc_end='none')
     old=summarize(evaluate(q),True)
-    for k,v in [('C',.379849),('F',.374692),('moved',.001925)]:
-        assert abs(old['equal'][k]-v)<.00000051,(k,old['equal'])
+    # Use #5063's output.txt precision, beyond the rounded article table.
+    for k,v in [('C',.3798494882),('F',.3746918595),('moved',.0019251820)]:
+        assert abs(old['equal'][k]-v)<1e-8,(k,old['equal'])
     return p,out,old
 
 
