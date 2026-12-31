@@ -72771,6 +72771,8 @@ for w in 1 2 3 6 7 8 9; do python3 -I $E/quieter.py laid $D CODAS.csv clall.txt 
 
 ### Mid-water three-ear recovery (`FRAM F5-17`, `T-4438`)
 
+[Waveform check](fram-waveforms/README.md) · Both delays favored the original pulse in 3/15 windows.
+
 [Plan](midwater-three-ears/plan.md) · [Wave 1 results](midwater-three-ears/results.txt) · [Wave 2 results](midwater-three-ears/results_wave2.txt) · [Decisive SHA-256 pins](midwater-three-ears/decisive_recordings.sha256) · [Report](../theories/current/midwater-three-ears.md). Re-verifies Wave 1 and Wave 2 split integrity, zero filename overlap, `60` shared UTC dates, Wave 1 `<24 h` midnight clusters (`3/24` pri `p=0.125`, `4/24` sec `p=0.0625`), Wave-1-date-excluded paired tests using eligible-donor swaps only (`excl_w1_swap_*`: `11/324` pri on `7/57` active dates `p=7.81e-3`, `16/324` sec on `10/57` dates `p=9.77e-4`), `>= 4.0 h` Wave 2 spacing, straight-ray `(r, z_w)` path closure (`<= 15 m`), window-, file-, and UTC-date-level exact McNemar p-values, LOMO minimums, `Zone B` vs `Zone C` counts, and `23/23` SHA-256 pin coverage offline from CSV manifests (standard library only):
 
 ```sh
