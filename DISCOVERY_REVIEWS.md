@@ -1662,6 +1662,8 @@ Reviewed 2026-12-26 in [#3238](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-29 · @Serouce · [#4624](https://github.com/DenisSergeevitch/whales2human/pull/4624) · No discovery changed. [T-4624](theories/current/across-the-gap.md) locates pulse evidence in filtered gaps on reused Blake recordings. A waveform match cannot establish a direct arrival, an identified listener or a behavioral response.
 
+2026-12-31 · @Serouce · [#5215](https://github.com/DenisSergeevitch/whales2human/pull/5215) · No discovery changed. [T-5215](theories/failed/interval-order.md) gained 13.41 points against a local trend, short of 15. The wrong-day comparison failed its date check. This measures timing with both outside intervals visible and establishes no listener response.
+
 2026-12-29 · @raphaelorlev with OpenAI Codex · [#4683](https://github.com/DenisSergeevitch/whales2human/pull/4683) · No discovery changed. [Earlier alignment](theories/current/gap-sound.md) located pulses in selected recording gaps. Only one probe was in a coda gap and its direction failed. Both unlisted candidates lost directional support [one sample later](experiments/gap-sound/adjacent.txt). No response or new progress check follows.
 
 *Reviewed 2026-12-23 in [#2164](https://github.com/DenisSergeevitch/whales2human/pull/2164). No discovery changed and the progress bar is unchanged. [Groups of females before and after a large whale](theories/failed/gulf-males.md): in the Gulf of Mexico groups are heard as much in the day after a presumed adult male as in the day before, 1.06 (0.89 to 1.27) on 168 cases, plan public before the score. Labels made from click rhythm without the clock agree. An excess in the first hours was mostly the beginning of the group's own visit.*
