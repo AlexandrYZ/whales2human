@@ -73304,6 +73304,8 @@ The opposite array gave 1,009 matches in three blocks.
 
 [T-5220 · Spectra and two echo bands](echo-spectra/README.md) · [#5220](https://github.com/DenisSergeevitch/whales2human/pull/5220). Retrieve 24 verified FLAC intervals outside the repository with `fetch.py`. Run `score.py`, `veto.py` and the independent `check.py`. Both date panels missed the 65% threshold.
 
+[T-5321 · Locate both CETI examples and compare peak recall with coda boundaries](near-file/README.md) · [#5321](https://github.com/DenisSergeevitch/whales2human/pull/5321) · [Plan](near-file/plan.md) · [Near](near-file/check.txt) · [Far](near-file/far.txt) · [Other date](near-file/transfer.py). The complete examples occur in archived recordings. At 250 ms, many linked pulses yield few correct boundaries.
+
 [T-5221 · Compare the coda correction with movement in earlier cycles](cycle-residual/README.md) · [#5221](https://github.com/DenisSergeevitch/whales2human/pull/5221) · [Plan](cycle-residual/plan.md). With S2648R v1 as DATA and NumPy installed, run `python3 -IB experiments/cycle-residual/score.py "$DATA"`, then `verify.py` and `challenge.py` with the same argument. Expect D = −.072424 on 28 onsets and 952 exact matches.
 
 [T-5223 · Two checks around the disputed click](clock-flanks/README.md) · [Locators](clock-flanks/README.md#locating-the-three-events) · [Replay](clock-flanks/README.md#replay). Which outside arrivals would rule out T-5051’s first match with one clock change? @weals-theater · [#5223](https://github.com/DenisSergeevitch/whales2human/pull/5223)

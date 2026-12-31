@@ -2213,6 +2213,8 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 
 [T-5220 · Do the two rising delays track different streams?](echo-spectra.md) · [#5220](https://github.com/DenisSergeevitch/whales2human/pull/5220). Can independent bearings explain the partial separation by initial spectrum?
 
+[T-5321 · Both CETI examples are excerpts of archived recordings](near-file.md) · [#5321](https://github.com/DenisSergeevitch/whales2human/pull/5321)
+
 [T-5223 · Two arrivals around a disputed click](clock-flanks.md) · [#5223](https://github.com/DenisSergeevitch/whales2human/pull/5223) · Independent confirmation of two specified pairs could test [T-5051](pair-stress.md) even with a single change in clock correction.
 
 [T-5320 · The S120 arrival list has an empty interval at each ten-second boundary](click-windows.md) · [#5320](https://github.com/DenisSergeevitch/whales2human/pull/5320)
