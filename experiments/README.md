@@ -1,6 +1,7 @@
 # Reproduce the findings
 
 [T-5203, T-4561 timing and date audit](clan-packing-resolution-dates/results.md), [plan](clan-packing-resolution-dates/plan.md), [output](clan-packing-resolution-dates/summary.txt). With S02 under WHALES_DATA_DIR run `python3 -I experiments/clan-packing-resolution-dates/analyze.py` and `python3 -I experiments/clan-packing-resolution-dates/recount.py`. Both reproduce EXPANSION and give joint FAIL (+0.6786, p = 0.1095).
+[T-2565 follow-up - Air-gun upper-tail and reacting-minority audit](air-gun-minority-tail/results.md), [Plan](air-gun-minority-tail/plan.md), [Summary](air-gun-minority-tail/summary.txt). Run `python3 -I experiments/air-gun-minority-tail/analyze.py --no-write` and `python3 -I experiments/air-gun-minority-tail/recount.py` offline (Python 3.11+ standard library). Expect `NO_TAIL_EXCESS` on 7,965 heard vs 5,221 deaf recordings (48 heard calendar weeks, 49 combined shot weeks, 50 two-way jackknife weeks); weighted mean excludes reacting minorities down to `p* = 0.35` (8 ms delay) and `p* = 0.50` (1-in-20 pause), while smaller minorities (`<= 25%` delay, `<= 35%` pause) remain open.
 
 [T02 · Pending-click control choice](recheck-pending-wait-controls/README.md) · [#5168](https://github.com/DenisSergeevitch/whales2human/pull/5168). Run `python -I experiments/recheck-pending-wait-controls/check.py` to reproduce −6.517080 to +5.536237 ms on all 102 matched cases.
 
@@ -1840,6 +1841,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-5087 · One interval outside the sequence](beat-context/README.md) · [Plan](beat-context/plan.md) · [Result](../theories/current/beat-context.md) · [#5087](https://github.com/DenisSergeevitch/whales2human/pull/5087). Run `python -I experiments/beat-context/score.py` with NumPy to recount the 152 comparisons on identical visible marks. The [audio replay](beat-context/README.md#rebuild-from-the-archive) checks all 380 excerpts, including a separate pool of older recordings.
 
+[T-5213 · Confirm a timing choice on both sides](both-edges/README.md) · [Plan](both-edges/plan.md) · [Result](../theories/failed/both-edges.md) · [#5213](https://github.com/DenisSergeevitch/whales2human/pull/5213). Run `python -I experiments/both-edges/score.py` with NumPy. Expect 30/317 additional wrong choices retained at Savannah Deep and 13/23 additional simultaneous choices retained in Norway. Both date checks failed. [Rebuild](both-edges/README.md#rebuild-from-recordings) from verified acoustic cuts and buoy tracks.
+
 [T-3991 · Pairing pulse shapes](phase-products/README.md) · [Result](../theories/failed/phase-products.md) · [#3991](https://github.com/DenisSergeevitch/whales2human/pull/3991). Match three marked clicks between recorders, test proposed reflections and repeat with local background added.
 
 [T-5036 · Filtered click order](may-filter-order/README.md) · [Failed test](../theories/failed/may-filter-order.md) · [Plan](may-filter-order/plan.md) · [#5036](https://github.com/DenisSergeevitch/whales2human/pull/5036).
@@ -3560,6 +3563,10 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 ## T-5099 · When a fixed delay cannot choose
 
 [Plan](tie-break/plan.md) · [Replay](tie-break/README.md) · [Result](../theories/failed/tie-break.md) · [#5099](https://github.com/DenisSergeevitch/whales2human/pull/5099). Run `python -I experiments/tie-break/score.py` with NumPy. Expect 21 additional simultaneous choices on 32 ties and a failed date check. [Rebuild from sound](tie-break/README.md#rebuild-from-sound) covers 45 Norwegian buoy views and 181 US rivals.
+
+## T-5142 · When neither recording belongs
+
+[Plan](neither-day/plan.md) · [Replay](neither-day/README.md) · [Result](../theories/current/neither-day.md) · [#5142](https://github.com/DenisSergeevitch/whales2human/pull/5142). Run `python -I experiments/neither-day/score.py` with NumPy. Expect 391 additional wrong choices in 1,263 double rejections against 23 and 29 after shifting the outside intervals. [Rebuild from sound](neither-day/README.md#rebuild-from-sound) uses 624 four-channel cuts from Blake Escarpment.
 
 ## Stereo coverage for tag 061b
 
@@ -11797,6 +11804,10 @@ The main test recovered 17/96 offsets within 100 ms.
 
 [T-2648 · Borrowing a noise mean](../theories/current/noise-borrow.md) · [#5155](https://github.com/DenisSergeevitch/whales2human/pull/5155) · @ivanbaluta. At 0.7 with a stable mean, borrowing reduced correlation RMSE from 0.08041 to 0.06109 on 1,024 synthetic records. Retention was 98.2% but the 90% target remains unresolved. [Plan](noise-borrow/plan.md), [replay](../theories/current/noise-borrow.md#replay), [summary](noise-borrow/results.txt), [continuous](noise-borrow/continuous.txt) and [restart](noise-borrow/restart.txt) tables.
 
+## Choosing a noise window before the next four seconds
+
+[T-2648 · Choosing the noise window](../theories/current/select-window.md) · [#5212](https://github.com/DenisSergeevitch/whales2human/pull/5212) · @ivanbaluta. A cutoff of 0.14 on the observed mean gap divided by residual scale beat both fixed windows at 0.3. At 0.5 the gain over ten seconds remains uncertain. [Plan](noise-borrow/selector-plan.md), [training risks](noise-borrow/selection.txt), [summary](noise-borrow/selector.txt) and [replay and table checksum](../theories/current/select-window.md#replay).
+
 ## Pressure through breaks in clicking
 
 [T-2475](../theories/failed/pressure-bend.md) · [Plan](pressure-bend-plan.md) · Python 3.12.10, NumPy 2.5.1, pandas 3.1.2 and SciPy 1.18.1. Use an external directory `$D`. Save [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) as `$D/clall.txt`. Put the following ten [S06 v2](../SOURCES.md#s06-depth-and-posture) files in `$D/S06` (first command if needed). Uses the checked-in [wear table](../SOURCES.md#s1821w-wear-estimates).
@@ -11815,6 +11826,10 @@ Expect `primary 714 0.03755979 0.03910743 0.03933636 0.03926387` for B alone, co
 ## Repeating the 90% calibration test on 4,096 fresh records
 
 [T-2648 · Repeating the 90% test](../theories/current/borrow-repeat.md) · [#5156](https://github.com/DenisSergeevitch/whales2human/pull/5156) · @ivanbaluta. At 0.7 with a stable mean, using the previous ten seconds reduced four-second correlation RMSE from 0.08117 to 0.06157 on 4,096 new synthetic records. The adjusted lower bound for the 90% margin was 0.00143. [Plan](noise-borrow/repeat-plan.md), [replay and table checksums](../theories/current/borrow-repeat.md#replay) and [summary](noise-borrow/repeat.txt).
+
+## Changing the older mean while holding recent noise fixed
+
+[T-2648 · Shifting only the oldest thirty seconds](../theories/current/stale-mean.md) · [#5211](https://github.com/DenisSergeevitch/whales2human/pull/5211) · @ivanbaluta. At both 0.3 and 0.5, ten seconds beat forty at every tested shift from 0.25 to 0.50 SD per axis. At 0.20 the direct comparisons were unresolved. [Plan](noise-borrow/stale-plan.md), [replay and table checksum](../theories/current/stale-mean.md#replay) and [summary](noise-borrow/stale.txt).
 
 ## Whole pulses at the nearest sample
 
@@ -11837,6 +11852,10 @@ Expect `main 308 0.16779231 0.17388288 0.17463169`, two expired 241b rows, then 
 ## Can ten earlier seconds retain 90% of the gain at lower correlations?
 
 [T-2648 · The 90% target at 0.3 and 0.5](../theories/failed/mean-retention.md) · [#5158](https://github.com/DenisSergeevitch/whales2human/pull/5158) · @ivanbaluta. On 4,096 new synthetic records with a stable mean, using the previous ten seconds retained 59.81% of the known-mean gain at 0.3 and 91.74% at 0.5. The target failed at 0.3 and remains unresolved at 0.5. [Plan](noise-borrow/retention-plan.md), [replay and table checksum](../theories/failed/mean-retention.md#replay) and [summary](noise-borrow/retention.txt).
+
+## Ten or forty seconds to estimate the background mean
+
+[T-2648 · Ten or forty seconds of noise](../theories/current/longer-mean.md) · [#5210](https://github.com/DenisSergeevitch/whales2human/pull/5210) · @ivanbaluta. Forty seconds retained at least 90% of the known-mean gain at 0.3 and 0.5 in stable synthetic noise. Only at 0.3 did it clearly beat the last ten seconds. [Plan](noise-borrow/longer-plan.md), [replay and table checksum](../theories/current/longer-mean.md#replay) and [summary](noise-borrow/longer.txt).
 
 ## Does alignment need interpolation?
 
@@ -72931,3 +72950,4 @@ Expect 2,085 parent scores and 2,050 same-recorder matches. Current
 depths saved 2.6185% against the earlier file, below 5% (FAIL).
 The opposite array gave 1,009 matches in three blocks.
 
+[T-5218 · Equal chances to find two echoes](echo-opportunities/README.md) · [#5218](https://github.com/DenisSergeevitch/whales2human/pull/5218). Run `python3 -I -B experiments/echo-opportunities/audit.py` and repeat with `check.py`. The equal-count contrast passes in one panel and is inconclusive in the other.
