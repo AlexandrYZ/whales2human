@@ -5,6 +5,11 @@ Performed by: @weals-theater (with OpenAI Codex)
 
 [Source audit and follow-ups](plan.md) · [23 May plan](transfer-plan.md) · [20 May output](check.txt) · [23 May summary](../../theories/current/near-file.md#what-changed-on-23-may)
 
+[What if all marked times were known?](limits.md) The follow-up
+checks exact membership across both May dates and the remote sheets.
+It supplies an upper bound for every common gap, including choices
+made after reading the answers.
+
 ## Reproduce
 
 Use Python 3.12 with NumPy 2.3.5, SciPy 1.16.2, SoundFile 0.13.1 and
