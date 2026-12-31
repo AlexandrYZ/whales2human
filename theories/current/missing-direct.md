@@ -105,6 +105,8 @@ reflectors and actual origin of the earlier sound unresolved.
   serve as independent encounters or error rates.
 
 [Two source labels](stereo-caller-label.md) motivated this test.
+The [caller-label guide](caller-label-summary.md#other-cues-none-of-which-proves-a-caller)
+explains why two measured directions can also arise from a reflection.
 It complements [waveform matching](../../experiments/stereo-path-veto/README.md)
 and [fitting a common path](shared-echo-path.md). A second animal,
 a changing bearing, very weak direct pressure, interference or
