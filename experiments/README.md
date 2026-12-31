@@ -4544,6 +4544,10 @@ python3 -I experiments/three-tag-history/check.py DATA
 
 [T-2648 · Shuffling direction agreement](../theories/current/matched-angle.md) · [#5243](https://github.com/DenisSergeevitch/whales2human/pull/5243) · @ivanbaluta. Of 1,048,576 histories, 173,432 qualified. The RMSE interval included zero after matching the drop count within each RMS bin. [Plan](noise-borrow/shuffle-plan.md), [summary](noise-borrow/shuffle.txt) and [replay and checksum](../theories/current/matched-angle.md#replay).
 
+## Shared test of 30 frozen switches
+
+[T-2648 · Shared test of 30 frozen switches](../theories/current/shared-panel.md) · [#5360](https://github.com/DenisSergeevitch/whales2human/pull/5360) · @ivanbaluta. Mean RMSE fell by 0.00476% on one shared sample. Run 22 reversed its earlier loss and run 11 remained uncertain. [Plan](noise-borrow/same30-plan.md), [weights](noise-borrow/same30-fit.txt), [figure](noise-borrow/same30.svg), [results](noise-borrow/same30.txt) and [replay](../theories/current/shared-panel.md#checks-and-replay).
+
 ## T-2547 Names from photographs
 
 [Result](../theories/failed/photo-names.md) · [plan and later notes](photo-names/plan.md) · [program](photo-names/names.py), [counts](photo-names/design.txt), [made-up whales](photo-names/simulation.txt), [score](photo-names/output.txt) · [recount](photo-names/recount.py), [output](photo-names/recount.txt) · [after the score](photo-names/after.py), [output](photo-names/after.txt) · [review by a second agent](photo-names/check.py), [output](photo-names/check.txt) · [after the review](photo-names/review.py), [output](photo-names/review.txt).
