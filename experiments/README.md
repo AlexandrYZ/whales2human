@@ -53999,6 +53999,8 @@ the rule and individual bounds unchanged.
 
 ## Who calls next after a pause (T-1268)
 
+[T-1268 · The pause and the next listed role on the same tag](../theories/current/same-tag-pause-endpoint.md) · [#5342](https://github.com/DenisSergeevitch/whales2human/pull/5342) · [Plan](recheck-same-tag-pause-endpoint/plan.md). Replay the [scorer](recheck-same-tag-pause-endpoint/score.py) and [independent raw scan](recheck-same-tag-pause-endpoint/check.py) with the pinned S19A CSV. Expect 429 anchors on 11 dates, S01 +37.40 points and a S19A interval of +37.19 to +45.03.
+
 [shared_pause.py](shared_pause.py) follows the [frozen plan](shared-pause-plan.md). It asks whether the pause before a marked coda predicts a change of local role in [S19A](../SOURCES.md#s19a-retagged-deployment) when only pauses that both outcomes produce are kept. Standard library only, no network. [shared_pause_check.py](shared_pause_check.py) is an independent recount written from the plan alone. [shared_pause_posthoc.py](shared_pause_posthoc.py) holds the checks chosen after the score.
 
 ```sh
