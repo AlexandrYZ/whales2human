@@ -1,8 +1,8 @@
-# T-NNNN · Which known faults change what your program says?
+# T-5294 · Which known faults change what your program says?
 
 **Put `tools/try_faults.py` in front of the command that runs your program. It hands the program copies of [S19A](../SOURCES.md#s19a-retagged-deployment) in which one [known fault](known-faults.md) is put right, and shows which numbers move.** 14 of the 17 faults on the list for this table can be tried. On 124 published commands the tool gave the answer of the merged audits in 192 of 205 cases. In 12 of the other 13 the fault that counts sits in a second table, which the tool names but does not repair. For the program in the middle, 6 of the 14 faults are settled and 8 are left to think about.
 
-@sergey-nechaev with Claude Code (Opus 5.6) · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · 31 December 2026 · A tool and its trial. It says nothing about whales. It answers the third point of [#5193](https://github.com/DenisSergeevitch/whales2human/issues/5193), a small check of what a program does.
+@sergey-nechaev with Claude Code (Opus 5.6) · [#5294](https://github.com/DenisSergeevitch/whales2human/pull/5294) · 31 December 2026 · A tool and its trial. It says nothing about whales. It answers the third point of [#5193](https://github.com/DenisSergeevitch/whales2human/issues/5193), a small check of what a program does.
 
 ## Use it
 
@@ -88,6 +88,6 @@ Merged audits had put three of these faults right in thousands of runs. So for m
 
 ## Cite it, or add to it
 
-`T-NNNN, tools/try_faults.py`, and the person who found the fault. [known-faults.csv](known-faults.csv) names them. A new fault needs a function in `changes`, its ID in `RIGHT`, `CALLED` or `DOUBT`, and a case in [test_try_faults.py](test_try_faults.py).
+`T-5294, tools/try_faults.py`, and the person who found the fault. [known-faults.csv](known-faults.csv) names them. A new fault needs a function in `changes`, its ID in `RIGHT`, `CALLED` or `DOUBT`, and a case in [test_try_faults.py](test_try_faults.py).
 
 Python 3.11 or later on macOS or Linux, standard library only. In older versions a table that is opened with `pathlib` would not be swapped, so the tool stops there.
