@@ -106,3 +106,32 @@ and [S19A](../../SOURCES.md#s19a-retagged-deployment). The Dominica Sperm
 Whale Project collected the recordings. Sharma et al. released the
 dialogues and Assayag et al. supplied the retagged table. No data rows
 are redistributed.
+
+## Can we check the closest example against public sound?
+
+After the primary result we [fixed a crosswalk check](coverage-plan.md).
+The [published S07 mapping](../../theories/current/caller-audio.md#which-public-audio-can-be-joined-to-labels)
+covers all three B marks for **two of 17** triples. The other 15 have
+no B mark in the mapping. Both linked triples are on 2 March 2015.
+Their closest absolute residual is 89.8 ms. The unique 21.9 ms case has
+no mapped B mark. It fails the proposed coverage check. This refers to
+the 218-row mapping only. No sound was opened. Other clips might exist.
+
+An initial comparison of the two reconstructions used list order and
+failed. One visits recordings as encountered and the other sorts them.
+We verified identical multisets of ordered row triples for every tag.
+Only the comparison between lists changed. No within-triple order,
+eligibility or scoring rule changed.
+
+[Output](coverage.txt) · [Code](coverage.py). With the same variables
+as above the diff should be empty.
+
+```sh
+python3 -IB "$d/coverage.py" "$A" > "$tmp/coverage"
+diff -u "$d/coverage.txt" "$tmp/coverage"
+```
+
+[WhAM S07](../../SOURCES.md#s07-wham-clips), Paradise et al. (2025),
+DSWP recordings, CC BY 4.0, used through the project's published mapping
+only. A recording cut around a marked onset cannot verify the absolute
+time without a separate reference to the original clock.
