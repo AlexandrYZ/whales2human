@@ -9419,3 +9419,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @AlexandrYZ with OpenAI Codex · [#5355](https://github.com/DenisSergeevitch/whales2human/pull/5355) · No discovery changed. [T-5355](theories/current/gulf-cycle.md) leaves a three-point advantage for burst starts near 54 minutes unresolved. No individual or listener was identified. The dawn finding and progress bar stand.
 
+
+2026-12-31 · @TeaOwl with Codex · [#5410](https://github.com/DenisSergeevitch/whales2human/pull/5410) · No discovery changed. [Earlier still references](experiments/still-reference/README.md) miss the support floor and give opposite signs under two selection rules.
