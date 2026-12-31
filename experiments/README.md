@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4766 · Lower-tail ICI (Q05) vs. maximum segment depth in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-min-ici-vs-depth-max.md) · [Frozen plan](s429c-seg-min-ici-vs-depth-max/plan.md) · [Score](s429c-seg-min-ici-vs-depth-max/score.py) · [Independent check](s429c-seg-min-ici-vs-depth-max/check.py) · [PR #4766](https://github.com/DenisSergeevitch/whales2human/pull/4766)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-min-ici-vs-depth-max/score.py --self-test
+python3 experiments/s429c-seg-min-ici-vs-depth-max/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-min-ici-vs-depth-max.json"
+python3 experiments/s429c-seg-min-ici-vs-depth-max/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-min-ici-vs-depth-max.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0818` (`p=0.0703`, `96` units, `1170` items), `CHECK_PASS max_diff=2.776e-17`.
+
 ### T-4765 · Upper-tail ICI (Q95) vs. maximum segment depth in deep foraging segments (S429C) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s429c-seg-max-ici-vs-depth-max.md) · [Frozen plan](s429c-seg-max-ici-vs-depth-max/plan.md) · [Score](s429c-seg-max-ici-vs-depth-max/score.py) · [Independent check](s429c-seg-max-ici-vs-depth-max/check.py) · [PR #4765](https://github.com/DenisSergeevitch/whales2human/pull/4765)
