@@ -67030,6 +67030,10 @@ python3 -I $E/mates.py worlds 100 7 "halves 2 km apart,boat stays with a cluster
 
 Expect `mates 52.6, non-mates 46.4, difference +6.2 (-11.1 to +23.4)` and `VERDICT: no`. The made-up seas take over an hour in all, the rest some minutes. Their label "yes, beyond habit" in `worlds.txt` was renamed by hand before the score. `after.txt` and `check.txt` say "each pair one vote" in places: that is each pair of dives. Fixed seeds, no other manual step.
 
+### T-2844 Return-roster coverage
+
+The [adult-roster audit](recheck-dive-return-rosters/result.md) reconstructs the same 211 pair returns from S1645B and bounds the contrast when the return photos leave membership unresolved. The observed contrast is +6.24 points and the full-cohort bounds are −25.74 to +25.83. The result page gives the standard-library replay commands and expected results.
+
 ## Reciprocal start order
 
 [T02 · Reciprocal start order](../theories/current/reciprocal-start-order.md) uses the pinned S19A retagged CSV and reads the S06 attachment metadata from its pinned Git blob. Run from the repository root with the standard library.
