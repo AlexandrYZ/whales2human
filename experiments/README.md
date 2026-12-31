@@ -54175,6 +54175,8 @@ then errors for shared, two decrements and a zero forecast.
 [Repeated slow marks and paired depth forecasts](slow-level/) use the Norwegian sound tables.
 [Matching vertical motion](slow-match/) tests the other tag’s last minute on the same groups.
 
+[Wearer plot and regular endings](slow-plot/README.md) compares all eight movement-matched marks with Fig. 2.
+
 [Plan and changes](slow-ascent-plan.md) · [Result](../theories/failed/slow-ascent.md)
 · [S378O](../SOURCES.md#s378o-male-slow-clicks), [S23](../SOURCES.md#s23-norway-sonar-states), [S95T](../SOURCES.md#s95t-norway-deployment-clocks).
 Python 3.14.8 at the repository root. Set D to an empty external
