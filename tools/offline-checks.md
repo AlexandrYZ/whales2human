@@ -12,7 +12,7 @@ T-1557 · [#1557](https://github.com/DenisSergeevitch/whales2human/pull/1557) ·
 
 Run `python3 -I tools/run_checks.py --list` to see exactly what this checkout runs. The runner uses `CURATED_CHECKS` in `tools/run_checks.py`. It includes selected checks under `tools/` and two launch-level tests under `experiments/`. Adding a test file does not register it automatically.
 
-`EXCLUDED_TOOL_TESTS` records intentional exclusions. `tools/test_s06.py` requires NumPy and SciPy, `tools/test_rerun.py` requires external isolation because of `--unfenced`, and `tools/test_run_checks.py` tests the runner itself. Run `python3 -I tools/test_run_checks.py` separately to flag `tools/test_*.py` files missing from both lists, even when all selected checks pass.
+`EXCLUDED_TOOL_TESTS` records intentional exclusions. `tools/test_s06.py` requires NumPy and SciPy, `tools/test_whale_minutes.py` requires pandas, `tools/test_rerun.py` requires external isolation because of `--unfenced`, and `tools/test_run_checks.py` tests the runner itself. Run `python3 -I tools/test_run_checks.py` separately to flag `tools/test_*.py` files missing from both lists, even when all selected checks pass.
 
 - `tools/check_whale_guides.py`
 - `tools/check_skill_sources.py`
