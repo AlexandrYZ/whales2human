@@ -132,6 +132,26 @@ limit the count. It certifies neither identities nor independent trials.
 The 8.98% figure is for eight hypothetical independent exchanges under
 the first noise model. No response test was run on those eight dates.
 
+## How close was the nearest period repeat?
+
+31 December 2026 · @Billibonk with OpenAI Codex · [#5328](https://github.com/DenisSergeevitch/whales2human/pull/5328)
+
+The [synthetic tie example](https://github.com/DenisSergeevitch/whales2human/pull/5324)
+depends on whether B exactly repeats its previous interval. We found
+no exact repeats in the 17 complete label sequences above. The
+[smallest difference](../../experiments/clock-zero/README.md)
+was **21.9 ms**, or 53.2 ms without 2 March 2015. The comparison uses
+only B's three printed starts. It does not test a response to A.
+
+An error of at most 0.5 ms per start can change that difference by at
+most 2 ms because the middle start enters twice. The accuracy of the
+original marks remains unknown. After the [sw133a correction](../failed/recipient-pace.md#may-12-clock-check),
+all 3,370 linked starts agreed exactly across S01 and S19A. Only 12 of
+the 17 triples had all three marks linked. The [published audio mapping](caller-audio.md#which-public-audio-can-be-joined-to-labels)
+covers two triples and no mark of the closest one. To calibrate the
+error, locate the same first clicks independently on continuous sound
+with a documented clock.
+
 ## External computational check
 
 @raphaelorlev reported an independent implementation with Claude Code
