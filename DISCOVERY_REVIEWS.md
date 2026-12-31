@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+
+2026-12-31 · @SeiOkami with OpenAI Codex · [#5309](https://github.com/DenisSergeevitch/whales2human/pull/5309) · No discovery changed. [T-5309](theories/current/rest-hoo-listener-age.md) compared continued rest in recorded Sonso chimpanzee bouts at the same elapsed age, initial party size and initial caller presence. Both arms continued in 11/12 cases. The 12 pairs and 10 date components miss the planned support floor; the contrast is inconclusive for a 15-point gain. [Evidence](experiments/recheck-rest-hoo-listener-age/README.md).
