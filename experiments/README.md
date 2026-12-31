@@ -6,6 +6,10 @@
 
 [T-5072 · Tempo at fixed count](still-tempo/README.md) · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · [Plan](still-tempo/plan.md) · [Pairs](still-tempo/result.txt)
 
+[T-5278 · Cross A02 pause](cross-pause/README.md) · [#5413](https://github.com/DenisSergeevitch/whales2human/pull/5413) · Four +100 µs matches around a 20-minute recorder gap.
+
+[T-5072 · First sustained change of depth](still-exit/README.md) checks first crossings and every smaller weight on gap order.
+
 [T-5278 · Cross Seamount timing](cross-offset/README.md) · [#5340](https://github.com/DenisSergeevitch/whales2human/pull/5340) · [Plan](cross-offset/plan.md) · [Scores](cross-offset/output.txt)
 
 [T-5278 · PIPAN sample timing](pipan-align/README.md) · [#5278](https://github.com/DenisSergeevitch/whales2human/pull/5278) · [Plan](pipan-align/plan.md) · [Scores](pipan-align/scores.csv)
@@ -50,6 +54,8 @@
 [T-5072 follow-up · A fixed descent on a still tag](still-bouts/README.md) · [#5159](https://github.com/DenisSergeevitch/whales2human/pull/5159) · [Plan](still-bouts/plan.md) · [Loss and coverage limit](../theories/failed/still-bouts.md). Repeat the 38 forecasts, alternative schedules and maximum of 15 active pairs.
 
 [T-5072 · Which side of the projected depth?](depth-components/README.md) · [#5240](https://github.com/DenisSergeevitch/whales2human/pull/5240) · Split 15 published pairs into upward and downward deviations.
+
+[T-5072 · Earlier still references](still-reference/README.md) · Six pairs on three dates. A single alternative reference reverses the adjusted depth difference.
 
 [Repertoire concentration, Pielou evenness & Zipf slope across three oceans](../theories/failed/clan-repertoire-evenness.md) (`@lebedevilya`, [#5077](https://github.com/DenisSergeevitch/whales2human/pull/5077)) · [Report](clan-repertoire-evenness/report.md) · [Frozen plan](clan-repertoire-evenness/plan.md) (`feee7df2ec`) · [Inputs SHA-256](clan-repertoire-evenness/inputs.sha256) · [Results JSON](clan-repertoire-evenness/results.json). Expect `MIXED_OR_DATE_DEPENDENT`, `11/11` cohorts verified at `tol=1e-12`, `J_sd=0.1222`, `ratio_boot=4.122` in the corrected run (`0.1221`, `4.129` in the frozen run), `rho_KJ=0.8455` (`p_perm=0.0016`; collapses to `+0.1000` under 1/date balancing; within-`S02` `ratio_boot=1.916`).
 
@@ -151,6 +157,8 @@ Expect `scored_pairs 586`, `primary 5.883821`, `shift_p 0.4050` and `VERDICT inc
 [T-2826 · Off-axis timing in layered water](layered-offaxis/README.md) · @SeiOkami with Codex · [#4846](https://github.com/DenisSergeevitch/whales2human/pull/4846) · Run `python -I experiments/layered-offaxis/check.py`. At ±5 ms, the layered bound separates 2/8 offsets versus 3/8 at constant speed.
 
 ## Opening-gap predictability of remaining coda duration
+
+[Catalogue holdouts](gap-catalogue/README.md) compare three pooling rules on the corrected summaries. Run `python3 -I experiments/gap-catalogue/score.py`.
 
 [Summary](../theories/current/first-gap-duration-predictability.md) · [Frozen plan](first-gap-duration-predictability/plan.md) (`9461d8299e`) · [Full report](first-gap-duration-predictability/report.md) · [Scorer](first-gap-duration-predictability/score.py) · [Independent verifier](first-gap-duration-predictability/check.py) · [Doc renderer](first-gap-duration-predictability/render_docs.py) · [Results](first-gap-duration-predictability/results.json) · [Input hashes](first-gap-duration-predictability/inputs.sha256). Standard library only; requires local external CSVs (`S02`, `S782M`, `S01`, `S03`, `S19A`) matching `inputs.sha256`.
 
@@ -4591,6 +4599,10 @@ python3 -I experiments/three-tag-history/check.py DATA
 ## Shared test of 30 frozen switches
 
 [T-2648 · Shared test of 30 frozen switches](../theories/current/shared-panel.md) · [#5360](https://github.com/DenisSergeevitch/whales2human/pull/5360) · @ivanbaluta. Mean RMSE fell by 0.00476% on one shared sample. Run 22 reversed its earlier loss and run 11 remained uncertain. [Plan](noise-borrow/same30-plan.md), [weights](noise-borrow/same30-fit.txt), [figure](noise-borrow/same30.svg), [results](noise-borrow/same30.txt) and [replay](../theories/current/shared-panel.md#checks-and-replay).
+
+## Two averaged weights against one averaged constant
+
+[T-2648 · Two averaged weights against one averaged constant](../theories/current/matched-constant.md) · [#5416](https://github.com/DenisSergeevitch/whales2human/pull/5416) · @ivanbaluta. Two averaged weights reduced mean RMSE by 0.006585% against a constant averaged over the same 29 training runs. All 30 exclusions favored the split. [Plan](noise-borrow/pool29-plan.md), [figure](noise-borrow/pool29.svg), [results](noise-borrow/pool29.txt) and [replay](../theories/current/matched-constant.md#checks-and-replay).
 
 ## T-2547 Names from photographs
 
@@ -12228,6 +12240,10 @@ release expect 17 among 31 and context, latest and older errors of
 ## Thirty independent refits at a shift of 0.45
 
 [T-2648 · Thirty independent refits at a shift of 0.45](../theories/current/refit-runs.md) · [#5351](https://github.com/DenisSergeevitch/whales2human/pull/5351) · @ivanbaluta. At a shift of 0.45 the switch won 28 of 30 runs and lowered mean RMSE by 0.00473% relative to the fitted constant. [Plan](noise-borrow/refits-plan.md), [weights](noise-borrow/refits-fit.txt), [test results](noise-borrow/refits.txt) and [replay](../theories/current/refit-runs.md#replay).
+
+## Averaging the lower and upper weights separately
+
+[T-2648 · Averaging the lower and upper weights separately](../theories/current/both-weights.md) · [#5411](https://github.com/DenisSergeevitch/whales2human/pull/5411) · @ivanbaluta. Averaging both weights reduced mean RMSE by 0.00267% against the original pair. The upper change accounted for 67.03% of the MSE drop on 6.19% of eligible histories. [Plan](noise-borrow/four29-plan.md), [figure](noise-borrow/four29.svg), [results](noise-borrow/four29.txt) and [replay](../theories/current/both-weights.md#checks-and-replay).
 
 ## Comparing the RMS switch with a tuned constant
 

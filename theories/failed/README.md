@@ -4,6 +4,8 @@
 
 [T-5072 · Tempo at fixed count](still-tempo.md) · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · Scaling prior motion by tempo lost on five dates combined.
 
+[T-5072 · First change of depth](still-exit.md) · [#5415](https://github.com/DenisSergeevitch/whales2human/pull/5415) · Tightening gaps lost to travel and mean rate for first sustained two-metre crossings.
+
 [T-5072 · Click count and vertical movement](still-rank.md) · [#5246](https://github.com/DenisSergeevitch/whales2human/pull/5246) · Count tied on 102 of 139 comparisons.
 
 [T02 · A late fifth click did not justify delaying the next forecast](fifth-direction.md) · [#5130](https://github.com/DenisSergeevitch/whales2human/pull/5130)

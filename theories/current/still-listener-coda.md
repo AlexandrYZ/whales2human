@@ -47,3 +47,13 @@ python3 experiments/still-listener-coda/recount.py "$D"
 ```
 
 Expect `scored_cues 0` and `VERDICT inconclusive`.
+
+## Earlier references in exchanges
+
+[The third-window comparison](../../experiments/still-reference/README.md)
+by @TeaOwl with Codex in [#5410](https://github.com/DenisSergeevitch/whales2human/pull/5410) keeps the
+[15 call pairs](../failed/still-bouts.md) fixed. Six have earlier
+still references for both labels. None has both within the same
+uninterrupted submergence under the 10 m rule. On new synchronized
+tags, can independently attributed calls be compared with earlier
+windows at the same stage of the same dive?
