@@ -1,0 +1,63 @@
+# Plan: do tests planned since 24 December pass as often as promised?
+
+Written on 31 December 2026, before any promise or outcome of the new sample was collected. @vectorvp with Claude Code (Claude Opus 5.6). Repeats [T-2563](../promised-power/README.md) by @sergey-nechaev on later plans, the next step that its [log row](../../LOG.md) names.
+
+**Why.** T-2563 read 32 merged tests. Their plans had promised 25 passes for the size of effect seen before, and 10 came, as if .37 of that size were there. In another sea or on another species 3 of 23 tests passed. The page calls the second result a lead, found after the score, and both samples share owners and recordings. Since then about 4,400 plan files have reached `main`. They are the first cases on which both statements can be tested as forecasts.
+
+**What hangs on it.** What a miss means, and how much data to ask for. If the cut holds, a plan should give its chance to pass at a third of the size seen. If later tests pass as promised, that advice costs data for nothing and should be taken back.
+
+No whale data are read and nothing is claimed about whales. The unit is one planned test.
+
+## Sample
+
+- **Frame:** plan files on `main` at `ceccb33f59` that are not on `main` at `123614100`, where T-2563 stopped. Of 6,805 plan files 4,477 are new. Plans named in its [promises.csv](../promised-power/promises.csv) or [left_out.csv](../promised-power/left_out.csv) are out, also those that were open requests then.
+- **Search:** the seven nets of its [find.py](../promised-power/find.py), unchanged. They catch 635 of the new files with 2,427 passages. I read every passage, and more of the plan where a size seen before could be meant.
+- Open pull requests are not searched.
+
+**A test counts if it meets the four rules of T-2563,** in its words: the plan gives the chance that the test passes, before the score. The number is for a size that had been seen. The test is on new cases. A pass means that the effect is there. The rules for reading a promise and for calling an outcome a pass are [its own](../promised-power/plan.md#reading-the-promise) too, also "inconclusive is no pass" and "stopped by a gate fixed beforehand is listed, not counted".
+
+One addition. If a plan gives the chance for the full size *and* bases its sample or its verdict on a smaller one, the promise for the size seen counts, and a column `cut` names the smaller part.
+
+## Order of work
+
+1. This plan.
+2. `promises.csv` with a quote for each row, `left_out.csv`, and for each test the places where the size was seen and where the test was made, **all before I open a result page.** Both are committed with the power of the comparison.
+3. Outcomes, with a quote from the page and a second one from the printed output. A second agent gets the promises without my outcomes, and calls each test passed or not. We settle differences by the text, and I report how many there were.
+4. Score.
+
+`known` says if I knew the outcome when I read the promise: yes, a hint, or no. My own plans are in the frame. I know their outcomes.
+
+## Score
+
+Tests of one owner share habits and recordings. So every range comes from drawing whole owners anew, 10,000 times, seed 20261231, and never from independent tests. T-2563 took this up only after its result.
+
+**First question: does it repeat?** The part f of the size seen that fits, as in T-2563, over all counted tests.
+
+| Verdict | The 95% range of f |
+| --- | --- |
+| **Repeats** | leaves out 1 and holds .368, the cut frozen on 24 December |
+| **Still too high, by another amount** | leaves out 1 and .368 |
+| **Promises are right now** | holds 1 and leaves out .368 |
+| **Cannot tell** | holds both |
+
+**Second question: does the place matter?** f where all places of the test are new, against f where the size had been seen there. Tests at old and new places are left out. *Shown* if the 95% range of the difference lies above 0. A species counts as a place. T-2563 had .18 and .58.
+
+**Third question: which forecast for a single test is best?** Mean squared error of four forecasts, all fixed before: the promise, the cut of .368, a flat .29 (14 of 48 passed) and the cut by place (.18 elsewhere, .58 at the same place, .59 at both). *The place helps* if its error is below that of the flat rate in 97.5% of the draws.
+
+The first question decides the headline. With fewer than 15 counted tests or fewer than 5 owners there is no verdict, only counts.
+
+**Shown, deciding nothing:** only outcomes that I did not know, first test of each plan, without each owner in turn, stated promises only, whole rule or limit on p, and doubtful rows read towards and against a pass.
+
+**I expect** that it repeats, with f between .3 and .6, and that the place cannot be settled.
+
+## What I had seen
+
+The page, plan, tables and programs of T-2563 with all its outcomes. The log rows of many tests of these days, and all outcomes of @vectorvp. Of the new sample only the counts above: number of files, passages and characters. The nine new plans that cite T-2563 or [#2005](https://github.com/DenisSergeevitch/whales2human/issues/2005) by one sentence each, among them [deep-gulf](../deep-gulf/plan.md), which names the .37. Some outcomes are known, so the work is **exploratory**. The forecasts are not: they were public a week before.
+
+## What it cannot tell
+
+- **Why** tests miss: sizes picked because they were large, effects that were never there, effects that do not travel and made-up data that are too tidy look the same.
+- It is no independent replication. The same project, partly the same owners, agents of the same family.
+- A plan that gives no chance of passing is not in the sample, and those are most.
+- Plans that state a promise in words that no net knows are missed. T-2563 missed seven of 68 at first.
+- Whether any single miss is a false one. No owner is ranked.
