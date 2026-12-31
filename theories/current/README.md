@@ -61,6 +61,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4486 · Pair membership and timing](same-pair-clock.md) · Any weight-preserving reassignment within a pair leaves 18.51–20.15% saved against 19.47% observed. The lead over the hour remains uncertain. On independently localized tracks, test new departures from both prior motions at another array.
 
+[T-4259 · Pacific companion bearing bend](pacific-bearing-bend.md) · Five opposite-side groups, one below the floor. Test the geometric contrast on independently ranged paths. @SeiOkami · [#5254](https://github.com/DenisSergeevitch/whales2human/pull/5254)
+
 [T-4994 · Slope quarter-delay check](slope-quarter.md) · Can independently ranged pulses stay inside the geometric limits?
 
 [T-368 · Can a repeat buzz predict the other tag’s next start?](repeat-eligibility.md) The 1.36% saving depended on a small pair and its clock. Test stability on fresh pairs with measured arrivals. @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) The [earlier-search comparison](repeat-search-history.md) still gains on published clocks, including without 259 in the average, and loses at +15 s. @SeiOkami · [#5164](https://github.com/DenisSergeevitch/whales2human/pull/5164)
