@@ -18132,6 +18132,10 @@ and existing T-3375 index give 392 scored targets and 60 returns. Expect
 46 rejected offsets, .005158 nats saved versus .001925 after moving
 marks and rebuilding history. Shifting 259b forward 6 s cost .001227.
 
+## T-368 · Repeat buzzes after earlier search
+
+[Result](../theories/current/repeat-search-history.md) · [Plan](recheck-repeat-search-history/plan.md) · [Commands and checks](recheck-repeat-search-history/README.md). On the same 392 forecasts, adding the fixed repeat cue to the earlier-search model saves .006497 nats against .003069 after rotations.
+
 ## T02 · Turn and call
 
 [Rebuild the five-date roster and conditional tables](section-support.md) with the [S19A annotations](../SOURCES.md#s19a-retagged-deployment). None of 15 recording sections contains all four pulse and start combinations. The [failed forecast](../theories/failed/section-support.md) includes its own optional sensor replay.
