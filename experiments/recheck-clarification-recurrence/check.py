@@ -176,7 +176,7 @@ def dialogue(z, key, shift, vocabulary):
         positive = ct == "clarify"
         shared = member_to_games[mids[1]] & member_to_games[mids[2]]
         if shared:
-            link_counts[positive] += 1
+            link_counts["linked", positive] += 1
         if len(shared) != 1 or any(len(member_to_games[m]) != 1 for m in mids):
             continue
         gid = next(iter(shared))
@@ -191,6 +191,9 @@ def dialogue(z, key, shift, vocabulary):
         parent = game.parentNode
         strict = (parent.localName == "game" and not flagged(parent)
                   and member_to_games[mids[0]] == {attr(parent, "id")})
+        link_counts["before parent", positive] += 1
+        if not strict:
+            link_counts["parent excluded", positive] += 1
         if any(t not in vocabulary or t == "uncodable" for t in (at, bt, ct)) or any(
             flagged(item[0]) for item in (a, b, c)
         ):
@@ -221,15 +224,24 @@ def dialogue(z, key, shift, vocabulary):
     yield link_counts
 
 
-def matching(rows):
+def matching(rows, funnel):
     positives = sorted((x for x in rows if x[8]), key=lambda x: (x[4], x[6], x[7]))
     available = [x for x in rows if not x[8]]
     for a in positives:
-        compatible = [
-            b for b in available
-            if a[:3] == b[:3] and a[5] == b[5] and a[3] / 2 <= b[3] <= a[3] * 2
-            and abs(a[4]-b[4]) <= 120 and set(a[7]).isdisjoint(b[7])
-        ]
+        compatible = [b for b in available if a[:2] == b[:2]]
+        if compatible:
+            funnel["same_cell"] += 1
+        screens = (
+            ("count_band", lambda b: a[2] == b[2]),
+            ("duration", lambda b: a[3] / 2 <= b[3] <= a[3] * 2),
+            ("local_time", lambda b: abs(a[4]-b[4]) <= 120),
+            ("prior_pace", lambda b: a[5] == b[5]),
+            ("disjoint", lambda b: set(a[7]).isdisjoint(b[7])),
+        )
+        for name, screen in screens:
+            compatible = [b for b in compatible if screen(b)]
+            if compatible:
+                funnel[name] += 1
         if compatible:
             b = sorted(compatible, key=lambda x: (abs(a[4]-x[4]), x[4], x[6], x[7][0]))[0]
             available.remove(b)
@@ -255,20 +267,28 @@ def main(path, compare=None):
                 cases = list(dialogue(z, key, shift, vocabulary))
                 linked.update(cases.pop())
                 speaker_rows[quartet].append((key, cases))
-            print(f"Independent linked {float(shift):+.2f}: clarify={linked[True]} plain={linked[False]}")
+            for stage in ("linked", "before parent", "parent excluded"):
+                print(f"Independent {stage} {float(shift):+.2f}: clarify={linked[stage, True]} "
+                      f"plain={linked[stage, False]}")
             for strict in (True, False):
                 results = []
                 counts = Counter()
+                funnel = Counter()
                 for group, conversations in speaker_rows.items():
                     for key, cases in conversations:
                         keep = [x for x in cases if x[11] or not strict]
                         counts.update(x[8] for x in keep)
-                        results.extend((group, key, a, b) for a, b in matching(keep))
+                        results.extend((group, key, a, b) for a, b in matching(keep, funnel))
                 prefix = f"{'strict' if strict else 'no-parent'} {float(shift):+.2f}"
                 dialogues = len({key for _, key, _, _ in results})
                 quartets = len({group for group, _, _, _ in results})
                 print(f"Independent {prefix}: pairs={len(results)} dialogues={dialogues} quartets={quartets} "
                       f"eligible_clarify={counts[True]} eligible_plain={counts[False]}")
+                print(f"  Unmatched clarify={counts[True] - len(results)} plain={counts[False] - len(results)}")
+                print("  Independent clarify matching " + " ".join(
+                    f"{name}={funnel[name]}"
+                    for name in ("same_cell", "count_band", "duration", "local_time", "prior_pace", "disjoint")
+                ))
                 by_dialogue = defaultdict(list)
                 for group, key, a, b in results:
                     by_dialogue[group, key].append((a[9], b[9], a[10], b[10]))

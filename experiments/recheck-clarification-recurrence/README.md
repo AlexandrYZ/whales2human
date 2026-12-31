@@ -13,7 +13,9 @@ The comparison begins with three consecutive moves by two speakers, A–B–A. B
 | Nominal clock and primary parent screen | Annotated clarifications | Plain answers |
 | --- | ---: | ---: |
 | Consecutive A–B–A triples with a direct question–response game link | 249 | 1,793 |
-| After compatible answer family, clean game, unique question and response, and direct parent link | 104 | 623 |
+| After compatible answer family, clean game, and unique question, response and game memberships | 148 | 1,136 |
+| Excluded solely by the parent-game requirement at this stage | 44 | 513 |
+| With the direct parent link | 104 | 623 |
 | Excluded for move quality | 1 | 25 |
 | Excluded for too few lexical units | 21 | 418 |
 | Excluded for ambiguous lexical boundaries | 1 | 0 |
@@ -23,7 +25,19 @@ The comparison begins with three consecutive moves by two speakers, A–B–A. B
 | Eligible before matching | 26 | 58 |
 | Matched | 1 | 1 |
 
-The 26 eligible clarifications could supply at most 26 distinct pairs, already below the planned 30. Four clarify cases had an ordinary reply available in the same dialogue, question subtype and speaker direction. Three also shared the opening count band, two met the opening duration ratio and one had a comparison within 120 s. That pair passed the pace and shared-move checks. Its clarification and plain answer both missed slow recurrence, so both also missed the combined marker. Omitting its quartet leaves zero pairs. A variance estimate from one quartet cannot bound specificity.
+The parent-game loss is counted before move quality, timing, speech coverage and matching. When the parent requirement alone is removed, six of those 44 clarifications and 18 of those 513 plain answers become eligible. The nominal eligible counts therefore rise from 26 and 58 to 32 and 76.
+
+| Nominal clarification candidates still having an unused comparison after each cumulative screen | Parent link required | Parent link omitted |
+| --- | ---: | ---: |
+| Eligible clarifications before matching | 26 | 32 |
+| Same dialogue, speaker direction and question subtype | 4 | 6 |
+| Same opening unit-count band | 3 | 5 |
+| Opening duration ratio within 2 | 2 | 4 |
+| Question ends within 120 s | 1 | 3 |
+| Same prior pace band | 1 | 2 |
+| No shared move, matched | 1 | 2 |
+
+Local matching left 25 clarifications and 57 plain answers unused in the primary analysis. Without the parent link it left 30 clarifications and 74 plain answers unused. The strict sample could supply at most 26 pairs even before matching, below the planned 30. Its one matched clarification and plain answer both missed slow recurrence and the combined detector. Omitting the sole quartet leaves zero pairs. A variance estimate from one quartet cannot bound specificity.
 
 | Follower clock shift | Primary eligible, clarify / plain | Primary matched pairs | Eligible without parent link, clarify / plain | Matched pairs without parent link |
 | --- | ---: | ---: | ---: | ---: |
@@ -44,4 +58,4 @@ python -I -B experiments/recheck-clarification-recurrence/score.py MAP_TASK_ZIP
 python -I -B experiments/recheck-clarification-recurrence/check.py MAP_TASK_ZIP
 ```
 
-The scorer prints `strict +0.00: pairs=1 dialogues=1 quartets=1 support=no`, `no-parent +0.00: pairs=2 dialogues=2 quartets=2 support=no`, and `Verdict: INSUFFICIENT MATCHED SUPPORT`. The independent recount uses DOM XML and rational times to rebuild the linked triples, matching and both detector decisions. To compare private pair identities and marks, pass the same off-tree JSON path as a second argument to both programs, running the scorer first. The archive and case IDs stay outside Git.
+The scorer prints `strict +0.00: pairs=1 dialogues=1 quartets=1 support=no`, `no-parent +0.00: pairs=2 dialogues=2 quartets=2 support=no`, and `Verdict: INSUFFICIENT MATCHED SUPPORT`. The independent recount uses DOM XML and rational times to rebuild the linked triples, the counts before and after the parent-game screen, the matching funnel and both detector decisions. It prints `Independent parent excluded +0.00: clarify=44 plain=513`. To compare private pair identities and marks, pass the same off-tree JSON path as a second argument to both programs, running the scorer first. The archive and case IDs stay outside Git.
