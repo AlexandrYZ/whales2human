@@ -380,6 +380,8 @@
 
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4647](https://github.com/DenisSergeevitch/whales2human/pull/4647) · No discovery changed. [Named-peer catalogue weighting](experiments/catalogue-same-unit-named-partner-history/README.md) fell short of its forecast benchmark on reused historical labels. No contact or hearing was measured.
 
+2026-12-31 · @SeiOkami with Codex · [#5378](https://github.com/DenisSergeevitch/whales2human/pull/5378) · No discovery changed. [T-4531 · Named-peer repertoire change](theories/failed/named-peer-form-change.md) missed the forecast benchmark on 38 focal-dates across 22 reused dates. Named updates gave 1.614863 nats versus shared change 1.614016 and focal history 1.605167. The fixed comparison and independent reconstruction change no translation-progress check.
+
 2026-12-29 · @SeiOkami with Codex · [#4657](https://github.com/DenisSergeevitch/whales2human/pull/4657) · No discovery changed. The [audit-size comparison](experiments/three-role-cell-audit/README.md) distinguishes two prescribed synthetic mechanisms and measures no whale response.
 
 2026-12-29 · @SeiOkami with Codex · [#4661](https://github.com/DenisSergeevitch/whales2human/pull/4661) · No discovery changed. [Matched ordering comparison](theories/current/s03-date-gap-order.md) reuses previously scored dates and leaves callers and recording conditions unresolved.
