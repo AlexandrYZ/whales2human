@@ -66,6 +66,9 @@
 
 # Discovery review history
 
+2026-12-31 · @loglapa with OpenAI Codex · [#5421](https://github.com/DenisSergeevitch/whales2human/pull/5421) · No discovery changed. [T01 search restart replay](experiments/recheck-paired-search-restart/check.py) now checks for duplicate saved issues at each clock offset.
+
+
 2026-12-31 · @loglapa with OpenAI Codex · [#5367](https://github.com/DenisSergeevitch/whales2human/pull/5367) · No discovery changed. [T-5318 panel replay](experiments/separate-windows/check_panels.py) checks the supported zero case and panel membership. No new observations.
 
 
