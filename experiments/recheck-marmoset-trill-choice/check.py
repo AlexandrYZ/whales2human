@@ -411,7 +411,10 @@ def fixture():
     bounds = [Call(7, 1, D(0), D(0), "other"), Call(8, 1, D(90), D(90), "other")]
     before, _ = cases({(1, "together"): sorted(bounds + [finished, cue], key=lambda r: r.start)})
     after, _ = cases({(1, "together"): sorted(bounds + [finished, cue, future], key=lambda r: r.start)})
-    assert before[0].columns == after[0].columns and before[0].outcome == 0 and after[0].outcome == 1
+    before_cue = next(row for row in before if row.cue.line == cue.line)
+    after_cue = next(row for row in after if row.cue.line == cue.line)
+    assert before_cue.columns == after_cue.columns
+    assert before_cue.outcome == 0 and after_cue.outcome == 1
     onset_null = np.log2(np.array([[.5, .5], [.5, .5]]))
     onset_signal = np.log2(np.array([[.75, .25], [.25, .75]]))
     choice_null = np.log2(np.array([[.25] * 4] * 2))
