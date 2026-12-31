@@ -70302,6 +70302,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4764 · Within-segment Bowley ICI skewness vs. median depth in deep segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-ici-skew-vs-depth-med.md) · [Frozen plan](s429c-seg-ici-skew-vs-depth-med/plan.md) · [Score](s429c-seg-ici-skew-vs-depth-med/score.py) · [Independent check](s429c-seg-ici-skew-vs-depth-med/check.py) · [PR #4764](https://github.com/DenisSergeevitch/whales2human/pull/4764)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-ici-skew-vs-depth-med/score.py --self-test
+python3 experiments/s429c-seg-ici-skew-vs-depth-med/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-ici-skew-vs-depth-med.json"
+python3 experiments/s429c-seg-ici-skew-vs-depth-med/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-ici-skew-vs-depth-med.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0016` (`p=0.9742`, `96` units, `1170` items), `CHECK_PASS max_diff=5.551e-17`.
+
 ### T-4761 · Ascending-step fraction vs. median ICI in deep foraging segments (S429C) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s429c-seg-ascent-fraction-vs-ici-med.md) · [Frozen plan](s429c-seg-ascent-fraction-vs-ici-med/plan.md) · [Score](s429c-seg-ascent-fraction-vs-ici-med/score.py) · [Independent check](s429c-seg-ascent-fraction-vs-ici-med/check.py) · [PR #4761](https://github.com/DenisSergeevitch/whales2human/pull/4761)
