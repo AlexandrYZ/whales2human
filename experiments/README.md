@@ -1,5 +1,9 @@
 # Reproduce the findings
 
+[T-5356 · Whole train loss](train-loss/README.md) · [Plan](train-loss/plan.md) · [#5356](https://github.com/DenisSergeevitch/whales2human/pull/5356) · Run `python3 -I experiments/train-loss/replay.py` with NumPy. Expect INCONCLUSIVE.
+
+[T-5355 · Gulf burst recurrence](gulf-cycle/README.md) · [#5355](https://github.com/DenisSergeevitch/whales2human/pull/5355) · [Frozen plan](gulf-cycle/plan.md) · [Result](../theories/current/gulf-cycle.md)
+
 [T-5072 · Tempo at fixed count](still-tempo/README.md) · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · [Plan](still-tempo/plan.md) · [Pairs](still-tempo/result.txt)
 
 [T-5278 · Cross Seamount timing](cross-offset/README.md) · [#5340](https://github.com/DenisSergeevitch/whales2human/pull/5340) · [Plan](cross-offset/plan.md) · [Scores](cross-offset/output.txt)
@@ -64,6 +68,8 @@ python3 -I experiments/clan-repertoire-evenness/render_docs.py --check
 [T-4611 · Echoes and microphones](echo-places/README.md) · Recounts for [three](echo-places/check3.py) and [two](echo-places/check.py) microphones, standard library. Expect `new PASS` and `29dec PASS` for three, `PASS` for two on 1 January 2024 and `NOT PASSED` on 11 January 2024.
 
 [T02 · Short overlapping codas and next listed role](incumbent-early-ending/README.md) · [#4638](https://github.com/DenisSergeevitch/whales2human/pull/4638) · [Frozen plan](incumbent-early-ending/plan.md) · [Independent replay](incumbent-early-ending/check.py). The pinned S01 replay gives 25 issued, 20 scored and no overlap shortfalls. Equal-date Brier 0.277688 → 0.240553 reverses without 2 March.
+
+[T-5354 · Quiet clicks](quiet-midpoint/README.md) · [Plan](quiet-midpoint/plan.md) · [Retired](../theories/failed/quiet-midpoint.md) · [#5354](https://github.com/DenisSergeevitch/whales2human/pull/5354)
 
 [T-5034 · Bearing scatter](bearing-scatter/README.md) · [Plan](bearing-scatter/plan.md) · [Retired](../theories/failed/bearing-scatter.md). Run `python3 -I experiments/bearing-scatter/replay.py` with NumPy for the two date bootstraps.
 
@@ -4367,6 +4373,8 @@ histories, outcome and errors in the printed header order.
 
 [T-1613 · Compass and posture audit](compass-stay-turns/README.md). Compare four heading variants on the same deep, within-stay windows. A fixed frame changed 388 of 1,307 and 262 of 1,540 threshold classifications after compass repair.
 
+[Every proportional reduction](posture-fraction/README.md) on published angles, mixed coverage and after excluding 090a gaps, with independent optimization.
+
 [T-2027 result](../theories/failed/paired-posture.md) · [Plan](paired-posture-plan.md) · [Independent recording search](paired-posture-archive.md)
 
 Follow the [paired swing download](#paired-swing) into external D.
@@ -4561,6 +4569,10 @@ python3 -I experiments/three-tag-history/check.py DATA
 ## Shuffling direction agreement at similar RMS gaps
 
 [T-2648 · Shuffling direction agreement](../theories/current/matched-angle.md) · [#5243](https://github.com/DenisSergeevitch/whales2human/pull/5243) · @ivanbaluta. Of 1,048,576 histories, 173,432 qualified. The RMSE interval included zero after matching the drop count within each RMS bin. [Plan](noise-borrow/shuffle-plan.md), [summary](noise-borrow/shuffle.txt) and [replay and checksum](../theories/current/matched-angle.md#replay).
+
+## Shared test of 30 frozen switches
+
+[T-2648 · Shared test of 30 frozen switches](../theories/current/shared-panel.md) · [#5360](https://github.com/DenisSergeevitch/whales2human/pull/5360) · @ivanbaluta. Mean RMSE fell by 0.00476% on one shared sample. Run 22 reversed its earlier loss and run 11 remained uncertain. [Plan](noise-borrow/same30-plan.md), [weights](noise-borrow/same30-fit.txt), [figure](noise-borrow/same30.svg), [results](noise-borrow/same30.txt) and [replay](../theories/current/shared-panel.md#checks-and-replay).
 
 ## T-2547 Names from photographs
 
@@ -19464,6 +19476,8 @@ Each takes under about a minute. The first program stops if a file has another c
 
 [Path-component reanalysis](recheck-killer-whale-path-components/result.md) ([#3055](https://github.com/DenisSergeevitch/whales2human/pull/3055)) uses the same two checked inputs with the [standard-library scorer](recheck-killer-whale-path-components/score.py) and [independent calculation](recheck-killer-whale-path-components/check.py). Six pilot trials give +0.402 m/s from faster sampled steps and +0.072 m/s from sampled straightness against matched ordinary windows. [Post-score intervals](recheck-killer-whale-path-components/intervals.py) span zero for the speed advantage, so the ordering beyond those trials remains undecided.
 
+[Course-change reanalysis](recheck-killer-whale-course-reset/README.md) ([#5362](https://github.com/DenisSergeevitch/whales2human/pull/5362)) uses the same supplements to compare direction before and during playback. The [standard-library replay](recheck-killer-whale-course-reset/README.md#replay) gives +36.78° against ordinary movement on five pilot dates. The placebo and paired noise comparisons fall below their coverage floors.
+
 ## Positive control
 
 [Positive control](../theories/failed/positive-control.md) tests the listener-response design on sperm whales exposed to sonar and killer-whale sounds. Standard library only.
@@ -30396,6 +30410,38 @@ all cyclic shifts per group and by weighting the two possible losses
 by flag proportions. Omission lines give mean rotated minus actual
 loss on retained dates without refitting.
 
+For the [July origin sweep](buzz-grid-origin-plan.md) use only
+the S300F plots PDF and the pinned [S101B Data Sheet 1](../SOURCES.md#s101b-buzz-tables)
+ZIP. Run from the repository root using Python 3.14.7.
+
+~~~sh
+python -m pip install numpy==2.5.5 pandas==3.1.2 scipy==1.18.1 PyMuPDF==2.3 rdata==1.0.0 pypdf==7.4.2 pillow==13.0.0
+python -m experiments.buzz_grid_origin "$D/plots.pdf" "$D/Data_Sheet_1.ZIP" --rows
+~~~
+
+Expect 14,290 overlapping decisions and 58 common origins losing
+to both alternatives. With --rows, look for extreme lines at
+−15775.168 s on 182a for decisions −15780 and −15789.
+Grid lines give date, origin, cases, turns, cases and turns with
+nonzero order, then fraction, later and reversal losses. Summary
+lines give the three means, minima and maxima of later minus each
+control, then counts losing to each, losing to both and beating both.
+Keep individual rows local. No manual decision steps.
+
+To check the same pressure maximum on separate grids and look for
+a compatible train, add the pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+click list. Use the same files and environment as above.
+
+~~~sh
+python -m experiments.buzz_grid_origin "$D/plots.pdf" "$D/Data_Sheet_1.ZIP" --rows --clicks "$D/clall.txt"
+~~~
+
+Expect replace 29 73 56 56 0 (affected seconds, original wins,
+survivors against fraction, survivors against both and new wins).
+Match lines give search radius, shift of 182a, eligible 182a
+window starts, compatible forward pairs and reversed pairs.
+At zero shift the last three counts are zero even at 60 s radius.
+
 The same commands run the [five-minute comparison](../theories/failed/buzz-ffi.md#does-the-most-recent-minute-matter)
 ([plan](https://github.com/lazarevtill/whales2human/commit/ec9128566516f42f882edeac0a021f8a1579bc4e)).
 
@@ -33509,6 +33555,8 @@ This repeats the calculation on the same observations.
 
 ## Hidden click time
 
+[T-5357 · Five-click calls](../theories/failed/bracket-click.md#replay) · [Plan](bracket-click/plan.md) · [Results](bracket-click/score.txt). Run `python3 -I experiments/bracket-click/score.py "$D/codas.csv"` on S782M. Expect 112 Balearic and 405 Hellenic calls, `joint retire`.
+
 [Reconstruction](../theories/failed/hidden-time.md) · [plan](hidden-time-plan.md).
 Use [Sharma et al.](../SOURCES.md#s01-dominica-dialogues) at
 `$D/S01/DominicaCodas.csv`, [Hersh et al.](../SOURCES.md#s02-pacific-codas)
@@ -34413,7 +34461,7 @@ python3 known.py known_lines.csv.gz > "$D/known.txt"
 python3 beats_check.py new > "$D/beats_check.txt"
 python3 after_here.py test.csv new > "$D/after_here.txt"
 python3 ship_rows.py count test.csv new > "$D/ship_rows.txt"
-python3 coverage.py test.csv new > "$D/coverage.txt"
+python3 covered_days.py test.csv new > "$D/coverage.txt"
 for f in known.txt beats_check.txt after_here.txt ship_rows.txt coverage.txt; do cmp "$D/$f" $f && echo "$f is the same"; done
 python3 figure_here.py test.csv new "$D/california-test.png"
 ```
@@ -40157,6 +40205,28 @@ The second command checks 115 full and 85 disjoint cases.
 ## Assigning two pulse estimates
 
 [T-957](../theories/failed/pulse-pairs.md) · Use [S120](../SOURCES.md#s120-dominica-pulse-intervals) and NumPy. Run `python3 -IB experiments/pulse_pairs.py /path/to/IPI_dataset.xlsx`. Expect 7,272 later pairs on 22 dates, accuracy .5174131 vs .5053336 for interpolation. Add `--misses` for all cases where interpolation alone was correct in that comparison. Add `--round9` separately for the exploratory precision check.
+
+## The engine filter
+
+[Page](../discoveries/engine-filter.md) · [First plan](engine-filter/plan.md) · [Second plan](engine-filter/plan-close.md) · Output: [first test](engine-filter/new/count.txt), [its second program](engine-filter/new/recount.txt), [second test](engine-filter/close/count.txt), [its second program](engine-filter/close/recount.txt) · Afterwards: [without one ship each](engine-filter/close/without_one.txt), [after the first review](engine-filter/close/after_review.txt)
+
+**The counts need no sound,** only Python 3.12, NumPy, SciPy and pandas, and Matplotlib for the picture (under a minute):
+
+```sh
+cd experiments/engine-filter; D=$(mktemp -d)
+python3 count.py test.csv new > "$D/a.txt"; cmp "$D/a.txt" new/count.txt && echo "first count is the same"
+python3 recount.py new > "$D/b.txt"; cmp "$D/b.txt" new/recount.txt && echo "first recount is the same"
+python3 count_close.py close.csv close > "$D/c.txt"; cmp "$D/c.txt" close/count.txt && echo "second count is the same"
+python3 recount_close.py close > "$D/d.txt"; cmp "$D/d.txt" close/recount.txt && echo "second recount is the same"
+python3 without_one.py close > "$D/e.txt"; cmp "$D/e.txt" close/without_one.txt && echo "without_one is the same"
+python3 after_review.py > "$D/f.txt"; cmp "$D/f.txt" close/after_review.txt && echo "after_review is the same"
+python3 engine_filter.py | tail -1; python3 loud_clicks.py | tail -1
+python3 figure.py close "$D/close.png"
+```
+
+Expected: 6 lines that end in "is the same" and two lines "self-check passed". The picture can differ by some bytes with another Matplotlib.
+
+**From the sound,** with soundfile, Numba and numcodecs, too: `sh run.sh SOUND` and `sh run_close.sh SOUND`. SOUND is an empty folder outside the repository. About 3.5 GB and 2.5 GB pass through, one recording after another, about an hour and a half each on four processor cores.
 
 ## T-958 Azores buzzes and stroke marks
 
@@ -52882,6 +52952,8 @@ python3 hidden.py test.npz                             # only if question 2 says
 python3 look.py draw test.npz development-lines mbari/labels/labels_2018_04_orca_call.json pictures  # for two readers, with look.txt
 python3 look.py tell test.npz pictures/key.csv one.csv two.csv
 ```
+
+[T-2565 · Detections after isolated seismic shots](recheck-airgun-quiet-carryover/README.md) · [Plan](recheck-airgun-quiet-carryover/plan.md) · @SeiOkami · [#5365](https://github.com/DenisSergeevitch/whales2human/pull/5365). The primary 235 matched pairs give −4.32 points (−10.35 to +1.06). Run `python -I -B experiments/recheck-airgun-quiet-carryover/check.py` offline.
 
 ## Air guns over eleven minutes
 
@@ -67715,6 +67787,8 @@ Expect `PREDICTION 1 ... UNDECIDED`, `PREDICTION 2 ... HELD`, `PREDICTION 3 ... 
 
 ## T-2765 Penguin answer
 
+[T-2765 · Penguin onset-only follow-up](recheck-penguin-prefix-vocalization/README.md) · [Fixed plan](recheck-penguin-prefix-vocalization/plan.md) · [#5363](https://github.com/DenisSergeevitch/whales2human/pull/5363). Reuse the pinned S2765P table for the 5-second cue audit and date-held-out comparison.
+
 [Result](../theories/current/penguin-answer.md) · [plan](penguin-answer/plan.md) · [program](penguin-answer/penguin.py), [score](penguin-answer/output.txt), [counts before the plan](penguin-answer/count.txt), [made-up groups](penguin-answer/trial.txt) · [checks after the score](penguin-answer/after.py), [output](penguin-answer/after.txt) · [plain recount](penguin-answer/check.py), [output](penguin-answer/check.txt) · [second agent](penguin-answer/check_second.py), [output](penguin-answer/check_second.txt) · [rows added after review](penguin-answer/review.py), [output](penguin-answer/review.txt)
 
 The input is [S2765P](../SOURCES.md#s2765p-african-penguins-and-played-calls), one table of 29 kB, kept outside the repository. No manual step.
@@ -73833,6 +73907,19 @@ python3 $A/replay.py "$D" WORK --page theories/failed/axis-memory.md
 ```
 
 Expect `3933 rows, 77 changed: 24 cut, 27 new` for the first repair and `54 changed` for the second. `links.py` says `3960 rows, 3785 on another line, 3438 with another link` for the repaired table and gives the published one back byte for byte. The four sums begin with `8351d107d0d365eb`, `58f7b080d641f9a0`, `d8b266bf68c2402c` and `c0d4a56941e9c25c`. `check.py` prints the counts of the page. `openers.py` prints a gain of +17.65% for T-2937, and +42.04% for the published table. `WORK` is a new folder outside the checkout and takes about 2 GB. `replay.py` needs a git checkout, because some pages run a program as it stood at an earlier commit. [choose.py](s19a-rows/choose.py) drew the list of programs, in a clean checkout of `c311eadb09`. Fixed seeds. Which sentences no longer hold was decided by reading.
+
+## Which known faults change what your program says?
+
+[Page](../tools/try-faults.md) · [Plan with dated notes](try-faults/plan.md) · [The 124 commands](try-faults/lot.csv) · [Every answer](try-faults/results.csv). [tools/try_faults.py](../tools/try_faults.py) runs a program on copies of [S19A](../SOURCES.md#s19a-retagged-deployment) in which one [known fault](../tools/known-faults.md) is put right, and [check.py](try-faults/check.py) compares what it says with the merged audits. `NAMES` is a folder with the published inputs under the names that the commands use, `OUT` a new folder outside the checkout. Four commands need the output of others first. The [plan](try-faults/plan.md#the-pass-that-counts) says of which.
+
+```sh
+python3 -I experiments/try-faults/check.py draw > experiments/try-faults/lot.csv     # the same file again
+python3 experiments/try-faults/check.py run NAMES OUT           # 40 minutes, needs NumPy, pandas and SciPy
+python3 -I experiments/try-faults/check.py count OUT            # writes results.csv and prints the counts
+python3 -I tools/test_try_faults.py                             # no source data
+```
+
+Expect `lot A, s19a-click-twice: 60 of 60 answers as in the audit`, then 60 of 60 and 21 of 22, 30 of 30 in lot B, 11 of 23 in lot C and 9 of 9 in lot D, together 191 of 204. The pass named in the plan gave 192 of 205: there the tool, at an earlier commit, took a printed running time for a change, as the audit had done, and had an answer for command 110. Command 98 has no answer without a file of S24G, and 110 has none because it is a self test that prints nothing from the rows of S19A. The tests end with `OK`.
 
 ## Which earlier tracks matter for pace?
 
