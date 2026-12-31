@@ -106,7 +106,7 @@ def fmt(v):
     return " ".join(f"{x:.9f}" for x in v)
 
 
-def panel(rows, radius, data):
+def panel(rows, radius, data, details=False):
     flags, wrap, valid, interior, later = features(rows)
     knots = {D(0), D(-radius), D(radius)}
     changes = []
@@ -142,6 +142,8 @@ def panel(rows, radius, data):
     j = grid.index(0)
     errors = own[j, :, None]+effect[j, :, None]*flags
     assert np.allclose(errors[:, :2], [r.expected for r in rows], atol=5.1e-10, rtol=0)
+    if details:
+        return flags, valid, first, weights, -effect, j
     return (flags, wrap, valid, interior, later, first[j], weights[j], errors, scores[j],
             diff.min(axis=0), diff.max(axis=0), len(grid))
 
