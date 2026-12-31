@@ -70316,6 +70316,97 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4832 · Segment click rate vs. median depth in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-crate-vs-depth-med.md) · [Frozen plan](s429c-seg-crate-vs-depth-med/plan.md) · [Score](s429c-seg-crate-vs-depth-med/score.py) · [Independent check](s429c-seg-crate-vs-depth-med/check.py) · [PR #4832](https://github.com/DenisSergeevitch/whales2human/pull/4832)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-crate-vs-depth-med/score.py --self-test
+python3 experiments/s429c-seg-crate-vs-depth-med/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-crate-vs-depth-med.json"
+python3 experiments/s429c-seg-crate-vs-depth-med/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-crate-vs-depth-med.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.1027` (`p=0.0297`, `96` units, `1170` items), `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4830 · Upper-tail ICI (Q95) vs. segment duration in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-ici-q95-vs-dur.md) · [Frozen plan](s429c-seg-ici-q95-vs-dur/plan.md) · [Score](s429c-seg-ici-q95-vs-dur/score.py) · [Independent check](s429c-seg-ici-q95-vs-dur/check.py) · [PR #4830](https://github.com/DenisSergeevitch/whales2human/pull/4830)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-ici-q95-vs-dur/score.py --self-test
+python3 experiments/s429c-seg-ici-q95-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-ici-q95-vs-dur.json"
+python3 experiments/s429c-seg-ici-q95-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-ici-q95-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0138` (`p=0.7383`, `96` units, `1170` items), `CHECK_PASS max_diff=4.163e-17`.
+
+### T-4828 · Within-segment depth range vs. median ICI in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-depth-range-vs-ici-med.md) · [Frozen plan](s429c-seg-depth-range-vs-ici-med/plan.md) · [Score](s429c-seg-depth-range-vs-ici-med/score.py) · [Independent check](s429c-seg-depth-range-vs-ici-med/check.py) · [PR #4828](https://github.com/DenisSergeevitch/whales2human/pull/4828)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-depth-range-vs-ici-med/score.py --self-test
+python3 experiments/s429c-seg-depth-range-vs-ici-med/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-depth-range-vs-ici-med.json"
+python3 experiments/s429c-seg-depth-range-vs-ici-med/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-depth-range-vs-ici-med.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.1430` (`p=0.0019`, `96` units, `1170` items), `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4814 · Ascending-step fraction vs. median depth in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-ascent-fraction-vs-depth-med.md) · [Frozen plan](s429c-seg-ascent-fraction-vs-depth-med/plan.md) · [Score](s429c-seg-ascent-fraction-vs-depth-med/score.py) · [Independent check](s429c-seg-ascent-fraction-vs-depth-med/check.py) · [PR #4814](https://github.com/DenisSergeevitch/whales2human/pull/4814)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-ascent-fraction-vs-depth-med/score.py --self-test
+python3 experiments/s429c-seg-ascent-fraction-vs-depth-med/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-ascent-fraction-vs-depth-med.json"
+python3 experiments/s429c-seg-ascent-fraction-vs-depth-med/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-ascent-fraction-vs-depth-med.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0376` (`p=0.3045`, `96` units, `1170` items), `CHECK_PASS max_diff=0.000e+00`.
+
+### T-4813 · Ascending-step fraction vs. segment duration in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-ascent-fraction-vs-dur.md) · [Frozen plan](s429c-seg-ascent-fraction-vs-dur/plan.md) · [Score](s429c-seg-ascent-fraction-vs-dur/score.py) · [Independent check](s429c-seg-ascent-fraction-vs-dur/check.py) · [PR #4813](https://github.com/DenisSergeevitch/whales2human/pull/4813)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-ascent-fraction-vs-dur/score.py --self-test
+python3 experiments/s429c-seg-ascent-fraction-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-ascent-fraction-vs-dur.json"
+python3 experiments/s429c-seg-ascent-fraction-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-ascent-fraction-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0388` (`p=0.2428`, `96` units, `1170` items), `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4764 · Within-segment Bowley ICI skewness vs. median depth in deep segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-ici-skew-vs-depth-med.md) · [Frozen plan](s429c-seg-ici-skew-vs-depth-med/plan.md) · [Score](s429c-seg-ici-skew-vs-depth-med/score.py) · [Independent check](s429c-seg-ici-skew-vs-depth-med/check.py) · [PR #4764](https://github.com/DenisSergeevitch/whales2human/pull/4764)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-ici-skew-vs-depth-med/score.py --self-test
+python3 experiments/s429c-seg-ici-skew-vs-depth-med/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-ici-skew-vs-depth-med.json"
+python3 experiments/s429c-seg-ici-skew-vs-depth-med/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-ici-skew-vs-depth-med.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0016` (`p=0.9742`, `96` units, `1170` items), `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4761 · Ascending-step fraction vs. median ICI in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-ascent-fraction-vs-ici-med.md) · [Frozen plan](s429c-seg-ascent-fraction-vs-ici-med/plan.md) · [Score](s429c-seg-ascent-fraction-vs-ici-med/score.py) · [Independent check](s429c-seg-ascent-fraction-vs-ici-med/check.py) · [PR #4761](https://github.com/DenisSergeevitch/whales2human/pull/4761)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-ascent-fraction-vs-ici-med/score.py --self-test
+python3 experiments/s429c-seg-ascent-fraction-vs-ici-med/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-ascent-fraction-vs-ici-med.json"
+python3 experiments/s429c-seg-ascent-fraction-vs-ici-med/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-ascent-fraction-vs-ici-med.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.0630` (`p=0.0890`, `96` units, `1170` items), `CHECK_PASS max_diff=5.551e-17`.
+
 ### T-4751 · Mean ICI contrast between a-vowel and i-vowel Galapagos codas (S03) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s03-vowel-a-vs-i-mean-ici.md) · [Frozen plan](s03-vowel-a-vs-i-mean-ici/plan.md) · [Score](s03-vowel-a-vs-i-mean-ici/score.py) · [Independent check](s03-vowel-a-vs-i-mean-ici/check.py) · [PR #4751](https://github.com/DenisSergeevitch/whales2human/pull/4751)
