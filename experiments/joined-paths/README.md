@@ -4,6 +4,8 @@
 
 **A second recorder can count the coda that joined the exchange as the next start.** On the same 52 occasions as [#5255](https://github.com/DenisSergeevitch/whales2human/pull/5255), requiring a different coda narrows the possible contrast to −41.58…−1.70 percentage points if we accept all qualifying links. Eight links are essential. Requiring closer agreement and complementary credits leaves −41.58…+12.09. The evidence for a biological turn rule remains unresolved.
 
+A [boundary-free click check](clicks.md) recovers the eleven listed partners, including after dropping any one additional reference click. Reordering nearby gaps still gives a match for seven links.
+
 ## What changed
 
 One source starts a series of clicks. A second starts within one second. At that cutoff forecast which class starts the next series in the following 15 seconds. W is the reference tag wearer. C is *any* other annotated source, potentially a third whale. Compare C's observed fraction minus its [end-aware clock](../../theories/failed/joiner-duration-opportunity.md) expectation when C joined with that same residual when W joined. A negative contrast means C is relatively less likely to start next after joining. The clock uses earlier activity, including ends of ongoing calls that can occur after issue. This first check keeps that retrospective forecast fixed.
