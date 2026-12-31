@@ -359,6 +359,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-5142 · When neither recording belongs](neither-day.md) · @Serouce · [#5142](https://github.com/DenisSergeevitch/whales2human/pull/5142). When both recordings came from a different year, another interval still picked one after 391 of 1,263 double rejections. Shifting the intervals gave 23 and 29 choices. Test independently identified arrivals with and without the true candidate.
 
+[T-5229 · Unmarked windows at Blake](unmarked-blake.md) · @Serouce · [#5229](https://github.com/DenisSergeevitch/whales2human/pull/5229). The other recording located 87/90 pulses vs 24 by local pace. In unmarked windows it was 10/12 vs 5 on fresh files and 86/109 vs 25 on reused files. Check isolated arrivals independently before filling detector gaps.
+
 [T-3971 · Is the second peak a surface return?](echo-spacing.md) · @weals-theater · [#3971](https://github.com/DenisSergeevitch/whales2human/pull/3971). Two local gaps exclude one image for 56 of 67 two-track cases at 281 m and no matched echo candidates. Test against known paths on surveyed arrays.
 
 [T-4535 · Close at a recorder, late at both sources](two-clocks.md) · @astandrik · [#4535](https://github.com/DenisSergeevitch/whales2human/pull/4535). Without the baseline direction all eight measured close pairs admit opposite answers. With calibration, three cases exclude arrival within 15 ms in either direction under direct-path assumptions. Test on independently located sources.

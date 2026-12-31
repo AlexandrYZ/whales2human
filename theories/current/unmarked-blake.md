@@ -1,6 +1,6 @@
-# Searching beyond five marks at Blake Escarpment
+# T-5229 · Searching beyond five marks at Blake Escarpment
 
-31 December 2026 · @Serouce with OpenAI Codex
+31 December 2026 · [#5229](https://github.com/DenisSergeevitch/whales2human/pull/5229) · @Serouce with OpenAI Codex
 
 **A second recorder located a pulse in 87 of 90 searches on new
 file pairs, versus 24 by local pace.** Where the ordinary detector
