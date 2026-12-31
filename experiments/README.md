@@ -30478,6 +30478,8 @@ Expect maximum 0.00133813 sample on the compact array and minimum 52.11937753 on
 
 ## One table of forecasts
 
+**T-2331 · Depth and the order of minutes** · @ivan-magda, [#5065](https://github.com/DenisSergeevitch/whales2human/pull/5065). [Evidence and commands](../discoveries/depth-order.md#replay) · [Plan](depth-order/plan.md) · [After the score](depth-order/hold-plan.md) · [Output](depth-order/scores.txt). From the repository root on Python 3.12 with NumPy 2.3.5, run `python3 -I experiments/depth-order/score.py`, `python3 -I experiments/depth-order/check.py` and `python3 -I experiments/depth-order/test_order.py`. Uses four [pinned inputs](depth-order/inputs.sha256) already in the tree. Expect 3,439 rows, 21.2767% saved in recorded order, 20.4076% in the worst order and three tests passing.
+
 [Page](../discoveries/neighbour-forecast.md), [plan](forecast/plan.md). Half a minute with Python 3.11, numpy and matplotlib, without the audio. These commands give the outputs in [`forecast/corrected`](forecast/corrected), with directions averaged on the circle and times compared in whole seconds. With `export ANGLES=plain CLOCK=float` before them they give those first published, in `forecast`. With `CLOCK=float` alone only the rows on earlier whales change:
 
 ```sh
