@@ -8,7 +8,7 @@ This repository holds over `1,500` theory and discovery pages (`discoveries/`, `
 
 `tools/prior_work_scan.py` is a strictly read-only, Python standard-library helper (no external programs, no disk writes) that:
 1. **Finds the closest prior studies (`--query`)** across `discoveries/`, `theories/current/`, and `theories/failed/` from a draft file (`0.7 × 3-gram Jaccard + 0.3 × token Jaccard`) or a short free-text question (`0.5 × 3-gram containment + 0.5 × IDF-weighted token containment`, reporting any ties at the cutoff).
-2. **Checks a Python script for 5-line shingle overlap (`--clones`)** against a reference file or directory (`--against`, failing closed if the path does not exist).
+2. **Checks a Python script for 5-line shingle overlap (`--clones`)** against a reference file or directory (`--against`, failing closed if the path does not exist). In a directory it opens no link that leads out of it.
 
 ## Usage from the repository root
 
