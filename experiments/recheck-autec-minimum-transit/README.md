@@ -2,13 +2,13 @@
 
 31 December 2026 · @SeiOkami with Codex · [#5305](https://github.com/DenisSergeevitch/whales2human/pull/5305) · [Frozen plan](plan.md)
 
-On 25 March 2002, **minimum sound travel time excluded 12 of 530 previously matched pairs that survived the emission order and all three recorder order checks**, even allowing 300 m position error per track and sound speeds from 1,400 to 1,600 m/s. The count was 58 with nominal geometry. Adding a third recorder to the first two added 58 exclusions with either allowance.
+On 25 March 2002, 160 of 530 witnessed pairs passed both earlier checks, one for emission order and one for arrival order at all three recorders. **Minimum sound travel time excluded 12 of those 160 pairs**, or 12/530 of the full witnessed panel, even allowing 300 m position error per track and sound speeds from 1,400 to 1,600 m/s. With nominal geometry, transit excluded 58 of those 160. Adding a third recorder to the first two added 58 exclusions with either allowance.
 
 The original [#4346](https://github.com/DenisSergeevitch/whales2human/pull/4346) comparison forecast when the next B click would finish arriving at the array. It found B had already emitted by that point. This audit asks whether the A click could reach B before B emitted. A causal path needs time even if the emissions and recorder arrivals are in the expected order.
 
 ## Same pairs and progressively stronger checks
 
-Of the original 937 forecasts, 718 had a later B completion. They represent 631 distinct assigned pairs after grouping cases with shared A and B peaks. We could construct an unrelated-emission fit for 530 representatives under the frozen tolerances. The 101 without a verified fit give no credit to either check. Of the 718 raw cases, 599 had a witness. The representative counts below give each pair weight one. The screens overlap.
+Of the original 937 forecasts, 718 had a later B completion. They represent 631 distinct assigned pairs after grouping cases with shared A and B peaks. We could construct an unrelated-emission fit for 530 representatives under the frozen tolerances. The 101 without a verified fit give no credit to either check. Of the 718 raw cases, 599 had a witness. The representative counts below give each pair weight one and use the full witnessed panel as the denominator. The screens overlap. Under either allowance, all emission-order failures are among the 370 recorder-order failures.
 
 | Condition | Nominal | Wide allowances |
 | --- | ---: | ---: |
