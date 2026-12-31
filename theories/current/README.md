@@ -848,6 +848,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-2848 · Two-end pulse delay tolerance](paired-pulse-delay.md) distinguishes the locked common-centre rule from the author’s reported pairwise recount. Independent replay needs the separate delay scores from both ends.
 
+[T-3800 · Alternating paths across Hawaiian bearings](hawaii-exclusive-path.md) leaves the source count open. The shared search-click sequence depends on the minimum spacing and delay drift. @SeiOkami · [#5344](https://github.com/DenisSergeevitch/whales2human/pull/5344)
+
 [T-4317 · Parity of missed starts](gap-parity.md) Six exact parity checks suffice for two visible levels. What would let an independent record separate missing starts and false detections in the same window?
 
 [T-4315 · How tightly do calls start together?](pause-exchange.md) Of 134 movable pairs below 300 ms, 73 fall below 150 ms against 70.92 conditional. Repeat on new encounters with independent timing checks.
