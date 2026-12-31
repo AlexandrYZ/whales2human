@@ -4,6 +4,7 @@ import gzip
 import io
 import subprocess
 from collections import Counter
+from datetime import datetime, timedelta
 from fractions import Fraction
 from pathlib import Path
 
@@ -33,8 +34,29 @@ def screen():
     return excluded
 
 
-def day(recording):
-    return recording.split("_")[1][:8]
+def group_dates(manifest):
+    overlaps = []
+    starts = {}
+    for row in manifest:
+        key = row["recording"]
+        start = datetime.strptime(key.split("_")[1], "%Y%m%dT%H%M%SZ")
+        duration = float(row["seconds"])
+        if duration <= 0:
+            raise ValueError(f"Invalid duration: {key}")
+        starts[key] = start.strftime("%Y%m%d")
+        date = start.date()
+        occupied = {starts[key]}
+        last = start + timedelta(seconds=duration)
+        while (date + timedelta(days=1)) <= last.date():
+            date += timedelta(days=1)
+            if datetime.combine(date, datetime.min.time()) < last:
+                occupied.add(date.strftime("%Y%m%d"))
+        if len(occupied) > 1:
+            joined = set().union(*(group for group in overlaps if group & occupied))
+            overlaps = [group for group in overlaps if not group & occupied]
+            overlaps.append(occupied | joined)
+    earliest = {date: min(group) for group in overlaps for date in group}
+    return {key: earliest.get(date, date) for key, date in starts.items()}
 
 
 def find_cutoff(train):
@@ -65,8 +87,10 @@ def scores_at(lines, minute):
 
 def run():
     excluded = screen()
-    included = {row["recording"] for row in csv_at(ARCHIVE, ATLANTIC + "atlantic-recordings.csv.gz")
-                if not row["error"] and row["recording"].split("_")[0] in RECORDERS}
+    manifest = [row for row in csv_at(ARCHIVE, ATLANTIC + "atlantic-recordings.csv.gz")
+                if not row["error"] and row["recording"].split("_")[0] in RECORDERS]
+    days_by_recording = group_dates(manifest)
+    included = set(days_by_recording)
     removed = len(included & excluded)
     included -= excluded
     lines = {}
@@ -78,16 +102,16 @@ def run():
             lines.setdefault(recording, []).append(line)
             evidence = line["answer"] + "/" + line["side"]
             backed = True if "1" in evidence.split("/") else False if "0" in evidence.split("/") else None
-            training.append((day(recording), finder, float(line["score"]), backed))
+            training.append((days_by_recording[recording], finder, float(line["score"]), backed))
     minutes = [row for row in csv_at(ARCHIVE, ATLANTIC + "atlantic-minutes.csv.gz")
                if row["recording"] in included and float(row["ms"]) >= 26]
-    days = {day(m["recording"]) for m in minutes} | {row[0] for row in training}
+    days = {days_by_recording[m["recording"]] for m in minutes} | {row[0] for row in training}
     cutoffs = {date: find_cutoff([row for row in training if row[0] != date]) for date in sorted(days)}
     found = Counter()
     for minute in minutes:
         key = minute["recording"]
         strongest = scores_at(lines.get(key, []), minute)
-        cutoff = cutoffs[day(key)]
+        cutoff = cutoffs[days_by_recording[key]]
         old = "old" in strongest
         new = cutoff is not None and strongest.get("new", float("-inf")) >= cutoff
         found["v3"] += old

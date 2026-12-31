@@ -9,7 +9,7 @@ import random
 import re
 import subprocess
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -94,7 +94,8 @@ def backed(row):
 
 def prepare(tables):
     manifest = unique(tables["recordings"], lambda row: row["recording"])
-    recording_dates = {}
+    recording_starts = {}
+    adjacent_dates = {}
     errors = set()
     for key, row in manifest.items():
         recorder, stamp = recording_parts(key)
@@ -103,11 +104,26 @@ def prepare(tables):
         if row["error"]:
             errors.add(key)
             continue
-        seconds_left = 86400 - 3600 * stamp.hour - 60 * stamp.minute - stamp.second
         duration = number(row["seconds"])
-        if not 0 < duration <= seconds_left:
-            raise ValueError(f"Invalid or midnight-crossing recording: {key}")
-        recording_dates[key] = stamp.strftime("%Y%m%d")
+        if duration <= 0:
+            raise ValueError(f"Invalid recording duration: {key}")
+        start = stamp.replace(hour=0, minute=0, second=0)
+        recording_starts[key] = start
+        end = stamp + timedelta(seconds=duration)
+        current = start
+        following = current + timedelta(days=1)
+        while following < end:
+            adjacent_dates[following] = current
+            current = following
+            following += timedelta(days=1)
+    recording_dates = {}
+    for key, date in recording_starts.items():
+        while date in adjacent_dates:
+            date = adjacent_dates[date]
+        recording_dates[key] = date.strftime("%Y%m%d")
+    print("Midnight links:", ", ".join(
+        f"{a:%Y%m%d}/{b:%Y%m%d}" for b, a in sorted(adjacent_dates.items())
+    ) or "none")
     lines = defaultdict(list)
     minutes = defaultdict(list)
     excluded_lines = excluded_minutes = early = 0
