@@ -16,7 +16,7 @@ In clean 3-click Mediterranean codas (`nclicks == 3`, `len(icis) == 2`) in `S782
 
 ## Interpretation & Scope
 - `S782M` (`med.csv`, SHA-256 `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`) is filtered to `codacontam == 'clean'`, excludes the 33 documented duplicate `codanum` rows (`SOURCES.md#s782m-mediterranean-dialects`) and reads basin from `loc` (`BAL` vs. `HEL`), and enforces `nclicks == len(icis) + 1`.
-- Pooled dates in `P1`/`G1` combine `BAL` and `HEL` on `2006-07-23` and `2006-07-24`; `G2` separates `(basin, date)` explicitly, and `G3`/`G4` test `BAL` and `HEL` separately.
+- In this 3-click subset, only `2006-07-23` combines both basins (`24 BAL` and `5 HEL` codas); those `5 HEL` codas drop out when the `>= 6` coda cutoff is applied separately per basin-date, explaining why `G2` has `331` codas instead of `336`; `G2` separates `(basin, date)` explicitly, and `G3`/`G4` test `BAL` and `HEL` separately.
 - No discovery or translation check changed. This is a within-coda structural measurement on a reused catalogue with no caller-identity or listener-response claim.
 
 ## Strongest Limitation & Next Decisive Test
