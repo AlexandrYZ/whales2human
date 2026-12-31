@@ -8685,6 +8685,10 @@ The [separate extensions](galapagos-ocean/extensions/) preserve those 103 dates,
 
 [Coverage audit and replay](../theories/current/galapagos-photo-unit-transport.md) · [Frozen plan](recheck-galapagos-regular-photo-unit/plan.md). Two of 12 target dates met the age and distance limits. The same donor pair produced squared Hellinger errors of 0.06277 with shared labels and 0.10762 with disjoint labels. The plan required three targets and two donor dates in each arm. The [scorer](recheck-galapagos-regular-photo-unit/score.py) and [independent check](recheck-galapagos-regular-photo-unit/check.py) read checksum-pinned Git blobs offline.
 
+## T-5266 · Galápagos photo-ID recurrence and coda-length turnover
+
+[Result and replay](../theories/failed/galapagos-photo-recurrence.md) · [Plan](recheck-galapagos-photo-recurrence/plan.md). Adding the historical photo-repeat fraction raised short-lag turnover forecast error from 0.058929 to 0.059407 on 27 reused dates. The [scorer](recheck-galapagos-photo-recurrence/score.py) and [independent check](recheck-galapagos-photo-recurrence/check.py) run offline from pinned Git blobs.
+
 ## T-1890 · Could both opening pairs of a marked coda be surface reflections?
 
 [Result and input versions](../theories/failed/mirror-window.md) · [Plan](mirror-window/plan.md) · [Analysis](mirror-window/run.py) · [Check](mirror-window/check.py)
@@ -73171,3 +73175,22 @@ The opposite array gave 1,009 matches in three blocks.
 
 [T-3883 · Leaving five](../theories/failed/leave-five.md) · [Plan](leave-five/plan.md) · [Score](leave-five/score.py) · [Independent check](leave-five/check.py) · [#5239](https://github.com/DenisSergeevitch/whales2human/pull/5239)
 
+
+## Wet recorder
+
+[T-4928](../theories/failed/wet-recorder.md) · [#4928](https://github.com/DenisSergeevitch/whales2human/pull/4928) · @khakhulin with OpenAI Codex.
+[Instructions and hashes](wet-recorder/) for the companion-recorder comparison in
+[T-1577](../theories/current/next-move.md) and the [forward clock](dive-risk/).
+Set `D` to the absolute external directory holding `S06/` and `retag.csv`.
+Expect 2,708 historical and 2,454 forward pairs. Each diff should be empty.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+cd experiments/wet-recorder
+python3 -IB test.py
+python3 -IB study.py "$D" | diff -u results.txt -
+python3 -IB transfer.py "$D" | diff -u transfer.txt -
+python3 -IB allocation.py "$D" | diff -u allocation.txt -
+python3 -IB audit.py "$D" | diff -u audit.txt -
+python3 -IB review.py "$D" | diff -u review.txt -
+```
