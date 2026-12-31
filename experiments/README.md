@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4765 · Upper-tail ICI (Q95) vs. maximum segment depth in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-max-ici-vs-depth-max.md) · [Frozen plan](s429c-seg-max-ici-vs-depth-max/plan.md) · [Score](s429c-seg-max-ici-vs-depth-max/score.py) · [Independent check](s429c-seg-max-ici-vs-depth-max/check.py) · [PR #4765](https://github.com/DenisSergeevitch/whales2human/pull/4765)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-max-ici-vs-depth-max/score.py --self-test
+python3 experiments/s429c-seg-max-ici-vs-depth-max/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-max-ici-vs-depth-max.json"
+python3 experiments/s429c-seg-max-ici-vs-depth-max/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-max-ici-vs-depth-max.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.1546` (`p=0.0013`, `96` units, `1170` items), `CHECK_PASS max_diff=0.000e+00`.
+
 ### T-4763 · Final-listed-click vs. first-listed-click depth difference in deep segments (S429C) (SUPPORTED)
 
 - [Theory note](../theories/current/s429c-seg-opening-vs-closing-depth.md) · [Frozen plan](s429c-seg-opening-vs-closing-depth/plan.md) · [Score](s429c-seg-opening-vs-closing-depth/score.py) · [Independent check](s429c-seg-opening-vs-closing-depth/check.py) · [PR #4763](https://github.com/DenisSergeevitch/whales2human/pull/4763)
