@@ -2284,6 +2284,10 @@ and verdict retire. The file includes exclusions and individual errors.
 
 [T-2648 · Overlap at equal pulse counts](../theories/current/pulse-masks.md) · [#4731](https://github.com/DenisSergeevitch/whales2human/pull/4731) · @ivanbaluta. Selecting pulses at random reduced accuracy at 10 Hz after second differences. The stage gap showed no clear change. [Plan](pulse-masks/plan.md), [replay without recordings](../theories/current/pulse-masks.md#replay) and [output](pulse-masks/results.txt).
 
+## Noise in the forecast divisor
+
+[T-2648 · Noise in the forecast divisor](../theories/current/divisor-forecast.md) · [#5125](https://github.com/DenisSergeevitch/whales2human/pull/5125) · @ivanbaluta. On 256 new synthetic records, replacing the divisor noise only in the forecast increased adjusted RMSE from 0.007291 to 0.007970 (+9.3%). The squared loss increase was 10.36 millionths, simultaneous 95% interval [2.24, 18.48]. [Plan](divisor-forecast/plan.md), [predictions](divisor-forecast/forecast.txt), [replay](../theories/current/divisor-forecast.md#replay) and [output](divisor-forecast/results.txt).
+
 ## Paired range
 
 [T-3346 result](../theories/failed/paired-range.md) · [Plan](paired-range-plan.md) · [Archive screen](paired-range-archive.md)
@@ -2338,6 +2342,10 @@ ten reruns and verdict retire. Each case precedes its nine forecasts.
 ## Moving groups of split pulses
 
 [T-2648 · Keeping unchanged pulses together](../theories/current/pulse-groups.md) · [#4776](https://github.com/DenisSergeevitch/whales2human/pull/4776) · @ivanbaluta. Moving whole groups gave no clear gain over placing individual marks. [Plan](pulse-groups/plan.md), [replay without recordings](../theories/current/pulse-groups.md#replay) and [output](pulse-groups/results.txt).
+
+## Forecasts for individual records
+
+[T-2648 · Forecasts for individual records](../theories/current/record-forecast.md) · [#5124](https://github.com/DenisSergeevitch/whales2human/pull/5124) · @ivanbaluta. On 256 new simulations the adjusted RMSE was 0.006680 for the matching forecast, 0.007604 for the fixed mean and 0.008441 under random reassignment. [Plan](record-forecast/plan.md), [predictions](record-forecast/forecast.txt), [replay](../theories/current/record-forecast.md#replay) and [output](record-forecast/results.txt).
 
 ## Completed click gaps before hunt end
 
@@ -2407,6 +2415,10 @@ prints matching grid and stroke counts, then two paired comparisons.
 ## Group positions in training and testing
 
 [T-2648 · Where original pulse positions help](../theories/current/group-stages.md) · [#4818](https://github.com/DenisSergeevitch/whales2human/pull/4818) · @ivanbaluta. At 10 Hz after second differences the gain was larger during testing. [Plan](group-stages/plan.md), [replay without recordings](../theories/current/group-stages.md#replay) and [output](group-stages/results.txt).
+
+## Predicting the projection drop
+
+[T-2648 · Predicting the projection drop](../theories/current/read-expectation.md) · [#5117](https://github.com/DenisSergeevitch/whales2human/pull/5117) · @ivanbaluta. On 256 synthetic records the adjusted mean drop was +0.009510 against +0.009997 predicted with covariance and +0.005520 without it. [Plan](read-expectation/plan.md), [predictions](read-expectation/forecast.txt), [replay](../theories/current/read-expectation.md#replay) and [output](read-expectation/results.txt).
 
 ## Paired pursuit and stroke-drop order
 
@@ -9272,6 +9284,8 @@ agreeing on all 3,229 links with filled flags. All 12 frozen views have
 the same links under both rules.
 
 ## Paired descent
+
+[T01 · Four comparisons with the original labels](descent-dates/links.md) · [Disputed labels and the 19 March limit](descent-dates/roles.md) · [Synthetic sensitivity](descent-dates/README.md) for the [paired descent plan](paired-descent-plan.md). Reused dates only.
 
 [T01](../theories/current/paired-descent.md) uses the [plan](paired-descent-plan.md)
 and [additional checks](paired-descent-checks.md). Follow [Start with one file](#start-with-one-file)
@@ -56476,6 +56490,8 @@ and `42 38 32 26 416` in the first run.
 
 ## Two tags, one lag
 
+[T-1514 direct-path audit](same-whale-path-bound/README.md) uses the later #4395 aggregate timing results on 248a/b. Replay with `python -I experiments/same-whale-path-bound/check.py`.
+
 [Result](../theories/current/two-tags-one-lag.md) · [Plan](two-tags-one-whale/plan.md) · [Before the score](two-tags-one-whale/development.txt) · [Expected output](two-tags-one-whale/output.txt).
 Python 3.13. In an empty folder D outside the tree put `Supplementary_data.Rdata` ([S160W](../SOURCES.md#s160w-norway-2019-paired-tags)), `clall.txt` ([S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)),
 the [S19A](../SOURCES.md#s19a-retagged-deployment) table as `s19a.csv` and a folder `S06` with **every** 2014 and 2015 file `sw1*prh10.mat` used here ([S06](../SOURCES.md#s06-depth-and-posture)). The scorer checks the [hashes](two-tags-one-whale/inputs.sha256) of all 20 files, and so does `power.py`, which reads all 17 in `S06`: 106a/b, 114a/b, 119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b and 100a/b.
@@ -70305,6 +70321,32 @@ python3 alone.py calls.csv clall.txt | diff - alone.txt && echo the same     # a
 python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 calls of a second count, from the tables of #4386
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
+
+### T-4714 · Interval CV vs. total duration in 4-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-4click-cv-vs-duration.md) · [Frozen plan](s782m-4click-cv-vs-duration/plan.md) · [Score](s782m-4click-cv-vs-duration/score.py) · [Independent check](s782m-4click-cv-vs-duration/check.py) · [PR #4714](https://github.com/DenisSergeevitch/whales2human/pull/4714)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-4click-cv-vs-duration/score.py --self-test
+python3 experiments/s782m-4click-cv-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-4click-cv-vs-duration.json"
+python3 experiments/s782m-4click-cv-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-4click-cv-vs-duration.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.1147` (`p=0.0700`, `78` units, `3181` items), `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4709 · Closing vs. opening interval ratio ln(ICI4 / ICI1) in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-5click-last-vs-first-ici.md) · [Frozen plan](s782m-5click-last-vs-first-ici/plan.md) · [Score](s782m-5click-last-vs-first-ici/score.py) · [Independent check](s782m-5click-last-vs-first-ici/check.py) · [PR #4709](https://github.com/DenisSergeevitch/whales2human/pull/4709)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-5click-last-vs-first-ici/score.py --self-test
+python3 experiments/s782m-5click-last-vs-first-ici/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-5click-last-vs-first-ici.json"
+python3 experiments/s782m-5click-last-vs-first-ici/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-5click-last-vs-first-ici.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.7852` (`p=0.0001`, `29` units, `444` items), `CHECK_PASS max_diff=2.220e-16`.
 
 ### T-4870 · Mean within-coda IPI vs. click count in single-view S19A codas (NOT_SUPPORTED)
 
