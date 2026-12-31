@@ -12229,6 +12229,10 @@ release expect 17 among 31 and context, latest and older errors of
 
 [T-2648 · Thirty independent refits at a shift of 0.45](../theories/current/refit-runs.md) · [#5351](https://github.com/DenisSergeevitch/whales2human/pull/5351) · @ivanbaluta. At a shift of 0.45 the switch won 28 of 30 runs and lowered mean RMSE by 0.00473% relative to the fitted constant. [Plan](noise-borrow/refits-plan.md), [weights](noise-borrow/refits-fit.txt), [test results](noise-borrow/refits.txt) and [replay](../theories/current/refit-runs.md#replay).
 
+## Averaging the lower and upper weights separately
+
+[T-2648 · Averaging the lower and upper weights separately](../theories/current/both-weights.md) · [#5411](https://github.com/DenisSergeevitch/whales2human/pull/5411) · @ivanbaluta. Averaging both weights reduced mean RMSE by 0.00267% against the original pair. The upper change accounted for 67.03% of the MSE drop on 6.19% of eligible histories. [Plan](noise-borrow/four29-plan.md), [figure](noise-borrow/four29.svg), [results](noise-borrow/four29.txt) and [replay](../theories/current/both-weights.md#checks-and-replay).
+
 ## Comparing the RMS switch with a tuned constant
 
 [T-2648 · Comparing the RMS switch with a tuned constant](../theories/failed/tuned-weight.md) · [#5326](https://github.com/DenisSergeevitch/whales2human/pull/5326) · @ivanbaluta. A constant 7.806% weight beat the switch at a shift of 0.50. [Plan](noise-borrow/tuned-plan.md), [training](noise-borrow/tune.py), [summary](noise-borrow/tuned.txt) and [replay](../theories/failed/tuned-weight.md#replay).
