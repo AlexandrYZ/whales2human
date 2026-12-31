@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+
+2026-12-31 · @SeiOkami with Codex · [#5380](https://github.com/DenisSergeevitch/whales2human/pull/5380) · No discovery changed. [T-5380 · Cape fur seal replies](theories/current/fur-seal-maternal-replies.md) found 24 of 35 pups replied after own-mother playbacks versus 13 of 35 after a stranger. The order-standardized gain was 32.1 percentage points. This is a comparative control on published seal trials.
