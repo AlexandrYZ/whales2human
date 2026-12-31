@@ -14,6 +14,8 @@
 
 [T-5034 · Bearing scatter](bearing-scatter.md) · [#5034](https://github.com/DenisSergeevitch/whales2human/pull/5034). Extra deviations of 0.082° and 0.034° fell short of 0.2° at two arrays.
 
+[T-2648 · One fixed weight below the cutoff](fixed-weight.md) · [#5227](https://github.com/DenisSergeevitch/whales2human/pull/5227) · @ivanbaluta. The linear taper lost to a fixed weight of 0.24691 despite almost identical mean weights. The last quarter below the cutoff accounted for 98% of the net difference in squared error. Compare that weight with zero on either side of the cutoff.
+
 [T-4956 · Matching the first two peaks by order](lake-depth.md) · [#4956](https://github.com/DenisSergeevitch/whales2human/pull/4956). No stop recovered both speaker settings on both windows. Keep the [span bound](../../experiments/lake-depth/bounds.md).
 
 [T-2648 · Matching the RMS gap to the earlier false switch rate](rms-window.md) · [#5222](https://github.com/DenisSergeevitch/whales2human/pull/5222) · @ivanbaluta. The RMS gap lowered RMSE by 2.08% against the signed mean gap but lost by 0.134% to ten seconds. The paired stable switch difference met the planned one percentage point margin.
