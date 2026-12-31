@@ -11,9 +11,9 @@
 - **All numbers are for made mixtures.** We added loudness curves, each measured over its own noise, and not the sounds themselves. A loud ship that drowns a whale is not in this test.
 - **Nothing here is about what whales do.** It is a test of a tool.
 
-![Eight ships that harm, one row each. Without a filter 8 to 14 lines in a mix are not the whale's. With the mended filter three ships fall to about the level without any ship, three fall about halfway, and two do not change](../experiments/engine-filter/close.png)
+![Eight ships that harm, one row each. Without a filter 8 to 14 lines in a mix are not the whale's. With the mended filter three ships fall to about the level without any ship, three fall about halfway, one does not change and one rises slightly](../experiments/engine-filter/close.png)
 
-*How to read it: each row is one of the eight ships that harm, with its place, date and nearest distance. A dot farther right means more lines that do not come from the known whale. Grey is without a filter, blue with the mended one. The dashed line is what comes up without any ship. Two ships do not change, there the dots lie on each other.*
+*How to read it: each row is one of the eight ships that harm, with its place, date and nearest distance. A dot farther right means more lines that do not come from the known whale. Grey is without a filter, blue with the mended one. The dashed line is what comes up without any ship. At 265 m nothing changes, the blue dot lies on the grey one. At 336 m the filter leaves slightly more, 9.75 instead of 9.625 lines in a mix (78 instead of 77 in the eight mixes).*
 
 ## What the filter does
 
@@ -63,7 +63,7 @@ Every reported recording with a ship within 1 km that the archive holds in one f
 
 ## What speaks against us
 
-- **Mark 2 is fragile.** It rests on eight ships, and the plan gave it no range. [Without one ship each](../experiments/engine-filter/close/without_one.txt) 39 to 53 of 100 are left. [@cheack](https://github.com/DenisSergeevitch/whales2human/pull/5337#issuecomment-8257414000) drew the eight ships again after the result: 18 to 71 of 100, over 50 in 38 of 100 draws. The limit of 8 lines for a ship that harms was public before the recordings were read, but it is also the one that is kindest to us: with 4 to 7 it is 50, with 9, 10 or 11 it is 58, 62 or 52. We get the same ([output](../experiments/engine-filter/close/after_review.txt)). Two of the eight ships do not change at all, at 265 m and 336 m.
+- **Mark 2 is fragile.** It rests on eight ships, and the plan gave it no range. [Without one ship each](../experiments/engine-filter/close/without_one.txt) 38.5 to 52.9 of 100 are left, with all eight 46.1. [@cheack](https://github.com/DenisSergeevitch/whales2human/pull/5337#issuecomment-8257414000) drew the eight ships again after the result: 18 to 71 of 100, over 50 in 38 of 100 draws. The limit of 8 lines for a ship that harms was public before the recordings were read, but it is also the one that is kindest to us: with 4 to 7 it is 50, with 9, 10 or 11 it is 58, 62 or 52. We get the same ([output](../experiments/engine-filter/close/after_review.txt)). Two of the eight ships get no better: at 265 m 85 lines stay 85, at 336 m 77 become 78.
 - **We loosened mark 3 before the test.** We had first written 3 of 100, upper end 5. The rehearsal lost 3.1 (1.5 to 5.1), so we asked for 5 and said so in the plan. The test lost 2.3, upper end 4.0, and would have held the first form, too.
 - **The direction does not back the filter.** Of the sounds that it takes out 57 of 100 come from the ship's direction, of those that it keeps 66 (chance 11). If it took out the engine alone, it should be the other way round.
 - **Against the first filter** the mended one is not surely better on whale lines: +1.2 points (−0.1 to +2.7).

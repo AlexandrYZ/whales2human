@@ -70981,6 +70981,162 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4873 · Within-segment Bowley ICI skewness vs. segment duration in deep segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-ici-skew-vs-dur.md) · [Frozen plan](s429c-seg-ici-skew-vs-dur/plan.md) · [Score](s429c-seg-ici-skew-vs-dur/score.py) · [Independent check](s429c-seg-ici-skew-vs-dur/check.py) · [PR #4873](https://github.com/DenisSergeevitch/whales2human/pull/4873)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-ici-skew-vs-dur/score.py --self-test
+python3 experiments/s429c-seg-ici-skew-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-ici-skew-vs-dur.json"
+python3 experiments/s429c-seg-ici-skew-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-ici-skew-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0267` (`p=0.5219`, `96` units, `1170` items), `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4872 · Within-segment depth range vs. segment duration in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-depth-range-vs-dur.md) · [Frozen plan](s429c-seg-depth-range-vs-dur/plan.md) · [Score](s429c-seg-depth-range-vs-dur/score.py) · [Independent check](s429c-seg-depth-range-vs-dur/check.py) · [PR #4872](https://github.com/DenisSergeevitch/whales2human/pull/4872)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-depth-range-vs-dur/score.py --self-test
+python3 experiments/s429c-seg-depth-range-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-depth-range-vs-dur.json"
+python3 experiments/s429c-seg-depth-range-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-depth-range-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.2865` (`p=0.0001`, `96` units, `1170` items), `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4871 · Within-segment depth IQR vs. segment duration in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-depth-iqr-vs-dur.md) · [Frozen plan](s429c-seg-depth-iqr-vs-dur/plan.md) · [Score](s429c-seg-depth-iqr-vs-dur/score.py) · [Independent check](s429c-seg-depth-iqr-vs-dur/check.py) · [PR #4871](https://github.com/DenisSergeevitch/whales2human/pull/4871)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-depth-iqr-vs-dur/score.py --self-test
+python3 experiments/s429c-seg-depth-iqr-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-depth-iqr-vs-dur.json"
+python3 experiments/s429c-seg-depth-iqr-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-depth-iqr-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.1079` (`p=0.0112`, `96` units, `1170` items), `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4866 · Closing-to-opening ratio ln(ICI4 / ICI1) vs. duration in single-view 5-click S19A codas (SUPPORTED)
+
+- [Theory note](../theories/current/s19a-5click-ici41-vs-dur.md) · [Frozen plan](s19a-5click-ici41-vs-dur/plan.md) · [Score](s19a-5click-ici41-vs-dur/score.py) · [Independent check](s19a-5click-ici41-vs-dur/check.py) · [PR #4866](https://github.com/DenisSergeevitch/whales2human/pull/4866)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s19a-5click-ici41-vs-dur/score.py --self-test
+python3 experiments/s19a-5click-ici41-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-5click-ici41-vs-dur.json"
+python3 experiments/s19a-5click-ici41-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-5click-ici41-vs-dur.json"
+```
+
+Expect: `SUPPORTED`, `P1=-0.5727` (`p=0.0001`, `14` units, `2382` items), `CHECK_PASS max_diff=1.110e-16`.
+
+### T-4854 · Log ratio ln(ICI4 / ICI3) vs. total duration in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-5click-ici43-vs-dur.md) · [Frozen plan](s782m-5click-ici43-vs-dur/plan.md) · [Score](s782m-5click-ici43-vs-dur/score.py) · [Independent check](s782m-5click-ici43-vs-dur/check.py) · [PR #4854](https://github.com/DenisSergeevitch/whales2human/pull/4854)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-5click-ici43-vs-dur/score.py --self-test
+python3 experiments/s782m-5click-ici43-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-5click-ici43-vs-dur.json"
+python3 experiments/s782m-5click-ici43-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-5click-ici43-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.2313` (`p=0.0006`, `29` units, `444` items), `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4853 · Log ratio ln(ICI2 / ICI1) vs. total duration in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-5click-ici21-vs-dur.md) · [Frozen plan](s782m-5click-ici21-vs-dur/plan.md) · [Score](s782m-5click-ici21-vs-dur/score.py) · [Independent check](s782m-5click-ici21-vs-dur/check.py) · [PR #4853](https://github.com/DenisSergeevitch/whales2human/pull/4853)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-5click-ici21-vs-dur/score.py --self-test
+python3 experiments/s782m-5click-ici21-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-5click-ici21-vs-dur.json"
+python3 experiments/s782m-5click-ici21-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-5click-ici21-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.2848` (`p=0.0016`, `29` units, `444` items), `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4851 · Edge vs. interior interval ratio in 6-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-6click-edge-vs-interior.md) · [Frozen plan](s782m-6click-edge-vs-interior/plan.md) · [Score](s782m-6click-edge-vs-interior/score.py) · [Independent check](s782m-6click-edge-vs-interior/check.py) · [PR #4851](https://github.com/DenisSergeevitch/whales2human/pull/4851)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-6click-edge-vs-interior/score.py --self-test
+python3 experiments/s782m-6click-edge-vs-interior/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-6click-edge-vs-interior.json"
+python3 experiments/s782m-6click-edge-vs-interior/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-6click-edge-vs-interior.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.1768` (`p=0.0002`, `18` units, `194` items), `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4849 · Closing vs. opening interval ratio ln(ICI5 / ICI1) in 6-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-6click-last-vs-first-ici.md) · [Frozen plan](s782m-6click-last-vs-first-ici/plan.md) · [Score](s782m-6click-last-vs-first-ici/score.py) · [Independent check](s782m-6click-last-vs-first-ici/check.py) · [PR #4849](https://github.com/DenisSergeevitch/whales2human/pull/4849)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-6click-last-vs-first-ici/score.py --self-test
+python3 experiments/s782m-6click-last-vs-first-ici/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-6click-last-vs-first-ici.json"
+python3 experiments/s782m-6click-last-vs-first-ici/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-6click-last-vs-first-ici.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=1.1559` (`p=0.0001`, `18` units, `194` items), `CHECK_PASS max_diff=2.220e-16`.
+
+### T-4831 · Lower-tail ICI (Q05) vs. segment duration in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-ici-q05-vs-dur.md) · [Frozen plan](s429c-seg-ici-q05-vs-dur/plan.md) · [Score](s429c-seg-ici-q05-vs-dur/score.py) · [Independent check](s429c-seg-ici-q05-vs-dur/check.py) · [PR #4831](https://github.com/DenisSergeevitch/whales2human/pull/4831)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-ici-q05-vs-dur/score.py --self-test
+python3 experiments/s429c-seg-ici-q05-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-ici-q05-vs-dur.json"
+python3 experiments/s429c-seg-ici-q05-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-ici-q05-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0566` (`p=0.1740`, `96` units, `1170` items), `CHECK_PASS max_diff=1.388e-17`.
+
+### T-4829 · Within-segment depth SD vs. median ICI in deep foraging segments (S429C) (SUPPORTED)
+
+- [Theory note](../theories/current/s429c-seg-depth-sd-vs-ici-med.md) · [Frozen plan](s429c-seg-depth-sd-vs-ici-med/plan.md) · [Score](s429c-seg-depth-sd-vs-ici-med/score.py) · [Independent check](s429c-seg-depth-sd-vs-ici-med/check.py) · [PR #4829](https://github.com/DenisSergeevitch/whales2human/pull/4829)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-depth-sd-vs-ici-med/score.py --self-test
+python3 experiments/s429c-seg-depth-sd-vs-ici-med/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-depth-sd-vs-ici-med.json"
+python3 experiments/s429c-seg-depth-sd-vs-ici-med/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-depth-sd-vs-ici-med.json"
+```
+
+Expect: `SUPPORTED`, `P1=0.2121` (`p=0.0001`, `96` units, `1170` items), `CHECK_PASS max_diff=1.665e-16`.
+
+### T-4816 · Elapsed time between qualifying deep segments vs. next-segment maximum depth (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-elapsed-gap-vs-next-depth-max.md) · [Frozen plan](s429c-seg-elapsed-gap-vs-next-depth-max/plan.md) · [Score](s429c-seg-elapsed-gap-vs-next-depth-max/score.py) · [Independent check](s429c-seg-elapsed-gap-vs-next-depth-max/check.py) · [PR #4816](https://github.com/DenisSergeevitch/whales2human/pull/4816)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-elapsed-gap-vs-next-depth-max/score.py --self-test
+python3 experiments/s429c-seg-elapsed-gap-vs-next-depth-max/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-elapsed-gap-vs-next-depth-max.json"
+python3 experiments/s429c-seg-elapsed-gap-vs-next-depth-max/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-elapsed-gap-vs-next-depth-max.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0233` (`p=0.5815`, `86` units, `1024` items), `CHECK_PASS max_diff=8.674e-18`.
+
+### T-4812 · Within-segment ICI IQR vs. segment duration in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-ici-iqr-vs-dur.md) · [Frozen plan](s429c-seg-ici-iqr-vs-dur/plan.md) · [Score](s429c-seg-ici-iqr-vs-dur/score.py) · [Independent check](s429c-seg-ici-iqr-vs-dur/check.py) · [PR #4812](https://github.com/DenisSergeevitch/whales2human/pull/4812)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-ici-iqr-vs-dur/score.py --self-test
+python3 experiments/s429c-seg-ici-iqr-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-ici-iqr-vs-dur.json"
+python3 experiments/s429c-seg-ici-iqr-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-ici-iqr-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0022` (`p=0.9556`, `96` units, `1170` items), `CHECK_PASS max_diff=6.939e-18`.
+
 ### T-4811 · Within-coda interval CV vs. click count in Mediterranean codas (S782M) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s782m-cv-vs-nclicks.md) · [Frozen plan](s782m-cv-vs-nclicks/plan.md) · [Score](s782m-cv-vs-nclicks/score.py) · [Independent check](s782m-cv-vs-nclicks/check.py) · [PR #4811](https://github.com/DenisSergeevitch/whales2human/pull/4811)
