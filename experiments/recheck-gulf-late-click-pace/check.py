@@ -112,6 +112,7 @@ def compare_cases(path, accepted):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--compare-cases", type=Path)
+    parser.add_argument("--compare-stretch-cases", type=Path)
     args = parser.parse_args()
     kept, _ = IO["archive_inventory"]()
     lines, detections, jumps, malformed = IO["read_lists"](kept)
@@ -119,15 +120,26 @@ def main():
         (date, stretch): list(recount_stretch(lines[stretch], detections[stretch], jumps[stretch]))
         for stretch, date in kept.items() if stretch not in malformed and lines[stretch]
     }
+    repeated = {
+        name for name in kept
+        if any(n > 1 for n in Counter(t for track in lines[name].values() for t, _ in track).values())
+    }
+    print(f"CHECK_PASS repeated-within-stretch={len(repeated)}")
     if args.compare_cases:
         compare_cases(args.compare_cases, accepted)
-    for label, early in (("late-only", False), ("both-early-and-late", True)):
-        n, dates, stretches, hits, target, control = tally(accepted, early)
-        print(f"CHECK_PASS {label}: n={n} dates={dates} stretches={stretches} hits={hits} "
-              f"target={float(target):.6f} control={float(control):.6f} difference={float(target-control):+.6f}")
-    n, dates, _, _, target, control = tally(accepted, False)
-    print(f"exact fractions: target={target} control={control} difference={target-control}")
-    print("support", "met" if n >= 100 and dates >= 10 else "insufficient")
+    for unit in ("line", "stretch"):
+        subset = accepted if unit == "line" else {
+            key: rows for key, rows in accepted.items() if key[1] not in repeated
+        }
+        if unit == "stretch" and args.compare_stretch_cases:
+            compare_cases(args.compare_stretch_cases, subset)
+        for label, early in (("late-only", False), ("both-early-and-late", True)):
+            n, dates, stretches, hits, target, control = tally(subset, early)
+            print(f"CHECK_PASS unit={unit} {label}: n={n} dates={dates} stretches={stretches} hits={hits} "
+                  f"target={float(target):.6f} control={float(control):.6f} difference={float(target-control):+.6f}")
+        n, dates, _, _, target, control = tally(subset, False)
+        print(f"unit={unit} exact fractions: target={target} control={control} difference={target-control}")
+        print(f"unit={unit} support", "met" if n >= 100 and dates >= 10 else "insufficient")
 
 
 if __name__ == "__main__":

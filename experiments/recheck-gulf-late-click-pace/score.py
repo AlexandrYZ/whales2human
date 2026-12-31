@@ -314,6 +314,7 @@ def planted():
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--uniqueness", choices=("stretch", "line"), default="stretch")
     parser.add_argument("--cases", type=Path)
     parser.add_argument("--summary", type=Path)
     args = parser.parse_args()
@@ -321,11 +322,20 @@ def main():
     kept, archive_counts = archive_inventory()
     print("stretches selected", len(kept), "archive exclusions", dict(sorted(archive_counts.items())))
     lines, detect, jumps, invalid = read_lists(kept)
+    repeated_across_lines = set()
+    for name in kept:
+        reference_times = [time for points in lines[name].values() for time, _ in points]
+        if len(set(reference_times)) != len(reference_times):
+            repeated_across_lines.add(name)
+    print(f"reference uniqueness={args.uniqueness} repeated-within-stretch={len(repeated_across_lines)}")
     counts = Counter()
     cases = defaultdict(dict)
     for name, date in kept.items():
         if name in invalid:
             counts["invalid_stretch"] += 1
+            continue
+        if args.uniqueness == "stretch" and name in repeated_across_lines:
+            counts["repeated_reference_stretch"] += 1
             continue
         if not lines[name]:
             counts["no_published_line_stretch"] += 1
