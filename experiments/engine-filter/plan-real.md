@@ -42,3 +42,7 @@ We change nothing in the filter after this. The marks stay as they were.
 1. This plan, the programs and the rehearsal are public on this branch before the first of the 39 ships is mixed in this way.
 2. [run_real.sh](run_real.sh) has every command.
 3. [count_real.py](count_real.py) and [recount_real.py](recount_real.py), which share no line, give the marks. The result is shown as it comes out.
+
+---
+
+**Note of 31 December 2026, after the count and the [review](https://github.com/DenisSergeevitch/whales2human/pull/5435#pullrequestreview-6579113631) of [#5435](https://github.com/DenisSergeevitch/whales2human/pull/5435).** Nothing above this line was changed. "From one project" is wrong: one of the eight known whales, AE22023-705 of 21 September 2023, comes from AEON, the later project of the same university and company, and the other seven, the ships and the quiet recordings from ADEON. So the assumption of equally sensitive recorders spans two projects here. Without this whale no more whale lines are found either, and the third mark fails as well ([output](real/without_whale.txt)).
