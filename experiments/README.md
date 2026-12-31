@@ -32104,6 +32104,8 @@ Expect 5,149 pairs, 336 recent queries and accuracy .646960 with
 20 ms bins. The checker recomputes .636125 on the finer matching
 and compares all 523 primary and finer-match query scores.
 
+
+[Follow-up on recent upward acceleration](recheck-ascent-speed-search-end/README.md) · [Frozen plan](recheck-ascent-speed-search-end/plan.md). Replay uses the pinned S06 and S429C sources and includes an independent rebuild of the forecaster.
 ## Own clock
 
 [T-2893](../theories/current/own-clock.md) · [Plan](own-clock/plan.md) · [Output](own-clock/output.txt) · [Checks](own-clock/checks.txt) · [Chance for one moment](own-clock/chance.py). Input: `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`, 417 MB. Python 3.11 or newer, NumPy and pandas. Each command takes under half a minute
