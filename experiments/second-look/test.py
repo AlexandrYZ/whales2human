@@ -5,7 +5,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from center import Picks, supported, detect, FS
+from center import Picks, supported, detect, separated, FS
 from run import edit, outcome, select, taper, check
 
 
@@ -30,6 +30,13 @@ def main():
     assert outcome(64, v, picks([]), picks([0, 128]), [False, True]) == "33"
     assert outcome(64, -v, picks([]), picks([0]), [False]) == "20"
     assert outcome(65, v, picks([]), picks([0]), [True]) == "00"
+    guarded = picks([320, 321, 2400, 2401, 5000, 7400, 9801])
+    assert separated(picks([0]), guarded).tolist() == [False]*6+[True]
+    guarded = picks([320, 641])
+    guarded.u[0] *= -1
+    assert separated(picks([0]), guarded).tolist() == [False, False]
+    assert separated(picks([]), guarded).tolist() == [True, True]
+    assert separated(picks([0]), picks([2401])).tolist() == [True]
     p = 8*FS
     assert list(select(picks([p, p+320, p+1000, p+48000, p+49000]))) == [2, 4]
     x = np.zeros((4, 16*FS), "f4")
@@ -47,6 +54,8 @@ def main():
             for i in range(4):
                 target[i, 64+(16*i if arm == "stagger" else 0)] += 1
         assert np.array_equal(y[:, p-64:p+65], target)
+    x[:, p] = np.arange(1, 5)
+    assert np.array_equal(edit(x, a, power, noise, "common")[:, p], [1., 1., 1., 1.25])
     assert np.array_equal(taper(4, 2)[:5], [0., .5, 1., 1., 1.])
     assert not any(len(m.t) for m in detect(np.zeros_like(x), {"T": np.eye(3)}))
     print("History, boundary, collision, edit, empty signal and input checks passed")

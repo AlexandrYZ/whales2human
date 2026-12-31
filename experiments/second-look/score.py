@@ -97,8 +97,9 @@ def development(folder):
     for panel in "FR":
         for hit in "10":
             group = [r for r in rows if r["view"][0] == panel and r["hit"] == hit]
-            print(panel, "hit", hit, "n retry guard peak-retry peak-guard", len(group),
-                  *[sum(int(r[k]) for r in group) for k in ("all", "guarded", "peak_all", "peak_guarded")])
+            print(panel, "hit", hit, "n retry guard strict peak-retry peak-guard peak-strict", len(group),
+                  *[sum(int(r[k]) for r in group)
+                   for k in ("all", "guarded", "strict", "peak_all", "peak_guarded", "peak_strict")])
             for stage in sorted({r["stage"] for r in group}):
                 sub = [r for r in group if r["stage"] == stage]
                 print(stage, sum(int(r["guarded"]) for r in sub), "/", len(sub))
@@ -116,3 +117,9 @@ if __name__ == "__main__":
     else:
         print(report(panel))
         development(folder)
+        extra = read(folder / "near.csv")
+        assert len(extra) == sum(r["extras"] for _, _, r in panel)
+        for radius in (320, 2400):
+            print("within", radius, "samples of old / similar old / other extra",
+                  *[sum(bool(r[k]) and int(r[k]) <= radius for r in extra)
+                    for k in ("old", "same", "other")])

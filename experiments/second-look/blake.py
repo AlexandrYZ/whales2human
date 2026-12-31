@@ -9,7 +9,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from center import E, analyse
+from center import E, analyse, separated
 
 PINS = {
     "source.py": "612a17857755f79641d2431d32c6627b08974bddb7d89fb5965ba0506c8d643c",
@@ -34,6 +34,8 @@ def main(folder, cache):
         wave, _ = decode(cache, k, True)
         first, extra, passed, _, _ = analyse(wave, prior.CAL["384"])
         assert sha256(first.t.astype("<i8")).hexdigest() == EXPECTED[k]["times_sha256"]
+        additions = extra.subset(passed)
+        strict = additions.t[separated(first, additions)]
         for r in group:
             center = int(r["center"])
             assert not np.any(abs(first.t-center) <= 64)
@@ -41,13 +43,15 @@ def main(folder, cache):
             for t in (center, int(r["peak"])):
                 near = abs(extra.t-t) <= 64
                 row.extend([int(near.any()), int((near & passed).any())])
+            # Descriptive replay after the held-out strict test.
+            row.extend(int(np.any(abs(strict-t) <= 64)) for t in (center, int(r["peak"])))
             rows.append(row)
     assert len(rows) == 121
     out = Path(sys.argv[3]).resolve() if len(sys.argv) > 3 else cache
     assert not out.is_relative_to(E.parent)
     with (out / "blake.csv").open("w", newline="", encoding="ascii") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow("view date center hit isolated stage all guarded peak_all peak_guarded".split())
+        w.writerow("view date center hit isolated stage all guarded peak_all peak_guarded strict peak_strict".split())
         w.writerows(rows)
     print(len(rows), "old windows checked in", len(groups), "recordings")
 

@@ -25,7 +25,7 @@ and coincidental fits. No outcomes of this change examined yet.
   [receipts](../both-edges/v-audio.csv). All 124 AMAR509 files
   (30 UTC dates Nov 30 2018–Sep 23 2019) and 57 AMAR679 files
   (19 dates Nov 26 2019–Sep 13 2020). From @lemonleks's
-  [inventory](../whale-minutes/README.md) per instrument, start hour
+  [inventory](../whale-minutes/recordings/) per instrument, start hour
   01–22 UTC, ≥500 s, fit ≥70, whales ≥1. No cut crosses midnight.
   Independent of Blake and the Norwegian #5224 recordings by date,
   site and instrument. Prior use includes false pairing in

@@ -1,4 +1,4 @@
-"""Independent replay for two initial slices and all guarded sham or negative exceptions."""
+"""Independent replay for both tests, including Savannah control exceptions."""
 from pathlib import Path
 import sys
 from types import FunctionType
@@ -27,7 +27,20 @@ def history(t, u, original):
     return 5600 <= x <= 19200 and 5600 <= y <= 19200 and 5 * abs(x - y) <= x
 
 
-def detect(wave, cal):
+def isolated(marks):
+    # Test every guarded addition against the same unpruned pool, in both directions.
+    pool = {t: u for t, (u, k) in marks.items() if k != 2}
+    out = {}
+    for t, u in pool.items():
+        k = marks[t][1]
+        if k == 3 and any(0 < abs(t-s) <= 2400 and (abs(t-s) <= 320 or u @ v >= CONE)
+                          for s, v in pool.items()):
+            k = 2
+        out[t] = (u, k)
+    return out
+
+
+def detect(wave, cal, strict=False):
     y = np.stack([links.band(x, L.SOS) for x in wave])
     power = links.energy(y, 8)
 
@@ -54,7 +67,7 @@ def detect(wave, cal):
             continue
         if t - max(sites, default=0) >= 48000 and sum(abs(s-t) <= 320 for s in base) == 1:
             sites[t] = (u, np.sqrt(10**1.6 * noise[t // FS] / power[t]))
-    return marks, sites
+    return (isolated(marks) if strict else marks), sites
 
 
 def taper(radius, flat):
@@ -68,11 +81,11 @@ def mix(x, sites, arm):
     j, h = taper(128, 80)
     for t, (_, gain) in sites.items():
         for c in range(4):
-            dt = 2*c + 1 if arm in ("split", "stagger") else 7
+            dt = 2*c + 1 if arm in ("split", "stagger", "common") else 7
             buf = (1 - w) * x[c, t+i] + w * x[c, t+i+dt*FS]
-            if arm in ("pulse", "stagger"):
+            if arm in ("pulse", "stagger", "common"):
                 lag = 16*c if arm == "stagger" else 0
-                buf[640+j+lag] += h * x[c, t+j] * gain
+                buf[640+j+lag] += h * x[0 if arm == "common" else c, t+j] * gain
             y[c, t+i] = buf
     return y
 
@@ -85,34 +98,49 @@ def score(marks, t, u):
     return best([k for v, k in close]) + best([k for v, k in close if v @ u >= CONE])
 
 
-def verify(cache, tables=HERE):
+def verify(cache, tables=HERE, strict=False):
     assert __debug__
-    checks = {r["view"]: r for r in read(HERE.parent / "both-edges/v-audio.csv")}
-    files = {r["view"]: r for r in read(tables / "files.csv")}
-    trials = read(tables / "trials.csv")
-    # First file per instrument, plus the observed control exceptions.
-    keys = {"V509_001", "V679_001"}
-    keys.update(a["view"] for a in trials if a["split"] != "00" or a["stagger"] != "00"
-                or a["sham"][0] == "3")
+    files = {r["view"]: r for r in read(tables / ("dates.csv" if strict else "files.csv"))}
+    trials = read(tables / ("veto.csv" if strict else "trials.csv"))
+    if strict:
+        sys.path.insert(0, str(HERE))
+        import veto
+        keys = {min(k for k in files if k.startswith(p)) for p in "EF"}
+        fields = ("marks", "guarded", "strict", "sites")
+        arms = ARMS + ("common",)
+    else:
+        checks = {r["view"]: r for r in read(HERE.parent / "both-edges/v-audio.csv")}
+        # First file per instrument, plus the observed control exceptions.
+        keys = {"V509_001", "V679_001"}
+        keys.update(a["view"] for a in trials if a["split"] != "00" or a["stagger"] != "00"
+                    or a["sham"][0] == "3")
+        fields = ("marks", "refits", "extras", "sites")
+        arms = ARMS
     for key in sorted(keys):
-        r, ref = VIEWS[key], checks[key]
-        assert (cache / "clips" / (r["file"][:-5] + ".clip")).is_file()
-        x, header, raw = savannah(cache, r)
-        assert (header, raw, digest(x)) == (ref["header"], ref["raw"], ref["converted"])
-        cal = CAL[r["device"]]
-        marks, sites = detect(x, cal)
+        if strict:
+            x = veto.load(cache, key)
+            cal = veto.old["CAL"][files[key]["device"]]
+        else:
+            r, ref = VIEWS[key], checks[key]
+            assert (cache / "clips" / (r["file"][:-5] + ".clip")).is_file()
+            x, header, raw = savannah(cache, r)
+            assert (header, raw, digest(x)) == (ref["header"], ref["raw"], ref["converted"])
+            cal = CAL[r["device"]]
+        marks, sites = detect(x, cal, strict)
         codes = [k for _, k in marks.values()]
-        assert codes.count(1) == int(ref["marks"])
+        if not strict:
+            assert codes.count(1) == int(ref["marks"])
         counts = codes.count(1), len(marks) - codes.count(1), codes.count(3), len(sites)
-        assert counts == tuple(int(files[key][s]) for s in ("marks", "refits", "extras", "sites"))
+        assert counts == tuple(int(files[key][s]) for s in fields)
         cases = [a for a in trials if a["view"] == key]
         assert [int(a["t"]) for a in cases] == list(sites)
-        for arm in ARMS:
-            found, _ = detect(mix(x, sites, arm), cal)
+        for arm in arms:
+            found, _ = detect(mix(x, sites, arm), cal, strict)
             for a, (t, (u, _)) in zip(cases, sites.items()):
                 assert score(found, t, u) == a[arm], (key, t, arm)
-        print(key, len(sites), "sites verified in all four arms")
+        print(key, len(sites), "sites verified in", len(arms), "arms")
 
 
 if __name__ == "__main__":
-    verify(*map(Path, sys.argv[1:]))
+    strict = sys.argv[-1] == "--veto"
+    verify(*map(Path, sys.argv[1:-1] if strict else sys.argv[1:]), strict=strict)
