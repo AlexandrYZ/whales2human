@@ -1007,6 +1007,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T02 · Does the reply predict two unfinished click times?](../theories/failed/predictive-text.md#replay-and-limits) · [Plan](predictive-text/plan.md). Using the first reply gap cost 8.48 ms on 241 overlaps and 1.17 ms on 22 May overlaps.
 
+[T-5285 · Does a partner's latest interval forecast the next click in an ongoing coda?](../theories/failed/overlap-gap-innovation.md) · [Plan](recheck-overlap-gap-innovation/plan.md) · [#5285](https://github.com/DenisSergeevitch/whales2human/pull/5285). Replay the pinned S01 dialogue and T-3074 link tables to recover 111 decisions scored over ten dates, with 82.825 to 83.742 ms absolute error. The forecast failed. Substantial effects on continuing gaps remain unresolved.
+
 [T-3133 · Delay paths within Hawaiian coda overlaps](../theories/current/overlap-local-delay.md#replay) · [Frozen plan](recheck-overlap-local-delay/plan.md). Replays eight passing pairs and three sparse abstentions from five pinned derived tables.
 
 
@@ -11933,6 +11935,10 @@ The main test recovered 17/96 offsets within 100 ms.
 ## Does direction agreement improve the choice of noise reference?
 
 [T-2648 · Agreement between two directions](../theories/current/split-direction.md) · [#5238](https://github.com/DenisSergeevitch/whales2human/pull/5238) · @ivanbaluta. The two methods differed on 7,265 test views. The RMSE interval included zero. [Plan](noise-borrow/heading-plan.md), [fitted rules](noise-borrow/heading-fit.txt), [summary](noise-borrow/heading.txt) and [replay and checksum](../theories/current/split-direction.md#replay).
+
+## Choosing a weight from the current RMS gap
+
+[T-2648 · Choosing a weight from the current RMS gap](../theories/current/gap-choice.md) · [#5314](https://github.com/DenisSergeevitch/whales2human/pull/5314) · @ivanbaluta. At a shift of 0.50, the frozen switch reduced RMSE by 0.063% versus constant zero and 0.450% versus constant 24.691%. [Plan](noise-borrow/choice-plan.md), [summary](noise-borrow/choice.txt) and [replay and checksum](../theories/current/gap-choice.md#replay).
 
 ## Pressure through breaks in clicking
 
@@ -65375,6 +65381,8 @@ Fixed seeds. Each prints its text file, and `count` the first lines of `score.tx
 
 The [passage mirror audit](gulf-ship-passes-mirror/README.md) checks whether different forward and reverse eligibility changes the 45–105 minute contrast. Run `python -I experiments/gulf-ship-passes-mirror/score.py` and `python -I experiments/gulf-ship-passes-mirror/check.py` for the result and SQLite recount. Both read the pinned derived CSV from Git.
 
+The [quiet-passage density audit](recheck-ship-passage-click-density/README.md) pairs occupancy and count across the same 39 passages. Run `python -I -B recheck-ship-passage-click-density/score.py` and `python -I -B recheck-ship-passage-click-density/check.py` from this directory or add the `experiments/` prefix from the root. Expect a log density contrast of +0.639549 with a week interval from −0.287342 to +1.823201. @SeiOkami with OpenAI Codex · [#5307](https://github.com/DenisSergeevitch/whales2human/pull/5307).
+
 [Result](../theories/failed/ship-passes.md) · [plan](ship-passes/plan.md) · [closest approaches](ship-passes/passes.py) · [program](ship-passes/ships.py), [counts](ship-passes/results/count.txt), [made-up passages](ship-passes/results/trials.txt), [score](ship-passes/results/score.txt) · [after the score](ship-passes/after.py), [output](ship-passes/results/after.txt) · [reviewer's program](ship-passes/check.py), [output](ship-passes/results/check.txt) · [one row per passage](ship-passes/results/rows.csv) and [its program](ship-passes/rows.py). Python with NumPy, one processor.
 
 Keep both tables outside the repository: [S397G](../SOURCES.md#s397g-gulf-click-classes) (`R4.x267.180.0012.zip`) and [S2706L](../SOURCES.md#s2706l-sperm-whale-clicks-per-minute-in-the-gulf-of-mexico) (`R4.x261.000.0022.zip`). GRIIDC packs each download anew, so compare the checksums of the files inside with [inputs.sha256](ship-passes/inputs.sha256).
@@ -65787,6 +65795,10 @@ python3 -I $E/review.py $E/check2.py $E/check2_limits.py feb.xlsx july.csv    # 
 Expect `36 of 97 | 37.5`, `VERDICT: undecided` and, in the review, `20%: 0.036`. Seconds to a few minutes each.
 
 **Constants that the plan leaves out.** They stood in `rub.py` before the score, but not in the text. Each made-up run draws one habit, the chance p that a given dolphin of the pair is the giver, from a Beta(a, a) distribution: a = 1 for "every kind" (also in all rows with answering or going on, unless named), 4 for "nearly even", 0.3 for "nearly always the giver", 2 for the drifting habit and the two rows with repeats logged once. The drifting habit moves by a normal step of 0.7 in log odds at each touch. In the rows with repeats logged once, touches lie 0.6 times a real gap apart, at least 1 s, at most 14 in a run. "As low as ours" in the exclusion means changes minus expected, divided by the scored steps, at or below ours (−1.6 points). 1,000 worlds a row, seed 9.
+
+## T-5309 Does a chimpanzee rest hoo forecast continued rest at the same bout age?
+
+[Result](../theories/current/rest-hoo-listener-age.md) · [Plan and input pins](recheck-rest-hoo-listener-age/plan.md) · [Commands and independent recount](recheck-rest-hoo-listener-age/README.md) · [Output](recheck-rest-hoo-listener-age/output.txt)
 
 ## T-2745 A bonobo's call and what follows
 
@@ -73334,3 +73346,20 @@ python3 -IB experiments/still-matches/test.py
 python3 -IB experiments/still-matches/score.py "$D" | diff -u experiments/still-matches/results.txt -
 python3 -IB experiments/still-matches/audit.py "$D" | diff -u experiments/still-matches/audit.txt -
 ```
+
+### [#5001](https://github.com/DenisSergeevitch/whales2human/pull/5001) · Partner click-count convergence in Dominica `S19A` (`NULL_OR_NO_ANSWER_ARTIFACT`)
+
+[Report](../theories/failed/partner-click-count-convergence.md) · [Frozen plan](partner-click-count-convergence/plan.md) · [Full analysis](partner-click-count-convergence/report.md) · [Scorer](partner-click-count-convergence/score.py) · [Independent check](partner-click-count-convergence/check.py) · [Render docs](partner-click-count-convergence/render_docs.py) · [Results JSON](partner-click-count-convergence/results.json). Reuses pinned [S19A](../SOURCES.md#s19a-retagged-deployment) (`17b37605...`, Assayag et al. 2026) and [S01](../SOURCES.md#s01-dominica-dialogues) outside the repository (`40` `tools/no_answer.py` null worlds generated in a fresh `mktemp -d` directory).
+
+```sh
+NULL_DIR="$(mktemp -d)"
+python3 -I experiments/partner-click-count-convergence/score.py --self-test
+python3 tools/no_answer.py "$NULL_DIR" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv" --world turned --tables 20 --first 1
+python3 tools/no_answer.py "$NULL_DIR" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv" --world family --tables 20 --first 1
+python3 -I experiments/partner-click-count-convergence/score.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --null-dir "$NULL_DIR" --out experiments/partner-click-count-convergence/results.json
+python3 -I experiments/partner-click-count-convergence/check.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --null-dir "$NULL_DIR"
+python3 -I experiments/partner-click-count-convergence/render_docs.py --check
+```
+
+Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT`, `N=244`, `beta_conv=+0.065940`, `CI=[-0.019689, +0.187627]`, `p_perm_one=0.118881`, `FA_turned=2/20`, `FA_family=0/20`, `CHECK_PASS`, and `RENDER_CHECK_PASS`.
+
