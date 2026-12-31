@@ -40,6 +40,24 @@ Ranges below preserve answers within each sample. These are exact feasibility bo
 
 Without 2 March the strict lead is fixed at three on eight trials, while the original ranges from 21 to 27 on 62. The other six deletions each leave the strict range four hits wide.
 
+## Does the intervening count beat a local alternative?
+
+**Nine matches in 62 returns, exactly the average after moving only the other voice's counts.** The [follow-up plan](https://github.com/ivan-magda/whales2human/blob/dd8738052084e3bda28e0e1906cccba2ceda5b36/experiments/shared-answers/plan.md) kept every focal call fixed. Instead of exchanging roles, slide the intervening counts around a circle of returns from the same tag and section with the same previous focal class. Each substitute still disagrees with the previous call. This sacrifices the fixed pair of options to ask whether *which* alternative was offered matters.
+
+| Disagreements | Where counts moved | Actual matches | Mean over shifts | Possible matches | Returns in groups with varying scores |
+|---|---|---:|---:|---:|---:|
+| Strict 62 | Same previous class | 9 | 9 | 8–10 | 10 |
+| Strict 62 | Neighbor pairs within class | 9 | 9.5 | 9–10 | 2 |
+| Original 156 | Same previous class | 21 | 20⅚ | 19–23 | 24 |
+| Original 156 | Neighbor pairs within class | 21 | 22 | 21–23 | 4 |
+
+The planned advantage failed. The tie hides two opposing results on 2 March. Check the [source](../../SOURCES.md#s19a-retagged-deployment) by return line using the program's final list.
+
+* After eight or more clicks, returns 340, 401, 404, 406, 409 and 411 include one five and no four. Three intervening fives and three fours give half a match on average. The real order gets one.
+* After six clicks, returns 384, 387, 394 and 415 include one five and no four or seven. Two intervening fives, a seven and a four again give half a match on average. The real order gets zero. In particular, trading the guesses on lines 393 and 413 gives return 415 the correct five while 394 still misses. This is the only neighboring pair that changes the strict score.
+
+The remaining 52 strict rows contribute eight matches under every shift. Dropping any date leaves zero excess. Without 2 March just one match in eight remains, with no possible variation. In the wider set 19 March contributes +⅓ and 2 March −⅙, so omitting 19 March reverses the small advantage. The ranges describe possible shifts, not confidence intervals. Neighbor pairs are consecutive qualifying cases and may be far apart in time. Neither comparison controls all changes in activity. With only one informative strict date, the tie cannot exclude copying.
+
 ## Replay and limits
 
 The [plan](../../experiments/shared-answers/plan.md) fixes the seven reused Dominica dates, labels, timing and exclusions. Of 1,116 focal annotations, 109 lacked a predecessor and 16 exceeded 30 seconds. Of 991 returns, 585 lacked a qualifying other call and 250 had agreeing guesses. The remaining 156 gave 101 repeats, 21 copies and 34 double misses. Strict screening removed 20 alternate views, nine near or after possible release, three incomplete, six linked across tags, zero further disputed and 56 overlapping or touching prior calls.
@@ -50,6 +68,6 @@ Use Assayag, Gero, Paradise and Diamant's [S19A](../../SOURCES.md#s19a-retagged-
 python3 -I experiments/shared-answers/check.py DATA --cases
 ```
 
-[Code](../../experiments/shared-answers/check.py) checks hashes via the original reconstruction, compares sorted bounds with exhaustive assignment in every group and prints each date deletion. The final list gives previous, other and return lines, +1 for repeat, −1 for copy or 0 for neither, then first exclusion or keep. No manual selection.
+[Code](../../experiments/shared-answers/check.py) checks hashes via the original reconstruction, compares sorted bounds with exhaustive assignment in every group and prints each date deletion. For the follow-up it also checks shift means by class frequencies and lists variable groups with scores from offset zero onward. The final list gives previous, other and return lines, +1 for repeat, −1 for copy or 0 for neither, then first exclusion or keep. No manual selection.
 
 This audit changes class labels on paper. Real timing and eligibility could change with the clicks. The [completed other call](../failed/count-at-entry.md) can depend on future marks. Voices are focal and pooled nonfocal labels. Duplicate marks, echoes and uncertain attachment preclude identifying listeners or verifying sound arrival. No missing annotation implies silence. To test copying, collect independent exchanges with both assignments common in the same setting, separate histories, verified sources and arrival times. Freeze guesses using only audible prefixes and compare against the returning whale's own recent frequencies on new dates.

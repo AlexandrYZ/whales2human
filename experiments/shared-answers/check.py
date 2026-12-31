@@ -1,5 +1,6 @@
 """Can T-3092 change its margin without changing an earlier answer?"""
 from collections import Counter, defaultdict
+from fractions import Fraction
 from itertools import combinations, pairwise
 from pathlib import Path
 import sys
@@ -72,6 +73,39 @@ def report(name, trials, locked):
     return total["low"], total["high"]
 
 
+def shifts(a, q):
+    n = len(a)
+    scores = [sum(x == y for x, y in zip(a[k:] + a[:k], q)) for k in range(n)]
+    expected = Fraction(sum(count * q.count(x) for x, count in Counter(a).items()), n)
+    assert sum(scores) == n * expected
+    return scores
+
+
+def move_cues(name, trials, adjacent):
+    cells = defaultdict(list)
+    for t in sorted(trials, key=lambda t: (t.q.start, t.q.row)):
+        cells[t.q.tag, t.q.section, t.p.label].append(t)
+    daily = {day: Counter() for day in audit.DATES}
+    for cell in cells.values():
+        step = 2 if adjacent else len(cell)
+        for i in range(0, len(cell), step):
+            group = cell[i:i + step]
+            scores = shifts([t.a.label for t in group], [t.q.label for t in group])
+            lo, hi = min(scores), max(scores)
+            daily[group[0].day].update(n=len(group), hits=scores[0], low=lo, high=hi,
+                                       mean=Fraction(sum(scores), len(scores)),
+                                       variable=len(group) if lo != hi else 0)
+            if lo != hi:
+                print("Q lines", [t.q.row for t in group], "hits by offset", scores)
+    total = sum(daily.values(), Counter())
+    excess = total["hits"] - total["mean"]
+    print(name, "neighbors" if adjacent else "section", dict(total), "excess", excess)
+    print("date n hits mean low high variable excess omit-excess")
+    for day, d in daily.items():
+        delta = d["hits"] - d["mean"]
+        print(day, *(d[k] for k in "n hits mean low high variable".split()), delta, excess - delta)
+
+
 def main(root):
     if not __debug__:
         raise RuntimeError("Run without -O to enable replay checks")
@@ -95,6 +129,11 @@ def main(root):
         if name == "strict":
             report("strict / 156", sample, answers)
         report(name + " / 991", sample, all_q)
+    assert shifts([5, 6], [5, 6]) == [2, 0]
+    assert shifts([5, 6], [5, 5]) == [1, 1]
+    for name, sample in [("strict", strict), ("full", trials)]:
+        for adjacent in (False, True):
+            move_cues(name, sample, adjacent)
     if "--cases" in sys.argv:
         print("P A Q margin exclusion")
         for t in trials:
