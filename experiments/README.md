@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4792 · Log interval ratio ln(ICI3 / ICI2) vs. duration in single-view 5-click S19A codas (SUPPORTED)
+
+- [Theory note](../theories/current/s19a-5click-ici32-vs-dur.md) · [Frozen plan](s19a-5click-ici32-vs-dur/plan.md) · [Score](s19a-5click-ici32-vs-dur/score.py) · [Independent check](s19a-5click-ici32-vs-dur/check.py) · [PR #4792](https://github.com/DenisSergeevitch/whales2human/pull/4792)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s19a-5click-ici32-vs-dur/score.py --self-test
+python3 experiments/s19a-5click-ici32-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-5click-ici32-vs-dur.json"
+python3 experiments/s19a-5click-ici32-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-5click-ici32-vs-dur.json"
+```
+
+Expect: `SUPPORTED`, `P1=-0.5668` (`p=0.0001`, `14` units, `2382` items), `CHECK_PASS max_diff=1.110e-16`.
+
 ### T-4779 · Log interval ratio ln(ICI2 / ICI1) vs. total duration in 3-click Mediterranean codas (S782M) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s782m-3click-ratio-vs-duration.md) · [Frozen plan](s782m-3click-ratio-vs-duration/plan.md) · [Score](s782m-3click-ratio-vs-duration/score.py) · [Independent check](s782m-3click-ratio-vs-duration/check.py) · [PR #4779](https://github.com/DenisSergeevitch/whales2human/pull/4779)
