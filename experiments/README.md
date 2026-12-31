@@ -72708,3 +72708,7 @@ python3 -IB local.py | diff -u local.txt -
 python3 -IB audit.py | diff -u audit.txt -
 ```
 
+## T-5043 · A seabed return for the three-buoy doublet
+
+[Report and replay](recheck-doublet-flat-bottom/README.md) · [#5167](https://github.com/DenisSergeevitch/whales2human/pull/5167). Joint timing fits 10/18 published recipes and 18/18 with up to 0.500 ms of late-mark adjustment, on the one doublet from [#5043](https://github.com/DenisSergeevitch/whales2human/pull/5043).
+
