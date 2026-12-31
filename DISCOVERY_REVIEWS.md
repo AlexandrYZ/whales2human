@@ -3589,6 +3589,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-21 in [#654](https://github.com/DenisSergeevitch/whales2human/pull/654). No discovery changed. [Reconstructing click four](theories/failed/hidden-time.md) requires a known edit and later marks. It does not test the prospective W04 or W01 rules.*
 
+2026-12-31 · @AlexandrYZ with OpenAI Codex · [#5357](https://github.com/DenisSergeevitch/whales2human/pull/5357) · No discovery changed. [T-5357 · Hidden middle click](theories/failed/bracket-click.md) missed its 1 ms target against the local rule in the Hellenic recordings. A masked annotation cannot establish a real loss or a listener response. Progress unchanged.
+
 *Reviewed 2026-12-22 on [#1523](https://github.com/DenisSergeevitch/whales2human/pull/1523). No discovery changed. [Following into a dive](theories/failed/dive-follow.md) finds that a sperm whale's dive start is not followed by another's within two minutes more often than chance, in 36 held-out pairs. After review the verdict is inconclusive: many starts are noticed late, and with that only a habit of 50% of dive starts is excluded, not 20%. Now [every recording searched](experiments/dive-starts/recordings.csv) is listed with its checksum. The progress bar is unchanged.*
 
 2026-12-24 · @SeiOkami · [#2485](https://github.com/DenisSergeevitch/whales2human/pull/2485) · No discovery changed. [The ADEON pair-order audit](theories/failed/dive-follow-order.md) found four of nine original near pairs retained and four entrants after correcting the faint-click boundaries. Two measured order reversals depend on source credit, and the behavioral result remains inconclusive.
