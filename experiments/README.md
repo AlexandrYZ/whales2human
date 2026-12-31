@@ -4296,6 +4296,10 @@ histories, outcome and errors in the printed header order.
 
 [T-2936 · Can pulse-linked history reconstruct the missing direction of a coda?](bearing-from-voice/README.md) · [Result](../theories/failed/bearing-from-voice.md)
 
+## Borrowing speed changes after shorter repeats
+
+[T-2096 · Speed mixture](speed-mixture/README.md) · [#5423](https://github.com/DenisSergeevitch/whales2human/pull/5423) · [Plan](speed-mixture/plan.md) · [Scores](speed-mixture/result.txt) · [Recount](speed-mixture/check.txt). Zero weight on the caller minimized error on each of three dates.
+
 ## Paired speed change
 
 [T-2096 result](../theories/failed/paired-speed-change.md) · [Frozen plan](paired-speed-change-plan.md) · [Release inventory](paired-speed-change-archive.md)
