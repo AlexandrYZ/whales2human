@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+
+2026-12-31 · @SeiOkami with OpenAI Codex · [#5283](https://github.com/DenisSergeevitch/whales2human/pull/5283) · No discovery changed. [T-5229 · Doubled intervals at Blake](experiments/recheck-ble-witness-midgap/README.md) found 22/24 unlisted waveform hits at the witness time versus 1/24 at each shifted window on reused recordings. The files with one eligible case do not establish replication, and the hits have no independent emitter or direct-arrival labels.

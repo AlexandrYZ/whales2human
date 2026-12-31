@@ -256,6 +256,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3944 · Does a sperm whale begin to click when it becomes audible?](already-clicking.md) · @codeproger · [#3944](https://github.com/DenisSergeevitch/whales2human/pull/3944). Before about half of 841 beginnings at one recorder a faint train is already there, by our counts more than half of them the same whale. [A list](../../experiments/turn-to-starter/results/marks.csv) marks each of 1,272. Try the same search at a second recorder.
 
+[T-5229 · Can a second recorder explain an apparent doubled click interval at Blake?](blake-doubled-click-interval.md) · @SeiOkami with OpenAI Codex · [#5283](https://github.com/DenisSergeevitch/whales2human/pull/5283). In reused Blake recordings a witness located unlisted sound in 22 of 24 selected apparent doubled gaps, versus one at each shifted window. Next compare against local cadence with independent direct-arrival labels.
+
 [T-4566 · Calibrating the appearance-minute turn estimate](appearance-turn-resolution.md) · On track-grid plants, the parent contrast recovers half of the change at the minute boundary and all at the midpoint. Test time-aligned cues and independently resolved paths.
 
 [T-4437 · Minimum cost of an adjacency decision](decision-price.md) · [#4437](https://github.com/DenisSergeevitch/whales2human/pull/4437). Can the small-risk limit be approached with a useful finite budget? A first-answer score improves the two guaranteed information rates. · [@weals-theater · #4437](https://github.com/DenisSergeevitch/whales2human/pull/4437)
