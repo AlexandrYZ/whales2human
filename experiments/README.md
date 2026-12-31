@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4866 · Closing-to-opening ratio ln(ICI4 / ICI1) vs. duration in single-view 5-click S19A codas (SUPPORTED)
+
+- [Theory note](../theories/current/s19a-5click-ici41-vs-dur.md) · [Frozen plan](s19a-5click-ici41-vs-dur/plan.md) · [Score](s19a-5click-ici41-vs-dur/score.py) · [Independent check](s19a-5click-ici41-vs-dur/check.py) · [PR #4866](https://github.com/DenisSergeevitch/whales2human/pull/4866)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s19a-5click-ici41-vs-dur/score.py --self-test
+python3 experiments/s19a-5click-ici41-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-5click-ici41-vs-dur.json"
+python3 experiments/s19a-5click-ici41-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-5click-ici41-vs-dur.json"
+```
+
+Expect: `SUPPORTED`, `P1=-0.5727` (`p=0.0001`, `14` units, `2382` items), `CHECK_PASS max_diff=1.110e-16`.
+
 ### T-4854 · Log ratio ln(ICI4 / ICI3) vs. total duration in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s782m-5click-ici43-vs-dur.md) · [Frozen plan](s782m-5click-ici43-vs-dur/plan.md) · [Score](s782m-5click-ici43-vs-dur/score.py) · [Independent check](s782m-5click-ici43-vs-dur/check.py) · [PR #4854](https://github.com/DenisSergeevitch/whales2human/pull/4854)
