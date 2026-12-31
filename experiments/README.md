@@ -31,6 +31,8 @@
 
 [T-5072 · Still listener after another whale's coda](still-listener-coda/README.md) · [#5072](https://github.com/DenisSergeevitch/whales2human/pull/5072) · [Plan](still-listener-coda/plan.md). Run `python3 experiments/still-listener-coda/score.py "$D"` with the pinned S19A and S06 files. Expect `scored_cues 0` and `VERDICT inconclusive`.
 
+[T-5072 · Disputed caller labels](still-role/README.md) · [#5277](https://github.com/DenisSergeevitch/whales2human/pull/5277) · Exact deletion bounds for the 15 active pairs.
+
 [T-5072 follow-up · A fixed descent on a still tag](still-bouts/README.md) · [#5159](https://github.com/DenisSergeevitch/whales2human/pull/5159) · [Plan](still-bouts/plan.md) · [Loss and coverage limit](../theories/failed/still-bouts.md). Repeat the 38 forecasts, alternative schedules and maximum of 15 active pairs.
 
 [T-5072 · Which side of the projected depth?](depth-components/README.md) · [#5240](https://github.com/DenisSergeevitch/whales2human/pull/5240) · Split 15 published pairs into upward and downward deviations.
