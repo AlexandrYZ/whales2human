@@ -140,8 +140,8 @@ def picture(stations, name):
         ax.set(ylim=(0, None), title=title)
         ax.spines[["top", "right"]].set_visible(False)
     a[0].set_ylabel("minutes with a whale, %")
-    fig.supxlabel("hours of recordings before and after the shooting began", fontsize=10)
-    a[1].text(0.15, 0.03, "ship shoots", transform=a[1].get_xaxis_transform(), color="#b45309")
+    fig.supxlabel("hours of recordings before and after regular shots begin", fontsize=10)
+    a[1].text(0.15, 0.03, "regular shots", transform=a[1].get_xaxis_transform(), color="#b45309")
     fig.savefig(s.HERE / f"starts{name}.png", dpi=110)
     print(f"starts{name}.png")
 
