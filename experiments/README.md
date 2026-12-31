@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T02 · Pending-click control choice](recheck-pending-wait-controls/README.md) · [#5168](https://github.com/DenisSergeevitch/whales2human/pull/5168). Run `python -I experiments/recheck-pending-wait-controls/check.py` to reproduce −6.517080 to +5.536237 ms on all 102 matched cases.
+
 [T-4486 · Pooling companion and hour depths](recheck-depth-hour-pooling/README.md) · [Plan](recheck-depth-hour-pooling/plan.md). Run `python -I experiments/recheck-depth-hour-pooling/score.py` and `python -I experiments/recheck-depth-hour-pooling/check.py`. Expect 1,551 forecasts and adjusted pooled gap −4.158 pp.
 
 [T02 · Signed fifth-click correction](../theories/failed/fifth-direction.md#replay) · [Plan](fifth-direction/plan.md) · [Run](fifth-direction/run.py) · [Check](fifth-direction/check.py) · [#5130](https://github.com/DenisSergeevitch/whales2human/pull/5130)
@@ -70461,6 +70463,45 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4736 · Within-coda IPI shift (IPI_last - IPI1) vs. coda duration in single-view S19A codas (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s19a-ipi-trend-vs-duration.md) · [Frozen plan](s19a-ipi-trend-vs-duration/plan.md) · [Score](s19a-ipi-trend-vs-duration/score.py) · [Independent check](s19a-ipi-trend-vs-duration/check.py) · [PR #4736](https://github.com/DenisSergeevitch/whales2human/pull/4736)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s19a-ipi-trend-vs-duration/score.py --self-test
+python3 experiments/s19a-ipi-trend-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-ipi-trend-vs-duration.json"
+python3 experiments/s19a-ipi-trend-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-ipi-trend-vs-duration.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0272` (`p=0.3849`, `14` units, `3082` items), `CHECK_PASS max_diff=1.735e-17`.
+
+### T-4712 · Second vs. first interval ratio ln(ICI2 / ICI1) in 4-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-4click-ici2-vs-ici1-ratio.md) · [Frozen plan](s782m-4click-ici2-vs-ici1-ratio/plan.md) · [Score](s782m-4click-ici2-vs-ici1-ratio/score.py) · [Independent check](s782m-4click-ici2-vs-ici1-ratio/check.py) · [PR #4712](https://github.com/DenisSergeevitch/whales2human/pull/4712)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-4click-ici2-vs-ici1-ratio/score.py --self-test
+python3 experiments/s782m-4click-ici2-vs-ici1-ratio/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-4click-ici2-vs-ici1-ratio.json"
+python3 experiments/s782m-4click-ici2-vs-ici1-ratio/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-4click-ici2-vs-ici1-ratio.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0405` (`p=0.0016`, `78` units, `3181` items), `CHECK_PASS max_diff=6.939e-18`.
+
+### T-4711 · Edge vs. interior interval ratio in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-5click-edge-vs-interior.md) · [Frozen plan](s782m-5click-edge-vs-interior/plan.md) · [Score](s782m-5click-edge-vs-interior/score.py) · [Independent check](s782m-5click-edge-vs-interior/check.py) · [PR #4711](https://github.com/DenisSergeevitch/whales2human/pull/4711)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-5click-edge-vs-interior/score.py --self-test
+python3 experiments/s782m-5click-edge-vs-interior/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-5click-edge-vs-interior.json"
+python3 experiments/s782m-5click-edge-vs-interior/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-5click-edge-vs-interior.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.1644` (`p=0.0001`, `29` units, `444` items), `CHECK_PASS max_diff=2.776e-17`.
+
 ### T-4907 · First-listed-click depth vs. segment duration in deep foraging segments (S429C) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s429c-seg-opening-depth-vs-dur.md) · [Frozen plan](s429c-seg-opening-depth-vs-dur/plan.md) · [Score](s429c-seg-opening-depth-vs-dur/score.py) · [Independent check](s429c-seg-opening-depth-vs-dur/check.py) · [PR #4907](https://github.com/DenisSergeevitch/whales2human/pull/4907)
@@ -72721,4 +72762,8 @@ python3 -IB score.py | diff -u results.txt -
 python3 -IB local.py | diff -u local.txt -
 python3 -IB audit.py | diff -u audit.txt -
 ```
+
+## T-5043 · A seabed return for the three-buoy doublet
+
+[Report and replay](recheck-doublet-flat-bottom/README.md) · [#5167](https://github.com/DenisSergeevitch/whales2human/pull/5167). Joint timing fits 10/18 published recipes and 18/18 with up to 0.500 ms of late-mark adjustment, on the one doublet from [#5043](https://github.com/DenisSergeevitch/whales2human/pull/5043).
 
