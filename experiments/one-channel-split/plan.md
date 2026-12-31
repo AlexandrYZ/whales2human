@@ -146,3 +146,23 @@ eight to pass and apply the original sector rule to the eight
 forward delays. Also report omitting all three quality cuts.
 If unavailable abstain only from this check. No second-pair
 measurement can undo shared event selection.
+
+## 31 December 2026 UTC · retrospective numerical audit
+
+The local survey read a padded second at a time. The compact replay
+reads 80 ms on either side of each centre instead. Even both search
+legs, recentering, template and FIR support fit inside. With the
+original float64 scores the replay reproduced all 450 reference
+rank and winner entries and all 91 contrasts to six decimals.
+
+A final check exposed floating-point tie breaks. In the published
+replay compare the exact sums of double midranks for the three
+acoustic components. For fusion add six times the timing midrank
+to this sum. For proximity use the signed negative time gap in µs
+with integer weights obtained by multiplying each within and across
+weight by lcm(13×15,12×16). The span is constant within a window.
+Keep the original candidate order for ties. Also count uniquely
+first references by requiring exactly one candidate at rank one.
+This last diagnostic was added after inspection. [All changed tie
+entries](ties.tsv) retain the original reading. [Effect on the
+results](../../theories/current/one-channel-split.md#the-tied-first-place).
