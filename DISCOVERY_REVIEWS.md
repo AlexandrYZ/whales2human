@@ -6899,6 +6899,8 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @ivanbaluta · [#5250](https://github.com/DenisSergeevitch/whales2human/pull/5250) · No discovery changed. [T-2648 · Two shifts on the same histories](theories/current/shared-histories.md) showed that the change in calibration error persisted on common histories and grew under separate selection. No click or listener test.
 
+2026-12-31 · @ivanbaluta · [#5335](https://github.com/DenisSergeevitch/whales2human/pull/5335) · No discovery changed. [T-2648 · Three frozen rules at a shift of 0.45](theories/current/shift-transfer.md) tested synthetic noise calibration. The full gain was unresolved at 0.45. The simplified rule lowered RMSE by 0.0242% against the frozen constant. No clicks or listener outcomes were tested.
+
 2026-12-31 · @ivanbaluta · [#5290](https://github.com/DenisSergeevitch/whales2human/pull/5290) · No discovery changed. [T-2648 · Crossing the RMS threshold at 0.50](theories/current/rms-entry.md) found a larger reduction in calibration error from dropping older noise in the newly eligible group. No click or listener test.
 
 2026-12-31 · @ivanbaluta · [#5333](https://github.com/DenisSergeevitch/whales2human/pull/5333) · No discovery changed. [T-2648 · Changing only the upper weight](theories/current/upper-only.md) tested synthetic noise calibration. At a shift of 0.50 the upper-only change retained 103.7% of the estimated RMSE gain and cleared the 90% target. No clicks or listener outcomes were tested.
