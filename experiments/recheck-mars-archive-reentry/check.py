@@ -96,6 +96,35 @@ def verify_cases(path, matched, excluded, measurements):
     print("independent match: every case, control and bit count agrees")
 
 
+def noise_floor(files, matched, measurements):
+    """Exploratory only: count the parent noise estimator's exact lower limit."""
+    days = set(matched) | {day for refs in matched.values() for day in refs}
+    floor = {}
+    for year in range(2015, 2027):
+        data = gzip.decompress(files[f"{PARENT}minutes/{year}.csv.gz"]).decode("utf-8")
+        for row in csv.DictReader(data.splitlines()):
+            day = ordinal(row["day"])
+            if day not in days:
+                continue
+            deltas = list(map(int, row["noise"].split()))
+            assert len(deltas) == 1440
+            noise, series = 0, []
+            for delta in deltas[:2 * WIDTH]:
+                noise += delta
+                series.append(noise == -2400)
+            floor[day] = (sum(series[:WIDTH]), sum(series[WIDTH:]))
+    print("exploratory: exact -240.0 dB minute-noise floor")
+    for i in range(2):
+        boundary = sum(floor[edge][i] for edge in matched)
+        control = sum(Fraction(sum(floor[c][i] for c in refs), len(refs)) for refs in matched.values())
+        denom = len(matched) * WIDTH
+        print(f"window {i + 1} boundary={boundary}/{denom} control_share={100 * float(control / denom):.4f}%")
+    floor_edges = {edge for edge in matched if floor[edge] == (WIDTH, WIDTH)}
+    no_recovery = {edge for edge in matched if measurements[edge]["laid"][:2] == [0, 0]}
+    print(f"both windows entirely at floor={len(floor_edges)}/{len(matched)}")
+    print(f"floor edges with no recovery in either window={len(floor_edges & no_recovery)}/{len(floor_edges)}")
+
+
 def intervals(tallies, years):
     by_year = defaultdict(list)
     for day, value in tallies.items():
@@ -120,6 +149,7 @@ def intervals(tallies, years):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--private-cases", type=Path)
+    parser.add_argument("--noise-floor", action="store_true", help="exploratory noise-floor recount")
     args = parser.parse_args()
     files = {}
     for line in Path(__file__).with_name("plan.md").read_text(encoding="utf-8").splitlines():
@@ -143,6 +173,8 @@ def main():
         print(f"independent {label} contrast {100 * float(point):+.4f} pp [{100 * lower:+.4f} pp, {100 * upper:+.4f} pp]")
     if args.private_cases:
         verify_cases(args.private_cases, matched, excluded, measurements)
+    if args.noise_floor:
+        noise_floor(files, matched, measurements)
 
 
 if __name__ == "__main__":

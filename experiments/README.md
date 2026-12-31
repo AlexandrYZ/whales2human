@@ -52167,6 +52167,10 @@ python3 merge_slices.py . part-* && python3 second.py score
 
 `cross_score.py` scores the shots and clicks that our program found, `after_verdict.py` those that our check had left out. Both need the records of a full scan by our program.
 
+## T-2734 · MARS archive reentry
+
+[Plan and replay](recheck-mars-archive-reentry/README.md) · @SeiOkami · [#5400](https://github.com/DenisSergeevitch/whales2human/pull/5400). Compare planted-click recovery in the first and next three hours after complete archive coverage resumes with the same windows on continuous control days. The planned extra early loss was ruled out on this panel. A floor diagnostic found low usable signal in both windows.
+
 ## Killer whales and sperm whales off Monterey
 
 [Plan](killer-whales-monterey/plan.md), public before the test · [score](killer-whales-monterey/score.txt) of 26 December 2026 · [second program](killer-whales-monterey/second/score.txt) · [encounters](killer-whales-monterey/encounters.csv) · [readers of the pictures](killer-whales-monterey/pictures) · [result](../theories/failed/killer-whales-monterey.md). Python 3.13, numpy 2.5.5, scipy 1.18.1, torch 2.10.0, openvino 2026.5.1. [Checksums](killer-whales-monterey/inputs.sha256) of the click table and the detector.
