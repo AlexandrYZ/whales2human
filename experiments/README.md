@@ -50339,6 +50339,8 @@ See [S01](../SOURCES.md#s01-dominica-dialogues),
 ## T-3943 · Heading after a feeding buzz
 
 [Replay and inputs](buzz-heading/README.md) · [Plan](buzz-heading/plan.md) · [Result](../theories/failed/buzz-heading.md).
+
+[T-3943 Tilt after a buzz](buzz-pitch/README.md) tests a quarter step in steepness in the same six groups.
 On 204 graded minutes in six Norwegian groups the adjustment cost
 1.75% against the two whales’ histories. Test 241 separately.
 
