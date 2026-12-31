@@ -8743,3 +8743,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-31 · T-2555 · @SeiOkami with OpenAI Codex · [#5301](https://github.com/DenisSergeevitch/whales2human/pull/5301) · No discovery changed. The [playback duration audit](experiments/recheck-dolphin-response-duration/README.md) found +16.29 to +24.29 s after equalizing responder mass at maximum common overlap on 30 reused trials. Equal mean duration is feasible after a 47.34% proportional drop in that mass. Individual attribution and actual overlap remain unresolved.
