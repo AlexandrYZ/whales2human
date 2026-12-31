@@ -21621,6 +21621,23 @@ target and two pre-cue bins latest first), outcome, earlier outcome
 and two activity ratios. Clock rows give b and c offsets, matches
 and advantages over chance and control.
 
+## Does a matching caller coda draw a quicker reply?
+
+[T-380](../theories/failed/match-latency.md) · [original plan](match-latency-plan.md) · [scorer](match_latency.py) · [audit plan](match-latency-audit.md) · [forward test](match_latency_audit.py) · [independent check](match_latency_check.py). Python 3.11+ standard library, tested with 3.14.0. Set `D` to an external directory. Save the pinned [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues), [S05 Haifa CSV](../SOURCES.md#s05-birth-encounter) and [S19A retagged CSV](../SOURCES.md#s19a-retagged-deployment) at the paths below. The scripts verify their hashes. S05 is a [timing-label check only](../theories/failed/third-click.md#a-reconstruction-with-the-label-column-hidden).
+
+```sh
+python3 -I experiments/match_latency.py "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv" --rotations 999
+python3 -I experiments/match_latency.py "$D/S01/sperm-whale-dialogues.csv" --secondary --no-transfer --rotations 999
+python3 -I experiments/match_latency.py "$D/S01/sperm-whale-dialogues.csv" --alt --no-transfer --rotations 0
+python3 -I experiments/match_latency.py "$D/S01/sperm-whale-dialogues.csv" --no-transfer --no-screen --rotations 999
+python3 -I experiments/match_latency_check.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/match_latency_audit.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S05/Haifa_annotations.csv"
+```
+
+Expect 694 rows flagged, 143 matches in 282 cases on six dates, mean gain −0.02869242, 1/6 positive, shift tail .990, and `CHECK OK`. The six later S01 dates yield 71 cases; S05 yields 319 in one encounter. Click count, alternate tags and no screen give −0.03125911, +0.00886576 and −0.00667881 respectively. Use `--details` to inspect individual cases.
+
+The audit regenerates 5,731/5,731 S05 numbers and all 319 cases from timing. On S01 expect 1,256 predictions, 598 scored, 397 distinct returns, history .53126503 → with match .53285994 (gain −.00159491), 3/7 dates improved. Earliest forecast per target −.00098432; restricting each case to a single conversation and dropping paired views −.01458746. The checker rebuilds all forward keys with integer times and an independent fit. Both scripts print the same SHA-256 `ff448825d7f8a1becfbc53b8f15a1e0e86cfb145fd70f72e6dc5366585770bbb`. No manual scoring.
+
 A separate local reconstruction selected endpoints by binary search
 in the complete records and compared decimal cross products. It
 recovered all 96 matched keys and ranks and both differences at each
@@ -72971,3 +72988,5 @@ The opposite array gave 1,009 matches in three blocks.
 
 [T-5216 · Caller changes on fixed targets](caller-quota/README.md) · [Bounds](caller-quota/proof.md) · [Replay](caller-quota/README.md#replay). Changing training labels alone can reverse the comparison with pooling on 283 always-eligible calls. @weals-theater · [#5216](https://github.com/DenisSergeevitch/whales2human/pull/5216)
 [T-5217 · Can short records and isolated gaps hide pace following?](pace-holes/README.md) · [#5217](https://github.com/DenisSergeevitch/whales2human/pull/5217) · [Plan](pace-holes/plan.md). Run `python3 -I -B experiments/pace-holes/audit.py`, then `widen.py` and `verify.py` in the same directory from the root (NumPy for verification). Expect an upper slope of −0.00904 on 2,291 targets under the planned bracket, against +0.044.
+
+[T-5232 · The same 79 matches admit zero or 43 in a gap](boat-clock/README.md) · [#5232](https://github.com/DenisSergeevitch/whales2human/pull/5232) · [Plan](boat-clock/plan.md) · [Sharp bounds](boat-clock/continuous.txt). A free search in twelve boat files cannot reach 66 of 110 withheld marks.
