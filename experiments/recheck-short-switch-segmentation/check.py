@@ -4,6 +4,7 @@ import argparse
 import itertools
 import json
 import random
+import shutil
 import sys
 import tempfile
 from collections import defaultdict
@@ -11,7 +12,7 @@ from decimal import Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from score import CUT, DRAWS, SEEDS, TIE, Mark, seed_for, setup
+from score import CUT, DRAWS, SEEDS, TIE, VIEWS, Mark, seed_for, setup
 
 
 def streams(group, states):
@@ -115,6 +116,28 @@ def synthetic(floor, phase):
         raise ValueError("synthetic tests did not preserve the expected moving and fixed gaps")
 
 
+def baseline_delta(retag, root, groups, parent):
+    source = root / parent.floor.parent.S19A[0]
+    source.parent.mkdir()
+    shutil.copyfile(retag, source)
+    original = {}
+    for rec, marks in parent.floor.read_marks(root).items():
+        if rec[1] not in VIEWS:
+            continue
+        for run in parent.floor.runs(marks, False):
+            for i, (before, after) in enumerate(itertools.pairwise(run)):
+                if i >= 2 and before.role != after.role:
+                    original[after.line, 1] = after.start - before.start - before.duration
+    kept = {}
+    for group in groups.values():
+        kept.update(table(group, (), parent.floor, parent.phase)[1])
+    lost = sorted(original.keys() - kept.keys())
+    gained = sorted(kept.keys() - original.keys())
+    crossed = sorted(key for key in original.keys() & kept.keys()
+                     if (original[key] < CUT) != (kept[key] < CUT))
+    print(f"all-kept baseline vs published: lost {lost}; gained {gained}; crossed {crossed}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("retag", type=Path)
@@ -128,6 +151,7 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         _, parent, _, _, _, groups, _ = setup(args.retag, args.dialogue, Path(folder))
         synthetic(parent.floor, parent.phase)
+        baseline_delta(args.retag, Path(folder), groups, parent)
         records = 0
         extrema = [[0, 0] for _ in SEEDS]
         for rec, group in groups.items():

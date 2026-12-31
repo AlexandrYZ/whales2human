@@ -8743,3 +8743,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-31 · @SeiOkami with OpenAI Codex · [#5284](https://github.com/DenisSergeevitch/whales2human/pull/5284) · No discovery changed. [T-1268 mixed coda boundaries](theories/current/switch-distribution.md#mixed-coda-boundaries) gave 12.369 to 13.569 fewer short switches than constrained shifts throughout the allowed groupings of 21 joined rows in the first fixed panel. The second panel and date omissions kept the direction. These are reused annotations and the published scan conclusion stays as recorded.

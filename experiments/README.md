@@ -53972,6 +53972,19 @@ It compares each count and maximum for the selected tags, all tags,
 the first two gaps and whole runs, then checks each date omission.
 Expect `Matched 4000 counts and maxima and 14 date omissions`.
 
+### Mixed coda boundaries
+
+[T-1268 audit](../theories/current/switch-distribution.md#mixed-coda-boundaries) · [Plan](recheck-short-switch-segmentation/plan.md) · [#5284](https://github.com/DenisSergeevitch/whales2human/pull/5284)
+
+From the repository root, pass the pinned [S19A and S01 files](../theories/current/switch-distribution.md#mixed-coda-boundaries) from a directory outside the worktree. The historical project pins must be available locally.
+
+```sh
+python -I -B experiments/recheck-short-switch-segmentation/score.py ../private/retag.csv ../private/sperm-whale-dialogues.csv
+python -I -B experiments/recheck-short-switch-segmentation/check.py ../private/retag.csv ../private/sperm-whale-dialogues.csv
+```
+
+Expect the original `356 short 230 mean 242.595` guard, `300 local states`, primary deficits `+12.369369` to `+13.568569`, and `INDEPENDENT PASS 300 local states`. For a per-state comparison, use `--cases ../private/cases.json` on both commands. The scorer writes the cases and the checker reads them. Keep this derived file private.
+
 ## How many short pauses are forced?
 
 [T-1268 follow-up](../theories/current/pause-floor.md) · [Plan](pause-floor-plan.md).
