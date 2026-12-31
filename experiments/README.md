@@ -25797,6 +25797,8 @@ Expect 22,370 FLAC and 639 WAV files, two files with the value 192 throughout, a
 
 [T-2038 · Can a simulated pause remove its own evidence?](slow-silence-selection/README.md#replay) · [Plan](slow-silence-selection/plan.md). Recheck the 30-click minimum in the shift simulation. Expect 905 detections per 1,000 trials before selection and 897 after. [Post-review replay](slow-silence-selection/marks.md#reproduce-the-review-check) with T-2986 individual marks gives 893 for a minute and 779 for silence to file end.
 
+[T-5189 · Bouts or recordings?](slow-count/README.md) · [Plan](slow-count/plan.md). Run `python3 -I experiments/slow-count/audit.py` and `python3 -I experiments/slow-count/check_independent.py`. Expect 97/737 bouts in 42/615 occupied recordings. Standard library only.
+
 [T-3831 · Moving the listener grid](listener-grid/README.md#replay) · [Plan](listener-grid/plan.md). Rerun the one-minute test on both peak tables, then check six selected recordings from sound. Expect −1.25 to −1.07 points across grid origins and a local sign change with a shift of 0.040291°.
 
 [Page](../discoveries/slow-click-listeners.md), [plan](slow-listeners/plan.md). **Without the audio**, five minutes with Python 3.11, numpy, scipy, numba and matplotlib:

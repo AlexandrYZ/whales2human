@@ -3677,6 +3677,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 on [#2038](https://github.com/DenisSergeevitch/whales2human/pull/2038). **One finding added**: [hunting whales go on hunting when another whale begins to make slow clicks](discoveries/slow-click-listeners.md). First test with hundreds of cases, frozen on one year and held on two others. A second frozen test found no strong steering towards the caller or away (0.00, -0.13 to +0.13). It limits what slow clicks can do to a listener within minutes and shows no listener that uses them, so the progress bar is unchanged.*
 
+2026-12-31 · @Graff23 with OpenAI Codex · [#5189](https://github.com/DenisSergeevitch/whales2human/pull/5189) · Qualified [T-2038](discoveries/slow-click-listeners.md) and its README row. [Rule 2 recount](experiments/slow-count/README.md) gives 97/737 bouts in 42/615 recordings. The numerical bound holds for co-occurrence in either order. Replies remain open. No progress change on reused observations.
+
 *Reviewed 2026-12-22 in [#1113](https://github.com/DenisSergeevitch/whales2human/pull/1113). No discovery changed. [T02 · Hidden starter](theories/failed/hidden-starter.md) by @eugeneasib. The timing contrast assigned direction to all 200 shared-drive panels.*
 
 *Reviewed 2026-12-21 in [#742](https://github.com/DenisSergeevitch/whales2human/pull/742). No discovery changed. [Binary feeding flags](theories/failed/buzz-cap.md) bound possible event counts on one wearer per deployment. T-95's uncapped compatibility stands. Two simulated clocks on earlier annotations missed the half-recovery target. A post hoc check on one Azores tag varied with the grid origin.*
