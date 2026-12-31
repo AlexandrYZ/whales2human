@@ -243,6 +243,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Agreement between two directions](split-direction.md) · [#5238](https://github.com/DenisSergeevitch/whales2human/pull/5238) · @ivanbaluta. The two rules differed on 5,062 of 65,536 test histories. A gain over RMS alone remains unresolved. On new histories compare the locked angle rule with shuffled agreement at similar RMS gaps.
 
+[T-2648 · Two weights trained at 0.45](local-switch.md) · [#5338](https://github.com/DenisSergeevitch/whales2human/pull/5338) · @ivanbaluta. At a shift of 0.45 the 14.792% and 15.360% weights reduced RMSE by 0.000885% against a constant 14.859%. Repeat both fits on independent training samples.
+
 [T-2648 · Choosing a weight from the current RMS gap](gap-choice.md) · [#5314](https://github.com/DenisSergeevitch/whales2human/pull/5314) · @ivanbaluta. The switch at 0.580 beat the two specified constants at a shift of 0.50. Can it also beat a single weight chosen on development data?
 
 [T-2648 · Fitting weights on both sides of 0.580](two-weights.md) · [#5331](https://github.com/DenisSergeevitch/whales2human/pull/5331) · @ivanbaluta. At a shift of 0.50, weights of 6.191% and 21.013% reduced RMSE by 0.0164% relative to a constant 7.806%. Test whether changing only the upper weight captures the benefit.

@@ -12160,6 +12160,10 @@ release expect 17 among 31 and context, latest and older errors of
 
 [T-2648 · Comparing the RMS switch with a tuned constant](../theories/failed/tuned-weight.md) · [#5326](https://github.com/DenisSergeevitch/whales2human/pull/5326) · @ivanbaluta. A constant 7.806% weight beat the switch at a shift of 0.50. [Plan](noise-borrow/tuned-plan.md), [training](noise-borrow/tune.py), [summary](noise-borrow/tuned.txt) and [replay](../theories/failed/tuned-weight.md#replay).
 
+## Training both switch weights at 0.45
+
+[T-2648 · Two weights trained at 0.45](../theories/current/local-switch.md) · [#5338](https://github.com/DenisSergeevitch/whales2human/pull/5338) · @ivanbaluta. At a shift of 0.45 the 14.792% and 15.360% weights reduced RMSE by 0.000885% against a constant 14.859%. [Plan](noise-borrow/split45-plan.md), [weights](noise-borrow/split45-fit.txt), [summary](noise-borrow/split45.txt) and [replay](../theories/current/local-switch.md#replay).
+
 ## Predicting another spectrum
 
 [Forecast plan](prefix-spectrum-plan.md) · [Reverse plan](reverse-spectrum-plan.md) ·
