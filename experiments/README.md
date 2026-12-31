@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4762 · Segment click rate vs. depth range in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-click-rate-vs-depth-range.md) · [Frozen plan](s429c-seg-click-rate-vs-depth-range/plan.md) · [Score](s429c-seg-click-rate-vs-depth-range/score.py) · [Independent check](s429c-seg-click-rate-vs-depth-range/check.py) · [PR #4762](https://github.com/DenisSergeevitch/whales2human/pull/4762)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-click-rate-vs-depth-range/score.py --self-test
+python3 experiments/s429c-seg-click-rate-vs-depth-range/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-click-rate-vs-depth-range.json"
+python3 experiments/s429c-seg-click-rate-vs-depth-range/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-click-rate-vs-depth-range.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.1766` (`p=0.0003`, `96` units, `1170` items), `CHECK_PASS max_diff=0.000e+00`.
+
 ### T-4757 · Within-segment ICI IQR vs. median depth in deep foraging segments (S429C) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s429c-seg-ici-iqr-vs-depth-med.md) · [Frozen plan](s429c-seg-ici-iqr-vs-depth-med/plan.md) · [Score](s429c-seg-ici-iqr-vs-depth-med/score.py) · [Independent check](s429c-seg-ici-iqr-vs-depth-med/check.py) · [PR #4757](https://github.com/DenisSergeevitch/whales2human/pull/4757)
