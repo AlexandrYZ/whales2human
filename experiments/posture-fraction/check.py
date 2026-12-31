@@ -45,6 +45,11 @@ if __name__ == "__main__":
         reference = bound.gains(rows)
         assert max(abs(x-y) for x, y in zip(actual, reference[:1]+reference[2:], strict=True)) < 1e-8
         n += 1
+        if label.endswith("omit-gap090a"):
+            expected = (67, 32) if label == "omit-gap090a" else (36, 16)
+            assert (len(rows), sum(r.slow for r in rows)) == expected
+            assert abs(actual[1]) < 1e-8
+            print(label, *expected, "best common gain zero")
         if label == "all":
             assert len(rows) == 81 and sum(r.slow for r in rows) == 37
             assert round(actual[0], 3) == (-1.786 if mode == "raw" else -1.507)
@@ -57,5 +62,5 @@ if __name__ == "__main__":
             for r in rows:
                 if r.line in (1474, 1350):
                     print(r.line, r.tag, r.slow, "forecast %.4f observed %.4f" % (r.m, r.y))
-    assert n == 25
+    assert n == 27
     print("verified", n, "panels")

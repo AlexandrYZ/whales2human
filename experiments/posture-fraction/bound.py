@@ -23,6 +23,7 @@ class Case(NamedTuple):
     m: float
     y: float
     before_break: bool
+    gap090a: bool
 
     @property
     def date(self):
@@ -48,6 +49,8 @@ def sensors(root, tag, mode):
 
 def collect(calls, data, shift, limit):
     out = []
+    stays = sorted(frame.read("sw15_090a"))
+    gaps = [(left[1], right[0]) for left, right in zip(stays, stays[1:])]
     breaks = {"078c": 16346, "091a": 6432}
     for x, y, offset in P.PAIRS:
         with redirect_stdout(StringIO()):
@@ -68,7 +71,13 @@ def collect(calls, data, shift, limit):
                 assert abs(abs(m-float(future))-r.errors[0]) < 1e-9
                 ok = (by_line[int(i)].end + shift/10 < breaks.get(a, np.inf)
                       and int(tick)/10+5 < breaks.get(b, np.inf))
-                out.append(Case(tag, int(i), r.run, bool(int(slow)), m, float(future), ok))
+                # Filter after spacing so no rejected neighbor can enter.
+                s = int(np.floor(10*by_line[int(i)].end)) + shift
+                t = int(tick)
+                lo, hi = (s-9, s) if a == "090a" else (t-59, t+50)
+                gap = "090a" in (a, b) and any(
+                    hi/10 >= start and lo/10 < end for start, end in gaps)
+                out.append(Case(tag, int(i), r.run, bool(int(slow)), m, float(future), ok, gap))
     return out
 
 
@@ -102,6 +111,10 @@ def panels(root):
         data = {t: sensors(root, t, mode) for x, y, _ in P.PAIRS for t in (x, y)}
         rows = collect(calls, data, 0, .5)
         yield mode, "all", rows
+        if mode == "whole":
+            kept = [r for r in rows if not r.gap090a]
+            yield mode, "omit-gap090a", kept
+            yield mode, "090-omit-gap090a", [r for r in kept if r.date == "090"]
         if mode == "cut":
             continue
         for date in sorted({r.date for r in rows}):

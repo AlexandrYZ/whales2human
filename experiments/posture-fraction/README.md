@@ -18,7 +18,8 @@ together, not physical separation. B may already be turning before issue.
 | Input | Fixed 20% | Best fixed | Per date | Per B tag | Per slow call |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Published | -1.786 | 0 | 0 | 1.319 | 6.109 |
-| Whole posture | -1.507 | 0 | 0.060 | 1.390 | 6.202 |
+| Whole posture (mixed coverage) | -1.507 | 0 | 0.060 | 1.390 | 6.202 |
+| Same, excluding 090a gaps | -1.555 | 0 | 0 | 1.321 | 6.071 |
 
 The best fixed change is zero even when applied regardless of rhythm.
 Each column after the first gives an upper bound with access to the
@@ -51,13 +52,31 @@ a second way to check whether any small reduction helps.
 | March 31 | 50 / 21 | 2.330 | -1.953 |
 | April 1 | 27 / 13 | 0.986 | 0.661 |
 
-Both equal-date slopes are positive. On March 31 alone after correction,
+Both equal-date slopes are positive. On March 31 alone with mixed coverage,
 15.03% saves 0.181 degrees. Leaving out March 19 gives 0.014 degrees
 at 2.10%. Other single-date omissions, removing the largest depth run
 (11 cases), moving both clocks by half a second either way, requiring
 0.1 s rather than 0.5 s agreement, or using only pre-break windows
 all give zero best common gain. See [all panels](output.txt). These
 are sensitivity checks on three dates, not independent trials.
+
+## What happens between calibration stays?
+
+As @sergey-nechaev pointed out in [review](https://github.com/DenisSergeevitch/whales2human/pull/3647),
+the whole-posture option rotates both angles on selected stays.
+In 14 of 81 cases, including five slow calls, 090a supplies published
+angles between stays. Windows wholly within gaps pass the boundary check.
+
+For a post-review sensitivity check, keep spacing fixed and exclude any
+case overlapping an internal gap in the [090a stays](../nose-axis/stays.csv).
+Check the caller's trailing second or the recipient's full interval from
+the first history sample through follow-up, according to 090a's role.
+This targets 090a gaps only and does not certify other calibrations.
+
+March 31 goes from 50 cases (21 slow) to 36 (16 slow). Its best reduction
+falls from 15.03% to zero and its gain from 0.181 degrees to zero.
+At 20% it loses 0.235 degrees. Across 67 retained cases (32 slow),
+zero remains optimal even allowing a different fraction for each date.
 
 ## Coverage and replay
 
@@ -89,4 +108,4 @@ python -I experiments/posture-fraction/check.py DIR
 Compare with [output](output.txt) and [check](check.txt). The second
 solver minimizes weighted errors by linear programming, putting two
 inequalities around each signed residual. It checks the gain columns
-to 1e-8 degrees on 25 panels. Both methods share parent extraction.
+to 1e-8 degrees on 27 panels. Both methods share parent extraction.

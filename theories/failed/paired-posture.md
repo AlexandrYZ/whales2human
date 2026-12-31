@@ -73,9 +73,10 @@ The forecast tests a 20% reduction and leaves smaller effects open.
 
 **Follow-up, 2026-12-27.** The [full range of reductions](../../experiments/posture-fraction/README.md)
 now rules out a smaller fixed proportional adjustment improving this
-forecast on the three dates together. After whole-posture correction,
-March 31 alone permits a gain of 0.181 degrees. Even choosing a separate
-fraction per date with the answers gives only 0.060 degrees overall,
+forecast on the three dates together. With mixed calibration coverage,
+March 31 alone permits a gain of 0.181 degrees. Excluding 14 cases
+between stays of 090a removes that gain (36 cases remain that day). Even choosing a separate
+fraction per date on all 81 cases with the answers gives only 0.060 degrees overall,
 below the original one-degree requirement. Other response rules remain open.
 
 The scorer takes the preceding flag cyclically. Using the next flag
