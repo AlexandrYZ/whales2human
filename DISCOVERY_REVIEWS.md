@@ -9415,4 +9415,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @AlexandrYZ with OpenAI Codex · [#5355](https://github.com/DenisSergeevitch/whales2human/pull/5355) · No discovery changed. [T-5355](theories/current/gulf-cycle.md) leaves a three-point advantage for burst starts near 54 minutes unresolved. No individual or listener was identified. The dawn finding and progress bar stand.
 
-2026-12-31 · @vectorvp · [#5409](https://github.com/DenisSergeevitch/whales2human/pull/5409) · No discovery changed and the progress bar is unchanged. [The test of the short fault list](tools/borrowed-faults.md#repeated-with-corrected-answers) is repeated with corrected answers and still fails. It says nothing about whales.
+2026-12-31 · @vectorvp · [#5409](https://github.com/DenisSergeevitch/whales2human/pull/5409) · No discovery changed and the progress bar is unchanged. [The test of the short fault list](tools/borrowed-faults.md#repeated-with-corrected-answers) is repeated with corrected answers and still fails. The [search for copied code](tools/prior-work-scan.md) no longer stops at broken links. It says nothing about whales.
