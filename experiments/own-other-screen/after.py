@@ -40,8 +40,8 @@ def trace(a, b):
 
 
 def targets(shift=0.0, lag=None):
-    """lag (hours, from, to): take "own" from that long before, where it is mostly another whale of one size"""
-    """shift moves the spacing that "own" is looked for at: with 0.4 ms or more it is surely another whale"""
+    """lag (hours, from, to): take "own" from tracks that long before; the tables do not say which whale made them"""
+    """shift moves the spacing that "own" is looked for at; neither spacing says which whale called"""
     out = []
     for w in rows:
         have = list(w[w.spacing.notna()].itertuples())
@@ -67,12 +67,12 @@ left = np.array([fit(T[T.week != w]) for w in T.week.unique()])
 print(f"each recorder-week left out: own less other {np.ptp(left[:, 0] - left[:, 1]) and (left[:, 0] - left[:, 1]).min():+.2f} to {(left[:, 0] - left[:, 1]).max():+.2f}, other {left[:, 1].min():+.2f} to {left[:, 1].max():+.2f}")
 big = T.week.value_counts()
 print(f"largest recorder-week: {big.index[0]}, {big.iloc[0]} targets; without it own {fit(T[T.week != big.index[0]])[0]:+.2f}, other {fit(T[T.week != big.index[0]])[1]:+.2f}")
-print("own looked for at a moved spacing, where it cannot be the same whale:")
+print("own looked for at a moved spacing (who called is not measured):")
 for s in (-1.2, -0.8, -0.4, 0.4, 0.8, 1.2):
     D = targets(s)
     a, b = fit(D)
     print(f"  moved by {s:+.1f} ms: {len(D)} targets, \"own\" {a:+.2f}, other {b:+.2f}")
-print("own looked for days earlier, where the same spacing is a whale of one size and mostly not the same whale:")
+print("own looked for at the same spacing in earlier tracks (who called is not measured):")
 for lag in ((24, 72), (72, 168), (168, 720), (720, 8760)):
     D = targets(lag=lag)
     v = D.groupby("week").apply(lambda g: pd.Series({"aa": (g.own * g.own).sum(), "ab": (g.own * g.other).sum(), "bb": (g.other * g.other).sum(), "ay": (g.own * g.y).sum(), "by": (g.other * g.y).sum()}), include_groups=False).values

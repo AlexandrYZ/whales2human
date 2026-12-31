@@ -50,7 +50,7 @@ The first run compared differences of pulse spacings without rounding, so that a
 
 **So an earlier track of the same spacing tells much more than a track of another spacing, without using direction to pick it.** Whether another whale adds a little is still open: the upper end is above the 0.2 of the plan. In [made-up worlds](../../experiments/own-other-screen/power.txt) with an own share of 0.5 and nothing from others, rule 3 said "little or nothing" in only 43%.
 
-**It still does not show that "own" is the same whale.** Made after the score ([output](../../experiments/own-other-screen/after.txt)): a track of the same spacing from days earlier, mostly not the same whale, often foretells the pace too. All four ranges of the check:
+**It still does not show that "own" is the same whale.** Made after the score ([output](../../experiments/own-other-screen/after.txt)): a track of the same spacing from days earlier often foretells the pace too, and these tables do not say which whale made either track. All four ranges of the check:
 
 | "Own" taken from | Targets | "Own" |
 | --- | ---: | ---: |
