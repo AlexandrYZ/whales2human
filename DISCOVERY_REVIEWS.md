@@ -1,3 +1,5 @@
+2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5441](https://github.com/DenisSergeevitch/whales2human/pull/5441) · No discovery changed. T-5356 [SB02 coverage](experiments/stellwagen-flanks/README.md) depends on file joins for context. No synchronization or animal response established.
+
 2026-12-31 · @AlexandrYZ with OpenAI Codex · [#5356](https://github.com/DenisSergeevitch/whales2human/pull/5356) · No discovery changed. [T-5356 · Whole train loss](theories/current/train-loss.md) failed a loud-pulse control in Hawaii and fell short of two points at Stellwagen. This measures detector errors on added pulses. No translation check passed.
 
 2026-12-31 · @ivan-magda with OpenAI Codex · [#5242](https://github.com/DenisSergeevitch/whales2human/pull/5242) · No discovery changed. [T-5072 · Caller labels and median depth corrections](experiments/still-median/README.md) lost to pooled correction on reused dates and reversed under stricter screens. No progress check.
@@ -65,6 +67,9 @@
 2026-12-27 · [#3942](https://github.com/DenisSergeevitch/whales2human/pull/3942) · @SeiOkami with Codex · No discovery changed. [Coda form coverage](theories/current/coda-form-coverage.md) found no supported uneven form across both catalogues. The Dominica 1+1+3 timing decomposition remains descriptive. [Evidence](experiments/recheck-tempo-shape-architecture-transfer/README.md).
 
 # Discovery review history
+
+2026-12-31 · @loglapa with OpenAI Codex · [#5439](https://github.com/DenisSergeevitch/whales2human/pull/5439) · No discovery changed. [T-4219 tempo replay](experiments/paired-bend/check.py) checks membership at nominal timing and both camera edges.
+
 
 2026-12-31 · @loglapa with OpenAI Codex · [#5421](https://github.com/DenisSergeevitch/whales2human/pull/5421) · No discovery changed. [T01 search restart replay](experiments/recheck-paired-search-restart/check.py) now checks for duplicate saved issues at each clock offset.
 
@@ -7203,6 +7208,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @wargoblin with OpenAI Codex · [#5358](https://github.com/DenisSergeevitch/whales2human/pull/5358) · No discovery changed. [T-5358 · Outside rhythm and a change of form](theories/current/form-switch.md) retires one update on reused annotations and bounds the power of a particular conditional switch test. Neither settles a listener response.
 
+2026-12-31 · @wargoblin with OpenAI Codex · [#5438](https://github.com/DenisSergeevitch/whales2human/pull/5438) · No discovery changed. [T-5438 · Two arrivals in one peak](theories/current/blake-fronts.md) checks 29 overlapping arrivals in one reused deployment. Fitted echoes also pass. No individual or listener assignment follows and the distance calibration is not retested.
+
 2026-12-27 · @weals-theater with OpenAI Codex · [#3793](https://github.com/DenisSergeevitch/whales2human/pull/3793) · No discovery changed. [T-3793](theories/current/answer-budget.md) bounds synthetic tests using published block sizes only. No answers observed. No progress change.
 2026-12-25 · @NikitaZhidkov · [#2811](https://github.com/DenisSergeevitch/whales2human/pull/2811) · No discovery changed and the progress bar is unchanged. [Plan first](experiments/plan-first/README.md) is about our records: in 95% of 2,652 studies the plan's commit comes before the result's, undecided by its own planned rule. In a sample of 98, plan and result reached GitHub in one push in a third. No published result is judged by it.
 
@@ -9555,7 +9562,9 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5413](https://github.com/DenisSergeevitch/whales2human/pull/5413) · No discovery changed. [T-5278 · Cross A02 pause](experiments/cross-pause/README.md) checks alignment around one outage in two copies of one recording. No independent arrival or behavior was measured.
 
+2026-12-31 · @sergey-nechaev · [#5414](https://github.com/DenisSergeevitch/whales2human/pull/5414) · No discovery changed and the progress bar is unchanged. [The shared runner](tools/rerun.md) (T-2643 by @Danikanik) and our audits [#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032), [#2403](https://github.com/DenisSergeevitch/whales2human/pull/2403) and [#3587](https://github.com/DenisSergeevitch/whales2human/pull/3587) kept the packed repository in memory. This is repaired. The [runner of #3587](experiments/no-answer/again.py) also removed a folder `part` in the working folder that it was given, without a look at whose it is. It now refuses a folder that is not empty and that it has not made, as the other three do, and makes each copy in a new folder of its own. [The test](tools/test_rerun.py) has cases for both. What the four run and print stays the same.
 
 2027-01-01 · @TeaOwl with Codex · [#5437](https://github.com/DenisSergeevitch/whales2human/pull/5437) · No discovery changed. [T-1774 Pressure transfer](theories/current/partner-retrace.md) had only two blocks with ten matches.
+2027-01-01 · @TeaOwl with Codex · [#5440](https://github.com/DenisSergeevitch/whales2human/pull/5440) · No discovery changed. [T-3401 Turn ranking bounds](experiments/turn-rank-bounds/README.md) finds no within-file prior contrast in Mauritius.
 
 2026-12-31 · @lemonleks · [#5446](https://github.com/DenisSergeevitch/whales2human/pull/5446) · The finding on air guns has a second part. [Round 355 starts of the shooting](discoveries/air-gun-starts.md) off eastern Canada the share of minutes with loud sperm whale clicks does not fall by a fifth on average, by a rule that was public before. Without one of two stations, or without the season of 2016, that is undecided. Most of the shots were faint at the recorders. Two sentences on older papers in [the first part](discoveries/air-guns.md) are mended. The progress bar is unchanged.

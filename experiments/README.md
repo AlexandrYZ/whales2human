@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5356 · SB02 coverage](stellwagen-flanks/README.md) · [#5441](https://github.com/DenisSergeevitch/whales2human/pull/5441) · All 56 extended windows cross a file boundary.
+
 [T-5356 · Whole train loss](train-loss/README.md) · [Plan](train-loss/plan.md) · [#5356](https://github.com/DenisSergeevitch/whales2human/pull/5356) · Run `python3 -I experiments/train-loss/replay.py` with NumPy. Expect INCONCLUSIVE.
 
 [T-5355 · Gulf burst recurrence](gulf-cycle/README.md) · [#5355](https://github.com/DenisSergeevitch/whales2human/pull/5355) · [Frozen plan](gulf-cycle/plan.md) · [Result](../theories/current/gulf-cycle.md)
@@ -66951,6 +66953,16 @@ Expect 29 descent and 65 rest-stage pairs, 1.325748 local versus 2.463675 wide, 
 python3 -IB experiments/form-switch/check.py s19a.csv may
 ```
 
+## T-5438 · Can the opposite array separate two arrivals in one peak?
+
+[Result](../theories/current/blake-fronts.md) · [Plan](blake-fronts/plan.md) · [Inputs and replay](blake-fronts/README.md) · [#5438](https://github.com/DenisSergeevitch/whales2human/pull/5438). Tables only by default. With local recordings and the listed dependencies expect 29 of 160 matches and 19 of 22 fitted single-launch controls.
+
+```sh
+python3 -IB experiments/blake-fronts/verify.py
+python3 -IB experiments/blake-fronts/verify.py --mode eligible --audio /data/FLACs
+python3 -IB experiments/blake-fronts/reflections.py /data/FLACs
+```
+
 ## T-4097 How many source labels should we check?
 
 [Result](../theories/current/role-audit.md) · [Plan](role-audit/plan.md) · [Proof](role-audit/bounds.md) · [Source replay and blind panel](role-audit/README.md). From the root, Python 3.12 standard library only for the graph.
@@ -68473,6 +68485,8 @@ The download takes a minute or two, `power.py` about three minutes with six proc
 [T-3401 · Unresolved projected-turn ratings](visual-turn-outcome-bounds/README.md) · [#4631](https://github.com/DenisSergeevitch/whales2human/pull/4631). Run `python -I experiments/visual-turn-outcome-bounds/check.py`. On seven reused Mauritius anchors, the 25 ms sound model loses to visual history across all eight outcome completions.
 
 [T-3401 · New turns versus prior movement](recheck-neighbour-turn-timing/README.md) · [#5161](https://github.com/DenisSergeevitch/whales2human/pull/5161). Run `python -I experiments/recheck-neighbour-turn-timing/check.py` to recount 29 Dominica and six Mauritius pairs and their single-anchor deletions.
+
+[T-3401 Turn ranking bounds](turn-rank-bounds/README.md) · Run <code>python -IB experiments/turn-rank-bounds/check.py</code> to verify 104 of 128 joint passes, 112 holding prior B movement fixed.
 
 ## T-3145 A neighbour's click arrives
 
