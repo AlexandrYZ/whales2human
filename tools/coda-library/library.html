@@ -650,12 +650,13 @@ $('closePapers').onclick=()=>$('papers').close()
 function callerPanel(r,s){
  const f=s.research,actions=$('pairActions')
  actions.replaceChildren()
- write('callerTitle',callerLabels[r.frame]||'Caller evidence unavailable')
- write('callerWhy',callerWhy[r.frame]||'')
- const source=f.caller_label==='focal'?'Tag wearer calling':f.caller_label==='other'?'Non-wearer calling':''
+ write('callerTitle',f.caller_warning?'Caller unresolved':callerLabels[r.frame]||'Caller evidence unavailable')
+ write('callerWhy',f.caller_warning||callerWhy[r.frame]||'')
+ const source=f.annotated_name?'Source annotation · '+(f.annotated_role||'no role')+' · tag name '+f.annotated_name:
+  f.caller_label==='focal'?'Source annotation · focal':f.caller_label==='other'?'Source annotation · other':''
  const scan={held:'Audio on hold',unavailable:'No local audio',partial:'Short excerpt',altered_copy:'Altered copy excluded',outside_file:'Outside recording',scanned:'2 s audio checked'}
  const signal={split_pair:'Interleaved pair flagged',extra_transients:'Extra transients flagged'}
- write('callerMeta',[source,f.whale&&f.whale!=='UNID'?'Caller '+f.whale:'',f.tag_wearer?'Tag on '+f.tag_wearer:'',f.unit?'Unit '+f.unit:'',s.depth_m?'Tag depth '+s.depth_m+' m':'',f.diving,scan[f.frame_audio],signal[f.frame_signal]].filter(Boolean).join(' · '))
+ write('callerMeta',[source,!f.annotated_name&&f.whale&&f.whale!=='UNID'?'Caller '+f.whale:'',!f.annotated_name&&f.tag_wearer?'Tag on '+f.tag_wearer:'',f.unit?'Unit '+f.unit:'',s.depth_m?'Tag depth '+s.depth_m+' m':'',f.diving,scan[f.frame_audio],signal[f.frame_signal]].filter(Boolean).join(' · '))
  write('pairKey',s.partnerTimes&&!s.reason?'Blue ticks below mark the paired entry. Gold ticks above mark this entry.':'')
  const target=f.possible_duplicate_of||f.partner_id
  const partner=target&&rows.find(x=>x.id===target)

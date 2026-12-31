@@ -29,7 +29,12 @@ python serve.py --tags "$D/tags.csv" --example "$D/44.wav" --labels "$D/notes.js
 
 Browse [the library](http://127.0.0.1:7874/library) or open [a paired annotation](http://127.0.0.1:7874/library#coda-s19a-1328). Assayag, Gero, Paradise and Diamant's [S19A](../../SOURCES.md#s19a-retagged-deployment) uses DSWP field recordings. Dataset terms are unclear. Obtain the original directly and follow its terms. Both source hashes are pinned in serve.py.
 
-Of 3,933 S19A rows, 3,918 have consistent counts and positive intervals with no extra positive intervals. Times accumulate from TsTo on each tag clock. The final ID component is the original CSV line including the header. Focal 1 supplies the wearer name, 0 indicates another caller and missing stays unassigned. [T-3074](../coda-pairs.md) links possible repeat observations in the notes. Both views remain available. These are annotation counts. They include repeated sightings of the same call and cannot measure independent encounters. No sound is synthesized for timing-only entries.
+Of 3,933 S19A rows, 3,918 have consistent counts and positive intervals with no extra positive intervals. Times accumulate from TsTo on each tag clock. The final ID component is the original CSV line including the header. Focal 1 and 0 are source annotations for the wearer and another caller. Missing roles stay unassigned. The viewer keeps the original role and tag name but withholds caller identity in two cases.
+
+- On sw106a, any click at or beyond [30,625 seconds](../known-faults.csv) makes attachment uncertain. This affects 25 focal and 33 other annotations, including [line 3330](http://127.0.0.1:7874/library#coda-s19a-3330).
+- Both tags label a possible shared event focal in 51 pairs. Both views remain unresolved, including [2059](http://127.0.0.1:7874/library#coda-s19a-2059) and [2344](http://127.0.0.1:7874/library#coda-s19a-2344).
+
+[T-3074](../coda-pairs.md) links possible repeat observations in the notes. Both views remain available. These are annotation counts. They include repeated sightings of the same call and cannot measure independent encounters. No sound is synthesized for timing-only entries.
 
 ## Use a local collection
 

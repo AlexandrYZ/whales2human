@@ -34,3 +34,41 @@ class Library(unittest.TestCase):
     def test_unique_id(self):
         with self.assertRaises(ValueError):
             self.read('coda-a,Site,run,0 1,,,\n'*2)
+
+
+class TagAnnotations(unittest.TestCase):
+    @staticmethod
+    def entry(tag, name, start, role='1.0'):
+        gaps = {f'ICI{i}': '0' for i in range(1, 41)}
+        gaps['ICI1'] = '0.1'
+        return dict(Tag=tag, Name=name, TsTo=str(start), Focal=role,
+                    Date='', Unit='', guy_coda_type='', nClicks='2', **gaps)
+
+    def unresolved(self, row, name, annotation):
+        self.assertEqual(row['annotated_role'], annotation)
+        self.assertEqual(row['annotated_name'], name)
+        for field in ('whale', 'caller_label', 'tag_wearer'):
+            self.assertEqual(row[field], '')
+
+    def test_sw106a_cutoff(self):
+        rows = {3330: self.entry('sw106a', 'FRUIT', 31397.0402),
+                2: self.entry('sw106a', 'FRUIT', 30624.9, '0.0'),
+                3: self.entry('sw106a', 'FRUIT', 30624)}
+        focal, other, early = serve.tag_rows(rows, {})
+        self.unresolved(focal, 'FRUIT', 'focal')
+        self.unresolved(other, 'FRUIT', 'other')
+        self.assertIn('30,625', focal['caller_warning'])
+        self.assertEqual(early['whale'], 'FRUIT')
+
+    def test_dual_focal(self):
+        rows = {2059: self.entry('sw090a', 'PINCHY', 5300.5731),
+                2344: self.entry('sw090b', 'FORK', 3850.7676)}
+        pairs = {2059: [2344], 2344: [2059]}
+        left, right = serve.tag_rows(rows, pairs)
+        self.unresolved(left, 'PINCHY', 'focal')
+        self.unresolved(right, 'FORK', 'focal')
+        for a, b in ((left, right), (right, left)):
+            self.assertIn(b['id'], a['note'])
+            self.assertIn('Both tags', a['caller_warning'])
+        rows[2344]['Focal'] = '0.0'
+        self.assertEqual(next(serve.tag_rows(rows, pairs))['whale'], 'PINCHY')

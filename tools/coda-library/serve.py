@@ -33,30 +33,47 @@ def tags(path):
                 pairs.setdefault(a, []).append(b)
                 pairs.setdefault(b, []).append(a)
     with path.open() as stream:
-        for line, item in enumerate(csv.DictReader(stream), 2):
-            n = int(item['nClicks'])
-            gaps = [float(item[f'ICI{i}'] or 0) for i in range(1, 41)]
-            if n > 41 or min(gaps[:n-1]) <= 0 or any(v > 0 for v in gaps[n-1:]):
-                continue
-            times = [float(item['TsTo'])]
-            for gap in gaps[:n-1]:
-                times.append(times[-1]+gap)
-            try:
-                day = datetime.strptime(item['Date'].replace('מרץ','03').replace('מאי','05').replace('אפר','04'), '%d-%m-%Y').date().isoformat()
-            except ValueError:
-                day = ''
-            role = {'1.0':'focal','0.0':'other'}.get(item['Focal'], '')
-            note = 'Tag clock. Other tags may contain the same event.'
-            if line in pairs:
-                note += ' T-3074 possible shared clicks with ' + ', '.join(
-                    f'coda-s19a-{other}' for other in pairs[line])
-            yield dict(id=f'coda-s19a-{line}', recording=item['Tag'], date=day,
-                       level='A', place='Dominica', recorder='whale tag 2014-2016',
-                       sources=f'S19A line {line}', rhythm=item['guy_coda_type'],
-                       caller_label=role, tag_wearer=item['Name'], unit=item['Unit'],
-                       whale=item['Name'] if role == 'focal' else '',
-                       click_times_s=' '.join(f'{t:.8f}' for t in times),
-                       note=note)
+        items = dict(enumerate(csv.DictReader(stream), 2))
+    yield from tag_rows(items, pairs)
+
+
+def tag_rows(items, pairs):
+    focal = {line for line, item in items.items() if item['Focal'] == '1.0'}
+    for line, item in items.items():
+        n = int(item['nClicks'])
+        gaps = [float(item[f'ICI{i}'] or 0) for i in range(1, 41)]
+        if n > 41 or min(gaps[:n-1]) <= 0 or any(v > 0 for v in gaps[n-1:]):
+            continue
+        times = [float(item['TsTo'])]
+        for gap in gaps[:n-1]:
+            times.append(times[-1]+gap)
+        try:
+            day = datetime.strptime(item['Date'].replace('מרץ','03').replace('מאי','05').replace('אפר','04'), '%d-%m-%Y').date().isoformat()
+        except ValueError:
+            day = ''
+        role = {'1.0':'focal','0.0':'other'}.get(item['Focal'], '')
+        warnings = []
+        # tools/known-faults.csv, coda-after-tag-off. Include straddling calls.
+        if item['Tag'] == 'sw106a' and times[-1] >= 30625:
+            warnings.append('Tag attachment uncertain from 30,625 s')
+        if line in focal and focal.intersection(pairs.get(line, ())):
+            warnings.append('Both tags mark possible shared clicks as focal')
+        annotation = role
+        if warnings:
+            role = ''
+        note = 'Tag clock. Other tags may contain the same event.'
+        if line in pairs:
+            note += ' T-3074 possible shared clicks with ' + ', '.join(
+                f'coda-s19a-{other}' for other in pairs[line])
+        yield dict(id=f'coda-s19a-{line}', recording=item['Tag'], date=day,
+                   level='A', place='Dominica', recorder='whale tag 2014-2016',
+                   sources=f'S19A line {line}', rhythm=item['guy_coda_type'],
+                   caller_label=role, tag_wearer='' if warnings else item['Name'], unit=item['Unit'],
+                   annotated_role=annotation, annotated_name=item['Name'],
+                   caller_warning='. '.join(warnings),
+                   whale=item['Name'] if role == 'focal' else '',
+                   click_times_s=' '.join(f'{t:.8f}' for t in times),
+                   note=note)
 
 
 def read_rows(args):
