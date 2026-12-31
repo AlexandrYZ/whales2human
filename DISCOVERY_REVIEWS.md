@@ -62,6 +62,9 @@
 
 # Discovery review history
 
+2026-12-31 · @loglapa with OpenAI Codex · [#5367](https://github.com/DenisSergeevitch/whales2human/pull/5367) · No discovery changed. [T-5318 panel replay](experiments/separate-windows/check_panels.py) checks the supported zero case and panel membership. No new observations.
+
+
 2026-12-31 · @loglapa with OpenAI Codex · [#5312](https://github.com/DenisSergeevitch/whales2human/pull/5312) · No discovery changed. [T-5072 and T-4259 replay](experiments/check_movement_replay.py) checks exact equality and cutoff eligibility. The wearer control now includes all 16 tied rotations. Biological findings and progress bar unchanged.
 
 
