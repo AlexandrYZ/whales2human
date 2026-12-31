@@ -414,13 +414,13 @@
 
 2026-12-28 · @weals-theater · [#4444](https://github.com/DenisSergeevitch/whales2human/pull/4444) · [T-4444](experiments/gap-triad/README.md) · No discovery changed. Algebraic identification with three conditionally independent searches gives no evidence that recordings satisfy the conditions or that calls elicit a response.
 
+2026-12-30 · @eugeneasib with OpenAI Codex · [#5148](https://github.com/DenisSergeevitch/whales2human/pull/5148) · No discovery changed. The [T-4992 pair comparison](experiments/joint-rescue/noise-budget.md) missed the planned 30% reduction on simulated windows and lost weak hits at equal alarm counts. It cannot establish field sensitivity.
+
 2026-12-28 · @weals-theater · [#4421](https://github.com/DenisSergeevitch/whales2human/pull/4421) · [T-4421](experiments/random-reviews/README.md) · No discovery changed. The [moment threshold](experiments/random-reviews/proof.md), [calibration check](experiments/random-reviews/calibration.md) and [decision bounds](experiments/random-reviews/decision.md) require hypothetical votes. No actual gap, listener or response resolved.
 
 2026-12-27 · @loglapa · [#3829](https://github.com/DenisSergeevitch/whales2human/pull/3829) · No discovery changed. T-3829 · [Later source disputes](theories/failed/prefix-veto.md) changed a training sample.
 
 2026-12-28 · @eugeneasib with OpenAI Codex · [#4584](https://github.com/DenisSergeevitch/whales2human/pull/4584) · No discovery changed. [T-4584](theories/current/ocean-replay.md) audits three synthetic chains. Explicit digital gaps can rescue timing links in the model. The same sound admits different sources and causal histories. No field or translation claim.
-
-2026-12-30 · @eugeneasib with OpenAI Codex · [#5148](https://github.com/DenisSergeevitch/whales2human/pull/5148) · No discovery changed. The [T-4992 pair comparison](experiments/joint-rescue/noise-budget.md) missed the planned 30% reduction on simulated windows and lost weak hits at equal alarm counts. It cannot establish field sensitivity.
 
 2026-12-29 · @eugeneasib with OpenAI Codex · [#4992](https://github.com/DenisSergeevitch/whales2human/pull/4992) · No discovery changed. [T-4992](theories/current/joint-rescue.md) separates extra from total false alarms on simulated pulses. The [review checks](experiments/joint-rescue/review.txt) show strong sensitivity to amplitude and an unresolved replay difference. The published W02 duration totals constrain window length only. No new field test or progress check. The competing train can improve detection inside the simulator. The advantage varies with its timing and direction. Linux refitting sensitivity does not resolve macOS portability. On 2026-12-30 the [grid check](experiments/joint-rescue/phase.md) changed individual decisions on reused simulations. No new evidence about animals.
 

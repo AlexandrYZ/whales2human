@@ -10,6 +10,18 @@ Normalizing the original two classifiers alone reduced hits from 153 to 138 at t
 
 These results reject this setting for the proposed rescue. A different experiment would need a source of information that separates weak pulses from rivals at the high-score end, together with a fresh check of the total alarm cost. The [historical Linux cutoff discrepancy](https://github.com/DenisSergeevitch/whales2human/pull/5116) remains open. This comparison uses Windows throughout.
 
+## Recount at equal cost without the fitted models
+
+31 December 2026 · [Review request](https://github.com/DenisSergeevitch/whales2human/pull/5148#pullrequestreview-6566525027) · [Synthetic score table](noise-tails.txt) · [Reader](noise_tails.py)
+
+Run `python -IB noise_tails.py --show` beside the table with NumPy 2.3.5. The table records both binary64 pair scores for every view meeting or exceeding either original cutoff. Use strict exceedance for decisions. The first line gives C and H cutoffs, 8.598622312751228 and 7.7190410156090765. In the threshold pool, the maximum per cell is ten above each cut and eleven including equality. Raising cuts can never admit an omitted row.
+
+Range endpoints are inclusive. Each N or V scene groups Free and Double (F and D), four offsets and both background and target. Even targets are weak, odd targets strong. Calibration here is the threshold pool only. S means Silent background, kept apart. Each Silent bit in increasing index order marks eligibility without replacement among the first 500 indices. Unlisted eligible views count as negatives for both rules, even for scenes with no listed row.
+
+The reader removes complete groups of equal background scores and takes the largest attainable count shared by C and H. C stays fixed. At five development alarms the H cutoff is 8.779281032010267 and H has 40 weak hits versus 68. At 25 check alarms H must strictly exceed **8.756505762852274**. It keeps 95 of C's hits and gains seven, losing 58. The output lists all 102 surviving weak H keys and both scores.
+
+For the original cuts, the paired relative reduction interval on the check is 0.30887–0.77772%. The reader resamples the complete scene roster by panel and parity with the original 2,000 draws and seed 704, keeping the eight views together. This interval concerns the original comparison, not the retrospective cutoff. After a matching CAL and the original builds, `python -IB noise_tails.py --from-arrays DIR` also verifies the table against the standardized arrays. The table checks the published decision arithmetic only. The original CAL assertion remains in place.
+
 ## Why compare the pairs?
 
 [The suggestion by @ivanbaluta](https://github.com/DenisSergeevitch/whales2human/issues/4995#issuecomment-8212223374) compares fixed offsets to a randomized training grid while keeping paired losses and gains. We added two factors. First, use the initial 128 samples to select a quieter or louder reference distribution for each detector. Second, replace the randomized classifier with a fixed four-pulse path rule. This distinguishes a change in score scale from a change in what gets a second vote.
@@ -239,3 +251,9 @@ We repeated the fit on our Windows machine with the five verified training matri
 All 11,008,000 feature entries and 320,000 positive probabilities agreed byte for byte between fresh and cached inputs here. The 20 corresponding raw decision hashes matched as well. The original axis swap and a separate stream of bytes in panel, arm, index, model, offset order produced the same expected CAL. This rules out a local difference due to using our cached calibration blocks. It does not resolve the second machine's discrepancy. A prefix match alone cannot establish identity. The hash does not measure the size of any numerical change or its effect on alarms.
 
 For a fresh diagnosis run `python -IB noise_cal_audit.py DIR --jobs 6`. Only for a local comparison with earlier saved blocks, add `--train-cache TRAIN --compare CALIBRATION` as in our run. The script writes `cal-audit.json` with aggregate hashes before asserting CAL. Compare full calibration feature hashes first, then training bin indices, named tree fields, common probe predictions, raw calibration scores and probabilities. Named fields exclude padding. They are partial checks of the fitted state. A mismatch is a stopping point. Keep arrays local and leave the thresholds and the original CAL assertion intact. No additional evaluation split was read.
+
+## The first observed Windows discrepancy is in probabilities
+
+31 December 2026 · [Follow-up by @ivanbaluta](https://github.com/DenisSergeevitch/whales2human/issues/4995#issuecomment-8243111822) on [be385a1](https://github.com/eugeneasib/whales2human/commit/be385a1f1d79545872981b3d79841bc219a96143).
+
+The participant reports matching full calibration feature digests in all four blocks and matching raw decision digests in all 20 block-model combinations. Eighteen positive-class probability digests matched. The two exceptions were [N Double F0](noise-cal-audit.txt#L66) and [V Free F3](noise-cal-audit.txt#L82). Both assembly routes there still gave the previously reported differing CAL digest. This narrows the first observed difference to the probability outputs after matching decision scores. It does not identify an instruction, measure the discrepancy or establish any change in decisions. Development and check remained unopened on that machine.
