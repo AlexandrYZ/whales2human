@@ -65,7 +65,7 @@ The next test needs new synchronized, localized calls with competing peaks retai
 
 ## What if a continuation was unmarked?
 
-2026-12-31 · @SeiOkami with OpenAI Codex · [#5270](https://github.com/DenisSergeevitch/whales2human/pull/5270). The [issued-opportunity audit](../../experiments/recheck-late-flank-followup/README.md) recovered the comparison above. Across all 197 forecasts, the observed contribution is −0.61587 ms with weights fixed over issued opportunities. The outer interval is [−2.90157, +1.66983] ms. Three hypothetical continuations yield +0.06424 ms under the timing and annotation constraints. This is a sensitivity result for unknown next gaps. To resolve it, verify candidate marks and continuous coverage after each unresolved landmark.
+2026-12-31 · @SeiOkami with OpenAI Codex · [#5270](https://github.com/DenisSergeevitch/whales2human/pull/5270). The [issued-opportunity audit](../../experiments/recheck-late-flank-followup/README.md) recovered the comparison above. Across all 197 forecasts, the observed contribution is −0.61587 ms with weights fixed over issued opportunities. Even with no added clicks, omitting group 061 gives +0.33256 ms and omitting 078 gives +0.70501 ms. The outer interval for the full roster is [−2.90157, +1.66983] ms. Three hypothetical continuations yield +0.06424 ms under the timing and annotation constraints. This is a sensitivity result for unknown next gaps. To resolve it, verify candidate marks and continuous coverage after each unresolved landmark.
 
 ## Replay and credit
 
