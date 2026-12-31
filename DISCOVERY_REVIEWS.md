@@ -8966,3 +8966,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-30 · @ignatnikitenko · [#5121](https://github.com/DenisSergeevitch/whales2human/pull/5121) · No discovery changed. The T-5008 [placement test](experiments/hawaii-array/placement.md) brackets a hypothetical vertical span at 49.4 to 49.5 m on seven fits to one minute. No new source assignment or progress check.
 
+2026-12-30 · @Devanquish with OpenAI Codex · [#5130](https://github.com/DenisSergeevitch/whales2human/pull/5130) · No discovery changed. [T02 · Signed fifth-click correction](theories/failed/fifth-direction.md) increased error over own history on both reused panels. No new listener check passed.
+
