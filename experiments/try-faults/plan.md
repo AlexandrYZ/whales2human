@@ -57,3 +57,23 @@ I started the pass that counts four times and stopped it three times, each time 
 - **Joined codas.** For a short time the second way settled this fault as well. A program that counts five-click codas misses 26 of them because of it, and leaving the rows out hides that. Now the second way is shown and settles nothing.
 
 All this concerns points 2 and 4 of what counts. For point 1 it can only matter where nothing but the layout of a JSON file had changed.
+
+## The pass that counts
+
+*31 December 2026, 09:43 UTC.* The tool at commit `aead59cced`, all 124 commands. [results.csv](results.csv) has every answer.
+
+| Lot | Fault | As in the audit |
+| --- | --- | --- |
+| A | `s19a-click-twice` | 60 of 60 |
+| A | `s19a-hour-early` | 60 of 60 |
+| A | `coda-two-dates` | 21 of 22 |
+| B | `s19a-click-twice` | 30 of 30 |
+| C | `coda-two-dates` | 12 of 24 |
+| D | `s19a-hour-early` | 9 of 9 |
+| | together | 192 of 205 |
+
+**Twelve of the 13 differences come from another table** (43, 92 to 95, 97, 101 and 110 to 114). These programs also read `DominicaCodas.csv` of S01. The audit had put the dates right in both tables, the tool does it in S19A only. I ran all twelve with one of the two tables put right at a time: S19A alone changes nothing, S01 alone makes the change that the audit saw. So `same` is true of the table that the tool repairs. In all twelve it names the other table and does not call the fault settled. Whoever counts them as wrong answers all the same gets 12 of 205, 6%, and that is over the limit of one in 20 that I had set.
+
+**The thirteenth is a running time.** Command 103 takes the date from the name of the tag and never reads the column. It prints how long a step took, and that must be what the audit saw change. Here the audit is wrong. In 102, a program of the same family, the tool makes the same mistake: it calls 0.36 s instead of 0.35 s a change. So this agreement is a shared error. In no other answer do the lines that the tool shows, up to three for each, hold a running time.
+
+**What is left to think about:** 8 of the 14 faults for the program in the middle of lot A (4 to 11), 7 or fewer for 21 of the 60. As I expected, most programs keep more than half. **Time:** 17 s for the program in the middle, 73 s at most. **Only all together:** no program. **No answer:** 98.
