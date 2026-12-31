@@ -29,7 +29,6 @@ def recount_witness(rows, keys, subset, use_w, expected, metric, dominant, clean
     if len(keys) != 20 or len(set(keys)) != 20:
         raise ValueError("Expected 20 distinct related-first trials")
     first_indices = set(keys)
-    absolute_and_signed = []
     positions = [[], []]
     eligible = [
         row for row in rows if row[5] != row[6]

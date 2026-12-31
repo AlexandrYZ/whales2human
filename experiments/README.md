@@ -64257,6 +64257,10 @@ python3 -I experiments/recheck-dolphin-crossover/check.py FILE.xlsx
 
 Expect 8 complete rectangles, 3 reciprocal and 0 eligible. Of the three reciprocal rectangles, two pass only the female annotation gate and one passes none. Both scripts check the workbook hash. The second counts complete rectangles using row combinations and reciprocal rectangles by joining pairs with reversed caller roles. No duration is read when no rectangle qualifies.
 
+## Do closer dolphin associates draw more turns at matched playback order?
+
+[T-5382](../theories/current/dolphin-playback-order.md) · [plan](recheck-dolphin-nonsignature-order/plan.md) · [replay and recount](recheck-dolphin-nonsignature-order/README.md) · [#5382](https://github.com/DenisSergeevitch/whales2human/pull/5382). The unflagged Table 1 counts total 692 and the printed order means require at least 693. The fixed order set is empty.
+
 ## Does the visible-response contrast survive unknown responder identity?
 
 [T-2555 follow-up](../theories/current/who-calls.md#does-the-visible-response-contrast-survive-unknown-responder-identity) · [plan](recheck-dolphin-individual-response/plan.md) · [#3215](https://github.com/DenisSergeevitch/whales2human/pull/3215). Use Python 3.11 or newer and the SHA-256-pinned [S2555K workbook](../SOURCES.md#s2555k-dolphin-alliance-playbacks) stored outside the repository. Substitute its path for `FILE.xlsx`.
