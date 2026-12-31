@@ -28,6 +28,38 @@ def check_gap(audio, depths, starts, marks):
         print("gap", kind, *counts)
 
 
+def sweep(audio, edges):
+    # Each positive contribution can disappear only at its next start.
+    def delay(b, j):
+        runs = audio[b][3]
+        return runs[j][0]-runs[j-1][1] if j < len(runs) else float("inf")
+
+    def limits(graph):
+        result = exact(graph)
+        assert result == run.bounds(graph)
+        return result[1:]
+
+    points = {0, 15000, 60000}
+    for (_, b, _, j, y), rows in edges.items():
+        if y:
+            points.add(delay(b, j))
+        for (_, k), z in rows:
+            if z:
+                points.add(delay(b, k))
+    groups = [g.split() for g in run.audit.GROUPS if any(k[1] in g.split() for k in edges)]
+    print("ms pooled 199 182 255 trio-without-153 omit-199 omit-182 omit-255")
+    for cutoff in sorted(x for x in points if x <= 60000):
+        current = {}
+        for (a, b, rank, j, y), rows in edges.items():
+            outcome = int(y and delay(b, j) > cutoff)
+            current[a, b, rank, j, outcome] = [
+                ((b, k), int(z and delay(b, k) > cutoff)) for (_, k), z in rows]
+        parts = [{k: v for k, v in current.items() if k[1] in group} for group in groups]
+        rest = {k: v for k, v in parts[0].items() if k[1:4] != ("199c", 7, 153)}
+        omit = [{k: v for k, v in current.items() if k[1] not in group} for group in groups]
+        print(cutoff, *map(limits, [current, *parts, rest, *omit]))
+
+
 def main(*args):
     audio, depths, starts, marks = run.inputs(*args)
     check_gap(audio, depths, starts, marks)
@@ -72,6 +104,7 @@ def main(*args):
                 if group.startswith("199"):
                     print("without restart or pivot", exact({
                         k: v for k, v in alt[-1].items() if k[1:4] != ("199c", 7, 153)}))
+    sweep(audio, pools[2])
     for group in ["none", *run.audit.GROUPS]:
         parts = [{k: v for k, v in g.items() if k[1] not in group.split()}
                  for g in pools.values()]
