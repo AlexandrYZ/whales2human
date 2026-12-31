@@ -637,6 +637,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Shared test of 30 frozen switches](shared-panel.md) · [#5360](https://github.com/DenisSergeevitch/whales2human/pull/5360) · @ivanbaluta. Mean RMSE fell by 0.00476% on one shared sample. Run 22 reversed its earlier loss and run 11 remained uncertain. Isolate the two weight changes in runs 11 and 22.
 
+[T-2648 · Two averaged weights against one averaged constant](matched-constant.md) · [#5416](https://github.com/DenisSergeevitch/whales2human/pull/5416) · @ivanbaluta. Two averaged weights reduced mean RMSE by 0.006585% against a constant averaged over the same 29 training runs. All 30 exclusions favored the split. Test whether keeping the averaged constant below 0.580 preserves at least 90% of the gain.
+
 [T-3599 · In all 45 events the tag was deeper than 5 m by click one. The detector flagged 18 early](surface-lead.md). Start with independently timed shallow states and identified participants on new encounters.
 
 [T-4447 · Stopping depends on both roles](stopping-spectrum.md) · A sufficiently negative recorded determinant can force excess changes. Can independent observation of some stopped transitions improve the limit? · [@weals-theater · #4447](https://github.com/DenisSergeevitch/whales2human/pull/4447)
