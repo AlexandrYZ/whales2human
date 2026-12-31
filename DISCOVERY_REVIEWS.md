@@ -9217,3 +9217,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5277](https://github.com/DenisSergeevitch/whales2human/pull/5277) · No discovery changed. [T-5072 · Disputed caller labels](experiments/still-role/README.md) bounds sensitivity on the same 15 pairs without verifying callers or adding dates.
 
 2026-12-29 · @khakhulin with OpenAI Codex · [#4928](https://github.com/DenisSergeevitch/whales2human/pull/4928) · No discovery changed. [T-4928](theories/failed/wet-recorder.md) finds little overlap in a companion-recorder check of T-1577. Depth alone missed the held-out target. [Review](experiments/wet-recorder/review-plan.md) exposed extrapolation and sensitivity to the 50 m split. The same dates leave the listener question and progress bar unchanged.
+
+2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5316](https://github.com/DenisSergeevitch/whales2human/pull/5316) · No discovery changed. [T-5316](theories/failed/hawaii-week.md) rules out paired 96 kHz files for one Hawaii week. No whale behavior assessed.
