@@ -6,6 +6,10 @@
 
 An early ending meant at most two more annotated focal clicks after another marked role entered. The original analysis gave each target the mean result of up to three matched controls, with 114/132 early endings against 114.83/132 expected (−0.63 points). The graph lists 337 edges to 297 distinct reference codas. Of these, 35 appeared on more than one candidate list and six were also focal codas. The assignment that follows the published control order without reading outcomes gives 114/132 versus 116/132 (−1.52 points).
 
+**The −1.52 points come from one assignment.** Following a suggestion from @sergey-nechaev on [#5268](https://github.com/DenisSergeevitch/whales2human/pull/5268), we also gave each full one-use assignment equal weight after seeing the result. The exact mean was −125/198 percentage points (−0.6313), the same as the original average over each target's controls. The choice of order can therefore move the single estimate even though the mean here stayed fixed. This weighting describes the graph and need not describe how controls would be sampled in the field.
+
+To reproduce that mean from the pinned manifest, connect two focal rows whenever they share a candidate control row. The 109 connected components contain at most three targets each, counting singletons. Within each component take the Cartesian product of the candidate lists and discard tuples that repeat a control. Average the sum of target minus selected control outcomes over the remaining tuples, using the outcome at each target's own click position. Sum the 109 averages and multiply by 100/132. The component choices are independent under equal weighting of full assignments, since they share no controls. This gives the mean without a random seed. The prespecified bounds remain the decision criterion.
+
 | Check | Distinct controls assigned | Smallest and largest contrast |
 | --- | ---: | ---: |
 | One use per control | 132/132 | −2.27 to +1.52 pp |
