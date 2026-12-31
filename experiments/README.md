@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4774 · Second vs. first interval ratio ln(ICI2 / ICI1) in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-5click-ici2-vs-ici1-ratio.md) · [Frozen plan](s782m-5click-ici2-vs-ici1-ratio/plan.md) · [Score](s782m-5click-ici2-vs-ici1-ratio/score.py) · [Independent check](s782m-5click-ici2-vs-ici1-ratio/check.py) · [PR #4774](https://github.com/DenisSergeevitch/whales2human/pull/4774)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-5click-ici2-vs-ici1-ratio/score.py --self-test
+python3 experiments/s782m-5click-ici2-vs-ici1-ratio/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-5click-ici2-vs-ici1-ratio.json"
+python3 experiments/s782m-5click-ici2-vs-ici1-ratio/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-5click-ici2-vs-ici1-ratio.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.1590` (`p=0.0002`, `29` units, `444` items), `CHECK_PASS max_diff=2.776e-17`.
+
 ### T-4768 · Qualifying deep segment duration vs. within-segment depth SD (S429C) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s429c-seg-dur-vs-depth-sd.md) · [Frozen plan](s429c-seg-dur-vs-depth-sd/plan.md) · [Score](s429c-seg-dur-vs-depth-sd/score.py) · [Independent check](s429c-seg-dur-vs-depth-sd/check.py) · [PR #4768](https://github.com/DenisSergeevitch/whales2human/pull/4768)
