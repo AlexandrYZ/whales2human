@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-31 · @SeiOkami with OpenAI Codex · [#5260](https://github.com/DenisSergeevitch/whales2human/pull/5260) · No discovery changed. The [T-2405 maximum-depth follow-up](theories/failed/companion-dive-maximum.md) gave 121.58 m error with the latest companion update versus 113.78 m from the target's own past, on 215 departures from one reused close Gulf cohort. The original timing question stays open.
+

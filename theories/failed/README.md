@@ -1,5 +1,7 @@
 # Failed theories and what survived
 
+[T-2405 · The last companion dive did not improve the maximum-depth forecast](companion-dive-maximum.md) · @SeiOkami · [#5260](https://github.com/DenisSergeevitch/whales2human/pull/5260)
+
 [W03 · The fourth-click delay missed the fifth](w03-delay.md) · [#4991](https://github.com/DenisSergeevitch/whales2human/pull/4991)
 
 [T-1171 · Norway pace gain changes sign under date removal](norway-centering.md)
