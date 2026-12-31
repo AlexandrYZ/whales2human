@@ -2,12 +2,15 @@
 """Which known faults of S19A change what your program says? Put this in front of the command that runs it.
 
     python3 tools/try_faults.py experiments/mine/score.py S19A.csv out.json
+    python3 tools/try_faults.py experiments/mine/score.py S19A.csv {out}/result.json      each run gets an empty folder in place of {out}
     python3 tools/try_faults.py --only coda-two-dates,coda-second-tag experiments/mine/score.py S19A.csv out.json
     python3 tools/try_faults.py --list               what it can try, and what you have to read yourself
 
-It runs your program twice on the published table, then once or twice for each fault with that fault put right, up to 22 times in all, and prints
-what changed. Neither your program nor the table is touched: when the program opens the table it is handed a repaired copy. Run only what you would
-run anyway.
+It runs your program twice on the published table and once on a table with one row, where it has to say something else. Then come one or two runs for
+each fault with that fault put right, up to 24 runs in all, and it prints what changed. Neither your program nor the table is touched: when the program
+opens the table it is handed a repaired copy. Run only what you would run anyway. A file that your program writes outside {out} is written again in each
+run, the last time from the published table. The tool then compares it with the first run and ends with status 1 if it is not the same. It deletes
+nothing outside its own temporary folder.
 
 What it cannot see and how it was tested: tools/try-faults.md. Python 3.11 or later on macOS or Linux, standard library only."""
 import argparse
@@ -22,6 +25,7 @@ import io
 import json
 import os
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -34,19 +38,24 @@ ROOT = HERE.parents[1]
 SHA, SIZE = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856", 2258170      # the published table
 KINDS = ("md5", "sha1", "sha256", "sha512")
 RIGHT = ("s19a-click-twice", "s19a-joined-codas", "dialogue-lost-clicks", "coda-two-dates", "coda-second-tag", "s19a-hour-early")
-CALLED = ("coda-numbers-restart", "coda-two-wearers", "coda-after-tag-off")                                  # only if the program uses who called
+CALLED = ("coda-two-wearers", "coda-after-tag-off", "coda-numbers-restart")                                  # these concern who called
 DOUBT = ("s19a-133b-focal", "coda-loudness-label", "coda-ipi-of-others", "coda-shared-click", "s06-skipped-seconds")    # nobody knows the right value
 OTHERWISE = {                                                      # a second way, for a program that deals with the fault itself and does it like this
     "s19a-joined-codas": "if the rows are left out",
     "coda-second-tag": "if of the two rows the one from the tag with fewer rows is left out",
+    "coda-two-wearers": "if the rows stay and another whale made them",
+    "coda-after-tag-off": "if the rows stay and another whale made them",
     "s19a-133b-focal": "if the tag is left out",
 }
-EITHER = ("coda-second-tag", "s19a-133b-focal")                    # both ways are right, so the fault is settled if one of them changes nothing
+EITHER = tuple(f for f in OTHERWISE if f != "s19a-joined-codas")   # both ways are right, so the fault is settled if one of them changes nothing
 LISTS = {                                                          # lists in this repository that name lines of the table
     "tools/coda-pairs.csv": ("line", "other_line", "click_twice"),
     "tools/shared-clicks.csv": ("line", "other_line"),
     "experiments/s19a-rows/rows.csv": ("line",),
 }
+
+
+KEPT = "[kept] "                                                   # in the log of a run, before a file of an earlier run that it reads
 
 
 def module(path):
@@ -63,14 +72,14 @@ def faster(clock):
 
 
 def child(log, hashes, swap, program, *arguments):
-    """Runs in the process of the program: whoever opens the table to read it gets the copy, and what the program creates is noted. The rest is what
-    tools/rerun.py does for a repaired input"""
+    """Runs in the process of the program: whoever opens the table to read it gets the copy. A file of an earlier run that the program reads before it writes
+    it again is noted. The rest is what tools/rerun.py does for a repaired input"""
     import multiprocessing
     fork = multiprocessing.get_context("fork")                     # a worker that starts afresh would open the published table
     multiprocessing.set_start_method("fork")
     multiprocessing.set_start_method, multiprocessing.get_context = lambda *a, **k: None, lambda method=None: fork
     given, plain, low = json.loads(Path(swap).read_text(encoding="utf-8")), io.open, os.open
-    copies = given["copies"]
+    copies, earlier = given["copies"], {*given["written"]}
     for name in ("time", "perf_counter", "monotonic", "process_time", "thread_time") if given["fast"] else ():
         for clock in (name, name + "_ns"):
             setattr(time, clock, faster(getattr(time, clock)))
@@ -83,16 +92,18 @@ def child(log, hashes, swap, program, *arguments):
     if copies:
         builtins.open = io.open = opened
         os.open = lambda path, *a, **k: low(copy(path), *a, **k)
-    log_to, made_to = (low(Path(log).with_name(n), os.O_WRONLY | os.O_APPEND) for n in ("log", "made"))
+    log_to = low(log, os.O_WRONLY | os.O_APPEND)
 
     def hook(event, args):
-        path = args[1] if event == "os.rename" else args[0] if event == "os.mkdir" or event == "open" and args[2] & os.O_CREAT else None
+        path = args[1] if event == "os.rename" else args[0] if event == "open" else None
         if isinstance(path, (str, bytes, os.PathLike)):
-            name = os.path.abspath(os.fsencode(path)) + b"\n"
+            name = os.path.abspath(os.fsdecode(path))
             if event == "os.rename":
-                os.write(log_to, name)                             # a file that gets its name at the end is a result as well
-            if not os.path.lexists(path):
-                os.write(made_to, name)
+                os.write(log_to, os.fsencode(name) + b"\n")       # a file that gets its name at the end is a result as well
+            elif name in earlier and not args[2] & (os.O_WRONLY | os.O_RDWR):
+                os.write(log_to, KEPT.encode() + os.fsencode(name) + b"\n")
+            if event == "os.rename" or args[2] & (os.O_WRONLY | os.O_RDWR):
+                earlier.discard(name)
     sys.addaudithook(hook)
     module("tools/rerun.py").child(log, hashes, program, *arguments)
 
@@ -170,13 +181,6 @@ def next_one(rows, group, names):
             r.update(new)
 
 
-def callers(rows):
-    """the callers of a tag move by one row, and every fifth coda of the wearer goes to whale 2. So their order changes and their number too"""
-    next_one(rows, lambda r: r["Tag"] if r["Focal"] else None, ("Whale", "Focal", "IDN"))
-    for r in [r for r in rows if r["Whale"] == "1"][::5]:
-        r.update(Whale="2", Focal="0.0", IDN="0")
-
-
 def wearer(rows):
     """the wearer and whale 2 change places. The voices stay apart as they were"""
     own = {r["Tag"]: r["IDN"] for r in rows if r["Whale"] == "1"}
@@ -199,6 +203,15 @@ def pulses(rows):
     next_one(rows, lambda r: None if r["Whale"] == "1" else (r["Tag"], r["nClicks"]), names)
     for r in rows:
         r.update({n: repr(float(r[n]) * 1.1) for n in names if r["Whale"] != "1" and r[n] not in ("", "0", "0.0")})
+
+
+def another_whale(lines):
+    """whale 2 made these codas of the wearer"""
+    def change(rows):
+        for r in rows:
+            if r["from"] in lines:
+                r.update(Whale="2", Focal="0.0", IDN="0")
+    return change
 
 
 def skipped_seconds(rows):
@@ -228,6 +241,7 @@ def changes(rows):
     pairs, at = module("tools/coda_pairs.py"), {r["#"]: r for r in rows}
     links = [(r["line"], r["other_line"]) for r in pairs.listed("S19A")]
     both = {n for two in links if all(at[n]["Whale"] == "1" for n in two) for n in two}
+    late = {r["#"] for r in rows if r["Tag"] == "sw106a" and float(r["TsTo"]) > 30625}
     joined = mended(rows, True)
     return {
         "s19a-click-twice": [mended(rows, False)],
@@ -236,9 +250,9 @@ def changes(rows):
         "coda-two-dates": [two_dates],
         "coda-second-tag": [without(pairs.second("S19A")), without(fewer(rows, links))],
         "s19a-hour-early": [hour_early],
+        "coda-two-wearers": [without(both), another_whale(both)],
+        "coda-after-tag-off": [without(late), another_whale({n for n in late if at[n]["Whale"] == "1"})],
         "coda-numbers-restart": [numbers_restart],
-        "coda-two-wearers": [without(both)],
-        "coda-after-tag-off": [lambda rows: [r for r in rows if r["Tag"] != "sw106a" or float(r["TsTo"]) <= 30625]],
         "s19a-133b-focal": [a_wearer, lambda rows: [r for r in rows if r["Focal"]]],
         "coda-loudness-label": [wearer],
         "coda-ipi-of-others": [pulses],
@@ -297,40 +311,56 @@ class Table:
 # ---- the runs
 
 class Runs:
-    """Runs the program again and again. If it refuses to write over its own files, those that it created are removed before the next run"""
+    """Runs the program again and again. {out} in its arguments is a folder of this tool that is empty at the start of every run. Nothing else is removed"""
     def __init__(self, command, folder, limit):
-        self.command, self.folder, self.limit, self.n, self.made, self.clear = command, Path(folder), limit, 0, set(), False
+        self.folder, self.limit, self.n, self.written = Path(folder), limit, 0, set()
+        self.out = self.folder / "out"
+        self.command = [command[0], *(x.replace("{out}", str(self.out)) for x in command[1:])]
 
-    def __call__(self, swap=None, hashes=None, fast=False):
+    def __call__(self, swap=None, hashes=None, fast=False, limit=None):
         """How the run ended, what the program printed, the files that it opened and the text of those that it wrote. With a fast clock a running time
         that the program prints is another one, also if the run takes as long as the one before"""
-        for path in sorted(self.made, key=len, reverse=True) if self.clear else ():
-            if os.path.isdir(path) and not os.path.islink(path):
-                if not os.listdir(path):
-                    os.rmdir(path)
-            elif os.path.lexists(path):
-                os.unlink(path)
-        for name, text in (("log", ""), ("made", ""), ("hashes.json", json.dumps(hashes or {})), ("swap.json", json.dumps(dict(copies=swap or {}, fast=fast)))):
+        if self.out.exists():
+            shutil.rmtree(self.out)
+        self.out.mkdir()
+        for name, text in (("log", ""), ("hashes.json", json.dumps(hashes or {})), ("swap.json", json.dumps(dict(copies=swap or {}, fast=fast, written=sorted(self.written))))):
             (self.folder / name).write_text(text, encoding="utf-8")
         stamp, start, isolated = (self.folder / "swap.json").stat().st_mtime_ns, time.monotonic(), ["-I"] if sys.flags.isolated else []
         call = [sys.executable, *isolated, "-B", str(HERE), "--child", *(str(self.folder / n) for n in ("log", "hashes.json", "swap.json")), *self.command]
         with subprocess.Popen(call, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf-8", errors="replace",
                               env={"PYTHONHASHSEED": "0"} | os.environ, start_new_session=True) as p:     # a set then has the same order in every run
             try:
-                out, err = p.communicate(timeout=self.limit)
+                out, err = p.communicate(timeout=limit or self.limit)
             except BaseException as stopped:                       # the program may have started others
                 os.killpg(p.pid, signal.SIGKILL)
                 p.communicate()
                 if not isinstance(stopped, subprocess.TimeoutExpired):
                     raise
-                out, err = "", f"no end after {self.limit:g} s"
+                out, err = "", f"no end after {limit or self.limit:g} s"
         self.n += 1
-        self.made |= {*(self.folder / "made").read_text(encoding="utf-8", errors="surrogateescape").splitlines()}
         opened, files = {*(self.folder / "log").read_text(encoding="utf-8", errors="surrogateescape").splitlines()}, {}
         for path in (Path(n) for n in sorted(opened) if n.startswith(os.sep) and not n.startswith("/dev/")):
-            if self.folder not in path.parents and path.suffix != ".pyc" and path.is_file() and path.stat().st_mtime_ns > stamp:
+            own = self.folder in path.parents
+            if (not own or self.out in path.parents) and path.suffix != ".pyc" and path.is_file() and path.stat().st_mtime_ns > stamp:
                 files[str(path)] = content(path.read_bytes())
+                self.written |= set() if own else {str(path)}
         return dict(code=p.returncode, out=out, err=err, opened=opened, files=files, seconds=time.monotonic() - start)
+
+    def put_back(self, rerun, plain, again):
+        """One more run on the published table, so that the files outside {out} hold those numbers again. Returns what is wrong afterwards: whether that run
+        stopped, and each file that is not as the first run left it. A temporary file with another name in every run is passed over"""
+        r = self()
+        wrong = [f"the last run on the published table stopped: {last(r)}"] if r["code"] != 0 else []
+        for path in sorted(self.written):
+            first, now = plain["files"].get(path), content(Path(path).read_bytes()) if os.path.isfile(path) else None
+            if first is None:
+                if now is not None and rerun.TEMP.sub("tmp", path) not in {rerun.TEMP.sub("tmp", n) for n in plain["files"]}:
+                    wrong.append(f"{path}: the first run did not write it")
+            elif now is None:
+                wrong.append(f"{path}: gone")
+            elif differ(rerun, *(dict(out="", files={path: x}) for x in (first, now, again["files"].get(path, first)))):
+                wrong.append(f"{path}: not as after the first run")
+        return wrong
 
 
 def beside(opened, copies, rows):
@@ -398,20 +428,18 @@ def last(r):
 
 
 def differ(rerun, plain, new, again):
-    """Pairs of lines that differ, and how many lines are left out because they differ between two runs on the published table as well"""
-    pairs, chance, (a, b, c) = [], 0, (rerun.texts(r) for r in (plain, new, again))
+    """Pairs of lines that differ, without the lines that differ between the two runs on the published table as well"""
+    pairs, (a, b, c) = [], (rerun.texts(r) for r in (plain, new, again))
     for name in sorted({*a, *b}):
         x, y, z = (rerun.lines(flat(t.get(name, ""))) for t in (a, b, c))
         if len(x) == len(y) == len(z):
-            chance += sum(p != r for p, r in zip(x, z))
             pairs += [(p, q) for p, q, r in zip(x, y, z) if p != q and p == r]
             continue
         noise = {*x} ^ {*z}
-        chance += len({*x} - {*z})
         for kind, i, j, k, m in difflib.SequenceMatcher(None, x, y, autojunk=False).get_opcodes():
             if kind != "equal":
                 pairs += aligned(rerun, *([line for line in side if line not in noise] for side in (x[i:j], y[k:m])))
-    return pairs, chance
+    return pairs
 
 
 def shape(rerun, line):
@@ -425,6 +453,13 @@ def aligned(rerun, p, q):
     for _, i, j, k, m in difflib.SequenceMatcher(None, *shapes, autojunk=False).get_opcodes():
         pairs += [(p[i + n] if i + n < j else "", q[k + n] if k + n < m else "") for n in range(max(j - i, m - k))]
     return pairs
+
+
+def timed(rerun, p, q):
+    """Do the lines of the two runs on the published table differ only by a running time? In the second, with the fast clock, it is some ten times as long"""
+    numbers = [[float(n) for n in rerun.NUMBER.findall(line)] for line in (p, q)]
+    return (shape(rerun, p) == shape(rerun, q) and re.search(r"(?i)(?<![a-z])(s|secs?|seconds?|ms|mins?|minutes?|h|hours?|took|elapsed|runtime|time)(?![a-z])", p.replace("_", " "))
+            is not None and all(u == v or u == 0 < v or 2 <= v / u <= 40 for u, v in zip(*numbers)))
 
 
 def words(rerun, line):
@@ -468,14 +503,38 @@ WHAT = dict(word="a word such as held or true", p="a p across .05, .025 or .01",
 def judge(rerun, plain, r, again):
     if r["code"] != 0:
         return dict(result="stops", note=last(r))
-    pairs = [*dict.fromkeys(differ(rerun, plain, r, again)[0])]    # a line that is printed and also written to a file counts once
+    pairs = [*dict.fromkeys(differ(rerun, plain, r, again))]       # a line that is printed and also written to a file counts once
     if not pairs:
         return dict(result="same")
     kinds, size, order, whole = weigh(rerun, pairs)
     return dict(result="changes", kinds=kinds, size=size, whole=whole, lines=len(pairs), most=[[p.strip(), q.strip()] for p, q in order[:3]])
 
 
+def compared(rerun, plain, again):
+    """What two runs on the published table show about the comparison: notes for the report, and the reasons why a fault that changes nothing is not settled"""
+    both, notes, doubts = {*rerun.texts(plain)} & {*rerun.texts(again)}, [], []               # the files that both wrote. "" is what they printed
+    first, second = ({**r, "files": {n: x for n, x in r["files"].items() if rerun.TEMP.sub("tmp", n) in both}} for r in (plain, again))
+    apart = differ(rerun, first, second, first)                    # all lines there that are not the same in the two
+    chance = [two for two in apart if not timed(rerun, *two)]
+    if sum(line.strip() != "" for x in rerun.texts(first).values() for line in rerun.lines(flat(x))) <= sum(p.strip() != "" for p, _ in apart):
+        sys.exit("The program prints nothing, and writes nothing to a file that Python opens, that is the same in two runs. So there is nothing to compare. Nothing was tried.")
+    if times := len(apart) - len(chance):
+        notes.append(f"Running times are left out, here {times} line{'s' * (times > 1)}.")
+    if chance:
+        doubts.append("{} of its lines differ between two runs on the published table, and not as a running time does. They are left out:\n      {}\n   -> {}\n"
+                      "      Do: give the program a fixed seed, or leave the time of day out, and try again".format(len(chance), *cut(*chance[0])))
+    if kept := sorted({n.removeprefix(KEPT) for n in again["opened"] if n.startswith(KEPT)} | plain["files"].keys() - first["files"].keys()):
+        doubts.append(f"its second run did not write this again, or read it before that, so a repair may not reach it:\n      {', '.join(kept[:3])}\n"
+                      "      Do: let it write to {out}, where each run finds an empty folder, under the same name in every run")
+    if "[another program]" in plain["opened"]:
+        doubts.append("it starts another program, and what that one reads stays as published.\n      Do: try the other program by itself")
+    return notes, doubts
+
+
 # ---- the report
+
+NOT_BACK = "NOT RESTORED. What your program wrote can hold numbers of a repaired table. Run it once more by itself and look at these:\n  "
+
 
 def said(r):
     if r["result"] == "same":
@@ -499,7 +558,7 @@ def strength(r):
     return r["result"] == "changes", *(k in r.get("kinds", ()) for k in WHAT), not r.get("whole"), r.get("size", 0)
 
 
-def report(program, run, seconds, whole, found, unused, elsewhere, known, notes):
+def report(program, run, seconds, whole, found, elsewhere, doubts, known, notes):
     order = sorted(found, key=lambda f: strength(found[f]), reverse=True)
     print(f"{program}: {run} runs of about {seconds:.1f} s")
     for note in notes:
@@ -519,14 +578,17 @@ def report(program, run, seconds, whole, found, unused, elsewhere, known, notes)
             if "otherwise" in found[f]:
                 print(f"      {OTHERWISE[f][0].upper()}{OTHERWISE[f][1:]}: {said(found[f]['otherwise'])}")
             print(f"      Do: {known[f]['do']}")
-    quiet = {f: found[f]["why"] for f in order if found[f]["result"] == "same"} | dict.fromkeys(unused, "the program does not use who called")
+    quiet = {f: found[f]["why"] for f in order if found[f]["result"] == "same"}
     if still := [f for f in quiet if f in elsewhere]:
         print("\nNothing changes, but another table that your program opens has the same fault, and that table stayed as published")
         for f in still:
             print(f"  {f}: {short(elsewhere[f])}\n      Do: {known[f]['do']}")
-    if settled := [f"# fault {f}: {why} (try_faults.py, {datetime.date.today()})" for f, why in quiet.items() if f not in elsewhere]:
+    rest = [f for f in quiet if f not in elsewhere]
+    if rest and doubts:
+        print("\n  ".join(["\nNothing changes that the tool can compare, and that does not settle these:", ", ".join(rest), *(f"Because {x}" for x in doubts)]))
+    elif rest:
         print("\nSettled. tools/answer_faults.py takes these lines as answers:")
-        print("\n".join(settled))
+        print("\n".join(f"# fault {f}: {quiet[f]} (try_faults.py, {datetime.date.today()})" for f in rest))
 
 
 def main():
@@ -544,7 +606,7 @@ def main():
     known = {r["id"]: r for r in listed if "S19A" in r["sources"].split()}
     able = [*RIGHT, *CALLED, *DOUBT]
     if a.list:
-        for title, group in (("It puts these right", RIGHT), ("These too, if your program uses who called", CALLED), ("In doubt: it changes them to see whether your program uses them", DOUBT),
+        for title, group in (("It puts these right", RIGHT), ("These too, they concern who called", CALLED), ("In doubt: it changes them to see whether your program uses them", DOUBT),
                              ("It cannot try these, please read them", [f for f in known if f not in able])):
             print("\n  ".join([title, *(f"{f}: {known[f]['fault']}" for f in group)]) + "\n")
         return
@@ -567,34 +629,29 @@ def main():
         if not copies:
             sys.exit("The program did not open the published table of S19A where this tool can see it, so nothing was tried. See tools/try-faults.md.")
         again = run(fast=True)
-        if again["code"] != 0 and run.made:                        # it may refuse to write over what it wrote
-            run.clear = True
-            again = run(fast=True)
         if again["code"] != 0:
-            sys.exit(f"The program ran once and stops when it runs again: {last(again)}")
+            sys.exit(f"The program ran once and stops when it runs again: {last(again)}\nIf it does not write over its own files, give it {{out}} as the folder to write "
+                     "to. Each run then finds an empty one. Nothing was tried and nothing removed.")
         if not any(os.path.realpath(n) in copies for n in again["opened"]):
             sys.exit("The program did not open the table a second time. Does it keep a copy of its own? Remove that and switch it off, then try again.")
         table = Table(copies)
-        change, notes = changes(table.rows), []
-        if chance := differ(rerun, plain, again, again)[1]:
-            notes.append(f"Lines that differ between two runs on the published table are left out, here {chance}: running times, or numbers drawn without a fixed seed.")
-        if "[another program]" in plain["opened"]:
-            notes.append("your program starts another program. What that one reads stays as published.")
+        change, (notes, doubts) = changes(table.rows), compared(rerun, plain, again)
         others = beside(plain["opened"], copies, listed)
         if others:
             sources = " ".join(sorted({n.split("/")[0] for n in others}))
             notes.append(f"your program also opens {short(others)}. What it takes from there stays as published. See tools/known_faults.py {sources}")
-        found, ways, unused, whole, called = {}, {}, [], None, (*CALLED, "s19a-133b-focal", "coda-loudness-label")
+        found, ways, whole, wrong = {}, {}, None, []
 
         def attempt(*repairs, why=None):
             """why: the answer that goes into the report if nothing changes"""
             r = judge(rerun, plain, run(*table.write(repairs, folder)), again)
             return r | dict(why=why) if why and r["result"] == "same" else r
         try:
-            if any(f in called for f in only) and attempt(callers)["result"] == "same":
-                unused = [f for f in only if f in called]
-            tried = [f for f in only if f not in unused]
-            for f in tried:
+            one_row = run(*table.write([lambda rows: rows[:1]], folder), limit=min(a.limit, 3 * plain["seconds"] + 10))
+            if judge(rerun, plain, one_row, again)["result"] == "same":
+                sys.exit("With a table of one row your program still says the same. So this tool would not see a repair either, and nothing was tried. Perhaps the table is read by "
+                         "something other than Python, the numbers come from a copy, or the program says only a verdict.")
+            for f in only:
                 ways[f], *second = change[f]
                 found[f] = attempt(ways[f], why="with other values there nothing changes" if f in DOUBT else "put right, it changes nothing here")
                 if second and found[f]["result"] != "same":
@@ -602,19 +659,25 @@ def main():
                     if f in EITHER and (other["result"] == "stops", strength(other)) < (found[f]["result"] == "stops", strength(found[f])):
                         ways[f] = second[0]                        # with the others together goes the way that changes less
                     found[f] = other if f in EITHER and other["result"] == "same" else found[f] | dict(otherwise=other)
-            fixes = [f for f in able if f in tried and f not in DOUBT and found[f]["result"] != "stops"]       # one that stops the program would hide the others
+            fixes = [f for f in able if f in only and f not in DOUBT and found[f]["result"] != "stops"]       # one that stops the program would hide the others
             if len(fixes) > 1:
-                whole = attempt(*(ways[f] for f in fixes)) | dict(without=[f for f in tried if f not in DOUBT and f not in fixes])
+                whole = attempt(*(ways[f] for f in fixes)) | dict(without=[f for f in only if f not in DOUBT and f not in fixes])
         finally:
-            if plain["files"]:                                     # what the program writes is left as the published table gives it
-                run()
-    elsewhere = {f: names for f in (*found, *unused) if (names := [n for n, columns in others.items() if shares(known[f], n, columns, table.fields)])}
-    report(a.program, run.n, plain["seconds"], whole, found, unused, elsewhere, known, notes)
+            if run.written and (wrong := run.put_back(rerun, plain, again)):
+                print(NOT_BACK + "\n  ".join(wrong), file=sys.stderr, flush=True)      # also if something else went wrong and there is no report
+    elsewhere = {f: names for f in found if (names := [n for n, columns in others.items() if shares(known[f], n, columns, table.fields)])}
+    report(a.program, run.n, plain["seconds"], whole, found, elsewhere, doubts, known, notes)
     if not a.only:
         print(f"\nIt cannot try these, please read them with tools/known_faults.py S19A: {', '.join(f for f in known if f not in able)}")
+    if run.written:
+        kept = len(run.written & plain["files"].keys())
+        print("\n" + (NOT_BACK + "\n  ".join(wrong) if wrong else "The last run was on the published table again, and what your program wrote is as after its first run: "
+                      f"{kept} file{'s' * (kept != 1)}."))
     if a.json:
         a.json.write_text(json.dumps(dict(program=a.program, arguments=a.arguments, runs=run.n, seconds=plain["seconds"], notes=notes, together=whole, faults=found,
-                                          unused=unused, elsewhere=elsewhere), indent=1), encoding="utf-8")
+                                          elsewhere=elsewhere, doubts=doubts, files=dict(written=len(run.written), wrong=wrong)), indent=1), encoding="utf-8")
+    if wrong:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

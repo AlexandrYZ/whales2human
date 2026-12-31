@@ -18,6 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+READS = {"61", "101"}                                               # commands of the lot that read in their output folder what another program wrote there
 SEEN = {"3", "4", "5", "10", "13", "14", "15", "16", "17"}           # commands of T-4592 that the tool had run before the plan
 TRIED = ("s19a-click-twice", "s19a-joined-codas", "dialogue-lost-clicks", "coda-two-dates", "coda-second-tag", "s19a-hour-early", "coda-numbers-restart",
          "coda-two-wearers", "s19a-133b-focal", "coda-after-tag-off", "coda-loudness-label", "coda-ipi-of-others", "coda-shared-click", "s06-skipped-seconds")
@@ -59,8 +60,7 @@ def run(names, out, part="1/1"):
         to = out / f"{r['n']}.json"
         if to.exists():
             continue
-        folder = out / r["n"]
-        folder.mkdir(exist_ok=True)
+        folder = out / r["n"] if r["n"] in READS else "{out}"          # {out}: an empty folder of the tool in each run
         arguments = [x.replace("$D", str(Path(names).resolve())).replace("$O", str(folder)) for x in r["arguments"].split()]
         only = ["--only", r["only"]] if r["only"] else []
         p = subprocess.run([sys.executable, "tools/try_faults.py", "--limit", "120", "--json", str(to), *only, r["program"], *arguments], cwd=ROOT,
@@ -82,7 +82,7 @@ def count(out):
     left, settled, seconds, only_together = [], collections.Counter(), [], []
     for r in rows("experiments/try-faults/lot.csv"):
         d = json.loads((Path(out) / f"{r['n']}.json").read_text(encoding="utf-8"))
-        found = {f: x["result"] for f, x in d.get("faults", {}).items()} | dict.fromkeys(d.get("unused", ()), "not used")
+        found = {f: x["result"] for f, x in d.get("faults", {}).items()}
         elsewhere = d.get("elsewhere", {})
         table.append([r["n"], r["lot"], r["program"], r["arguments"], r["audit"], *(found.get(f, "") + " +" * (f in elsewhere) for f in TRIED),
                       (d.get("together") or {}).get("result", ""), d.get("runs", ""), f"{d['seconds']:.1f}" if "seconds" in d else ""])

@@ -146,21 +146,22 @@ Path(sys.argv[2] + ".png").write_bytes(b"\\xff\\xd8")
         self.assertEqual([files[str(self.home / n)] for n in ("out", "out.2")], ["one", "two"])
         self.assertFalse(any(c.isdigit() for c in files[str(self.home / "out.png")]))
 
-    def test_only_what_the_program_created_is_removed(self):
-        kept = self.home / "out"
-        kept.mkdir()
-        (kept / "mine.txt").write_text("mine")
-        run = self.runs("""
-new = Path(sys.argv[2]) / "new"
-new.mkdir()
-open(new / "x.txt", "x").write("x")
-Path(sys.argv[2], "mine.txt").open("a").close()
-""", kept)
-        self.assertEqual([run()["code"], run()["code"]], [0, 1])
-        run.clear = True
-        self.assertEqual(run()["code"], 0)
-        self.assertEqual((kept / "mine.txt").read_text(), "mine")
-        self.assertEqual((kept / "new" / "x.txt").read_text(), "x")
+    def test_the_folder_of_the_tool_is_empty_in_every_run_and_nothing_else_is_removed(self):
+        text = """
+to = Path(sys.argv[2])
+to.mkdir()
+open(to / "x.txt", "x").write("x")
+print(to)
+"""
+        run, there = self.runs(text, "{out}/new"), self.runs(text, self.home / "new")
+        first, second = run(), run()
+        self.assertEqual((first["code"], second["code"]), (0, 0), second["err"])
+        self.assertEqual([*first["files"].values()], ["x"])
+        self.assertEqual((first["out"], first["files"], run.written), (second["out"], second["files"], set()))
+        self.assertTrue(Path(first["out"].strip()).is_relative_to(self.work))
+        self.assertEqual([there()["code"], there()["code"], there()["code"]], [0, 1, 1])
+        self.assertEqual((self.home / "new" / "x.txt").read_text(), "x")
+        self.assertEqual(there.written, {str(self.home / "new" / "x.txt")})
 
     def test_a_set_has_one_order_in_all_runs(self):
         run = self.runs("print({str(n) for n in range(50)})")
@@ -178,14 +179,21 @@ class TheComparison(unittest.TestCase):
         return t.differ(RERUN, *(dict(out=x, files={}) for x in texts))
 
     def test_lines_that_differ_by_chance_are_left_out(self):
-        self.assertEqual(self.compare("a 1\nb 2\n", "a 3\nb 4\n", "a 1\nb 9\n"), ([("a 1", "a 3")], 1))
-        self.assertEqual(self.compare("a 1\n", "a 1\n", "a 1\n"), ([], 0))
+        self.assertEqual(self.compare("a 1\nb 2\n", "a 3\nb 4\n", "a 1\nb 9\n"), [("a 1", "a 3")])
+        self.assertEqual(self.compare("a 1\nb 2\n", "a 3\n", "a 1\nb 9\n"), [("a 1", "a 3")])
+        self.assertEqual(self.compare("a 1\n", "a 1\n", "a 1\n"), [])
+
+    def test_a_running_time_is_ten_times_as_long_with_the_fast_clock(self):
+        for p, q, yes in (("took 0.35 s", "took 3.42 s", True), ("elapsed_s: 0.0", "elapsed_s: 0.3", True), ("8 tags in 1.2 seconds", "8 tags in 13 seconds", True),
+                          ("p = 0.03", "p = 0.3", False), ("gap 1.2 s", "gap 1.3 s", False), ("p = 0.03 in 2 s", "p = 0.04 in 20 s", False), ("took 2 s", "took 2 s, slow", False)):
+            with self.subTest(p):
+                self.assertEqual(t.timed(RERUN, p, q), yes)
 
     def test_a_line_more_does_not_move_the_others(self):
-        self.assertEqual(self.compare("a 1\nb 2\n", "new\na 1\nb 2\n", "a 1\nb 2\n")[0], [("", "new")])
+        self.assertEqual(self.compare("a 1\nb 2\n", "new\na 1\nb 2\n", "a 1\nb 2\n"), [("", "new")])
 
     def test_lines_that_say_the_same_stand_side_by_side(self):
-        self.assertEqual(self.compare("dates 1\nclicks 2\ngaps 3\n", "clicks 5\ngaps 6\n", "dates 1\nclicks 2\ngaps 3\n")[0],
+        self.assertEqual(self.compare("dates 1\nclicks 2\ngaps 3\n", "clicks 5\ngaps 6\n", "dates 1\nclicks 2\ngaps 3\n"),
                          [("dates 1", ""), ("clicks 2", "clicks 5"), ("gaps 3", "gaps 6")])
 
     def test_what_kind_of_change_it_is(self):
@@ -196,7 +204,7 @@ class TheComparison(unittest.TestCase):
         self.assertFalse(whole)
         for now in ("SUPPORTED", "NOT_SHOWN"):
             self.assertEqual(t.weigh(RERUN, [("VERDICT: NOT_SUPPORTED", f"VERDICT: {now}")])[0], ["word"])
-        self.assertEqual(self.compare("dates 1\nVERDICT: NOT_SUPPORTED\n", "VERDICT: SUPPORTED\n", "dates 1\nVERDICT: NOT_SUPPORTED\n")[0],
+        self.assertEqual(self.compare("dates 1\nVERDICT: NOT_SUPPORTED\n", "VERDICT: SUPPORTED\n", "dates 1\nVERDICT: NOT_SUPPORTED\n"),
                          [("dates 1", ""), ("VERDICT: NOT_SUPPORTED", "VERDICT: SUPPORTED")])
 
     def test_whether_only_whole_numbers_change(self):
@@ -216,11 +224,11 @@ class TheComparison(unittest.TestCase):
     def test_a_json_text_is_compared_value_by_value(self):
         was = json.dumps({"dates": {"2015-03-02": {"n": 4}, "2015-03-19": {"n": 5}}, "test": {"p_value": .04, "sizes": [1, 2]}, "all": [{"held": True}]}, indent=2)
         now = json.dumps({"dates": {"2015-03-19": {"n": 5}}, "test": {"p_value": .2, "sizes": [1, 3]}, "all": [{"held": False}]}, indent=1)
-        pairs, _ = self.compare(was, now, was)
+        pairs = self.compare(was, now, was)
         self.assertEqual(sorted(pairs), [("all[0].held: true", "all[0].held: false"), ("dates.2015-03-02.n: 4", ""), ("test.p_value: 0.04", "test.p_value: 0.2"),
                                          ("test.sizes: [1, 2]", "test.sizes: [1, 3]")])
         self.assertEqual(t.weigh(RERUN, pairs)[0], ["word", "p"])
-        self.assertEqual(self.compare(json.dumps({"n": 1}), json.dumps({"n": 1}, indent=4), json.dumps({"n": 1})), ([], 0))
+        self.assertEqual(self.compare(json.dumps({"n": 1}), json.dumps({"n": 1}, indent=4), json.dumps({"n": 1})), [])
         self.assertEqual([t.flat(x) for x in ("[1", "no {json}", "3", "")], ["[1", "no {json}", "3", ""])
 
     def test_the_name_of_a_p_in_a_json_text(self):
@@ -246,11 +254,6 @@ class TheRepairs(unittest.TestCase):
         t.numbers_restart(self.rows)
         self.assertEqual([r["Whale"] for r in self.rows], ["1", "102", "1", "202", "203", "1", "102", "103"])
 
-    def test_the_order_and_the_number_of_the_callers_change(self):
-        t.callers(self.rows)                                          # 1 2 1 2 3 and 1 2 3 move by one row, then the first of the wearer's goes to whale 2
-        self.assertEqual([r["Whale"] for r in self.rows], ["2", "2", "2", "3", "1", "2", "3", "1"])
-        self.assertEqual([r["Focal"] == "1.0" for r in self.rows], [r["Whale"] == "1" for r in self.rows])
-
     def test_the_pulse_intervals_of_others_change_in_order_and_size(self):
         t.pulses(self.rows)
         self.assertEqual([r["IPI1"] for r in self.rows[:3]], ["0.5", repr(3.5 * 1.1), "2.5"])
@@ -260,6 +263,10 @@ class TheRepairs(unittest.TestCase):
         t.wearer(self.rows)
         self.assertEqual([(r["Whale"], r["Focal"], r["IDN"]) for r in self.rows[:3]], [("2", "0.0", "0"), ("1", "1.0", "5"), ("2", "0.0", "0")])
         self.assertEqual(self.rows[4]["Whale"], "3")
+
+    def test_codas_of_the_wearer_that_another_whale_made(self):
+        t.another_whale({2, 4})(self.rows)
+        self.assertEqual([(r["Whale"], r["Focal"], r["IDN"]) for r in self.rows], [("2", "0.0", "0")] * 4 + [("3", "0.0", "0"), ("1", "1.0", "5"), ("2", "0.0", "0"), ("3", "0.0", "0")])
 
     def test_of_two_rows_the_one_from_the_tag_with_fewer_rows(self):
         self.assertEqual(collections.Counter(r["Tag"] for r in self.rows), {"sw078a": 5, "sw061b": 3})
@@ -293,11 +300,20 @@ class TheWhole(Folder):
         easy = {f: [lambda rows: None] for f in (*t.RIGHT, *t.CALLED, *t.DOUBT)} | {
             "coda-two-dates": [t.two_dates], "coda-second-tag": [t.without({8, 9}), t.without({4, 5})], "coda-numbers-restart": [t.numbers_restart],
             "coda-loudness-label": [t.wearer]} | more
-        out, data = io.StringIO(), self.table.read_bytes()
+        self.out, self.err, data = io.StringIO(), io.StringIO(), self.table.read_bytes()
         with mock.patch.multiple(t, SHA=hashlib.sha256(data).hexdigest(), SIZE=len(data), changes=lambda rows: easy), \
-                mock.patch.object(sys, "argv", ["try_faults.py", *map(str, arguments)]), contextlib.redirect_stdout(out):
+                mock.patch.object(sys, "argv", ["try_faults.py", *map(str, arguments)]), contextlib.redirect_stdout(self.out), contextlib.redirect_stderr(self.err):
             t.main()
-        return out.getvalue()
+        return self.out.getvalue()
+
+    def not_restored(self, *arguments, **more):
+        """The same where the tool ends with status 1 and says that the files are not restored: what it printed, and the reasons"""
+        with self.assertRaises(SystemExit) as stop:
+            self.main(*arguments, **more)
+        self.assertEqual(stop.exception.code, 1)
+        head, reasons = self.out.getvalue().split(t.NOT_BACK)
+        self.assertEqual(self.err.getvalue().strip(), (t.NOT_BACK + reasons).strip())
+        return head, reasons.strip().split("\n  ")
 
     DAYS = """
 rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))
@@ -308,6 +324,7 @@ Path(sys.argv[2]).write_text(f"{len({r['Date'] for r in rows})} days, {len(rows)
         out = self.home / "out.txt"
         text = self.main(self.program(self.DAYS), self.table, out)
         self.assertEqual(out.read_text(), "3 days, 8 codas\n")
+        self.assertIn("The last run was on the published table again, and what your program wrote is as after its first run: 1 file.", text)
         self.assertIn("All repairs together: changes only whole numbers by up to 33.3%", text)
         self.assertIn("If of the two rows the one from the tag with fewer rows is left out: changes only whole numbers by up to 25.0%, in 1 line", text)
         self.assertIn("3 days, 8 codas\n   -> 2 days, 8 codas", text)
@@ -329,6 +346,16 @@ print(len(days), "codas")
             program = self.program(f"print(sum(r['TsTo'] not in {left_out} for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'))))")
             with self.subTest(settled):
                 self.assertEqual(answer_faults.answered("coda-second-tag", self.main("--only", "coda-second-tag", program, self.table)), settled)
+
+    def test_a_fault_about_the_caller_is_settled_for_a_program_that_does_not_use_the_caller(self):
+        """The first way leaves the rows out, so every program that counts rows changes. The second leaves them and changes only their caller"""
+        ways = {f: [t.without({2, 4}), t.another_whale({2, 4})] for f in ("coda-two-wearers", "coda-after-tag-off")}
+        for what, settled in (("r['nClicks'] == '3'", True), ("r['Whale'] == '1'", False), ("r['Focal'] == '1.0'", False), ("r['IDN'] == '5'", False)):
+            program = self.program(f"print(sum({what} for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'))), 'codas')")
+            with self.subTest(what):
+                text = self.main("--only", ",".join(ways), program, self.table, **ways)
+                self.assertEqual([answer_faults.answered(f, text) for f in ways], [settled] * 2)
+                self.assertEqual("if the rows stay and another whale made them, nothing changes" in text, settled)
 
     def test_a_second_way_that_is_not_as_good_is_shown_and_settles_nothing(self):
         program = self.program("print(len(open(sys.argv[1], encoding='utf-8').readlines()) - 1, 'codas')")
@@ -354,11 +381,90 @@ print(len(days), "codas")
             "coda-two-dates": ("same", "put right, it changes nothing here")})
         self.assertEqual(faults["s19a-joined-codas"]["otherwise"], {"result": "same", "why": "if the rows are left out, nothing changes"})
 
-    def test_a_program_that_only_counts_the_codas_of_the_wearer_uses_who_called(self):
-        program = self.program("print(sum(r['Whale'] == '1' for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'))), 'codas of the wearer')")
-        self.assertNotIn("does not use who called", self.main("--only", "coda-after-tag-off,coda-two-wearers", program, self.table))
+    def test_each_fault_is_settled_by_a_run_of_its_own_repair(self):
+        every, tried = (*t.RIGHT, *t.CALLED, *t.DOUBT), []
         program = self.program("print(sum(r['nClicks'] == '3' for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'))), 'codas of three clicks')")
-        self.assertIn("does not use who called", self.main("--only", "coda-after-tag-off,coda-two-wearers", program, self.table))
+        text = self.main(program, self.table, **{f: [lambda rows, f=f: tried.append(f)] for f in every})
+        self.assertEqual(tried, [*every, *t.RIGHT, *t.CALLED])        # one at a time, then together those that are not in doubt
+        self.assertEqual([f for f in every if not answer_faults.answered(f, text)], [])
+        self.assertIn(f": {2 + 1 + len(every) + 1} runs of about", text)       # the control with one row, and all together
+
+    def test_a_count_of_the_empty_fields_is_not_settled(self):
+        """As on sw133b, where the field is empty in all rows and no caller is whale 1. To move the other callers changes nothing there"""
+        rows = [*csv.DictReader(io.StringIO(invented().decode("utf-8")))]
+        for r in rows[5:]:
+            r.update(Focal="", Whale=str(int(r["Whale"]) + 1), IDN="0")
+        with open(self.table, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, FIELDS, lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+        program = self.program("print(sum(not r['Focal'] for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'))), 'empty fields')")
+        text = self.main("--only", "s19a-133b-focal,coda-loudness-label", program, self.table, **{"s19a-133b-focal": [t.a_wearer, lambda rows: [r for r in rows if r["Focal"]]]})
+        self.assertIn("s19a-133b-focal: changes only whole numbers by up to 100.0%, in 1 line", text)
+        self.assertIn("If the tag is left out: changes only whole numbers by up to 100.0%, in 1 line", text)
+        self.assertEqual([answer_faults.answered(f, text) for f in ("s19a-133b-focal", "coda-loudness-label")], [False, True])
+
+    def test_a_program_that_refuses_to_write_over_its_file_ends_the_trial_and_the_file_stays(self):
+        out, real = self.home / "out.txt", t.Runs.__call__
+        program = self.program("rows = open(sys.argv[1]).readlines(); open(sys.argv[2], 'x').write('of the first run'); print(len(rows))")
+
+        def replaced(run, *a, **k):
+            r = real(run, *a, **k)
+            if run.n == 1:                                            # another process puts a file of its own at the same place
+                out.unlink()
+                out.write_text("of another process")
+            return r
+        for call, stays in ((real, "of the first run"), (replaced, "of another process")):
+            with self.subTest(stays), mock.patch.object(t.Runs, "__call__", call):
+                out.unlink(missing_ok=True)
+                with self.assertRaises(SystemExit) as stop:
+                    self.main(program, self.table, out)
+                self.assertIn("FileExistsError", str(stop.exception))
+                self.assertIn("give it {out} as the folder to write to", str(stop.exception))
+                self.assertEqual(out.read_text(), stays)
+        text = self.main("--only", "coda-two-dates", program, self.table, "{out}/out.txt")
+        self.assertTrue(answer_faults.answered("coda-two-dates", text))
+        self.assertIn(": 4 runs of about", text)                      # nothing to put back
+        self.assertNotIn("The last run", text)
+        self.assertEqual(out.read_text(), "of another process")
+
+    def test_it_says_so_if_the_last_run_fails(self):
+        out, count, to = self.home / "out.txt", self.home / "count", self.home / "result.json"
+        count.write_text("0")
+        text, reasons = self.not_restored("--json", to, "--only", "coda-two-dates", self.program("""
+n = int(Path(sys.argv[3]).read_text()) + 1
+Path(sys.argv[3]).write_text(str(n))
+if n == 5: sys.exit("no space left")
+""" + self.DAYS), self.table, out, count)
+        self.assertIn("coda-two-dates: changes only whole numbers by up to 33.3%", text)
+        self.assertEqual(reasons, ["the last run on the published table stopped: no space left", f"{out}: not as after the first run"])
+        self.assertEqual(out.read_text(), "2 days, 8 codas\n")
+        self.assertEqual(json.loads(to.read_text(encoding="utf-8"))["files"], {"written": 2, "wrong": reasons})
+
+    def test_a_file_that_the_last_run_does_not_put_back_is_named_and_stays(self):
+        days = "n = len({r['Date'] for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'))}); print(n)\n"
+        for text, name, reason, now in (("Path(sys.argv[2], f'{max(n, 2)}.txt').write_text('x')", "2.txt", "the first run did not write it", "x"),
+                                        ("print(n, file=Path(sys.argv[2], 'all.txt').open('a'))", "all.txt", "not as after the first run", "3\n3\n1\n2\n3\n"),
+                                        ("to = Path(sys.argv[2], 'turn.txt')\nto.unlink() if n == 3 and to.exists() else to.write_text('x')", "turn.txt", "gone", None)):
+            with self.subTest(name):
+                _, reasons = self.not_restored("--only", "coda-two-dates", self.program(days + text), self.table, self.home)
+                self.assertEqual(reasons, [f"{self.home / name}: {reason}"])
+                self.assertEqual((self.home / name).read_text() if (self.home / name).exists() else None, now)
+
+    def test_a_temporary_file_with_another_name_in_every_run_is_passed_over(self):
+        text = self.main("--only", "coda-two-dates", self.program("import tempfile\nprint(len(open(sys.argv[1]).readlines())); Path(tempfile.mkdtemp(dir=sys.argv[2]), 'x').write_text('x')"),
+                         self.table, self.home)
+        self.assertIn("is as after its first run: 1 file.", text)
+
+    def test_the_file_is_put_back_also_if_the_tool_breaks_off(self):
+        out, seen = self.home / "out.txt", []
+
+        def breaks(rows):
+            seen.append(out.read_text())
+            raise ZeroDivisionError
+        with self.assertRaises(ZeroDivisionError):
+            self.main("--only", "coda-two-dates,coda-second-tag", self.program(self.DAYS), self.table, out, **{"coda-second-tag": [breaks]})
+        self.assertEqual((seen, out.read_text()), (["2 days, 8 codas\n"], "3 days, 8 codas\n"))
 
     def test_together_with_the_others_goes_the_way_that_changes_less(self):
         for tag, before, one_way, after in (("sw061b", 3, 1, 3), ("sw078a", 5, 5, 5)):                      # the first way leaves out two rows of sw061b, the second two of sw078a
@@ -388,15 +494,48 @@ print(len({{r["Date"] for r in rows}}), "days,", sum(r["Tag"] == "{tag}" for r i
         text = self.main("--only", "coda-two-dates", self.program("""
 import time
 from time import perf_counter
-start, began, days = time.time(), perf_counter(), {r["Date"] for r in csv.DictReader(open(sys.argv[1], encoding="utf-8"))}
-time.sleep(.1 if len(days) == 3 else .3)
+start, began, rows = time.time(), perf_counter(), list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))
+time.sleep(.1 if len({r["Date"] for r in rows}) == 3 else .3)
+print(len(rows), "codas")
 print(f"took {perf_counter() - began:.1f} s, {(time.time() - start) / 60:.3f} min")
 """), self.table)
-        self.assertIn("Lines that differ between two runs on the published table are left out, here 1: running times", text)
+        self.assertIn("NOTE: Running times are left out, here 1 line.", text)
         self.assertTrue(answer_faults.answered("coda-two-dates", text))
 
+    def test_what_changes_by_itself_settles_nothing(self):
+        """Where a line differs from run to run the tool cannot see a repair in it. Before, the fault was called settled all the same"""
+        reads = """
+rows = list(csv.DictReader(open(sys.argv[1], encoding='utf-8')))
+days = str(len({r['Date'] for r in rows}))
+print(len(rows), 'codas', flush=True)
+"""
+        keeps = reads + "keep = Path(sys.argv[2])\nif not keep.exists(): keep.write_text(days)\nprint(keep.read_text(), 'days')"
+        for text, why in ((reads + "import random\nprint('p =', random.random() / int(days))", "1 of its lines differ between two runs on the published table"),
+                          (reads + "import subprocess\nsubprocess.run([sys.executable, '-c', 'pass'])", "it starts another program"),
+                          (keeps, "its second run did not write this again, or read it before that")):
+            with self.subTest(why):
+                said = self.main("--only", "coda-two-dates", self.program(text), self.table, self.home / "kept.txt")
+                self.assertIn("Nothing changes that the tool can compare, and that does not settle these:\n  coda-two-dates\n  Because " + why, said)
+                self.assertFalse(answer_faults.answered("coda-two-dates", said))
+        said = self.main("--only", "coda-two-dates", self.program(keeps), self.table, "{out}/kept.txt")
+        self.assertIn("3 days\n   -> 2 days", said)
+
+    def test_a_program_that_says_the_same_with_one_row_hears_that_nothing_can_be_tried(self):
+        out = self.home / "out.txt"
+        for text in ("import subprocess\nPath(sys.argv[2]).write_bytes(subprocess.check_output(['cat', sys.argv[1]]))",        # another program reads the published table
+                     "rows = list(csv.DictReader(open(sys.argv[1], encoding='utf-8')))\nPath(sys.argv[2]).write_text('held' if rows else 'failed')"):
+            with self.subTest(text), self.assertRaises(SystemExit) as stop:
+                self.main(self.program("open(sys.argv[1]).close()\n" + text), self.table, out)
+            self.assertIn("With a table of one row your program still says the same.", str(stop.exception))
+
+    def test_a_program_that_reads_what_the_same_run_wrote_is_settled(self):
+        for write in ("Path(sys.argv[2]).write_text(n)", "Path(sys.argv[2] + '.part').write_text(n); os.replace(sys.argv[2] + '.part', sys.argv[2])"):
+            with self.subTest(write):
+                program = self.program(f"n = str(len(open(sys.argv[1]).readlines()))\n{write}\nprint(Path(sys.argv[2]).read_text())")
+                self.assertTrue(answer_faults.answered("coda-two-dates", self.main("--only", "coda-two-dates", program, self.table, self.home / "out.txt")))
+
     def test_the_options_of_the_program_go_to_the_program(self):
-        text = self.main("--only", "coda-two-dates", self.program("open(sys.argv[2]).close(); print(sys.argv[1:2], sys.argv[3])"), "--json", self.table, "--limit")
+        text = self.main("--only", "coda-two-dates", self.program("print(len(open(sys.argv[2]).readlines()), sys.argv[1:2], sys.argv[3])"), "--json", self.table, "--limit")
         self.assertIn("1 fault", text.replace("# fault", "1 fault"))
         self.assertFalse((self.home / "--json").exists())
 
@@ -432,7 +571,8 @@ print(f"took {perf_counter() - began:.1f} s, {(time.time() - start) / 60:.3f} mi
         self.assertEqual(t.short(["S01/a.csv", "S01/b.csv", "S06/1", "S06/2", "S06/3"]), "S01/a.csv, S01/b.csv, S06 (3 files)")
 
     def test_it_says_so_when_it_can_try_nothing(self):
-        for text, said in (("print(1)", "did not open the published table"), ("sys.exit('no such column')", "no such column")):
+        for text, said in (("print(1)", "did not open the published table"), ("sys.exit('no such column')", "no such column"),
+                           ("open(sys.argv[1]).close()", "there is nothing to compare"), ("import random; open(sys.argv[1]).close(); print(random.random())", "there is nothing to compare")):
             with self.assertRaises(SystemExit) as stop:
                 self.main(self.program(text), self.table)
             self.assertIn(said, str(stop.exception))
