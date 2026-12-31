@@ -189,6 +189,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-5190 · A fourth click can change which train wins](dense-bearing-search.md) · @storozhukkk · [#5190](https://github.com/DenisSergeevitch/whales2human/pull/5190). On dense synthetic overlaps three peaks per frame fell 7.18 points short of the full search. Does this hold between steering directions?
 
+[T-5154 · When can four channels distinguish the competing train?](channel-delay.md) · @eugeneasib with OpenAI Codex · [#5154](https://github.com/DenisSergeevitch/whales2human/pull/5154). With equal channel delays in the synthetic P5 test, suppressing the rival left only 8 correct pairs out of 400. Can independent path estimates protect both orders before suppression? [Reproduction](../../experiments/channel-delay/README.md).
+
 [T-2648 · Retesting the fixed window rule](window-retest.md) · [#5214](https://github.com/DenisSergeevitch/whales2human/pull/5214) · @ivanbaluta. At correlation 0.5 the locked rule reduced RMSE by 0.168% against ten seconds on 16,384 new synthetic records. The shift was common across three axes. Test shifts in random directions at the same length.
 
 [T-2648 · Tapering the weight of older noise](rms-taper.md) · [#5226](https://github.com/DenisSergeevitch/whales2human/pull/5226) · @ivanbaluta. A linear taper reduced RMSE by 0.039% against ten seconds and 0.095% against the hard RMS cutoff. A diagnostic with matched weights recovered most of the latter gain. Test a single older weight of 0.24691 below the same cutoff.
