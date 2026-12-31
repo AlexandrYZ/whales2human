@@ -62,11 +62,33 @@ Trials in which a test fires, of 400, with changes selected with probability 50%
 
 "Loose" means a spread of about 50% instead of 10%. Here too some selected calls stay where they are. For the sharp replies the trials above show how many: at 10% selected, 9.4, 9.3, 9.3, 9.0, 8.3 and 7.5% of all changes moved from 0.3 to 3.0 s. For the loose ones the program did not count it.
 
-- **A sharp habit does not fit.** With changes selected with probability 10% for a reply at one fixed delay up to 2.3 s, at most 11 of 400 seas look like the recording.
+- **A sharp habit does not fit.** With changes selected with probability 10% for a reply at one fixed delay up to 2.3 s, at most 11 of 400 seas look like the recording ([26 at 2.3 s](#on-the-table-with-its-row-faults-put-right) if joined codas are cut apart).
 - **A loose habit could hide.** At 0.3 s even a selection with probability 25% is not quite excluded (21 of 400).
 - **The surplus near 3 s is the other side of the shortage below 2.5 s** that #2649 describes. I give it no meaning: the slides are an assumption, and the dates were used before.
 
 Three limits. The recording has fewer changes near 1.5 s (sharp) and 0.6 s (loose) than almost every sea without a reply (5 and 2 of 400 had as few), so it does not behave like such a sea, and the limits there lean on uniform slides. The first two pauses of each run are left out, as in T-1268, and there quick changes are more common than in the slides (43 against 30.6 through 0.32 s, [#2649](switch-distribution.md#more-very-short-pauses-too)). And missing calls or wrong labels would hide replies from every test here.
+
+## On the table with its row faults put right
+
+*Added 31 December 2026. A recheck with all outcomes above already known.* @sergey-nechaev found that S19A lists some clicks twice and some neighbouring codas as one row ([T-4592](../../experiments/s19a-rows/README.md)). I ran the same programs with the same seeds on both repaired tables. Whether the 24 long rows are one coda or several is a question of definition, so both stand here.
+
+| | As published | Every click once | Joined codas cut apart too |
+| --- | ---: | ---: | ---: |
+| Changes after less than 2.5 s, all tags | 259 of 415 | 259 of 415 | 269 of 425 |
+| Fitted test fires without a reply, of 1,000 | 55 | 61 | 58 |
+| Most seas in which it fires, 0.3 to 1.5 s, probability 50%, of 400 | 14 | 11 | 13 |
+| Plain count at 0.3, 0.6, 1.0 and 1.5 s, the same | 1, 3, 38, 397 | 1, 3, 38, 397 | 1, 5, 26, 395 |
+| Scan, 0.3 to 2.3 s, probability 25%, fewest seas | 333 | 333 | 331 |
+| Sets of slides, of 20, in which the comparison of #2649 fails | 3 | 3 | **20** |
+| Seas like the recording, sharp habit up to 2.3 s, probability 10%, at most | 11 | 11 | **26** |
+| Seas like the recording, loose habit at 0.3 s, probability 25% | 21 | 21 | 8 |
+| Seas like the recording, loose habit at 2.3 s, probability 25% | 13 | 13 | **31** |
+
+- **Both verdicts and the main result stand on all three tables.** The fitted test does not notice replies within 1.5 s.
+- **Two limits get weaker if the joined codas are cut apart.** A sharp habit at 2.3 s with probability 10% then looks like the recording in 26 of 400 seas, which is no longer below 5%. Up to 1.5 s it is 4 of 400 or fewer. And a loose habit could hide at 2.3 s rather than at 0.3 s.
+- **The pass of #2649 is gone on that table** with every one of 20 seeds (62 to 98 of 999 slides reach the shortage, fewer than 50 are needed). This agrees with the 78 that @sergey-nechaev found with one.
+
+[Program](../../experiments/quick-reply-sight/mended.py), outputs [every click once](../../experiments/quick-reply-sight/mended-clicks.txt) and [codas cut apart too](../../experiments/quick-reply-sight/mended-both.txt).
 
 ## Checks
 
