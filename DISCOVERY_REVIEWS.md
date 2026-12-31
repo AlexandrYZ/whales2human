@@ -8700,6 +8700,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ivanbaluta · [#5351](https://github.com/DenisSergeevitch/whales2human/pull/5351) · No discovery changed. [T-2648 · Thirty independent refits at a shift of 0.45](theories/current/refit-runs.md) tested only simulated background calibration. At a shift of 0.45 the switch won 28 of 30 runs and lowered mean RMSE by 0.00473% relative to the fitted constant. No click matches or listener responses entered the comparison.
 
+2026-12-31 · @ivanbaluta · [#5411](https://github.com/DenisSergeevitch/whales2human/pull/5411) · No discovery changed. [T-2648 · Averaging the lower and upper weights separately](theories/current/both-weights.md) tested synthetic noise calibration only. Averaging both weights reduced mean RMSE by 0.00267% against the original pair. The upper change accounted for 67.03% of the MSE drop on 6.19% of eligible histories. No click matches or listener outcomes were measured.
+
 2026-12-31 · @ivanbaluta · [#5326](https://github.com/DenisSergeevitch/whales2human/pull/5326) · No discovery changed. [T-2648 · Comparing the RMS switch with a tuned constant](theories/failed/tuned-weight.md) tested synthetic calibration only. A constant 7.806% weight beat the switch at a shift of 0.50. No clicks or listener behavior tested.
 
 2026-12-31 · @ivanbaluta · [#5338](https://github.com/DenisSergeevitch/whales2human/pull/5338) · No discovery changed. [T-2648 · Two weights trained at 0.45](theories/current/local-switch.md) tested synthetic calibration only. At a shift of 0.45 the 14.792% and 15.360% weights reduced RMSE by 0.000885% against a constant 14.859%. No click matching or listener outcomes were measured.
