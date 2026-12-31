@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4811 · Within-coda interval CV vs. click count in Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-cv-vs-nclicks.md) · [Frozen plan](s782m-cv-vs-nclicks/plan.md) · [Score](s782m-cv-vs-nclicks/score.py) · [Independent check](s782m-cv-vs-nclicks/check.py) · [PR #4811](https://github.com/DenisSergeevitch/whales2human/pull/4811)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-cv-vs-nclicks/score.py --self-test
+python3 experiments/s782m-cv-vs-nclicks/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-cv-vs-nclicks.json"
+python3 experiments/s782m-cv-vs-nclicks/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-cv-vs-nclicks.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.1852` (`p=0.0002`, `62` units, `3943` items), `CHECK_PASS max_diff=2.776e-17`.
+
 ### T-4810 · Log ratio ln(ICI4 / ICI1) vs. total duration in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s782m-5click-ici41-vs-dur.md) · [Frozen plan](s782m-5click-ici41-vs-dur/plan.md) · [Score](s782m-5click-ici41-vs-dur/score.py) · [Independent check](s782m-5click-ici41-vs-dur/check.py) · [PR #4810](https://github.com/DenisSergeevitch/whales2human/pull/4810)
