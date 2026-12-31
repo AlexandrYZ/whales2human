@@ -83,7 +83,7 @@ Nine tests are not counted. Two wait for their score (A40, A77). Seven were stop
 - **Plans without a number.** Most give no chance of passing. Others may say it in words that no net of the search knows. T-2563 missed seven of 68 that way at first.
 - Which single misses are false. No owner is ranked.
 
-Not done from the next step that T-2563 names: from how many looks each size was picked. Few plans say it.
+Not done from the next step that T-2563 names: from how many looks each size was picked. I did not read the plans for it. A search for words found such a number in only a few of the 74, for example about 20 windows of time in [group-turns](../group-turns/plan.md) (A30, A31) and one of four questions in [pace-after-call](../pace-after-call/plan.md) (A59).
 
 ## Repeat it
 
