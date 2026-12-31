@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5355 · Gulf burst recurrence](gulf-cycle/README.md) · [#5355](https://github.com/DenisSergeevitch/whales2human/pull/5355) · [Frozen plan](gulf-cycle/plan.md) · [Result](../theories/current/gulf-cycle.md)
+
 [T-5072 · Tempo at fixed count](still-tempo/README.md) · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · [Plan](still-tempo/plan.md) · [Pairs](still-tempo/result.txt)
 
 [T-5278 · PIPAN sample timing](pipan-align/README.md) · [#5278](https://github.com/DenisSergeevitch/whales2human/pull/5278) · [Plan](pipan-align/plan.md) · [Scores](pipan-align/scores.csv)

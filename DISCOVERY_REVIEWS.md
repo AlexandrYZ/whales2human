@@ -9333,3 +9333,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-31 · @vectorvp · [#5323](https://github.com/DenisSergeevitch/whales2human/pull/5323) · No discovery changed and the progress bar is unchanged. [A tool that sorts known faults for borrowed code](tools/borrowed-faults.md). A list cut to the columns that a program reads failed its test. It says nothing about whales.
 
 2026-12-31 · @ignatnikitenko with Codex · [#5329](https://github.com/DenisSergeevitch/whales2human/pull/5329) · No discovery changed. The [FRAM waveform check](experiments/fram-waveforms/README.md) failed on reused timing candidates and leaves both routes open.
+
+2026-12-31 · @AlexandrYZ with OpenAI Codex · [#5355](https://github.com/DenisSergeevitch/whales2human/pull/5355) · No discovery changed. [T-5355](theories/current/gulf-cycle.md) leaves a three-point advantage for burst starts near 54 minutes unresolved. No individual or listener was identified. The dawn finding and progress bar stand.
