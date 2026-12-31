@@ -6,7 +6,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 
 | What do you want to predict? | Read first |
 | --- | --- |
-| [T-4904 · Segment click rate vs. within-segment depth SD in deep foraging segments (S429C)](s429c-seg-crate-vs-depth-sd.md) | `S429C` `P1=-0.2335` (`p=0.0001`, 96 units); `G1`–`G4` replicate; Stage 3 descriptive |
+| Does segment click rate correlate with within-segment depth SD in deep S429C segments? | [T-4904 · Click rate vs. depth SD in S429C (`-0.2335`, `p=0.0001`, 96 tags; four sensitivity checks pass on reused data)](s429c-seg-crate-vs-depth-sd.md) |
 | Within deduplicated pre-sonar `ExposureType == 'BP'` regular click trains (`RC`) in `S299R`, does body acceleration (`odba_rms`) correlate with median inter-click interval (`ICI_med`) across deployment dates? | [T-4450 · Body acceleration (odba_rms) vs. median click interval (ICI_med) in pre-sonar S299R RC trains](s299r-rc-odba-vs-ici-med.md) |
 | Within deduplicated pre-sonar `ExposureType == 'BP'` regular click trains (`RC`) in `S299R`, does click rate (`ClickN / duration`) correlate with `odba_rms` across deployment dates? | [T-4457 · Click rate (ClickN / duration) vs. body acceleration (odba_rms) in pre-sonar S299R RC trains](s299r-rc-click-rate-vs-odba.md) |
 | Across named-clan Pacific codas (`>= 4` clicks, complete `ICI1`–`ICI30` matching `nclicks`) in `S02`, does the opening interval's share `ICI1 / sum(ICIs)` correlate with total coda duration? | [T-4465 · Opening interval share (ICI1 / sum(ICIs)) vs. total coda duration in Pacific codas (S02)](s02-ici1-share-vs-duration.md) |
