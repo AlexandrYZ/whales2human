@@ -128,3 +128,8 @@ at each return (at most one per run). Synthetic check with outcomes
 Run python3 -I experiments/repeat-tail/score.py FILE on the
 [parent environment](../repeat-eligibility/README.md). Keep the parent
 --details command for every observed miss.
+
+31 December, before scoring, explicit split clarification. As in #5063,
+train on all scored minutes pooled across the other three folds for
+each held-out pair. Refit separately per input version. For an independent
+gain check compare with the parent exact average on all four folds.
