@@ -11642,6 +11642,10 @@ give a 95% t interval of +7.0 to +14.6 points over nine dates and
 
 [T-2648](shared-run/README.md) · [#4621](https://github.com/DenisSergeevitch/whales2human/pull/4621) · @ivanbaluta. On 10 April 2015 the first 48 shared marks on 100b lost to reversed gaps on both clocks. Moving one click later changed the answer. [Plan](shared-run/plan.md) and [replay](shared-run/README.md#replay) with S120, S429C and S06.
 
+## Forecasting with correlated noise
+
+[T-2648 · Forecasting with correlated noise](../theories/current/noise-covariance.md) · [#5135](https://github.com/DenisSergeevitch/whales2human/pull/5135) · @ivanbaluta. After control subtraction, the formula matching the noise cut RMSE by 13.15% on correlated draws and 12.60% on white controls. [Plan](noise-covariance/plan.md), [fixed inputs](noise-covariance/forecast.txt), [replay](../theories/current/noise-covariance.md#replay) and [output](noise-covariance/results.txt).
+
 ## Matching the call on two recorders
 
 [T-3643](../theories/failed/click-source-clocks.md) · [Replay and input hashes](click-source-clocks/README.md) · [Archive search](click-source-clocks/search.md). Regular clicks aligned 89/89 bracketed social calls within 100 ms on two reused dates. A constant did as well. Using the local marks on each instrument, movement picked the side given sole credit in 72/141 calls, 45.19% by side and date. No independently verified emitter.
