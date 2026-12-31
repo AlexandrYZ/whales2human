@@ -346,6 +346,7 @@ def once(s, name, home, work, names, printed, limit):
     log.unlink(missing_ok=True)                                        # nor is a link followed that an earlier one has left
     log.write_text("")
     args = put(s["given"], root, out, names)
+    begun = log.stat().st_ctime                                    # by the clock that gives the files their times
     stdin = subprocess.DEVNULL
     if s["stdin"]:
         given = Path(put([s["stdin"]], root, out, names)[0])
@@ -379,7 +380,7 @@ def once(s, name, home, work, names, printed, limit):
     for base in (repo, out):
         for d, _, fs in () if base.is_symlink() else os.walk(base):
             for f in map(Path(d).joinpath, fs):
-                if f.lstat().st_ctime < start - .01:
+                if f.lstat().st_ctime <= begun:                    # older, or put back after the command before
                     continue
                 if f.is_file() and not f.is_symlink() and f.stat().st_size < 5e6:   # a link can lead to any file of the reader
                     files[str(f.relative_to(base))] = f.read_text(errors="replace")
