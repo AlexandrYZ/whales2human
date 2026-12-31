@@ -67,11 +67,11 @@ def span(h, row):
         if kind & 128:
             break
     a = FS*int(row["start"])
-    b = a+18*FS
+    b = a+int(row["seconds"])*FS
     assert b <= size
     lo, pos, _ = max(r for r in table if r[0] <= a)
     hi, end, _ = min((r for r in table if r[0] >= b), default=(size, None, 0))
-    assert 0 <= lo <= a and hi-lo <= FS*40
+    assert 0 <= lo <= a and hi-lo <= FS*(int(row["seconds"])+22)
     return i, i+pos, None if end is None else i+end, hi-lo, slice(a-lo, b-lo)
 
 
@@ -85,7 +85,7 @@ def request(url, start, stop):
                 assert r.status == 206
                 x, y, n = map(int, re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)", r.headers["Content-Range"]).groups())
                 assert x == start and y+1 == (stop if stop is not None else n)
-                assert 0 < y-x+1 < 8000000
+                assert 0 < y-x+1 < 25000000
                 data = r.read(y-x+2)
                 if len(data) != y-x+1:
                     raise OSError("short read")
@@ -116,7 +116,7 @@ def pcm(folder, row):
     with path.open("rb") as f:
         _, _, _, n, cut = span(f.read(16384), row)
     x = audio.decode(path, n)[cut].astype("<i4", copy=False)
-    assert x.shape == (18*FS, 4)
+    assert x.shape == (int(row["seconds"])*FS, 4)
     return x
 
 
