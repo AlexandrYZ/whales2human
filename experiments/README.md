@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5203, T-4561 timing and date audit](clan-packing-resolution-dates/results.md), [plan](clan-packing-resolution-dates/plan.md), [output](clan-packing-resolution-dates/summary.txt). With S02 under WHALES_DATA_DIR run `python3 -I experiments/clan-packing-resolution-dates/analyze.py` and `python3 -I experiments/clan-packing-resolution-dates/recount.py`. Both reproduce EXPANSION and give joint FAIL (+0.6786, p = 0.1095).
+
 [T02 · Pending-click control choice](recheck-pending-wait-controls/README.md) · [#5168](https://github.com/DenisSergeevitch/whales2human/pull/5168). Run `python -I experiments/recheck-pending-wait-controls/check.py` to reproduce −6.517080 to +5.536237 ms on all 102 matched cases.
 
 [T-4486 · Pooling companion and hour depths](recheck-depth-hour-pooling/README.md) · [Plan](recheck-depth-hour-pooling/plan.md). Run `python -I experiments/recheck-depth-hour-pooling/score.py` and `python -I experiments/recheck-depth-hour-pooling/check.py`. Expect 1,551 forecasts and adjusted pooled gap −4.158 pp.
