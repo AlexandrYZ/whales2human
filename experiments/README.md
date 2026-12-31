@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4853 · Log ratio ln(ICI2 / ICI1) vs. total duration in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-5click-ici21-vs-dur.md) · [Frozen plan](s782m-5click-ici21-vs-dur/plan.md) · [Score](s782m-5click-ici21-vs-dur/score.py) · [Independent check](s782m-5click-ici21-vs-dur/check.py) · [PR #4853](https://github.com/DenisSergeevitch/whales2human/pull/4853)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-5click-ici21-vs-dur/score.py --self-test
+python3 experiments/s782m-5click-ici21-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-5click-ici21-vs-dur.json"
+python3 experiments/s782m-5click-ici21-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-5click-ici21-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.2848` (`p=0.0016`, `29` units, `444` items), `CHECK_PASS max_diff=5.551e-17`.
+
 ### T-4851 · Edge vs. interior interval ratio in 6-click Mediterranean codas (S782M) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s782m-6click-edge-vs-interior.md) · [Frozen plan](s782m-6click-edge-vs-interior/plan.md) · [Score](s782m-6click-edge-vs-interior/score.py) · [Independent check](s782m-6click-edge-vs-interior/check.py) · [PR #4851](https://github.com/DenisSergeevitch/whales2human/pull/4851)
