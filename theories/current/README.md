@@ -181,6 +181,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4584 · Which stage loses a synthetic exchange?](ocean-replay.md) · @eugeneasib · [#4584](https://github.com/DenisSergeevitch/whales2human/pull/4584) · A known outage can be bridged, but the samples need not identify a listener.
 
+[T-5190 · A fourth click can change which train wins](dense-bearing-search.md) · @storozhukkk · [#5190](https://github.com/DenisSergeevitch/whales2human/pull/5190). On dense synthetic overlaps three peaks per frame fell 7.18 points short of the full search. Does this hold between steering directions?
+
 [T-4992 · When two detectors miss the same train](joint-rescue.md) · @eugeneasib · [#4992](https://github.com/DenisSergeevitch/whales2human/pull/4992). A third detector recovered some artificial signals but kept too many background alerts. Recovery depends on signal level. Resolve the S/X replay difference and seek an independent census including shared negatives. [Track and timing stress](../../experiments/joint-rescue/track.md) test weak detections at a lower alarm budget. The gains depend on interference geometry. [Sampling phase](../../experiments/joint-rescue/phase.md) also changes decisions.
 
 [T-2648 · Estimating the mean of four seconds of noise](noise-mean.md) · [#5151](https://github.com/DenisSergeevitch/whales2human/pull/5151) · @ivanbaluta. At 0.7, using the known zero mean raised the estimate from 0.65256 to 0.69051 on 1,024 synthetic records. It removed 80.0% of the shortfall. Can the previous ten seconds supply the mean when the true one is unknown?
