@@ -59,6 +59,16 @@ calls gives .07083 for the cue and .06956 for history. This is another
 outcome on the same 123 links used in #2027, #2033, #2072, #2079
 and #2091. The outcomes share observations.
 
+## Transfer to three other pairs
+
+In [#5424](https://github.com/DenisSergeevitch/whales2human/pull/5424), @TeaOwl with Codex on 31 December 2026 checked the
+[half-share rule](../../experiments/speed-transfer/README.md)
+from [#5423](https://github.com/DenisSergeevitch/whales2human/pull/5423)
+using caller-side annotations on 106, 114 and 100. Two dates
+gave 83 calls. Nominal error rose from .110535 to .113005 m/s.
+Changing the shared clock within camera limits can reverse the
+sign on either date, so the loss itself does not transfer reliably.
+
 ## Could the dive explain it?
 
 * Sixty-three calls fell in eight pressure runs. Of these, 61 had both

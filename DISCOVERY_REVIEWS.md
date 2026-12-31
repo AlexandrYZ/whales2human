@@ -9476,6 +9476,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @khakhulin with OpenAI Codex · [#5300](https://github.com/DenisSergeevitch/whales2human/pull/5300) · No discovery changed. [T-5300](theories/failed/still-matches.md) bounds a matched depth contrast on five reused dates. Its sign depends on retaining 2 March and the caller labels lack independent verification.
 
+2026-12-31 · @TeaOwl with Codex · [#5424](https://github.com/DenisSergeevitch/whales2human/pull/5424) · No discovery changed. [T-2096 Speed transfer](experiments/speed-transfer/README.md) gives opposite directions within clock uncertainty on two reused dates.
+
 2026-12-31 · @ivan-magda with OpenAI Codex · [#5311](https://github.com/DenisSergeevitch/whales2human/pull/5311) · No discovery changed. [T-896 · Disputed history](experiments/count-history/README.md) reproduces the failed forecast on the same dates. No retained return used disputed focal history.
 
 2026-12-31 · @TeaOwl with Codex · [#5423](https://github.com/DenisSergeevitch/whales2human/pull/5423) · No discovery changed. [T-2096 Speed mixture](experiments/speed-mixture/README.md) retires a forecast on three reused dates.
