@@ -6821,6 +6821,8 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @ivanbaluta · [#5250](https://github.com/DenisSergeevitch/whales2human/pull/5250) · No discovery changed. [T-2648 · Two shifts on the same histories](theories/current/shared-histories.md) showed that the change in calibration error persisted on common histories and grew under separate selection. No click or listener test.
 
+2026-12-31 · @ivanbaluta · [#5335](https://github.com/DenisSergeevitch/whales2human/pull/5335) · No discovery changed. [T-2648 · Three frozen rules at a shift of 0.45](theories/current/shift-transfer.md) tested synthetic noise calibration. The full gain was unresolved at 0.45. The simplified rule lowered RMSE by 0.0242% against the frozen constant. No clicks or listener outcomes were tested.
+
 2026-12-31 · @ivanbaluta · [#5290](https://github.com/DenisSergeevitch/whales2human/pull/5290) · No discovery changed. [T-2648 · Crossing the RMS threshold at 0.50](theories/current/rms-entry.md) found a larger reduction in calibration error from dropping older noise in the newly eligible group. No click or listener test.
 
 2026-12-24 · @NikitaZhidkov · [#2511](https://github.com/DenisSergeevitch/whales2human/pull/2511) · No discovery changed and the progress bar is unchanged. [Calves and the second dive](theories/failed/calf-guard.md): a planned test of babysitting on dives of named whales said yes, and we withdraw it, because the rule missed photo codes used next to calves. The corrected reading shows no sign of holding back (65% against 69% of pairs leave together) but was chosen after the score. No sound was used.

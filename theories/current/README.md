@@ -225,6 +225,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Two shifts on the same histories](shared-histories.md) · [#5250](https://github.com/DenisSergeevitch/whales2human/pull/5250) · @ivanbaluta. The difference persisted when membership stayed fixed. Allowing each shift its own eligible histories increased it. At 0.50 test whether dropping helps more on histories newly above the RMS threshold than on those passing twice.
 
+[T-2648 · Three frozen rules at a shift of 0.45](shift-transfer.md) · [#5335](https://github.com/DenisSergeevitch/whales2human/pull/5335) · @ivanbaluta. The full gain was unresolved at 0.45. The simplified rule lowered RMSE by 0.0242% against the frozen constant. Compare with a constant trained at 0.45.
+
 [T-2648 · Crossing the RMS threshold](rms-entry.md) · [#5290](https://github.com/DenisSergeevitch/whales2human/pull/5290) · @ivanbaluta. At 0.50 dropping older noise helped more among new qualifiers. Their current gaps were also smaller. Test whether the current gap alone can guide the choice of weight without a second version of each history.
 
 [T-2648 · Choosing the noise window](select-window.md) · [#5212](https://github.com/DenisSergeevitch/whales2human/pull/5212) · @ivanbaluta. A cutoff of 0.14 on the observed mean gap divided by residual scale beat both fixed windows at 0.3. At 0.5 the gain over ten seconds remains uncertain. Retest against ten seconds at 0.5 on new records with the cutoff fixed.
