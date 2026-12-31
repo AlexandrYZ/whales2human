@@ -182,6 +182,49 @@ limits. The camera origins alone put the A and B examples about
 The [failed rule](../../theories/failed/boat-clock.md) leaves
 the two direct paths unverified. No listener or caller is inferred.
 
+### What if the two required matches can also change the clock rate?
+
+**Post hoc sensitivity check.** Keep both required positions and
+±5 ms per mark. Now allow one free translation and one continuous
+rate for all 29 marks, with neither time rounded to the 0.1 µs grid.
+Again use scaled boat time minus shift. As a diagnostic, ask for 18
+of 29 including both positions, six ahead of all other files and
+all reversals, in both views at the same rate limit. The two views
+share the encounter.
+
+Each entry gives the number of possible ordered boat pairs for the
+two positions, then the best count out of 29 when both are required.
+
+| File and view | Zero rate change | Up to ±200 ppm | Up to ±4000 ppm |
+| --- | ---: | ---: | ---: |
+| 195623 A | 21 / 5 | 25 / 6 | 106 / 6 |
+| 195623 B | 20 / 5 | 23 / 5 | 108 / 6 |
+| 165950 A | 11 / 3 | 16 / 4 | 84 / 6 |
+| 165950 B | 19 / 4 | 24 / 5 | 86 / 6 |
+
+Allowing a rate change adds many possible pairs. Even so, **no file
+in either direction fits more than seven marks**. Another file,
+115913, reaches seven in each view at the widest limit. A reversal
+preserves the set of two-point spacings, so the pair count alone
+cannot tell the direction. This result concerns detection lists,
+not whether the hydrophone received the clicks.
+
+[First calculation](affine.py) · [All scores](affine.txt)
+· [Independent calculation](sweep.py) · [All scores by rate](sweep.txt)
+
+For each possible partner of the first position, measure time
+relative to that detection. The allowed translations for a hit
+lie between two straight lines in the rate. A feasible collection
+of hits has a closed, bounded intersection, so some vertex retains
+all of them, even if the intersection is a single point. Check
+every such vertex including both rate limits. Count distinct tag
+marks. They are over 10 ms apart so one detection cannot serve two.
+Check the winners directly against the complete detection list.
+The second implementation fixes both partners, moves to each
+lower boundary in turn and sweeps the compatible intervals of
+rates there. Starts precede ends at exact contacts. All 144
+combinations of view, file, direction and rate limit agree.
+
 ## Replay and credit
 
 Python 3.12, NumPy 2.3.5, openpyxl 3.1.5. Use the original filenames
@@ -194,7 +237,7 @@ E=experiments/boat-clock
 set -- "$D/IPI_dataset.xlsx" "$D/s19a.csv" "$D/clall.txt"
 python3 -IB "$E/test_clock.py"
 python3 -IB "$E/check.py" "$@" | diff -u "$E/results.txt" -
-for f in gap independent continuous envelope
+for f in gap independent continuous envelope affine sweep
 do
   python3 -IB "$E/$f.py" "$@" | diff -u "$E/$f.txt" -
 done
