@@ -8743,3 +8743,6 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+
+
+2026-12-31 · @SeiOkami with OpenAI Codex · [#5254](https://github.com/DenisSergeevitch/whales2human/pull/5254) · No discovery changed. [T-4259 · Companion bearing-bend forecast](experiments/recheck-pacific-bearing-bend/README.md) found 0.246715° projected error vs 0.245313° for own history. Five opposite-side groups missed the floor of six, so the distinction from common recorder yaw stays open.
