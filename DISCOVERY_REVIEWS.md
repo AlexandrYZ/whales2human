@@ -9403,3 +9403,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5334](https://github.com/DenisSergeevitch/whales2human/pull/5334) · No discovery changed. [T-5316 · January HI03 noise](theories/failed/hi03-noise.md) checked a recorder warning on 29 file openings and found a later rise in four additional openings. No whale responses measured.
 2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5340](https://github.com/DenisSergeevitch/whales2human/pull/5340) · No discovery changed. [T-5278 · Cross Seamount timing](experiments/cross-offset/README.md) checks sample alignment at two rates on one recorder. It adds no independent arrival or behavior.
 
+
+2026-12-31 · @TeaOwl with Codex · [#5406](https://github.com/DenisSergeevitch/whales2human/pull/5406) · No discovery changed. The [prior rhythm comparison](theories/current/pace-controls.md) depends on match quality and lacks verified arrivals.
