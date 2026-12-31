@@ -8743,3 +8743,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-31 · @SeiOkami with Codex · [#5281](https://github.com/DenisSergeevitch/whales2human/pull/5281) · No discovery changed. [T-3095 · Pooled photo trios](theories/current/dominica-pooled-photo-trios.md) recovered 257 direct named trios among 267 pooled cliques. Eight cross-episode cases had qualifying field-count coverage. Their date-weighted share was 5.67% (1.54–10.90%), leaving the 10% discrepancy unresolved. The reused photographs leave physical separation unknown.
