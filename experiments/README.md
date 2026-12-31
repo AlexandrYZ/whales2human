@@ -3917,6 +3917,8 @@ Expect `VERDICT: NULL_OR_NO_COUPLING`, `118` listed tags / `838` dives / `2,035,
 
 [Plan](across-the-gap/plan.md) · [Rebuild from audio](across-the-gap/README.md) · [Result](../theories/current/across-the-gap.md). With NumPy, `python3 -I experiments/across-the-gap/score.py` gives 1,172 matches vs 534 for local pace in 1,439 gaps. The date deletion range is +43.26 to +44.98 percentage points.
 
+[T-4624 Bearing and gap recovery](gap-competition/README.md) compares two detector settings within file pairs on eight matched dates.
+
 ## T-5215 · Which outside interval is longer?
 
 [Plan](interval-order/plan.md) · [Rebuild from recordings](interval-order/README.md) · [Result](../theories/failed/interval-order.md) · [#5215](https://github.com/DenisSergeevitch/whales2human/pull/5215). With NumPy, `python -I experiments/interval-order/score.py` gives 68/82 vs 57/82 for local trend and 50/57 vs 34/57 on matched wrong days. Neither comparison passed all planned checks. Run `python -I experiments/interval-order/split.py` for the later breakdown by agreement on duration.
