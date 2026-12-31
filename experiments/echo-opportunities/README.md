@@ -161,6 +161,47 @@ primary analysis and decisions above include all of them.
 
 ## Reproduce
 
+### Isolated replay on a checkout with a newer ledger
+
+[Review](https://github.com/DenisSergeevitch/whales2human/pull/5218#pullrequestreview-6570863310)
+caught a change in `tools/known-faults.csv` after #5144. The [parent
+plan](../dual-echo-dive/plan.md) pins the entire earlier file, not
+just its Gulf entries. Both original readers correctly stop on the
+changed digest. For a checkout containing this study, use LF files,
+Python 3.11+ and Git from the repository root:
+
+```sh
+python3 -I -B experiments/echo-opportunities/replay.py
+```
+
+[replay.py](replay.py) reads the ledger with `git show` from the
+[merge of #5195](https://github.com/DenisSergeevitch/whales2human/commit/d6988d7ea09e5add7ec72f5912852089bfcd2ac4).
+It requires SHA-256
+`ed537ed2999cc279830cafca421fe6d26ceda0210f13296c2ba57771d68d4049`.
+If that object is missing in a shallow checkout, first fetch the
+commit with `git fetch --no-tags https://github.com/DenisSergeevitch/whales2human.git d6988d7ea09e5add7ec72f5912852089bfcd2ac4`.
+For an offline run the commit and ledger blob must already be local.
+
+Only a temporary copy receives that ledger. The other eight input
+tables and two plans come from the checkout and must still match
+their pins. The two readers run unchanged. No file in the checkout
+is replaced. Expect four confirmations:
+
+```text
+summary.txt OK
+verify.txt OK
+852 pair records OK
+influence.txt OK
+```
+
+On main at fe2da7268, the only change among the nine inputs was two
+new ledger entries, lander-entrance-pulses and lander-blake-long-pulses.
+Neither describes these Rockhopper recordings. Both reports, all
+exact pairs and the concentration check reproduced with the pinned
+version. Recheck new ledger entries before extending the analysis.
+
+### Direct commands on the original pinned inputs
+
 The [committed plan](https://github.com/weals-theater/whales2human/commit/f77904e25c22a40cf3c4a6db532f20265e7ea5d2)
 preceded the lotteries. Both implementations verify the plans and nine
 files. From the repository root, Python 3.11+ standard library, with LF
