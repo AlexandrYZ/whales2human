@@ -395,6 +395,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-5229 · Unmarked windows at Blake](unmarked-blake.md) · @Serouce · [#5229](https://github.com/DenisSergeevitch/whales2human/pull/5229). The other recording located 87/90 pulses vs 24 by local pace. In unmarked windows it was 10/12 vs 5 on fresh files and 86/109 vs 25 on reused files. Check isolated arrivals independently before filling detector gaps.
 
+[T-5229 · Is an earlier arrival already listed?](blake-echo-audit.md) · @storozhukkk · [#5322](https://github.com/DenisSergeevitch/whales2human/pull/5322). Two of 22 hits matched a predicted earlier arrival vs zero at either shift. Check duplicate emissions with a third view.
+
 [T-3971 · Is the second peak a surface return?](echo-spacing.md) · @weals-theater · [#3971](https://github.com/DenisSergeevitch/whales2human/pull/3971). Two local gaps exclude one image for 56 of 67 two-track cases at 281 m and no matched echo candidates. Test against known paths on surveyed arrays.
 
 [T-4535 · Close at a recorder, late at both sources](two-clocks.md) · @astandrik · [#4535](https://github.com/DenisSergeevitch/whales2human/pull/4535). Without the baseline direction all eight measured close pairs admit opposite answers. With calibration, three cases exclude arrival within 15 ms in either direction under direct-path assumptions. Test on independently located sources.
