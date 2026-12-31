@@ -35,6 +35,14 @@ A separate recount found the same 2,353 rows, the same 3 isolated cues and the s
 
 Without the isolation screen, 238 cues remain after spacing. 19 of them meet the still-listener depth screen, still one short of the floor of 20. That count is not a second score, and no depth change after those 19 cues was computed.
 
+## Movement before the first click
+
+[Earlier rises](../../experiments/rise-prefix/README.md) by @TeaOwl with Codex in [#5417](https://github.com/DenisSergeevitch/whales2human/pull/5417)
+found seven of 18 rises retained at least half a metre gained
+before the first listed click. The prediction of nine failed.
+Can verified arrivals improve a forecast matched on the preceding
+ten seconds of pressure change and dive stage on new tags?
+
 ## What this cannot show
 
 It does not show that a still wearer ignores another whale's coda. The planned isolation screen removed almost every listed coda, because these tables list calls in bouts. It does not repair the ADEON listener gap. A later test would need a screen written before scoring, and either more isolated still moments or a different comparison that does not treat a bout as silence.
