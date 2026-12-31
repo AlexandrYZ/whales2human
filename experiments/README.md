@@ -1,6 +1,10 @@
 # Reproduce the findings
 
+[T02 · Signed fifth-click correction](../theories/failed/fifth-direction.md#replay) · [Plan](fifth-direction/plan.md) · [Run](fifth-direction/run.py) · [Check](fifth-direction/check.py) · [#5130](https://github.com/DenisSergeevitch/whales2human/pull/5130)
+
 [T-4994 · Slope quarter-delay bound](../theories/current/slope-quarter.md) · [Plan](slope-quarter/plan.md). Run `python3 -I experiments/slope-quarter/check.py` with standard Python 3.8 or newer.
+
+[T-5122 · PM05 file boundaries](../theories/failed/pm05-joins.md#replay) · [Plan](pm05-joins/plan.md). Archive replay and independent recount, 12,126 gaps over one second.
 
 [T-5035 · Pace or loudness across two minutes](../theories/failed/track-ranks.md#replay) · [Plan](track-ranks/plan.md) · Run `python3 -I experiments/track-ranks/score.py` for [150 and 12 matches attempted](track-ranks/score.txt). Add `--cases` for the decisions.
 
@@ -108,6 +112,17 @@ The unchanged search of T-3944 found 116 of 150 trains planted at 5.8 dB, short 
 ```sh
 python3 experiments/hatteras-beginnings/score.py
 python3 -I experiments/hatteras-beginnings/recount.py
+```
+
+## Donor whales in the calibration at the later Savannah Deep recorder
+
+[Result](../theories/current/beginnings-savannah-later.md#sensitivity-to-the-donor-whales) · [#5123](https://github.com/DenisSergeevitch/whales2human/pull/5123) · [Plan](savannah-donors/plan.md) · [Replay](savannah-donors/README.md)
+
+Sensitivity analysis of T-4957. Expect 1,662 finds in 1,884 crossed pairs, a donor contrast of +30.8 points against a host contrast of +2.7, 88.0% with each donor once and 78.6% without 2020-08-17: fragile. The original 106 of 126 stands.
+
+```sh
+python3 experiments/savannah-donors/score.py
+python3 -I experiments/savannah-donors/recount.py
 ```
 
 ## Faint trains before beginnings at Savannah Deep
@@ -685,6 +700,10 @@ done
 ## T-5079 Candidate sperm whale clicks off Oregon, a table of 1,525 days
 
 [Page](oregon-days/README.md), [controls](oregon-days/controls.md), [plan](oregon-days/plan.md), [days.csv](oregon-days/days.csv), [recordings.csv](oregon-days/recordings.csv), [trains.csv](oregon-days/trains.csv), [months.csv](oregon-days/months.csv), its numbers [facts.txt](oregon-days/facts.txt). A planned count of three years: [page](oregon-days/season.md), [plan](oregon-days/plan-season.md), output [season-told.txt](oregon-days/season-told.txt). In `experiments/oregon-days`: `python3 read.py again` holds the tables against each other and `python3 facts.py` works out the numbers of the page, `python3 season.py count` gives the verdict of the season, expect `open`. numpy, scipy, pandas, numba, matplotlib. With the sound, 153 GB: `read.py run` and `table`, with obspy. Nothing is written into the repository.
+
+## T-5133 The low part of sperm whale clicks begins higher up when a track goes deeper: in 57 of 66 tracks, by a third of an octave
+
+[Page](click-pitch/README.md), [plan](click-pitch/plan.md), [each track](click-pitch/tracks.csv), [each half minute](click-pitch/half-minutes.csv.gz), [spectra](click-pitch/spectra.csv.gz), outputs [told.txt](click-pitch/told.txt), [beside.txt](click-pitch/beside.txt), [after.txt](click-pitch/after.txt), [tone.txt](click-pitch/tone.txt), [chance.txt](click-pitch/chance.txt). [What each lander of ADEON and AEON hears too loud](click-pitch/lander.csv). In `experiments/click-pitch`, with numpy, pandas, scipy, numba, soundfile and a `NUMBA_CACHE_DIR` outside of the repository: `python3 -B pitch.py again` gives the count from the tables in two minutes, expect "BY THE PLAN: the pitch goes up with the depth", r = +0.45, p = 0.00425. `python3 -B pitch.py read "$(mktemp -d)" 0 452` reads one recording from the archive.
 
 ## T-5038 Packet headers in OOI's hydrophone files, and how to take them out
 
@@ -11599,6 +11618,10 @@ give a 95% t interval of +7.0 to +14.6 points over nine dates and
 
 [T-2648 · Displaced training times](training-time/README.md) · [#4645](https://github.com/DenisSergeevitch/whales2human/pull/4645) · @ivanbaluta. Keep the same 784 later pairs while fitting 30 seconds early or late. Original training gained 12.78 points by date on acceleration and 19.13 on the magnetic channel. [Plan](training-time/plan.md) and [replay](training-time/README.md#replay).
 
+## Testing the predicted gain on new synthetic records
+
+[T-2648 · Testing the predicted gain on new synthetic records](../theories/current/noise-transfer.md) · [#5132](https://github.com/DenisSergeevitch/whales2human/pull/5132) · @ivanbaluta. With 32 draws per new record, knowing the normalization noise reduced squared error after control subtraction by 3.60 millionths [2.91, 4.30] against 3.60 predicted. [Plan](noise-transfer/plan.md), [fixed inputs](noise-transfer/forecast.txt), [replay](../theories/current/noise-transfer.md#replay) and [output](noise-transfer/results.txt).
+
 ## Does a neighboring pulse restore recognition five samples away?
 
 [T-2648 · Adjacent pulse in training](../theories/failed/neighbor-recovery.md) · [#4980](https://github.com/DenisSergeevitch/whales2human/pull/4980) · @ivanbaluta. Restoring one pulse added 3.74 points against a five-point target at 10 Hz after second differences. [Plan](neighbor-recovery/plan.md), [replay without recordings](../theories/failed/neighbor-recovery.md#replay) and [output](neighbor-recovery/results.txt).
@@ -11741,6 +11764,10 @@ Expect `primary 714 0.03755979 0.03910743 0.03933636 0.03926387` for B alone, co
 
 [T-2648 · One sample per pulse](nearest-pulse/README.md) · [#4665](https://github.com/DenisSergeevitch/whales2human/pull/4665) · @ivanbaluta. Compare a whole pulse with the same total spread across two samples. [Plan](nearest-pulse/plan.md), [replay without recordings](nearest-pulse/README.md#replay) and [output](nearest-pulse/results.txt). Both patterns from #4653 survived, including at reduced amplitude.
 
+## Repeating fixed forecasts with new observation noise
+
+[T-2648 · Repeating fixed forecasts with new observation noise](../theories/current/observation-noise.md) · [#5129](https://github.com/DenisSergeevitch/whales2human/pull/5129) · @ivanbaluta. On 256 frozen synthetic records with 32 fresh outcomes each, knowing the normalization noise reduced adjusted squared error by 3.47 millionths [2.56, 4.37], against 3.68 predicted. [Plan](observation-noise/plan.md), [fixed inputs](observation-noise/frozen.txt), [replay](../theories/current/observation-noise.md#replay) and [output](observation-noise/results.txt).
+
 ## Whose feeding buzz?
 
 [T-2478](../theories/failed/search-halves.md) · [Plan and coverage check](search-halves-plan.md). Use Python 3.12.10, NumPy 2.5.1, pandas 3.1.2 and rdata 1.1.0. In an external directory `$D` put [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` and the [two files from T-179](#repeated-buzzes-and-vertical-reversals), `Manuscript_mtab_etab.Rd` and `Supplementary_data.Rdata`. All three files are hash checked. The time conversion warnings with rdata 1.1.0 leave numeric UTC seconds. The loader checks the minute step and deployment day.
@@ -11769,6 +11796,10 @@ Expect three excluded gap comparisons on the first six dates, two missing outcom
 ## Interpolation during training and late scoring
 
 [T-2648 · Four ways to read the same artificial pulses](readout-stages/README.md) · [#4682](https://github.com/DenisSergeevitch/whales2human/pull/4682) · @ivanbaluta. Switching only late reads mattered more for sensitivity to a one-sample shift. Two opposite-shift checks failed at 12.5 Hz. [Plan](readout-stages/plan.md), [replay](readout-stages/README.md#replay) and [output](readout-stages/results.txt).
+
+## Averaging over eight noise tracks
+
+[T-2648 · Averaging over eight noise tracks](../theories/current/noise-average.md) · [#5126](https://github.com/DenisSergeevitch/whales2human/pull/5126) · @ivanbaluta. Among 256 fresh simulations, averaging reduced adjusted RMSE by 3.0% against the first draw and by 10.1% against the frozen mean. The respective squared error reductions in millionths were 2.54 [-0.96, 6.04] and 9.72 [2.65, 16.79]. [Plan](noise-average/plan.md), [predictions](noise-average/forecast.txt), [replay](../theories/current/noise-average.md#replay) and [output](noise-average/results.txt).
 
 ## Gap order and the other tag's next two minutes
 
@@ -54213,6 +54244,23 @@ It compares each count and maximum for the selected tags, all tags,
 the first two gaps and whole runs, then checks each date omission.
 Expect `Matched 4000 counts and maxima and 14 date omissions`.
 
+## Reply delays and a shared clock
+
+[T-1268 methods](../theories/current/reply-clocks.md) · [Plan](reply-clocks/plan.md) ·
+[Follow-up](reply-clocks/guard-plan.md) · [Replay](reply-clocks/README.md).
+Use Python 3.10+ and the pinned external S19A file as F.
+
+```sh
+python3 -IB experiments/reply-clocks/score.py "$F"
+python3 -IB experiments/reply-clocks/check.py "$F"
+python3 -IB experiments/reply-clocks/guard.py
+python3 -IB experiments/reply-clocks/test.py
+```
+
+Expect 17 complete patterns on eight dates, a first 80% crossing at 79
+in the original synthetic case, a failed sensitivity check in the extension
+and five passing tests. Only the first two commands need S19A.
+
 ## How many short pauses are forced?
 
 [T-1268 follow-up](../theories/current/pause-floor.md) · [Plan](pause-floor-plan.md).
@@ -72591,4 +72639,20 @@ python3 $A/replay.py "$D" WORK --page theories/failed/axis-memory.md
 ```
 
 Expect `3933 rows, 77 changed: 24 cut, 27 new` for the first repair and `54 changed` for the second. `links.py` says `3960 rows, 3785 on another line, 3438 with another link` for the repaired table and gives the published one back byte for byte. The four sums begin with `8351d107d0d365eb`, `58f7b080d641f9a0`, `d8b266bf68c2402c` and `c0d4a56941e9c25c`. `check.py` prints the counts of the page. `openers.py` prints a gain of +17.65% for T-2937, and +42.04% for the published table. `WORK` is a new folder outside the checkout and takes about 2 GB. `replay.py` needs a git checkout, because some pages run a program as it stood at an earlier commit. [choose.py](s19a-rows/choose.py) drew the list of programs, in a clean checkout of `c311eadb09`. Fixed seeds. Which sentences no longer hold was decided by reading.
+
+## Which earlier tracks matter for pace?
+
+[T-5128](../theories/failed/pace-labels.md) · @khakhulin with OpenAI Codex · [#5128](https://github.com/DenisSergeevitch/whales2human/pull/5128) · [Plan and replay](pace-labels/).
+The checked-in T-2986 tables suffice. Python 3.12 and NumPy.
+Expect 501 ADEON and 384 AEON targets, gains +0.876894 and −9.021238.
+All three comparisons should print nothing.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+cd experiments/pace-labels
+python3 -IB test.py
+python3 -IB score.py | diff -u results.txt -
+python3 -IB local.py | diff -u local.txt -
+python3 -IB audit.py | diff -u audit.txt -
+```
 
