@@ -12177,6 +12177,10 @@ release expect 17 among 31 and context, latest and older errors of
 
 [T-2648 · Matched current RMS gaps](../theories/current/matched-gap.md) · [#5293](https://github.com/DenisSergeevitch/whales2human/pull/5293) · @ivanbaluta. In 52,031 pairs with nearly identical gaps at 0.50, dropping older noise helped both groups. A larger benefit for entrants remains unresolved. [Plan](noise-borrow/near-plan.md), [summary](noise-borrow/near.txt) and [replay and checksum](../theories/current/matched-gap.md#replay).
 
+## Thirty independent refits at a shift of 0.45
+
+[T-2648 · Thirty independent refits at a shift of 0.45](../theories/current/refit-runs.md) · [#5351](https://github.com/DenisSergeevitch/whales2human/pull/5351) · @ivanbaluta. At a shift of 0.45 the switch won 28 of 30 runs and lowered mean RMSE by 0.00473% relative to the fitted constant. [Plan](noise-borrow/refits-plan.md), [weights](noise-borrow/refits-fit.txt), [test results](noise-borrow/refits.txt) and [replay](../theories/current/refit-runs.md#replay).
+
 ## Comparing the RMS switch with a tuned constant
 
 [T-2648 · Comparing the RMS switch with a tuned constant](../theories/failed/tuned-weight.md) · [#5326](https://github.com/DenisSergeevitch/whales2human/pull/5326) · @ivanbaluta. A constant 7.806% weight beat the switch at a shift of 0.50. [Plan](noise-borrow/tuned-plan.md), [training](noise-borrow/tune.py), [summary](noise-borrow/tuned.txt) and [replay](../theories/failed/tuned-weight.md#replay).
