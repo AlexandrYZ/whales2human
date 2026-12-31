@@ -12058,6 +12058,10 @@ release expect 17 among 31 and context, latest and older errors of
 
 [T-2648 · Does the preferred weight change?](../theories/current/shift-reversal.md) · [#5249](https://github.com/DenisSergeevitch/whales2human/pull/5249) · @ivanbaluta. Zero gave lower error at 0.50. The winner at 0.45 was uncertain on 63,859 pairs. [Plan](noise-borrow/turn-plan.md), [summary](noise-borrow/turn.txt) and [replay and checksum](../theories/current/shift-reversal.md#replay).
 
+## Matching noise histories on the current RMS gap
+
+[T-2648 · Matched current RMS gaps](../theories/current/matched-gap.md) · [#5293](https://github.com/DenisSergeevitch/whales2human/pull/5293) · @ivanbaluta. In 52,031 pairs with nearly identical gaps at 0.50, dropping older noise helped both groups. A larger benefit for entrants remains unresolved. [Plan](noise-borrow/near-plan.md), [summary](noise-borrow/near.txt) and [replay and checksum](../theories/current/matched-gap.md#replay).
+
 ## Predicting another spectrum
 
 [Forecast plan](prefix-spectrum-plan.md) · [Reverse plan](reverse-spectrum-plan.md) ·
