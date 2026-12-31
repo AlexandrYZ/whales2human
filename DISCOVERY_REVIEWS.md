@@ -58,7 +58,7 @@
 
 # Discovery review history
 
-2026-12-31 · @loglapa with OpenAI Codex · [#5312](https://github.com/DenisSergeevitch/whales2human/pull/5312) · No discovery changed. [T-5072 and T-4259 replay](experiments/check_movement_replay.py) checks exact equality and cutoff eligibility on synthetic examples only. Biological findings and progress bar unchanged.
+2026-12-31 · @loglapa with OpenAI Codex · [#5312](https://github.com/DenisSergeevitch/whales2human/pull/5312) · No discovery changed. [T-5072 and T-4259 replay](experiments/check_movement_replay.py) checks exact equality and cutoff eligibility. The wearer control now includes all 16 tied rotations. Biological findings and progress bar unchanged.
 
 
 2026-12-31 · @loglapa with OpenAI Codex · [#5248](https://github.com/DenisSergeevitch/whales2human/pull/5248) · No discovery changed. [T-5218](experiments/echo-opportunities/README.md) counts potential intersections of matching histories and the outcome window using the [stored offsets](experiments/echo-opportunities/summary.txt). No effect was re-estimated. The progress bar is unchanged.
