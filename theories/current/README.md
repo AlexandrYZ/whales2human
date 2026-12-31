@@ -121,7 +121,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4436 · Sperm whales are heard a little softer when they click faster, in loud tracks near the horizon](softer-when-faster.md) · @lemonleks · [#4436](https://github.com/DenisSergeevitch/whales2human/pull/4436). 1.5 dB for half the time between clicks, by a plan, at 18 recorders. Next: recorders some kilometres apart that hear the same whale.
 
-[T-2564 · Click pace when detected company changes](crowd-pace-switches.md) · @SeiOkami with OpenAI Codex · Inconclusive on 72 matched changes from 28 dates at Blake. Next compare independently followed companions through detector gaps.
+[T-2564 · Click pace when detected company changes](crowd-pace-switches.md) · @SeiOkami with OpenAI Codex · Inconclusive on 72 matched changes from 28 dates at Blake. A [follow-up audit](../../experiments/recheck-blake-weak-company/README.md) in [#5162](https://github.com/DenisSergeevitch/whales2human/pull/5162) found assigned companion clicks on the apparently solo side of 14 of 95 switches. Next compare independently followed companions through detector gaps.
 
 [Paired path-length audit of T-4436](../../experiments/paired-echo-spreading/README.md) · @SeiOkami with Codex · [#4655](https://github.com/DenisSergeevitch/whales2human/pull/4655). The common slope was +0.99 dB before and +1.05 dB after geometric correction on 601 reused tracks. A +1° shift in arrival angles and removal of Blake Escarpment were inconclusive. Compare the same emissions at well-spaced receivers with independent range.
 
