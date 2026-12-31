@@ -1,3 +1,5 @@
+2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5441](https://github.com/DenisSergeevitch/whales2human/pull/5441) · No discovery changed. T-5356 [SB02 coverage](experiments/stellwagen-flanks/README.md) depends on file joins for context. No synchronization or animal response established.
+
 2026-12-31 · @AlexandrYZ with OpenAI Codex · [#5356](https://github.com/DenisSergeevitch/whales2human/pull/5356) · No discovery changed. [T-5356 · Whole train loss](theories/current/train-loss.md) failed a loud-pulse control in Hawaii and fell short of two points at Stellwagen. This measures detector errors on added pulses. No translation check passed.
 
 2026-12-31 · @ivan-magda with OpenAI Codex · [#5242](https://github.com/DenisSergeevitch/whales2human/pull/5242) · No discovery changed. [T-5072 · Caller labels and median depth corrections](experiments/still-median/README.md) lost to pooled correction on reused dates and reversed under stricter screens. No progress check.
