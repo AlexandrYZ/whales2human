@@ -44,7 +44,7 @@ for name in ("usable", "fits"):              # share of the hours with a whale, 
 | `kind`, `double` | [below](#are-they-all-sperm-whales). `kind` is empty for the 19 days that were `sperm` by the double click alone |
 | `track`, `time`, `day`, `place`, `fit` | a name for the row that is unique in all files, begin of the recording, and what the other files say about it |
 | `track_a`, `track_b` in `pairs` | the `track` of both, to join them with `whales` |
-| `usable` in `hours` | how many of the recordings in `listened` could have a whale: not too loud, in the water, and with the hydrophones [in their places](#what-the-tables-cannot-say). At `VAC2019-510` one had moved, and nothing counts from 7 June 2020, 11:22 UTC on. Of the 949 recordings of `VAC2018-506` from 26 June 2018, 21:30 on, only the 39 with a `fit` of 70 or more count |
+| `usable` in `hours` | how many of the recordings in `listened` could have a whale: not too loud, in the water, and with the hydrophones in their places. At `VAC2019-510` [one had moved](#a-hydrophone-had-moved), and nothing counts from 7 June 2020, 12:47 UTC on. Of the 949 recordings of `VAC2018-506` from 26 June 2018, 21:30 on, only the 39 with a `fit` of 70 or more count |
 | `fits` in `hours` | how many of these have a `fit` of 70 or more. Only there a whale can be `likely`. The others have a lower one, or none because fewer than 40 clicks were loud. Of 19,343 hours with a `usable` recording 4,682 have a likely whale, 24%, and of 15,909 with one that `fits` 29%. A whale makes the fit better by itself, so neither share is the true one |
 | `in_water` in `hours` | no if the recorder [stood on deck](#when-was-a-recorder-in-the-water) |
 
@@ -201,7 +201,7 @@ This counts `days.csv` as it is. Without the double clicks, as in `wm.whales()`,
 - **A whale is a direction.** Whales closer than about 6 degrees can run into one row or swap clicks. A high `uneven` can be a sign of that, but nobody knows how many such rows it shows. A whale that is silent for more than a minute or two, or comes back in the next recording, gets a new number. So never add up whales over recordings.
 - **No row does not mean no whale.** A row needs about three minutes of steady clicks from one direction that moves by less than 3 degrees in 30 seconds. [A faint whale that clicks slowly is lost sooner](#how-faint-may-a-whale-be). A whale that is heard more briefly, or swims past close by, can have none. At Wilmington most are missing, as @GusevV1987 pointed out: of 188 recordings in which [#2559](../discoveries/shared-depth-elsewhere.md) gives a whale a depth, 128 have no row here. At Savannah Deep it is 35 of 138, at Blake Escarpment 163 of 1,197. Clicks are beamed forward as well, so a whale that turns away disappears, and noise hides faint ones: compare hours with a like background at one recorder.
 - **Some recordings cannot be used.** In 379 of them `noise` is above -40, and no whale could be followed: 234 at `WIL2020-371` between 9 January and 21 July 2021, 143 at `VAC2019-510` between 26 October 2019 and 14 July 2020. And at `VAC2018-506` the delays stop fitting the array at about 21:30 on 26 June 2018. Before that day the middle `fit` is 94, from then on 26. Do not count these as hours without whales. `usable` keeps 39 of the 949, in 31 hours, because their `fit` is still 70 or more. One of them has a likely whale, on 30 June.
-- **At `VAC2019-510` a hydrophone had moved, so June 2020 is no silence.** From 7 June, 11:22 UTC, to the end on 30 June the end of arm x is some 34 cm from the corner of the array, not 47. At 10:42 it was still in its place, and the recording of 11:02 cannot tell. What moved it we do not know. With the old arm the middle `fit` falls from 90 to 45, and the tables follow one whale in 812 recordings. With the arm as it stood then the same clicks and the same program have 19 whales in 16 recordings. We measured the arm by the clicks up to 18 June, and it holds for the days after that, too: there the middle `fit` is 80 with it and 43 without. The tables stay as they are. In `hours` none of these recordings is `usable`. Whoever needs the directions of these weeks can take the arm from `python3 pins.py june` in `experiments/whale-minutes`, half a minute, 40 MB
+- **At `VAC2019-510` June 2020 is no silence.** [A hydrophone had moved](#a-hydrophone-had-moved) on the 7th, and since then the tables miss nearly every whale. None of the last 810 recordings is `usable`
 - **The recordings are chosen.** They are those of [#2069](../theories/failed/start-stop.md): @abarsegov's program listened to the first 45 seconds of the first recording of every hour and took the hours with enough clicks. The folder `hours` shows what was left out. In 702 hours only some of the recordings are here. Without this folder you cannot count whales by hour of the day.
 - **Not every open recorder is here.** AEON has 15 more deployments inside the Gulf of Maine, 2021 to 2025, in the same archive (`aeon/audio/aeon2` to `aeon5-wib`). [#2233](../discoveries/gulf-course.md) used some.
 - **The same whales may stay for days.** So whales and days are not independent. For a range of error draw blocks of days at each place, not whales.
@@ -235,8 +235,24 @@ The program above takes [the right ones](../experiments/whale-minutes/depths-VAC
 ```sh
 python3 pins.py depths    # 48 MB, a minute: the 82 old depths and the 104 new ones, from the clicks that we had kept. One recording goes all the way from the sound at NOAA
 python3 pins.py ship      # nothing is fetched: the 10.4 and 5.7 degrees of the ship
-python3 pins.py june      # 40 MB, half a minute: the hydrophone that had moved, and the whales that the tables miss from 7 June 2020 on
 ```
+
+## A hydrophone had moved
+
+**At `VAC2019-510` the last three weeks, from 7 to 30 June 2020, are no silence.** On 7 June, between 12:47 and 13:26 UTC, the end of arm x came from 47 to 34 cm from the corner of the array, and there it stayed. The clicks no longer fit the array, so the tables have one whale in the last 810 recordings. With the new arm the same clicks and the same program give 19, in 16 recordings. A whale here is what it is in the tables, a track by our rules and not an animal that anybody has seen:
+
+| June 2020, UTC | Recordings | Middle `fit` with the old arm, as in the tables | With the new arm | Whales with the old arm, as in the tables | With the new arm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 June to 7 June, 11:42 | 207 | 86 | 20 | 6 | 4 |
+| 7 June, 17:02, to 18 June | 381 | 48 | 83 | 0 | 16 |
+| 19 to 30 June | 429 | 44 | 80 | 1 | 3 |
+
+*Of these recordings 173, 307 and 354 have a `fit`, in the others fewer than 40 clicks were loud. Each of the 1,017 has a row in [june-2020.csv](../experiments/whale-minutes/june-2020.csv).*
+
+- **The arm** ends at +0.68 along x, +0.02 along y and −0.24 up, in lengths of the old one. We measured this by the clicks of the second line. The third line was not used for it
+- **The time** comes from the noise of a ship that passed, without any clicks. Its delays fit only the old arm in the recording of 12:42, and only the new one in that of 13:22 from 13:26 on at the latest. What moved the hydrophone we do not know
+- **The tables stay as they are.** In `hours` none of the 810 recordings is `usable`, which takes 270 hours out. Directions of that time are wrong. Whoever needs them can take the arm above
+- **Do it again:** `python3 pins.py june` in `experiments/whale-minutes`, 124 MB, half a minute. Four recordings come from the sound at NOAA, two of them with the ship, and one with whales on each side of 19 June. For the others it takes the clicks that we had kept
 
 ## Is a whale found again in a crowd?
 
