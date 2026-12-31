@@ -31,10 +31,16 @@ def detect(f, start):
     return d[keep, 0], d[keep, 2:5]/norm[keep, None]
 
 
-def step(data, a, center, threshold):
+def eligible(angle, lower, upper):
+    # Include endpoints despite roundoff in the unit-vector angle.
+    return (lower-1e-12 <= angle) & (angle <= upper+1e-12)
+
+
+def step(data, a, center, lower, upper):
     t, v = data
     if center is None:
-        candidates = v[abs(v@a) <= np.cos(np.deg2rad(threshold))]
+        angles = np.rad2deg(np.arccos(np.clip(v@a, -1, 1)))
+        candidates = v[eligible(angles, lower, upper)]
         if not len(candidates):
             return
         counts = (candidates@v.T >= CAP).sum(axis=1)
@@ -56,11 +62,11 @@ def evaluate(f, r):
     a = unit(-lander.VERT.T@np.array([float(r[f'late{k}_us']) for k in range(1, 5)]))
     pre = [detect(f, s-15*k) for k in range(1, 5)]
     post = None
-    for limit in (20, 40):
+    for limit, upper in ((20, 160), (40, 160)):
         centers = []
         for data in pre:
-            out = step(data, a, centers[-1][0] if centers else None, limit)
-            if not out or not limit <= out[1] <= 160:
+            out = step(data, a, centers[-1][0] if centers else None, limit, upper)
+            if not out or not eligible(out[1], limit, upper):
                 break
             centers.append(out)
         if len(centers) != 4:
@@ -73,7 +79,7 @@ def evaluate(f, r):
             post = [detect(f, issue), detect(f, issue+15)]
         centers.reverse()
         for data in post:
-            out = step(data, a, centers[-1][0], limit)
+            out = step(data, a, centers[-1][0], limit, upper)
             if not out:
                 break
             centers.append(out)

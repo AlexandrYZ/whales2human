@@ -38,21 +38,21 @@ difference 4.54473 positive dates 4 omit 2.61547 6.49942
 N 0.47311 positive dates 2 omit -0.80842 1.30870
 P 0.81266 positive dates 3 omit 0.01678 1.71242
 J 40
-B 87 [('edge', 2), ('graded', 12), ('post0', 4), ('post1', 1), ('pre0', 47), ('pre1', 9), ('pre2', 10), ('pre3', 2)]
-N 24 [('graded', 4), ('post0', 1), ('pre0', 14), ('pre2', 3), ('pre3', 2)]
-P 83 [('edge', 2), ('graded', 12), ('post0', 3), ('pre0', 44), ('pre1', 15), ('pre2', 4), ('pre3', 3)]
+B 87 [('edge', 3), ('graded', 13), ('post0', 5), ('post1', 1), ('pre0', 41), ('pre1', 9), ('pre2', 11), ('pre3', 4)]
+N 24 [('graded', 4), ('post0', 1), ('pre0', 13), ('pre1', 1), ('pre2', 3), ('pre3', 2)]
+P 83 [('edge', 2), ('graded', 17), ('post0', 3), ('pre0', 37), ('pre1', 15), ('pre2', 7), ('pre3', 2)]
 focal overlap at file and mark 0 0
 N available 4
-used cases dates mean distance 4 3 2.884
-P available 12
-used cases dates mean distance 5 4 1.968
-n files dates 12 10 6
-change -0.35032 positive dates 2 omit -0.65074 -0.18307
-gain 1.43973 positive dates 4 omit -0.25864 2.32349
-before -0.99895 positive dates 2 omit -1.44174 -0.69413
-difference 2.43868 positive dates 4 omit 0.47407 3.63127
-N -0.73889 positive dates 1 omit -2.00651 -0.34549
-P 0.08269 positive dates 3 omit -0.59004 0.64176
+used cases dates mean distance 4 3 2.806
+P available 17
+used cases dates mean distance 6 4 1.865
+n files dates 13 11 6
+change -0.27332 positive dates 2 omit -0.55833 -0.09066
+gain 1.60888 positive dates 4 omit -0.05566 2.39251
+before -0.99479 positive dates 2 omit -1.43674 -0.68914
+difference 2.60367 positive dates 4 omit 0.67205 3.82926
+N -0.56190 positive dates 1 omit -1.79412 -0.20668
+P 0.30188 positive dates 3 omit -0.32701 0.90479
 S 20
 B 39 [('graded', 31), ('post1', 1), ('pre0', 4), ('pre1', 2), ('pre2', 1)]
 N 2 [('pre1', 1), ('pre2', 1)]
@@ -89,16 +89,16 @@ before 0.99126 positive dates 2 omit -0.65406 2.33578
 difference 0.06832 positive dates 2 omit -2.66913 3.32399
 P -2.78466 positive dates 0 omit -3.89107 -1.43052
 S 40
-B 39 [('graded', 17), ('post0', 1), ('pre0', 13), ('pre1', 5), ('pre2', 2), ('pre3', 1)]
+B 39 [('graded', 17), ('post0', 1), ('pre0', 12), ('pre1', 5), ('pre2', 3), ('pre3', 1)]
 N 2 [('pre1', 1), ('pre2', 1)]
-P 11 [('graded', 6), ('post0', 1), ('pre0', 4)]
+P 11 [('graded', 5), ('post0', 1), ('pre0', 4), ('pre1', 1)]
 focal overlap at file and mark 14 7
 N available 0
-P available 6
-used cases dates mean distance 5 4 1.401
+P available 5
+used cases dates mean distance 4 3 1.459
 n files dates 17 8 4
 change 0.84328 positive dates 3 omit 0.03388 1.13078
 gain -0.48655 positive dates 1 omit -1.20452 0.05508
 before 1.34964 positive dates 4 omit 1.10639 1.62897
 difference -1.83619 positive dates 1 omit -2.83349 -1.05131
-P -1.73618 positive dates 0 omit -2.21609 -1.44145
+P -1.45766 positive dates 1 omit -2.05582 -1.07009

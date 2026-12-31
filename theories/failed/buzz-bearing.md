@@ -49,7 +49,7 @@ improvement across sites.
   positive. Five dates favored the prediction. Dropping one date left
   +0.82 to +3.02 degrees, but the comparison against rejected runs
   ranged from -0.51 to +1.08. At 40 degrees initial separation or more,
-  the rejected-run comparison fell to -0.74.
+  the corrected rejected-run comparison fell to -0.56.
 * **Savannah** had 31 grades from 39 runs, 14 files and five dates.
   Seven failed earlier tracking and one failed follow-up. Ten residuals
   were positive and just one date favored the prediction. Dropping one
@@ -74,3 +74,25 @@ is selected for persistence before onset. We cannot infer hearing, a
 physical approach, or absence of a response when detections disappear.
 A decisive test needs independent positions and headings through silence,
 verified arrivals and human-checked comparison sounds on fresh dates.
+
+## Correction on 1 January 2027
+
+The maintainer found that the absolute dot product limited the initial
+pick to 40-140 degrees in the stress test. The four pre-run means had
+the intended 40-160 limits. We applied those same independent limits
+before ranking the candidate centers and reran all 246 candidates.
+Every 20-160 result was identical. The opposite primary signs stand.
+
+| Stress screen | Focal grades | Beyond drift | Minus rejected | Minus uncertain |
+|---|---:|---:|---:|---:|
+| Jordan original | 12 | +1.43973 | -0.73889 | +0.08269 |
+| Jordan corrected | 13 | +1.60888 | -0.56190 | +0.30188 |
+| Savannah original | 17 | -0.48655 | unavailable | -1.73618 |
+| Savannah corrected | 17 | -0.48655 | unavailable | -1.45766 |
+
+At Savannah one uncertain run lost its track under reselection.
+The corrected stress residuals span -0.05566 to +2.39251 at Jordan
+and -1.20452 to +0.05508 at Savannah when dropping one focal date.
+See the [original scores](https://github.com/TeaOwl/whales2human/blob/167268eab4ecfdaf704b2c935983f6e8761bfe61/experiments/buzz-bearing/result.txt),
+[corrected scores](../../experiments/buzz-bearing/result.txt) and
+[audio checks](../../experiments/buzz-bearing/README.md#independent-audio-checks).

@@ -7,6 +7,11 @@ import subprocess
 import sys
 
 SOURCE = Path(__file__).resolve().parents[1] / 'whale-buzzes'
+with Path(__file__).with_name('audio.tsv').open() as f:
+    pins = list(csv.DictReader(f, delimiter='\t'))
+PINS = {r['recording']: r for r in pins}
+if len(PINS) != len(pins):
+    raise ValueError('Duplicate recording pin')
 
 
 def read(name):
@@ -32,8 +37,15 @@ def path(root, url):
 def verified(p, meta):
     if not p.is_file() or p.stat().st_size != int(meta['bytes']):
         return False
+    pin = PINS[meta['recording']]
+    if pin['bytes'] != meta['bytes']:
+        raise ValueError(meta['recording'])
+    md5, sha = hashlib.md5(), hashlib.sha256()
     with p.open('rb') as f:
-        return hashlib.file_digest(f, 'md5').hexdigest() == meta['md5']
+        for block in iter(lambda: f.read(1 << 20), b''):
+            md5.update(block)
+            sha.update(block)
+    return md5.hexdigest() == meta['md5'] and sha.hexdigest() == pin['sha256']
 
 
 if __name__ == '__main__':
@@ -41,6 +53,8 @@ if __name__ == '__main__':
     root.mkdir(exist_ok=True)
     files = {r['recording']: r for r in read('recordings')}
     urls = sorted({r['recording'] for r in roster()})
+    if set(urls) != set(PINS):
+        raise ValueError('Pin list differs from the #4066 selection')
     print(len(urls), sum(int(files[u]['bytes']) for u in urls), flush=True)
 
     def fetch(url):

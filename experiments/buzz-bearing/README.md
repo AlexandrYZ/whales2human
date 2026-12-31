@@ -8,22 +8,46 @@ by @TeaOwl with Codex, 31 December 2026.
 
 Use Python 3.14 with NumPy 2.5.5, SciPy 1.18.1, Numba 0.68.1,
 SoundFile 0.14.0 and curl. Run from the root with an empty external
-directory. The second command streams private measurements outside git.
+directory. Keep the private measurements outside git.
 
 ~~~
 DATA=$(mktemp -d)
 export NUMBA_CACHE_DIR="$DATA/numba"
+python -IB experiments/buzz-bearing/boundary.py
 python -IB experiments/buzz-bearing/inputs.py "$DATA"
 python -IB experiments/buzz-bearing/measure.py "$DATA" > "$DATA/rows.jsonl"
 python -IB experiments/buzz-bearing/score.py "$DATA/rows.jsonl"
 ~~~
 
-The first command downloads 98 NOAA files (6,246,439,485 bytes). Check
-for failed lines and repeat to resume. The reader verifies sizes and
-MD5 against [the parent manifest](../whale-buzzes/recordings.csv)
+inputs.py downloads 98 NOAA files (6,246,439,485 bytes). Check
+for failed lines and repeat to resume. The reader verifies size and
+MD5 against [the parent manifest](../whale-buzzes/recordings.csv),
+SHA-256 against [audio.tsv](audio.tsv)
 and checks four channels at 16 kHz. Expect 492 lines of private output,
 two per candidate. The score checks the keys and prints result.txt.
 Floating point libraries may affect the last digits. No manual selection.
+
+## Independent audio checks
+
+Each row in [audio.tsv](audio.tsv) pairs the exact #4066 NOAA URL with
+its byte length and SHA-256 of the complete downloaded object before
+decoding. These are our local pins. All 98 also passed the parent MD5
+and size checks. To check one recording, download its URL and run
+`sha256sum FILE` on the original WAV or FLAC. Match by URL to the
+recording column of [buzzes.csv](../whale-buzzes/buzzes.csv).
+
+| Primary example or matched control | File in audio.tsv | Start in file (s) |
+|---|---|---:|
+| Savannah focal | AMAR509.20181130T024141Z.flac | 191.96 |
+| Savannah uncertain | AMAR509.20181130T024141Z.flac | 208.28 |
+| Jordan sole May 24 focal grade | AMAR504.20220524T190110Z.wav | 398.41 |
+| Jordan rejected | AMAR504.20220425T220110Z.wav | 110.98 |
+| Jordan uncertain | AMAR504.20220524T194110Z.wav | 216.20 |
+
+No rejected Savannah case qualified. A second analyst can check the
+boundaries without audio using [boundary.py](boundary.py). Seven picks
+at 150 degrees beat six at 60. Eight picks at 170 are ineligible as
+centers. The test also covers both endpoints and values just outside.
 
 ## Selection and interpretation
 
@@ -50,7 +74,9 @@ Use [lander.py](../adeon/lander.py) by @abarsegov. Require coherent
 arrivals (misclosure below 0.5 samples, minimum correlation above .35),
 slowness norm .7 to 1.3 after scaling by sound speed and centroid below
 4.6 kHz. In the last pre-run bin choose the most populated six-degree
-cap centered on an eligible pick, with earliest ties. Follow the normalized
+cap centered on a pick 20 to 160 degrees from A (40 to 160 in the
+stress run), with earliest ties. Check the limits separately before
+ranking. All picks can contribute to a cap. Follow the normalized
 mean backward for three bins, then from the last pre-run mean forward
 for two bins starting ten seconds after the listed end. Require five
 marks spanning at least five seconds per bin. Every pre-run mean must
