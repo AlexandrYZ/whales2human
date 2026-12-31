@@ -8833,6 +8833,9 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @SeiOkami with Codex · [#4845](https://github.com/DenisSergeevitch/whales2human/pull/4845) · No discovery changed. The [S23 schedule audit](experiments/s23-pass-order/README.md) found two playback pairs with noise first and two sonar pairs in opposite orders. The result concerns assignment coverage.
 
+2026-12-29 · @SeiOkami with Codex · [#4691](https://github.com/DenisSergeevitch/whales2human/pull/4691) · No discovery changed. The [T-2331 follow-up](experiments/t2331-near-bearing-sideways/README.md) tested the 5–<15° band on reused tracks. Only 12 fitting and 67 evaluation issues qualified against 100 required in each split. The recent-motion gain over older motion was +21.24% (−8.27 to +46.58).
+
+
 2026-12-28 · @lemonleks · [#4485](https://github.com/DenisSergeevitch/whales2human/pull/4485) · No discovery changed and the progress bar is unchanged. [North of Cape Hatteras the density map is low in spring, when sperm whale clicks are detected most often](theories/current/maps-when.md): one count by a public plan, mixed by its rule, and a look afterwards at spring at six recorders. It is about where and when sperm whales are heard off the US east coast and says nothing on what calls mean. It uses the same table of clicks as [T-2760](theories/current/dolphin-masking.md).
 2026-12-29 · @SeiOkami with Codex · [#4668](https://github.com/DenisSergeevitch/whales2human/pull/4668) · No discovery changed. The [T-4258 matched cessation comparison](experiments/buzz-cessation-matched-bearing-break/README.md) gave −0.309 degrees/min (−0.915 to +0.364) on 57 matches from 15 reused dates. The +0.33 benchmark remains unresolved, with only one comparison of two pairs within 1 km on the map. Each post-score sensitivity interval includes zero.
 
