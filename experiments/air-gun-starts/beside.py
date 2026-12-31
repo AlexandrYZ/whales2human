@@ -10,6 +10,7 @@ import itertools
 import sys
 
 import numpy as np
+
 import starts as s
 
 
@@ -72,7 +73,7 @@ def picture(stations, name):
         ax.errorbar(x, 100 * m, 100 * s.Z * e, fmt="o", color="#0f172a", ms=4, lw=1.2)
         for side in (k < 0, k >= 0):
             ax.hlines(100 * m[side].mean(), x[side][0] - 0.17, x[side][-1] + 0.17, color="#0284c7", lw=2, alpha=0.8)
-        ax.set(xlabel="hours from the first shot", ylim=(0, None), title=title)
+        ax.set(xlabel="hours of recordings before and after the change, unclear ones between left out", ylim=(0, None), title=title)
         ax.spines[["top", "right"]].set_visible(False)
     a[0].set_ylabel("minutes with a whale, %")
     a[1].text(0.15, 0.03, "ship shoots", transform=a[1].get_xaxis_transform(), color="#b45309")
