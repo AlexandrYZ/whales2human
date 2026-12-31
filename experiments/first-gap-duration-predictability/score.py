@@ -264,7 +264,7 @@ def load_s02(path: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
     return rows, dict(stats)
 
 
-def load_s782m(path: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
+def load_s782m(path: Path, drop_second: bool = False) -> tuple[list[dict[str, Any]], dict[str, int]]:
     verify_sha(path, PINNED_SHAS["S782M"], "S782M")
     stats: dict[str, int] = defaultdict(int)
     seen: set[tuple[str, str, int, tuple[float, ...]]] = set()
@@ -310,6 +310,9 @@ def load_s782m(path: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
             dur = parse_float(r.get("duration"))
             if dur is None or dur <= 0.0 or abs(sum(icis) - dur) > DUR_TOL_S:
                 stats["drop_duration"] += 1
+                continue
+            if drop_second and (r.get("codanum") or "").strip() in T3340_SECOND_CODANUMS:
+                stats["drop_t3340_second"] += 1
                 continue
             key = (iso, loc, nc, tuple(round(g, 6) for g in icis))
             if key in seen:
@@ -1284,26 +1287,18 @@ def git_plan_commit(root: Path) -> str:
         return FROZEN_PLAN_COMMIT
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, help="External inputs directory containing S01/ S02/ S03/ S19A/ S782M/")
-    parser.add_argument("--out", type=Path, default=Path("experiments/first-gap-duration-predictability/results.json"))
-    parser.add_argument("--self-test", action="store_true", help="Run synthetic unit tests without external CSVs")
-    args = parser.parse_args()
+def changed_by_correction(frozen: dict[str, Any], corrected: dict[str, Any]) -> dict[str, Any]:
+    """Keep the verdict and every top-level block that differs from the frozen run."""
+    return {k: v for k, v in corrected.items() if k in ("verdict", "destination") or v != frozen[k]}
 
-    if args.self_test:
-        return run_self_test()
 
-    data_dir = args.data_dir or (Path(os.environ["WHALES_DATA_DIR"]) if "WHALES_DATA_DIR" in os.environ else None)
-    if data_dir is None:
-        raise SystemExit("Provide --data-dir or set WHALES_DATA_DIR")
-
+def analyse(data_dir: Path, drop_second: bool = False) -> dict[str, Any]:
     root = Path(__file__).resolve().parents[2]
     coda_pairs_path = root / "tools" / "coda-pairs.csv"
     seconds_map, pairs_map = load_coda_pairs(coda_pairs_path)
 
     s02_rows, s02_hyg = load_s02(data_dir / "S02" / "pacific_coda_data.csv")
-    s782m_rows, s782m_hyg = load_s782m(data_dir / "S782M" / "data_MedSpermWhales_AnalysedCodas.csv")
+    s782m_rows, s782m_hyg = load_s782m(data_dir / "S782M" / "data_MedSpermWhales_AnalysedCodas.csv", drop_second)
     s01_rows, s01_hyg = load_s01(data_dir / "S01" / "DominicaCodas.csv", seconds_map.get("DominicaCodas", set()))
     s03_rows, s03_hyg = load_s03(data_dir / "S03" / "codasp.galapagos.20260423.csv")
     s19a_rows, s19a_hyg = load_s19a_focal(
@@ -1367,7 +1362,7 @@ def main() -> int:
         s19a_drop_both_res,
     )
 
-    payload = {
+    return {
         "experiment": "first-gap-duration-predictability",
         "frozen_plan_commit": git_plan_commit(root),
         "pinned_shas": PINNED_SHAS,
@@ -1407,12 +1402,34 @@ def main() -> int:
         "decision_gates": gates,
     }
 
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-dir", type=Path, help="External inputs directory containing S01/ S02/ S03/ S19A/ S782M/")
+    parser.add_argument("--out", type=Path, default=Path("experiments/first-gap-duration-predictability/results.json"))
+    parser.add_argument("--self-test", action="store_true", help="Run synthetic unit tests without external CSVs")
+    args = parser.parse_args()
+
+    if args.self_test:
+        return run_self_test()
+
+    data_dir = args.data_dir or (Path(os.environ["WHALES_DATA_DIR"]) if "WHALES_DATA_DIR" in os.environ else None)
+    if data_dir is None:
+        raise SystemExit("Provide --data-dir or set WHALES_DATA_DIR")
+
+    payload = analyse(data_dir)
+    corrected = analyse(data_dir, drop_second=True)
+    payload["corrected_t3340"] = changed_by_correction(payload, corrected)
+
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    meta_12 = payload["meta_12"]
+    corrected_re = corrected["meta_12"]["primary_re"]
     print(
-        f"DONE verdict={verdict} r_RE={meta_12['primary_re']['r_re']:+.4f} "
+        f"DONE verdict={payload['verdict']} r_RE={meta_12['primary_re']['r_re']:+.4f} "
         f"p_RE={meta_12['primary_re']['p_re']:.3e} "
-        f"median_R2_LODO={meta_12['lodo_cond_summary']['median']:+.4f}"
+        f"median_R2_LODO={meta_12['lodo_cond_summary']['median']:+.4f} "
+        f"corrected: verdict={corrected['verdict']} r_RE={corrected_re['r_re']:+.5f}"
     )
     return 0
 

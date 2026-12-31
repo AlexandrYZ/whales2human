@@ -5,25 +5,43 @@
 - **Code & artifacts:** [`score.py`](score.py) · [`check.py`](check.py) · [`render_docs.py`](render_docs.py) · [`results.json`](results.json) · [`inputs.sha256`](inputs.sha256)
 - **Scope & claims:** Exploratory cross-ocean reanalysis of five familiar public sperm whale coda catalogues (`S02`, `S782M`, `S01`, `S03`, plus overlapping `S19A` focal validation). Makes **zero** listener, semantic, or translation claims and leaves the `README.md` discovery table and `assets/progress.json` unchanged.
 
+## Correction in review: repeated Mediterranean codas
+
+[T-3340](../../experiments/mediterranean-repeats/README.md) lists 33 codas that stand twice in `S782M`. The frozen filter removed exact duplicates only, so 11 `BAL` and 1 `HEL` of the listed second copies stayed in. All numbers on this page leave out every listed second copy. This change was made in review, after the outcomes were seen. The frozen run is kept here for comparison and in full in `results.json`.
+
+| | Corrected (leads) | Frozen plan |
+| --- | ---: | ---: |
+| Codas in 12 cohorts | 31,905 | 31,917 |
+| `S782M` codas | 4,439 | 4,451 |
+| Pooled `r` with click count [95% CI] | `+0.65255` `[+0.53028, +0.74823]` | `+0.65254` `[+0.53027, +0.74822]` |
+| Pooled `r` without click count [95% CI] | `+0.36479` `[+0.16970, +0.53236]` | `+0.36478` `[+0.16967, +0.53237]` |
+| Median held-date `R^2`, with click count | `+0.30791` | `+0.30791` |
+| Median held-date `R^2`, without click count | `+0.12564` | `+0.12564` |
+| Gate 1 | PASS | PASS |
+| Gate 2 | PASS | PASS |
+| Gate 3 | PASS | PASS |
+| Gate 4 | PASS | PASS |
+| Verdict | `STRONG_CROSS_OCEAN` | `STRONG_CROSS_OCEAN` |
+
 ---
 
 ## 1. Decision Gates & Executive Summary
 
-Across **12 non-overlapping cohorts** (`N = 31,917` codas with `4 <= nClicks <= 10` across `S02`, `S782M`, `S01`, and `S03`), the strictly disjoint opening gap `x = ln(ICI_1)` positively predicts remaining coda duration `y = ln(Duration - ICI_1)` within `(Date, nClicks)` in **all 12/12 cohorts** (all permutation `p_perm = 0.0005` over `1,999` within-stratum shuffles):
+Across **12 non-overlapping cohorts** (`N = 31,905` codas with `4 <= nClicks <= 10` across `S02`, `S782M`, `S01`, and `S03`), the opening gap `x = ln(ICI_1)` positively predicts remaining coda duration `y = ln(Duration - ICI_1)` within `(Date, nClicks)` in **all 12/12 cohorts** (all permutation `p_perm = 0.0005` over `1,999` within-stratum shuffles):
 
-- **Primary 12-cohort RE meta-analysis (`(Date, nClicks)`):** `r_RE = +0.6525` (95% CI `[+0.5303, +0.7482]`, `p_RE = 6.60e-16`, `k = 12`, `I^2 = 95.8%`), Cochran's `Q = 262.68` (`df = 11`, `tau^2 = 0.1047`), fixed-effect `r_FE = +0.5941`.
+- **Primary 12-cohort RE meta-analysis (`(Date, nClicks)`):** `r_RE = +0.6526` (95% CI `[+0.5303, +0.7482]`, `p_RE = 6.60e-16`, `k = 12`, `I^2 = 95.8%`), Cochran's `Q = 262.61` (`df = 11`, `tau^2 = 0.1047`), fixed-effect `r_FE = +0.5941`.
 - **Out-of-date generalization (`R^2_LODO`):** Positive in **12/12 cohorts** across all four catalogues (`S01, S02, S03, S782M`), median `R^2_LODO = +0.3079` (mean `+0.4217`, range `+0.0493` to `+0.8049`).
-- **Causal unconditioned check (without knowing `nClicks`):** Within-`Date` pooling attenuates to `r_RE = +0.3648` (95% CI `[+0.1697, +0.5324]`, `p_RE = 3.84e-04`, `k = 12`, `I^2 = 97.4%`), with positive `R^2_LODO,uncond` in **9/12 cohorts** (median `+0.1256`, range `-0.0068` to `+0.6400`). This attenuation occurs because `ln(ICI_1)` correlates negatively with `ln(nClicks - 1)` within `Date` in **11/12 cohorts** (long opening gaps tend to precede codas with fewer clicks).
-- **Within-type `(Date, CodaType)` conditioning (11 typed cohorts):** `r_RE = +0.5886` (95% CI `[+0.4436, +0.7036]`, `p_RE = 2.79e-11`, `k = 11`, `I^2 = 96.9%`), ruling out between-type clustering as the sole driver.
+- **Without the click count as a predictor:** Within-`Date` pooling attenuates to `r_RE = +0.3648` (95% CI `[+0.1697, +0.5324]`, `p_RE = 3.83e-04`, `k = 12`, `I^2 = 97.4%`), with positive `R^2_LODO,uncond` in **9/12 cohorts** (median `+0.1256`, range `-0.0068` to `+0.6400`). This attenuation occurs because `ln(ICI_1)` correlates negatively with `ln(nClicks - 1)` within `Date` in **11/12 cohorts** (long opening gaps tend to precede codas with fewer clicks).
+- **Within-type `(Date, CodaType)` conditioning (11 typed cohorts):** `r_RE = +0.5886` (95% CI `[+0.4436, +0.7037]`, `p_RE = 2.79e-11`, `k = 11`, `I^2 = 96.9%`), ruling out between-type clustering as the sole driver.
 - **`S02` era & fine-grid guards (`year >= 1994`, `n = 11,688` across `6` retained clans):** `r_RE = +0.4750` (95% CI `[+0.3809, +0.5593]`, `p_RE = 1.65e-18`, `k = 6`, `I^2 = 71.8%`) (`S02_FINE_GRID` retains the identical `11,688` rows because zero post-1993 `(Date, Clan)` cells hit the `>= 50%` 10-ms quantization threshold).
 - **`S19A_FOCAL` Dominica DTAG validation (Assayag et al., 2026):** `r = +0.9529` (`95% CI [+0.9310, +0.9758]`, `p_perm = 0.0005`, `R^2_LODO = +0.8811`, `N = 1,200` across `13` retained dates of 14 canonical ISO dates); dual-focal drop-both `r = +0.9507` (`95% CI [+0.9266, +0.9742]`, `R^2_LODO = +0.8750`, `N = 1,149`).
-- **Click-count decay (`r(n)` vs `n`):** Across the 12 cohorts, RE meta-analysis finds **no uniform negative decay** (`Delta_z(6+-4) = -0.0444` (95% CI `[-0.2140, +0.1252]`, `p_RE = 0.6077`, `k = 12`, `I^2 = 60.1%`); `gamma_WLS = -0.1074` (95% CI `[-0.2420, +0.0271]`, `p_RE = 0.1176`, `k = 12`, `I^2 = 63.4%`)).
+- **Click-count decay (`r(n)` vs `n`):** Across the 12 cohorts, RE meta-analysis finds **no uniform negative decay** (`Delta_z(6+-4) = -0.0444` (95% CI `[-0.2141, +0.1252]`, `p_RE = 0.6077`, `k = 12`, `I^2 = 60.1%`); `gamma_WLS = -0.1074` (95% CI `[-0.2420, +0.0271]`, `p_RE = 0.1176`, `k = 12`, `I^2 = 63.4%`)).
 
 | Pre-Registered Gate | Requirement | Observed Result | Status |
 | :--- | :--- | :--- | :---: |
-| Gate 1: RE pooled strength | abs(`r_RE`) >= 0.15, 95% CI excludes 0, `p_RE < 0.001` | `r_RE = +0.6525` `[+0.5303, +0.7482]`, `p_RE = 6.60e-16` | PASS |
+| Gate 1: RE pooled strength | abs(`r_RE`) >= 0.15, 95% CI excludes 0, `p_RE < 0.001` | `r_RE = +0.6526` `[+0.5303, +0.7482]`, `p_RE = 6.60e-16` | PASS |
 | Gate 2: Cross-ocean LODO breadth | >= 10/12 same sign, >= 9/12 `R^2_LODO > 0`, median >= 0.02, all 4 catalogues | 12/12 positive, 12/12 `R^2_LODO > 0`, median `+0.3079`, catalogues `S01, S02, S03, S782M` | PASS |
-| Gate 3: `S02` timing/era & within-type guards | `S02_POST1993`, `S02_FINE_GRID`, and 11-cohort `(Date, CodaType)` RE CIs exclude 0 in same direction | `S02_POST1993` `+0.4750` `[+0.3809, +0.5593]`, `S02_FINE_GRID` `+0.4750` `[+0.3809, +0.5593]`, within-type `+0.5886` `[+0.4436, +0.7036]` | PASS |
+| Gate 3: `S02` timing/era & within-type guards | `S02_POST1993`, `S02_FINE_GRID`, and 11-cohort `(Date, CodaType)` RE CIs exclude 0 in same direction | `S02_POST1993` `+0.4750` `[+0.3809, +0.5593]`, `S02_FINE_GRID` `+0.4750` `[+0.3809, +0.5593]`, within-type `+0.5886` `[+0.4436, +0.7037]` | PASS |
 | Gate 4: `S19A_FOCAL` validation | `S19A_FOCAL` keep-one & drop-both dual-focal same sign, 95% CI excludes 0, `R^2_LODO > 0` | keep-one `r = +0.9529` `[+0.9310, +0.9758]` `R^2 = +0.8811`; drop-both `r = +0.9507` `[+0.9266, +0.9742]` `R^2 = +0.8750` | PASS |
 
 ---
@@ -35,7 +53,7 @@ All five CSV files are verified via SHA-256 against [`inputs.sha256`](inputs.sha
 | Source ID | Credit | Pinned SHA-256 | Raw Rows | Kept Rows (`4 <= n <= 10`) | Key Exclusions |
 | :--- | :--- | :--- | ---: | ---: | :--- |
 | [S02](../../SOURCES.md#s02-pacific-codas) | Hersh et al. (2022) & Pacific teams | `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf` | 24,237 | 18,806 | `drop_clan=682`, `drop_date=36`, `drop_nclicks=4,566`, `drop_ici=47`, `drop_exact_dup=100` |
-| [S782M](../../SOURCES.md#s782m-mediterranean-dialects) | Hersh et al. (2026) & Med teams | `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71` | 5,291 | 4,451 | `drop_contam=412`, `drop_nclicks=412`, `drop_ici=1`, `drop_exact_dup=15` |
+| [S782M](../../SOURCES.md#s782m-mediterranean-dialects) | Hersh et al. (2026) & Med teams | `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71` | 5,291 | 4,439 | `drop_contam=412`, `drop_nclicks=412`, `drop_ici=1`, `drop_t3340_second=27`, `drop_exact_dup=0` |
 | [S01](../../SOURCES.md#s01-dominica-dialogues) | Sharma et al. (2024) & CETI / DSWP | `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45` | 8,719 | 8,129 | `drop_coda_pairs=445`, `drop_nclicks=116`, `drop_ici=29` |
 | [S03](../../SOURCES.md#s03-galapagos-codas) | Beguš (2026) | `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d` | 687 | 531 | `drop_nclicks=150`, `drop_ici=6` |
 | [S19A](../../SOURCES.md#s19a-retagged-deployment) | Assayag et al. (2026) & DSWP | `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856` | 3,933 | 1,200 | `drop_nonfocal=2,510`, `drop_sw106a_tag_off=25`, `drop_nclicks=66`, `drop_ici=11`, `drop_coda_pairs_second=121` |
@@ -48,7 +66,7 @@ All five CSV files are verified via SHA-256 against [`inputs.sha256`](inputs.sha
 
 ---
 
-## 3. Primary, Causal Unconditioned, and Within-Type Results Across 12 Cohorts
+## 3. Primary, Without Click Count, and Within-Type Results Across 12 Cohorts
 
 | Cohort | Rows | Dates | Primary `r` (95% CI) | Slope `beta` | `p_perm` | `R^2_LODO` (pos/total dates) | `R^2_LODO,within` | Uncond `r` | `R^2_LODO,uncond` | `r(x, ln(n-1))` | Within-Type `r` (95% CI) |
 | :--- | ---: | ---: | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
@@ -59,8 +77,8 @@ All five CSV files are verified via SHA-256 against [`inputs.sha256`](inputs.sha
 | `S02_RI` (Pacific `RI`) | 1,484 | 19 | +0.4031 `[+0.2073, +0.5620]` | +0.3041 | 0.0005 | +0.3061 (16/19) | +0.1439 | +0.2302 | +0.1351 | -0.2430 | +0.2337 `[+0.1555, +0.3224]` |
 | `S02_SH` (Pacific `SH`) | 2,449 | 51 | +0.4668 `[+0.4137, +0.5247]` | +0.3905 | 0.0005 | +0.1671 (41/51) | +0.2129 | +0.0808 | -0.0068 | -0.4151 | +0.4346 `[+0.3596, +0.5171]` |
 | `S02_SI` (Pacific `SI`) | 735 | 16 | +0.4531 `[+0.3738, +0.5308]` | +0.1875 | 0.0005 | +0.1923 (13/16) | +0.1945 | +0.0179 | -0.0045 | -0.3637 | +0.4558 `[+0.3553, +0.5807]` |
-| `S782M_BAL` (Mediterranean `BAL`) | 2,256 | 71 | +0.7946 `[+0.7537, +0.8364]` | +0.6304 | 0.0005 | +0.6906 (67/71) | +0.6165 | +0.7432 | +0.6399 | -0.3729 | +0.6228 `[+0.5262, +0.7040]` |
-| `S782M_HEL` (Mediterranean `HEL`) | 2,195 | 41 | +0.7007 `[+0.6379, +0.7522]` | +0.3722 | 0.0005 | +0.5929 (40/41) | +0.4886 | +0.5751 | +0.3586 | +0.1550 | +0.3991 `[+0.3089, +0.4900]` |
+| `S782M_BAL` (Mediterranean `BAL`) | 2,245 | 71 | +0.7947 `[+0.7537, +0.8365]` | +0.6303 | 0.0005 | +0.6906 (67/71) | +0.6167 | +0.7432 | +0.6397 | -0.3720 | +0.6229 `[+0.5264, +0.7044]` |
+| `S782M_HEL` (Mediterranean `HEL`) | 2,194 | 41 | +0.7007 `[+0.6379, +0.7522]` | +0.3722 | 0.0005 | +0.5929 (40/41) | +0.4886 | +0.5751 | +0.3585 | +0.1550 | +0.3991 `[+0.3089, +0.4900]` |
 | `S01_EC1` (Dominica `EC1`) | 7,191 | 91 | +0.8800 `[+0.8311, +0.9141]` | +0.6181 | 0.0005 | +0.7814 (84/91) | +0.7721 | +0.7476 | +0.6400 | -0.3604 | +0.7897 `[+0.7232, +0.8292]` |
 | `S01_EC2` (Dominica `EC2`) | 938 | 6 | +0.9105 `[+0.8811, +0.9417]` | +0.7153 | 0.0005 | +0.8049 (6/6) | +0.8116 | +0.6087 | +0.3589 | -0.3365 | +0.8592 `[+0.8402, +0.8881]` |
 | `S03_GAL2023` (Galápagos 2023) | 531 | 23 | +0.4243 `[+0.2511, +0.5498]` | +0.2692 | 0.0005 | +0.2093 (18/23) | +0.1508 | +0.0903 | +0.0199 | -0.4162 | n/a (untyped) |
@@ -69,11 +87,11 @@ All five CSV files are verified via SHA-256 against [`inputs.sha256`](inputs.sha
 
 | Estimand | Cohorts `k` | `r_RE` or `theta_RE` | 95% RE CI | `r_FE` or `theta_FE` | `z` | `p_RE` | `Q` (`df`) | `I^2` | `tau^2` |
 | :--- | ---: | ---: | --- | ---: | ---: | ---: | --- | ---: | ---: |
-| Primary `r(ln ICI_1, ln Dur_rem)` within `(Date, nClicks)` | 12 | +0.6525 | `[+0.5303, +0.7482]` | +0.5941 | 8.08 | `6.60e-16` | 262.68 (11) | 95.8% | 0.1047 |
-| Causal unconditioned `r(ln ICI_1, ln Dur_rem)` within `Date` | 12 | +0.3648 | `[+0.1697, +0.5324]` | +0.3527 | 3.55 | `3.84e-04` | 428.77 (11) | 97.4% | 0.1343 |
-| Within-type `r(ln ICI_1, ln Dur_rem)` within `(Date, CodaType)` | 11 | +0.5886 | `[+0.4436, +0.7036]` | +0.5527 | 6.66 | `2.79e-11` | 327.51 (10) | 96.9% | 0.1086 |
-| Decay contrast `Delta_z = z(n>=6) - z(n=4)` | 12 | -0.0444 | `[-0.2140, +0.1252]` | -0.0423 | -0.51 | `0.6077` | 27.58 (11) | 60.1% | 0.0489 |
-| Decay slope `gamma_WLS` of `r(n)` on `ln(n - 1)` | 12 | -0.1074 | `[-0.2420, +0.0271]` | -0.0298 | -1.56 | `0.1176` | 30.07 (11) | 63.4% | 0.0310 |
+| Primary `r(ln ICI_1, ln Dur_rem)` within `(Date, nClicks)` | 12 | +0.6526 | `[+0.5303, +0.7482]` | +0.5941 | 8.08 | `6.60e-16` | 262.61 (11) | 95.8% | 0.1047 |
+| Without click count, `r(ln ICI_1, ln Dur_rem)` within `Date` | 12 | +0.3648 | `[+0.1697, +0.5324]` | +0.3526 | 3.55 | `3.83e-04` | 428.60 (11) | 97.4% | 0.1343 |
+| Within-type `r(ln ICI_1, ln Dur_rem)` within `(Date, CodaType)` | 11 | +0.5886 | `[+0.4436, +0.7037]` | +0.5527 | 6.66 | `2.79e-11` | 327.52 (10) | 96.9% | 0.1086 |
+| Decay contrast `Delta_z = z(n>=6) - z(n=4)` | 12 | -0.0444 | `[-0.2141, +0.1252]` | -0.0423 | -0.51 | `0.6077` | 27.58 (11) | 60.1% | 0.0489 |
+| Decay slope `gamma_WLS` of `r(n)` on `ln(n - 1)` | 12 | -0.1074 | `[-0.2420, +0.0271]` | -0.0298 | -1.56 | `0.1176` | 30.08 (11) | 63.4% | 0.0310 |
 
 ---
 
@@ -119,8 +137,8 @@ Filtering `S02` to `year >= 1994` retains `11,688` codas across `6` clans (`S02_
 | `S02_RI` | +0.1924 (`n=521`) | +0.5330 (`n=667`) | +0.3406 `[+0.0966, +0.5535]` | +0.3995 `[+0.1132, +0.6554]` | 4,5,6,7,8,9,10 | +0.2759 `[-0.0697, +0.5185]` | -0.0728 |
 | `S02_SH` | +0.5120 (`n=855`) | +0.4829 (`n=967`) | -0.0291 `[-0.2137, +0.1876]` | -0.0387 `[-0.2801, +0.2535]` | 4,5,6,7,8,9,10 | -0.0019 `[-0.2397, +0.2829]` | +0.0715 |
 | `S02_SI` | +0.5726 (`n=275`) | +0.4964 (`n=305`) | -0.0762 `[-0.2682, +0.1842]` | -0.1069 `[-0.3772, +0.2516]` | 4,5,6,7,8,9 | -0.0377 `[-0.4591, +0.3120]` | +0.2034 |
-| `S782M_BAL` | +0.8081 (`n=2077`) | +0.5870 (`n=49`) | -0.2212 `[-0.6480, +0.0738]` | -0.4486 `[-0.9531, +0.2665]` | 4,5,6 | -0.5055 `[-1.0213, +0.1216]` | -0.5165 |
-| `S782M_HEL` | +0.7080 (`n=1215`) | +0.5649 (`n=528`) | -0.1431 `[-0.2910, -0.0114]` | -0.2432 `[-0.4795, -0.0198]` | 4,5,6,7,8,9 | -0.3213 `[-0.5678, -0.0816]` | -0.6638 |
+| `S782M_BAL` | +0.8082 (`n=2066`) | +0.5870 (`n=49`) | -0.2213 `[-0.6480, +0.0737]` | -0.4489 `[-0.9533, +0.2662]` | 4,5,6 | -0.5057 `[-1.0215, +0.1214]` | -0.5167 |
+| `S782M_HEL` | +0.7080 (`n=1214`) | +0.5649 (`n=528`) | -0.1431 `[-0.2910, -0.0114]` | -0.2432 `[-0.4795, -0.0198]` | 4,5,6,7,8,9 | -0.3213 `[-0.5678, -0.0816]` | -0.6638 |
 | `S01_EC1` | +0.7995 (`n=748`) | +0.8862 (`n=1066`) | +0.0867 `[+0.0179, +0.2633]` | +0.3066 `[+0.0623, +0.7732]` | 4,5,6,7,8,9,10 | +0.0967 `[+0.0041, +0.2203]` | +0.1107 |
 | `S01_EC2` | +0.8479 (`n=52`) | +0.9490 (`n=193`) | +0.1011 `[+0.0002, +0.4609]` | +0.5730 `[+0.0016, +1.1224]` | 4,5,6,7,8,9,10 | +0.0792 `[-0.4707, +0.1027]` | +0.0544 |
 | `S03_GAL2023` | +0.6218 (`n=173`) | +0.3127 (`n=153`) | -0.3091 `[-0.5536, +0.0439]` | -0.4044 `[-0.7886, +0.0542]` | 4,5,6,7,8,9 | -0.5088 `[-0.8275, -0.1020]` | -0.4291 |
@@ -176,10 +194,10 @@ Filtering `S02` to `year >= 1994` retains `11,688` codas across `6` clans (`S02_
 | `S02_SI` | 7 | 45 | 10 | +0.8622 `[+0.7734, +0.9315]` | +0.5061 | 0.0005 |
 | `S02_SI` | 8 | 30 | 9 | +0.6032 `[-0.1134, +0.8962]` | +0.2433 | 0.0080 |
 | `S02_SI` | 9 | 23 | 7 | +0.6400 `[-0.5273, +0.9970]` | +0.1791 | 0.3330 |
-| `S782M_BAL` | 4 | 2,077 | 68 | +0.8081 `[+0.7732, +0.8395]` | +0.6427 | 0.0005 |
+| `S782M_BAL` | 4 | 2,066 | 68 | +0.8082 `[+0.7733, +0.8397]` | +0.6426 | 0.0005 |
 | `S782M_BAL` | 5 | 100 | 12 | +0.6677 `[+0.4541, +0.9028]` | +0.5383 | 0.0005 |
 | `S782M_BAL` | 6 | 43 | 7 | +0.5436 `[+0.1443, +0.8605]` | +0.3581 | 0.0110 |
-| `S782M_HEL` | 4 | 1,215 | 41 | +0.7080 `[+0.6244, +0.7764]` | +0.4234 | 0.0005 |
+| `S782M_HEL` | 4 | 1,214 | 41 | +0.7080 `[+0.6244, +0.7764]` | +0.4234 | 0.0005 |
 | `S782M_HEL` | 5 | 422 | 38 | +0.8294 `[+0.7775, +0.8763]` | +0.4104 | 0.0005 |
 | `S782M_HEL` | 6 | 220 | 33 | +0.6734 `[+0.5634, +0.7701]` | +0.2475 | 0.0005 |
 | `S782M_HEL` | 7 | 157 | 25 | +0.4940 `[+0.2586, +0.6200]` | +0.1390 | 0.0005 |
@@ -212,8 +230,8 @@ Filtering `S02` to `year >= 1994` retains `11,688` codas across `6` clans (`S02_
 
 ## 6. Competing Explanations, Limits, and Reproducibility
 
-1. **Coda-type mixture artifact:** Conditioned on `(Date, CodaType)` across all 11 typed cohorts, the pooled correlation drops modestly from `r_RE = +0.6525` to `r_RE = +0.5886` (`p_RE = 2.79e-11`), with `11/11` cohorts positive and `S19A_FOCAL` retaining `r = +0.8853`. Between-type mixing contributes part of the raw signal in some clans (e.g., `S782M_HEL`, `S02_RI`) but cannot explain the within-type tempo coupling.
-2. **Future knowledge of `nClicks`:** Conditioning on `nClicks` uses the final click count. Without knowing `nClicks`, causal within-`Date` predictability falls to `r_RE = +0.3648` and median `R^2_LODO,uncond = +0.1256` (`9/12` cohorts positive) because `ln(ICI_1)` correlates negatively with `ln(nClicks - 1)` in `11/12` cohorts.
+1. **Coda-type mixture artifact:** Conditioned on `(Date, CodaType)` across all 11 typed cohorts, the pooled correlation drops modestly from `r_RE = +0.6526` to `r_RE = +0.5886` (`p_RE = 2.79e-11`), with `11/11` cohorts positive and `S19A_FOCAL` retaining `r = +0.8853`. Between-type mixing contributes part of the raw signal in some clans (e.g., `S782M_HEL`, `S02_RI`) but cannot explain the within-type tempo coupling.
+2. **Selected sample:** The scored set holds completed codas of 4 to 10 clicks, chosen afterwards with every gap and the final duration. All scores describe prediction inside that selected sample, also for the model that does not use the click count. The main model also uses the final click count. Without it, the within-`Date` correlation falls to `r_RE = +0.3648` and median `R^2_LODO,uncond = +0.1256` (`9/12` cohorts positive) because `ln(ICI_1)` correlates negatively with `ln(nClicks - 1)` in `11/12` cohorts.
 3. **Biological / annotation scope:** `r(ln ICI_1, ln Dur_rem)` measures within-coda tempo coherence from the whale's own opening interval. It provides **no** evidence of listener perception, semantic content, or cross-whale causality, and reuses familiar public catalogues.
 
 ### Reproducibility Commands

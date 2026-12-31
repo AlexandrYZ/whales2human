@@ -247,7 +247,7 @@ def parse_s02(fpath: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
     return out, dict(counts)
 
 
-def parse_s782m(fpath: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
+def parse_s782m(fpath: Path, drop_second: bool = False) -> tuple[list[dict[str, Any]], dict[str, int]]:
     locs = frozenset({"BAL", "HEL"})
     counts: dict[str, int] = defaultdict(int)
     seen: set[tuple[str, str, int, tuple[float, ...]]] = set()
@@ -292,6 +292,9 @@ def parse_s782m(fpath: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
             dur = num_float(row.get("duration"))
             if dur is None or dur <= 0.0 or abs(sum(gaps) - dur) > 0.010:
                 counts["drop_duration"] += 1
+                continue
+            if drop_second and (row.get("codanum") or "").strip() in T3340_EXCLUDED:
+                counts["drop_t3340_second"] += 1
                 continue
             sig = (iso, loc, nc, tuple(round(g, 6) for g in gaps))
             if sig in seen:
@@ -1022,14 +1025,14 @@ def compare_trees(expected: Any, actual: Any, path: str = "root") -> list[str]:
     return errs
 
 
-def recompute_all(root: Path, data_dir: Path) -> dict[str, Any]:
+def recompute_all(root: Path, data_dir: Path, drop_second: bool = False) -> dict[str, Any]:
     manifest = root / "experiments" / "first-gap-duration-predictability" / "inputs.sha256"
     check_manifest(manifest, data_dir)
 
     second_map, pairs_map = read_pairs_table(root / "tools" / "coda-pairs.csv")
 
     s02_rows, s02_hyg = parse_s02(data_dir / EXPECTED_SHAS["S02"][0])
-    s782m_rows, s782m_hyg = parse_s782m(data_dir / EXPECTED_SHAS["S782M"][0])
+    s782m_rows, s782m_hyg = parse_s782m(data_dir / EXPECTED_SHAS["S782M"][0], drop_second)
     s01_rows, s01_hyg = parse_s01(data_dir / EXPECTED_SHAS["S01"][0], second_map.get("DominicaCodas", set()))
     s03_rows, s03_hyg = parse_s03(data_dir / EXPECTED_SHAS["S03"][0])
     s19a_rows, s19a_hyg, s19a_raw_dates = parse_s19a(
@@ -1248,7 +1251,6 @@ def main() -> int:
         raise SystemExit("Provide --data-dir or set WHALES_DATA_DIR")
 
     stored = json.loads(results_path.read_text(encoding="utf-8"))
-    recomputed = recompute_all(root, data_dir)
 
     # Verify top-level metadata too
     if stored.get("experiment") != "first-gap-duration-predictability":
@@ -1257,18 +1259,22 @@ def main() -> int:
         if stored.get("pinned_shas", {}).get(cat) != sha:
             raise SystemExit(f"pinned_shas mismatch for {cat}")
 
-    subset_stored = {k: stored[k] for k in recomputed}
-    diffs = compare_trees(subset_stored, recomputed)
-    if diffs:
-        for err in diffs[:25]:
-            print(f"MISMATCH: {err}", file=sys.stderr)
-        raise SystemExit(f"CHECK FAIL: {len(diffs)} mismatches")
-
-    re_p = recomputed["meta_12"]["primary_re"]
-    print(
-        f"CHECK PASS: 0 mismatches across all hygiene, 12 cohorts, sensitivities, S19A_FOCAL (14 raw canonical dates, 13 retained), "
-        f"meta-analysis (r_RE={re_p['r_re']:+.4f}, p_RE={re_p['p_re']:.3e}), and verdict={recomputed['verdict']}."
-    )
+    for label, saved, drop_second in (
+        ("frozen", stored, False),
+        ("corrected", {**stored, **stored["corrected_t3340"]}, True),
+    ):
+        recomputed = recompute_all(root, data_dir, drop_second)
+        diffs = compare_trees({k: saved[k] for k in recomputed}, recomputed)
+        if diffs:
+            for err in diffs[:25]:
+                print(f"MISMATCH ({label}): {err}", file=sys.stderr)
+            raise SystemExit(f"CHECK FAIL ({label}): {len(diffs)} mismatches")
+        re_p = recomputed["meta_12"]["primary_re"]
+        print(
+            f"CHECK PASS ({label} run): 0 mismatches across all hygiene, 12 cohorts, sensitivities, "
+            f"S19A_FOCAL (14 raw canonical dates, 13 retained), meta-analysis (r_RE={re_p['r_re']:+.4f}, "
+            f"p_RE={re_p['p_re']:.3e}), and verdict={recomputed['verdict']}."
+        )
     return 0
 
 

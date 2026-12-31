@@ -4,18 +4,40 @@ Verdict: **`STRONG_CROSS_OCEAN`** (all 4 pre-registered decision gates met acros
 
 @lebedevilya with Antigravity · 2026-12-29 · [plan](../../experiments/first-gap-duration-predictability/plan.md) (frozen in [`9461d8299e`](https://github.com/DenisSergeevitch/whales2human/commit/9461d8299e)) · [report](../../experiments/first-gap-duration-predictability/report.md) · [scorer](../../experiments/first-gap-duration-predictability/score.py) · [check](../../experiments/first-gap-duration-predictability/check.py) · [results](../../experiments/first-gap-duration-predictability/results.json) · [inputs.sha256](../../experiments/first-gap-duration-predictability/inputs.sha256) · [replay](../../experiments/README.md#opening-gap-predictability-of-remaining-coda-duration)
 
-## Scientific question & disjoint estimands
+## Correction in review: repeated Mediterranean codas
 
-For sperm whale codas with `4 <= nClicks <= 10` (`m = nClicks - 1` intervals `ICI_1 .. ICI_m`), we pair two strictly disjoint log-duration variables sharing **zero** common clicks or intervals:
+[T-3340](../../experiments/mediterranean-repeats/README.md) lists 33 codas that stand twice in `S782M`. The frozen filter removed exact duplicates only, so 11 `BAL` and 1 `HEL` of the listed second copies stayed in. All numbers on this page leave out every listed second copy. This change was made in review, after the outcomes were seen. The frozen run is kept here for comparison and in full in `results.json`.
+
+| | Corrected (leads) | Frozen plan |
+| --- | ---: | ---: |
+| Codas in 12 cohorts | 31,905 | 31,917 |
+| `S782M` codas | 4,439 | 4,451 |
+| Pooled `r` with click count [95% CI] | `+0.65255` `[+0.53028, +0.74823]` | `+0.65254` `[+0.53027, +0.74822]` |
+| Pooled `r` without click count [95% CI] | `+0.36479` `[+0.16970, +0.53236]` | `+0.36478` `[+0.16967, +0.53237]` |
+| Median held-date `R^2`, with click count | `+0.30791` | `+0.30791` |
+| Median held-date `R^2`, without click count | `+0.12564` | `+0.12564` |
+| Gate 1 | PASS | PASS |
+| Gate 2 | PASS | PASS |
+| Gate 3 | PASS | PASS |
+| Gate 4 | PASS | PASS |
+| Verdict | `STRONG_CROSS_OCEAN` | `STRONG_CROSS_OCEAN` |
+
+## Scientific question & estimands
+
+For sperm whale codas with `4 <= nClicks <= 10` (`m = nClicks - 1` intervals `ICI_1 .. ICI_m`), we pair two log-duration variables built from distinct intervals:
 
 - Opening gap: `x = ln(ICI_1)`
 - Remaining coda duration: `y = ln(Dur_rem) = ln(Duration - ICI_1) = ln(sum(ICI_2 .. ICI_m))`
 
-We test (1) retrospective length-conditioned predictability within `(Date, nClicks)` and leave-one-date-out `R^2_LODO` across 12 non-overlapping cohorts, (2) causal unconditioned predictability within `Date` (without future knowledge of `nClicks`), (3) robustness to `S02` timing-grid/era guards (`S02_POST1993`, `S02_FINE_GRID`), within-type conditioning `(Date, CodaType)`, `S782M` `T-3340` repeat removal, and `S19A_FOCAL` validation (Assayag et al., 2026), and (4) click-count decay `r(n)` across `n = 4..10`.
+The two intervals do not overlap, but they share one click. `ICI_1` ends at click two and the remainder starts there. An error in that timestamp moves the two in opposite directions.
+
+The scored set holds completed codas of 4 to 10 clicks, chosen afterwards with every gap and the final duration. All scores describe prediction inside that selected sample, also for the model that does not use the click count.
+
+We test (1) retrospective length-conditioned predictability within `(Date, nClicks)` and leave-one-date-out `R^2_LODO` across 12 non-overlapping cohorts, (2) the same within `Date` without the click count as a predictor, (3) robustness to `S02` timing-grid/era guards (`S02_POST1993`, `S02_FINE_GRID`), within-type conditioning `(Date, CodaType)`, `S782M` `T-3340` repeat removal, and `S19A_FOCAL` validation (Assayag et al., 2026), and (4) click-count decay `r(n)` across `n = 4..10`.
 
 ## Cross-ocean summary (12 non-overlapping cohorts)
 
-Across `N = 31,917` codas in 12 non-overlapping cohorts, primary `(Date, nClicks)` partial correlation is positive in **12/12 cohorts** (all `p_perm = 0.0005`), with DerSimonian–Laird RE `r_RE = +0.6525` (95% CI `[+0.5303, +0.7482]`, `p_RE = 6.60e-16`, `k = 12`, `I^2 = 95.8%`) and positive `R^2_LODO` in **12/12 cohorts** across all four catalogues (`S01, S02, S03, S782M`, median `+0.3079`, range `+0.0493` to `+0.8049`):
+Across `N = 31,905` codas in 12 non-overlapping cohorts, primary `(Date, nClicks)` partial correlation is positive in **12/12 cohorts** (all `p_perm = 0.0005`), with DerSimonian–Laird RE `r_RE = +0.6526` (95% CI `[+0.5303, +0.7482]`, `p_RE = 6.60e-16`, `k = 12`, `I^2 = 95.8%`) and positive `R^2_LODO` in **12/12 cohorts** across all four catalogues (`S01, S02, S03, S782M`, median `+0.3079`, range `+0.0493` to `+0.8049`):
 
 | Cohort | Rows | Dates | Primary `r` (95% CI) | `p_perm` | `R^2_LODO` | Uncond `r` | `R^2_LODO,uncond` | `r(x, ln(n-1))` | Within-Type `r` (95% CI) |
 | :--- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -26,25 +48,25 @@ Across `N = 31,917` codas in 12 non-overlapping cohorts, primary `(Date, nClicks
 | `S02_RI` (Pacific `RI`) | 1,484 | 19 | +0.4031 `[+0.2073, +0.5620]` | 0.0005 | +0.3061 | +0.2302 | +0.1351 | -0.2430 | +0.2337 `[+0.1555, +0.3224]` |
 | `S02_SH` (Pacific `SH`) | 2,449 | 51 | +0.4668 `[+0.4137, +0.5247]` | 0.0005 | +0.1671 | +0.0808 | -0.0068 | -0.4151 | +0.4346 `[+0.3596, +0.5171]` |
 | `S02_SI` (Pacific `SI`) | 735 | 16 | +0.4531 `[+0.3738, +0.5308]` | 0.0005 | +0.1923 | +0.0179 | -0.0045 | -0.3637 | +0.4558 `[+0.3553, +0.5807]` |
-| `S782M_BAL` (Mediterranean `BAL`) | 2,256 | 71 | +0.7946 `[+0.7537, +0.8364]` | 0.0005 | +0.6906 | +0.7432 | +0.6399 | -0.3729 | +0.6228 `[+0.5262, +0.7040]` |
-| `S782M_HEL` (Mediterranean `HEL`) | 2,195 | 41 | +0.7007 `[+0.6379, +0.7522]` | 0.0005 | +0.5929 | +0.5751 | +0.3586 | +0.1550 | +0.3991 `[+0.3089, +0.4900]` |
+| `S782M_BAL` (Mediterranean `BAL`) | 2,245 | 71 | +0.7947 `[+0.7537, +0.8365]` | 0.0005 | +0.6906 | +0.7432 | +0.6397 | -0.3720 | +0.6229 `[+0.5264, +0.7044]` |
+| `S782M_HEL` (Mediterranean `HEL`) | 2,194 | 41 | +0.7007 `[+0.6379, +0.7522]` | 0.0005 | +0.5929 | +0.5751 | +0.3585 | +0.1550 | +0.3991 `[+0.3089, +0.4900]` |
 | `S01_EC1` (Dominica `EC1`) | 7,191 | 91 | +0.8800 `[+0.8311, +0.9141]` | 0.0005 | +0.7814 | +0.7476 | +0.6400 | -0.3604 | +0.7897 `[+0.7232, +0.8292]` |
 | `S01_EC2` (Dominica `EC2`) | 938 | 6 | +0.9105 `[+0.8811, +0.9417]` | 0.0005 | +0.8049 | +0.6087 | +0.3589 | -0.3365 | +0.8592 `[+0.8402, +0.8881]` |
 | `S03_GAL2023` (Galápagos 2023) | 531 | 23 | +0.4243 `[+0.2511, +0.5498]` | 0.0005 | +0.2093 | +0.0903 | +0.0199 | -0.4162 | n/a |
 
-## Causal unconditioned decomposition, guards, and `S19A_FOCAL` validation
+## Model without click count, guards, and `S19A_FOCAL` validation
 
-1. **Causal unconditioned predictability (without knowing `nClicks`):** Within-`Date` pooling drops to `r_RE = +0.3648` (95% CI `[+0.1697, +0.5324]`, `p_RE = 3.84e-04`, `k = 12`, `I^2 = 97.4%`), with positive `R^2_LODO,uncond` in **9/12 cohorts** (median `+0.1256`, negative in `S02_PALI`, `S02_SH`, `S02_SI`). In **11/12 cohorts**, `ln(ICI_1)` correlates negatively with `ln(nClicks - 1)` (strongest in `S02_PALI` `r = -0.7595`), creating a length-vs-tempo tradeoff when `nClicks` is unknown at the first gap.
-2. **Within-type `(Date, CodaType)` conditioning (11 typed cohorts):** Retains `r_RE = +0.5886` (95% CI `[+0.4436, +0.7036]`, `p_RE = 2.79e-11`, `k = 11`, `I^2 = 96.9%`), `11/11` cohorts positive, showing the signal is predominantly within-type tempo coupling rather than a between-type mixture artifact.
+1. **Without the click count as a predictor:** Within-`Date` pooling drops to `r_RE = +0.3648` (95% CI `[+0.1697, +0.5324]`, `p_RE = 3.83e-04`, `k = 12`, `I^2 = 97.4%`), with positive `R^2_LODO,uncond` in **9/12 cohorts** (median `+0.1256`, negative in `S02_PALI`, `S02_SH`, `S02_SI`). In **11/12 cohorts**, `ln(ICI_1)` correlates negatively with `ln(nClicks - 1)` (strongest in `S02_PALI` `r = -0.7595`), a length-vs-tempo tradeoff that weakens the model without `nClicks`.
+2. **Within-type `(Date, CodaType)` conditioning (11 typed cohorts):** Retains `r_RE = +0.5886` (95% CI `[+0.4436, +0.7037]`, `p_RE = 2.79e-11`, `k = 11`, `I^2 = 96.9%`), `11/11` cohorts positive, showing the signal is predominantly within-type tempo coupling rather than a between-type mixture artifact.
 3. **`S02` post-1993 and fine-grid guards:** Restricting `S02` to `year >= 1994` (`N = 11,688` across `6` clans; `S02_PO` has 0 post-1993 rows and zero post-1993 cells hit the `>= 50%` 10-ms grid filter so `S02_FINE_GRID` is identical) yields `r_RE = +0.4750` (95% CI `[+0.3809, +0.5593]`, `p_RE = 1.65e-18`, `k = 6`, `I^2 = 71.8%`).
 4. **`S782M` `T-3340` 33-row repeat exclusion:** Excluding all 33 second-mark `codanum` rows yields `S782M_BAL` `r = +0.7947` (`R^2_LODO = +0.6906`, `N = 2,245`) and `S782M_HEL` `r = +0.7007` (`R^2_LODO = +0.5929`, `N = 2,194`).
 5. **`S19A_FOCAL` validation (Assayag et al., 2026):** Normalizing Hebrew/mixed dates yields **14 canonical ISO dates** (`13` retained after `Focal == 1` and `4 <= nClicks <= 10`, with `2016-04-24` / `sw115b` having zero `4 <= nClicks <= 10` focal rows), applying the `sw106a < 30,625 s` tag-off cutoff ([`tools/s06.py`](../../tools/s06.py#L31), `25` rows dropped), and deduplicating via [`tools/coda-pairs.csv`](../../tools/coda-pairs.md) (`121` second rows dropped). Primary `S19A_FOCAL` (`N = 1,200`) gives `r = +0.9529` (`95% CI [+0.9310, +0.9758]`, `p_perm = 0.0005`, `R^2_LODO = +0.8811`, unconditioned `r = +0.8769`, within-type `r = +0.8853`). Dropping both rows of dual-focal pairs (`N = 1,149`) gives `r = +0.9507` (`95% CI [+0.9266, +0.9742]`, `R^2_LODO = +0.8750`).
-6. **Click-count decay is NOT uniform:** Across the 12 cohorts, `r(n)` does not consistently decay with click count (`Delta_z(6+-4) = -0.0444` (95% CI `[-0.2140, +0.1252]`, `p_RE = 0.6077`, `k = 12`, `I^2 = 60.1%`); `gamma_WLS = -0.1074` (95% CI `[-0.2420, +0.0271]`, `p_RE = 0.1176`, `k = 12`, `I^2 = 63.4%`)). Negative decay appears in `S782M_BAL` (`gamma_WLS = -0.5055`) and `S03_GAL2023` (`gamma_WLS = -0.5088`), whereas `S02_RI`, `S01_EC1`, `S01_EC2`, and `S19A_FOCAL` are flat or positive.
+6. **Click-count decay is NOT uniform:** Across the 12 cohorts, `r(n)` does not consistently decay with click count (`Delta_z(6+-4) = -0.0444` (95% CI `[-0.2141, +0.1252]`, `p_RE = 0.6077`, `k = 12`, `I^2 = 60.1%`); `gamma_WLS = -0.1074` (95% CI `[-0.2420, +0.0271]`, `p_RE = 0.1176`, `k = 12`, `I^2 = 63.4%`)). Negative decay appears in `S782M_BAL` (`gamma_WLS = -0.5057`) and `S03_GAL2023` (`gamma_WLS = -0.5088`), whereas `S02_RI`, `S01_EC1`, `S01_EC2`, and `S19A_FOCAL` are flat or positive.
 
 ## Limits & next step
 
 - **Retrospective catalogue reanalysis:** All five datasets are familiar public catalogues (`S19A` overlaps `S01` and is therefore kept strictly separate from the 12-cohort meta-analysis).
-- **Causal caveat:** Real-time duration predictability without future `nClicks` (`R^2_LODO,uncond` median `+0.1256`) is substantially weaker than length-conditioned predictability (`R^2_LODO` median `+0.3079`) whenever `ICI_1` trades off against click count.
+- **Selected sample:** These scores are retrospective. Within the selected codas, prediction without `nClicks` (`R^2_LODO,uncond` median `+0.1256`) is substantially weaker than length-conditioned predictability (`R^2_LODO` median `+0.3079`) whenever `ICI_1` trades off against click count.
 - **Next test:** Evaluate opening-gap tempo vs click-count forecasting jointly on unseen, caller-attributed multi-tag deployments where acoustic timing precision and click-count boundaries are independently verified.
 
 ## Data

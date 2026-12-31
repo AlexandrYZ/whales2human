@@ -12,7 +12,7 @@ python3 -I experiments/first-gap-duration-predictability/check.py --data-dir "$W
 python3 -I experiments/first-gap-duration-predictability/render_docs.py --check
 ```
 
-Expect `SELF-TEST PASS`, `DONE verdict=STRONG_CROSS_OCEAN r_RE=+0.6525 p_RE=6.598e-16 median_R2_LODO=+0.3079`, `CHECK_SELF_TEST PASS`, `CHECK PASS: 0 mismatches`, and `RENDER_DOCS CHECK PASS`.
+Expect `SELF-TEST PASS`, `DONE verdict=STRONG_CROSS_OCEAN r_RE=+0.6525 p_RE=6.598e-16 median_R2_LODO=+0.3079 corrected: verdict=STRONG_CROSS_OCEAN r_RE=+0.65255`, `CHECK_SELF_TEST PASS`, `CHECK PASS` with 0 mismatches for the frozen and the corrected run, and `RENDER_DOCS CHECK PASS`.
 
 [T-4617 · One review error across redraws](listener-audit-error-budget/README.md) · [Plan](listener-audit-error-budget/plan.md). Run `python3 -I experiments/listener-audit-error-budget/audit.py`. Expect 9.937% adaptive, 2.733% preassigned, and 2.514% clean.
 

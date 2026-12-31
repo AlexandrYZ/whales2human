@@ -188,6 +188,55 @@ def gate_table_rows(data: dict[str, Any]) -> list[str]:
     ]
 
 
+def lead_with_correction(res: dict[str, Any]) -> dict[str, Any]:
+    """The run without the T-3340 second copies leads. The frozen run stays under "frozen"."""
+    return {**res, **res["corrected_t3340"], "frozen": res}
+
+
+def correction_section(data: dict[str, Any]) -> list[str]:
+    old = data["frozen"]
+
+    def row(label: str, pick: Any) -> str:
+        return f"| {label} | {pick(data)} | {pick(old)} |"
+
+    def total(r: dict[str, Any]) -> int:
+        return sum(c["n_rows"] for c in r["cohorts_12"].values())
+
+    def pooled(r: dict[str, Any], key: str) -> str:
+        m = r["meta_12"][key]
+        return f"`{m['r_re']:+.5f}` `{fci(m['r_ci95'], 5)}`"
+
+    left = {c: old["cohorts_12"][c]["n_rows"] - data["cohorts_12"][c]["n_rows"] for c in ("S782M_BAL", "S782M_HEL")}
+    gates = ("gate_1_re_strength", "gate_2_cross_ocean_lodo_breadth", "gate_3_s02_grid_and_within_type", "gate_4_s19a_focal_validation")
+    return [
+        "## Correction in review: repeated Mediterranean codas",
+        "",
+        "[T-3340](../../experiments/mediterranean-repeats/README.md) lists 33 codas that stand twice in `S782M`. "
+        f"The frozen filter removed exact duplicates only, so {left['S782M_BAL']} `BAL` and {left['S782M_HEL']} `HEL` of the listed second copies stayed in. "
+        "All numbers on this page leave out every listed second copy. This change was made in review, after the outcomes were seen. "
+        "The frozen run is kept here for comparison and in full in `results.json`.",
+        "",
+        "| | Corrected (leads) | Frozen plan |",
+        "| --- | ---: | ---: |",
+        row("Codas in 12 cohorts", lambda r: f"{total(r):,}"),
+        row("`S782M` codas", lambda r: f"{r['hygiene']['S782M']['kept_rows']:,}"),
+        row("Pooled `r` with click count [95% CI]", lambda r: pooled(r, "primary_re")),
+        row("Pooled `r` without click count [95% CI]", lambda r: pooled(r, "uncond_re")),
+        row("Median held-date `R^2`, with click count", lambda r: f"`{r['meta_12']['lodo_cond_summary']['median']:+.5f}`"),
+        row("Median held-date `R^2`, without click count", lambda r: f"`{r['meta_12']['lodo_uncond_summary']['median']:+.5f}`"),
+        *[row(f"Gate {i}", lambda r, g=g: "PASS" if r["decision_gates"][g] else "FAIL") for i, g in enumerate(gates, 1)],
+        row("Verdict", lambda r: f"`{r['verdict']}`"),
+        "",
+    ]
+
+
+# The scored set contains completed codas only, whichever predictors a model uses.
+SELECTION = (
+    "The scored set holds completed codas of 4 to 10 clicks, chosen afterwards with every gap and the final duration. "
+    "All scores describe prediction inside that selected sample, also for the model that does not use the click count."
+)
+
+
 def render_report(data: dict[str, Any]) -> str:
     plan_sha = data["frozen_plan_commit"]
     shas = data["pinned_shas"]
@@ -219,15 +268,16 @@ def render_report(data: dict[str, Any]) -> str:
         "- **Code & artifacts:** [`score.py`](score.py) · [`check.py`](check.py) · [`render_docs.py`](render_docs.py) · [`results.json`](results.json) · [`inputs.sha256`](inputs.sha256)",
         "- **Scope & claims:** Exploratory cross-ocean reanalysis of five familiar public sperm whale coda catalogues (`S02`, `S782M`, `S01`, `S03`, plus overlapping `S19A` focal validation). Makes **zero** listener, semantic, or translation claims and leaves the `README.md` discovery table and `assets/progress.json` unchanged.",
         "",
+        *correction_section(data),
         "---",
         "",
         "## 1. Decision Gates & Executive Summary",
         "",
-        f"Across **12 non-overlapping cohorts** (`N = {total_12_rows:,}` codas with `4 <= nClicks <= 10` across `S02`, `S782M`, `S01`, and `S03`), the strictly disjoint opening gap `x = ln(ICI_1)` positively predicts remaining coda duration `y = ln(Duration - ICI_1)` within `(Date, nClicks)` in **all 12/12 cohorts** (all permutation `p_perm = 0.0005` over `1,999` within-stratum shuffles):",
+        f"Across **12 non-overlapping cohorts** (`N = {total_12_rows:,}` codas with `4 <= nClicks <= 10` across `S02`, `S782M`, `S01`, and `S03`), the opening gap `x = ln(ICI_1)` positively predicts remaining coda duration `y = ln(Duration - ICI_1)` within `(Date, nClicks)` in **all 12/12 cohorts** (all permutation `p_perm = 0.0005` over `1,999` within-stratum shuffles):",
         "",
         f"- **Primary 12-cohort RE meta-analysis (`(Date, nClicks)`):** {fmt_re_r(re_p)}, Cochran's `Q = {re_p['Q']:.2f}` (`df = {re_p['df']}`, `tau^2 = {re_p['tau2']:.4f}`), fixed-effect `r_FE = {f4(re_p['r_fe'])}`.",
         f"- **Out-of-date generalization (`R^2_LODO`):** Positive in **{lodo_c['r2_pos_count']}/{lodo_c['k']} cohorts** across all four catalogues (`{', '.join(lodo_c['catalogues_with_pos_r_and_r2'])}`), median `R^2_LODO = {f4(lodo_c['median'])}` (mean `{f4(lodo_c['mean'])}`, range `{f4(lodo_c['min'])}` to `{f4(lodo_c['max'])}`).",
-        f"- **Causal unconditioned check (without knowing `nClicks`):** Within-`Date` pooling attenuates to {fmt_re_r(re_u)}, with positive `R^2_LODO,uncond` in **{lodo_u['r2_pos_count']}/{lodo_u['k']} cohorts** (median `{f4(lodo_u['median'])}`, range `{f4(lodo_u['min'])}` to `{f4(lodo_u['max'])}`). This attenuation occurs because `ln(ICI_1)` correlates negatively with `ln(nClicks - 1)` within `Date` in **{neg_lnm_cohorts}/12 cohorts** (long opening gaps tend to precede codas with fewer clicks).",
+        f"- **Without the click count as a predictor:** Within-`Date` pooling attenuates to {fmt_re_r(re_u)}, with positive `R^2_LODO,uncond` in **{lodo_u['r2_pos_count']}/{lodo_u['k']} cohorts** (median `{f4(lodo_u['median'])}`, range `{f4(lodo_u['min'])}` to `{f4(lodo_u['max'])}`). This attenuation occurs because `ln(ICI_1)` correlates negatively with `ln(nClicks - 1)` within `Date` in **{neg_lnm_cohorts}/12 cohorts** (long opening gaps tend to precede codas with fewer clicks).",
         f"- **Within-type `(Date, CodaType)` conditioning (11 typed cohorts):** {fmt_re_r(re_t)}, ruling out between-type clustering as the sole driver.",
         f"- **`S02` era & fine-grid guards (`year >= 1994`, `n = {s02p['n_rows']:,}` across `6` retained clans):** {fmt_re_r(s02p['re'])} (`S02_FINE_GRID` retains the identical `{s02f['n_rows']:,}` rows because zero post-1993 `(Date, Clan)` cells hit the `>= 50%` 10-ms quantization threshold).",
         f"- **`S19A_FOCAL` Dominica DTAG validation (Assayag et al., 2026):** `r = {f4(s19a_1['primary']['r'])}` (`95% CI {fci(s19a_1['primary']['r_ci95'])}`, `p_perm = {f4(s19a_1['primary']['p_perm'], False)}`, `R^2_LODO = {f4(s19a_1['lodo_cond']['r2_lodo'])}`, `N = {s19a_1['n_rows']:,}` across `{s19a_1['n_dates']}` retained dates of 14 canonical ISO dates); dual-focal drop-both `r = {f4(s19a_2['primary']['r'])}` (`95% CI {fci(s19a_2['primary']['r_ci95'])}`, `R^2_LODO = {f4(s19a_2['lodo_cond']['r2_lodo'])}`, `N = {s19a_2['n_rows']:,}`).",
@@ -246,7 +296,7 @@ def render_report(data: dict[str, Any]) -> str:
         "| Source ID | Credit | Pinned SHA-256 | Raw Rows | Kept Rows (`4 <= n <= 10`) | Key Exclusions |",
         "| :--- | :--- | :--- | ---: | ---: | :--- |",
         f"| [S02](../../SOURCES.md#s02-pacific-codas) | Hersh et al. (2022) & Pacific teams | `{shas['S02']}` | {hyg['S02']['raw_rows']:,} | {hyg['S02']['kept_rows']:,} | `drop_clan={hyg['S02']['drop_clan']:,}`, `drop_date={hyg['S02']['drop_date']:,}`, `drop_nclicks={hyg['S02']['drop_nclicks']:,}`, `drop_ici={hyg['S02']['drop_ici']:,}`, `drop_exact_dup={hyg['S02']['drop_exact_dup']:,}` |",
-        f"| [S782M](../../SOURCES.md#s782m-mediterranean-dialects) | Hersh et al. (2026) & Med teams | `{shas['S782M']}` | {hyg['S782M']['raw_rows']:,} | {hyg['S782M']['kept_rows']:,} | `drop_contam={hyg['S782M']['drop_contam']:,}`, `drop_nclicks={hyg['S782M']['drop_nclicks']:,}`, `drop_ici={hyg['S782M']['drop_ici']:,}`, `drop_exact_dup={hyg['S782M']['drop_exact_dup']:,}` |",
+        f"| [S782M](../../SOURCES.md#s782m-mediterranean-dialects) | Hersh et al. (2026) & Med teams | `{shas['S782M']}` | {hyg['S782M']['raw_rows']:,} | {hyg['S782M']['kept_rows']:,} | `drop_contam={hyg['S782M']['drop_contam']:,}`, `drop_nclicks={hyg['S782M']['drop_nclicks']:,}`, `drop_ici={hyg['S782M']['drop_ici']:,}`, `drop_t3340_second={hyg['S782M']['drop_t3340_second']:,}`, `drop_exact_dup={hyg['S782M'].get('drop_exact_dup', 0):,}` |",
         f"| [S01](../../SOURCES.md#s01-dominica-dialogues) | Sharma et al. (2024) & CETI / DSWP | `{shas['S01']}` | {hyg['S01']['raw_rows']:,} | {hyg['S01']['kept_rows']:,} | `drop_coda_pairs={hyg['S01']['drop_coda_pairs']:,}`, `drop_nclicks={hyg['S01']['drop_nclicks']:,}`, `drop_ici={hyg['S01']['drop_ici']:,}` |",
         f"| [S03](../../SOURCES.md#s03-galapagos-codas) | Beguš (2026) | `{shas['S03']}` | {hyg['S03']['raw_rows']:,} | {hyg['S03']['kept_rows']:,} | `drop_nclicks={hyg['S03']['drop_nclicks']:,}`, `drop_ici={hyg['S03']['drop_ici']:,}` |",
         f"| [S19A](../../SOURCES.md#s19a-retagged-deployment) | Assayag et al. (2026) & DSWP | `{shas['S19A']}` | {hyg['S19A_FOCAL']['raw_rows']:,} | {hyg['S19A_FOCAL']['kept_rows']:,} | `drop_nonfocal={hyg['S19A_FOCAL']['drop_nonfocal']:,}`, `drop_sw106a_tag_off={hyg['S19A_FOCAL']['drop_sw106a_tag_off']:,}`, `drop_nclicks={hyg['S19A_FOCAL']['drop_nclicks']:,}`, `drop_ici={hyg['S19A_FOCAL']['drop_ici']:,}`, `drop_coda_pairs_second={hyg['S19A_FOCAL']['drop_coda_pairs_second']:,}` |",
@@ -259,7 +309,7 @@ def render_report(data: dict[str, Any]) -> str:
         "",
         "---",
         "",
-        "## 3. Primary, Causal Unconditioned, and Within-Type Results Across 12 Cohorts",
+        "## 3. Primary, Without Click Count, and Within-Type Results Across 12 Cohorts",
         "",
         "| Cohort | Rows | Dates | Primary `r` (95% CI) | Slope `beta` | `p_perm` | `R^2_LODO` (pos/total dates) | `R^2_LODO,within` | Uncond `r` | `R^2_LODO,uncond` | `r(x, ln(n-1))` | Within-Type `r` (95% CI) |",
         "| :--- | ---: | ---: | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |",
@@ -270,7 +320,7 @@ def render_report(data: dict[str, Any]) -> str:
         "| Estimand | Cohorts `k` | `r_RE` or `theta_RE` | 95% RE CI | `r_FE` or `theta_FE` | `z` | `p_RE` | `Q` (`df`) | `I^2` | `tau^2` |",
         "| :--- | ---: | ---: | --- | ---: | ---: | ---: | --- | ---: | ---: |",
         f"| Primary `r(ln ICI_1, ln Dur_rem)` within `(Date, nClicks)` | {re_p['k']} | {f4(re_p['r_re'])} | `{fci(re_p['r_ci95'])}` | {f4(re_p['r_fe'])} | {re_p['z_stat']:.2f} | `{fp(re_p['p_re'])}` | {re_p['Q']:.2f} ({re_p['df']}) | {re_p['I2_pct']:.1f}% | {re_p['tau2']:.4f} |",
-        f"| Causal unconditioned `r(ln ICI_1, ln Dur_rem)` within `Date` | {re_u['k']} | {f4(re_u['r_re'])} | `{fci(re_u['r_ci95'])}` | {f4(re_u['r_fe'])} | {re_u['z_stat']:.2f} | `{fp(re_u['p_re'])}` | {re_u['Q']:.2f} ({re_u['df']}) | {re_u['I2_pct']:.1f}% | {re_u['tau2']:.4f} |",
+        f"| Without click count, `r(ln ICI_1, ln Dur_rem)` within `Date` | {re_u['k']} | {f4(re_u['r_re'])} | `{fci(re_u['r_ci95'])}` | {f4(re_u['r_fe'])} | {re_u['z_stat']:.2f} | `{fp(re_u['p_re'])}` | {re_u['Q']:.2f} ({re_u['df']}) | {re_u['I2_pct']:.1f}% | {re_u['tau2']:.4f} |",
         f"| Within-type `r(ln ICI_1, ln Dur_rem)` within `(Date, CodaType)` | {re_t['k']} | {f4(re_t['r_re'])} | `{fci(re_t['r_ci95'])}` | {f4(re_t['r_fe'])} | {re_t['z_stat']:.2f} | `{fp(re_t['p_re'])}` | {re_t['Q']:.2f} ({re_t['df']}) | {re_t['I2_pct']:.1f}% | {re_t['tau2']:.4f} |",
         f"| Decay contrast `Delta_z = z(n>=6) - z(n=4)` | {m['decay_4_vs_6p_re']['k']} | {f4(m['decay_4_vs_6p_re']['theta_re'])} | `{fci(m['decay_4_vs_6p_re']['theta_ci95'])}` | {f4(m['decay_4_vs_6p_re']['theta_fe'])} | {m['decay_4_vs_6p_re']['z_stat']:.2f} | `{fp(m['decay_4_vs_6p_re']['p_re'])}` | {m['decay_4_vs_6p_re']['Q']:.2f} ({m['decay_4_vs_6p_re']['df']}) | {m['decay_4_vs_6p_re']['I2_pct']:.1f}% | {m['decay_4_vs_6p_re']['tau2']:.4f} |",
         f"| Decay slope `gamma_WLS` of `r(n)` on `ln(n - 1)` | {m['decay_slope_re']['k']} | {f4(m['decay_slope_re']['theta_re'])} | `{fci(m['decay_slope_re']['theta_ci95'])}` | {f4(m['decay_slope_re']['theta_fe'])} | {m['decay_slope_re']['z_stat']:.2f} | `{fp(m['decay_slope_re']['p_re'])}` | {m['decay_slope_re']['Q']:.2f} ({m['decay_slope_re']['df']}) | {m['decay_slope_re']['I2_pct']:.1f}% | {m['decay_slope_re']['tau2']:.4f} |",
@@ -320,7 +370,7 @@ def render_report(data: dict[str, Any]) -> str:
         "## 6. Competing Explanations, Limits, and Reproducibility",
         "",
         f"1. **Coda-type mixture artifact:** Conditioned on `(Date, CodaType)` across all 11 typed cohorts, the pooled correlation drops modestly from `r_RE = {f4(re_p['r_re'])}` to `r_RE = {f4(re_t['r_re'])}` (`p_RE = {fp(re_t['p_re'])}`), with `11/11` cohorts positive and `S19A_FOCAL` retaining `r = {f4(s19a_1['by_type']['r'])}`. Between-type mixing contributes part of the raw signal in some clans (e.g., `S782M_HEL`, `S02_RI`) but cannot explain the within-type tempo coupling.",
-        f"2. **Future knowledge of `nClicks`:** Conditioning on `nClicks` uses the final click count. Without knowing `nClicks`, causal within-`Date` predictability falls to `r_RE = {f4(re_u['r_re'])}` and median `R^2_LODO,uncond = {f4(lodo_u['median'])}` (`{lodo_u['r2_pos_count']}/12` cohorts positive) because `ln(ICI_1)` correlates negatively with `ln(nClicks - 1)` in `{neg_lnm_cohorts}/12` cohorts.",
+        f"2. **Selected sample:** {SELECTION} The main model also uses the final click count. Without it, the within-`Date` correlation falls to `r_RE = {f4(re_u['r_re'])}` and median `R^2_LODO,uncond = {f4(lodo_u['median'])}` (`{lodo_u['r2_pos_count']}/12` cohorts positive) because `ln(ICI_1)` correlates negatively with `ln(nClicks - 1)` in `{neg_lnm_cohorts}/12` cohorts.",
         "3. **Biological / annotation scope:** `r(ln ICI_1, ln Dur_rem)` measures within-coda tempo coherence from the whale's own opening interval. It provides **no** evidence of listener perception, semantic content, or cross-whale causality, and reuses familiar public catalogues.",
         "",
         "### Reproducibility Commands",
@@ -388,15 +438,20 @@ def render_theory(data: dict[str, Any]) -> str:
         f"[results]({exp_dir}/results.json) · [inputs.sha256]({exp_dir}/inputs.sha256) · "
         f"[replay](../../experiments/README.md#opening-gap-predictability-of-remaining-coda-duration)",
         "",
-        "## Scientific question & disjoint estimands",
+        *correction_section(data),
+        "## Scientific question & estimands",
         "",
-        "For sperm whale codas with `4 <= nClicks <= 10` (`m = nClicks - 1` intervals `ICI_1 .. ICI_m`), we pair two strictly disjoint log-duration variables sharing **zero** common clicks or intervals:",
+        "For sperm whale codas with `4 <= nClicks <= 10` (`m = nClicks - 1` intervals `ICI_1 .. ICI_m`), we pair two log-duration variables built from distinct intervals:",
         "",
         "- Opening gap: `x = ln(ICI_1)`",
         "- Remaining coda duration: `y = ln(Dur_rem) = ln(Duration - ICI_1) = ln(sum(ICI_2 .. ICI_m))`",
         "",
+        "The two intervals do not overlap, but they share one click. `ICI_1` ends at click two and the remainder starts there. An error in that timestamp moves the two in opposite directions.",
+        "",
+        SELECTION,
+        "",
         "We test (1) retrospective length-conditioned predictability within `(Date, nClicks)` and leave-one-date-out `R^2_LODO` across 12 non-overlapping cohorts, "
-        "(2) causal unconditioned predictability within `Date` (without future knowledge of `nClicks`), "
+        "(2) the same within `Date` without the click count as a predictor, "
         "(3) robustness to `S02` timing-grid/era guards (`S02_POST1993`, `S02_FINE_GRID`), within-type conditioning `(Date, CodaType)`, `S782M` `T-3340` repeat removal, and `S19A_FOCAL` validation (Assayag et al., 2026), and "
         "(4) click-count decay `r(n)` across `n = 4..10`.",
         "",
@@ -408,9 +463,9 @@ def render_theory(data: dict[str, Any]) -> str:
         "| :--- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |",
         *cohort_rows,
         "",
-        "## Causal unconditioned decomposition, guards, and `S19A_FOCAL` validation",
+        "## Model without click count, guards, and `S19A_FOCAL` validation",
         "",
-        f"1. **Causal unconditioned predictability (without knowing `nClicks`):** Within-`Date` pooling drops to {fmt_re_r(re_u)}, with positive `R^2_LODO,uncond` in **{lodo_u['r2_pos_count']}/{lodo_u['k']} cohorts** (median `{f4(lodo_u['median'])}`, negative in `S02_PALI`, `S02_SH`, `S02_SI`). In **{neg_lnm_cohorts}/12 cohorts**, `ln(ICI_1)` correlates negatively with `ln(nClicks - 1)` (strongest in `S02_PALI` `r = {f4(data['cohorts_12']['S02_PALI']['uncond_x_vs_ln_m']['r'])}`), creating a length-vs-tempo tradeoff when `nClicks` is unknown at the first gap.",
+        f"1. **Without the click count as a predictor:** Within-`Date` pooling drops to {fmt_re_r(re_u)}, with positive `R^2_LODO,uncond` in **{lodo_u['r2_pos_count']}/{lodo_u['k']} cohorts** (median `{f4(lodo_u['median'])}`, negative in `S02_PALI`, `S02_SH`, `S02_SI`). In **{neg_lnm_cohorts}/12 cohorts**, `ln(ICI_1)` correlates negatively with `ln(nClicks - 1)` (strongest in `S02_PALI` `r = {f4(data['cohorts_12']['S02_PALI']['uncond_x_vs_ln_m']['r'])}`), a length-vs-tempo tradeoff that weakens the model without `nClicks`.",
         f"2. **Within-type `(Date, CodaType)` conditioning (11 typed cohorts):** Retains {fmt_re_r(re_t)}, `11/11` cohorts positive, showing the signal is predominantly within-type tempo coupling rather than a between-type mixture artifact.",
         f"3. **`S02` post-1993 and fine-grid guards:** Restricting `S02` to `year >= 1994` (`N = {s02p['n_rows']:,}` across `6` clans; `S02_PO` has 0 post-1993 rows and zero post-1993 cells hit the `>= 50%` 10-ms grid filter so `S02_FINE_GRID` is identical) yields {fmt_re_r(s02p['re'])}.",
         f"4. **`S782M` `T-3340` 33-row repeat exclusion:** Excluding all 33 second-mark `codanum` rows yields `S782M_BAL` `r = {f4(t3340['S782M_BAL']['primary']['r'])}` (`R^2_LODO = {f4(t3340['S782M_BAL']['lodo_cond']['r2_lodo'])}`, `N = {t3340['S782M_BAL']['n_rows']:,}`) and `S782M_HEL` `r = {f4(t3340['S782M_HEL']['primary']['r'])}` (`R^2_LODO = {f4(t3340['S782M_HEL']['lodo_cond']['r2_lodo'])}`, `N = {t3340['S782M_HEL']['n_rows']:,}`).",
@@ -420,7 +475,7 @@ def render_theory(data: dict[str, Any]) -> str:
         "## Limits & next step",
         "",
         "- **Retrospective catalogue reanalysis:** All five datasets are familiar public catalogues (`S19A` overlaps `S01` and is therefore kept strictly separate from the 12-cohort meta-analysis).",
-        f"- **Causal caveat:** Real-time duration predictability without future `nClicks` (`R^2_LODO,uncond` median `{f4(lodo_u['median'])}`) is substantially weaker than length-conditioned predictability (`R^2_LODO` median `{f4(lodo_c['median'])}`) whenever `ICI_1` trades off against click count.",
+        f"- **Selected sample:** These scores are retrospective. Within the selected codas, prediction without `nClicks` (`R^2_LODO,uncond` median `{f4(lodo_u['median'])}`) is substantially weaker than length-conditioned predictability (`R^2_LODO` median `{f4(lodo_c['median'])}`) whenever `ICI_1` trades off against click count.",
         "- **Next test:** Evaluate opening-gap tempo vs click-count forecasting jointly on unseen, caller-attributed multi-tag deployments where acoustic timing precision and click-count boundaries are independently verified.",
         "",
         "## Data",
@@ -448,7 +503,7 @@ def main() -> int:
 
     root = Path(__file__).resolve().parents[2]
     results_path = args.results if args.results.is_absolute() else (root / args.results)
-    data = json.loads(results_path.read_text(encoding="utf-8"))
+    data = lead_with_correction(json.loads(results_path.read_text(encoding="utf-8")))
 
     targets = [
         (root / "experiments" / "first-gap-duration-predictability" / "report.md", render_report(data)),
