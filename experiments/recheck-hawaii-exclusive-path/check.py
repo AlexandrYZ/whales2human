@@ -106,7 +106,7 @@ def small_checks():
         independent = breakpoint_minimum(anchor, marks, budget, gap, drift, **options)
         if actual != expected or independent != expected:
             raise AssertionError((index, anchor, marks, budget, gap, drift, expected, actual, independent))
-    anchor = tuple(range(250_000, 60_000_000, 500_000))
+    anchor = tuple(range(250_000, 60_000_000, 1_500_000))
     alias = tuple(mark + 120_000 for mark in anchor)
     case = score.Pair("1706_20170918_000000_000", 1, 2, anchor, alias)
     label = score.evaluate(case, "test", score.PANELS[0], score.minimum)["state"]
