@@ -6,6 +6,8 @@
 
 **Does B switch to five after A reaches five?** [T-3883](../failed/visible-five.md) saw 10 switches in 24 returns after five and 10 in 29 after other visible counts. At the same prior count in the same section, all eight comparisons tied. Restoring section names left five ties.
 
+**Does B leave five after a mismatch?** The [reverse test](../failed/leave-five.md) saw 13 changes in 99 returns after other counts and 13 in 153 after five. Matching within sections left a 0.19 percentage point difference, which reversed after two prior fives.
+
 **How much can those 156 disagreements tell us?** [T-3092](../failed/count-roles.md) found that always guessing five got 104 right. When the same two counts traded places between A and B within recording sections, only 18 returns belonged to groups where the lead could change. In a stricter comparison just four did, all on one day. A common local count can favour whichever role usually offers it.
 
 [Keeping each shared call at one count](shared-answers.md) still lets the strict repeat lead vary from 25 to 29 hits. Also hold fixed the answers to the excluded disagreements and the lead can only be 29. The one comparison that changes it depends on treating an excluded answer as free to change later. Keeping every focal call fixed and shifting only the other counts within the same section and previous class gave nine matches on average, exactly the observed nine.
