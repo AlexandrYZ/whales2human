@@ -4388,6 +4388,8 @@ histories, outcome and errors in the printed header order.
 
 [T-2027 result](../theories/failed/paired-posture.md) · [Plan](paired-posture-plan.md) · [Independent recording search](paired-posture-archive.md)
 
+[T-5386 · Return to earlier tilt](tilt-return/) checks angular forecasts in the recipient tag frame.
+
 Follow the [paired swing download](#paired-swing) into external D.
 Only the S19A CSV and six S06 v2 MAT files named
 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
@@ -7838,7 +7840,7 @@ See the [T-1869 matched-dive buzz follow-up](../theories/current/orca-buzz-catch
 
 [T-2602 · Can a reader tell from the page what the shuffle kept fixed?](shuffle-text/README.md)
 
-[T-2563 · Do our tests pass as often as their plans promised?](promised-power/README.md#repeat-it)
+[T-2563 · Do our tests pass as often as their plans promised?](promised-power/README.md#repeat-it) · [T-5392 · The same count on plans merged since 24 December](promised-again/README.md#repeat-it)
 
 [T-1509 · Recounts from the text: which rules were missing?](plan-gaps/README.md) · [Three blind readers](plan-gaps/readers.md#repeat-it) · [The fourth text, #1452](plan-gaps/readers-1452.md#repeat-it) · [The same sensor fault in other studies](plan-gaps/pressure-fault.md#repeat-it)
 
@@ -12053,6 +12055,10 @@ Expect `primary 714 0.03755979 0.03910743 0.03933636 0.03926387` for B alone, co
 
 [T-2648 · Changing only the upper weight](../theories/current/upper-only.md) · [#5333](https://github.com/DenisSergeevitch/whales2human/pull/5333) · @ivanbaluta. At a shift of 0.50 the upper-only change retained 103.7% of the estimated RMSE gain and cleared the 90% target. [Plan](noise-borrow/upper-plan.md), [code](noise-borrow/upper.py), [summary](noise-borrow/upper.txt) and [replay](../theories/current/upper-only.md#replay).
 
+## A halfway adjustment in 30 fixed fits
+
+[T-2648 · A halfway adjustment in 30 fixed fits](../theories/current/midpoint-panel.md) · [#5393](https://github.com/DenisSergeevitch/whales2human/pull/5393) · @ivanbaluta. The halfway rule beat the simpler rule on average. Its advantage over the full switch remains unresolved. Only fit 22 clearly beat both. [Plan](noise-borrow/mid30-plan.md), [figure](noise-borrow/mid30.svg), [results](noise-borrow/mid30.txt) and [replay](../theories/current/midpoint-panel.md#checks-and-replay).
+
 ## Whole pulses at the nearest sample
 
 [T-2648 · One sample per pulse](nearest-pulse/README.md) · [#4665](https://github.com/DenisSergeevitch/whales2human/pull/4665) · @ivanbaluta. Compare a whole pulse with the same total spread across two samples. [Plan](nearest-pulse/plan.md), [replay without recordings](nearest-pulse/README.md#replay) and [output](nearest-pulse/results.txt). Both patterns from #4653 survived, including at reduced amplitude.
@@ -12188,9 +12194,17 @@ release expect 17 among 31 and context, latest and older errors of
 
 [T-2648 · Retesting the fixed window rule](../theories/current/window-retest.md) · [#5214](https://github.com/DenisSergeevitch/whales2human/pull/5214) · @ivanbaluta. At correlation 0.5 the locked rule reduced RMSE by 0.168% against ten seconds on 16,384 new synthetic records. [Plan](noise-borrow/retest-plan.md), [summary](noise-borrow/retest.txt) and [replay and table checksum](../theories/current/window-retest.md#replay).
 
+## Changing only the upper weight in 28 fixed fits
+
+[T-2648 · Changing only the upper weight in 28 fixed fits](../theories/current/upper-panel.md) · [#5389](https://github.com/DenisSergeevitch/whales2human/pull/5389) · @ivanbaluta. Changing only the upper weight beat the constant but trailed the full switch on average. The estimated share of the full gain was 89.88%. The 90% target remains unresolved. [Plan](noise-borrow/panel28-plan.md), [figure](noise-borrow/panel28.svg), [results](noise-borrow/panel28.txt) and [replay](../theories/current/upper-panel.md#checks-and-replay).
+
 ## Tapering the weight of older noise below the RMS cutoff
 
 [T-2648 · Tapering the weight of older noise](../theories/current/rms-taper.md) · [#5226](https://github.com/DenisSergeevitch/whales2human/pull/5226) · @ivanbaluta. A linear taper reduced RMSE by 0.039% against ten seconds and 0.095% against the hard RMS cutoff. [Plan](noise-borrow/taper-plan.md), [summary](noise-borrow/taper.txt) and [replay and table checksum](../theories/current/rms-taper.md#replay).
+
+## Separate weight changes in runs 11 and 22
+
+[T-2648 · Separate weight changes in runs 11 and 22](../theories/current/weight-sides.md) · [#5385](https://github.com/DenisSergeevitch/whales2human/pull/5385) · @ivanbaluta. In run 11 the upper change offset about 70% of the lower change's cost. The net effect was unresolved. Run 22 gained overall. [Plan](noise-borrow/sides45-plan.md), [figure](noise-borrow/sides45.svg), [results](noise-borrow/sides45.txt) and [replay](../theories/current/weight-sides.md#checks-and-replay).
 
 ## Comparing two weights at shifts of 0.45 and 0.50
 
@@ -17324,9 +17338,15 @@ IDs, calls, unit accuracy, unit chance and cohort-restricted accuracy.
 
 [T-3655 clock audit](trio-click-clock/README.md) checks depth and regular-click boundaries on the Norwegian trio.
 
+[T-3652 and T-3655 feeding transitions](end-transition/) separates regular endings by nearby buzz starts.
+
 [T-3652 earlier movement](slow-depth-controls/README.md) checks every maximum assignment of age and depth controls.
 
+[T-3652 two deadlines](two-beats/) checks B’s next two listed marks against prior pace.
+
 [T-3649 regular-click endings in Norway](slow-search-end/README.md) matches prior runs by elapsed time.
+
+[T-3652 Norwegian caller credits](slow-credit/) checks shared slow marks and published spacing constraints.
 
 [Page](../theories/current/near-quiet.md), [plan](near-quiet/plan.md). Without the audio, with Python 3.11 and numpy, in `experiments/near-quiet`:
 
@@ -54156,6 +54176,7 @@ then errors for shared, two decrements and a zero forecast.
 ## Male slow clicks
 
 [Repeated slow marks and paired depth forecasts](slow-level/) use the Norwegian sound tables.
+[Matching vertical motion](slow-match/) tests the other tag’s last minute on the same groups.
 
 [Plan and changes](slow-ascent-plan.md) · [Result](../theories/failed/slow-ascent.md)
 · [S378O](../SOURCES.md#s378o-male-slow-clicks), [S23](../SOURCES.md#s23-norway-sonar-states), [S95T](../SOURCES.md#s95t-norway-deployment-clocks).
@@ -62330,6 +62351,20 @@ P="$D/env/bin/python"; E=experiments/shared-turn; G="$D/GOC/gps.csv"
 ```
 
 Each takes under a minute. Expect agreement +0.699, p .0001, `they change together`, and +0.057 for the same place on another day. `attack_turn.py` was written after the score.
+
+### GPS bearing and relative movement
+
+[T-1929 follow-up](../theories/current/gps-bearing-relative-motion.md) · @SeiOkami with OpenAI Codex · [#5381](https://github.com/DenisSergeevitch/whales2human/pull/5381) · [Plan](recheck-gps-bearing-relative-motion/plan.md).
+
+Place the pinned Movebank S-GOC `gps.csv` in `../private/` relative to the repository root, or pass another path to that file and a writable output path outside the checkout. Use Python 3.11+.
+
+```sh
+python -I -B -X utf8 experiments/recheck-gps-bearing-relative-motion/score.py ../private/gps.csv ../private/gps-bearing-cases.json
+python -I -B -X utf8 experiments/recheck-gps-bearing-relative-motion/check.py ../private/gps.csv ../private/gps-bearing-cases.json
+```
+
+Expect `primary weighted error: angular 0.285821, scaled 0.113710, reduction +0.172111` and `Independent primary: 440 hour dispositions, 2781 resolved orders agree`.
+
 ### Episode vs moment tempo agreement (`experiments/tempo-agreement-scale/`)
 
 - Plan (`3cc6d386d`): [plan.md](tempo-agreement-scale/plan.md) · Score: [score.py](tempo-agreement-scale/score.py) · Independent check: [check.py](tempo-agreement-scale/check.py) · Post-hoc falsification: [posthoc_falsify.py](tempo-agreement-scale/posthoc_falsify.py) · Report: [tempo-agreement-scale.md](../theories/current/tempo-agreement-scale.md)
@@ -65240,6 +65275,10 @@ python3 -I experiments/recheck-dolphin-crossover/check.py FILE.xlsx
 
 Expect 8 complete rectangles, 3 reciprocal and 0 eligible. Of the three reciprocal rectangles, two pass only the female annotation gate and one passes none. Both scripts check the workbook hash. The second counts complete rectangles using row combinations and reciprocal rectangles by joining pairs with reversed caller roles. No duration is read when no rectangle qualifies.
 
+## Do closer dolphin associates draw more turns at matched playback order?
+
+[T-5382](../theories/current/dolphin-playback-order.md) · [plan](recheck-dolphin-nonsignature-order/plan.md) · [replay and recount](recheck-dolphin-nonsignature-order/README.md) · [#5382](https://github.com/DenisSergeevitch/whales2human/pull/5382). The unflagged Table 1 counts total 692 and the printed order means require at least 693. The fixed order set is empty.
+
 ## Does the visible-response contrast survive unknown responder identity?
 
 [T-2555 follow-up](../theories/current/who-calls.md#does-the-visible-response-contrast-survive-unknown-responder-identity) · [plan](recheck-dolphin-individual-response/plan.md) · [#3215](https://github.com/DenisSergeevitch/whales2human/pull/3215). Use Python 3.11 or newer and the SHA-256-pinned [S2555K workbook](../SOURCES.md#s2555k-dolphin-alliance-playbacks) stored outside the repository. Substitute its path for `FILE.xlsx`.
@@ -66782,6 +66821,14 @@ Expect 29 descent and 65 rest-stage pairs, 1.325748 local versus 2.463675 wide, 
 ## T-3315 How many distinct answers can a form test use?
 
 [Decision](../theories/failed/choice-information.md) · [Plan](choice-information/plan.md) · [Reproduction and versions](choice-information/README.md) · [Odds proof](choice-information/bounds.md) · [Blind rechecks](choice-information/followup.md). The [count screen](choice-information/gate.py) accepts a single approved upper count without reading any forms. Numerical certificates run without field inputs. Rebuilding the schedules additionally needs S19A and S04.
+
+## T-5358 · Can another rhythm predict the next form?
+
+[Result](../theories/current/form-switch.md) · [Plan](form-switch/plan.md) · [Original inputs and replay](form-switch/README.md) · [#5358](https://github.com/DenisSergeevitch/whales2human/pull/5358). With NumPy, xlrd, S19A and the 13 May worksheets, expect 118 and 24 ending scores and eight active switch rules among 900.
+
+```sh
+python3 -IB experiments/form-switch/check.py s19a.csv may
+```
 
 ## T-4097 How many source labels should we check?
 
