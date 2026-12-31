@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4898 · Log ratio ln(ICI3 / ICI2) vs. total duration in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-5click-ici32-vs-dur.md) · [Frozen plan](s782m-5click-ici32-vs-dur/plan.md) · [Score](s782m-5click-ici32-vs-dur/score.py) · [Independent check](s782m-5click-ici32-vs-dur/check.py) · [PR #4898](https://github.com/DenisSergeevitch/whales2human/pull/4898)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-5click-ici32-vs-dur/score.py --self-test
+python3 experiments/s782m-5click-ici32-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-5click-ici32-vs-dur.json"
+python3 experiments/s782m-5click-ici32-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-5click-ici32-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.3829` (`p=0.0002`, `29` units, `444` items), `CHECK_PASS max_diff=5.551e-17`.
+
 ### T-4874 · Upper-tail ICI (Q95) vs. median segment depth in deep foraging segments (S429C) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s429c-seg-ici-q95-vs-depth-med.md) · [Frozen plan](s429c-seg-ici-q95-vs-depth-med/plan.md) · [Score](s429c-seg-ici-q95-vs-depth-med/score.py) · [Independent check](s429c-seg-ici-q95-vs-depth-med/check.py) · [PR #4874](https://github.com/DenisSergeevitch/whales2human/pull/4874)
