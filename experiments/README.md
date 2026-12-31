@@ -72771,6 +72771,19 @@ python3 experiments/midwater-three-ears/score.py
 python3 experiments/midwater-three-ears/score_wave2.py
 ```
 
+### T-5002 · Coda duration vs. click-count allometry across five multi-ocean catalogues (Exploratory)
+[Result](../theories/current/coda-duration-allometry.md) · [plan](coda-duration-allometry/plan.md) · [report](coda-duration-allometry/report.md) · [scorer](coda-duration-allometry/score.py) · [independent verifier](coda-duration-allometry/check.py) · [doc generator](coda-duration-allometry/render_docs.py). Reuses pinned `S02`, `S782M` (`2,245 BAL`, `2,194 HEL` after excluding 12 `T-3340` second markings; `31,374` codas overall, with frozen exact-match `31,386` alongside for comparison), `S01` (`DominicaCodas.csv`), `S03`, and `S19A` outside the repository (`$WHALES_DATA_DIR`, defaulting to `~/whales2human-inputs`), with `tools/coda-pairs.csv` deduplication for `S01`/`S19A` and exact deduplication across all catalogues.
+
+```sh
+python3 -I experiments/coda-duration-allometry/score.py --self-test
+python3 -I experiments/coda-duration-allometry/score.py
+python3 -I experiments/coda-duration-allometry/check.py
+python3 -I experiments/coda-duration-allometry/render_docs.py --check
+```
+
+Expect `SELF-TEST PASS`, `verdict=SUBLINEAR_COMPRESSION` (T-3340-excluded `alpha_RE=0.5061`, `delta_RE=-0.4939`, 95% CI `[-0.7253, -0.2625]`, `p_RE=2.878e-05`, `I2=98.1%`, `10/12` cohorts `< 1.0`, `S19A_FOCAL=-0.3409` exact `p=7.324e-04`; frozen exact-match `alpha_RE=0.5059`, `delta_RE=-0.4941`), `CHECK PASS`, and `RENDER CHECK PASS`.
+
+
 ### T-4182 · Edge vs. interior interval ratio in Dominica 5R1 regular codas (S01) (NOT_SUPPORTED)
 
 [Result](../theories/failed/s01-5r1-edge-vs-interior-ratio.md) · [plan](s01-5r1-edge-vs-interior-ratio/plan.md) · [scorer](s01-5r1-edge-vs-interior-ratio/score.py) · [stdlib verifier](s01-5r1-edge-vs-interior-ratio/check.py). Reuses pinned `S01` (`DominicaCodas.csv`, SHA-256 `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`) outside the repository.
