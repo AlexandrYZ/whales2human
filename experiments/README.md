@@ -70302,6 +70302,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4907 · First-listed-click depth vs. segment duration in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-opening-depth-vs-dur.md) · [Frozen plan](s429c-seg-opening-depth-vs-dur/plan.md) · [Score](s429c-seg-opening-depth-vs-dur/score.py) · [Independent check](s429c-seg-opening-depth-vs-dur/check.py) · [PR #4907](https://github.com/DenisSergeevitch/whales2human/pull/4907)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-opening-depth-vs-dur/score.py --self-test
+python3 experiments/s429c-seg-opening-depth-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-opening-depth-vs-dur.json"
+python3 experiments/s429c-seg-opening-depth-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-opening-depth-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0469` (`p=0.2018`, `96` units, `1170` items), `CHECK_PASS max_diff=2.082e-17`.
+
 ### T-4906 · Within-segment ICI IQR vs. within-segment depth SD in deep foraging segments (S429C) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s429c-seg-ici-iqr-vs-depth-sd.md) · [Frozen plan](s429c-seg-ici-iqr-vs-depth-sd/plan.md) · [Score](s429c-seg-ici-iqr-vs-depth-sd/score.py) · [Independent check](s429c-seg-ici-iqr-vs-depth-sd/check.py) · [PR #4906](https://github.com/DenisSergeevitch/whales2human/pull/4906)
