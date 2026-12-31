@@ -1,6 +1,6 @@
 # T-5337 · Take the ship's engine out before the search for whale clicks: with real sounds mixed it finds no more whales, only fewer beats of the ship
 
-31 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#5337](https://github.com/DenisSergeevitch/whales2human/pull/5337), corrected in [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [First plan](../experiments/engine-filter/plan.md) · [Second plan](../experiments/engine-filter/plan-close.md) · [Third plan](../experiments/engine-filter/plan-real.md) · [Replay](../experiments/README.md#the-engine-filter)
+31 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#5337](https://github.com/DenisSergeevitch/whales2human/pull/5337), corrected in [#5435](https://github.com/DenisSergeevitch/whales2human/pull/5435) · [First plan](../experiments/engine-filter/plan.md) · [Second plan](../experiments/engine-filter/plan-close.md) · [Third plan](../experiments/engine-filter/plan-real.md) · [Replay](../experiments/README.md#the-engine-filter)
 
 **A ship's engine beats many times a second. Our echo tools can take one beat for a whale's click and the next beat for its echo. So a filter now listens for the engine first and takes its sounds out, and only then the search for whales begins. We tested it three times on ships that the project had already reported off the United States. Each time the plan, the programs and the list were public before the test.**
 
@@ -90,7 +90,7 @@ The same 39 ship recordings, 30 quiet ones and eight whales, so this is known so
 
 - **All other lines** beside ships fall from 1,266 to 694. With no whale added the finder has 193 lines in these 39 recordings without a filter and 108 with it.
 - **Mark 2 is fragile here, too.** With the seven ships drawn again 21 to 84 of 100 are left, over 50 in 42 of 100 draws. With other limits for a ship that harms it is 36 to 47. At two of the seven the lines rise, 87 to 98 and 102 to 109.
-- **The mended filter is no better than the first one** on whale lines (+0.1 points, −0.4 to +0.5).
+- **The mended filter is no better than the first one** on whale lines (+0.1 points, −0.4 to +0.5), and it leaves more of the harmful ships' lines, 400 against 341.
 - **We expected this.** The rehearsal on 11 other ships had spoken against the filter, and the [plan](../experiments/engine-filter/plan-real.md) says so.
 - **Two limits:** all recorders are taken as equally sensitive, because the archive gives no value for each. And the noise of the whale's recording comes along.
 
