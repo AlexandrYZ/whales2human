@@ -7897,6 +7897,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · [#3665](https://github.com/DenisSergeevitch/whales2human/pull/3665) · @dKosarevsky · No discovery changed. [Spacing before an internal break](theories/failed/gap-farewell.md) reuses one encounter. Three-gap span and last gap each won 6/11. Median wins rose from 6 to 10 after deleting one mark per ending.
 
+2026-12-26 · [#3358](https://github.com/DenisSergeevitch/whales2human/pull/3358) · No discovery changed. [Two July forecast clocks](theories/failed/buzz-ffi.md#two-winning-clocks-share-one-turn) share one decisive turn in the same encounter. Progress unchanged.
+
 2026-12-26 · @ivan-magda · [#3148](https://github.com/DenisSergeevitch/whales2human/pull/3148) · No discovery changed. [T-3148](theories/current/sixth-after-six.md) gained .000165 against a .005 floor on reused dates. No progress check passed. After review, 223/1,000 within-recording shuffles matched or exceeded the gain.
 
 *Reviewed 2026-12-26 in [#1562](https://github.com/DenisSergeevitch/whales2human/pull/1562). No discovery changed. The [T-801 clock correction](theories/failed/gap-activity.md#corrected-activity-comparison) excludes 11 March comparisons, realigns April sensors and retains the negative result.*
