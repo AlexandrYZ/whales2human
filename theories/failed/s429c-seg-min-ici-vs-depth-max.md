@@ -19,6 +19,7 @@ Within qualifying deep segments (`z >= 200 m` per click, `>= 30` clicks, `>= 300
 - No discovery or translation check changed. This is a single-tag foraging-click measurement with no listener-response claim.
 
 ## Strongest Limitation & Next Decisive Test
+- Shared-date sensitivity & tag-dependence limitation: the `96` qualifying tags span `74` deployment-day prefixes. Averaging tag correlations by deployment-day prefix and repeating `10,000` sign flips with each original seed gives `0.0881` on `74` dates for `P1` (`p = 0.0725`) and `0.1645` on `46` dates for `G1` (`p = 0.0113`), putting `G1` above the `0.01` cutoff while the overall negative verdict stands.
 - Reused `S429C` click tables contain single-tag click times and depths without synchronous neighbor tracks, so foraging-segment correlations cannot test inter-whale communication.
 - Next decisive test: measure whether deep-segment click patterns predict an independently tagged neighbor's foraging or dive change after controlling for the neighbor's prior trajectory.
 
