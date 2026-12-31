@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-4486 · Pooling companion and hour depths](recheck-depth-hour-pooling/README.md) · [Plan](recheck-depth-hour-pooling/plan.md). Run `python -I experiments/recheck-depth-hour-pooling/score.py` and `python -I experiments/recheck-depth-hour-pooling/check.py`. Expect 1,551 forecasts and adjusted pooled gap −4.158 pp.
+
 [T02 · Signed fifth-click correction](../theories/failed/fifth-direction.md#replay) · [Plan](fifth-direction/plan.md) · [Run](fifth-direction/run.py) · [Check](fifth-direction/check.py) · [#5130](https://github.com/DenisSergeevitch/whales2human/pull/5130)
 
 [T-4994 · Slope quarter-delay bound](../theories/current/slope-quarter.md) · [Plan](slope-quarter/plan.md). Run `python3 -I experiments/slope-quarter/check.py` with standard Python 3.8 or newer.
@@ -212,6 +214,8 @@ python3 -I experiments/savannah-beginnings/recount.py
 
 [T-4240 · Estimating the ending](../theories/failed/unfinished-count.md#replay) · [Plan and inputs](unfinished-count/plan.md). With Python 3.12 run `python3 -I experiments/unfinished-count/score.py DATA` and `python3 -I experiments/unfinished-count/check.py DATA`. Expect 991 returns and +.009409 bits against +.029299 from weighting five on cued returns.
 
+[T-4240 · Visible count and waiting time](recheck-count-before-wait/README.md#reproduction) · [#5166](https://github.com/DenisSergeevitch/whales2human/pull/5166). Expect 547 cued returns and −0.00275499 bits for adding the wait.
+
 [T-4600 · Triple flags on clips marked empty](empty-clip-audit/README.md) · [Exploratory plan](empty-clip-audit/plan.md) · [Exact check](empty-clip-audit/check.py). In a synthetic example, a missed start and a shared false alarm give the same probabilities for all 512 three-clip outcomes.
 
 [T-4576 · Ordered intervals and count forecasts](../theories/failed/ordered-rhythm.md) · [Plan](ordered-rhythm/plan.md) · [Replay](ordered-rhythm/run.py)
@@ -245,6 +249,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 [T01 · Fork at the same dive stage](../theories/failed/fork-swap.md) · [Plan](fork-swap/plan.md) · [Inputs and replay](fork-swap/README.md). Check 55 matches and the single remaining two-tag comparison.
 
 [T-426 · Two late peaks](../theories/failed/peak-delay.md) · [Plan](peak-delay/plan.md) · [Replay](peak-delay/README.md#replay) · [Independent count](peak-delay/check.py). Insert delays and detection errors in 211 measured histories and check the exact recovery ceiling.
+
+[T-426 · Earlier pitch troughs](recheck-pitch-trough-order/README.md) · [Plan](recheck-pitch-trough-order/plan.md) · [#5163](https://github.com/DenisSergeevitch/whales2human/pull/5163). Recount 51 of 211 later crests with the preceding trough already confirmed and seven cases stable under both clock shifts.
 
 [T-3903 · Could one know the pitch from the sensor prefix?](../theories/current/prior-orientation.md) · [Plan](prior-orientation/plan.md) · [Replay](prior-orientation/README.md). Includes a prior-only estimator, paired suffix perturbations, independent dive refits and a geometric sign test.
 
@@ -18127,6 +18133,10 @@ probability and saving (negative for every worsened prediction).
 and existing T-3375 index give 392 scored targets and 60 returns. Expect
 46 rejected offsets, .005158 nats saved versus .001925 after moving
 marks and rebuilding history. Shifting 259b forward 6 s cost .001227.
+
+## T-368 · Repeat buzzes after earlier search
+
+[Result](../theories/current/repeat-search-history.md) · [Plan](recheck-repeat-search-history/plan.md) · [Commands and checks](recheck-repeat-search-history/README.md). On the same 392 forecasts, adding the fixed repeat cue to the earlier-search model saves .006497 nats against .003069 after rotations.
 
 ## T02 · Turn and call
 
