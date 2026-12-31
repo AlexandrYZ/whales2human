@@ -90,11 +90,12 @@ def summarize(rows, detailed=False):
     loss = [avg(c) for c in zip(*scores)]
     a, b = [avg(c) for c in zip(*contrast)] if contrast else (None, None)
     if detailed:
-        print('D block wins ties losses', *(sum((x[2] > x[3])-(x[2] < x[3]) == v
-              for x in [[float(t) for t in s] for s in scores]) for v in (1, 0, -1)))
-        print('offset-only vs transfer block wins ties losses',
-              *(sum((float(s[1]) < float(s[2]))-(float(s[1]) > float(s[2])) == v
-                    for s in scores) for v in (1, 0, -1)))
+        def tally(i, j):
+            differences = [float(s[i])-float(s[j]) for s in scores]
+            return (sum(x < 0 for x in differences), sum(x == 0 for x in differences),
+                    sum(x > 0 for x in differences))
+        print('D block wins ties losses', *tally(3, 2))
+        print('offset-only vs transfer block wins ties losses', *tally(1, 2))
         print('paired ties after clipping', sum(bool(x[3]) and x[7] == x[8] for x in rows.values()))
         print('matched losses', *fmt(loss))
         print('symmetric marked and placebo gains', *fmt([a, b]))

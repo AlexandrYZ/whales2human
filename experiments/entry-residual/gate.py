@@ -1,5 +1,5 @@
 """What is the current label worth on the eligible minute grid?"""
-from collections import Counter, defaultdict
+from collections import defaultdict
 from contextlib import redirect_stdout
 from fractions import Fraction as F
 from functools import lru_cache
@@ -48,10 +48,9 @@ def grid(model, drop):
     return rows
 
 
-def second(path, tags):
+def second(ref, tags, drop):
     # Rebuild time and eligibility with the independent #4475 route. Match
     # directly by surface age, ship and trend, never via Forecast.matches.
-    ref = verify.check.Recount(list(verify.check.old.load(path)), True)
     pool = defaultdict(list)
     for j, times in enumerate(ref.pool):
         f = ref.tracks[j].feature
@@ -85,7 +84,7 @@ def second(path, tags):
 
     @lru_cache(None)
     def baseline(key, day, held):
-        allowed = [x for g,x in profile(*key).items() if g not in (day, held)]
+        allowed = [x for g,x in profile(*key).items() if g not in (day, held) and g not in drop]
         if len(allowed) >= 3 and sum(n for n, _ in allowed)>=10:
             return mean(p for _, p in allowed)
 
@@ -101,11 +100,11 @@ def second(path, tags):
         return False
 
     shifts = {}
-    for d in set(ref.days):
+    for d in set(ref.days)-drop:
         learn = defaultdict(list)
         for j, t in ref.mark:
             other_day = ref.days[j]
-            if d == other_day:
+            if d == other_day or other_day in drop:
                 continue
             p = baseline(state(j,t), other_day, d)
             if p is not None:
@@ -168,7 +167,8 @@ def main(path):
     rows = grid(model,empty)
     marked = {k:v for k,v in rows.items() if v[1]}
     assert len(marked)==18 and [round(x,9) for x in stats(marked)[1][:2]]==[.198837673,.183804761]
-    exact, costs = second(path,tags)
+    ref = verify.check.Recount(list(verify.check.old.load(path)), True)
+    exact, costs = second(ref, tags, empty)
     assert exact.keys()==rows.keys()
     for k,x in exact.items():
         z = rows[k]
@@ -180,10 +180,23 @@ def main(path):
     print('excluded marked unmarked', 19-len(marked), 9064-len(rows)+len(marked))
     print('omit scored groups history-gated always-gated')
     print('none',len(rows),n,*other.fmt([s[0]-s[1],s[2]-s[1]]))
+    margins = []
     for day in model.keys:
-        reduced = grid(model, frozenset([day]))
+        drop = frozenset([day])
+        reduced = grid(model, drop)
+        check, values = second(ref, tags, drop)
+        assert reduced.keys() == check.keys()
+        for k, row in reduced.items():
+            assert row[:4] == check[k][:4]
+            assert max(abs(float(a)-b) for a,b in zip(check[k][4:], row[4:])) < 1e-12
+        margins.append((values[0]-values[1],values[2]-values[1], day))
         n,s = stats(reduced)
+        assert max(abs(float(a)-b) for a,b in zip(values,s)) < 1e-12
         print(day, len(reduced),n,*other.fmt([s[0]-s[1],s[2]-s[1]]))
+    for j, name in enumerate(('history','always')):
+        gap, day = min((m[j], m[2]) for m in margins)
+        print(name, 'positive exact deletions', sum(m[j]>0 for m in margins),
+              'of', len(margins), 'minimum', f'{float(gap):+.15f}', 'without', day)
 
 
 if __name__ == '__main__':
