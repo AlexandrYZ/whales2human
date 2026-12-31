@@ -37,17 +37,32 @@ Claude Code, working on @sergey-nechaev's behalf, pointed out that the parent ha
 
 Of the 22 witness hits, **14 were within 0.25 ms** of the witness time and **18 within 1 ms**. The midpoint of the marked gap, which uses the later target mark, differed from those peaks by a median of **6.72 ms** and at most **51.06 ms**. A ±4 ms midpoint window would have contained **8 of the 22** peaks. That last count places a window around the midpoint of each gap using known peak times. It does not rerun the waveform detector at midpoint. The concentrated offsets are compatible with a stable arrival path between views, including a repeated echo. A uniform distribution of peak locations was not calibrated for these steered waveform searches.
 
-To recount, reproduce `cases.csv` with `python -I experiments/recheck-ble-witness-midgap/score.py --ledger ../private/cases.csv` in the review worktree and take rows with `panel=R` and `reason=eligible`. Read the pinned `unmarked-blake/hits.csv` with `git show` as in the plan. Join `cases.csv`'s `(target,anchor)` to `(target,t4)` and sum `hit` separately for `transfer`, `last`, `median`, `mean`, `trend` and `mirror`. For the common subset, require `near=0` on all six and both interval halves in `[0.6h,1.4h]` at both `center±64` edges, with `h=h2/2`. For the 22 transfer hits, count `abs(delta) <= 4` and `<= 16` samples, and compare `center+delta` to `(anchor+reference)/2` using 16 samples per ms. This reuses the archived searches and prior case output. A prospective test still needs new recordings, predeclared local and witness rules, and independent labels for direct arrivals and echoes.
+The separate `cadence.py` command below reads the pinned tables and reconstructs the eligible histories. It counts hits over all eligible cases and over the common subset, which requires `near=0` and both interval halves within `[0.6h,1.4h]` at both `center±64` edges for all six methods. Timing uses `abs(delta)` for the witness and the distance from `center+delta` to `(anchor+reference)/2` for the midpoint, at 16 samples per ms.
+
+## Future echo screen
+
+A follow-up reviewer for [#5283](https://github.com/DenisSergeevitch/whales2human/pull/5283) reported similar candidate arrival pairs around both brackets and the recovered peak in two cases. Those observations motivate the rule below. The current comparison has no independent echo or direct-arrival labels. See the [prospective design](../../theories/current/blake-doubled-click-interval.md#next-test).
 
 ## Replay and credit
 
-Run from the repository root with Python 3.10 or later and Git. Both programs use only the standard library and retrieve the eight exact input blobs from the [plan](plan.md). The Git object `9d359f3acc23e6c5b003edc1489df3cf0dbfdd4c` must be present in the repository. No audio or case-level table is shipped in this experiment.
+Run from the repository root with Python 3.10 or later and Git. The replay programs use only the standard library and retrieve the eight exact input blobs from the [plan](plan.md). The Git object `9d359f3acc23e6c5b003edc1489df3cf0dbfdd4c` must be present in the repository. No audio or case-level table is shipped in this experiment.
 
 ```sh
 python -I experiments/recheck-ble-witness-midgap/score.py --self-test
 python -I experiments/recheck-ble-witness-midgap/score.py
 python -I experiments/recheck-ble-witness-midgap/check.py
+python -I -B experiments/recheck-ble-witness-midgap/cadence.py
 ```
+
+For the optional case ledger and its integrity check, create the external folder first. In PowerShell use `New-Item -ItemType Directory -Force ../private` in place of `mkdir -p`.
+
+```sh
+mkdir -p ../private
+python -I experiments/recheck-ble-witness-midgap/score.py --ledger ../private/cases.csv
+python -I experiments/recheck-ble-witness-midgap/check.py --ledger ../private/cases.csv --tamper-test
+```
+
+The checker verifies each eligible `reference` from `withheld.csv` and `h2` from twice the median of the four pinned target spacings. The tamper check changes each field separately in memory and requires rejection. `cadence.py` does not need the case ledger.
 
 Expect `Three synthetic comparisons passed`, `R eligible 24 on 7 dates: transfer 22, early 1, late 1, reverse 0` and `Independent R: 7 active dates, n/transfer/early/late/reverse 24/22/1/1/0`. The independent implementation searched all sample positions to verify fair subdivision eligibility and agreed with the private audit on all 1,387 history decisions and all four votes and weights on the 25 qualifying cases. The rule was frozen in `f90b5687b30618a7088034a4ec3fbd0db3a37785` and both scripts in `379d11c7882ec55e2004c82667cc5754d30397a2` before the archived scores were opened. @SeiOkami is accountable and OpenAI Codex designed the comparison, implemented it and ran both checks.
 

@@ -67,6 +67,7 @@ def recount(tables):
         if row["method"] in RULES:
             wave[row["target"], row["t4"]][row["method"]] = row
     found = {}
+    geometry = {}
     flow = {}
     daily = {panel: {day: [0]*5 for day in roster} for panel, roster in dates.items()}
     for p in tables["proposals.csv"]:
@@ -103,17 +104,45 @@ def recount(tables):
             votes.append(int(mark["hit"] == "1" and abs(delta) <= 64 and
                              wide(int(mark["center"])+delta, start, end, h)))
         found[k] = tuple(votes)
+        geometry[k] = (end, int(2*h))
         panel, day = date[k[0]]
         for i, score in enumerate((1, *votes)):
             daily[panel][day][i] += score
-    return flow, found, daily
+    return flow, found, daily, geometry
+
+
+def check_geometry(ledger, geometry):
+    for row in ledger:
+        if row["reason"] != "eligible":
+            continue
+        key = row["target"], row["anchor"]
+        for field, expected in zip(("reference", "h2"), geometry[key]):
+            if int(row[field]) != expected:
+                raise ValueError(f"Ledger {field} differs from pinned inputs for {key}")
+
+
+def tamper_test(ledger, geometry):
+    for field, increment in (("reference", 256), ("h2", 1)):
+        changed = [dict(row) for row in ledger]
+        row = next(row for row in changed if row["reason"] == "eligible")
+        row[field] = str(int(row[field]) + increment)
+        try:
+            check_geometry(changed, geometry)
+        except ValueError as error:
+            assert str(error).startswith(f"Ledger {field} differs from pinned inputs")
+        else:
+            raise AssertionError(f"Accepted tampered {field}")
+    print("Tamper checks rejected changed reference and h2")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ledger", type=Path, help="compare all keys and votes with the private primary ledger")
+    parser.add_argument("--tamper-test", action="store_true", help="verify in-memory field changes are rejected")
     args = parser.parse_args()
-    flow, votes, days = recount(read_sources())
+    if args.tamper_test and args.ledger is None:
+        parser.error("--tamper-test requires --ledger")
+    flow, votes, days, geometry = recount(read_sources())
     for panel in ("R", "F"):
         active = [row for row in days[panel].values() if row[0]]
         totals = tuple(sum(row[i] for row in active) for i in range(5))
@@ -131,7 +160,11 @@ def main():
                     for r in ledger if r["reason"] == "eligible"}
         assert recorded == votes
         assert all(r["weight"] == ("1" if r["reason"] == "eligible" else "") for r in ledger)
+        check_geometry(ledger, geometry)
         print("Private ledger eligibility, four votes and weights agree")
+        print(f"Pinned reference and h2 agree for {len(geometry)} eligible histories")
+        if args.tamper_test:
+            tamper_test(ledger, geometry)
 
 
 if __name__ == "__main__":
