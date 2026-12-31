@@ -41,8 +41,11 @@ These are spent recordings. Neither outcome is a test of silence.
   on the same tag. Group dates transitively through equal IDN except empty
   or 0 on clock- and role-eligible focal rows. Keep each whole group together.
 * [S04](../../SOURCES.md#s04-may-recordings), 20 and 23 May 2018, supplies
-  a later panel. Use the same mixed-role sheets as the
-  [earlier May study](https://github.com/DenisSergeevitch/whales2human/pull/5095).
+  a later panel. Correction, 31 December 2026 after scoring. The initial text
+  incorrectly associated this panel with the sheets in
+  [#5095](https://github.com/DenisSergeevitch/whales2human/pull/5095).
+  That study used four other worksheets on 20 May. The 13 filenames and
+  hashes below and in the original manifest have always specified this panel.
   sw140b files 11,12,13,14,25 and sw143a 1–7,9 only. First worksheet,
   skip header and rows lacking count. Read count, binary Focal and all
   nonempty times from column five onward. Require increasing times, gaps

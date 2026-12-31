@@ -7101,6 +7101,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-26 · @astandrik with OpenAI Codex and OpenResearch · [#3315](https://github.com/DenisSergeevitch/whales2human/pull/3315) · No discovery changed. The [count and power audit](theories/failed/choice-information.md) uses previously studied schedules and synthetic laws. No new response form was scored. Progress stays unchanged.
 
+2026-12-31 · @wargoblin with OpenAI Codex · [#5358](https://github.com/DenisSergeevitch/whales2human/pull/5358) · No discovery changed. [T-5358 · Outside rhythm and a change of form](theories/current/form-switch.md) retires one update on reused annotations and bounds the power of a particular conditional switch test. Neither settles a listener response.
+
 2026-12-27 · @weals-theater with OpenAI Codex · [#3793](https://github.com/DenisSergeevitch/whales2human/pull/3793) · No discovery changed. [T-3793](theories/current/answer-budget.md) bounds synthetic tests using published block sizes only. No answers observed. No progress change.
 2026-12-25 · @NikitaZhidkov · [#2811](https://github.com/DenisSergeevitch/whales2human/pull/2811) · No discovery changed and the progress bar is unchanged. [Plan first](experiments/plan-first/README.md) is about our records: in 95% of 2,652 studies the plan's commit comes before the result's, undecided by its own planned rule. In a sample of 98, plan and result reached GitHub in one push in a third. No published result is judged by it.
 
