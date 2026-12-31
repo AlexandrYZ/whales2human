@@ -48,6 +48,9 @@
 
 # Discovery review history
 
+2026-12-31 · @loglapa with OpenAI Codex · [#5225](https://github.com/DenisSergeevitch/whales2human/pull/5225) · No discovery changed. The [replay test](experiments/air-gun-minority-tail/test_summary_bytes.py) checks byte identity. [T-2565](experiments/air-gun-minority-tail/results.md) clarifies model-dependent sensitivity and the existing numerical thresholds. Original air-gun scores and progress bar unchanged.
+
+
 2026-12-31 · @loglapa with OpenAI Codex · [#5208](https://github.com/DenisSergeevitch/whales2human/pull/5208) · No discovery changed. [T-4429](theories/current/own-other-adeon.md) now flags a one-target fit in the [non-voting checks](experiments/own-other-screen/score.txt) and verifies the follow-up input. The earlier Gulf of Maine result and progress bar are unchanged.
 
 
@@ -1416,6 +1419,8 @@ Reviewed 2026-12-26 in [#3308](https://github.com/DenisSergeevitch/whales2human/
 2026-12-26 · @alitsvin · [#3147](https://github.com/DenisSergeevitch/whales2human/pull/3147) · No discovery changed. [T-2110](experiments/id-bandnull-buoy.md) · Two dates support an omitted partner check. No later partner errors estimated.
 
 2026-12-29 · @Serouce · [#4664](https://github.com/DenisSergeevitch/whales2human/pull/4664) · No discovery changed. [T-4664](theories/current/third-buoy.md) transfers a pulse inspection rule to Norway. One apparent agreement needs an impossible direct delay. Neither a waveform hit nor a visible control establishes who called, heard it or responded.
+
+2026-12-31 · @Serouce · [#5224](https://github.com/DenisSergeevitch/whales2human/pull/5224) · No discovery changed. [T-5224](theories/current/beyond-five.md) found sound in 63/66 searches vs 22 using local pace. Only eight comparisons had no ordinary mark near any main proposal. This establishes no missed emission or listener response.
 
 *Reviewed 2026-12-24 in [#2464](https://github.com/DenisSergeevitch/whales2human/pull/2464). No discovery changed and the progress bar is unchanged. [The length of a whale's heartbeat](theories/current/fixed-beat.md): exploratory in one blue whale, a planned test on a killer whale is undecided. Physiology, no call between whales.*
 
@@ -8524,6 +8529,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-30 · @ivanbaluta · [#5155](https://github.com/DenisSergeevitch/whales2human/pull/5155) · No discovery changed. [T-2648 · Borrowing a noise mean](theories/current/noise-borrow.md) improved correlation estimates in a stable synthetic setting at 0.7. No downstream sensor or animal response test.
 
 2026-12-31 · @ivanbaluta · [#5214](https://github.com/DenisSergeevitch/whales2human/pull/5214) · No discovery changed. [T-2648 · Retesting the fixed window rule](theories/current/window-retest.md) found a small reduction in simulated correlation error. No click detection or listener test.
+
+2026-12-31 · @ivanbaluta · [#5226](https://github.com/DenisSergeevitch/whales2human/pull/5226) · No discovery changed. [T-2648 · Tapering the weight of older noise](theories/current/rms-taper.md) found small gains in simulated correlation estimates. No click detection or listener test.
 
 2026-12-28 · @weals-theater · [#4235](https://github.com/DenisSergeevitch/whales2human/pull/4235) · No discovery changed. [T-4235](experiments/turn-average/README.md) reproduced [T-2648](discoveries/click-imprint.md) on the original acceleration vectors. A two-channel measure of the spread required by rotation averaging missed the order criteria. Neither the filter nor the emitter was identified. No progress check changed.
 
