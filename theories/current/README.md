@@ -900,6 +900,8 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 
 [T-1469 · Exact four-buoy roots](s09-tdoa-branches.md) Of the same 140 accepted windows, 3 straddle four seconds at exact delay equality and 55 have no exact pair.
 
+[T-1469 · Shared receiver samples](s09-shared-remote-pick.md) Four accepted windows reuse a sample. Test whether distinct arrival assignments preserve both locations and the propagation decision. [#5377](https://github.com/DenisSergeevitch/whales2human/pull/5377)
+
 [T-4245 · Can two opposite switching regimes be separated?](regime-audits.md) Two linked gap checks can fail at any record length. With at most two visible switching values, three suffice in the population law. Check power before use.
 
 [T-4241 · A faster control grid cannot rescue the depth-gap test](quiet-support.md) · @weals-theater · [#4241](https://github.com/DenisSergeevitch/whales2human/pull/4241). Only nine cues can have any match across the clock range. The test requires 20 with eight each.
