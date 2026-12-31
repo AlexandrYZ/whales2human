@@ -72675,6 +72675,19 @@ python3 -I experiments/partner-bout-termination/check.py --data-dir "$DATA_DIR" 
 ```
 Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT` (`n = 729`, `17` dates; `ln_dur_partner` `beta = -0.00103`, `p = 0.9700`, `0/20` `turned` / `0/20` `family`; `type_match` `beta = -0.00673`, `p = 0.7333`, `1/20` `turned` / `0/20` `family`), and `CHECK_PASS max_diff=5.690e-16 verdict=NULL_OR_NO_ANSWER_ARTIFACT`.
 
+## T-5075 · Within-run coda rhythm precision warm-up vs. fatigue across oceans
+
+[Result](../theories/failed/bout-rhythm-warmup-fatigue.md) · [Frozen plan](bout-rhythm-warmup-fatigue/plan.md) · [Report](bout-rhythm-warmup-fatigue/report.md) · [Pinned input SHA-256s](bout-rhythm-warmup-fatigue/inputs.sha256)
+
+Place pinned `S19A` and `S782M` CSVs in an external directory `$D` outside git (SHA-256 digests of `S19A`, `S782M`, and `tools/coda-pairs.csv` are verified automatically at runtime). Python 3.11+ standard library only (`score.py` and independent `check.py` share zero imports). Expect `SELF_TEST_PASS`, `verdict=HETEROGENEOUS_OR_NULL | corrected verdict=HETEROGENEOUS_OR_NULL`, `CHECK PASS` for the frozen and the corrected run, and `RENDER_CHECK_PASS`:
+
+```sh
+python3 -I experiments/bout-rhythm-warmup-fatigue/score.py --self-test
+python3 -I experiments/bout-rhythm-warmup-fatigue/score.py --data-dir "$D"
+python3 -I experiments/bout-rhythm-warmup-fatigue/check.py --data-dir "$D"
+python3 -I experiments/bout-rhythm-warmup-fatigue/render_docs.py --check
+```
+
 ## T02 · A lull under changing caller labels
 
 [Result and replay](lag-deficit.md) · [Exploratory plan](lag-deficit-plan.md). On the retained S01 starts in [#1027](https://github.com/DenisSergeevitch/whales2human/pull/1027), 365 close pairs across labels suffice for a pooled deficit one to three seconds apart against the short shifts with up to five labels. The following rebound can reverse if membership of label 1 may change.
