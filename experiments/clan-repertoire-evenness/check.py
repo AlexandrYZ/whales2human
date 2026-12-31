@@ -217,7 +217,7 @@ def read_s02_independent(path: Path) -> tuple[list[dict[str, Any]], dict[str, in
     return kept, counts
 
 
-def read_s782m_independent(path: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
+def read_s782m_independent(path: Path, drop_second: bool = False) -> tuple[list[dict[str, Any]], dict[str, int]]:
     if compute_sha256(path) != PINNED_DIGESTS["S782M"]:
         raise AssertionError("S782M SHA-256 mismatch")
     kept: list[dict[str, Any]] = []
@@ -272,6 +272,9 @@ def read_s782m_independent(path: Path) -> tuple[list[dict[str, Any]], dict[str, 
             icis = read_ici_vector(row, cidx, nc, dur)
             if icis is None:
                 counts["dropped_bad_nclicks_or_ici"] += 1
+                continue
+            if drop_second and to_exact_int(row[cidx["codanum"]]) in T3340_SECOND_IDS:
+                counts["dropped_t3340_second"] = counts.get("dropped_t3340_second", 0) + 1
                 continue
             dedup_key = (iso, loc, nc, tuple(round(x, 6) for x in icis))
             if dedup_key in seen_keys:
@@ -766,11 +769,16 @@ def main() -> None:
     args = ap.parse_args()
 
     res = json.loads(args.results.read_text(encoding="utf-8"))
+    verify(args, res, "frozen")
+    verify(args, {**res, **res["corrected_t3340"]}, "corrected")
+
+
+def verify(args: argparse.Namespace, res: dict[str, Any], label: str) -> None:
     verify_close("inputs_sha256", res["inputs_sha256"], PINNED_DIGESTS)
 
     pair_drops = read_coda_pairs_drops(args.coda_pairs)
     s02_rows, s02_st = read_s02_independent(args.s02)
-    s782m_rows, s782m_st = read_s782m_independent(args.s782m)
+    s782m_rows, s782m_st = read_s782m_independent(args.s782m, label == "corrected")
     s01_rows, s01_nopairs_rows, s01_st = read_s01_independent(args.s01, pair_drops)
 
     verify_close("hygiene_stats.S02", res["hygiene_stats"]["S02"], s02_st)
@@ -884,7 +892,7 @@ def main() -> None:
     verify_close("destination", res["destination"], exp_dest)
 
     print(
-        f"CHECK PASS: 11 cohorts verified at tol=1e-12 | verdict={exp_verdict} -> {exp_dest} | "
+        f"CHECK PASS ({label} run): 11 cohorts verified at tol=1e-12 | verdict={exp_verdict} -> {exp_dest} | "
         f"J_sd={j_all['sd_between']:.4f} ratio_boot={j_all['ratio_vs_boot']:.3f} rho_KJ={p500['correlations']['K_vs_J']['spearman_rho']:.4f}"
     )
 

@@ -211,7 +211,7 @@ def load_s02(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     return rows, stats
 
 
-def load_s782m(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def load_s782m(path: Path, drop_second: bool = False) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     digest = sha256_file(path)
     if digest != EXPECTED_SHA256["S782M"]:
         raise ValueError(f"S782M SHA-256 mismatch: {digest}")
@@ -265,6 +265,9 @@ def load_s782m(path: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
             icis = parse_icis(row, nclicks, dur)
             if icis is None:
                 stats["dropped_bad_nclicks_or_ici"] += 1
+                continue
+            if drop_second and parse_int_exact(row.get("codanum")) in T3340_SECOND_CODANUMS:
+                stats["dropped_t3340_second"] = stats.get("dropped_t3340_second", 0) + 1
                 continue
             key = (iso_date, loc, nclicks, tuple(round(x, 6) for x in icis))
             if key in seen:
@@ -1097,24 +1100,15 @@ def run_self_test() -> None:
     print("SELF_TEST PASS")
 
 
-def main() -> None:
-    default_root = resolve_default_root()
-    ap = argparse.ArgumentParser(description="Score repertoire concentration, evenness, and Zipf slope across 3 oceans.")
-    ap.add_argument("--s02", type=Path, default=default_root / "S02/pacific_coda_data.csv")
-    ap.add_argument("--s782m", type=Path, default=default_root / "S782M/data_MedSpermWhales_AnalysedCodas.csv")
-    ap.add_argument("--s01", type=Path, default=default_root / "S01/DominicaCodas.csv")
-    ap.add_argument("--coda-pairs", type=Path, default=Path("tools/coda-pairs.csv"))
-    ap.add_argument("--out", type=Path, default=Path("experiments/clan-repertoire-evenness/results.json"))
-    ap.add_argument("--self-test", action="store_true", help="Run synthetic unit self-tests and exit.")
-    args = ap.parse_args()
+def changed_by_correction(frozen: dict[str, Any], corrected: dict[str, Any]) -> dict[str, Any]:
+    """Keep the verdict and every top-level block that differs from the frozen run."""
+    return {k: v for k, v in corrected.items() if k in ("verdict", "destination") or v != frozen[k]}
 
-    if args.self_test:
-        run_self_test()
-        return
 
+def analyse(args: argparse.Namespace, drop_second: bool = False) -> dict[str, Any]:
     pairs_drop = load_coda_pairs_drop_lines(args.coda_pairs)
     s02_rows, s02_stats = load_s02(args.s02)
-    s782m_rows, s782m_stats = load_s782m(args.s782m)
+    s782m_rows, s782m_stats = load_s782m(args.s782m, drop_second)
     s01_rows, s01_nopairs_rows, s01_stats = load_s01(args.s01, pairs_drop)
 
     all_rows = s02_rows + s782m_rows + s01_rows
@@ -1146,7 +1140,7 @@ def main() -> None:
         primary_500, sens_300, date_bal, lldo, sens_num_id
     )
 
-    results = {
+    return {
         "experiment": "clan-repertoire-evenness",
         "plan_commit": "feee7df2ec",
         "inputs_sha256": EXPECTED_SHA256,
@@ -1178,20 +1172,40 @@ def main() -> None:
         },
     }
 
+
+def main() -> None:
+    default_root = resolve_default_root()
+    ap = argparse.ArgumentParser(description="Score repertoire concentration, evenness, and Zipf slope across 3 oceans.")
+    ap.add_argument("--s02", type=Path, default=default_root / "S02/pacific_coda_data.csv")
+    ap.add_argument("--s782m", type=Path, default=default_root / "S782M/data_MedSpermWhales_AnalysedCodas.csv")
+    ap.add_argument("--s01", type=Path, default=default_root / "S01/DominicaCodas.csv")
+    ap.add_argument("--coda-pairs", type=Path, default=Path("tools/coda-pairs.csv"))
+    ap.add_argument("--out", type=Path, default=Path("experiments/clan-repertoire-evenness/results.json"))
+    ap.add_argument("--self-test", action="store_true", help="Run synthetic unit self-tests and exit.")
+    args = ap.parse_args()
+
+    if args.self_test:
+        run_self_test()
+        return
+
+    results = analyse(args)
+    corrected = analyse(args, drop_second=True)
+    results["corrected_t3340"] = changed_by_correction(results, corrected)
+
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
-    print(f"VERDICT: {verdict} -> {destination}")
+    print(f"VERDICT: {results['verdict']} -> {results['destination']} | corrected {corrected['verdict']}")
     print(
         json.dumps(
             {
                 "hygiene_kept": {
-                    "S02": s02_stats["kept_rows"],
-                    "S782M": s782m_stats["kept_rows"],
-                    "S01": s01_stats["kept_rows"],
+                    "S02": results["hygiene_stats"]["S02"]["kept_rows"],
+                    "S782M": results["hygiene_stats"]["S782M"]["kept_rows"],
+                    "S01": results["hygiene_stats"]["S01"]["kept_rows"],
                 },
-                "primary_heterogeneity_J": primary_500["heterogeneity_all"]["J"],
-                "primary_heterogeneity_zipf_s": primary_500["heterogeneity_all"]["zipf_s"],
-                "primary_corr_K_J": primary_500["correlations"]["K_vs_J"],
+                "primary_heterogeneity_J": results["primary_500"]["heterogeneity_all"]["J"],
+                "primary_heterogeneity_zipf_s": results["primary_500"]["heterogeneity_all"]["zipf_s"],
+                "primary_corr_K_J": results["primary_500"]["correlations"]["K_vs_J"],
             },
             indent=2,
         )

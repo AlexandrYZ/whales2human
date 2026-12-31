@@ -92,6 +92,45 @@ def _het_row(label: str, h: dict[str, Any], metric: str, has_boot: bool = True, 
     )
 
 
+def lead_with_correction(res: dict[str, Any]) -> dict[str, Any]:
+    """The run without the T-3340 second copies leads. The frozen run stays under "frozen"."""
+    return {**res, **res["corrected_t3340"], "frozen": res}
+
+
+def correction_section(data: dict[str, Any]) -> list[str]:
+    old = data["frozen"]
+
+    def row(label: str, pick: Any) -> str:
+        return f"| {label} | {pick(data)} | {pick(old)} |"
+
+    def het(r: dict[str, Any]) -> dict[str, Any]:
+        return r["primary_500"]
+
+    def date_balanced(r: dict[str, Any]) -> dict[str, Any]:
+        return r["sensitivities"]["date_balanced"]["full_dates_per_cohort"]["heterogeneity_all"]["J"]
+
+    left = old["hygiene_stats"]["S782M"]["kept_t3340_second_rows"]
+    return [
+        "## Correction in review: repeated Mediterranean codas",
+        "",
+        "[T-3340](../../experiments/mediterranean-repeats/README.md) lists 33 codas that stand twice in `S782M`. "
+        f"The frozen filter removed exact duplicates only, so {left} of the listed second copies stayed in. "
+        "All numbers on this page leave out every listed second copy. This change was made in review, after the outcomes were seen. "
+        "The frozen run is kept here for comparison and in full in `results.json`.",
+        "",
+        "| | Corrected (leads) | Frozen plan |",
+        "| --- | ---: | ---: |",
+        row("Kept codas", lambda r: f"{sum(r['hygiene_stats'][s]['kept_rows'] for s in ('S02', 'S782M', 'S01')):,}"),
+        row("`S782M:BAL` codas", lambda r: f"{het(r)['cohorts']['S782M:BAL']['n_calls']:,}"),
+        row("`S782M:HEL` codas", lambda r: f"{het(r)['cohorts']['S782M:HEL']['n_calls']:,}"),
+        row("All 11, `ratio_vs_boot(J)`", lambda r: f"`{f3(het(r)['heterogeneity_all']['J']['ratio_vs_boot'])}`"),
+        row("All 11, one call per date, `ratio_vs_raref(J)` (needs 2.0)", lambda r: f"`{f3(date_balanced(r)['ratio_vs_raref'])}`"),
+        row("Within `S02`, `ratio_vs_boot(J)` (needs 2.0)", lambda r: f"`{f3(het(r)['heterogeneity_s02']['J']['ratio_vs_boot'])}`"),
+        row("Verdict", lambda r: f"`{r['verdict']}`"),
+        "",
+    ]
+
+
 def render_report(data: dict[str, Any]) -> str:
     h = data["hygiene_stats"]
     p500 = data["primary_500"]
@@ -103,7 +142,6 @@ def render_report(data: dict[str, Any]) -> str:
     lldo = sens["lldo"]
     num_id = sens["s02_numeric_id"]
     no_coarse = sens["s02_no_coarse_1992_93"]
-    s782m_t3340 = sens["s782m_t3340_dedup"]
     s782m_c80 = sens["s782m_conf80"]
     s01_np = sens["s01_no_pairs_dedup"]
 
@@ -143,6 +181,7 @@ def render_report(data: dict[str, Any]) -> str:
         "- **Owner:** `@lebedevilya` with Antigravity · 2026-12-29.",
         f"- **Verdict:** **`{verdict}`** (filed under `{dest}`).",
         "",
+        *correction_section(data),
         "## 1. Question & Headline Result",
         "",
         "Across the **11 named sperm whale coda-type cohorts** spanning three oceans — Pacific (`S02`: `FP`, `PALI`, `PO`, `REG`, `RI`, `SH`, `SI`), "
@@ -183,15 +222,15 @@ def render_report(data: dict[str, Any]) -> str:
         f"| [S782M](../../SOURCES.md#s782m-mediterranean-dialects) | `data_MedSpermWhales_AnalysedCodas.csv` | `{data['inputs_sha256']['S782M']}` | {h['S782M']['raw_rows']:,} | "
         f"{h['S782M']['dropped_bad_loc'] + h['S782M']['contam_dropped'] + h['S782M']['dropped_bad_type'] + h['S782M']['dropped_bad_date'] + h['S782M']['dropped_bad_nclicks_or_ici']:,} "
         f"(contam {h['S782M']['contam_dropped']:,}, ICI/nclicks {h['S782M']['dropped_bad_nclicks_or_ici']:,}) | "
-        f"{h['S782M']['exact_dups_dropped']:,} (`BAL` {h['S782M']['exact_dups_bal']}, `HEL` {h['S782M']['exact_dups_hel']}) | {h['S782M']['kept_rows']:,} | "
-        f"{h['S782M']['kept_conf80']:,} with `codamax >= 0.80`; {h['S782M']['kept_t3340_second_rows']} second-mark `T-3340` rows ([T-3340](../../experiments/mediterranean-repeats/README.md)) |",
+        f"{h['S782M']['exact_dups_dropped'] + h['S782M']['dropped_t3340_second']:,} ({h['S782M']['dropped_t3340_second']} listed second copies, {h['S782M']['exact_dups_dropped']} further exact) | {h['S782M']['kept_rows']:,} | "
+        f"{h['S782M']['kept_conf80']:,} with `codamax >= 0.80`; {h['S782M']['dropped_t3340_second']} clean second copies left out ([T-3340](../../experiments/mediterranean-repeats/README.md)) |",
         f"| [S01](../../SOURCES.md#s01-dominica-dialogues) | `DominicaCodas.csv` + [`tools/coda-pairs.csv`](../../tools/coda-pairs.csv) | `{data['inputs_sha256']['S01']}` | {h['S01']['raw_rows']:,} | "
         f"{h['S01']['dropped_bad_clan'] + h['S01']['dropped_bad_type'] + h['S01']['dropped_bad_date'] + h['S01']['dropped_bad_nclicks_or_ici']:,} "
         f"(type/noise {h['S01']['dropped_bad_type']:,}, ICI/nclicks {h['S01']['dropped_bad_nclicks_or_ici']:,}) | "
         f"{h['S01']['dropped_coda_pairs_after_hygiene'] + h['S01']['exact_dups_dropped_after_pairs']:,} "
         f"({h['S01']['dropped_coda_pairs_after_hygiene']:,} `coda-pairs` + {h['S01']['exact_dups_dropped_after_pairs']} exact) | {h['S01']['kept_rows']:,} | "
         f"{h['S01']['kept_rows_nopairs']:,} without `coda-pairs` ([T-3074](../../tools/coda-pairs.md), [T-2793](../../experiments/one-day-two-names/README.md)); `coda-pairs.csv` SHA-256 `{data['inputs_sha256']['CODA_PAIRS'][:16]}...` |",
-        f"| **Total** | 3 catalogues | Verified | **{total_raw:,}** | **{total_raw - total_kept - h['S02']['exact_dups_dropped'] - h['S782M']['exact_dups_dropped'] - h['S01']['dropped_coda_pairs_after_hygiene'] - h['S01']['exact_dups_dropped_after_pairs']:,}** | **{h['S02']['exact_dups_dropped'] + h['S782M']['exact_dups_dropped'] + h['S01']['dropped_coda_pairs_after_hygiene'] + h['S01']['exact_dups_dropped_after_pairs']:,}** | **{total_kept:,}** | 11 cohorts across 3 oceans |",
+        f"| **Total** | 3 catalogues | Verified | **{total_raw:,}** | **{total_raw - total_kept - h['S02']['exact_dups_dropped'] - h['S782M']['exact_dups_dropped'] - h['S782M']['dropped_t3340_second'] - h['S01']['dropped_coda_pairs_after_hygiene'] - h['S01']['exact_dups_dropped_after_pairs']:,}** | **{h['S02']['exact_dups_dropped'] + h['S782M']['exact_dups_dropped'] + h['S782M']['dropped_t3340_second'] + h['S01']['dropped_coda_pairs_after_hygiene'] + h['S01']['exact_dups_dropped_after_pairs']:,}** | **{total_kept:,}** | 11 cohorts across 3 oceans |",
         "",
         "## 3. Primary `RAREF_500` Results (All 11 Cohorts)",
         "",
@@ -284,7 +323,7 @@ def render_report(data: dict[str, Any]) -> str:
             f"| `DATE_BALANCED_1PER_DATE` `ratio_vs_raref(J)` | `>= 2.0` | `{f3(db_j['ratio_vs_raref'])}` | **{_gate_badge(dc['datebal_J_ratio_raref_ge_2'])}** |",
             f"| `DATE_BALANCED_1PER_DATE` `SD_between(J)` | `>= 0.04` | `{f4(db_j['sd_between'])}` | **{_gate_badge(dc['datebal_J_sd_ge_0p04'])}** |",
             f"| `LLDO` `ratio_vs_boot(J)` | `>= 2.0` | `{f3(lldo['heterogeneity_all']['J']['ratio_vs_boot'])}` | **{_gate_badge(dc['lldo_J_ratio_ge_2'])}** |",
-            f"| `S02_NUMERIC_ID` `ratio_vs_boot(J)` | `>= 2.0` | `{f3(num_id['heterogeneity_all']['J']['ratio_vs_boot'])}` | **{_gate_badge(dc['num_id_J_ratio_ge_2'])}` |",
+            f"| `S02_NUMERIC_ID` `ratio_vs_boot(J)` | `>= 2.0` | `{f3(num_id['heterogeneity_all']['J']['ratio_vs_boot'])}` | **{_gate_badge(dc['num_id_J_ratio_ge_2'])}** |",
             f"| Within-`S02` `ratio_vs_boot(J)` | `>= 2.0` | `{f3(j_s02['ratio_vs_boot'])}` | **{_gate_badge(dc['within_s02_J_ratio_ge_2'])}** |",
             f"| Within-`S02` `p_Q(J)` | `< 0.001` | `{fmt_p(j_s02['p_q_boot'])}` | **{_gate_badge(dc['within_s02_J_p_lt_0p001'])}** |",
             "",
@@ -307,7 +346,6 @@ def render_report(data: dict[str, Any]) -> str:
             f"| `S02_NUMERIC_ID` | All 11 | {num_id['heterogeneity_all']['J']['n_cohorts']} | `{f4(num_id['heterogeneity_all']['J']['mean'])}` | `{f4(num_id['heterogeneity_all']['J']['sd_between'])}` | `{f4(num_id['heterogeneity_all']['J']['rms_sd_raref'])}` (`{f3(num_id['heterogeneity_all']['J']['ratio_vs_raref'])}x`) | `{f4(num_id['heterogeneity_all']['J']['rms_sd_boot'])}` (`{f3(num_id['heterogeneity_all']['J']['ratio_vs_boot'])}x`) | `{fpct(num_id['heterogeneity_all']['J']['i2_boot'], 1)}` | `{fmt_p(num_id['heterogeneity_all']['J']['p_q_boot'])}` |",
             f"| `S02_NUMERIC_ID` | `S02` only | {num_id['heterogeneity_s02']['J']['n_cohorts']} | `{f4(num_id['heterogeneity_s02']['J']['mean'])}` | `{f4(num_id['heterogeneity_s02']['J']['sd_between'])}` | `{f4(num_id['heterogeneity_s02']['J']['rms_sd_raref'])}` (`{f3(num_id['heterogeneity_s02']['J']['ratio_vs_raref'])}x`) | `{f4(num_id['heterogeneity_s02']['J']['rms_sd_boot'])}` (`{f3(num_id['heterogeneity_s02']['J']['ratio_vs_boot'])}x`) | `{fpct(num_id['heterogeneity_s02']['J']['i2_boot'], 1)}` | `{fmt_p(num_id['heterogeneity_s02']['J']['p_q_boot'])}` |",
             f"| `S02_NO_COARSE_1992_93` | All 11 | {no_coarse['heterogeneity_all']['J']['n_cohorts']} | `{f4(no_coarse['heterogeneity_all']['J']['mean'])}` | `{f4(no_coarse['heterogeneity_all']['J']['sd_between'])}` | `{f4(no_coarse['heterogeneity_all']['J']['rms_sd_raref'])}` (`{f3(no_coarse['heterogeneity_all']['J']['ratio_vs_raref'])}x`) | `{f4(no_coarse['heterogeneity_all']['J']['rms_sd_boot'])}` (`{f3(no_coarse['heterogeneity_all']['J']['ratio_vs_boot'])}x`) | `{fpct(no_coarse['heterogeneity_all']['J']['i2_boot'], 1)}` | `{fmt_p(no_coarse['heterogeneity_all']['J']['p_q_boot'])}` |",
-            f"| `S782M_T3340_DEDUP` | `BAL`/`HEL` | {s782m_t3340['heterogeneity_all']['J']['n_cohorts']} | `{f4(s782m_t3340['heterogeneity_all']['J']['mean'])}` | `{f4(s782m_t3340['heterogeneity_all']['J']['sd_between'])}` | `{f4(s782m_t3340['heterogeneity_all']['J']['rms_sd_raref'])}` (`{f3(s782m_t3340['heterogeneity_all']['J']['ratio_vs_raref'])}x`) | `{f4(s782m_t3340['heterogeneity_all']['J']['rms_sd_boot'])}` (`{f3(s782m_t3340['heterogeneity_all']['J']['ratio_vs_boot'])}x`) | `{fpct(s782m_t3340['heterogeneity_all']['J']['i2_boot'], 1)}` | `{fmt_p(s782m_t3340['heterogeneity_all']['J']['p_q_boot'])}` |",
             f"| `S782M_CONF80` | `BAL`/`HEL` | {s782m_c80['heterogeneity_all']['J']['n_cohorts']} | `{f4(s782m_c80['heterogeneity_all']['J']['mean'])}` | `{f4(s782m_c80['heterogeneity_all']['J']['sd_between'])}` | `{f4(s782m_c80['heterogeneity_all']['J']['rms_sd_raref'])}` (`{f3(s782m_c80['heterogeneity_all']['J']['ratio_vs_raref'])}x`) | `{f4(s782m_c80['heterogeneity_all']['J']['rms_sd_boot'])}` (`{f3(s782m_c80['heterogeneity_all']['J']['ratio_vs_boot'])}x`) | `{fpct(s782m_c80['heterogeneity_all']['J']['i2_boot'], 1)}` | `{fmt_p(s782m_c80['heterogeneity_all']['J']['p_q_boot'])}` |",
             f"| `S01_NO_PAIRS_DEDUP` | `EC1`/`EC2` | {s01_np['heterogeneity_all']['J']['n_cohorts']} | `{f4(s01_np['heterogeneity_all']['J']['mean'])}` | `{f4(s01_np['heterogeneity_all']['J']['sd_between'])}` | `{f4(s01_np['heterogeneity_all']['J']['rms_sd_raref'])}` (`{f3(s01_np['heterogeneity_all']['J']['ratio_vs_raref'])}x`) | `{f4(s01_np['heterogeneity_all']['J']['rms_sd_boot'])}` (`{f3(s01_np['heterogeneity_all']['J']['ratio_vs_boot'])}x`) | `{fpct(s01_np['heterogeneity_all']['J']['i2_boot'], 1)}` | `{fmt_p(s01_np['heterogeneity_all']['J']['p_q_boot'])}` |",
             "",
@@ -346,14 +384,14 @@ def render_report(data: dict[str, Any]) -> str:
             f"`S02:RI` drops in `K` (`63.15` -> `{f2(num_id['cohorts']['S02:RI']['rarefaction']['summary']['K']['mean'])}`) and `J` (`0.8234` -> `{f4(num_id['cohorts']['S02:RI']['rarefaction']['summary']['J']['mean'])}`), "
             f"and within-`S02` `ratio_vs_boot(J)` shifts from `{f3(j_s02['ratio_vs_boot'])}` to `{f3(num_id['heterogeneity_s02']['J']['ratio_vs_boot'])}` (`p_Q = {fmt_p(num_id['heterogeneity_s02']['J']['p_q_boot'])}`).",
             f"- **`S02_NO_COARSE_1992_93` (excluding `1,940` calls in 1992-06..1993-04):** Nearly identical (`all-11` `J` `SD = {f4(no_coarse['heterogeneity_all']['J']['sd_between'])}`, `ratio_vs_boot = {f3(no_coarse['heterogeneity_all']['J']['ratio_vs_boot'])}`; within-`S02` `ratio_vs_boot = {f3(no_coarse['heterogeneity_s02']['J']['ratio_vs_boot'])}`).",
-            f"- **`S782M_T3340_DEDUP` (excluding `13` clean second-mark `T-3340` rows) & `S782M_CONF80` (`codamax >= 0.80`):** "
-            f"`BAL` `J` is `{f4(p500['cohorts']['S782M:BAL']['rarefaction']['summary']['J']['mean'])}` baseline vs `{f4(s782m_t3340['cohorts']['S782M:BAL']['rarefaction']['summary']['J']['mean'])}` (`T-3340` dedup) vs `{f4(s782m_c80['cohorts']['S782M:BAL']['rarefaction']['summary']['J']['mean'])}` (`conf80`); "
-            f"`HEL` `J` is `{f4(p500['cohorts']['S782M:HEL']['rarefaction']['summary']['J']['mean'])}` vs `{f4(s782m_t3340['cohorts']['S782M:HEL']['rarefaction']['summary']['J']['mean'])}` vs `{f4(s782m_c80['cohorts']['S782M:HEL']['rarefaction']['summary']['J']['mean'])}`.",
+            f"- **`S782M` with the frozen filter (`{data['frozen']['hygiene_stats']['S782M']['kept_t3340_second_rows']}` second copies kept) & `S782M_CONF80` (`codamax >= 0.80`):** "
+            f"`BAL` `J` is `{f4(p500['cohorts']['S782M:BAL']['rarefaction']['summary']['J']['mean'])}` corrected vs `{f4(data['frozen']['primary_500']['cohorts']['S782M:BAL']['rarefaction']['summary']['J']['mean'])}` (frozen filter) vs `{f4(s782m_c80['cohorts']['S782M:BAL']['rarefaction']['summary']['J']['mean'])}` (`conf80`); "
+            f"`HEL` `J` is `{f4(p500['cohorts']['S782M:HEL']['rarefaction']['summary']['J']['mean'])}` vs `{f4(data['frozen']['primary_500']['cohorts']['S782M:HEL']['rarefaction']['summary']['J']['mean'])}` vs `{f4(s782m_c80['cohorts']['S782M:HEL']['rarefaction']['summary']['J']['mean'])}`.",
             f"- **`S01_NO_PAIRS_DEDUP` (without `tools/coda-pairs.csv` removal):** `S01:EC1` keeps `{s01_np['cohorts']['S01:EC1']['n_calls']:,}` vs `{p500['cohorts']['S01:EC1']['n_calls']:,}` calls, shifting rarefied `J` minimally (`{f4(s01_np['cohorts']['S01:EC1']['rarefaction']['summary']['J']['mean'])}` vs `{f4(p500['cohorts']['S01:EC1']['rarefaction']['summary']['J']['mean'])}`); `S01:EC2` is unchanged (`849` calls).",
             "",
             "## 8. Competing Explanations & Limitations",
             "",
-            "1. **Recording-date bursts & sampling-day dominance:** When each recording date receives equal weight (`DATE_BALANCED_1PER_DATE`), within-`S02` between-clan dispersion vanishes relative to sampling uncertainty (`ratio_vs_raref(J) = 0.779x`, `mean J = 0.9264`), and the cross-cohort `K`–`J` correlation drops from `+0.8455` (`p = 0.0016`) to `+0.0636` (`p = 0.8610`). Much of the apparent evenness gradient inside `S02` and across cohorts reflects unequal burst-day sampling rather than a stable caller-independent repertoire law.",
+            f"1. **Recording-date bursts & sampling-day dominance:** When each recording date receives equal weight (`DATE_BALANCED_1PER_DATE`), within-`S02` between-clan dispersion vanishes relative to sampling uncertainty (`ratio_vs_raref(J) = {f3(db_s02_j['ratio_vs_raref'])}x`, `mean J = {f4(db_s02_j['mean'])}`), and the cross-cohort `K`–`J` correlation drops from `{fs4(corrs['K_vs_J']['spearman_rho'])}` (`p = {fmt_p(corrs['K_vs_J']['spearman_p_perm'])}`) to `{fs4(db_full['corr_K_vs_J']['spearman_rho'])}` (`p = {fmt_p(db_full['corr_K_vs_J']['spearman_p_perm'])}`). Much of the apparent evenness gradient inside `S02` and across cohorts reflects unequal burst-day sampling rather than a stable caller-independent repertoire law.",
             "2. **Cross-catalogue taxonomy granularity:** `S02` (OPTICS/hierarchical clustering yielding `54–85` types per clan), `S782M` (GMM clustering yielding `22–37` types), and `S01` (DSWP rhythm taxonomy yielding `15–24` types, dominated by `1+1+3`) define coda types with incompatible splitting granularities. Pielou's `J = H / ln(K)` does not remove taxonomy-induced concentration differences when one scheme lumps a dominant rhythm (`S01:EC2` `Top-1 = 73.29%`) while another splits sub-variants.",
             "3. **Non-independence & sparse date coverage:** All 7 Pacific cohorts share the `S02` pipeline and were originally delineated using coda repertoires; `S01:EC2` spans only `6` recording dates (`9/1000` date-cluster bootstrap draws required with-replacement fallback).",
             "",
@@ -361,8 +399,8 @@ def render_report(data: dict[str, Any]) -> str:
             "",
             "```sh",
             "python3 -I experiments/clan-repertoire-evenness/score.py --self-test",
-            "python3 -I experiments/clan-repertoire-evenness/score.py",
-            "python3 -I experiments/clan-repertoire-evenness/check.py",
+            "python3 -I experiments/clan-repertoire-evenness/score.py --s02 \"$D/S02/pacific_coda_data.csv\" --s782m \"$D/S782M/data_MedSpermWhales_AnalysedCodas.csv\" --s01 \"$D/S01/DominicaCodas.csv\"",
+            "python3 -I experiments/clan-repertoire-evenness/check.py --s02 \"$D/S02/pacific_coda_data.csv\" --s782m \"$D/S782M/data_MedSpermWhales_AnalysedCodas.csv\" --s01 \"$D/S01/DominicaCodas.csv\"",
             "python3 -I experiments/clan-repertoire-evenness/render_docs.py --check",
             "```",
             "",
@@ -415,6 +453,7 @@ def render_theory(data: dict[str, Any]) -> str:
         "- **Owner:** `@lebedevilya` with Antigravity · 2026-12-29.",
         f"- **Verdict:** **`{verdict}`** (`{dest}`).",
         "",
+        *correction_section(data),
         "## Concise Summary",
         "",
         f"Across `{total_kept:,}` cleaned, deduplicated codas (`{total_raw:,}` raw rows) covering **11/11** qualifying cohorts (`N >= 500`) across three oceans "
@@ -472,7 +511,7 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="Verify rendered files match disk without writing.")
     args = ap.parse_args()
 
-    data = json.loads(args.results.read_text(encoding="utf-8"))
+    data = lead_with_correction(json.loads(args.results.read_text(encoding="utf-8")))
     theory_path = Path(data["destination"])
 
     report_text = render_report(data)
