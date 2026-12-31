@@ -66815,6 +66815,14 @@ Expect 29 descent and 65 rest-stage pairs, 1.325748 local versus 2.463675 wide, 
 
 [Decision](../theories/failed/choice-information.md) · [Plan](choice-information/plan.md) · [Reproduction and versions](choice-information/README.md) · [Odds proof](choice-information/bounds.md) · [Blind rechecks](choice-information/followup.md). The [count screen](choice-information/gate.py) accepts a single approved upper count without reading any forms. Numerical certificates run without field inputs. Rebuilding the schedules additionally needs S19A and S04.
 
+## T-5358 · Can another rhythm predict the next form?
+
+[Result](../theories/current/form-switch.md) · [Plan](form-switch/plan.md) · [Original inputs and replay](form-switch/README.md) · [#5358](https://github.com/DenisSergeevitch/whales2human/pull/5358). With NumPy, xlrd, S19A and the 13 May worksheets, expect 118 and 24 ending scores and eight active switch rules among 900.
+
+```sh
+python3 -IB experiments/form-switch/check.py s19a.csv may
+```
+
 ## T-4097 How many source labels should we check?
 
 [Result](../theories/current/role-audit.md) · [Plan](role-audit/plan.md) · [Proof](role-audit/bounds.md) · [Source replay and blind panel](role-audit/README.md). From the root, Python 3.12 standard library only for the graph.
