@@ -11796,6 +11796,10 @@ Expect `main 308 0.16779231 0.17388288 0.17463169`, two expired 241b rows, then 
 
 [T-2648 · Reading whole samples](sample-readout/README.md) · [#4678](https://github.com/DenisSergeevitch/whales2human/pull/4678) · @ivanbaluta. Both patterns from #4665 survived direct reads, even with reversal and backgrounds on integer indices. [Plan](sample-readout/plan.md), [replay without recordings](sample-readout/README.md#replay) and [output](sample-readout/results.txt).
 
+## Can four seconds of new background tell us when to update calibration?
+
+[T-2648 · Can four seconds of new background tell us when to update calibration?](../theories/failed/noise-refresh.md) · [#5145](https://github.com/DenisSergeevitch/whales2human/pull/5145) · @ivanbaluta. On 1,024 synthetic records the switch detected 808 falls and 604 rises. Across four equally weighted conditions, mean RMSE reductions were 9.45% for the switch, 10.06% for always updating and 6.45% for keeping the old estimate. [Plan](noise-refresh/plan.md), [decisions and forecasts](noise-refresh/forecast.txt), [replay](../theories/failed/noise-refresh.md#replay) and [output](noise-refresh/results.txt).
+
 ## A pause at depth or a climb with clicks?
 
 [T-2482](../theories/current/pause-or-rise.md) · [Plan](pause-or-rise-plan.md). Python 3.12.10, NumPy 2.5.1, SciPy 1.18.1, pandas 3.1.2 and rdata 1.1.0. Put [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` and [T-179's files](#repeated-buzzes-and-vertical-reversals) `Manuscript_mtab_etab.Rd` and `Supplementary_data.Rdata` in an external directory `$D`. Save eleven [S06 v2](../SOURCES.md#s06-depth-and-posture) files under `$D/S06` (first command if needed). Uses the checked-in [wear table](../SOURCES.md#s1821w-wear-estimates). Hash checks precede scoring. The rdata time warnings leave numeric UTC seconds. The reader checks day and step.
