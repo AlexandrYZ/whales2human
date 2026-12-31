@@ -6,6 +6,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 
 | What do you want to predict? | Read first |
 | --- | --- |
+| How much upward movement was already under way? | [Earlier rises](../../experiments/rise-prefix/README.md) · Seven of 18 retained half a metre, below the predicted nine. |
 | After another whale's coda, does a still tagged whale go deeper? | [T-5072 · Still listener after another whale's coda](still-listener-coda.md) · [#5072](https://github.com/DenisSergeevitch/whales2human/pull/5072) · Inconclusive: 0 scored cues, floor missed. |
 | Does projecting a descent after a coda improve the forecast in exchanges with a still wearer? | [T-5072 follow-up](../failed/still-bouts.md) · [#5159](https://github.com/DenisSergeevitch/whales2human/pull/5159) · The 2 m step lost on 36 of 38 forecasts. At most 15 active pairs. |
 | Do pulse-spacing disagreements follow reception path or change with the click sequence? | [T-3412 · Path and time in pulse-spacing discrepancies](dual-path-ipi-modes.md) · [#5179](https://github.com/DenisSergeevitch/whales2human/pull/5179). Zero of 61 four-clear tracks resolved as either proposed pattern. |
