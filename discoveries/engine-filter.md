@@ -7,7 +7,7 @@
 - **First filter, 98 ship recordings: not passed.** Three of four marks hold. The fourth asked that at most half of the lines that are not the whale's are left. It was 59 of 100.
 - **Mended filter, 39 new recordings with a ship within 1 km: passed, all four marks.** Of 5,561 known whale lines the finder has 4,673 instead of 4,546. Of the lines that harmful ships add 46 of 100 are left.
 - **The gain is small,** 2.3 of 100 known lines (0.5 to 4.4). Most ships do not trouble the finder. In 13 of the 39 recordings the filter hears no engine, but 12 of these add nothing: 2.0 other lines in a mix, as without any ship (2.1). The thirteenth is one of the eight that harm.
-- **The mark on the ship's lines held narrowly.** It allowed 50 of 100. Without one or the other ship it would be 39 to 53.
+- **The mark on the ship's lines held narrowly and is fragile.** It allowed 50 of 100. With the eight ships drawn again it is 18 to 71, over 50 in 38 of 100 draws. So it held as planned, but we have not measured that the filter halves these lines.
 - **Nothing here is about what whales do.** It is a test of a tool.
 
 ![Eight ships that harm, one row each. Without a filter 8 to 14 lines in a mix are not the whale's. With the mended filter three ships fall to about the level without any ship, three fall about halfway, and two do not change](../experiments/engine-filter/close.png)
@@ -58,7 +58,7 @@ Every reported recording with a ship within 1 km that the archive holds in one f
 
 ## What speaks against us
 
-- **Mark 2 rests on eight ships and has no range,** as the plan said. [Without one ship each](../experiments/engine-filter/close/without_one.txt) 39 to 53 of 100 are left. Two of the eight do not change at all, at 265 m and 336 m.
+- **Mark 2 is fragile.** It rests on eight ships, and the plan gave it no range. [Without one ship each](../experiments/engine-filter/close/without_one.txt) 39 to 53 of 100 are left. [@cheack](https://github.com/DenisSergeevitch/whales2human/pull/5337#issuecomment-8257414000) drew the eight ships again after the result: 18 to 71 of 100, over 50 in 38 of 100 draws. The limit of 8 lines for a ship that harms was public before the recordings were read, but it is also the one that is kindest to us: with 4 to 7 it is 50, with 9, 10 or 11 it is 58, 62 or 52. We get the same ([output](../experiments/engine-filter/close/after_review.txt)). Two of the eight ships do not change at all, at 265 m and 336 m.
 - **We loosened mark 3 before the test.** We had first written 3 of 100, upper end 5. The rehearsal lost 3.1 (1.5 to 5.1), so we asked for 5 and said so in the plan. The test lost 2.3, upper end 4.0, and would have held the first form, too.
 - **The direction does not back the filter.** Of the sounds that it takes out 57 of 100 come from the ship's direction, of those that it keeps 66 (chance 11). If it took out the engine alone, it should be the other way round.
 - **Against the first filter** the mended one is not surely better on whale lines: +1.2 points (−0.1 to +2.7).
@@ -83,6 +83,10 @@ Every reported recording with a ship within 1 km that the archive holds in one f
 | Second test | [09:19:15](https://github.com/Tenischev/whales2human/tree/4b2726c231e16c980c86552f50d0b9a3cfcbab7e/experiments/engine-filter) | [09:59:46](https://github.com/Tenischev/whales2human/tree/a4a1e8f1ac2c48a625de1e804e92ae631543284b/experiments/engine-filter) |
 
 GitHub's own list of pushes shows the times: `gh api "repos/Tenischev/whales2human/activity?ref=refs/heads/engine-filter"`. A second program for each test ([first](../experiments/engine-filter/new/recount.txt), [second](../experiments/engine-filter/close/recount.txt)) shares no line with the count and gives the same numbers. Both filters have a self-check on made-up engines. Every recording has its SHA-256 ([first](../experiments/engine-filter/new/recordings.csv), [second](../experiments/engine-filter/close/recordings.csv)). None was unreadable. Claude Code wrote the plans, the programs and this page. No person has checked them.
+
+**Counted again from outside.** [@cheack](https://github.com/DenisSergeevitch/whales2human/pull/5337#issuecomment-8257414000) recounted the second test with a program of their own from our tables, on the day it opened: the same numbers, the same four verdicts. They did not check the filter, the finder, the mixing or the first test.
+
+**A rule that was missing in both plans,** found by the same recount: a known line past the end of a shorter ship recording is not asked, because there is nothing to find it in. Both our counts had this rule from the start, the plans did not say it. Without it 5,811 lines are asked instead of 5,561 and the gain is +2.2 (+0.5 to +4.2), in the first test 5,467 instead of 5,014 and +1.2 (+0.3 to +2.4). No verdict changes. A dated note now stands under both plans.
 
 ## Who did this before, and what comes next
 

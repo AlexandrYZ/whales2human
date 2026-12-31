@@ -40099,7 +40099,7 @@ The second command checks 115 full and 85 disjoint cases.
 
 ## The engine filter
 
-[Page](../discoveries/engine-filter.md) · [First plan](engine-filter/plan.md) · [Second plan](engine-filter/plan-close.md) · Output: [first test](engine-filter/new/count.txt), [its second program](engine-filter/new/recount.txt), [second test](engine-filter/close/count.txt), [its second program](engine-filter/close/recount.txt) · Afterwards: [without one ship each](engine-filter/close/without_one.txt)
+[Page](../discoveries/engine-filter.md) · [First plan](engine-filter/plan.md) · [Second plan](engine-filter/plan-close.md) · Output: [first test](engine-filter/new/count.txt), [its second program](engine-filter/new/recount.txt), [second test](engine-filter/close/count.txt), [its second program](engine-filter/close/recount.txt) · Afterwards: [without one ship each](engine-filter/close/without_one.txt), [after the first review](engine-filter/close/after_review.txt)
 
 **The counts need no sound,** only Python 3.12, NumPy, SciPy and pandas, and Matplotlib for the picture (under a minute):
 
@@ -40110,11 +40110,12 @@ python3 recount.py new > "$D/b.txt"; cmp "$D/b.txt" new/recount.txt && echo "fir
 python3 count_close.py close.csv close > "$D/c.txt"; cmp "$D/c.txt" close/count.txt && echo "second count is the same"
 python3 recount_close.py close > "$D/d.txt"; cmp "$D/d.txt" close/recount.txt && echo "second recount is the same"
 python3 without_one.py close > "$D/e.txt"; cmp "$D/e.txt" close/without_one.txt && echo "without_one is the same"
+python3 after_review.py > "$D/f.txt"; cmp "$D/f.txt" close/after_review.txt && echo "after_review is the same"
 python3 engine_filter.py | tail -1; python3 loud_clicks.py | tail -1
 python3 figure.py close "$D/close.png"
 ```
 
-Expected: 5 lines that end in "is the same" and two lines "self-check passed". The picture can differ by some bytes with another Matplotlib.
+Expected: 6 lines that end in "is the same" and two lines "self-check passed". The picture can differ by some bytes with another Matplotlib.
 
 **From the sound,** with soundfile, Numba and numcodecs, too: `sh run.sh SOUND` and `sh run_close.sh SOUND`. SOUND is an empty folder outside the repository. About 3.5 GB and 2.5 GB pass through, one recording after another, about an hour and a half each on four processor cores.
 
@@ -70979,6 +70980,110 @@ python3 alone.py calls.csv clall.txt | diff - alone.txt && echo the same     # a
 python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 calls of a second count, from the tables of #4386
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
+
+### T-4775 · Third vs. second interval ratio ln(ICI3 / ICI2) in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-5click-ici3-vs-ici2-ratio.md) · [Frozen plan](s782m-5click-ici3-vs-ici2-ratio/plan.md) · [Score](s782m-5click-ici3-vs-ici2-ratio/score.py) · [Independent check](s782m-5click-ici3-vs-ici2-ratio/check.py) · [PR #4775](https://github.com/DenisSergeevitch/whales2human/pull/4775)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-5click-ici3-vs-ici2-ratio/score.py --self-test
+python3 experiments/s782m-5click-ici3-vs-ici2-ratio/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-5click-ici3-vs-ici2-ratio.json"
+python3 experiments/s782m-5click-ici3-vs-ici2-ratio/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-5click-ici3-vs-ici2-ratio.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.3120` (`p=0.0001`, `29` units, `444` items), `CHECK_PASS max_diff=5.551e-17`.
+
+### T-4774 · Second vs. first interval ratio ln(ICI2 / ICI1) in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-5click-ici2-vs-ici1-ratio.md) · [Frozen plan](s782m-5click-ici2-vs-ici1-ratio/plan.md) · [Score](s782m-5click-ici2-vs-ici1-ratio/score.py) · [Independent check](s782m-5click-ici2-vs-ici1-ratio/check.py) · [PR #4774](https://github.com/DenisSergeevitch/whales2human/pull/4774)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-5click-ici2-vs-ici1-ratio/score.py --self-test
+python3 experiments/s782m-5click-ici2-vs-ici1-ratio/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-5click-ici2-vs-ici1-ratio.json"
+python3 experiments/s782m-5click-ici2-vs-ici1-ratio/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-5click-ici2-vs-ici1-ratio.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.1590` (`p=0.0002`, `29` units, `444` items), `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4768 · Qualifying deep segment duration vs. within-segment depth SD (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-dur-vs-depth-sd.md) · [Frozen plan](s429c-seg-dur-vs-depth-sd/plan.md) · [Score](s429c-seg-dur-vs-depth-sd/score.py) · [Independent check](s429c-seg-dur-vs-depth-sd/check.py) · [PR #4768](https://github.com/DenisSergeevitch/whales2human/pull/4768)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-dur-vs-depth-sd/score.py --self-test
+python3 experiments/s429c-seg-dur-vs-depth-sd/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-dur-vs-depth-sd.json"
+python3 experiments/s429c-seg-dur-vs-depth-sd/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-dur-vs-depth-sd.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.1784` (`p=0.0001`, `96` units, `1170` items), `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4766 · Lower-tail ICI (Q05) vs. maximum segment depth in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-min-ici-vs-depth-max.md) · [Frozen plan](s429c-seg-min-ici-vs-depth-max/plan.md) · [Score](s429c-seg-min-ici-vs-depth-max/score.py) · [Independent check](s429c-seg-min-ici-vs-depth-max/check.py) · [PR #4766](https://github.com/DenisSergeevitch/whales2human/pull/4766)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-min-ici-vs-depth-max/score.py --self-test
+python3 experiments/s429c-seg-min-ici-vs-depth-max/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-min-ici-vs-depth-max.json"
+python3 experiments/s429c-seg-min-ici-vs-depth-max/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-min-ici-vs-depth-max.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0818` (`p=0.0703`, `96` units, `1170` items), `CHECK_PASS max_diff=2.776e-17`.
+
+### T-4765 · Upper-tail ICI (Q95) vs. maximum segment depth in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-max-ici-vs-depth-max.md) · [Frozen plan](s429c-seg-max-ici-vs-depth-max/plan.md) · [Score](s429c-seg-max-ici-vs-depth-max/score.py) · [Independent check](s429c-seg-max-ici-vs-depth-max/check.py) · [PR #4765](https://github.com/DenisSergeevitch/whales2human/pull/4765)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-max-ici-vs-depth-max/score.py --self-test
+python3 experiments/s429c-seg-max-ici-vs-depth-max/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-max-ici-vs-depth-max.json"
+python3 experiments/s429c-seg-max-ici-vs-depth-max/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-max-ici-vs-depth-max.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.1546` (`p=0.0013`, `96` units, `1170` items), `CHECK_PASS max_diff=0.000e+00`.
+
+### T-4763 · Final-listed-click vs. first-listed-click depth difference in deep segments (S429C) (SUPPORTED)
+
+- [Theory note](../theories/current/s429c-seg-opening-vs-closing-depth.md) · [Frozen plan](s429c-seg-opening-vs-closing-depth/plan.md) · [Score](s429c-seg-opening-vs-closing-depth/score.py) · [Independent check](s429c-seg-opening-vs-closing-depth/check.py) · [PR #4763](https://github.com/DenisSergeevitch/whales2human/pull/4763)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-opening-vs-closing-depth/score.py --self-test
+python3 experiments/s429c-seg-opening-vs-closing-depth/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-opening-vs-closing-depth.json"
+python3 experiments/s429c-seg-opening-vs-closing-depth/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-opening-vs-closing-depth.json"
+```
+
+Expect: `SUPPORTED`, `P1=201.7018` (`p=0.0001`, `96` units, `1170` items), `CHECK_PASS max_diff=5.684e-14`.
+
+### T-4762 · Segment click rate vs. depth range in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-click-rate-vs-depth-range.md) · [Frozen plan](s429c-seg-click-rate-vs-depth-range/plan.md) · [Score](s429c-seg-click-rate-vs-depth-range/score.py) · [Independent check](s429c-seg-click-rate-vs-depth-range/check.py) · [PR #4762](https://github.com/DenisSergeevitch/whales2human/pull/4762)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-click-rate-vs-depth-range/score.py --self-test
+python3 experiments/s429c-seg-click-rate-vs-depth-range/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-click-rate-vs-depth-range.json"
+python3 experiments/s429c-seg-click-rate-vs-depth-range/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-click-rate-vs-depth-range.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.1766` (`p=0.0003`, `96` units, `1170` items), `CHECK_PASS max_diff=0.000e+00`.
+
+### T-4757 · Within-segment ICI IQR vs. median depth in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-ici-iqr-vs-depth-med.md) · [Frozen plan](s429c-seg-ici-iqr-vs-depth-med/plan.md) · [Score](s429c-seg-ici-iqr-vs-depth-med/score.py) · [Independent check](s429c-seg-ici-iqr-vs-depth-med/check.py) · [PR #4757](https://github.com/DenisSergeevitch/whales2human/pull/4757)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-ici-iqr-vs-depth-med/score.py --self-test
+python3 experiments/s429c-seg-ici-iqr-vs-depth-med/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-ici-iqr-vs-depth-med.json"
+python3 experiments/s429c-seg-ici-iqr-vs-depth-med/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-ici-iqr-vs-depth-med.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0761` (`p=0.1302`, `96` units, `1170` items), `CHECK_PASS max_diff=2.776e-17`.
 
 ### T-4756 · Within-segment depth IQR vs. median ICI in deep foraging segments (S429C) (NOT_SUPPORTED)
 
