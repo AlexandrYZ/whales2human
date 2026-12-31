@@ -70302,6 +70302,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4905 · Within-segment ICI IQR vs. maximum segment depth in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-ici-iqr-vs-depth-max.md) · [Frozen plan](s429c-seg-ici-iqr-vs-depth-max/plan.md) · [Score](s429c-seg-ici-iqr-vs-depth-max/score.py) · [Independent check](s429c-seg-ici-iqr-vs-depth-max/check.py) · [PR #4905](https://github.com/DenisSergeevitch/whales2human/pull/4905)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-ici-iqr-vs-depth-max/score.py --self-test
+python3 experiments/s429c-seg-ici-iqr-vs-depth-max/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-ici-iqr-vs-depth-max.json"
+python3 experiments/s429c-seg-ici-iqr-vs-depth-max/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-ici-iqr-vs-depth-max.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.1145` (`p=0.0167`, `96` units, `1170` items), `CHECK_PASS max_diff=5.551e-17`.
+
 ### T-4900 · Closing-to-opening ratio ln(ICI5 / ICI1) vs. total duration in 6-click Mediterranean codas (S782M) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s782m-6click-ici51-vs-dur.md) · [Frozen plan](s782m-6click-ici51-vs-dur/plan.md) · [Score](s782m-6click-ici51-vs-dur/score.py) · [Independent check](s782m-6click-ici51-vs-dur/check.py) · [PR #4900](https://github.com/DenisSergeevitch/whales2human/pull/4900)
