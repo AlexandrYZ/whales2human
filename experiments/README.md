@@ -18,6 +18,8 @@
 
 [T-2544 · Departures after staggered returns](phase-matched-departures/README.md) · [#4636](https://github.com/DenisSergeevitch/whales2human/pull/4636). Close Gulf cohort 6/26 versus 5/3 expected at phase- and calendar-matched controls, but two clock stresses reverse the surplus. Run `python3 -I experiments/phase-matched-departures/check.py` offline for 29 variant recounts.
 
+[T-2405 · Forecasting a companion's return](recheck-companion-return-at-departure/README.md) · [#5306](https://github.com/DenisSergeevitch/whales2human/pull/5306). On 26 close-cohort overlap cases mean absolute error rose from 6.777 to 9.523 minutes. Run the [scorer](recheck-companion-return-at-departure/score.py) and [independent recount](recheck-companion-return-at-departure/check.py) offline from repository root using the pinned Git blob.
+
 [T-1887 follow-up · Opening gap order](../theories/failed/uneven-opening-order.md) · [Plan and pinned inputs](uneven-opening-order/plan.md) · [Score](uneven-opening-order/score.py) · [Independent check](uneven-opening-order/check.py). With the S01 dialogue file, expect exact agreement on 140 decisions and 90 returns before the additional screens. Scored primary sample 65, actual order .04691 vs own order .04396.
 
 [T-4515 · Strictly causal 6-channel S08 test of W01](../theories/current/s08-causal-6ch-w01.md) ([#4515](https://github.com/DenisSergeevitch/whales2human/pull/4515)) · [Plan](s08-causal-6ch-w01/plan.md) · [Replay](s08-causal-6ch-w01/README.md) · [Results](s08-causal-6ch-w01/results.txt). Run `python3 -I experiments/s08-causal-6ch-w01/recount.py` offline (`ALL CHECKS PASS`; `5` eligible trains in `Stratum A`, `0` in `Stratum B`, `0` matched peers, Gate 0 `UNDERPOWERED`).
