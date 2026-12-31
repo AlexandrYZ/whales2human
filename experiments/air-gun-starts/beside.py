@@ -1,0 +1,112 @@
+"""Beside the count of starts.py, written before it was made: how much would have to be wrong to turn the answer round, and how do the minutes go by?
+
+python3 beside.py turn [development]      the share of the loud whales with shots that would have to be false, or missed, until the answer falls
+python3 beside.py picture [development]   starts.png and starts-steps.csv: the share of the minutes with a whale for each 20 minutes round a start
+python3 beside.py readers FILE            looks.csv of look.py: do the readers take a loud whale for one as often with shots as before? By single pictures and within weeks
+"""
+
+import csv
+import itertools
+import sys
+
+import numpy as np
+import starts as s
+
+
+def sides(look):
+    before, after, _, factor = s.strong(look)
+    start = look.kind > 0
+    return before[start], after[start], look.week[start], {k: 1 / x for k, x in factor.items()}
+
+
+def turn(stations):
+    look = s.Look(s.stretches(stations))
+    before, after, week, like = sides(look)
+    off, on = before.mean(axis=1), after.mean(axis=1)
+    print(f"{round(before.sum() * 11)} minutes with a loud whale without shots and {round(after.sum() * 11)} with them, of {before.size * 11} each")
+    for name, k, sign in (("a loss", 0, 1), ("no loss of a fifth", 1, -1)):
+        for how, extra in (("by itself", None), ("with the laid whales", like)):
+            if not s.says(off, on, week, extra)[k]:
+                print(f"{name}, {how}: not said")
+                continue
+            x = next(x for x in np.arange(0, 1, 0.001) if not s.says(off, on * (1 + sign * x), week, extra)[k])
+            print(f"{name}, {how}: falls if {x:.1%} of the minutes with shots are {'missed' if sign > 0 else 'false'}, {round(x * after.sum() * 11)} minutes")
+
+
+def steps(look, values, begin, places, use):
+    """For each place the mean over the starts, and the error from leaving out each week."""
+    out = []
+    for k in places:
+        v = np.full(len(begin), np.nan)
+        for i, p in enumerate(look.parts):
+            here = np.flatnonzero((look.part == i) & use)
+            at = begin[here] + k
+            v[here] = np.where((at >= 0) & (at < len(values[i])), values[i][np.clip(at, 0, len(values[i]) - 1)], np.nan)
+        ok = np.isfinite(v)
+        out.append((k, int(ok.sum()), *s.error(v[ok], look.week[ok])))
+    return out
+
+
+def picture(stations, name):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    look = s.Look(s.stretches(stations))
+    start, w = look.kind > 0, s.whales(look.parts)
+    long = np.array([k > 0 and np.all(look.parts[i].state[b : b + 18] == s.SHOTS) for i, k, b in zip(look.part, look.kind, look.b)])
+    before, after, week, _ = sides(look)
+    loud = [(k - s.SIDE, len(week), *s.error(before[:, k], week)) for k in range(s.SIDE)] + [(k, len(week), *s.error(after[:, k], week)) for k in range(s.SIDE)]
+    every = steps(look, w, look.a, range(-s.SIDE, 0), long) + steps(look, w, look.b, range(18), long)
+    with open(s.HERE / f"starts-steps{name}.csv", "w", newline="") as f:
+        out = csv.writer(f, lineterminator="\n")
+        out.writerow("whales place starts share error".split())
+        for kind, rows in (("loud", loud), ("all, starts with six hours of shots", every)):
+            out.writerows([kind, k, n, f"{m:.4f}", f"{e:.4f}"] for k, n, m, e in rows)
+    fig, a = plt.subplots(1, 2, figsize=(11, 4), layout="constrained", gridspec_kw={"width_ratios": (1, 1.6)})
+    for ax, rows, title in ((a[0], loud, f"Loud whales, all {int(start.sum())} starts"), (a[1], every, f"All whales found, the {int(long.sum())} starts with six hours of shots")):
+        k, n, m, e = map(np.array, zip(*rows))
+        x = (k + 0.5) / 3
+        ax.axvspan(0, x[-1] + 0.3, color="#f59e0b", alpha=0.12, lw=0)
+        ax.errorbar(x, 100 * m, 100 * s.Z * e, fmt="o", color="#0f172a", ms=4, lw=1.2)
+        for side in (k < 0, k >= 0):
+            ax.hlines(100 * m[side].mean(), x[side][0] - 0.17, x[side][-1] + 0.17, color="#0284c7", lw=2, alpha=0.8)
+        ax.set(xlabel="hours from the first shot", ylim=(0, None), title=title)
+        ax.spines[["top", "right"]].set_visible(False)
+    a[0].set_ylabel("minutes with a whale, %")
+    a[1].text(0.15, 0.03, "ship shoots", transform=a[1].get_xaxis_transform(), color="#b45309")
+    fig.savefig(s.HERE / f"starts{name}.png", dpi=110)
+    print(f"starts{name}.png")
+
+
+def readers(path):
+    rows = [r for r in csv.DictReader(open(path)) if r["mark"] == "1"]
+    names = [c for c in rows[0] if c not in "number mark station day clock place minute from_s sea background whale file".split()]
+    side = np.array([int(r["place"]) >= 0 for r in rows])
+    week = np.array([np.datetime64(r["day"]).astype(int) // 7 for r in rows])
+    rng = np.random.default_rng([s.SEED, 5])
+    for name, good in [(n, np.array([r[n] == "row" for r in rows])) for n in names] + [("both", np.array([all(r[n] == "row" for n in names) for r in rows]))]:
+        gap = lambda at: good[at].mean() - good[~at].mean()
+        n, k, m = len(side), int(side.sum()), int(good.sum())
+        whole = [gap(np.isin(np.arange(n), c)) for c in itertools.combinations(range(n), k)] if n <= 16 else [gap(rng.permutation(side)) for _ in range(20000)]
+        within = []
+        for _ in range(20000):
+            at = side.copy()
+            for w in np.unique(week):
+                at[week == w] = rng.permutation(at[week == w])
+            within.append(gap(at))
+        share = lambda some: np.mean(np.abs(some) >= abs(gap(side)) - 1e-9)
+        print(f"{name}: a row in {int(good[~side].sum())} of {n - k} before the shots and {int(good[side].sum())} of {k} with them, {m} in all. As far apart by chance: {share(whole):.3f}, within weeks {share(within):.3f}")
+
+
+if __name__ == "__main__":
+    step, *rest = sys.argv[1:] or [""]
+    name = "-development" if rest == ["development"] else ""
+    if step in ("turn", "picture") and rest in ([], ["development"]):
+        stations = s.DEVELOPMENT if name else s.STATIONS
+        turn(stations) if step == "turn" else picture(stations, name)
+    elif step == "readers" and len(rest) == 1:
+        readers(rest[0])
+    else:
+        raise SystemExit(__doc__)
