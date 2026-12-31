@@ -15,6 +15,11 @@ reconstruction chosen after comparing 585 variants, some equivalent.
 The data cannot identify the original cutter or establish an absolute
 clock. An extra or missing frame lasts 8.33 microseconds here.
 
+A [check with the earlier Gero workbook](source81.md) adds the
+remaining one-mark clip. All 219 lengths agree in just one of 3,730
+consecutive key windows. With the order hidden, 138 of those links
+have audio support. These are overlapping views of the same date.
+
 ## How we found the correction
 
 The first [plan](plan.md) records our exploration of the 23 errors.
