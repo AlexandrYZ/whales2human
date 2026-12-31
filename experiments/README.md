@@ -54515,6 +54515,12 @@ python3 -IB $E/mended.py after "$C"
 
 `check` gives 240 of 366 short changes on `M` and 230 of 356 on `C`.
 
+With `--ended` a run of calls also ends with its conversation, because the numbers of the whales start again there on 2 March 2015. Expect 227 of 353 on `D` ([output](quick-reply-sight/ended-published.txt)) and 237 of 363 on `M` ([output](quick-reply-sight/ended-both.txt)). About an hour each on three cores.
+
+```sh
+for what in check run after; do for d in "$D" "$M"; do python3 -IB $E/mended.py $what "$d" --ended --jobs 3; done; done
+```
+
 ## Switches at every cutoff
 
 [T-1268 result](../theories/current/switch-distribution.md) · [Plan](switch-distribution-plan.md).

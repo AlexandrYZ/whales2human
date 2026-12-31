@@ -5,10 +5,14 @@
     python3 -IB experiments/quick-reply-sight/mended.py run M [--jobs 8] [--share 0 0.5]
     python3 -IB experiments/quick-reply-sight/mended.py after M [--jobs 8]
 
-M is a folder of its own outside the repository. The table in it holds source data.
+M is a folder of its own outside the repository. The table in it holds source data. With --ended a run of calls also
+ends where one conversation (Bout) ends, because on 2 March 2015 the numbers of the whales start again there.
 """
 import argparse
+import csv
 from hashlib import sha256
+import io
+import os
 from pathlib import Path
 import sys
 
@@ -21,16 +25,24 @@ TABLES = {
     "58f7b080d641f9a0a306d9b752661a390af46ddd032c0a27537c158d257a0071": "every click once",
     "8351d107d0d365ebe27d778b8a428c37c540effe7d870628b4e52e71407d9de4": "every click once, joined codas cut apart",
 }
-sight.SIZES.add((297, 1068))
+sight.SIZES |= {(297, 1068), (294, 1037), (300, 1055)}      # cut apart, then both tables with --ended
 strict = sight.parent.verified
 
 
 def verified(path, digest):
     """The check of shared_pause.py, which knows the published table only, for all three."""
-    if digest == sight.parent.S19A[1]:
-        found = sha256(path.read_bytes()).hexdigest()
-        digest = found if found in TABLES else digest
-    return strict(path, digest)
+    if digest != sight.parent.S19A[1]:
+        return strict(path, digest)
+    found = sha256(path.read_bytes()).hexdigest()
+    data = strict(path, found if found in TABLES else digest)
+    if not os.environ.get("RUNS_END_WITH_BOUT"):            # the workers inherit it
+        return data
+    rows = list(csv.DictReader(io.StringIO(data.decode("utf-8-sig"), newline="")))
+    out = io.StringIO(newline="")
+    table = csv.DictWriter(out, list(rows[0]), lineterminator="\n")
+    table.writeheader()
+    table.writerows({**r, "REC": f"{r['REC'].strip()}|{r['Bout'].strip()}"} for r in rows)
+    return out.getvalue().encode()
 
 
 # At the top level, so that every worker process does it too.
@@ -42,7 +54,10 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--share", type=float, nargs="+", help="only these rows of run, with the seeds of the full run")
+    parser.add_argument("--ended", action="store_true", help="end every run at the end of its conversation")
     args = parser.parse_args()
+    if args.ended:
+        os.environ["RUNS_END_WITH_BOUT"] = "1"
     root = args.root.resolve()
     if root.is_relative_to(sight.EXP.parent):
         parser.error("keep inputs outside the repository")

@@ -72,23 +72,25 @@ Three limits. The recording has fewer changes near 1.5 s (sharp) and 0.6 s (loos
 
 *Added 31 December 2026 ([#5298](https://github.com/DenisSergeevitch/whales2human/pull/5298)). A recheck with all outcomes above already known.* @sergey-nechaev found that S19A lists some clicks twice and some neighbouring codas as one row ([T-4592](../../experiments/s19a-rows/README.md)). I ran the same programs with the same seeds on both repaired tables. Whether the 24 long rows are one coda or several is a question of definition, so both stand here.
 
-| | As published | Every click once | Joined codas cut apart too |
-| --- | ---: | ---: | ---: |
-| Changes after less than 2.5 s, all tags | 259 of 415 | 259 of 415 | 269 of 425 |
-| Fitted test fires without a reply, of 1,000 | 55 | 61 | 58 |
-| Most seas in which it fires, 0.3 to 1.5 s, probability 50%, of 400 | 14 | 11 | 13 |
-| Plain count at 0.3, 0.6, 1.0 and 1.5 s, the same | 1, 3, 38, 397 | 1, 3, 38, 397 | 1, 5, 26, 395 |
-| Scan, 0.3 to 2.3 s, probability 25%, fewest seas | 333 | 333 | 331 |
-| Sets of slides, of 20, in which the comparison of #2649 fails | 3 | 3 | **20** |
-| Seas like the recording, sharp habit up to 2.3 s, probability 10%, at most | 11 | 11 | **26** |
-| Seas like the recording, loose habit at 0.3 s, probability 25% | 21 | 21 | 8 |
-| Seas like the recording, loose habit at 2.3 s, probability 25% | 13 | 13 | **31** |
+| | As published | Every click once | Joined codas cut apart too | Runs ended, as published | Runs ended, codas cut apart |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Changes after less than 2.5 s, all tags | 259 of 415 | 259 of 415 | 269 of 425 | 256 of 412 | 266 of 422 |
+| Fitted test fires without a reply, of 1,000 | 55 | 61 | 58 | 62 | 54 |
+| Most seas in which it fires, 0.3 to 1.5 s, probability 50%, of 400 | 14 | 11 | 13 | 15 | 19 |
+| Plain count at 0.3, 0.6, 1.0 and 1.5 s, the same | 1, 3, 38, 397 | 1, 3, 38, 397 | 1, 5, 26, 395 | 1, 4, 28, 396 | 1, 3, 24, 394 |
+| Scan, 0.3 to 2.3 s, probability 25%, fewest seas | 333 | 333 | 331 | 331 | **311** |
+| Sets of slides, of 20, in which the comparison of #2649 fails | 3 | 3 | **20** | 0 | **8** |
+| Seas like the recording, sharp habit up to 2.3 s, probability 10%, at most | 11 | 11 | **26** | 18 | **26** |
+| Seas like the recording, loose habit at 0.3 s, probability 25% | 21 | 21 | 8 | 28 | 10 |
+| Seas like the recording, loose habit at 2.3 s, probability 25% | 13 | 13 | **31** | 12 | **26** |
 
-- **Both verdicts and the main result stand on all three tables.** The fitted test does not notice replies within 1.5 s.
-- **Two limits get weaker if the joined codas are cut apart.** A sharp habit at 2.3 s with probability 10% then looks like the recording in 26 of 400 seas, which is no longer below 5%. Up to 1.5 s it is 4 of 400 or fewer. And a loose habit could hide at 2.3 s rather than at 0.3 s.
-- **The pass of #2649 is gone on that table** with every one of 20 seeds (62 to 98 of 999 slides reach the shortage, fewer than 50 are needed). This agrees with the 78 that @sergey-nechaev found with one.
+- **Runs ended.** On 2 March 2015 one recording holds many conversations, and the numbers of the whales without the tag start again in each ([known since #2595](../../tools/known-faults.csv) by @NikitaZhidkov). Our runs went on across these borders, so one number could stand for two whales. @sergey-nechaev [pointed this out](https://github.com/DenisSergeevitch/whales2human/pull/5298) after the first version of this section. The last two columns end every run with its conversation. Three changes of caller drop out.
+- **Both verdicts and the main result stand in all five columns.** The fitted test does not notice replies within 1.5 s.
+- **Two limits get weaker if the joined codas are cut apart,** with ended runs too. A sharp habit at 2.3 s with probability 10% then looks like the recording in 26 of 400 seas, which is no longer below 5%. Up to 1.5 s it is 5 of 400 or fewer. And a loose habit could hide at 2.3 s rather than at 0.3 s.
+- **The scan sees a little less at 2.3 s.** Above it reaches 80% of the seas from a probability of 25% on. In the last column it finds 311 of 400 at 2.3 s, which is 78%. At 0.3 to 1.5 s it still finds 390 or more.
+- **The pass of #2649 depends on the table and on the borders.** Fewer than 50 of 999 slides may reach the shortage. With joined codas cut apart it is 62 to 98 while runs cross borders, so every one of 20 seeds fails. With ended runs it is 38 to 61, and 8 of 20 fail: on the edge. On the published rows with ended runs it is 18 to 30, and none fails. @sergey-nechaev counted the same, and the maintainer the 8 of 20.
 
-[Program](../../experiments/quick-reply-sight/mended.py), outputs [every click once](../../experiments/quick-reply-sight/mended-clicks.txt) and [codas cut apart too](../../experiments/quick-reply-sight/mended-both.txt).
+[Program](../../experiments/quick-reply-sight/mended.py), outputs [every click once](../../experiments/quick-reply-sight/mended-clicks.txt) and [codas cut apart too](../../experiments/quick-reply-sight/mended-both.txt), with ended runs [as published](../../experiments/quick-reply-sight/ended-published.txt) and [codas cut apart](../../experiments/quick-reply-sight/ended-both.txt).
 
 ## Checks
 
