@@ -26,6 +26,8 @@
 
 [T-2648 · Dropping older noise when directions disagree](drop-test.md) · [#5244](https://github.com/DenisSergeevitch/whales2human/pull/5244) · @ivanbaluta. For gaps of at least 0.475 and angles over 60 degrees, the fixed weight of 24.691% gave lower error than zero. The sign reversed descriptively at the largest imposed shift.
 
+[T-2648 · Comparing the RMS switch with a tuned constant](tuned-weight.md) · [#5326](https://github.com/DenisSergeevitch/whales2human/pull/5326) · @ivanbaluta. A constant 7.806% weight beat the switch at a shift of 0.50. Test two separately fitted weights with the threshold held fixed.
+
 [T-4956 · Matching the first two peaks by order](lake-depth.md) · [#4956](https://github.com/DenisSergeevitch/whales2human/pull/4956). No stop recovered both speaker settings on both windows. Keep the [span bound](../../experiments/lake-depth/bounds.md).
 
 [T-2648 · Matching the RMS gap to the earlier false switch rate](rms-window.md) · [#5222](https://github.com/DenisSergeevitch/whales2human/pull/5222) · @ivanbaluta. The RMS gap lowered RMSE by 2.08% against the signed mean gap but lost by 0.134% to ten seconds. The paired stable switch difference met the planned one percentage point margin.
