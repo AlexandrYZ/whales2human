@@ -8486,6 +8486,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @egbred with Claude Code · [#4716](https://github.com/DenisSergeevitch/whales2human/pull/4716) · No discovery changed and the progress bar is unchanged. [T-4716 · Neighboring calls of S01 by the list and by the clock](experiments/s01-clock-neighbors/README.md): on the same calls of 2014 to 2016 the likeness of neighbors stays above zero in time order and is smaller than in the list. A note on eight pages. The README table was read and needs no edit.
 
+2026-12-31 · @SeiOkami with Codex · [#5399](https://github.com/DenisSergeevitch/whales2human/pull/5399) · No discovery changed. [T-4206 · Same-wearer 5R1 timing shape](theories/failed/wearer-5r1-shape.md) missed its frozen +0.02 target against a within-minute bout shuffle on eight reused dates. The earlier catalogue and clock results use date-wide controls.
+
 - 2026-12-28 · [#4253](https://github.com/DenisSergeevitch/whales2human/pull/4253) · No discovery changed. [T-4253 · Paired signs](experiments/listener-audit-paired-dates/README.md) gives a synthetic calibration counterexample without animal observations.
 
 2026-12-28 · @weals-theater · [#4410](https://github.com/DenisSergeevitch/whales2human/pull/4410) · [T-4410](experiments/caller-permutations/README.md) · No discovery changed. The [gain guarantee](experiments/caller-permutations/certificate.md) is conditional on fixed type counts in one reused sample. The adverse assignments establish no actual errors, listener or behavioral effect.
