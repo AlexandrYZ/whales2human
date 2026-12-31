@@ -187,7 +187,7 @@ def eligible_edges(event, candidates, ratio, interval):
         if not all(abs(row["start"] - (start + mark["time"])) < TIME for mark in event["marks"]):
             continue
         temporal.append(row)
-        if all(abs(row["delay_ms"] - ratio * mark["height"]) < ratio * DELAY
+        if all(abs(row["delay_ms"] - ratio * mark["height"]) < abs(ratio) * DELAY
                for mark in event["marks"]):
             directional.append(row)
     return temporal, directional
@@ -265,8 +265,8 @@ def main():
     raw_catalogue = table("codas")
     settings = {r["encounter"]: r for r in table("encounters")}
     ratios = {date: decimal(settings[date]["ratio"]) for date in DATES}
-    if any(ratio <= 0 for ratio in ratios.values()):
-        raise ValueError("Nonpositive pair-spacing ratio")
+    if any(ratio == 0 for ratio in ratios.values()):
+        raise ValueError("Zero pair-spacing ratio")
     judges = [defaultdict(list), defaultdict(list)]
     for index, judge in enumerate(judges, 1):
         for ordinal, row in enumerate(table(f"j{index}"), 1):

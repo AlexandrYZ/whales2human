@@ -79,6 +79,7 @@ def exercise_controls():
     assert edges_for(marks, [(1, Q(2), Q(2))], Q(2)) == ({1}, {1})
     assert edges_for(marks, [(1, Q(2), Q(3))], Q(2)) == ({1}, set())
     assert edges_for(marks, [(1, Q(23, 10), Q(2))], Q(2)) == (set(), set())
+    assert edges_for(marks, [(1, Q(2), Q(-2))], Q(-2)) == ({1}, {1})
     rows = {1: {"clicks": "4", "likely": ".50", "flags": ""}}
     assert match_status(4, {1}, 2, rows) == "kept"
     assert match_status(5, {1}, 2, rows) == "count only"
@@ -92,8 +93,7 @@ def mark_intervals(noaa):
             continue
         date = row["encounter"]
         midnight = datetime.fromisoformat(date[:10])
-        a, b = (
-                Q((datetime.fromisoformat(row[k]) - midnight).total_seconds())
+        a, b = (Q((datetime.fromisoformat(row[k]) - midnight).total_seconds())
                 for k in ("start_utc", "end_utc"))
         chain = result[date]
         if chain and a <= chain[-1][1]:
