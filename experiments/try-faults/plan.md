@@ -132,3 +132,13 @@ I also asked again which table makes the change in the twelve commands, and comp
 - **33 of the other 800 answers in lot A changed.** 24 of them belong to the two repairs that leave rows out. If the rows stay and get another caller, nothing changes in these programs.
 - **More is left to the author.** For the program in the middle 9 of the 14 faults, 3 to 14, where it had been 8. In 17 of the 60 programs nothing is settled, because they open a data file that the tool does not know. The version before did not look for such files.
 - **Time.** 21 seconds for the program in the middle, 94 at most, about 40 minutes for all 124.
+
+## After the second review
+
+*31 December 2026, 15:37 UTC.* [The second review](https://github.com/DenisSergeevitch/whales2human/pull/5294#pullrequestreview-6575506290) by @DenisSergeevitch found a hole in the comparison after the last run. A program writes `3 days, 0.1 s`. The running time is another one in every run, so the tool left out the whole line, and with it the three days. If the last run then ends well but does not write the file, `2 days, 0.1 s` of the repaired table stays there, and the tool called the file restored.
+
+- **The files now have a comparison of their own.** After the last run a file has to have as many lines as in the first two runs, and every number and word that was the same in those two, also beside a running time or a time of day. Only what differed between them is left out. The report names the files where that is so.
+- **A file that the last run did not write has to be the very same.** This also finds what no comparison can: a file in which nothing is the same in two runs, such as a picture with the time in it.
+- [The tests](../../tools/test_try_faults.py) run the program of the review with a last run that leaves the file, with one that writes other numbers, with a random number in place of the running time, and with a file that has nothing but a random number. The tool as it was reviewed calls all four restored.
+
+**No answer of the trial can change,** because this comparison comes after them. Seven of the 124 commands write files outside `{out}` (40, 45, 52, 55, 92, 93 and 105). I ran these again. The answers are the same, and all their files are as after the first run.

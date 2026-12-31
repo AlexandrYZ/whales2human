@@ -9,8 +9,8 @@
 It runs your program twice on the published table and once on a table with one row, where it has to say something else. Then come one or two runs for
 each fault with that fault put right, up to 24 runs in all, and it prints what changed. Neither your program nor the table is touched: when the program
 opens the table it is handed a repaired copy. Run only what you would run anyway. A file that your program writes outside {out} is written again in each
-run, the last time from the published table. The tool then compares it with the first run and ends with status 1 if it is not the same. It deletes
-nothing outside its own temporary folder.
+run, the last time from the published table. The tool then compares it with the first run, without what differs from run to run, and ends with status 1
+if it is not the same. It deletes nothing outside its own temporary folder.
 
 What it cannot see and how it was tested: tools/try-faults.md. Python 3.11 or later on macOS or Linux, standard library only."""
 import argparse
@@ -341,7 +341,7 @@ class Table:
 class Runs:
     """Runs the program again and again. {out} in its arguments is a folder of this tool that is empty at the start of every run. Nothing else is removed"""
     def __init__(self, command, folder, limit):
-        self.folder, self.limit, self.n, self.written = Path(folder), limit, 0, set()
+        self.folder, self.limit, self.n, self.written, self.varies = Path(folder), limit, 0, set(), []
         self.out = self.folder / "out"
         self.command = [command[0], *(x.replace("{out}", str(self.out)) for x in command[1:])]
 
@@ -376,7 +376,8 @@ class Runs:
 
     def put_back(self, rerun, plain, again):
         """One more run on the published table, so that the files outside {out} hold those numbers again. Returns what is wrong afterwards: whether that run
-        stopped, and each file that is not as the first run left it. A temporary file with another name in every run is passed over"""
+        stopped, and each file that is not as the first run left it. A file that this run did not write has to be the very same. In one that it wrote, what
+        differs between the first two runs is left out, and self.varies names these files. A temporary file with another name in every run is passed over"""
         r = self()
         wrong = [f"the last run on the published table stopped: {last(r)}"] if r["code"] != 0 else []
         for path in sorted(self.written):
@@ -386,8 +387,12 @@ class Runs:
                     wrong.append(f"{path}: the first run did not write it")
             elif now is None:
                 wrong.append(f"{path}: gone")
-            elif differ(rerun, *(dict(out="", files={path: x}) for x in (first, now, again["files"].get(path, first)))):
+            elif now != first and path not in r["files"]:
+                wrong.append(f"{path}: not as after the first run, and the last run did not write it")
+            elif not back(rerun, first, again["files"].get(path, first), now):
                 wrong.append(f"{path}: not as after the first run")
+            elif now != first:
+                self.varies.append(path)
         return wrong
 
 
@@ -509,6 +514,30 @@ def aligned(rerun, p, q):
     for _, i, j, k, m in difflib.SequenceMatcher(None, *shapes, autojunk=False).get_opcodes():
         pairs += [(p[i + n] if i + n < j else "", q[k + n] if k + n < m else "") for n in range(max(j - i, m - k))]
     return pairs
+
+
+PIECE = re.compile(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?::\d\d(?:[.,]\d+)?)?|\d+:\d\d(?::\d\d(?:[.,]\d+)?)?|"           # a time of day, with its date or without,
+                   r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?(?![^\W_]*\d)|[^\W_]+|\S")                                    # a number, a word such as days or sw061b, or a sign
+
+
+def back(rerun, first, again, now):
+    """Whether a file says again what both runs on the published table wrote: as many lines, each line that is the same in the two and, in a line that is not,
+    as with a running time, each number and each word that is"""
+    first, again, now = ([line for line in rerun.lines(flat(text)) if line.strip()] for text in (first, again, now))
+    if now == first:
+        return True
+    both = collections.Counter(first) & collections.Counter(again)      # they can stand in another order in every run
+    if not len(first) == len(again) == len(now) or both - collections.Counter(now):
+        return False
+    for p, q, r in (map(PIECE.findall, lines) for lines in zip(first, again, now) if lines[0] != lines[2]):
+        if len(p) == len(q):
+            if len(r) != len(p) or any(u == v != w for u, v, w in zip(p, q, r)):
+                return False
+        else:                                                      # such as 50 s and 8 min 20 s: what the two have in common, in this order
+            rest = iter(r)
+            if not all(p[i + n] in rest for i, _, size in difflib.SequenceMatcher(None, p, q, autojunk=False).get_matching_blocks() for n in range(size)):
+                return False
+    return True
 
 
 def timed(rerun, p, q):
@@ -757,9 +786,11 @@ def main():
         kept = len(run.written & plain["files"].keys())
         print("\n" + (NOT_BACK + "\n  ".join(wrong) if wrong else "The last run was on the published table again, and what your program wrote is as after its first run: "
                       f"{kept} file{'s' * (kept != 1)}."))
+        if run.varies and not wrong:
+            print(f"Left out of this comparison is what differs between two runs on that table, in {', '.join(map(shown, run.varies))}.")
     if a.json:
         a.json.write_text(json.dumps(dict(program=a.program, arguments=a.arguments, runs=run.n, seconds=plain["seconds"], notes=notes, together=whole, faults=found,
-                                          elsewhere=elsewhere, doubts=doubts, files=dict(written=len(run.written), wrong=wrong)), indent=1), encoding="utf-8")
+                                          elsewhere=elsewhere, doubts=doubts, files=dict(written=len(run.written), wrong=wrong, left_out=run.varies)), indent=1), encoding="utf-8")
     if wrong:
         sys.exit(1)
 

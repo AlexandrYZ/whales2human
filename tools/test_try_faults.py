@@ -210,6 +210,20 @@ class TheComparison(unittest.TestCase):
     def test_a_line_more_does_not_move_the_others(self):
         self.assertEqual(self.compare("a 1\nb 2\n", "new\na 1\nb 2\n", "a 1\nb 2\n"), [("", "new")])
 
+    def test_a_file_is_back_if_it_says_what_both_runs_on_the_published_table_wrote(self):
+        timed, moved, longer = ("3 days, 0.1 s", "3 days, 1.0 s"), ("a 3\nb 5", "b 5\na 3"), ("a\nb 0.1\nc", "a\nb 0.9\nx\nc")
+        for first, again, now, right in (
+                (*timed, "3 days, 0.2 s", True), (*timed, "2 days, 0.1 s", False), (*timed, "3 days, 0.1 s, 8 codas", False), (*timed, "", False),
+                (*timed, "3 days, 0.1 s\nheld", False), ('{"days": 3, "s": 0.1}', '{"days": 3, "s": 1.0}', '{"days": 2, "s": 0.1}', False),
+                ("held after 1 s", "held after 9 s", "refuted after 1 s", False), ("-0.5 in 1 s", "-0.5 in 9 s", "0.5 in 1 s", False),
+                ("n3_0.1", "n3_1.0", "n2_0.1", False), ("3 at 1a2b", "3 at 1c9d", "3 at 7d5f", True), ("3 at 1a2b", "3 at 1c9d", "2 at 7d5f", False),
+                *((f"3 on 2026-12-31{x}15:30:01", f"3 on 2026-12-31{x}15:30:02", f"{n} on 2026-12-31{x}16:01:07", n == 3) for x in " T" for n in (3, 2)),      # another hour
+                (*moved, "a 3\nb 5", True), (*moved, "a 2\nb 5", False), ("a 3\nb 5", "a 3\nb 5", "b 5\na 3", False),
+                (*longer, "a\nb 0.1\nc", True), (*longer, "a\nb 0.4\nx\nc", False), ("3", "3\n3", "3\n3\n3", False), ("3", "3\n3", "2\n3", False),
+                ("3 in 50 s", "3 in 8 min 20 s", "3 in 1 min 1 s", True), ("3 in 50 s", "3 in 8 min 20 s", "2 in 1 min 1 s", False)):
+            with self.subTest(first=first, again=again, now=now):
+                self.assertEqual(t.back(RERUN, first, again, now), right)
+
     def test_lines_that_say_the_same_stand_side_by_side(self):
         self.assertEqual(self.compare("dates 1\nclicks 2\ngaps 3\n", "clicks 5\ngaps 6\n", "dates 1\nclicks 2\ngaps 3\n"),
                          [("dates 1", ""), ("clicks 2", "clicks 5"), ("gaps 3", "gaps 6")])
@@ -472,9 +486,9 @@ Path(sys.argv[3]).write_text(str(n))
 if n == 5: sys.exit("no space left")
 """ + self.DAYS), self.table, out, count)
         self.assertIn("coda-two-dates: changes only whole numbers by up to 33.3%", text)
-        self.assertEqual(reasons, ["the last run on the published table stopped: no space left", f"{out}: not as after the first run"])
+        self.assertEqual(reasons, ["the last run on the published table stopped: no space left", f"{out}: not as after the first run, and the last run did not write it"])
         self.assertEqual(out.read_text(), "2 days, 8 codas\n")
-        self.assertEqual(json.loads(to.read_text(encoding="utf-8"))["files"], {"written": 2, "wrong": reasons})
+        self.assertEqual(json.loads(to.read_text(encoding="utf-8"))["files"], {"written": 2, "wrong": reasons, "left_out": [str(count)]})
 
     def test_a_file_that_the_last_run_does_not_put_back_is_named_and_stays(self):
         days = "n = len({r['Date'] for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'))}); print(n)\n"
@@ -485,6 +499,41 @@ if n == 5: sys.exit("no space left")
                 _, reasons = self.not_restored("--only", "coda-two-dates", self.program(days + text), self.table, self.home)
                 self.assertEqual(reasons, [f"{self.home / name}: {reason}"])
                 self.assertEqual((self.home / name).read_text() if (self.home / name).exists() else None, now)
+
+    TIMED = """
+import datetime, random, time
+began, n = time.perf_counter(), int(Path(sys.argv[3]).read_text()) + 1
+Path(sys.argv[3]).write_text(str(n))
+days = len({r["Date"] for r in csv.DictReader(open(sys.argv[1], encoding="utf-8"))})
+print(days)
+time.sleep(.1)
+"""
+
+    def test_a_last_run_that_leaves_other_numbers_beside_a_running_time_is_noticed(self):
+        """Before, the whole line was left out, and the tool called the file restored with the two days of the repaired table in it"""
+        out, count, unwritten = self.home / "out.txt", self.home / "count", ", and the last run did not write it"
+        for text, last, now, more in (("{days} days, {time.perf_counter() - began:.1f} s", "pass", "2 days, 0.1 s", unwritten),
+                                      ("{days} days, {random.random()}", "pass", "2 days, ", unwritten),
+                                      ("{random.random() + days}", "pass", "2.", unwritten),                         # nothing in it is the same in two runs
+                                      ("{days} days, {time.perf_counter() - began:.1f} s", "days = 2", "2 days, 0.1 s", "")):         # as if from a file of its own
+            with self.subTest(text, last=last):
+                count.write_text("0")
+                _, reasons = self.not_restored("--only", "coda-two-dates", self.program(f"""{self.TIMED}
+if n == 5: {last}
+if n != 5 or {last != 'pass'}: Path(sys.argv[2]).write_text(f"{text}")
+"""), self.table, out, count)
+                self.assertEqual(reasons, [f"{out}: not as after the first run{more}"])
+                self.assertTrue(out.read_text().startswith(now), out.read_text())
+
+    def test_what_differs_from_run_to_run_does_not_make_a_file_another_one(self):
+        out, count = self.home / "out.txt", self.home / "count"
+        for text, named in (("{days} days, {time.perf_counter() - began:.1f} s, {random.random()} on {datetime.datetime.now()}", "count, …/{}/out.txt"), ("{days} days", "count")):
+            with self.subTest(text):
+                count.write_text("0")
+                said = self.main("--only", "coda-two-dates", self.program(f"{self.TIMED}\nPath(sys.argv[2]).write_text(f'{text}')"), self.table, out, count)
+                self.assertIn("is as after its first run: 2 files.\nLeft out of this comparison is what differs between two runs on that table, in "
+                              f"…/{self.home.name}/{named.format(self.home.name)}.\n", said)
+                self.assertTrue(out.read_text().startswith("3 days"))
 
     def test_a_temporary_file_with_another_name_in_every_run_is_passed_over(self):
         text = self.main("--only", "coda-two-dates", self.program("import tempfile\nprint(len(open(sys.argv[1]).readlines())); Path(tempfile.mkdtemp(dir=sys.argv[2]), 'x').write_text('x')"),

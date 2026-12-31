@@ -43,7 +43,7 @@ The most telling change stands first: a word such as held or true, then a p that
 
 **It runs your program up to 24 times.** Run only what you would run anyway. Neither the program nor the table is changed, and a check of the table's hash still passes. In one of the runs the table has a single row. If your program says the same then, the tool stops, because it would not see a repair either.
 
-**Without `{out}` your program writes over its own files in every run.** The last run is on the published table again. The tool then compares each file that your program wrote with what the first run left. If one is different or missing, or a trial left a file that the first run did not write, or the last run fails, the tool says `NOT RESTORED`, names the files and ends with status 1. It removes nothing outside its own temporary folder. If your program does not write over its files, the tool stops at the second run and says so.
+**Without `{out}` your program writes over its own files in every run.** The last run is on the published table again. The tool then compares each file that your program wrote with what the first run left. Every line, number and word that was the same in the first two runs has to be there again, also beside a running time. What was not the same in those two is left out, and the report names the files where that is so. A file that the last run did not write has to be the very same. If one is different or missing, or a trial left a file that the first run did not write, or the last run fails, the tool says `NOT RESTORED`, names the files and ends with status 1. It removes nothing outside its own temporary folder. If your program does not write over its files, the tool stops at the second run and says so.
 
 ## What it tries
 
