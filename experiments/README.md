@@ -4975,6 +4975,10 @@ python -I experiments/recheck-s09-source-continuity/check.py
 
 Expect four supported blocks on three dates from 114 blocks on 19 dates, with equal-date match fractions 0.55146, 0.14934 and 0.16421 for same label, coactive rival and shifted marks. The check independently recounts 50 late readouts, then checks all 114 cutoffs and synthetic cases. Add `--misses` to the check command to locate all 166 unmatched slots. The score command lists the status of every block.
 
+## T-2110 · Fourth-buoy geometry
+
+The [replay](recheck-s09-fourth-buoy-geometry/README.md) fits A/B/C arrivals and withholds all D peaks until scoring. Eleven queries produced disjoint windows. Finite geometry matched three, the plane wave none, and the best finite shift also matched three. Wider geometric bounds removed the comparison. [#5274](https://github.com/DenisSergeevitch/whales2human/pull/5274)
+
 ## T-4710 · Do two buoys locate a pulse better than one?
 
 [Result](../theories/failed/buoy-votes.md) · [Plan](buoy-votes/plan.md) · [Prediction lock](buoy-votes/predictions.lock) · [Raw and offline replay](buoy-votes/README.md). Run `python3 -I experiments/buoy-votes/score.py` with NumPy for 309 versus 284 hits in 452 attempts, a gain of 4.58 points with equal weight per date group. Run `python3 -I experiments/buoy-votes/split.py` for the contribution of missing and conflicting estimates.

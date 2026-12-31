@@ -2,7 +2,6 @@
 import argparse
 from collections import Counter, defaultdict
 import hashlib
-import itertools
 import json
 import math
 from pathlib import Path
@@ -251,6 +250,18 @@ def main(path):
     compare(cases, d_rows, blob["report"]["narrow"], panel="narrow")
     for shift in (-15, -5, 5, 15):
         compare(cases, d_rows, blob["report"]["shifts"][str(shift)], shift)
+    training_without_d_rows = [row for row in API["rows"](partner) if row["buoy"] != "D"]
+    direct_training = defaultdict(set)
+    for row in training_without_d_rows:
+        if row["date"] in pose and row["buoy"] in "AC":
+            direct_training[row["date"], row["buoy"]].add(int(row["c"]))
+    assert {key: sorted(values) for key, values in direct_training.items()} == API["partner_rows"](partner, "AC", pose)
+    decisive_blocks = {key[:3] for key, (_, status) in outcomes.items() if (status[0] == "hit") != (status[1] == "hit")}
+    rotated = API["predict"]([case for case in cases if (case["day"], case["track"], case["block"]) in decisive_blocks],
+                             pose, phase=math.pi/4)
+    rotated_outcomes, rotated_paired, _ = recount(rotated, d_rows)
+    print(f"rotated starts {len(rotated)} hit-discordant blocks; {len(rotated_outcomes)} disjoint comparisons; "
+          f"{rotated_paired['finite_only']} finite-only, {rotated_paired['plane_only']} plane-only")
     serialized = json.dumps([cases, blob["variants"]], sort_keys=True, separators=(",", ":"), allow_nan=False)
     assert hashlib.sha256(serialized.encode("utf-8")).hexdigest() == blob["frozen_sha"]
     assert API["verdict"](blob["report"]) == blob["verdict"]

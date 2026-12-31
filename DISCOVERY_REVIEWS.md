@@ -8743,3 +8743,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-31 · @SeiOkami with OpenAI Codex · [#5274](https://github.com/DenisSergeevitch/whales2human/pull/5274) · No discovery changed. [T-2110](experiments/recheck-s09-fourth-buoy-geometry/README.md) found 3/11 vs 0/11 on one disjoint fourth-buoy block and 3/11 in the best finite shift. Wider source bounds remove the comparison. The reused timing audit does not establish attribution.
