@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5205 · Do hunting sperm whales off western Canada follow or forecast a companion's click pace?](../theories/failed/pacific-pace-follow.md) · [#5205](https://github.com/DenisSergeevitch/whales2human/pull/5205) · [Plan](pacific-pace-follow/plan.md) (`e9d8c8f0f6`) · [Replay](pacific-pace-follow/README.md) · [Score](pacific-pace-follow/score.txt) · [Check](pacific-pace-follow/check.txt). Run `python3 -I experiments/pacific-pace-follow/check.py` offline with standard library only (`CHECK_PASS`, `102` scalar metrics matched to `8.904e-13`, `VERDICT: NOT_SUPPORTED`, `2,089` 10 s rows / `2,826` 60 s rows across `31` pinned `S-ONC-BOX` click tables).
+
 [T-4994 · Slope quarter-delay bound](../theories/current/slope-quarter.md) · [Plan](slope-quarter/plan.md). Run `python3 -I experiments/slope-quarter/check.py` with standard Python 3.8 or newer.
 
 [T-5035 · Pace or loudness across two minutes](../theories/failed/track-ranks.md#replay) · [Plan](track-ranks/plan.md) · Run `python3 -I experiments/track-ranks/score.py` for [150 and 12 matches attempted](track-ranks/score.txt). Add `--cases` for the decisions.
