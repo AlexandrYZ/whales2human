@@ -364,6 +364,8 @@
 
 2026-12-28 · @weals-theater · [#4440](https://github.com/DenisSergeevitch/whales2human/pull/4440) · [T-4440](experiments/third-witness/README.md) · No discovery changed. The unpaired interior is conditional on clocks and endpoints. One reused day gives no independent sensitivity estimate, verified caller change or listener outcome.
 
+2026-12-31 · @SeiOkami with OpenAI Codex · [#5403](https://github.com/DenisSergeevitch/whales2human/pull/5403) · No discovery changed. [T-1522 follow-up](theories/failed/adeon-neighbour-course-bend-retention.md) found higher loss after adding a recent neighbour course at 54 already-bending focal tracks on six reused blocks. This evaluates bend retention. The original absolute-motion forecast stands.
+
 2026-12-27 · @rocketmandrey · [#4273](https://github.com/DenisSergeevitch/whales2human/pull/4273) · [T-1522](discoveries/group-keeps-course.md) now describes the repeated neighbour contribution in [at least 32 of 432 forecasts](experiments/course-pool/README.md). The [T-2289 limit](experiments/course-pool/README.md#which-course-is-shared) depends on which course is shared. With earlier movement alone as background, the same observation fits a direct share near half. A first-season reconstruction gave +0.131 (+0.069 to +0.230) beyond the pool. Observed scores and planned verdicts stand.
 
 2026-12-29 · @ivanbaluta · [#4818](https://github.com/DenisSergeevitch/whales2human/pull/4818) · No discovery changed. [Crossing pulse positions in training and testing](theories/current/group-stages.md) localized more of the recognition gain to testing at 10 Hz after second differences. The difference remained unresolved at 12.5 Hz. This synthetic comparison gives no field timing precision.

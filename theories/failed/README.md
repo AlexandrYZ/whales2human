@@ -6,6 +6,8 @@
 
 [T-4566 · After a track first appears, no demonstrated extra closing towards it](resident-turn-newcomer.md)
 
+[T-1522 · Recent neighbour course and focal turns](adeon-neighbour-course-bend-retention.md) · [#5403](https://github.com/DenisSergeevitch/whales2human/pull/5403). The fixed forecast lost to both controls on 54 cases.
+
 [A slowing walk after the T-3250 caller reader](slow-caller-walk.md) · [#4593](https://github.com/DenisSergeevitch/whales2human/pull/4593). The frozen walk recovered 1 of 8 later eye marks on Pacific call 5 and changed no independent planted row.
 
 [T-5034 · Bearing scatter](bearing-scatter.md) · [#5034](https://github.com/DenisSergeevitch/whales2human/pull/5034). Extra deviations of 0.082° and 0.034° fell short of 0.2° at two arrays.
