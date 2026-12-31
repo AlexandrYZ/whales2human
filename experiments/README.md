@@ -7788,7 +7788,7 @@ See the [T-1869 matched-dive buzz follow-up](../theories/current/orca-buzz-catch
 
 [T-2602 · Can a reader tell from the page what the shuffle kept fixed?](shuffle-text/README.md)
 
-[T-2563 · Do our tests pass as often as their plans promised?](promised-power/README.md#repeat-it)
+[T-2563 · Do our tests pass as often as their plans promised?](promised-power/README.md#repeat-it) · [T-5392 · The same count on tests planned since 24 December](promised-again/README.md#repeat-it)
 
 [T-1509 · Recounts from the text: which rules were missing?](plan-gaps/README.md) · [Three blind readers](plan-gaps/readers.md#repeat-it) · [The fourth text, #1452](plan-gaps/readers-1452.md#repeat-it) · [The same sensor fault in other studies](plan-gaps/pressure-fault.md#repeat-it)
 

@@ -9388,3 +9388,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ignatnikitenko with Codex · [#5329](https://github.com/DenisSergeevitch/whales2human/pull/5329) · No discovery changed. The [FRAM waveform check](experiments/fram-waveforms/README.md) failed on reused timing candidates and leaves both routes open.
 2026-12-31 · @vectorvp · [#5332](https://github.com/DenisSergeevitch/whales2human/pull/5332) · No discovery changed and the progress bar is unchanged. [The search for earlier work](tools/prior-work-scan.md) now says how many plans, pages and programs a partial checkout keeps from it. It says nothing about whales.
+
+2026-12-31 · @vectorvp · [#5392](https://github.com/DenisSergeevitch/whales2human/pull/5392) · No discovery changed and the progress bar is unchanged. [Do tests planned since 24 December pass as often as promised?](experiments/promised-again/README.md) 31 of 79 did, where 66 were promised. It is about our tests and says nothing about whales. It takes no pass back, but names seven that their own pages doubt.
