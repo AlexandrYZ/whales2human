@@ -13,6 +13,7 @@ sys.path.insert(0, str(TOOLS))
 import borrowed_faults as bf  # noqa: E402
 
 TRIAL = TOOLS / "answer-faults-trial"
+LAST = "Your code does not name the columns of these."
 S19A = "dswp-2014-2016-retagged-maor-2025.csv"
 FRAME = """import argparse
 import csv
@@ -79,7 +80,8 @@ class Borrowed(unittest.TestCase):
         self.assertIn("Parent: unknown", out)
         self.assertIn(f"S19A: your code names {S19A}", out)
         self.assertIn("coda-two-dates, line 3\n", out)
-        self.assertRegex(out, r"does not name the columns of these: .*coda-ipi-of-others")
+        self.assertIn("  coda-ipi-of-others\n", out.split(LAST)[1])
+        self.assertNotIn("coda-ipi-of-others", out.split(LAST)[0])
 
     def test_shared_imports_and_arguments_are_called_that(self):
         self.write("old/a.py", FRAME + "print(1)\n")
@@ -109,7 +111,7 @@ class Borrowed(unittest.TestCase):
         out = self.ask(mine)
         self.assertIn(f"S19A: only a comment names {S19A}", out)
         self.assertIn("coda-ipi-of-others, line 3", out)
-        self.assertRegex(out, r"does not name the columns of these: .*coda-two-dates")
+        self.assertIn("  coda-two-dates\n", out.split(LAST)[1])
 
     def test_unknown_stays_unknown_and_can_be_asked(self):
         mine = self.write("mine.py", 'import sys\nprint(open(sys.argv[1]).read().count("Date"))\n')
@@ -144,6 +146,13 @@ class Borrowed(unittest.TestCase):
         finally:
             bf.ROOT = root
         self.assertIn("These lines have changed in the parent since: 3. Look why.", out)
+
+    def test_every_fault_of_the_table_is_shown_once(self):
+        """The short list missed too much, so nothing may be left out (tools/borrowed-faults.md)."""
+        mine = self.write("mine.py", f'T = "{S19A}"\nprint(r["Date"])\n')
+        lines = self.ask(mine).splitlines()
+        for r in bf.load():
+            self.assertEqual(sum(x == f"  {r['id']}" or x.startswith(f"  {r['id']}, line") for x in lines), "S19A" in r["sources"].split(), r["id"])
 
     def test_columns_of_the_list(self):
         self.assertEqual(bf.columns("ICI1 to ICI40"), ("ICI",))

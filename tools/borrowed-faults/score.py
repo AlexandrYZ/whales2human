@@ -7,7 +7,11 @@
 Programs 1 to 20 were for building the tool, 21 to 60 count. Reads programs as text and runs none."""
 import argparse
 import csv
+import statistics
+import subprocess
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -18,15 +22,30 @@ ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDe
 ap.add_argument("results", type=Path)
 ap.add_argument("--first", type=int, default=21)
 ap.add_argument("--last", type=int, default=60)
+ap.add_argument("--cost", action="store_true", help="only seconds and words of the whole tool, with the search for a parent")
 ap.add_argument("--each", action="store_true", help="show each fault that matters and is not asked")
 args = ap.parse_args()
 
 with open(args.results, encoding="utf-8", newline="") as f:
     lot = [r for r in csv.DictReader(f) if r["lot"] == "A" and args.first <= int(r["n"]) <= args.last]
+if args.cost:
+    def cost(r):
+        start = time.perf_counter()
+        done = subprocess.run([sys.executable, "-I", str(ROOT / "tools/borrowed_faults.py"), str(ROOT / r["program"])], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+        first = done.split("\nYour code does not name the columns")[0]
+        return time.perf_counter() - start, len(first.split()), len(done.split()), "Parent: unknown" not in done, "Tables: unknown" not in done
+    with ThreadPoolExecutor(4) as pool:
+        got = list(pool.map(cost, lot))
+    for name, i in (("seconds, four at a time", 0), ("words up to the last group", 1), ("words in all", 2)):
+        some = sorted(g[i] for g in got)
+        print(f"{name}: median {statistics.median(some):.0f}, {some[0]:.0f} to {some[-1]:.0f}")
+    print(f"a lead to a parent: {sum(g[3] for g in got)} of {len(got)}, a table found: {sum(g[4] for g in got)} of {len(got)}")
+    sys.exit()
 faults = {r["id"]: r for r in bf.load()}
 tried = [c for c in lot[0] if c in faults]
 assert len(tried) == 14
 seen = matter = missed = idle_all = idle_short = unknown = 0
+split = {True: [0, 0], False: [0, 0]}
 absent, by_fault = [], {f: [0, 0, 0, 0] for f in tried}              # matters, of these missed, does not, of these asked
 for r in lot:
     path = ROOT / r["program"]
@@ -43,6 +62,9 @@ for r in lot:
         elif r[f].startswith("changes") or "+" in r[f]:
             by_fault[f][0] += 1
             by_fault[f][1] += f not in asked
+            changes = r[f].startswith("changes")
+            split[changes][0] += 1
+            split[changes][1] += f not in asked
             if args.each and f not in asked:
                 print(f"missed: {r['n']} {r['program']} {f} ({r[f]})")
         else:
@@ -53,6 +75,7 @@ print(f"programs {args.first} to {args.last}: {seen} read, {len(absent)} not on 
 print(f"pairs of program and fault: {matter} matter, {idle_all} do not, {unknown} unknown")
 print(f"missed by the short list: {missed} of {matter}, {missed / matter:.1%} (at most 5%)")
 print(f"questions that do not matter: {idle_short} instead of {idle_all}, {1 - idle_short / idle_all:.1%} fewer (at least 25%)")
+print(f"  chosen after the score, decides nothing: the output changes in {split[True][0]}, missed {split[True][1]}. Only another table has the fault in {split[False][0]}, missed {split[False][1]}")
 print("fault: matters, of these missed | does not matter, of these asked")
 for f, v in by_fault.items():
     print(f"  {f}: {v[0]}, {v[1]} | {v[2]}, {v[3]}")

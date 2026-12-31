@@ -5,7 +5,8 @@
     python3 -I tools/borrowed_faults.py experiments/mine/score.py --parent 1a2b3c4d:experiments/x.py    in that version
     python3 -I tools/borrowed_faults.py experiments/mine/score.py --source S19A                 the table is known, but the code does not name it
 
-A shared line is a lead and no proof that a mistake was copied. No fault shown does not mean that the program is right.
+Every known fault of the tables is shown, those that touch what the code reads first. A shared line is a lead and no proof
+that a mistake was copied. No fault shown does not mean that the program is right.
 Standard library only, Python 3.9 or later. What it cannot see: tools/borrowed-faults.md."""
 from __future__ import annotations
 
@@ -220,7 +221,9 @@ def report(path: Path, mine: Program, args) -> list[str]:
         out.append(f"  {s}: no known fault on the list. Nobody may have looked.")
     answers = dict(ANSWER.findall(mine.text))
     read, rest = sort_faults(load(), sources, mine, others)
-    for title, some in (("Known faults in columns that your code reads", [x for x in read if x[3]]), ("Known faults in whole rows, or in something that is no column", [x for x in read if not x[3]])):
+    for title, some in (("Known faults in columns that your code reads", [x for x in read if x[3]]),
+                        ("Known faults in whole rows, or in something that is no column", [x for x in read if not x[3]]),
+                        ("Your code does not name the columns of these. They can still matter, so look at them last and not never", rest)):
         if some:
             out.append(f"\n{title}:")
         for r, lines, via, _ in some:
@@ -232,8 +235,6 @@ def report(path: Path, mine: Program, args) -> list[str]:
             out += [f"  {r['id']}{where}", f"    {r['fault']}", f"    Do: {r['do']}", f"    See: {r['evidence']}"]
             if r["id"] in answers:
                 out.append(f"    Your answer:{answers[r['id']]}")
-    if rest:
-        out.append("\nYour code does not name the columns of these: " + ", ".join(r["id"] for r, *_ in rest) + ". If it reaches a column in another way, look them up with tools/known_faults.py.")
     out.append("\nFor each fault that touches your numbers, try a few invented rows that have it and look at the result. A comment is no evidence.")
     return out
 
