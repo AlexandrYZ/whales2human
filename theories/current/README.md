@@ -48,6 +48,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 ## Open tracks
 
+[T-5261 · Nearest listed coda](s782m-subtype-adjacency.md) · The primary subtype contrast remains unresolved on 105 decisions. Verify recording order and callers. @SeiOkami · [#5261](https://github.com/DenisSergeevitch/whales2human/pull/5261)
+
 [T-4994 · Slope quarter-delay check](slope-quarter.md) · Can independently ranged pulses stay inside the geometric limits?
 
 [T-368 · Can a repeat buzz predict the other tag’s next start?](repeat-eligibility.md) The 1.36% saving depended on a small pair and its clock. Test stability on fresh pairs with measured arrivals. @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063)

@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-31 · @SeiOkami with Codex · [#5261](https://github.com/DenisSergeevitch/whales2human/pull/5261) · No discovery changed. [T-5261](theories/current/s782m-subtype-adjacency.md) found +0.0930 nats for nearest catalogue subtype among 105 decisions on 43 reused dates, with an interval from −0.0284 to +0.2158. The primary remains unresolved. Chronology and caller assignment are open.
+
