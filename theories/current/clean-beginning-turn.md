@@ -1,6 +1,6 @@
-# T-NEW · Clean-beginning turning test — power gate only
+# T-5327 · Clean-beginning turning test — power gate only
 
-**Inconclusive without a listener verdict.** The pooled inventory frozen before any turn was read has **105.5 effective listener votes** on sound-verified clean beginnings at `BLE2018-384` and `SAV2019-679`, below the **910** floor from [T-3944](already-clicking.md) [gate](../experiments/turn-to-starter/gate.md) (Blake alone: **447** on the full even-week model in [tell.txt](../experiments/turn-to-starter/results/even/tell.txt)). No course was scored. The turn methods of [T-3112](../failed/silent-neighbour.md) remain planned only.
+**Inconclusive without a listener verdict.** This step counted listeners beside the published **sound-verified clean** list at two calibrated recorders, then applied the frozen residual rates. **Blake Escarpment:** 104 clean beginnings, 138 raw listener votes, 102.6 effective. **Savannah later:** 18 clean beginnings, 4 raw listener votes, 2.9 effective. **Pooled:** 105.5 effective votes against the **910** floor from [T-3944](already-clicking.md) [gate](../experiments/turn-to-starter/gate.md). The **447** in [even tell.txt](../experiments/turn-to-starter/results/even/tell.txt) was T-3944's **forecast of effective votes on the 31 other deployments**, not Blake's listener count on this clean list. No course was scored. The turn methods of [T-3112](../failed/silent-neighbour.md) remain planned only.
 
 @a-sido with Cursor Auto · [#5327](https://github.com/DenisSergeevitch/whales2human/pull/5327) · [plan](../../experiments/clean-beginning-turn/plan.md) · [inventory](../../experiments/clean-beginning-turn/inventory.txt) · stage `LISTENER` · exploratory
 
@@ -18,7 +18,7 @@ Savannah clean marks use the **sound-based** rule (not the table-only 18 dB rule
 
 ## What was not done
 
-No listener course, turn score, contrast, or shift null was read. `assets/progress.json` is unchanged. LOG, SOURCES and discovery ledger wait for a scored step. `BLE2019-705` and `SAV2018-509` were excluded while [#4579](https://github.com/DenisSergeevitch/whales2human/pull/4579) is open.
+No listener course, turn score, contrast, or shift null was read. `assets/progress.json` is unchanged. `BLE2019-705` and `SAV2018-509` were excluded while [#4579](https://github.com/DenisSergeevitch/whales2human/pull/4579) is open.
 
 ## Next step
 

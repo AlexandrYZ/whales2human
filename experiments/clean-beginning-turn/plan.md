@@ -63,7 +63,7 @@ All qualifying beginnings on both recorders are enumerated in step 1; no train/t
 
 ## Power gate (frozen before inventory read)
 
-From [gate.md](../turn-to-starter/gate.md) condition C for the turning test: **effective listener votes** `N (1 − d)²` with **floor 910**. Blake even weeks alone yielded **447** effective votes in [tell.txt](../turn-to-starter/results/even/tell.txt) (`d = 0.38` on the full beginning model there).
+From [gate.md](../turn-to-starter/gate.md) condition C for the turning test: **effective listener votes** `N (1 − d)²` with **floor 910**. The **447** in [even tell.txt](../turn-to-starter/results/even/tell.txt) was T-3944's forecast of effective votes on the **31 other deployments**, not a count of listeners beside the published clean list at Blake.
 
 For **this** pooled clean-beginning inventory, freeze:
 
@@ -98,4 +98,7 @@ T-3112's gate planted turns at 10% straight-to-target and asked for detection in
 - Read listener course, bearing places, turn scores, contrasts, or p values.
 - Change `assets/progress.json` (no listener check passes).
 - Rescore `BLE2019-705` or `SAV2018-509`.
-- Update LOG.md, SOURCES.md or DISCOVERY_REVIEWS.md until a substantive listener result exists.
+
+## Amendment of 31 December 2026, after the step-1 inventory and before any turn is read
+
+An earlier draft of this plan said LOG.md, SOURCES.md and DISCOVERY_REVIEWS.md would wait for a scored listener result. That was **wrong for this repository:** [AGENTS.md](../../AGENTS.md) requires those records on every pull request. Pull request [#5327](https://github.com/DenisSergeevitch/whales2human/pull/5327) adds them with “No discovery changed” and no progress-bar move. **The frozen floor (910), residual rates, clean filters and inventory outputs are unchanged.**

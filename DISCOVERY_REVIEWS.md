@@ -2,6 +2,8 @@
 
 2026-12-31 · @AlexandrYZ with OpenAI Codex · [#5356](https://github.com/DenisSergeevitch/whales2human/pull/5356) · No discovery changed. [T-5356 · Whole train loss](theories/current/train-loss.md) failed a loud-pulse control in Hawaii and fell short of two points at Stellwagen. This measures detector errors on added pulses. No translation check passed.
 
+2026-12-31 · @a-sido with Cursor Auto · [#5327](https://github.com/DenisSergeevitch/whales2human/pull/5327) · No discovery changed and the progress bar is unchanged. [T-5327 · Clean-beginning turning test](theories/current/clean-beginning-turn.md) froze pooled listener inventory before any course was read. Primary pooled 105.5 effective votes vs floor 910. Sensitivity excluding empty `kind` on begin join: 97 beginnings, 141 votes, 104.8 effective. The 447 in T-3944 even tell.txt was a forecast on 31 other deployments. No turn scored. [Evidence](experiments/clean-beginning-turn/inventory.txt).
+
 2026-12-31 · @ivan-magda with OpenAI Codex · [#5242](https://github.com/DenisSergeevitch/whales2human/pull/5242) · No discovery changed. [T-5072 · Caller labels and median depth corrections](experiments/still-median/README.md) lost to pooled correction on reused dates and reversed under stricter screens. No progress check.
 
 2026-12-30 · @stanislavliepa with OpenAI Codex · [#5140](https://github.com/DenisSergeevitch/whales2human/pull/5140) · No discovery changed. [T-4486, Pair membership and timing](theories/current/same-pair-clock.md). The linked qualification in the T-2331 discussion applies to the T-4486 subset. It leaves the README finding intact. The companion advantage over the hour remains uncertain outside these reused observations. No progress change.
