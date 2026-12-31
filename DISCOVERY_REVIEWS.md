@@ -8743,3 +8743,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-31 · @SeiOkami with Codex · [#5272](https://github.com/DenisSergeevitch/whales2human/pull/5272) · No discovery changed. The [T-5152 matched-hour audit](theories/current/gulf-ipi-hour-opening.md) leaves the planned 0.25 ms opening-file enhancement unresolved. Its comparison uses previously selected hours and earns no progress check.

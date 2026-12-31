@@ -106,6 +106,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4256 · Five of six grown males click at the pace taken for females in five windows in a row](pace-of-males.md) · @lemonleks · [#4256](https://github.com/DenisSergeevitch/whales2human/pull/4256). Fast clicks alone do not tell females. Next: users of the published procedures who sort these tags blind, or tags on males at other places.
 
+[T-5152 · Does the hour-opening screen change the Gulf of Maine seasonal pulse-spacing contrast?](gulf-ipi-hour-opening.md) · @SeiOkami · [#5272](https://github.com/DenisSergeevitch/whales2human/pull/5272). On matched hours, −0.473 ms opening versus −0.248 ms later. The planned 0.25 ms enhancement remains unresolved. Sample positions regardless of the opening trigger.
+
 [T-4435 · A sperm whale that is silent for half an hour has nearly always come up in that time](after-last-click.md) · @lemonleks · [#4435](https://github.com/DenisSergeevitch/whales2human/pull/4435). A whale that is there has not clicked for half an hour at one moment in seven in the Gulf of Mexico. Off Dominica and Norway it nearly always came up in that time. Next: a heat camera beside towed hydrophones.
 
 [T-4435 · Can a quiet click record forecast the next surfacing?](../../experiments/s148m-quiet-before-surface/README.md) · [#4658](https://github.com/DenisSergeevitch/whales2human/pull/4658). Exploratory S148M follow-up. Four of 16 date blocks met the two-arm coverage floor, and the held-block cue forecast was inconclusive. Next: independent tag dates with documented exposure and click coverage.
