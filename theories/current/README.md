@@ -42,6 +42,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) and [alignment of predicted rises](rise-alignment.md) |
 | When are sperm whales heard along the west coast of North America, and does that show travel? | [Alaska to California](northeast-pacific-summary.md) |
 | Do state changes reach unusual destinations during scheduled ship sonar? | [State destinations under controlled exposure](s23-sonar-destinations.md) · [#4966](https://github.com/DenisSergeevitch/whales2human/pull/4966) found +1.003 bits per change across two reused campaigns. The [all-minute follow-up](../../experiments/recheck-s23-destination-opportunities/README.md) ([#5175](https://github.com/DenisSergeevitch/whales2human/pull/5175)) found a reversal in 2009. Test active and silent passes with timed arrivals. |
+| Do elapsed hours add to the evidence from recorded hours without sperm whale clicks? | [T-5177 · Alaska replay](alaska-effort-clock.md) |
 | Is my comparison with chance fair, and could my test see an effect? | [Chance, ranges and power](chance-summary.md) |
 | Who made this coda, and how far can the caller label be trusted? | [Caller labels](caller-label-summary.md) |
 | Does click pace change when a companion is detected or lost? | [Within-track switches at Blake Escarpment](crowd-pace-switches.md) · Inconclusive against stable-company triples. |
