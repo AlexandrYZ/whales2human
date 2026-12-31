@@ -4332,6 +4332,9 @@ histories, outcome and errors in the printed header order.
 
 [T-2096 result](../theories/failed/paired-speed-change.md) · [Frozen plan](paired-speed-change-plan.md) · [Release inventory](paired-speed-change-archive.md)
 
+[T-2096 · Previous repeat](repeat-lag/README.md) · [#5425](https://github.com/DenisSergeevitch/whales2human/pull/5425) · [Plan](repeat-lag/plan.md) · [Cases](repeat-lag/result.txt) · [Placement check](repeat-lag/masks.txt). Earlier labels lost to own speed on four dates.
+
+
 Follow the [paired swing download](#paired-swing). Keep the S19A CSV and
 S06 v2 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
 flat in external D. The scorer checks hashes and prints exclusive tick

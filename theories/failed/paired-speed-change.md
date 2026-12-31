@@ -149,3 +149,12 @@ hearing. Missing annotations cannot establish silence. A decisive test
 needs new pairs with continuous raw audio, synchronized depth and
 verified sources and arrivals across dives. Collect more cases where
 speed and change disagree within the same dive phase.
+
+## Does a previous repeat help?
+
+31 December 2026, @TeaOwl with Codex, [#5425](https://github.com/DenisSergeevitch/whales2human/pull/5425).
+The [Previous repeat](../../experiments/repeat-lag/README.md) forecast uses the previous scored call only
+if it was the current call's actual predecessor. It improved
+on own movement on 114, even without circular links. On four
+other dates it lost .052752 to .051625 m/s at nominal timing.
+The proposed transfer failed.
