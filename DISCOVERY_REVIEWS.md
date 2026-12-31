@@ -9276,3 +9276,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @lebedevilya · [#5001](https://github.com/DenisSergeevitch/whales2human/pull/5001) · No discovery changed and the progress bar is unchanged. [Partner click-count convergence in Dominica S19A](theories/failed/partner-click-count-convergence.md) (`NULL_OR_NO_ANSWER_ARTIFACT`, `N = 244`, `beta_conv = +0.065940`, 95% CI `[−0.019689, +0.187627]`, `p_perm_one = 0.118881`, LODO `Delta_MSE = −0.010606`; `40`-world `tools/no_answer.py` calibration passed: `turned` `2/20`, `family` `0/20`). Reused `S19A` with annotation-role labels only; [full report](experiments/partner-click-count-convergence/report.md) and [independent check](experiments/partner-click-count-convergence/check.py).
 
+2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5316](https://github.com/DenisSergeevitch/whales2human/pull/5316) · No discovery changed. [T-5316](theories/failed/hawaii-week.md) rules out paired 96 kHz files for one Hawaii week. No whale behavior assessed.
+
