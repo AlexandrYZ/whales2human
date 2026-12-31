@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4871 · Within-segment depth IQR vs. segment duration in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-depth-iqr-vs-dur.md) · [Frozen plan](s429c-seg-depth-iqr-vs-dur/plan.md) · [Score](s429c-seg-depth-iqr-vs-dur/score.py) · [Independent check](s429c-seg-depth-iqr-vs-dur/check.py) · [PR #4871](https://github.com/DenisSergeevitch/whales2human/pull/4871)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-depth-iqr-vs-dur/score.py --self-test
+python3 experiments/s429c-seg-depth-iqr-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-depth-iqr-vs-dur.json"
+python3 experiments/s429c-seg-depth-iqr-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-depth-iqr-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.1079` (`p=0.0112`, `96` units, `1170` items), `CHECK_PASS max_diff=2.776e-17`.
+
 ### T-4866 · Closing-to-opening ratio ln(ICI4 / ICI1) vs. duration in single-view 5-click S19A codas (SUPPORTED)
 
 - [Theory note](../theories/current/s19a-5click-ici41-vs-dur.md) · [Frozen plan](s19a-5click-ici41-vs-dur/plan.md) · [Score](s19a-5click-ici41-vs-dur/score.py) · [Independent check](s19a-5click-ici41-vs-dur/check.py) · [PR #4866](https://github.com/DenisSergeevitch/whales2human/pull/4866)
