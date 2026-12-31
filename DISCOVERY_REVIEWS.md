@@ -8726,6 +8726,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ivanbaluta · [#5226](https://github.com/DenisSergeevitch/whales2human/pull/5226) · No discovery changed. [T-2648 · Tapering the weight of older noise](theories/current/rms-taper.md) found small gains in simulated correlation estimates. No click detection or listener test.
 
+2026-12-31 · @ivanbaluta · [#5385](https://github.com/DenisSergeevitch/whales2human/pull/5385) · No discovery changed. [T-2648 · Separate weight changes in runs 11 and 22](theories/current/weight-sides.md) tested synthetic background calibration only. In run 11 the upper change offset about 70% of the lower change's cost. The net effect was unresolved. Run 22 gained overall. No click matches or listener outcomes entered this test.
+
 2026-12-31 · @ivanbaluta · [#5249](https://github.com/DenisSergeevitch/whales2human/pull/5249) · No discovery changed. [T-2648 · Two weights at shifts of 0.45 and 0.50](theories/current/shift-reversal.md) confirmed a difference in the effects of dropping older noise but left the reversal unresolved. No click or listener test.
 
 2026-12-31 · @ivanbaluta · [#5336](https://github.com/DenisSergeevitch/whales2human/pull/5336) · No discovery changed. [T-2648 · Fitting the constant at 0.45](theories/failed/local-constant.md) tested synthetic calibration only. The 14.859% constant trained at 0.45 reduced RMSE by 0.0353% relative to the frozen switch at the same shift. No click matching or listener outcomes were measured.
