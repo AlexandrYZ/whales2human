@@ -175,9 +175,42 @@ def by_date(rows):
                        [sum(d[rule] == i for d in r) for rule in ("old", "confirm") for i in (1, 2)])
 
 
+def diagnostic(rows):
+    # Descriptive checks made after scoring. No change to any test or sample.
+    for panel in "VN":
+        d = [r for r in subset(rows, panel) if not r["passes"]]
+        selected = [r for r in d if r["old"]]
+        print(panel, "old and reversed choices", sorted(Counter(
+            (r["old"], r["reverse"]) for r in d).items()))
+        print(panel, "new winners under two-sided only",
+              sum(int(bool(r["both"]) and not r["old"]) for r in d))
+        print(panel, "retained by target date",
+              dict(sorted(Counter(r["dates"][0] for r in selected if r["confirm"]).items())))
+        daily = [np.mean([bool(r["confirm"]) for r in selected if r["dates"][0] == day])
+                 for day in sorted({r["dates"][0] for r in selected})]
+        print(panel, "equal target date retention %", round(100*np.mean(daily), 3))
+        if panel == "N":
+            busiest = Counter(r["dates"][0] for r in selected).most_common(1)[0][0]
+            show("without "+busiest, [r for r in d if r["dates"][0] != busiest], True)
+            print("additional simultaneous choices with a third buoy and all pair bounds")
+            table = {(x["target_view"], int(x["target_m"])): x for x in read(HERE / "cases.csv")
+                     if x["order"] == "first"}
+            grouped = Counter()
+            for x in selected:
+                if not x["clear"] or not x["confirm"]:
+                    continue
+                r = table[x["view"], x["m"]]
+                key = tuple(sorted((r[p+"_view"], int(r[p+"_m"])) for p in ("target", "one")))
+                grouped[key] += 1
+                print(key, r["others"])
+            print(len(grouped), "distinct unordered pairs of marks in", sum(grouped.values()), "rows")
+
+
 if __name__ == "__main__":
     data = list(cases())
-    if "--days" in sys.argv:
+    if "--diagnostic" in sys.argv:
+        diagnostic(data)
+    elif "--days" in sys.argv:
         by_date(data)
     else:
         flow = read(HERE / "flow.csv")
