@@ -125,6 +125,24 @@ conditional entry cases a coda had ended at least 10.1 seconds earlier
 (median 34.55 s). We retained all forecasts. Annotation latency, attachment
 throughout each interval and live recognition remain unverified.
 
+## Could missing depth records rescue this test?
+
+**At most six paired blocks, even giving the missing recorders every
+benefit.** The source has 324 CODA rows. Removing three original clang
+or trumpet labels leaves 321. Of these, 17 on sw19_241b and five on
+sw19_250a have no same-ID minute stream in this table. The other 299 are
+the starting set above. We never substituted a different recorder.
+
+In the [post-score coverage plan](../../experiments/norway-dive-forecast/coverage-plan.md)
+we allowed every mark and control perfect training support. Two counts
+[agree on all 19 eligible surface minutes](../../experiments/norway-dive-forecast/coverage.txt).
+Only six have an earlier matching cycle, still on four blocks. Restoring
+each missing stream can contribute at most one more block. Neither can
+supply an earlier cycle on another recorder. Joining overlapping dates
+can only reduce that ceiling. Even six would fall two short of eight.
+This bound assumes unchanged existing labels, histories and matching.
+No missing depth, pairing or dive has been observed here.
+
 ## Reproduction and stopping rule
 
 The first reproduction stopped over [one unmarked minute](../../experiments/norway-dive-forecast/boundary.md).

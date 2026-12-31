@@ -2,7 +2,7 @@
 
 [Question and results](../../theories/current/norway-entry.md) ·
 [First plan](plan.md) · [Floating-point note](boundary.md) ·
-[Matched-control follow-up](support-plan.md) · [Timing follow-up](availability-plan.md)
+[Matched-control follow-up](support-plan.md) · [Timing follow-up](availability-plan.md) · [Coverage bound](coverage-plan.md)
 
 Use Python 3.12 with NumPy (tested with 3.12.16 and 2.3.5). Obtain only
 [experiment_clean.RData v1](https://osf.io/download/6ac6e69e73f202a07cf7ce6f/?version=1)
@@ -20,7 +20,7 @@ d=experiments/norway-dive-forecast
 src=../experiment_clean.RData
 tmp=$(mktemp -d)
 env -i PATH="$PATH" OPENBLAS_NUM_THREADS=1 python3 -IB "$d/guards.py"
-for task in score support check availability
+for task in score support check availability coverage
 do
     want=$task
     if [ "$task" = score ]; then want=initial; fi
@@ -29,7 +29,7 @@ do
 done
 ```
 
-The guards should print a pass line. The four comparisons should produce no
+The guards should print a pass line. The five comparisons should produce no
 differences with the tested versions. Keep scratch output outside the checkout.
 
 | Program | Expected check |
@@ -39,6 +39,7 @@ differences with the tested versions. Keep scratch output outside the checkout.
 | [support.py](support.py) | [support.txt](support.txt). Entry adjustments drop from six in four blocks to four in three with the extra history condition. |
 | [check.py](check.py) | [check.txt](check.txt). Rebuild features via [#4475](../before-dive/reference.py), compute losses with rational arithmetic and compare records within 1e-12. Covers 2,508 repeated records, excluding alternate arithmetic. |
 | [availability.py](availability.py) | [availability.txt](availability.txt). Count completed codas from seconds and recount via independently selected minute records. At issue, 17/18 entry and 6/6 paired minutes have a completed row. |
+| [coverage.py](coverage.py) | [coverage.txt](coverage.txt). Even granting both unmatched recorder IDs a usable pair, at most six groups qualify under the unchanged rule. |
 
 Both implementations use the [primitive reader](../tagged-course/norway/table.py).
 The reference also reads [known faults](../../tools/known-faults.csv).
