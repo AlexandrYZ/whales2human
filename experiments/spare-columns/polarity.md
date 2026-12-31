@@ -35,7 +35,9 @@ Errors are in samples. In 085452, replacing the measured delay by the following 
 
 ## Does it track changes or a stable scene?
 
-Use adjacent hits in time order without wrapping. In the three sections a prediction of no change in delay has mean absolute error 15.543, 16.594 and 6.799. Taking differences of successive predictions gives 14.826, 14.147 and 7.392. Only 085315 clears the 10% reduction for changes. Within named scene and track groups, the two comparisons go from 14.473 to 14.498 and 4.472 to 4.583. A persistent local delay remains a strong rival. The reused names depend on acoustic measurements.
+The [reviewer](https://github.com/DenisSergeevitch/whales2human/pull/2867#pullrequestreview-6578947083) highlighted the previous measured delay as a predictor. With wrap within each test section it gives **532/933** within three samples (185, 213, 134) versus **581/933** for the model (234, 210, 137). In 085315 the previous delay wins by three. With wrap, the last row predicts the first. In time order without wrap the counts are 530 versus 578 on the same 930 consecutive pairs. See the “joint” and “pairs” rows in [the original output](polarity.txt).
+
+For changes, use adjacent hits in time order without wrapping. In the three sections a prediction of no change in delay has mean absolute error 15.543, 16.594 and 6.799. Taking differences of successive predictions gives 14.826, 14.147 and 7.392. Only 085315 clears the 10% reduction for changes. Within named scene and track groups, the two comparisons go from 14.473 to 14.498 and 4.472 to 4.583. A persistent local delay remains a strong rival. The reused names depend on acoustic measurements.
 
 ## A test on additional events
 
@@ -55,4 +57,4 @@ The more serious problem is selection. Of 901 near hits, **793** pass both the u
 
 ## Read the replay
 
-Run [the same command](README.md#reproduce) for both outputs. In [the second output](polarity.txt), triples give mean absolute error / median absolute error / count within three samples. Settings 0 and 1 are the raw and reversed signs. Settings 2–4 reverse the sign at the unshifted, early and late controls. For rotations the prediction is held fixed. “Prior” instead uses the previous measured delay as predictor. “Pairs” omits wrap and gives the gain in mean absolute error over no change and the number of wins after each error triple. The final diagnostics compare the same validated time key type near and far from location marks.
+Run [the same command](README.md#reproduce) for all three outputs. In [the second output](polarity.txt), triples give mean absolute error / median absolute error / count within three samples. Settings 0 and 1 are the raw and reversed signs. Settings 2–4 reverse the sign at the unshifted, early and late controls. For rotations the prediction is held fixed. “Prior” instead uses the previous measured delay as predictor. “Pairs” omits wrap and gives the gain in mean absolute error over no change and the number of wins after each error triple. The final diagnostics compare the same validated time key type near and far from location marks.
