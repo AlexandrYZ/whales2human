@@ -6899,7 +6899,11 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @ivanbaluta · [#5250](https://github.com/DenisSergeevitch/whales2human/pull/5250) · No discovery changed. [T-2648 · Two shifts on the same histories](theories/current/shared-histories.md) showed that the change in calibration error persisted on common histories and grew under separate selection. No click or listener test.
 
+2026-12-31 · @ivanbaluta · [#5335](https://github.com/DenisSergeevitch/whales2human/pull/5335) · No discovery changed. [T-2648 · Three frozen rules at a shift of 0.45](theories/current/shift-transfer.md) tested synthetic noise calibration. The full gain was unresolved at 0.45. The simplified rule lowered RMSE by 0.0242% against the frozen constant. No clicks or listener outcomes were tested.
+
 2026-12-31 · @ivanbaluta · [#5290](https://github.com/DenisSergeevitch/whales2human/pull/5290) · No discovery changed. [T-2648 · Crossing the RMS threshold at 0.50](theories/current/rms-entry.md) found a larger reduction in calibration error from dropping older noise in the newly eligible group. No click or listener test.
+
+2026-12-31 · @ivanbaluta · [#5333](https://github.com/DenisSergeevitch/whales2human/pull/5333) · No discovery changed. [T-2648 · Changing only the upper weight](theories/current/upper-only.md) tested synthetic noise calibration. At a shift of 0.50 the upper-only change retained 103.7% of the estimated RMSE gain and cleared the 90% target. No clicks or listener outcomes were tested.
 
 2026-12-24 · @NikitaZhidkov · [#2511](https://github.com/DenisSergeevitch/whales2human/pull/2511) · No discovery changed and the progress bar is unchanged. [Calves and the second dive](theories/failed/calf-guard.md): a planned test of babysitting on dives of named whales said yes, and we withdraw it, because the rule missed photo codes used next to calves. The corrected reading shows no sign of holding back (65% against 69% of pairs leave together) but was chosen after the score. No sound was used.
 
@@ -9390,3 +9394,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-31 · @vectorvp · [#5332](https://github.com/DenisSergeevitch/whales2human/pull/5332) · No discovery changed and the progress bar is unchanged. [The search for earlier work](tools/prior-work-scan.md) now says how many plans, pages and programs a partial checkout keeps from it. It says nothing about whales.
 
 2026-12-31 · @TeaOwl with Codex · [#5390](https://github.com/DenisSergeevitch/whales2human/pull/5390) · No discovery changed. [Norwegian caller credits](theories/current/slow-credit.md) remain unresolved on one trio. Progress unchanged.
+2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5334](https://github.com/DenisSergeevitch/whales2human/pull/5334) · No discovery changed. [T-5316 · January HI03 noise](theories/failed/hi03-noise.md) checked a recorder warning on 29 file openings and found a later rise in four additional openings. No whale responses measured.

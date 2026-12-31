@@ -29,6 +29,8 @@
 
 [T-4994 · Slope quarter-delay bound](../theories/current/slope-quarter.md) · [Plan](slope-quarter/plan.md). Run `python3 -I experiments/slope-quarter/check.py` with standard Python 3.8 or newer.
 
+[T-5316 · January HI03 noise](../theories/failed/hi03-noise.md#replay) · [#5334](https://github.com/DenisSergeevitch/whales2human/pull/5334) · [Plan](hi03-noise/plan.md). Only the lowest band passed the 3 dB test.
+
 [T-5316 · Hawaii joint coverage](../theories/failed/hawaii-week.md#replay) · [#5316](https://github.com/DenisSergeevitch/whales2human/pull/5316) · [Plan](hawaii-week/plan.md). Zero shared 96 kHz seconds across 672 headers.
 
 [T-5122 · PM05 file boundaries](../theories/failed/pm05-joins.md#replay) · [Plan](pm05-joins/plan.md). Archive replay and independent recount, 12,126 gaps over one second.
@@ -11991,9 +11993,17 @@ Expect `primary 714 0.03755979 0.03910743 0.03933636 0.03926387` for B alone, co
 
 [T-2648 · Fixed and varying membership](../theories/current/shared-histories.md) · [#5250](https://github.com/DenisSergeevitch/whales2human/pull/5250) · @ivanbaluta. The change in fixed minus zero RMSE was 0.00010066 on 55,984 common histories and 0.00037104 with separate selection. [Plan](noise-borrow/common-plan.md), [summary](noise-borrow/common.txt) and [replay and checksum](../theories/current/shared-histories.md#replay).
 
+## Testing three fixed calibration rules at a smaller shift
+
+[T-2648 · Three frozen rules at a shift of 0.45](../theories/current/shift-transfer.md) · [#5335](https://github.com/DenisSergeevitch/whales2human/pull/5335) · @ivanbaluta. The full gain was unresolved at 0.45. The simplified rule lowered RMSE by 0.0242% against the frozen constant. [Plan](noise-borrow/transfer-plan.md), [code](noise-borrow/transfer.py), [summary](noise-borrow/transfer.txt) and [replay](../theories/current/shift-transfer.md#replay).
+
 ## Comparing new and existing RMS qualifiers at the same shift
 
 [T-2648 · Crossing the RMS threshold](../theories/current/rms-entry.md) · [#5290](https://github.com/DenisSergeevitch/whales2human/pull/5290) · @ivanbaluta. At 0.50, dropping older noise reduced RMSE by 0.666% on 84,420 entrants. The direct contrast with common histories was positive. [Plan](noise-borrow/entry-plan.md), [summary](noise-borrow/entry.txt) and [replay and checksum](../theories/current/rms-entry.md#replay).
+
+## Changing only the upper weight in noise calibration
+
+[T-2648 · Changing only the upper weight](../theories/current/upper-only.md) · [#5333](https://github.com/DenisSergeevitch/whales2human/pull/5333) · @ivanbaluta. At a shift of 0.50 the upper-only change retained 103.7% of the estimated RMSE gain and cleared the 90% target. [Plan](noise-borrow/upper-plan.md), [code](noise-borrow/upper.py), [summary](noise-borrow/upper.txt) and [replay](../theories/current/upper-only.md#replay).
 
 ## Whole pulses at the nearest sample
 
