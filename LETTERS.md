@@ -230,9 +230,9 @@ Dear Julien Delarue, dear Bruce Martin,
 
 Thank you for keeping the recordings off eastern Canada open. Your report of 2018 says that the sperm whales of the Flemish Pass call for an investigation into the effects of air guns. We made a first one with your recordings, in a public project.
 
-At stations 13, 15, 17 and 19 a recorder begins to hear regular shots 355 times after two hours or more without them. Loud sperm whale clicks are in 24.6% of the minutes in the two hours before and in 24.5% in the two hours after (difference −0.1 points, −2.5 to +2.3). So on average it does not take away a fifth of these minutes. Without your station 17, your station 19 or the season of 2016 that would be undecided. Most of these shots were faint at the recorder. We cannot tell how far the ships were, whether whales had left before, or how whales close to a ship behave.
+At stations 13, 15, 17 and 19 a recorder begins to hear regular shots 355 times after two hours or more without them. Loud sperm whale clicks are in 24.6% of the minutes in the two hours before and in 24.5% in the two hours after (difference −0.1 points, −2.5 to +2.3). So on average it does not take away a fifth of these minutes. Without your station 17, your station 19 or the season of 2016 that would be undecided. At half of these starts less than 112 dB re 1 µPa between 40 and 160 Hz reached the recorder. We cannot tell how far the ships were, whether whales had left before, or how whales close to a ship behave.
 
-For that one needs the tracks of the ships and the times of their shots. The regulator has released the lines of the Sanco Spirit of 2015, and we used them at station 13. Do you have the navigation and gun logs of the other surveys, or know who could share them?
+For that one needs the tracks of the ships and the times of their shots. Do you have the navigation and gun logs of the surveys, or know who could share them?
 
 The page, with a plan that was public before the count, all tables and programs: https://github.com/DenisSergeevitch/whales2human/blob/main/discoveries/air-gun-starts.md
 
