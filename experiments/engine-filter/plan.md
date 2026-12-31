@@ -63,3 +63,7 @@ Shown beside, no vote: deep and shallow apart, near and far ships apart, with an
 3. [count.py](count.py) and [recount.py](recount.py), which share no line, give the four marks. The result is shown as it comes out.
 
 Rehearsed on known recordings ([rehearsal.csv](rehearsal.csv), [output](rehearsal/count.txt)). The rehearsal shows that the programs run, no more.
+
+---
+
+**Note of 31 December 2026, after the count and the first review ([#5337](https://github.com/DenisSergeevitch/whales2human/pull/5337#issuecomment-8257414000)).** Nothing above this line was changed. One rule was in the program and not in this plan: a known whale line is asked only if its half-minute lies within the ship recording. Without it 5,467 lines are asked instead of 5,014, and the gain is +1.2 (+0.3 to +2.4) instead of +1.3. No verdict changes ([output](close/after_review.txt)).

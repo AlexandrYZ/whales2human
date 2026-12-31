@@ -66,3 +66,7 @@ Shown beside, no vote: the first filter, ships within 500 m and farther off, wit
 3. [count_close.py](count_close.py) and [recount_close.py](recount_close.py), which share no line, give the four marks. The result is shown as it comes out.
 
 Rehearsed on the 11 ships within 1 km of the first test ([list](close-rehearsal.csv), [output](close-rehearsal/count.txt)). The mend was made on that sound, so its numbers are kind to it. The rehearsal shows that the programs run, no more.
+
+---
+
+**Note of 31 December 2026, after the count and the first review ([#5337](https://github.com/DenisSergeevitch/whales2human/pull/5337#issuecomment-8257414000)).** Nothing above this line was changed. One rule was in the program and not in this plan: a known whale line is asked only if its half-minute lies within the ship recording. Without it 5,811 lines are asked instead of 5,561, and the gain is +2.2 (+0.5 to +4.2) instead of +2.3. No verdict changes ([output](close/after_review.txt)).
