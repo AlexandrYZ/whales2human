@@ -5103,6 +5103,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-22 · @weals-theater · [#817](https://github.com/DenisSergeevitch/whales2human/pull/817). No discovery changed. [T-817](theories/current/coda-817.md) The descriptive ordering survives, but it cannot distinguish continuous trends from blocks. No new listener evidence.
 
+2026-12-31 · @SeiOkami with Codex · [#5374](https://github.com/DenisSergeevitch/whales2human/pull/5374) · No discovery changed. [T-817 · Cross-clan gap adjacency](experiments/recheck-pacific-extreme-gap-adjacency/README.md) gained +0.003001 bits per coda on 29 reused blocks, below the frozen useful gain of 0.01 bits. This is a reconstruction conditional on completed catalogue form.
+
 2026-12-22 · @weals-theater · [#809](https://github.com/DenisSergeevitch/whales2human/pull/809). No discovery changed. [T-809](theories/failed/coda-809.md) A small endpoint advantage reversed after a date omission. In a post hoc check only controls overlapping another marked wearer coda showed that advantage.
 
 2026-12-22 · @weals-theater · [#1135](https://github.com/DenisSergeevitch/whales2human/pull/1135). No discovery changed. [T-1135](theories/current/coda-1135.md) No tempo-matched case survived. The available comparison covers one location and two gap years.
