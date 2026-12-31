@@ -310,7 +310,46 @@ def shuffled(folds):
     return np.array(means), np.array(changes)
 
 
+def coverage(label, rows, audit):
+    reasons = Counter((r[3], r[5]) for r in audit)
+    for kind in ("trill", "phee"):
+        print(f"{label} {kind} cue audit " + ", ".join(
+            f"{reason} {count}" for (cue, reason), count in sorted(reasons.items()) if cue == kind))
+    classes = defaultdict(Counter)
+    for row in rows:
+        classes[row.support, row.cue.kind][row.pair] += 1
+    for housing, duration in sorted({row.support for row in rows}):
+        trills = classes[(housing, duration), "trill"]
+        phees = classes[(housing, duration), "phee"]
+        setting_label = "together" if housing else "out"
+        print(f"{label} {setting_label} duration bin {duration}: "
+              f"trill {trills.total()} calls/{len(trills)} pairs, "
+              f"phee {phees.total()} calls/{len(phees)} pairs")
+
+
+def write_evidence(export, audit, rows, records):
+    headers = ("pair", "setting", "cue_line", "cue_animal", "cutoff", "cue_kind", "outcome", "response_lines",
+               "base_no", "base_start", "cue_no", "cue_start",
+               *(f"{model}_{kind}" for model in ("base", "cue") for kind in KINDS),
+               "choice_gain", "onset_gain", "joint_gain")
+    with export.open("w", newline="", encoding="utf-8") as output:
+        writer = csv.writer(output, delimiter="\t")
+        writer.writerow(headers)
+        writer.writerows(records)
+    with export.with_name("exclusions.tsv").open("w", newline="", encoding="utf-8") as output:
+        writer = csv.writer(output, delimiter="\t")
+        writer.writerow(("pair", "setting", "cue_line", "cue_kind", "cutoff", "status"))
+        writer.writerows(audit)
+    with export.with_name("eligible.tsv").open("w", newline="", encoding="utf-8") as output:
+        writer = csv.writer(output, delimiter="\t")
+        writer.writerow(("pair", "setting", "cue_line", "cutoff", "cue_kind", "outcome",
+                         "response_lines", "duration_bin"))
+        writer.writerows((r.pair, r.setting, r.cue.line, str(r.cutoff), r.cue.kind, r.outcome,
+                          ",".join(map(str, r.outcome_lines)), r.columns["duration_bin"]) for r in rows)
+
+
 def score(rows, label, audit, export=None, shuffle=False):
+    coverage(label, rows, audit)
     values, folds, contrasts, informative, records, unsupported = [], [], [], [], [], Counter()
     scored_counts = Counter()
     for pair in range(1, 11):
@@ -348,7 +387,11 @@ def score(rows, label, audit, export=None, shuffle=False):
                                 row.cue.kind, row.outcome, ",".join(map(str, row.outcome_lines)),
                                 *base_start[index], *selected_start[index],
                                 *base_choice[index], *selected_choice[index], *gain[index]))
+    if export:
+        write_evidence(export, audit, rows, records)
     if not values:
+        print(f"{label} supported 0/{len(rows)} across 0 pairs")
+        print(f"{label} unsupported cue trill {unsupported['trill']} phee {unsupported['phee']}")
         print(f"{label} VERDICT INCONCLUSIVE (no common support)")
         return
     means, omit, interval = pair_summary(values)
@@ -363,10 +406,6 @@ def score(rows, label, audit, export=None, shuffle=False):
     for kind in ("trill", "phee"):
         n = scored_counts[kind, False] + scored_counts[kind, True]
         print(f"{label} {kind} cues starts {scored_counts[kind, True]}/{n}")
-    reasons = Counter((r[3], r[5]) for r in audit)
-    for kind in ("trill", "phee"):
-        print(f"{label} {kind} cue audit " + ", ".join(
-            f"{reason} {count}" for (cue, reason), count in sorted(reasons.items()) if cue == kind))
     if shuffle:
         shuffled_scores, change = shuffled(folds)
         beaten = np.count_nonzero(shuffled_scores < means[0])
@@ -380,20 +419,6 @@ def score(rows, label, audit, export=None, shuffle=False):
             verdict = ("HOLDS" if passes and beaten >= 189 and meaningful >= 100
                        else "PREDICTION FAILED")
         print(f"{label} VERDICT {verdict}")
-    if export:
-        headers = ("pair", "setting", "cue_line", "cue_animal", "cutoff", "cue_kind", "outcome", "response_lines",
-                   "base_no", "base_start", "cue_no", "cue_start",
-                   *(f"{model}_{kind}" for model in ("base", "cue") for kind in KINDS),
-                   "choice_gain", "onset_gain", "joint_gain")
-        with export.open("w", newline="", encoding="utf-8") as output:
-            writer = csv.writer(output, delimiter="\t")
-            writer.writerow(headers)
-            writer.writerows(records)
-        with export.with_name("exclusions.tsv").open("w", newline="", encoding="utf-8") as output:
-            writer = csv.writer(output, delimiter="\t")
-            writer.writerow(("pair", "setting", "cue_line", "cue_kind", "cutoff", "status"))
-            writer.writerows(audit)
-
 
 def fixture():
     cue = Call(2, 1, D(40), D(41), "trill")
