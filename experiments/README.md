@@ -12052,6 +12052,10 @@ Expect `primary 714 0.03755979 0.03910743 0.03933636 0.03926387` for B alone, co
 
 [T-2648 · Changing only the upper weight](../theories/current/upper-only.md) · [#5333](https://github.com/DenisSergeevitch/whales2human/pull/5333) · @ivanbaluta. At a shift of 0.50 the upper-only change retained 103.7% of the estimated RMSE gain and cleared the 90% target. [Plan](noise-borrow/upper-plan.md), [code](noise-borrow/upper.py), [summary](noise-borrow/upper.txt) and [replay](../theories/current/upper-only.md#replay).
 
+## A halfway adjustment in 30 fixed fits
+
+[T-2648 · A halfway adjustment in 30 fixed fits](../theories/current/midpoint-panel.md) · [#5393](https://github.com/DenisSergeevitch/whales2human/pull/5393) · @ivanbaluta. The halfway rule beat the simpler rule on average. Its advantage over the full switch remains unresolved. Only fit 22 clearly beat both. [Plan](noise-borrow/mid30-plan.md), [figure](noise-borrow/mid30.svg), [results](noise-borrow/mid30.txt) and [replay](../theories/current/midpoint-panel.md#checks-and-replay).
+
 ## Whole pulses at the nearest sample
 
 [T-2648 · One sample per pulse](nearest-pulse/README.md) · [#4665](https://github.com/DenisSergeevitch/whales2human/pull/4665) · @ivanbaluta. Compare a whole pulse with the same total spread across two samples. [Plan](nearest-pulse/plan.md), [replay without recordings](nearest-pulse/README.md#replay) and [output](nearest-pulse/results.txt). Both patterns from #4653 survived, including at reduced amplitude.
