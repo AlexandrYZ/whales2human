@@ -696,6 +696,7 @@ print("written")
         self.assertEqual([asked("coda-two-dates", *x) for x in (dominica, dialogues, ("S02/pacific_coda_data.csv", {"Date"}))], [True, False, False])
         self.assertEqual([asked("coda-numbers-restart", *x) for x in (dominica, dialogues)], [False, True])
         self.assertEqual([asked("coda-second-tag", *x) for x in (dominica, dialogues)], [True, True])
+        self.assertEqual([asked(f, "S58B/codamd.csv", {"codanum", "focal", "whale"}) for f in ("coda-after-tag-off", "s19a-hour-early")], [True, False])    # in small letters
         self.assertEqual([asked("s06-skipped-seconds", f"S06/{tag}prh10.mat", None) for tag in ("sw15_091a", "sw14_106a")], [True, False])
         self.assertEqual(t.short(["S01/a.csv", "S01/b.csv", "S06/1", "S06/2", "S06/3"]), "S01/a.csv, S01/b.csv, S06 (3 files)")
 

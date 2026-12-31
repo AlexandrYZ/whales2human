@@ -433,8 +433,9 @@ def beside(r, handed, rows, folder):
 
 def shares(row, name, columns, ours):
     """Can this other table have the fault of the row? Not if it has none of the columns that the row names, nor if it is the record of another tag"""
-    named, tag = {*row["field"].split()}, re.search(r"(sw|pm)\d\d_\d{3}[a-z]", name)
-    return (name.split("/")[0] in row["sources"].split() and not (columns and named & {*ours} and not named & columns)
+    named, ours, columns = ({*map(str.lower, names)} for names in (row["field"].split(), ours, columns or ()))
+    tag = re.search(r"(sw|pm)\d\d_\d{3}[a-z]", name)
+    return (name.split("/")[0] in row["sources"].split() and not (columns and named & ours and not named & columns)
             and not (tag and row["recordings"] != "all" and tag[0] not in row["recordings"].split()))
 
 
