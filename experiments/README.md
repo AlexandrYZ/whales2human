@@ -57233,6 +57233,8 @@ Each takes under a minute. Expect 46 hunts, +0.33, p .1944 and `not supported`. 
 
 ## Comparing buzzes within hunts
 
+[Approach by hunt, T-2061](../theories/failed/buzz-hunt-transfer.md) · [Plan](buzz-hunt-transfer/plan.md) · [Output](buzz-hunt-transfer/output.txt). Run `python3 -I experiments/buzz-hunt-transfer/check.py` on the two published summaries. Expect 2/3 selected directions to improve.
+
 [Distance to a fixed depth, T-2061](buzz-distance/README.md) · [Plan](buzz-distance/plan.md) · [Output](buzz-distance/output.txt). On the same S429C input, Python 3.13 and NumPy 2.3.5, expect 440 cases, with two of three selected directions retaining over half of their advantage. For 253c → a the margin is −0.0936 m. The [optional seven-date comparison](buzz-distance/README.md#does-the-reference-depth-itself-stand-out) uses all three parent files and checks the full ±30 m range.
 
 ```sh
