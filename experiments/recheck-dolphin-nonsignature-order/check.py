@@ -119,18 +119,21 @@ def pack(values):
     return sum(value << (16 * index) for index, value in enumerate(values))
 
 
-def order_constraints(trials, include_w):
+def order_constraints(trials, include_w, omit_clean_mean):
     clean = [t for t in trials if not t.flagged]
     total = sum(t.related + t.unrelated for t in trials)
     clean_total = sum(t.related + t.unrelated for t in clean)
     targets = [
         [20],
         allowed_first_sums(40, total, 125, 103),
-        allowed_first_sums(26, clean_total, 144, 123),
+
     ]
     baseline = [
-        0, sum(t.unrelated for t in trials), sum(t.unrelated for t in clean)
+        0, sum(t.unrelated for t in trials)
     ]
+    if not omit_clean_mean:
+        targets.append(allowed_first_sums(26, clean_total, 144, 123))
+        baseline.append(sum(t.unrelated for t in clean))
     all_ranks = twice_ranks(trials)
     clean_ranks = twice_ranks(clean)
     if include_w:
@@ -141,7 +144,9 @@ def order_constraints(trials, include_w):
     deltas = []
     for t in trials:
         difference = t.related - t.unrelated
-        values = [1, difference, difference if not t.flagged else 0]
+        values = [1, difference]
+        if not omit_clean_mean:
+            values.append(difference if not t.flagged else 0)
         if include_w:
             sign = (difference > 0) - (difference < 0)
             values += [sign * ranks.get(t.number, 0)
@@ -216,6 +221,8 @@ def grouped_half(trials, key_deltas, weights):
 
 
 def paired_buckets(trials, key_deltas, targets, weights, split):
+    if not targets:
+        return {}
     left = grouped_half(trials[:split], key_deltas[:split], weights)
     right = grouped_half(trials[split:], key_deltas[split:], weights)
     merged = {}
@@ -260,7 +267,7 @@ def ordered_totals(trials, mask):
     return sum(first_counts), sum(second_counts)
 
 
-def verify_witness(trials, mask, weights, include_w, expected, metric):
+def verify_witness(trials, mask, weights, include_w, omit_clean_mean, expected, metric):
     """Directly recount a witness without consuming grouped summary keys."""
     if mask.bit_count() != 20:
         raise ValueError("Witness has incorrect related-first count")
@@ -269,7 +276,9 @@ def verify_witness(trials, mask, weights, include_w, expected, metric):
         ([t for t in trials if not t.flagged], 144, 123, 189),
     ):
         first, second = ordered_totals(subset, mask)
-        if first not in allowed_first_sums(len(subset), first + second, first_mean, second_mean):
+        check_means = len(subset) == 40 or not omit_clean_mean
+        allowed = allowed_first_sums(len(subset), first + second, first_mean, second_mean)
+        if check_means and first not in allowed:
             raise ValueError("Witness has incorrect order means")
         if include_w:
             differences = []
@@ -293,7 +302,7 @@ def verify_witness(trials, mask, weights, include_w, expected, metric):
         raise ValueError("Witness has incorrect contrast")
 
 
-def summarize(trials, buckets, weights, repetitions, scale, include_w):
+def summarize(trials, buckets, weights, repetitions, scale, include_w, omit_clean_mean):
     total_weight = sum(w for _, w, _ in weights.values())
     total_turns = sum(w * d for _, w, d in weights.values())
     ranges = [[] for _ in range(4)]
@@ -310,7 +319,7 @@ def summarize(trials, buckets, weights, repetitions, scale, include_w):
         if values:
             low, high = min(values), max(values)
             for value, mask in (low, high):
-                verify_witness(trials, mask, weights, include_w, value, index)
+                verify_witness(trials, mask, weights, include_w, omit_clean_mean, value, index)
             metrics[name] = [
                 {"value": str(value), "related_first": [i for i in range(1, 41) if mask & (1 << (i - 1))]}
                 for value, mask in (low, high)
@@ -344,7 +353,7 @@ def dominance(trials, weights):
     return min(magnitude, key=lambda receiver: (-magnitude[receiver], receiver))
 
 
-def run(trials, alternative):
+def run(trials, alternative, omit_clean_mean):
     synthetic_checks()
     if alternative:
         random.Random(5382).shuffle(trials)
@@ -357,11 +366,11 @@ def run(trials, alternative):
     )
     results = {"dominant_receiver": dominant}
     for name, include_w in (("rounded_means", False), ("also_signed_ranks", True)):
-        deltas, targets = order_constraints(trials, include_w)
+        deltas, targets = order_constraints(trials, include_w, omit_clean_mean)
         mode = {}
         for label, (weights, receivers, scale) in candidates:
             buckets = paired_buckets(trials, deltas, targets, weights, 19 if alternative else 20)
-            mode[label] = summarize(trials, buckets, weights, receivers, scale, include_w)
+            mode[label] = summarize(trials, buckets, weights, receivers, scale, include_w, omit_clean_mean)
         results[name] = mode
     return results
 
@@ -401,6 +410,8 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("article", type=Path)
     parser.add_argument("--alternative", action="store_true")
+    parser.add_argument("--omit-clean-mean", action="store_true",
+                        help="exploratory: omit only the inconsistent clean order means")
     parser.add_argument("--json", type=Path)
     parser.add_argument("--cases", type=Path)
     parser.add_argument("--normalized", type=Path)
@@ -410,7 +421,9 @@ def main():
     print(f"normalized Table 1 SHA-256: {sha256(normalized.encode('utf-8')).hexdigest()}", flush=True)
     if args.normalized:
         args.normalized.write_bytes(normalized.encode("utf-8"))
-    results = run(trials, args.alternative)
+    if args.omit_clean_mean:
+        print("Exploratory: omitted the unflagged-order mean constraint", flush=True)
+    results = run(trials, args.alternative, args.omit_clean_mean)
     compact(results)
     if args.json:
         args.json.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
