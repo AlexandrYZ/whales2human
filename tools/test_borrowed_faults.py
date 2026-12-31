@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 import tempfile
@@ -24,6 +25,16 @@ parser.add_argument("table")
 parser.add_argument("--out")
 args = parser.parse_args()
 """
+OPENED, WATCH = [], [False]
+
+
+def note(event, args):
+    """Python calls this before it opens a file or lists a folder, whoever asks for it."""
+    if WATCH[0] and event in ("open", "os.scandir", "os.listdir"):
+        OPENED.append(args[0])
+
+
+sys.addaudithook(note)
 
 
 class Borrowed(unittest.TestCase):
@@ -41,7 +52,13 @@ class Borrowed(unittest.TestCase):
     def ask(self, path, parent=None, source=(), against=None, folder=()):
         text = Path(path).read_text(encoding="utf-8")
         args = argparse.Namespace(parent=str(parent) if parent else None, source=list(source), against=against or self.dir / "old", folder=list(folder))
-        return "\n".join(bf.report(Path(path).resolve(), bf.Program(text), args))
+        OPENED.clear()
+        WATCH[0] = True
+        try:
+            return "\n".join(bf.report(Path(path).resolve(), bf.Program(text), args))
+        finally:
+            WATCH[0] = False
+            self.opened = {os.path.realpath(p) for p in OPENED if isinstance(p, (str, os.PathLike))}
 
     def test_a_faulty_variant_is_asked_about_both_planted_faults(self):
         out = self.ask(TRIAL / "without-1.py", TRIAL / "start.py")
@@ -111,11 +128,20 @@ class Borrowed(unittest.TestCase):
         self.addCleanup(setattr, bf, "ROOT", bf.ROOT)
         bf.ROOT = self.dir / "repo"
 
-    def closed(self, mine, folder=()):
-        out = self.ask(mine, folder=folder)
+    def closed(self, mine):
+        """Nothing in the private folder is opened or listed, and nothing of it is in the report."""
+        out = self.ask(mine, against=bf.ROOT / "experiments")
+        self.assertIn(str(bf.ROOT / "experiments/inputs.sha256"), self.opened)          # the watch works
+        self.assertEqual([p for p in self.opened if p.startswith(str(self.dir / "private"))], [])
         self.assertIn("Tables: unknown", out)
         self.assertNotIn("S19A", out)
         self.assertNotIn("coda-ipi-of-others", out)
+        return out
+
+    def allowed(self, mine):
+        out = self.ask(mine, folder=[self.dir / "private"], against=bf.ROOT / "experiments")
+        self.assertIn(str(self.dir / "private/secret.py"), self.opened)
+        self.assertIn("coda-ipi-of-others, through secret.py", out)
         return out
 
     def test_a_path_that_leaves_the_repository(self):
@@ -123,11 +149,11 @@ class Borrowed(unittest.TestCase):
         for name in ("../../private/secret.py", str(self.dir / "private/secret.py")):
             mine = self.write("repo/experiments/mine.py", f'import runpy\nrunpy.run_path("{name}")\n')
             self.assertIn(f"NOT read, outside the repository: {name}.", self.closed(mine))
-            self.assertIn("coda-ipi-of-others, through secret.py", self.ask(mine, folder=[self.dir / "private"]))
+            self.allowed(mine)
         for name in ("../../private", str(self.dir / "private")):          # a folder for imports
             mine = self.write("repo/experiments/mine.py", f'import sys\nsys.path.insert(0, "{name}")\nimport secret\n')
             self.closed(mine)
-            self.assertIn("coda-ipi-of-others, through secret.py", self.ask(mine, folder=[self.dir / "private"]))
+            self.allowed(mine)
 
     def test_a_module_that_leaves_the_repository(self):
         self.repository()
@@ -146,20 +172,23 @@ class Borrowed(unittest.TestCase):
         self.assertIn("NOT read, outside the repository: shelf/secret.py.", self.closed(self.write("repo/experiments/mine.py", 'print("shelf/secret.py")\n')))
         mine = self.write("repo/experiments/mine.py", 'import sys\nsys.path.insert(0, "shelf")\nimport secret\n')
         self.closed(mine)
-        self.assertIn("coda-ipi-of-others, through secret.py", self.ask(mine, folder=[self.dir / "private"]))
-        (self.dir / "repo/experiments/ring.py").unlink()               # the search for a parent stops at a ring
-        self.write("private/secret.py", "a = 1\nb = 2\nc = 3\nd = 4\ne = 5\nf = 6\n")
-        mine = self.write("repo/experiments/mine.py", "a = 1\nb = 2\nc = 3\nd = 4\ne = 5\nf = 6\n")
-        self.assertIn("Parent: unknown", self.ask(mine, against=self.dir / "repo/experiments"))
+        self.allowed(mine)
+        body = "a = 1\nb = 2\nc = 3\nd = 4\ne = 5\nf = 6\n"                 # the search for a parent meets the link too
+        self.write("private/secret.py", body)
+        mine = self.write("repo/experiments/mine.py", body)
+        self.assertIn("Parent: unknown", self.closed(mine))
+        self.write("repo/experiments/twin.py", body)
+        self.assertIn("experiments/twin.py: your lines", self.closed(mine))
 
     def test_a_program_outside_the_repository(self):
         """Only the program itself was named, not what lies beside it."""
         self.repository()
         mine = self.write("private/mine.py", "import secret\n")
-        self.assertIn("Modules beside your program were NOT read", self.closed(mine))
-        out = self.ask(mine, folder=[self.dir / "private"])
-        self.assertIn("coda-ipi-of-others, through secret.py", out)
-        self.assertNotIn("NOT read", out)
+        out = self.ask(mine, against=bf.ROOT / "experiments")
+        self.assertIn("Modules beside your program were NOT read", out)
+        self.assertNotIn("S19A", out)
+        self.assertEqual([p for p in self.opened if p.startswith(str(self.dir / "private"))], [str(mine)])
+        self.assertNotIn("NOT read", self.allowed(mine))
 
     def test_no_note_for_an_address_or_a_long_string(self):
         self.repository()
@@ -203,6 +232,16 @@ class Borrowed(unittest.TestCase):
             bf.version("HEAD:old/none.py", self.dir)
         with self.assertRaises(SystemExit):
             bf.version("--output=x:old/a.py", self.dir)
+        with tempfile.TemporaryDirectory() as far:                      # now a link that leads out of the repository
+            Path(far, "a.py").write_text("far = 1\n", encoding="utf-8")
+            (self.dir / "old/a.py").unlink()
+            try:
+                (self.dir / "old/a.py").symlink_to(Path(far, "a.py"))
+                self.assertEqual(bf.version("HEAD:old/a.py", self.dir), (body, ""))
+                (self.dir / "old/a.py").unlink()
+            except OSError:
+                pass                                                    # no links here
+        self.write("old/a.py", body.replace("row['Date']", "parse(row['Date'])"))
         root, bf.ROOT = bf.ROOT, self.dir
         try:
             (self.dir / "experiments").mkdir()

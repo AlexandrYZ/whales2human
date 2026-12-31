@@ -16,7 +16,7 @@ python3 -I tools/borrowed_faults.py ../draft/score.py --folder ../draft         
 
 It reads programs as text, runs none, needs no network and writes nothing. Python 3.9 or later, about 5 seconds.
 
-**What your code names is opened only inside this repository,** or inside a folder that you allow with `--folder`. Links are followed before this is decided. The tool names the paths to programs that it did not open for this reason.
+**What your code names is opened only inside this repository,** or inside a folder that you allow with `--folder`. Links are followed before this is decided. The search for a parent opens no link that leads out of `experiments/` either. The tool names the paths to programs that it did not open for this reason.
 
 | It shows | How to read it |
 | --- | --- |

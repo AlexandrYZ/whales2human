@@ -152,8 +152,8 @@ def version(name: str, root: Path) -> tuple[str, str | None]:
     done = subprocess.run(["git", "-C", str(root), "show", f"{commit}:{file}"], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
     if done.returncode:
         raise SystemExit(f"Error: git does not have {name} ({done.stderr.strip()[:200]})")
-    now = root / file
-    return done.stdout, now.read_text(encoding="utf-8", errors="replace") if now.is_file() else ""
+    now = within(root / file, [root.resolve()])
+    return done.stdout, now.read_text(encoding="utf-8", errors="replace") if is_kind(now, Path.is_file) else ""
 
 
 def spans(numbers) -> str:
@@ -206,8 +206,7 @@ def report(path: Path, mine: Program, args) -> list[str]:
         parents = [(args.parent, Program(text), now)]
         out.append(f"Parent: {args.parent}, named by you.")
     else:
-        hits = pws.stdlib_clone_scan(path, args.against, LEAD, 1000)
-        for hit in [h for h in hits if within(Path(h["file"]), [args.against.resolve()])][:3]:        # no links that lead out
+        for hit in pws.stdlib_clone_scan(path, args.against, LEAD, 3):          # opens no link that leads out of there
             parents.append((hit["file"], Program(Path(hit["file"]).read_text(encoding="utf-8", errors="replace")), None))
         out.append("Parent: unknown. No program shares enough lines. If you had one in mind, name it with --parent." if not parents else
                    "Parent: not named. These programs share lines with yours. That is a lead and no proof that you copied from them:")
