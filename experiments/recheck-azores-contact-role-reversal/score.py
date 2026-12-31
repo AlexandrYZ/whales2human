@@ -69,6 +69,11 @@ def worksheet(path):
 
 
 def seconds(value):
+    if ":" not in value:
+        stamp = float(value) * 86400
+        if not 0 <= stamp < 86400 or abs(stamp - round(stamp)) > 0.001:
+            raise ValueError(value)
+        return round(stamp)
     parts = [int(x) for x in value.split(":")]
     if len(parts) not in (2, 3) or any(not 0 <= x < 60 for x in parts[1:]):
         raise ValueError(value)
