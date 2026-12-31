@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4812 · Within-segment ICI IQR vs. segment duration in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-ici-iqr-vs-dur.md) · [Frozen plan](s429c-seg-ici-iqr-vs-dur/plan.md) · [Score](s429c-seg-ici-iqr-vs-dur/score.py) · [Independent check](s429c-seg-ici-iqr-vs-dur/check.py) · [PR #4812](https://github.com/DenisSergeevitch/whales2human/pull/4812)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-ici-iqr-vs-dur/score.py --self-test
+python3 experiments/s429c-seg-ici-iqr-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-ici-iqr-vs-dur.json"
+python3 experiments/s429c-seg-ici-iqr-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-ici-iqr-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0022` (`p=0.9556`, `96` units, `1170` items), `CHECK_PASS max_diff=6.939e-18`.
+
 ### T-4811 · Within-coda interval CV vs. click count in Mediterranean codas (S782M) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s782m-cv-vs-nclicks.md) · [Frozen plan](s782m-cv-vs-nclicks/plan.md) · [Score](s782m-cv-vs-nclicks/score.py) · [Independent check](s782m-cv-vs-nclicks/check.py) · [PR #4811](https://github.com/DenisSergeevitch/whales2human/pull/4811)
