@@ -101,7 +101,9 @@ def whales():
     # The first screens of the page, no proof of a sperm whale
     w["likely"] = w.kind.ne("other") & w.fit.ge(70) & ~w.double & ~w.propeller
     w["paced"] = w.likely & w.uneven.between(0.5, 10, inclusive="left") & w.steady.ge(60)
-    w["pulses_doubt"] = w.kind.ne("sperm") | w.double
+    # experiments/whale-minutes/spacings.md: such short ones do not clearly repeat in the next hours at the entrance of the Gulf of Maine
+    short = w.recorder.isin(["2022", "2023", "2024"]) & w.pulses.lt(3.3)
+    w["pulses_doubt"] = w.kind.ne("sperm") | w.double | w.propeller | short
     w["up_doubt"] = w.recorder.isin(UP_DOUBT) | (w.recorder.eq("BLE2018-384") & w.day.between("20191028", "20191104"))
     w["compass"] = _compass(w)
     return w

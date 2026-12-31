@@ -81,6 +81,11 @@ class WhaleMinutes(unittest.TestCase):
         self.assertLessEqual(set(listed), lost)
         self.assertEqual((len(lost - set(listed)), lost - set(listed) <= ships), (3, True))
 
+    def test_short_spacings_at_the_entrance_are_in_doubt(self):
+        some = self.w[self.w.recorder.isin(["2022", "2023", "2024"]) & self.w.pulses.notna()]
+        self.assertEqual((len(some), int(some.pulses_doubt[some.pulses < 3.3].sum())), (3647, 571))
+        self.assertTrue((some.pulses_doubt[some.pulses >= 3.3] == (some.kind.ne("sperm") | some.propeller)[some.pulses >= 3.3]).all())
+
     def test_propellers(self):
         whales = self.w.assign(month=self.w.day.str[:6])
         march = whales[whales.recorder.eq("AE22023-705") & whales.month.eq("202303")]

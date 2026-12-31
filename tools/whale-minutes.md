@@ -41,7 +41,7 @@ for name in ("usable", "fits"):              # share of the hours with a whale, 
 | `compass` | degrees from true north, clockwise. The estimated standard error of north is 0.4 to 3 degrees, but [one ship](../theories/current/ble-departure-bearing.md) stood 20 degrees off. Empty where [no ship tells where north is](whale-north.md). The four mirrored recorders are turned round here, but not in `bearing`, `turn` and `side` |
 | `to_east`, `to_north` in `minutes` | the place of the whale, m from the recorder. Empty without a `compass` or a `range` |
 | `up_doubt` | this recorder leans or may lean, and the tables do not know by how much. Do not trust `height`, `depth` and `range` here ([whales](#which-way-is-up-some-published-directions-were-wrong), [ships](whale-north.md#which-recorders-lean-every-ship-tells-near-or-far)) |
-| `pulses_doubt` | `pulses` may be no size of a sperm whale: another kind of day, or a double click. Not marked yet: at `2022`, `2023` and `2024` spacings under 3.3 ms are no reliable size ([#5144](https://github.com/DenisSergeevitch/whales2human/pull/5144), open) |
+| `pulses_doubt` | `pulses` may be no size of a sperm whale: another kind of day, a double click, a propeller, or one of the 571 spacings under 3.3 ms at `2022`, `2023` and `2024`, which [do not clearly repeat](../experiments/whale-minutes/spacings.md) in the next hours |
 | `kind`, `double` | [below](#are-they-all-sperm-whales). `kind` is empty for the 22 days that were `sperm` by the double click or by propellers alone |
 | `track`, `time`, `day`, `place`, `fit` | a name for the row that is unique in all files, begin of the recording, and what the other files say about it |
 | `track_a`, `track_b` in `pairs` | the `track` of both, to join them with `whales` |
