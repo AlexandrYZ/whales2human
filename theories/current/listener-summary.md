@@ -82,6 +82,8 @@
 
 **Next pursuit depth.** On five other pairs outside the Mediterranean trio, [the first buzz beyond B’s range](../failed/buzz-frontier.md) beat B’s visited edge twice in 26 forecasts. Both approaches began before the rapid clicks on the proposed clocks. Look for arrivals while B is moving away.
 
+**Shorter repeats on other pairs, 31 December 2026.** The [Speed transfer](../../experiments/speed-transfer/README.md) lost at nominal timing on 83 calls. Both dates allow either sign within their camera margins. On 114 rotating labels by one call beat the actual labels across the range.
+
 **Companion coda and vertical gap, 29 December 2026.** The gap closed by at least 10 m in 41 of 57 deep, separated windows on three reused Dominica dates. Continuing both animals' pre-coda movements also crossed 10 m in every one. Measure each wearer's own movement against its preceding trajectory and verify sound arrival on new synchronized tags. [T-4219 attribution audit](../../experiments/deep-coda-gap-attribution/README.md)
 
 **Thirty seconds before the first click, 31 December 2026.** On those same three dates, [Advance forecasts](../../experiments/pre-coda-closure/README.md) using both previous trajectories classified 41 closures and 16 non-closures at nominal alignment. The average absolute error in the amount was 26.61 m. A different allowed camera offset can produce a false alarm. The windows are selected retrospectively. See [the two clock exceptions](../../experiments/pre-coda-closure/audit.txt) and [#5245](https://github.com/DenisSergeevitch/whales2human/pull/5245).

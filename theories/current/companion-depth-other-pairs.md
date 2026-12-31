@@ -49,6 +49,17 @@ Clock coverage also removed calls before matching. All 35 Focal codas of 106b ma
 
 That the listener heard the coda. That Focal names the animal. A word or a translation. A causal effect of the sound. A confirmation of T-4057: these pairs were not used to choose that rule, but the dates are not new. Relaxing the gap, the depth gate or the matching bands on these same encounters would not be a new test.
 
+## Five-second companion speed
+
+31 December 2026, @TeaOwl with Codex, [#5424](https://github.com/DenisSergeevitch/whales2human/pull/5424).
+The [Speed transfer](../../experiments/speed-transfer/README.md) uses five-click repeats without a depth-gap
+screen. 106 has no eligible repeat with full coverage. On 114
+and 100 the companion's own change beats mixing in the caller's
+after a shorter repeat at nominal timing. Both comparisons can
+reverse within camera margins. Rotating the flag one call beats
+the actual labels throughout the 114 range. The original question
+about a ten-metre gap stays open.
+
 ## Next test
 
 The frozen rule needs pairs where both whales are deep, at least 10 m apart in depth, and often enough in that same joint state that 8 quiet matches exist. New synchronized dates, not another cutoff on 106, 114, 100 or the four T-4057 pairs.
