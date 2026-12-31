@@ -23,6 +23,7 @@ import difflib
 import hashlib
 import importlib.util
 import io
+import itertools
 import json
 import os
 import re
@@ -58,9 +59,11 @@ LISTS = {                                                          # lists in th
 
 
 KEPT = "[kept] "                                                   # in the log of a run, before a file of an earlier run that it reads
-ENGINE, ENGINES = "[engine] ", ("duckdb", "polars", "pyarrow.csv")   # these open a table past Python
+ENGINE = "[engine] "                                               # the same, before a module that opens files past Python
+ENGINES = ("duckdb", "polars", "h5py", "tables.hdf5extension", "netCDF4", "pyarrow.csv", "pyarrow.dataset", "pyarrow.feather", "pyarrow.parquet")
 STARTS = ("os.system", "os.exec", "os.posix_spawn", "pty.spawn")   # tools/rerun.py notes subprocess, these start another program as well
-NO_DATA = ("/dev", "/etc", "/private/etc", "/lib", "/proc", "/sys", "/usr", "/System", "/Library", "~/Library", "~/.cache", "~/.config", "~/.local", "~/.matplotlib")
+NO_DATA = ("/dev", "/etc", "/private/etc", "/lib", "/proc", "/sys", "/usr", "/System", "/Library", "~/Library/Fonts", "~/.matplotlib", "~/.cache/matplotlib",
+           "~/.cache/fontconfig", "~/.config/matplotlib", "/var/db/timezone")      # what Python and Matplotlib read there is no data
 
 
 def module(path):
@@ -98,11 +101,15 @@ def child(log, hashes, swap, program, *arguments):
         builtins.open = io.open = opened
         os.open = lambda path, *a, **k: low(copy(path), *a, **k)
     log_to = low(log, os.O_WRONLY | os.O_APPEND)
-    atexit.register(lambda: [os.write(log_to, f"{ENGINE}{name}\n".encode()) for name in ENGINES if name in sys.modules])
+    atexit.register(lambda: [os.write(log_to, f"{ENGINE}{name.split('.')[0]}\n".encode()) for name in ENGINES if name in sys.modules])
 
     def hook(event, args):
         if event in STARTS:
             os.write(log_to, b"[another program]\n")
+        elif event == "socket.connect" and isinstance(args[1], tuple):                         # a socket on this computer has a path instead
+            os.write(log_to, b"[network]\n")
+        elif event == "sqlite3.connect" and (base := os.fsdecode(args[0]).removeprefix("file:").split("?")[0]) not in ("", ":memory:"):
+            os.write(log_to, os.fsencode(os.path.abspath(base)) + b"\n")
         path = args[1] if event == "os.rename" else args[0] if event == "open" else None
         if isinstance(path, (str, bytes, os.PathLike)):
             name = os.path.abspath(os.fsdecode(path))
@@ -190,11 +197,15 @@ def next_one(rows, group, names):
 
 
 def wearer(rows):
-    """the wearer and whale 2 change places. The voices stay apart as they were"""
-    own = {r["Tag"]: r["IDN"] for r in rows if r["Whale"] == "1"}
+    """In each conversation whale 1 becomes 2, whale 2 becomes 3 and so on, and the last one becomes the wearer. The voices stay apart as they were"""
+    own, most = {r["Tag"]: r["IDN"] for r in rows if r["Whale"] == "1"}, collections.defaultdict(lambda: 2)
+    talk = lambda r: (r["Tag"], r["Bout"])
     for r in rows:
-        if r["Focal"] and r["Whale"] in ("1", "2"):
-            r["Focal"], r["Whale"], r["IDN"] = ("0.0", "2", "0") if r["Whale"] == "1" else ("1.0", "1", own.get(r["Tag"], "0"))
+        most[talk(r)] = max(most[talk(r)], int(r["Whale"]))
+    for r in rows:
+        if r["Focal"]:
+            last_one = int(r["Whale"]) == most[talk(r)]
+            r.update(dict(Focal="1.0", Whale="1", IDN=own.get(r["Tag"], "0")) if last_one else dict(Focal="0.0", Whale=str(int(r["Whale"]) + 1), IDN="0"))
 
 
 def a_wearer(rows):
@@ -230,19 +241,20 @@ def skipped_seconds(rows):
 
 
 def shared_clicks(rows):
-    """the mark that two codas share comes 4 ms later in the second of them"""
+    """the mark that two codas share comes 2 ms earlier in the first of them and 2 ms later in the second"""
     with open(ROOT / "tools/shared-clicks.csv", encoding="utf-8", newline="") as f:
-        shared = [(int(r["other_line"]), int(r["other_click"])) for r in csv.DictReader(f) if r["table"] == "S19A"]
+        shared = [(int(r[line]), int(r[click]), by) for r in csv.DictReader(f) if r["table"] == "S19A"
+                  for line, click, by in (("line", "click", -.002), ("other_line", "other_click", .002))]
     at = {r["#"]: r for r in rows}
-    for line, click in shared:
+    for line, click, by in shared:
         r, last = at[line], int(at[line]["nClicks"])
-        for k, change in ((click - 1, .004), (click, -.004)):
+        for k, change in ((click - 1, by), (click, -by)):
             if 1 <= k < last:
                 r[f"ICI{k}"] = repr(float(r[f"ICI{k}"]) + change)
         if click == 1:
-            r["TsTo"] = f"{float(r['TsTo']) + .004:.7f}"
+            r["TsTo"] = f"{float(r['TsTo']) + by:.7f}"
         if click in (1, last):
-            r["Duration"] = repr(float(r["Duration"]) + (.004 if click == last else -.004))
+            r["Duration"] = repr(float(r["Duration"]) + (by if click == last else -by))
 
 
 def changes(rows):
@@ -271,8 +283,12 @@ def changes(rows):
 
 
 class Table:
-    def __init__(self, paths):
+    def __init__(self, paths, opened=()):
+        """paths: the published table. opened: what else the program opens, as one of the LISTS may be there under another name"""
         self.paths, self.data = paths, Path(paths[0]).read_bytes()
+        lists = {(ROOT / name).read_bytes(): name for name in LISTS}
+        self.lists = {os.path.realpath(ROOT / name): name for name in LISTS} | {
+            os.path.realpath(n): lists[data] for n in opened if os.path.isfile(n) and os.path.getsize(n) in {*map(len, lists)} and (data := Path(n).read_bytes()) in lists}
         self.text = self.data.decode("utf-8").splitlines()
         reader = csv.DictReader(io.StringIO(self.data.decode("utf-8"), newline=""))
         self.rows = [{**r, "#": n, "from": n} for n, r in enumerate(reader, 2)]
@@ -292,12 +308,15 @@ class Table:
             line = io.StringIO()
             csv.DictWriter(line, self.fields, lineterminator="", extrasaction="ignore").writerow(r)
             text.append(self.text[r["#"] - 1] if r == old.get(r["#"]) else line.getvalue())
-        copy = Path(folder) / Path(self.paths[0]).name
-        copy.write_bytes(("\n".join(text) + "\n").encode("utf-8"))
+        copy, data = Path(folder) / Path(self.paths[0]).name, ("\n".join(text) + "\n").encode("utf-8")
+        if changes and data == self.data:
+            raise ValueError("this repair leaves the table as it is, so tools/try_faults.py has a fault of its own")
+        copy.write_bytes(data)
         swap = dict.fromkeys(self.paths, str(copy))
         place = {r["#"]: n for n, r in enumerate(rows, 2) if r["#"]}
         if place != {n: n for n in old}:
-            swap |= {os.path.realpath(ROOT / name): self.follow(name, columns, place, folder) for name, columns in LISTS.items()}
+            new = {name: self.follow(name, columns, place, folder) for name, columns in LISTS.items()}
+            swap |= {path: new[name] for path, name in self.lists.items()}
         return swap, {hashlib.new(k, Path(new).read_bytes()).hexdigest(): hashlib.new(k, Path(old).read_bytes()).hexdigest() for old, new in swap.items() for k in KINDS}
 
     def follow(self, name, columns, place, folder):
@@ -327,8 +346,8 @@ class Runs:
         self.command = [command[0], *(x.replace("{out}", str(self.out)) for x in command[1:])]
 
     def __call__(self, swap=None, hashes=None, fast=False, limit=None):
-        """How the run ended, what the program printed, the files that it opened and the text of those that it wrote. With a fast clock a running time
-        that the program prints is another one, also if the run takes as long as the one before"""
+        """How the run ended, what the program printed, the files that it opened and the text of those that it wrote, with what it says on stderr among them.
+        With a fast clock a running time that the program prints is another one, also if the run takes as long as the one before"""
         if self.out.exists():
             shutil.rmtree(self.out)
         self.out.mkdir()
@@ -347,7 +366,7 @@ class Runs:
                     raise
                 out, err = "", f"no end after {limit or self.limit:g} s"
         self.n += 1
-        opened, files = {*(self.folder / "log").read_text(encoding="utf-8", errors="surrogateescape").splitlines()}, {}
+        opened, files = {*(self.folder / "log").read_text(encoding="utf-8", errors="surrogateescape").splitlines()}, {"stderr": err}
         for path in (Path(n) for n in sorted(opened) if n.startswith(os.sep) and not n.startswith("/dev/")):
             own = self.folder in path.parents
             if (not own or self.out in path.parents) and path.suffix != ".pyc" and path.is_file() and path.stat().st_mtime_ns > stamp:
@@ -372,24 +391,43 @@ class Runs:
         return wrong
 
 
-def beside(r, copies, rows, folder):
-    """What the program read besides the table in this run. First {SOURCE/FILE: its columns, or None if it is no csv} for the other published tables that
-    have faults on the list. Then the files that are no published table, no program and no list that goes with the copy: the table may be in them"""
-    pins, sources = {}, {s for r in rows for s in r["sources"].split()}
-    for name in ("experiments/inputs.sha256", "tools/sources.sha256"):
-        pins.update(line.split("  ", 1) for line in (ROOT / name).read_text(encoding="utf-8").splitlines() if "  " in line)
+def shown(path):
+    """The path inside the repository. Of a file elsewhere only its name and its folder, as a report is often passed on"""
+    path = Path(path)
+    return str(path.relative_to(ROOT)) if ROOT in path.parents else "/".join(("…", *path.parts[-2:]))
+
+
+def published():
+    """{hash: {source: SOURCE/FILE}} from all lists of hashes in this repository. Only the files of the sources have such names there, so what somebody made
+    from them is not among these. That holds for S19A as well: whatever has its name and is not the table was made from it"""
+    sources = {*re.findall(r"(?m)^## (S[\w-]*)", (ROOT / "SOURCES.md").read_text(encoding="utf-8"))} - {"S19A"}
+    pins = collections.defaultdict(dict)
+    for path in sorted(p for part in ("experiments", "tools") for p in (ROOT / part).rglob("*.sha256")):
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            digest, name, *_ = [*line.split("  "), ""]
+            if name.split("/")[0] in sources and "/" in name:
+                pins[digest].setdefault(name.split("/")[0], name)
+    return pins
+
+
+def beside(r, handed, rows, folder):
+    """What the program read in this run besides what the tool hands to it. First {SOURCE/FILE: its columns, or None if it is no csv} for the other published
+    tables that have faults on the list. Then the files that are no published table and no program: the table may be in them"""
+    pins, sources = published(), {s for r in rows for s in r["sources"].split()}
     no_data = [Path(os.path.realpath(os.path.expanduser(p))) for p in (*NO_DATA, sys.prefix, sys.base_prefix, site.getusersitepackages(), folder)]
-    skip, found, others = {*copies, *(os.path.realpath(p) for p in (*r["files"], *(ROOT / name for name in LISTS)))}, {}, []
+    skip, found, others = {*handed, *map(os.path.realpath, r["files"])}, {}, []
     for path in sorted({Path(os.path.realpath(n)) for n in r["opened"] if n.startswith(os.sep) and os.path.isfile(n)}):
         if (str(path) in skip or path.suffix in (".py", ".so", ".sha256") or "__pycache__" in path.parts or any(p in path.parents for p in no_data)
-                or not 0 < path.stat().st_size < 1e8):
+                or not path.stat().st_size):
             continue
-        data = path.read_bytes()
-        name = pins.get(hashlib.sha256(data).hexdigest())
-        if not name:
-            others.append(str(path.relative_to(ROOT) if ROOT in path.parents else path))
-        elif name.split("/")[0] in sources:
-            found[name] = {*next(csv.reader([data.split(b"\n", 1)[0].decode("utf-8-sig").strip()]))} if name.endswith(".csv") else None
+        with open(path, "rb") as f:
+            names = pins.get(hashlib.file_digest(f, "sha256").hexdigest())
+            f.seek(0)
+            if not names:
+                others.append(shown(path))
+            for name in (n for s, n in (names or {}).items() if s in sources):
+                f.seek(0)
+                found[name] = {*next(csv.reader([f.readline().decode("utf-8-sig").strip()]))} if name.endswith(".csv") else None
     return dict(sorted(found.items())), others
 
 
@@ -444,9 +482,11 @@ def last(r):
 
 def differ(rerun, plain, new, again):
     """Pairs of lines that differ, without the lines that differ between the two runs on the published table as well"""
-    pairs, (a, b, c) = [], (rerun.texts(r) for r in (plain, new, again))
+    pairs, (a, b, c), times = [], (rerun.texts(r) for r in (plain, new, again)), again.get("times")
     for name in sorted({*a, *b}):
         x, y, z = (rerun.lines(flat(t.get(name, ""))) for t in (a, b, c))
+        if times:
+            x, y, z = ([untimed(rerun, line, times) for line in side] for side in (x, y, z))
         if len(x) == len(y) == len(z):
             pairs += [(p, q) for p, q, r in zip(x, y, z) if p != q and p == r]
             continue
@@ -471,10 +511,19 @@ def aligned(rerun, p, q):
 
 
 def timed(rerun, p, q):
-    """Do the lines of the two runs on the published table differ only by a running time? In the second, with the fast clock, it is some ten times as long"""
-    numbers = [[float(n) for n in rerun.NUMBER.findall(line)] for line in (p, q)]
-    return (shape(rerun, p) == shape(rerun, q) and re.search(r"(?i)(?<![a-z])(s|secs?|seconds?|ms|mins?|minutes?|h|hours?|took|elapsed|runtime|time)(?![a-z])", p.replace("_", " "))
-            is not None and all(u == v or u == 0 < v or 2 <= v / u <= 40 for u, v in zip(*numbers)))
+    """The places of the running times among the numbers of a line, if the two runs on the published table differ there by nothing else. In the second, with
+    the fast clock, a running time is some ten times as long"""
+    numbers = [*zip(*([float(n) for n in rerun.NUMBER.findall(line)] for line in (p, q)))]
+    named = re.search(r"(?i)(?<![a-z])(s|secs?|seconds?|ms|mins?|minutes?|h|hours?|took|elapsed|runtime|time)(?![a-z])", p.replace("_", " "))
+    if named and shape(rerun, p) == shape(rerun, q) and all(u == v or u == 0 < v or u and 2 <= v / u <= 40 for u, v in numbers):
+        return {n for n, (u, v) in enumerate(numbers) if u != v}
+    return set()
+
+
+def untimed(rerun, line, times):
+    """The line without its running times. The places are known by what the line says, so the rest of it can still be compared"""
+    places, n = times.get(shape(rerun, line)), itertools.count()
+    return rerun.NUMBER.sub(lambda m: "…" if next(n) in places else m[0], line) if places else line
 
 
 def words(rerun, line):
@@ -529,22 +578,28 @@ def compared(rerun, plain, again):
     """What two runs on the published table show about the comparison: notes for the report, and the reasons why a fault that changes nothing is not settled"""
     both, notes, doubts = {*rerun.texts(plain)} & {*rerun.texts(again)}, [], []               # the files that both wrote. "" is what they printed
     first, second = ({**r, "files": {n: x for n, x in r["files"].items() if rerun.TEMP.sub("tmp", n) in both}} for r in (plain, again))
-    apart = differ(rerun, first, second, first)                    # all lines there that are not the same in the two
-    chance = [two for two in apart if not timed(rerun, *two)]
-    if sum(line.strip() != "" for x in rerun.texts(first).values() for line in rerun.lines(flat(x))) <= sum(p.strip() != "" for p, _ in apart):
+    apart, times = differ(rerun, first, second, first), collections.defaultdict(set)           # all lines there that are not the same in the two
+    for two in apart:
+        times[shape(rerun, two[0])] |= timed(rerun, *two)
+    again["times"] = times = {line: places for line, places in times.items() if places}
+    chance = differ(rerun, first, second, first | dict(times=times))
+    if sum(line.strip() != "" for x in rerun.texts(first).values() for line in rerun.lines(flat(x))) <= sum(p.strip() != "" for p, _ in chance):
         sys.exit("The program prints nothing, and writes nothing to a file that Python opens, that is the same in two runs. So there is nothing to compare. Nothing was tried.")
-    if times := len(apart) - len(chance):
-        notes.append(f"Running times are left out, here {times} line{'s' * (times > 1)}.")
+    if left := len(apart) - len(chance):
+        notes.append(f"Running times are left out, here in {left} line{'s' * (left > 1)}.")
     if chance:
         doubts.append("{} of its lines differ between two runs on the published table, and not as a running time does. They are left out:\n      {}\n   -> {}\n"
                       "      Do: give the program a fixed seed, or leave the time of day out, and try again".format(len(chance), *cut(*chance[0])))
     if kept := sorted({n.removeprefix(KEPT) for n in again["opened"] if n.startswith(KEPT)} | plain["files"].keys() - first["files"].keys()):
-        doubts.append(f"its second run did not write this again, or read it before that, so a repair may not reach it:\n      {', '.join(kept[:3])}\n"
+        doubts.append(f"its second run did not write this again, or read it before that, so a repair may not reach it:\n      {', '.join(map(shown, kept[:3]))}\n"
                       "      Do: let it write to {out}, where each run finds an empty folder, under the same name in every run")
     if "[another program]" in plain["opened"]:
         doubts.append("it starts another program, and what that one reads stays as published.\n      Do: try the other program by itself")
     if engines := sorted(n.removeprefix(ENGINE) for n in plain["opened"] if n.startswith(ENGINE)):
-        doubts.append(f"it loads {' and '.join(engines)}, which can open files past this tool.\n      Do: read the table with csv, NumPy or pandas and try again")
+        doubts.append(f"it loads {' and '.join(engines)}, which can open files past this tool.\n      Do: read them with csv, NumPy or pandas and try again, or answer "
+                      "for these faults yourself")
+    if "[network]" in plain["opened"]:
+        doubts.append("it reads from the network, and what comes from there stays as published.\n      Do: keep that in a file and try again")
     return notes, doubts
 
 
@@ -651,12 +706,13 @@ def main():
                      "to. Each run then finds an empty one. Nothing was tried and nothing removed.")
         if not any(os.path.realpath(n) in copies for n in again["opened"]):
             sys.exit("The program did not open the table a second time. Does it keep a copy of its own? Remove that and switch it off, then try again.")
-        table = Table(copies)
+        table = Table(copies, plain["opened"])
         change, (notes, doubts) = changes(table.rows), compared(rerun, plain, again)
-        others, unknown = beside(plain, copies, listed, folder)
+        others, unknown = beside(plain, {*copies, *table.lists}, listed, folder)
         if unknown:
-            doubts.append("it also reads what is no published table. If that was made from S19A, the repairs do not reach it:\n      "
-                          f"{', '.join(unknown[:3])}{f' and {len(unknown) - 3} more' * (len(unknown) > 3)}\n      Do: put the tool in front of the program that makes it, too")
+            doubts.append("it also reads files that this tool does not know. If one was made from S19A or has the same fault, the repairs do not reach it:\n      "
+                          f"{', '.join(unknown[:3])}{f' and {len(unknown) - 3} more' * (len(unknown) > 3)}\n      Do: look where they come from. Try a program that makes one "
+                          "from S19A by itself, too, or answer for these faults yourself")
         if others:
             sources = " ".join(sorted({n.split("/")[0] for n in others}))
             notes.append(f"your program also opens {short(others)}. What it takes from there stays as published. See tools/known_faults.py {sources}")
@@ -668,6 +724,8 @@ def main():
             return r | dict(why=why) if why and r["result"] == "same" else r
         try:
             one_row = run(*table.write([lambda rows: rows[:1]], folder), limit=min(a.limit, 3 * plain["seconds"] + 10))
+            if any(os.path.realpath(n) in copies for n in one_row["opened"]):
+                doubts.append("it opens the table in a way that this tool cannot turn to the copy.\n      Do: open it with open(), NumPy or pandas and try again")
             if judge(rerun, plain, one_row, again)["result"] == "same":
                 sys.exit("With a table of one row your program still says the same. So this tool would not see a repair either, and nothing was tried. Perhaps the table is read by "
                          "something other than Python, the numbers come from a copy, or the program says only a verdict.")
@@ -683,8 +741,13 @@ def main():
             if len(fixes) > 1:
                 whole = attempt(*(ways[f] for f in fixes)) | dict(without=[f for f in only if f not in DOUBT and f not in fixes])
         finally:
-            if run.written and (wrong := run.put_back(rerun, plain, again)):
-                print(NOT_BACK + "\n  ".join(wrong), file=sys.stderr, flush=True)      # also if something else went wrong and there is no report
+            if run.written:
+                wrong = ["the last run on the published table did not end"]
+                try:
+                    wrong = run.put_back(rerun, plain, again)
+                finally:                                           # also if someone stops the last run, or if something else went wrong and there is no report
+                    if wrong:
+                        print(NOT_BACK + "\n  ".join(wrong), file=sys.stderr, flush=True)
     elsewhere = {f: names for f in found if (names := [n for n, columns in others.items() if shares(known[f], n, columns, table.fields)])}
     report(a.program, run.n, plain["seconds"], whole, found, elsewhere, doubts, known, notes)
     if not a.only:

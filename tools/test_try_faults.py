@@ -8,6 +8,8 @@ import hashlib
 import io
 import json
 import os
+import socket
+import sqlite3
 import sys
 import tempfile
 import unittest
@@ -41,6 +43,11 @@ def invented():
     return f.getvalue().encode("utf-8")
 
 
+def unread(rows):
+    """a repair that changes only what no program here reads"""
+    rows[0]["IPI40"] = "1"
+
+
 def numbered(rows):
     return [dict(r) | {"#": n, "from": n} for n, r in enumerate(rows, 2)]
 
@@ -64,6 +71,11 @@ class Folder(unittest.TestCase):
 
 
 class TheCopy(Folder):
+    def test_a_repair_that_leaves_the_table_as_it_is_is_none(self):
+        """Without this a repair that finds none of its rows any more would settle its fault for every program"""
+        with self.assertRaisesRegex(ValueError, "a fault of its own"):
+            t.Table([str(self.table)]).write([lambda rows: None], self.work)
+
     def test_without_a_change_it_is_the_table(self):
         swap, hashes = t.Table([str(self.table)]).write([], self.work)
         self.assertEqual(Path(swap[str(self.table)]).read_bytes(), self.table.read_bytes())
@@ -157,7 +169,7 @@ print(to)
         run, there = self.runs(text, "{out}/new"), self.runs(text, self.home / "new")
         first, second = run(), run()
         self.assertEqual((first["code"], second["code"]), (0, 0), second["err"])
-        self.assertEqual([*first["files"].values()], ["x"])
+        self.assertEqual({Path(name).name: x for name, x in first["files"].items()}, {"stderr": "", "x.txt": "x"})
         self.assertEqual((first["out"], first["files"], run.written), (second["out"], second["files"], set()))
         self.assertTrue(Path(first["out"].strip()).is_relative_to(self.work))
         self.assertEqual([there()["code"], there()["code"], there()["code"]], [0, 1, 1])
@@ -185,10 +197,15 @@ class TheComparison(unittest.TestCase):
         self.assertEqual(self.compare("a 1\n", "a 1\n", "a 1\n"), [])
 
     def test_a_running_time_is_ten_times_as_long_with_the_fast_clock(self):
-        for p, q, yes in (("took 0.35 s", "took 3.42 s", True), ("elapsed_s: 0.0", "elapsed_s: 0.3", True), ("8 tags in 1.2 seconds", "8 tags in 13 seconds", True),
-                          ("p = 0.03", "p = 0.3", False), ("gap 1.2 s", "gap 1.3 s", False), ("p = 0.03 in 2 s", "p = 0.04 in 20 s", False), ("took 2 s", "took 2 s, slow", False)):
+        for p, q, places in (("took 0.35 s", "took 3.42 s", {0}), ("elapsed_s: 0.0", "elapsed_s: 0.3", {0}), ("8 tags in 1.2 seconds", "8 tags in 13 seconds", {1}),
+                             ("p = 0.03", "p = 0.3", set()), ("gap 1.2 s", "gap 1.3 s", set()), ("p = 0.03 in 2 s", "p = 0.04 in 20 s", set()),
+                             ("took 2 s", "took 2 s, slow", set()), ("shift 0 s", "shift -3 s", set())):
             with self.subTest(p):
-                self.assertEqual(t.timed(RERUN, p, q), yes)
+                self.assertEqual(t.timed(RERUN, p, q), places)
+
+    def test_the_rest_of_a_line_with_a_running_time_is_compared(self):
+        times = {t.shape(RERUN, "8 tags in 1.2 seconds, held"): {1}}
+        self.assertEqual([t.untimed(RERUN, line, times) for line in ("9 tags in 14 seconds, failed", "9 dates in 14 seconds")], ["9 tags in … seconds, failed", "9 dates in 14 seconds"])
 
     def test_a_line_more_does_not_move_the_others(self):
         self.assertEqual(self.compare("a 1\nb 2\n", "new\na 1\nb 2\n", "a 1\nb 2\n"), [("", "new")])
@@ -260,10 +277,25 @@ class TheRepairs(unittest.TestCase):
         self.assertEqual([r["IPI1"] for r in self.rows[:3]], ["0.5", repr(3.5 * 1.1), "2.5"])
         self.assertEqual({r["IPI2"] for r in self.rows}, {"0"})
 
-    def test_the_wearer_and_whale_2_change_places(self):
+    def test_another_whale_of_each_conversation_becomes_the_wearer(self):
+        """Every coda with a label gets another one. Before, only the wearer and whale 2 changed places, and who counts the codas of whale 3 heard that nothing changes"""
+        self.rows.append(self.rows[0] | dict(Bout="7"))                                     # a conversation of the wearer alone
+        self.rows.append(self.rows[1] | dict(Bout="8", Focal=""))
+        before = [r["Whale"] for r in self.rows]
         t.wearer(self.rows)
-        self.assertEqual([(r["Whale"], r["Focal"], r["IDN"]) for r in self.rows[:3]], [("2", "0.0", "0"), ("1", "1.0", "5"), ("2", "0.0", "0")])
-        self.assertEqual(self.rows[4]["Whale"], "3")
+        self.assertEqual([r["Whale"] for r in self.rows], ["2", "1", "2", "3", "1", "2", "3", "1", "2", "2"])
+        self.assertEqual([k for k, (r, whale) in enumerate(zip(self.rows, before)) if r["Whale"] == whale], [9])       # the last row has no label
+        self.assertEqual({(r["Whale"] == "1", r["Focal"], r["IDN"]) for r in self.rows[:9]}, {(True, "1.0", "5"), (False, "0.0", "0")})
+
+    def test_a_click_that_two_codas_share_moves_in_both(self):
+        """Before, it moved in the second only, and who reads the first coda alone heard that nothing changes"""
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "tools").mkdir()
+            Path(folder, "tools/shared-clicks.csv").write_text("table,line,click,other_line,other_click\nS19A,2,3,3,1\nS01,2,1,3,1\nS19A,4,2,5,2\n")
+            with mock.patch.object(t, "ROOT", Path(folder)):
+                t.shared_clicks(self.rows)
+        self.assertEqual([[round(float(r[k]), 3) for k in ("TsTo", "Duration", "ICI1", "ICI2")] for r in self.rows[:5]],
+                         [[10, .498, .2, .298], [12.002, .498, .198, .3], [15, .5, .198, .302], [90, .5, .202, .298], [93, .5, .2, .3]])
 
     def test_another_caller_for_some_codas(self):
         t.another_caller({2, 4, 6})(self.rows)
@@ -298,7 +330,7 @@ class TheRepairs(unittest.TestCase):
 class TheWhole(Folder):
     def main(self, *arguments, **more):
         """The tool on the invented table, with repairs that do not need the lines of the real one"""
-        easy = {f: [lambda rows: None] for f in (*t.RIGHT, *t.CALLED, *t.DOUBT)} | {
+        easy = {f: [unread] for f in (*t.RIGHT, *t.CALLED, *t.DOUBT)} | {
             "coda-two-dates": [t.two_dates], "coda-second-tag": [t.without({8, 9}), t.without({4, 5})], "coda-numbers-restart": [t.numbers_restart],
             "coda-loudness-label": [t.wearer]} | more
         self.out, self.err, data = io.StringIO(), io.StringIO(), self.table.read_bytes()
@@ -316,6 +348,7 @@ class TheWhole(Folder):
         self.assertEqual(self.err.getvalue().strip(), (t.NOT_BACK + reasons).strip())
         return head, reasons.strip().split("\n  ")
 
+    UNKNOWN = "it also reads files that this tool does not know. If one was made from S19A or has the same fault, the repairs do not reach it:\n      "
     DAYS = """
 rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))
 Path(sys.argv[2]).write_text(f"{len({r['Date'] for r in rows})} days, {len(rows)} codas\\n")
@@ -361,7 +394,7 @@ print(len(days), "codas")
 
     def test_a_second_way_that_is_not_as_good_is_shown_and_settles_nothing(self):
         program = self.program("print(len(open(sys.argv[1], encoding='utf-8').readlines()) - 1, 'codas')")
-        text = self.main("--only", "s19a-joined-codas", program, self.table, **{"s19a-joined-codas": [t.without({6}), lambda rows: None]})
+        text = self.main("--only", "s19a-joined-codas", program, self.table, **{"s19a-joined-codas": [t.without({6}), unread]})
         self.assertIn("s19a-joined-codas: changes only whole numbers by up to 12.5%, in 1 line", text)
         self.assertIn("If the rows are left out: nothing changes", text)
         self.assertFalse(answer_faults.answered("s19a-joined-codas", text))
@@ -376,7 +409,7 @@ print(len(days), "codas")
         program = self.program("print(len(open(sys.argv[1], encoding='utf-8').readlines()) - 1, 'codas')")
         to = self.home / "result.json"
         self.main("--json", to, "--only", "s19a-joined-codas,coda-ipi-of-others,coda-two-dates", program, self.table,
-                  **{"s19a-joined-codas": [t.without({6}), lambda rows: None], "coda-ipi-of-others": [t.pulses]})
+                  **{"s19a-joined-codas": [t.without({6}), unread], "coda-ipi-of-others": [t.pulses]})
         faults = json.loads(to.read_text(encoding="utf-8"))["faults"]
         self.assertEqual({f: (r["result"], r.get("why")) for f, r in faults.items()}, {
             "s19a-joined-codas": ("changes", None), "coda-ipi-of-others": ("same", "with other values there nothing changes"),
@@ -386,7 +419,7 @@ print(len(days), "codas")
     def test_each_fault_is_settled_by_a_run_of_its_own_repair(self):
         every, tried = (*t.RIGHT, *t.CALLED, *t.DOUBT), []
         program = self.program("print(sum(r['nClicks'] == '3' for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'))), 'codas of three clicks')")
-        text = self.main(program, self.table, **{f: [lambda rows, f=f: tried.append(f)] for f in every})
+        text = self.main(program, self.table, **{f: [lambda rows, f=f: tried.append(f) or unread(rows)] for f in every})
         self.assertEqual(tried, [*every, *t.RIGHT, *t.CALLED])        # one at a time, then together those that are not in doubt
         self.assertEqual([f for f in every if not answer_faults.answered(f, text)], [])
         self.assertIn(f": {2 + 1 + len(every) + 1} runs of about", text)       # the control with one row, and all together
@@ -468,6 +501,11 @@ if n == 5: sys.exit("no space left")
             self.main("--only", "coda-two-dates,coda-second-tag", self.program(self.DAYS), self.table, out, **{"coda-second-tag": [breaks]})
         self.assertEqual((seen, out.read_text()), (["2 days, 8 codas\n"], "3 days, 8 codas\n"))
 
+    def test_a_last_run_that_does_not_end_is_named(self):
+        with mock.patch.object(t.Runs, "put_back", side_effect=KeyboardInterrupt), self.assertRaises(KeyboardInterrupt):
+            self.main("--only", "coda-two-dates", self.program(self.DAYS), self.table, self.home / "out.txt")
+        self.assertEqual(self.err.getvalue(), t.NOT_BACK + "the last run on the published table did not end\n")
+
     def test_together_with_the_others_goes_the_way_that_changes_less(self):
         for tag, before, one_way, after in (("sw061b", 3, 1, 3), ("sw078a", 5, 5, 5)):                      # the first way leaves out two rows of sw061b, the second two of sw078a
             program = self.program(f"""
@@ -501,8 +539,20 @@ time.sleep(.1 if len({r["Date"] for r in rows}) == 3 else .3)
 print(len(rows), "codas")
 print(f"took {perf_counter() - began:.1f} s, {(time.time() - start) / 60:.3f} min")
 """), self.table)
-        self.assertIn("NOTE: Running times are left out, here 1 line.", text)
+        self.assertIn("NOTE: Running times are left out, here in 1 line.", text)
         self.assertTrue(answer_faults.answered("coda-two-dates", text))
+
+    def test_a_result_beside_a_running_time_is_compared(self):
+        """Before, the whole line was left out, and the fault was called settled"""
+        for more in ("", "if days < 3: print('a line more')\n"):
+            text = self.main("--only", "coda-two-dates", self.program("""
+import time
+start, days = time.time(), len({r["Date"] for r in csv.DictReader(open(sys.argv[1], encoding="utf-8"))})
+time.sleep(.02)
+print(f"{days} days in {time.time() - start:.3f} s")
+""" + more), self.table)
+            self.assertIn("      3 days in … s\n   -> 2 days in … s\n", text)
+            self.assertNotIn("Settled", text)
 
     def test_what_changes_by_itself_settles_nothing(self):
         """Where a line differs from run to run the tool cannot see a repair in it. Before, the fault was called settled all the same"""
@@ -512,11 +562,20 @@ days = str(len({r['Date'] for r in rows}))
 print(len(rows), 'codas', flush=True)
 """
         keeps = reads + "keep = Path(sys.argv[2])\nif not keep.exists(): keep.write_text(days)\nprint(keep.read_text(), 'days')"
-        (self.home / "duckdb.py").write_text("")
+        for name in ("duckdb.py", "h5py.py"):
+            (self.home / name).write_text("")
+        server = socket.create_server(("127.0.0.1", 0))
+        self.addCleanup(server.close)
+        with contextlib.closing(sqlite3.connect(self.home / "older.db")) as base:
+            base.execute("create table days (n)")
         for text, why in ((reads + "import random\nprint('p =', random.random() / int(days))", "1 of its lines differ between two runs on the published table"),
                           (reads + "import subprocess\nsubprocess.run([sys.executable, '-c', 'pass'])", "it starts another program"),
                           (reads + "os.system('true')", "it starts another program"),
-                          (reads + "import duckdb", "it loads duckdb, which can open files past this tool"),
+                          (reads + "import duckdb, h5py", "it loads duckdb and h5py, which can open files past this tool"),
+                          (reads + f"import socket\nsocket.create_connection(('127.0.0.1', {server.getsockname()[1]})).close()", "it reads from the network"),
+                          (reads + "import io\nprint(len(io.FileIO(sys.argv[1]).readall()))", "it opens the table in a way that this tool cannot turn to the copy"),
+                          (reads + "import sqlite3\nprint(sqlite3.connect(Path(sys.argv[2]).with_name('older.db')).execute('select * from days').fetchall())",
+                           f"{self.UNKNOWN}…/{self.home.name}/older.db\n"),
                           (keeps, "its second run did not write this again, or read it before that")):
             with self.subTest(why):
                 said = self.main("--only", "coda-two-dates", self.program(text), self.table, self.home / "kept.txt")
@@ -525,14 +584,45 @@ print(len(rows), 'codas', flush=True)
         said = self.main("--only", "coda-two-dates", self.program(keeps), self.table, "{out}/kept.txt")
         self.assertIn("3 days\n   -> 2 days", said)
 
+    def test_a_result_on_stderr_is_compared(self):
+        text = self.main("--only", "coda-two-dates", self.program("""
+rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))
+print(len(rows))
+print(len({r["Date"] for r in rows}), "days", file=sys.stderr)
+"""), self.table)
+        self.assertIn("      3 days\n   -> 2 days\n", text)
+
+    def test_a_cache_in_the_home_folder_is_no_part_of_python(self):
+        program = self.program("print(len(open(sys.argv[1]).readlines()), len(open(sys.argv[2]).read()))")
+        with mock.patch.dict(os.environ, HOME=str(self.home)):
+            for name, settled in ((".cache/whales/days.json", False), (".cache/matplotlib/fontlist.json", True)):
+                (self.home / name).parent.mkdir(parents=True)
+                (self.home / name).write_text("18")
+                self.assertEqual(answer_faults.answered("coda-two-dates", self.main("--only", "coda-two-dates", program, self.table, self.home / name)), settled)
+
+    def test_a_result_in_an_sqlite_file_is_compared(self):
+        text = self.main("--only", "coda-two-dates,coda-second-tag", self.program("""
+import sqlite3
+days = {r["Date"] for r in csv.DictReader(open(sys.argv[1], encoding="utf-8"))}
+with sqlite3.connect(sys.argv[2]) as base, sqlite3.connect(":memory:") as other:
+    base.execute("create table days (n)")
+    base.execute("insert into days values (?)", (len(days),))
+print("written")
+"""), self.table, "{out}/days.db")
+        self.assertIn("coda-two-dates: changes the text, in 1 line", text)
+        self.assertTrue(answer_faults.answered("coda-second-tag", text))
+
     def test_a_file_that_may_have_been_made_from_the_table_settles_nothing(self):
         """The first step of a study writes a file, the second reads it beside the table. A repair of the table does not reach that file"""
         made, sums = self.home / "made.csv", self.home / "inputs.sha256"
         made.write_text("days\n3\n")
+        large = self.home / "distances.npy"
+        with open(large, "wb") as f:
+            f.truncate(3933 ** 2 * 8)                                                       # a distance for each two codas
         sums.write_text("0  made.csv\n")
-        program = self.program("print(len(open(sys.argv[1]).readlines()), [len(open(p).read()) for p in sys.argv[2:]])")
-        text = self.main("--only", "coda-two-dates", program, self.table, sums, made)
-        self.assertIn(f"\n  coda-two-dates\n  Because it also reads what is no published table. If that was made from S19A, the repairs do not reach it:\n      {os.path.realpath(made)}\n", text)
+        program = self.program("print(len(open(sys.argv[1]).readlines()), [len(open(p, 'rb').read(9)) for p in sys.argv[2:]])")
+        text = self.main("--only", "coda-two-dates", program, self.table, sums, made, large)
+        self.assertIn(f"\n  coda-two-dates\n  Because {self.UNKNOWN}…/{self.home.name}/distances.npy, …/{self.home.name}/made.csv\n", text)
         self.assertFalse(answer_faults.answered("coda-two-dates", text))
         for harmless in (sums, t.ROOT / "tools/shared-clicks.csv", Path(os.__file__)):        # a list of checksums, a list that goes with the copy, a part of Python
             with self.subTest(harmless):
@@ -561,24 +651,43 @@ print(len(rows), 'codas', flush=True)
         older = self.home / "older.csv"
         older.write_text("Date\n02/03/2015\n")
         program = self.program("rows = [list(csv.DictReader(open(p, encoding='utf-8'))) for p in sys.argv[1:]]; print(len(rows[0]), rows[1:])")
-        real, faults = t.beside, "coda-two-dates,s19a-hour-early"
+        faults = "coda-two-dates,s19a-hour-early"
         with mock.patch.object(t, "beside", lambda r, *a: ({"S01/DominicaCodas.csv": {"Date"}} if str(older) in r["opened"] else {}, [])):
             alone, both = (self.main("--only", faults, program, self.table, *more) for more in ((), (older,)))
         self.assertEqual([answer_faults.answered(f, x) for x in (alone, both) for f in faults.split(",")], [True, True, False, True])
         self.assertIn("coda-two-dates: S01/DominicaCodas.csv", both)
         self.assertIn("your program also opens S01/DominicaCodas.csv", both)
         self.assertNotIn("also opens", alone)
-        repository = self.home / "repository"
-        for name in ("experiments/inputs.sha256", "tools/sources.sha256"):
-            (repository / name).parent.mkdir(parents=True)
-            (repository / name).write_text(f"{hashlib.sha256(older.read_bytes()).hexdigest()}  S01/DominicaCodas.csv\n")
-        (repository / "copy.csv").write_bytes(older.read_bytes())
+
+    def test_a_published_table_is_known_by_its_hash_in_any_list(self):
+        repository, files = self.home / "repository", {}
+        for name in ("older", "sound", "made", "mended", "strange"):
+            files[name] = self.home / f"{name}.csv"
+            files[name].write_text(f"Date,{name}\n02/03/2015,1\n")
+        digest = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in files.items()}
+        for name, text in (("SOURCES.md", "# Sources\n\n## S01 Dialogues\n\n## S19A Retagged\n\n## S58B Labels\n\n## S-PACM Detections\n"),
+                           ("experiments/one/inputs.sha256", f"{digest['older']}  S58B/dates.csv\n{digest['older']}  dates.csv\n{digest['sound']}  S-PACM/sound.csv  https://example.org\n"),
+                           ("tools/list.sha256", f"{digest['made']}  made.csv\n{digest['mended']}  S19A/mended.csv\n{digest['older']}  S01/older.csv\n")):
+            (repository / name).parent.mkdir(parents=True, exist_ok=True)
+            (repository / name).write_text(text)
+        (repository / "copy.csv").write_bytes(files["older"].read_bytes())
+        found, columns = {"S01/older.csv": {"Date", "older"}, "S58B/dates.csv": {"Date", "older"}}, "S01 S58B"
         with mock.patch.object(t, "ROOT", repository):
-            for opened, copies, sources, found, unknown in (([older], [], "S01 S19A", {"S01/DominicaCodas.csv": {"Date"}}, []), ([older], [str(older)], "S01", {}, []),
-                                                            ([older], [], "S02", {}, []), ([repository / "copy.csv", self.home], [], "S01", {"S01/DominicaCodas.csv": {"Date"}}, []),
-                                                            ([self.table], [], "S01", {}, [str(self.table)])):
-                r = dict(opened={"[another program]", *map(str, opened)}, files={})
-                self.assertEqual(real(r, copies, [dict(sources=sources)], self.work), (found, unknown))
+            for opened, handed, sources, *expected in (([files["older"]], [], columns, found, []), ([repository / "copy.csv", self.home], [], columns, found, []),
+                                                       ([files["older"]], [str(files["older"])], columns, {}, []), ([files["older"]], [], "S02", {}, []),
+                                                       ([files["sound"]], [], columns, {}, []),
+                                                       ([files[n] for n in ("made", "mended", "strange")], [], columns, {}, [f"…/{self.home.name}/{n}.csv" for n in ("made", "mended", "strange")])):
+                with self.subTest([Path(n).name for n in opened]):
+                    r = dict(opened={"[another program]", *map(str, opened)}, files={})
+                    self.assertEqual([*t.beside(r, handed, [dict(sources=sources)], self.work)], expected)
+
+    def test_a_list_of_lines_follows_the_rows_under_another_name_too(self):
+        pairs = self.home / "pairs.csv"
+        pairs.write_bytes((t.ROOT / "tools/coda-pairs.csv").read_bytes())
+        program = self.program("print([sum('S19A' in line for line in open(p, encoding='utf-8')) > 99 for p in sys.argv[1:]])")
+        text = self.main("--only", "coda-two-dates,coda-second-tag", program, self.table, pairs)
+        self.assertIn("      [False, True]\n   -> [False, False]\n", text)
+        self.assertTrue(answer_faults.answered("coda-two-dates", text))
 
     def test_a_table_without_the_field_does_not_share_the_fault(self):
         known = {r["id"]: r for r in t.module("tools/known_faults.py").load()}
