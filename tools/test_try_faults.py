@@ -114,6 +114,15 @@ print(hashlib.sha256(Path(path).read_bytes()).hexdigest() == sys.argv[2], hashli
         self.assertEqual(new["out"].splitlines(), ["1 ['02-03-2015', '19-03-2015']", "True True"])
         self.assertEqual(self.table.read_bytes(), invented())
 
+    def test_a_list_that_follows_the_rows_passes_a_check_of_its_hash_too(self):
+        swap, hashes = t.Table([str(self.table)]).write([t.without({3})], self.work)
+        for name in t.LISTS:
+            with self.subTest(name):
+                was = (ROOT / name).read_bytes()
+                r = self.runs("data = Path(sys.argv[2]).read_bytes()\nprint(hashlib.sha256(data).hexdigest() == sys.argv[3], len(data) == int(sys.argv[4]))",
+                              ROOT / name, hashlib.sha256(was).hexdigest(), len(was))(swap, hashes)
+                self.assertEqual((r["code"], r["out"].split()), (0, ["True", "False"]))
+
     def test_worker_processes_get_the_copy_as_well(self):
         run = self.runs("""
 import multiprocessing

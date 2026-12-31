@@ -218,7 +218,7 @@ class Table:
 
     def write(self, changes, folder):
         """A copy of the table with these changes and with its links from coda to coda worked out again. Lists of lines follow the rows.
-        Returns {opened path: copy} and {hash of the copy: published hash}"""
+        Returns {opened path: copy} and {hash of a copy: published hash}"""
         rows = [dict(r) for r in self.rows]
         for change in changes:
             rows = change(rows) or rows
@@ -236,7 +236,7 @@ class Table:
         place = {r["#"]: n for n, r in enumerate(rows, 2) if r["#"]}
         if place != {n: n for n in old}:
             swap |= {os.path.realpath(ROOT / name): self.follow(name, columns, place, folder) for name, columns in LISTS.items()}
-        return swap, {hashlib.new(k, copy.read_bytes()).hexdigest(): hashlib.new(k, self.data).hexdigest() for k in KINDS}
+        return swap, {hashlib.new(k, Path(new).read_bytes()).hexdigest(): hashlib.new(k, Path(old).read_bytes()).hexdigest() for old, new in swap.items() for k in KINDS}
 
     def follow(self, name, columns, place, folder):
         """A copy of a list with the new line numbers, without the rows that are gone"""
