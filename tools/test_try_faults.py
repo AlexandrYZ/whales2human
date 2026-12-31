@@ -194,6 +194,10 @@ class TheComparison(unittest.TestCase):
         self.assertAlmostEqual(size, 8 / 9)                           # the number that turned round is named as a sign
         self.assertEqual([p for p, _ in order], ["effect +0.2, p = .03, held", "n 9", "n 100"])
         self.assertFalse(whole)
+        for now in ("SUPPORTED", "NOT_SHOWN"):
+            self.assertEqual(t.weigh(RERUN, [("VERDICT: NOT_SUPPORTED", f"VERDICT: {now}")])[0], ["word"])
+        self.assertEqual(self.compare("dates 1\nVERDICT: NOT_SUPPORTED\n", "VERDICT: SUPPORTED\n", "dates 1\nVERDICT: NOT_SUPPORTED\n")[0],
+                         [("dates 1", ""), ("VERDICT: NOT_SUPPORTED", "VERDICT: SUPPORTED")])
 
     def test_whether_only_whole_numbers_change(self):
         for pairs, whole in (([("n 100", "n 90")], True), ([("n 100, mean 0.5", "n 90, mean 0.5")], True), ([("n 100", "n 90"), ("mean 0.5", "mean 0.4")], False),
@@ -221,7 +225,7 @@ class TheComparison(unittest.TestCase):
 
     def test_the_name_of_a_p_in_a_json_text(self):
         for line, n in (("a.p: 0.03", 1), ("a.p_value: 0.03", 1), ("a.pval: 0.03", 1), ("test.sign_flip_p: 1.0", 1), ("perm_p_pooled: 1e-05", 1), ("a.share: 0.03", 0),
-                        ("a.p1: 0.03", 0), ("a.step: 0.03", 0), ("a.p: 12", 0)):
+                        ("a.p1: 0.03", 0), ("a.step: 0.03", 0), ("a.p: 12", 0), ("excess=-0.07, ge=36, p_shift=0.184080", 1), ("top = 0.03", 0), ("p-value = 0.03", 1)):
             with self.subTest(line):
                 self.assertEqual(len(t.chances(RERUN, line)), n)
 
@@ -242,12 +246,15 @@ class TheRepairs(unittest.TestCase):
         t.numbers_restart(self.rows)
         self.assertEqual([r["Whale"] for r in self.rows], ["1", "102", "1", "202", "203", "1", "102", "103"])
 
-    def test_callers_move_within_a_tag_and_none_is_lost(self):
-        count = lambda rows: collections.Counter((r["Tag"], r["Whale"], r["Focal"], r["IDN"]) for r in rows)
-        before, old = count(self.rows), [r["Whale"] for r in self.rows]
-        t.callers(self.rows)
-        self.assertEqual(count(self.rows), before)
-        self.assertNotEqual([r["Whale"] for r in self.rows], old)
+    def test_the_order_and_the_number_of_the_callers_change(self):
+        t.callers(self.rows)                                          # 1 2 1 2 3 and 1 2 3 move by one row, then the first of the wearer's goes to whale 2
+        self.assertEqual([r["Whale"] for r in self.rows], ["2", "2", "2", "3", "1", "2", "3", "1"])
+        self.assertEqual([r["Focal"] == "1.0" for r in self.rows], [r["Whale"] == "1" for r in self.rows])
+
+    def test_the_pulse_intervals_of_others_change_in_order_and_size(self):
+        t.pulses(self.rows)
+        self.assertEqual([r["IPI1"] for r in self.rows[:3]], ["0.5", repr(3.5 * 1.1), "2.5"])
+        self.assertEqual({r["IPI2"] for r in self.rows}, {"0"})
 
     def test_the_wearer_and_whale_2_change_places(self):
         t.wearer(self.rows)
@@ -281,11 +288,11 @@ class TheRepairs(unittest.TestCase):
 
 
 class TheWhole(Folder):
-    def main(self, *arguments):
+    def main(self, *arguments, **more):
         """The tool on the invented table, with repairs that do not need the lines of the real one"""
         easy = {f: [lambda rows: None] for f in (*t.RIGHT, *t.CALLED, *t.DOUBT)} | {
             "coda-two-dates": [t.two_dates], "coda-second-tag": [t.without({8, 9}), t.without({4, 5})], "coda-numbers-restart": [t.numbers_restart],
-            "coda-loudness-label": [t.wearer]}
+            "coda-loudness-label": [t.wearer]} | more
         out, data = io.StringIO(), self.table.read_bytes()
         with mock.patch.multiple(t, SHA=hashlib.sha256(data).hexdigest(), SIZE=len(data), changes=lambda rows: easy), \
                 mock.patch.object(sys, "argv", ["try_faults.py", *map(str, arguments)]), contextlib.redirect_stdout(out):
@@ -323,14 +330,29 @@ print(len(days), "codas")
             with self.subTest(settled):
                 self.assertEqual(answer_faults.answered("coda-second-tag", self.main("--only", "coda-second-tag", program, self.table)), settled)
 
+    def test_a_second_way_that_is_not_as_good_is_shown_and_settles_nothing(self):
+        program = self.program("print(len(open(sys.argv[1], encoding='utf-8').readlines()) - 1, 'codas')")
+        text = self.main("--only", "s19a-joined-codas", program, self.table, **{"s19a-joined-codas": [t.without({6}), lambda rows: None]})
+        self.assertIn("s19a-joined-codas: changes only whole numbers by up to 12.5%, in 1 line", text)
+        self.assertIn("If the rows are left out: nothing changes", text)
+        self.assertFalse(answer_faults.answered("s19a-joined-codas", text))
+
+    def test_a_program_that_only_counts_the_codas_of_the_wearer_uses_who_called(self):
+        program = self.program("print(sum(r['Whale'] == '1' for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'))), 'codas of the wearer')")
+        self.assertNotIn("does not use who called", self.main("--only", "coda-after-tag-off,coda-two-wearers", program, self.table))
+        program = self.program("print(sum(r['nClicks'] == '3' for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'))), 'codas of three clicks')")
+        self.assertIn("does not use who called", self.main("--only", "coda-after-tag-off,coda-two-wearers", program, self.table))
+
     def test_together_with_the_others_goes_the_way_that_changes_less(self):
-        program = self.program("""
+        for tag, before, one_way, after in (("sw061b", 3, 1, 3), ("sw078a", 5, 5, 5)):                      # the first way leaves out two rows of sw061b, the second two of sw078a
+            program = self.program(f"""
 rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))
-print(len({r["Date"] for r in rows}), "days,", sum(r["Tag"] == "sw061b" for r in rows), "codas on the second tag of", len(rows))
+print(len({{r["Date"] for r in rows}}), "days,", sum(r["Tag"] == "{tag}" for r in rows), "codas on this tag of", len(rows))
 """)
-        text = self.main("--only", "coda-two-dates,coda-second-tag", program, self.table)
-        self.assertIn("3 days, 3 codas on the second tag of 8\n   -> 3 days, 1 codas on the second tag of 6", text)
-        self.assertIn("3 days, 3 codas on the second tag of 8\n -> 2 days, 3 codas on the second tag of 6", text)
+            with self.subTest(tag):
+                text = self.main("--only", "coda-two-dates,coda-second-tag", program, self.table)
+                self.assertIn(f"3 days, {before} codas on this tag of 8\n   -> 3 days, {one_way} codas on this tag of 6", text)
+                self.assertIn(f"3 days, {before} codas on this tag of 8\n -> 2 days, {after} codas on this tag of 6", text)
 
     def test_a_program_that_uses_the_caller_is_asked_about_the_caller(self):
         program = self.program("print(sum(r['Whale'] == '2' and r['Bout'] == '2' for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'))))")

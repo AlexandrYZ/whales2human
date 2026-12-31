@@ -40,6 +40,7 @@ OTHERWISE = {                                                      # a second wa
     "coda-second-tag": "if of the two rows the one from the tag with fewer rows is left out",
     "s19a-133b-focal": "if the tag is left out",
 }
+EITHER = ("coda-second-tag", "s19a-133b-focal")                    # both ways are right, so the fault is settled if one of them changes nothing
 LISTS = {                                                          # lists in this repository that name lines of the table
     "tools/coda-pairs.csv": ("line", "other_line", "click_twice"),
     "tools/shared-clicks.csv": ("line", "other_line"),
@@ -159,7 +160,10 @@ def next_one(rows, group, names):
 
 
 def callers(rows):
+    """the callers of a tag move by one row, and every fifth coda of the wearer goes to whale 2. So their order changes and their number too"""
     next_one(rows, lambda r: r["Tag"] if r["Focal"] else None, ("Whale", "Focal", "IDN"))
+    for r in [r for r in rows if r["Whale"] == "1"][::5]:
+        r.update(Whale="2", Focal="0.0", IDN="0")
 
 
 def wearer(rows):
@@ -179,7 +183,11 @@ def a_wearer(rows):
 
 
 def pulses(rows):
-    next_one(rows, lambda r: None if r["Whale"] == "1" else (r["Tag"], r["nClicks"]), [f"IPI{k}" for k in range(1, 41)])
+    """the pulse intervals of other whales move by one row and are a tenth longer"""
+    names = [f"IPI{k}" for k in range(1, 41)]
+    next_one(rows, lambda r: None if r["Whale"] == "1" else (r["Tag"], r["nClicks"]), names)
+    for r in rows:
+        r.update({n: repr(float(r[n]) * 1.1) for n in names if r["Whale"] != "1" and r[n] not in ("", "0", "0.0")})
 
 
 def skipped_seconds(rows):
@@ -396,7 +404,7 @@ def differ(rerun, plain, new, again):
 
 def shape(rerun, line):
     """What a line says without its numbers and without the word of a verdict"""
-    return " ".join(rerun.NUMBER.sub("#", rerun.WORD.sub("?", re.sub(r"(?i)\bnot\s", "", line))).split())
+    return " ".join(rerun.NUMBER.sub("#", rerun.WORD.sub("?", re.sub(r"(?i)\bnot\s", "", line.replace("_", " ")))).split())
 
 
 def aligned(rerun, p, q):
@@ -409,12 +417,13 @@ def aligned(rerun, p, q):
 
 def words(rerun, line):
     """The words of a verdict in a line, with every "not", or "not held" would be the same as "held" here"""
+    line = line.replace("_", " ")
     return [w.lower() for w in rerun.WORD.findall(line)] + ["not"] * len(re.findall(r"(?i)\bnot\b", line))
 
 
 def chances(rerun, line):
-    """The p values in a line, also that of a line from a JSON text such as "test.p_value: 0.03" """
-    return rerun.P.findall(line) or re.findall(r"(?i)(?:^|[._ ])p(?:_?val(?:ue)?)?(?:_[a-z0-9_]+)?: (0?\.\d+|[01](?:\.0+)?|[\d.]+e-\d+)$", line)
+    """The p values in a line, also with longer names such as test.p_value: 0.03 or p_shift=0.2"""
+    return rerun.P.findall(line) or re.findall(r"(?i)(?<![a-z0-9])p(?:[_-]?val(?:ue)?)?(?:_[a-z0-9_]+)?\s?[=:<≤]\s?(0?\.\d+|[01](?:\.0+)?(?![\d.])|[\d.]+e-\d+)", line)
 
 
 def weigh(rerun, pairs):
@@ -498,8 +507,7 @@ def report(program, run, seconds, whole, found, unused, elsewhere, known, notes)
             if "otherwise" in found[f]:
                 print(f"      {OTHERWISE[f][0].upper()}{OTHERWISE[f][1:]}: {said(found[f]['otherwise'])}")
             print(f"      Do: {known[f]['do']}")
-    quiet = {f: "with other values there nothing changes" if f in DOUBT else "put right, it changes nothing here" for f in order if found[f]["result"] == "same"}
-    quiet |= dict.fromkeys(unused, "the program does not use who called")
+    quiet = {f: found[f]["why"] for f in order if found[f]["result"] == "same"} | dict.fromkeys(unused, "the program does not use who called")
     if still := [f for f in quiet if f in elsewhere]:
         print("\nNothing changes, but another table that your program opens has the same fault, and that table stayed as published")
         for f in still:
@@ -574,12 +582,12 @@ def main():
             tried = [f for f in only if f not in unused]
             for f in tried:
                 ways[f], *second = change[f]
-                found[f] = attempt(ways[f])
+                found[f] = attempt(ways[f]) | dict(why="with other values there nothing changes" if f in DOUBT else "put right, it changes nothing here")
                 if second and found[f]["result"] != "same":
-                    other = attempt(*second)
-                    if (other["result"] == "stops", strength(other)) < (found[f]["result"] == "stops", strength(found[f])):
+                    other = attempt(*second) | dict(why=f"{OTHERWISE[f]}, nothing changes")
+                    if f in EITHER and (other["result"] == "stops", strength(other)) < (found[f]["result"] == "stops", strength(found[f])):
                         ways[f] = second[0]                        # with the others together goes the way that changes less
-                    found[f] = other if other["result"] == "same" else found[f] | dict(otherwise=other)
+                    found[f] = other if f in EITHER and other["result"] == "same" else found[f] | dict(otherwise=other)
             fixes = [f for f in able if f in tried and f not in DOUBT and found[f]["result"] != "stops"]       # one that stops the program would hide the others
             if len(fixes) > 1:
                 whole = attempt(*(ways[f] for f in fixes)) | dict(without=[f for f in tried if f not in DOUBT and f not in fixes])

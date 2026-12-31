@@ -39,17 +39,21 @@ Every run has a limit of 120 s. The programs run on the same inputs as in T-4592
 - **Found by the tests and by reading the code:** a turn from "held" to "not held" did not count as a change of a word, a worker process that starts afresh opened the published table, and a set could print in another order in each run.
 - **Commands without an answer,** 12 with the three above. For 61, 92, 93 and 101 I now run first the command whose output they need. 10 and 82 need more than the 1.2 GB that I allow and run alone. 47 refuses a link as input, so the inputs are copies. 99 needs `DominicaCodas.csv` under the name `S01.csv`. One input of 98 (S24G) I do not have, so it stays without an answer.
 
-I started the pass that counts three times and stopped it twice, both times because I had found something that would change answers:
+I started the pass that counts four times and stopped it three times, each time because I had found something that would change answers. [results.csv](results.csv) holds only the last, complete pass.
 
-- **After 32 commands.** The warning about other tables was too broad. It named each of 20 movement files, and for the two spellings of a day also a table without dates. Now it names a table only if it has a column that the fault concerns.
-- **After 27 commands.** I had tried the tool on programs of open pull requests, which are not in the lot. Some check the hash of `coda-pairs.csv`, and the copy of that list with the new line numbers would have failed the check. Now the copies of the lists pass it as well.
+**Stopped after 32 commands.** The warning about other tables was too broad. It named each of 20 movement files, and for the two spellings of a day also a table without dates. Now it names a table only if it has a column that the fault concerns.
 
-The same programs showed five more things to change. They concern points 2 and 4 of what counts. For point 1 they can only matter where nothing but the layout of a JSON file had changed.
+**Stopped after 27 commands.** I had tried the tool on programs of open pull requests, which are not in the lot. Some check the hash of `coda-pairs.csv`, and the copy of that list with the new line numbers would have failed the check. Now the copies of the lists pass it as well. The same programs showed more:
 
-- A JSON result is compared value by value, and numbers only between lines that say the same without them. Before, a counter that vanished could stand beside another one and look like a change of 97%. A p in a JSON result now counts as a p.
-- `coda-second-tag`: a program that keeps one tag for each day counts every coda once already, and still changed, because the list leaves out rows of the tag that it keeps. `s19a-joined-codas`: a program may leave the rows out and not cut them. The tool now tries this second way too and shows both. If one of them changes nothing, the fault is settled.
+- A JSON result is now compared value by value, and numbers only between lines that say the same without them. Before, a counter that vanished could stand beside another one and look like a change of 97%. A p in a JSON result counts as a p.
+- `coda-second-tag`: a program that keeps one tag for each day counts every coda once already. It still changed, because the list leaves out rows of the tag that it keeps. Now the tool also tries to leave out the other row, and the fault is settled if one of the two ways changes nothing.
+- `s19a-joined-codas`: a program may leave these rows out and not cut them. The tool shows what that does too.
 - `s19a-133b-focal`: the tool left the tag out, so every program that uses its rows changed, also if it never asks who wore the tag. Now the tag gets a wearer for a trial, and the fault stands with those in doubt.
-- A repair that the program refuses no longer hides what the others change together.
-- If only whole numbers change, such as counters of rows, the tool says so.
+- A repair that the program refuses no longer hides what the others change together. If only whole numbers change, such as counters of rows, the tool says so.
 
-[results.csv](results.csv) holds only the third, complete pass.
+**Stopped after 19 commands.** The example for the page showed an answer that was too kind, so I read the program again and found a second one:
+
+- **Who called.** One run lets the callers change places, to see whether a program uses who called at all. They only moved within their tag, so their number stayed the same. A program that just counts the codas of the wearer would have been told that it does not use who called, and five faults would have been settled wrongly. Now the number changes as well. The same held for the pulse intervals of other whales.
+- **Joined codas.** For a short time the second way settled this fault as well. A program that counts five-click codas misses 26 of them because of it, and leaving the rows out hides that. Now the second way is shown and settles nothing.
+
+All this concerns points 2 and 4 of what counts. For point 1 it can only matter where nothing but the layout of a JSON file had changed.
