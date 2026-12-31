@@ -8,7 +8,7 @@
 It runs your program twice on the published table and once more for each fault, with that fault put right, and prints what changed. Neither your
 program nor the table is touched: when the program opens the table it is handed a repaired copy. Run only what you would run anyway.
 
-What it cannot see and how it was tested: tools/try-faults.md. Python 3.11 or later on Linux or macOS, standard library only."""
+What it cannot see and how it was tested: tools/try-faults.md. Python 3.11 or later on macOS or Linux, standard library only."""
 import argparse
 import builtins
 import collections
@@ -428,6 +428,8 @@ def main():
     p.add_argument("program", nargs="?", help="your program, and after it whatever it needs")
     p.add_argument("arguments", nargs=argparse.REMAINDER)
     a = p.parse_args()
+    if sys.version_info < (3, 11):
+        sys.exit("Python 3.11 or later, please. In older versions pathlib would open the published table and not the copy.")
     listed = module("tools/known_faults.py").load()
     known = {r["id"]: r for r in listed if "S19A" in r["sources"].split()}
     able = [*RIGHT, *CALLED, *DOUBT]
