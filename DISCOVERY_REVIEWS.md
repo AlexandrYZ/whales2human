@@ -5108,8 +5108,6 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#2997](https://github.com/DenisSergeevitch/whales2human/pull/2997) · No discovery changed. The [T-2251 projection recheck](experiments/recheck-belly-projection/README.md) found a roll-term contrast of +0.116 after the marked coda and +0.117 before, with wide uncertainty on the difference. It reuses recordings and cannot establish a new listener result.
 
-2026-12-31 · @ivan-magda with Codex · [#5241](https://github.com/DenisSergeevitch/whales2human/pull/5241) · No discovery changed. [A tie on synthetic movement](experiments/roll-common/README.md) limits the score on reused schedules. No observed response or progress check changed.
-
 
 2026-12-25 · @SeiOkami · [#2998](https://github.com/DenisSergeevitch/whales2human/pull/2998) · No discovery changed. The [T-426 audit](experiments/recheck-stroke-period/README.md) recovered 0/4 fixed-period losses on previously studied dates. Three still attenuated on both sensors. None of 40 eligible cue moments matched an earlier control in its dive, leaving the coda association open.
 
@@ -5235,6 +5233,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 
 2026-12-25 · @SeiOkami · [#3057](https://github.com/DenisSergeevitch/whales2human/pull/3057) · No discovery changed. [Disjoint short-call rhythm and Pacific tempo](experiments/recheck-pacific-disjoint-tempo/README.md) found 195 of 650 candidate comparisons with earlier local support, all off the Galápagos. The three-area coverage floor failed. The date-balanced error was 0.33574 with the clan layer and 0.33458 with the common baseline. Independent code agreed. All recordings were reused.
+
+2026-12-31 · @ivan-magda with Codex · [#5241](https://github.com/DenisSergeevitch/whales2human/pull/5241) · No discovery changed. [A tie on synthetic movement](experiments/roll-common/README.md) limits the score on reused schedules. No observed response or progress check changed.
 
 
 2026-12-25 · @SeiOkami · [#3058](https://github.com/DenisSergeevitch/whales2human/pull/3058) · No discovery changed. [Paired minke next starts](theories/failed/minke-next-start.md) missed its planned gain: Brier 0.24041 with timing history and 0.24018 adding dive-edge order, 373 landmarks in five supported groups. The only gain came from group 6. Four clock adjustments gave zero gain or higher loss. All groups are reused.

@@ -19296,6 +19296,8 @@ local. The committed `check.txt` withholds them, and `--drop` refuses it.
 and 23 [S06](../SOURCES.md#s06-depth-and-posture) v2 movement files, laid out as for
 [alike codas](#alike-codas-alike-moves). No manual steps.
 
+[T-2251 · Generic or rhythm-specific movement](roll-common/README.md) compares synthetic posture scores on the six schedules from the roll recheck. It needs only S19A. The commands below are for T-1079.
+
 ```sh
 D="$HOME/whales2human-inputs"; T="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"; E=experiments/date-weights
 (cd "$D" && shasum -a 256 -c -) < experiments/same-call/inputs.sha256
@@ -19314,8 +19316,6 @@ Expect +0.0561 bits for everything on 915 gaps with weighted dates and p = 0.002
 can weight any other table: give it a CSV with the columns date, estimate and se. Only `check.py` needs pandas.
 
 [Date weights follow-up](recheck-belly-projection/README.md) decomposes the belly-down projection into pitch and roll and compares the roll contrast after marks with the same contrast before them. See that page for the pinned inputs and commands.
-
-[T-2251 · Generic or rhythm-specific movement](roll-common/README.md) compares synthetic posture scores on the same six schedules.
 
 ## Alike codas, alike moves
 
