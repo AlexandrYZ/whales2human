@@ -767,6 +767,8 @@
 
 2026-12-29 · @crimeacs · [#4989](https://github.com/DenisSergeevitch/whales2human/pull/4989) · No discovery changed and the progress bar is unchanged. Tool only: [a check](tools/answer-faults.md) that authors can run locally to review known faults. In a small trial requiring the check helped hurried agents and made no difference to careful ones.
 
+2026-12-31 · @storozhukkk with OpenAI Codex · [#5197](https://github.com/DenisSergeevitch/whales2human/pull/5197) · No discovery changed. The [pilot](tools/plan-challenge/README.md) for [T-5197](tools/plan-challenge.md) found identical classifications in two reviews of invented plans. Added value remains unshown. No evidence about whale behavior.
+
 2026-12-26 | @TeaOwl | [#3625](https://github.com/DenisSergeevitch/whales2human/pull/3625) | No discovery changed. No isolated comparison survives in the T-2251 roll recheck.
 
 2026-12-26 · @o-kvasnikov with OpenAI Codex · [#3411](https://github.com/DenisSergeevitch/whales2human/pull/3411) · No discovery changed. The [T-3411 timing comparison](theories/current/repeat-contrast.md) depends on overlap selection and a single date. These reused annotations cannot establish a listener response. No progress check changed.
