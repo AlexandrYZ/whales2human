@@ -13,7 +13,7 @@ The additive comparison lets each caller, group and trial order have its own lev
 | Deletion unit | Adjusted estimates after one deletion | Jackknife half-width on the full contrast |
 | --- | ---: | ---: |
 | Receiving group | +20.79 to +40.06 points | 48.77 points |
-| Caller | +23.51 to +39.72 points | 35.53 points |
+| Caller | +23.51 to +39.60 points | 35.53 points |
 | Source day code | +6.30 to +45.60 points | — |
 
 The raw means have group-deletion half-widths of 28.79 and 22.98 points and caller-deletion half-widths of 29.03 and 25.51 points, for own-group and unfamiliar playbacks respectively. The raw difference has half-widths of 29.83 and 34.88 points. On the adjusted scale, the positive- and negative-weight means are 38.01% and 13.44%; their difference is multiplied by the total positive weight to get the adjusted contrast. Both can include community trials. The uncertainty summaries condition on these sampled groups and callers. They give no guaranteed joint sampling coverage.
