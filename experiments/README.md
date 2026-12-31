@@ -73312,6 +73312,8 @@ The opposite array gave 1,009 matches in three blocks.
 
 [T-5235 · Two lengths fit but the clicks do not verify the rows](duration-traps/README.md) · [#5235](https://github.com/DenisSergeevitch/whales2human/pull/5235) · [Plan](duration-traps/plan.md) · [Replay](duration-traps/replay.md). Two different dates can pass on the same clip. A peak test gained 48.44 points over displaced marks but failed its transfer threshold.
 
+[T-5317 · Search across WhAM clip boundaries for two 31 March sequences](joined-crops/README.md) · [#5317](https://github.com/DenisSergeevitch/whales2human/pull/5317) · [Plan](joined-crops/plan.md) · [Placements](joined-crops/joins.txt) · [Independent check](joined-crops/independent.md). 599 sample-perfect overlaps give 1,029 groups. Lowering the detector threshold also improves the control scores.
+
 
 [T-3883 · Leaving five](../theories/failed/leave-five.md) · [Plan](leave-five/plan.md) · [Score](leave-five/score.py) · [Independent check](leave-five/check.py) · [#5239](https://github.com/DenisSergeevitch/whales2human/pull/5239)
 

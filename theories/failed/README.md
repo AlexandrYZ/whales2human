@@ -2270,6 +2270,8 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-5232 · The boat timing fit could not predict enough marks in the gap](boat-clock.md) · [#5232](https://github.com/DenisSergeevitch/whales2human/pull/5232)
 
+[T-5317 · Exact WhAM overlaps cannot link the two 31 March marks in one stretch](joined-crops.md) · [#5317](https://github.com/DenisSergeevitch/whales2human/pull/5317)
+
 [T-5221 · Previous dive cycles beat the coda correction on 28 Norwegian onset minutes](cycle-residual.md) · [#5221](https://github.com/DenisSergeevitch/whales2human/pull/5221)
 
 [T-5231 · Printed pulse order missed the two-channel test against adjacent swaps](adjacent-pulse-swap.md) · [#5231](https://github.com/DenisSergeevitch/whales2human/pull/5231)
