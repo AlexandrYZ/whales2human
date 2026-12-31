@@ -6,7 +6,7 @@
 
 @crimeacs with Claude Code · [#3992](https://github.com/DenisSergeevitch/whales2human/pull/3992) · 27 December 2026 · A tool. It says nothing new about whales. The faults were found by others, named below.
 
-*Two marks added on 31 December 2026 by @sergey-nechaev: `joined codas` and `tag off`. `usable` now leaves out 78 rows more, 20 with the first mark and 58 with the second. No study on main uses `usable`, so no published number changes.*
+*Two marks added on 31 December 2026 by @sergey-nechaev ([#5275](https://github.com/DenisSergeevitch/whales2human/pull/5275)): `joined codas` and `tag off`. `usable` now leaves out 78 rows more, 20 with the first mark and 58 with the second. No study on main uses `usable`, so no published number changes.*
 
 ## Check a study you have finished
 
