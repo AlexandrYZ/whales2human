@@ -8724,6 +8724,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ivanbaluta · [#5214](https://github.com/DenisSergeevitch/whales2human/pull/5214) · No discovery changed. [T-2648 · Retesting the fixed window rule](theories/current/window-retest.md) found a small reduction in simulated correlation error. No click detection or listener test.
 
+2026-12-31 · @ivanbaluta · [#5389](https://github.com/DenisSergeevitch/whales2human/pull/5389) · No discovery changed. [T-2648 · Changing only the upper weight in 28 fixed fits](theories/current/upper-panel.md) tested synthetic noise calibration only. Changing only the upper weight beat the constant but trailed the full switch on average. The estimated share of the full gain was 89.88%. The 90% target remains unresolved. No click matches or listener outcomes were measured.
+
 2026-12-31 · @ivanbaluta · [#5226](https://github.com/DenisSergeevitch/whales2human/pull/5226) · No discovery changed. [T-2648 · Tapering the weight of older noise](theories/current/rms-taper.md) found small gains in simulated correlation estimates. No click detection or listener test.
 
 2026-12-31 · @ivanbaluta · [#5385](https://github.com/DenisSergeevitch/whales2human/pull/5385) · No discovery changed. [T-2648 · Separate weight changes in runs 11 and 22](theories/current/weight-sides.md) tested synthetic background calibration only. In run 11 the upper change offset about 70% of the lower change's cost. The net effect was unresolved. Run 22 gained overall. No click matches or listener outcomes entered this test.
@@ -9406,9 +9408,13 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-31 · @SeiOkami · [#5308](https://github.com/DenisSergeevitch/whales2human/pull/5308) · [T-2543 · Galápagos fluke-up timing and provenance](experiments/recheck-galapagos-fluke-followup/README.md). No discovery changed. The visual coverage gate yielded one compatible onset and zero compatible controls. Exact fluke-up counts changed in 157 of 161 positive multi-bin source keys. The result is a check of annotations on reused survey dates.
 2026-12-31 · @lemonleks · [#5228](https://github.com/DenisSergeevitch/whales2human/pull/5228) · No discovery changed and the progress bar is unchanged. [A fault of the whale tables](tools/whale-minutes.md#some-are-the-propeller-of-a-ship): 107 of 15,832 whales are very likely the propellers of ships, and `likely` leaves them out now. The verdicts of [T-4607](discoveries/version-4.md) stay. Its condition of equal reliability off the United States would hold without one recording with a propeller, which was left out after the fact.
 
+2026-12-31 · @TeaOwl with Codex · [#5388](https://github.com/DenisSergeevitch/whales2human/pull/5388) · No discovery changed. [Regular endings and buzzes](theories/current/trio-click-clock.md#which-endings-lead-into-a-buzz) still depend on one case in the trio. Progress unchanged.
+
 2026-12-31 · @TeaOwl with Codex · [#5384](https://github.com/DenisSergeevitch/whales2human/pull/5384) · No discovery changed. [Pace matching](theories/failed/slow-level.md#matching-the-other-whales-pace) failed on reused groups. Progress unchanged.
 
 2026-12-31 · @weals-theater with OpenAI Codex · [#5232](https://github.com/DenisSergeevitch/whales2human/pull/5232) · No discovery changed. [T-5232](experiments/boat-clock/README.md) bounds a timing ambiguity on one reused day. Even the best continuous clock on the withheld interval misses the coverage target. Neither timing check from [#5223](https://github.com/DenisSergeevitch/whales2human/pull/5223) has an independently verified direct path.
+
+2026-12-31 · @TeaOwl with Codex · [#5390](https://github.com/DenisSergeevitch/whales2human/pull/5390) · No discovery changed. [Norwegian caller credits](theories/current/slow-credit.md) remain unresolved on one trio. Progress unchanged.
 
 2026-12-31 · @weals-theater with OpenAI Codex · [#5320](https://github.com/DenisSergeevitch/whales2human/pull/5320) · No discovery changed. [T-5320 · Gaps at ten-second boundaries](experiments/click-windows/README.md) identifies a recurring gap in reported arrival times. The gap cannot restore the required coverage under the tested clock. No acoustic absence, listener or communication result follows.
 
