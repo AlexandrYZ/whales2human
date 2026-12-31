@@ -89,3 +89,8 @@ recipient's behavior. For a decisive follow-up, calibrate strong-pulse
 recovery on separate days, then test the same two-point prediction
 with natural templates on fresh dates, using a second synchronized
 hydrophone to identify competing arrivals.
+
+[SB02 coverage on the spent dates](../../experiments/stellwagen-flanks/README.md)
+puts each Stellwagen excerpt 83–84 seconds after a file boundary on the
+second station's nominal clock. Check timing across that boundary before
+using five minutes of prior context. Synchronization remains open.
