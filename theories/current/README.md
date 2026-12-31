@@ -542,6 +542,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Shifting only the oldest thirty seconds](stale-mean.md) · [#5211](https://github.com/DenisSergeevitch/whales2human/pull/5211) · @ivanbaluta. At both 0.3 and 0.5, ten seconds beat forty at every tested shift from 0.25 to 0.50 SD per axis. At 0.20 the direct comparisons were unresolved. Can the difference between observed means guide window choice without access to the true shift?
 
+[T-2648 · Older noise on both sides of the RMS cutoff](cutoff-bands.md) · [#5230](https://github.com/DenisSergeevitch/whales2human/pull/5230) · @ivanbaluta. Keeping 24.691% weight reduced synthetic RMSE by 0.271% just below the cutoff and 0.437% just above it. The largest imposed shifts favored dropping the older segment. Test those shifts on new histories.
+
 [T-3599 · In all 45 events the tag was deeper than 5 m by click one. The detector flagged 18 early](surface-lead.md). Start with independently timed shallow states and identified participants on new encounters.
 
 [T-4447 · Stopping depends on both roles](stopping-spectrum.md) · A sufficiently negative recorded determinant can force excess changes. Can independent observation of some stopped transitions improve the limit? · [@weals-theater · #4447](https://github.com/DenisSergeevitch/whales2human/pull/4447)
