@@ -5824,6 +5824,19 @@ python -I experiments/search-continuity/check.py
 
 The scorer prints date-level class counts, exclusions, all three losses and the boundary sensitivity. Expect `NOT_SUPPORTED` and 3,105 scored issues. The independent check sweeps interval endpoints and recalculates landmark labels, neighbor votes and losses. Expect `INDEPENDENT_CHECK PASS primary=3105 boundary=1816`. Add `--private-misses` and an unused local path to record every issue with higher error from the continuity feature. Keep the case file private.
 
+## T-2472 · Search time since the last pursuit
+
+[Result](../theories/failed/search-clock-reset.md) · [Frozen plan](https://github.com/SeiOkami/whales2human/blob/dc4d346d8651df0b2065959bfa1ccdf04f267364/experiments/recheck-search-clock-reset/plan.md) · [#5348](https://github.com/DenisSergeevitch/whales2human/pull/5348)
+
+Run with Python 3.11 or newer and Git. Both scripts verify the three pinned public S2648R extracts.
+
+```sh
+python -I -B -X utf8 experiments/recheck-search-clock-reset/score.py
+python -I -B -X utf8 experiments/recheck-search-clock-reset/check.py
+```
+
+Expect Brier `0.163372 / 0.164147 / 0.164341` and independent recount `1054 risk-set issues, 1025 scored, 211 BUZZ`.
+
 ## T-2473 · Cross-ocean transfer of search-click acceleration to Azores 2017 (`S744A`)
 
 [Failed transfer](../theories/failed/s744a-search-to-buzz-transfer.md) · [Plan](s744a-search-to-buzz-transfer/plan.md) · [Primary scorer](s744a-search-to-buzz-transfer/score.py) · [Independent L-BFGS-B checker](s744a-search-to-buzz-transfer/check.py). Place the pinned [S744A](../SOURCES.md#s744a-azores-click-trains) (`sw17_196a_data.mat`) file in `$DATA` outside the checkout. Both scripts verify its SHA-256 digest before scoring.
