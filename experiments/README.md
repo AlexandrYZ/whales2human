@@ -8347,6 +8347,10 @@ The [separate extensions](galapagos-ocean/extensions/) preserve those 103 dates,
 
 [Coverage audit and replay](../theories/current/galapagos-photo-unit-transport.md) · [Frozen plan](recheck-galapagos-regular-photo-unit/plan.md). Two of 12 target dates met the age and distance limits. The same donor pair produced squared Hellinger errors of 0.06277 with shared labels and 0.10762 with disjoint labels. The plan required three targets and two donor dates in each arm. The [scorer](recheck-galapagos-regular-photo-unit/score.py) and [independent check](recheck-galapagos-regular-photo-unit/check.py) read checksum-pinned Git blobs offline.
 
+## T-5266 · Galápagos photo-ID recurrence and coda-length turnover
+
+[Result and replay](../theories/failed/galapagos-photo-recurrence.md) · [Plan](recheck-galapagos-photo-recurrence/plan.md). Adding the historical photo-repeat fraction raised short-lag turnover forecast error from 0.058929 to 0.059407 on 27 reused dates. The [scorer](recheck-galapagos-photo-recurrence/score.py) and [independent check](recheck-galapagos-photo-recurrence/check.py) run offline from pinned Git blobs.
+
 ## T-1890 · Could both opening pairs of a marked coda be surface reflections?
 
 [Result and input versions](../theories/failed/mirror-window.md) · [Plan](mirror-window/plan.md) · [Analysis](mirror-window/run.py) · [Check](mirror-window/check.py)

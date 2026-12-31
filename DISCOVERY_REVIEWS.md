@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+
+2026-12-31 · @SeiOkami with OpenAI Codex · [#5266](https://github.com/DenisSergeevitch/whales2human/pull/5266) · No discovery changed. [T-5266](theories/failed/galapagos-photo-recurrence.md) finds that adding repeat photo identifications increased equal-season coda-length turnover forecast error from 0.058929 to 0.059407 on 27 reused Galápagos targets. No caller was identified by the photo comparison.
