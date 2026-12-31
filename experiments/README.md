@@ -8,6 +8,8 @@
 
 [T-5278 · Cross A02 pause](cross-pause/README.md) · [#5413](https://github.com/DenisSergeevitch/whales2human/pull/5413) · Four +100 µs matches around a 20-minute recorder gap.
 
+[T-5072 · First sustained change of depth](still-exit/README.md) checks first crossings and every smaller weight on gap order.
+
 [T-5278 · Cross Seamount timing](cross-offset/README.md) · [#5340](https://github.com/DenisSergeevitch/whales2human/pull/5340) · [Plan](cross-offset/plan.md) · [Scores](cross-offset/output.txt)
 
 [T-5278 · PIPAN sample timing](pipan-align/README.md) · [#5278](https://github.com/DenisSergeevitch/whales2human/pull/5278) · [Plan](pipan-align/plan.md) · [Scores](pipan-align/scores.csv)
@@ -48,6 +50,8 @@
 [T-5072 · Still listener after another whale's coda](still-listener-coda/README.md) · [#5072](https://github.com/DenisSergeevitch/whales2human/pull/5072) · [Plan](still-listener-coda/plan.md). Run `python3 experiments/still-listener-coda/score.py "$D"` with the pinned S19A and S06 files. Expect `scored_cues 0` and `VERDICT inconclusive`.
 
 [T-5072 · Disputed caller labels](still-role/README.md) · [#5277](https://github.com/DenisSergeevitch/whales2human/pull/5277) · Exact deletion bounds for the 15 active pairs.
+
+[T-5072 · Earlier rises](rise-prefix/README.md) · [#5417](https://github.com/DenisSergeevitch/whales2human/pull/5417) · Seven of 18 rises retained half a metre gained before the first listed click.
 
 [T-5072 follow-up · A fixed descent on a still tag](still-bouts/README.md) · [#5159](https://github.com/DenisSergeevitch/whales2human/pull/5159) · [Plan](still-bouts/plan.md) · [Loss and coverage limit](../theories/failed/still-bouts.md). Repeat the 38 forecasts, alternative schedules and maximum of 15 active pairs.
 
@@ -400,6 +404,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 [T-4229 · Third tagged whale after a companion coda](third-listener-depth/README.md) · [Plan](third-listener-depth/plan.md) · [Score](third-listener-depth/output.txt) · [Recount](third-listener-depth/recount-output.txt). On S19A and S06 expect 1,084 wearer Focal coda entries (679 distinct codas; 061b's 405 codas are counted once for each of its two listeners), 246 scored cues, primary −12.351068 and verdict `failed`. [Post-hoc shifts and clock offsets](third-listener-depth/posthoc-shifts-output.txt): 57 of 999 shifts lacked one date; primary −6.196375 and −15.254253 at the two clock offsets.
 
 [T-4219 · Two-tag attribution audit](deep-coda-gap-attribution/README.md) · [Plan](deep-coda-gap-attribution/plan.md) · [Scorer](deep-coda-gap-attribution/score.py) · [Independent check](deep-coda-gap-attribution/check.py). Observed closure reached 10 m in 41/57 windows, all among cues where both continued movements also cleared 10 m.
+
+[T-4219 · Tempo correction](paired-bend/README.md) · [#5419](https://github.com/DenisSergeevitch/whales2human/pull/5419) · Only one of 57 forecasts differs from always correcting toward the caller. It loses for any positive step.
 
 [T-4219 · Depth forecasts before coda onset](pre-coda-closure/README.md) · [#5245](https://github.com/DenisSergeevitch/whales2human/pull/5245) · [Plan](pre-coda-closure/plan.md) · [Clock sweep](pre-coda-closure/clocks.txt) · [Independent replay](pre-coda-closure/audit.txt). At nominal timing, continuing both paths from 30 s before onset classified 41 closures and 16 negatives on the three reused dates.
 
@@ -4592,9 +4598,17 @@ python3 -I experiments/three-tag-history/check.py DATA
 
 [T-2648 · Shuffling direction agreement](../theories/current/matched-angle.md) · [#5243](https://github.com/DenisSergeevitch/whales2human/pull/5243) · @ivanbaluta. Of 1,048,576 histories, 173,432 qualified. The RMSE interval included zero after matching the drop count within each RMS bin. [Plan](noise-borrow/shuffle-plan.md), [summary](noise-borrow/shuffle.txt) and [replay and checksum](../theories/current/matched-angle.md#replay).
 
+## Keeping the constant below 0.580
+
+[T-2648 · Keeping the constant below 0.580](../theories/current/retain-split.md) · [#5420](https://github.com/DenisSergeevitch/whales2human/pull/5420) · @ivanbaluta. Changing only the upper weight retained an estimated 90.14% of the gain. The interval for the margin crossed zero, leaving the 90% target unresolved. [Plan](noise-borrow/retain29-plan.md), [figure](noise-borrow/retain29.svg), [results](noise-borrow/retain29.txt) and [replay](../theories/current/retain-split.md#checks-and-replay).
+
 ## Shared test of 30 frozen switches
 
 [T-2648 · Shared test of 30 frozen switches](../theories/current/shared-panel.md) · [#5360](https://github.com/DenisSergeevitch/whales2human/pull/5360) · @ivanbaluta. Mean RMSE fell by 0.00476% on one shared sample. Run 22 reversed its earlier loss and run 11 remained uncertain. [Plan](noise-borrow/same30-plan.md), [weights](noise-borrow/same30-fit.txt), [figure](noise-borrow/same30.svg), [results](noise-borrow/same30.txt) and [replay](../theories/current/shared-panel.md#checks-and-replay).
+
+## Two averaged weights against one averaged constant
+
+[T-2648 · Two averaged weights against one averaged constant](../theories/current/matched-constant.md) · [#5416](https://github.com/DenisSergeevitch/whales2human/pull/5416) · @ivanbaluta. Two averaged weights reduced mean RMSE by 0.006585% against a constant averaged over the same 29 training runs. All 30 exclusions favored the split. [Plan](noise-borrow/pool29-plan.md), [figure](noise-borrow/pool29.svg), [results](noise-borrow/pool29.txt) and [replay](../theories/current/matched-constant.md#checks-and-replay).
 
 ## T-2547 Names from photographs
 
@@ -48012,9 +48026,10 @@ Expect an empty diff across 60 rows. Fields give shift in ms, tag or date, polic
 cd experiments/engine-filter; D=$(mktemp -d)
 python3 count_real.py close.csv real > "$D/a.txt"; cmp "$D/a.txt" real/count.txt && echo "third count is the same"
 python3 recount_real.py real > "$D/b.txt"; cmp "$D/b.txt" real/recount.txt && echo "third recount is the same"
+python3 without_whale.py > "$D/c.txt"; cmp "$D/c.txt" real/without_whale.txt && echo "without each whale is the same"
 ```
 
-Expected: 2 lines that end in "is the same".
+Expected: 3 lines that end in "is the same".
 
 **From the sound,** with SciPy, soundfile, Numba and numcodecs, too: `sh run_real.sh SOUND`. SOUND is an empty folder outside the repository. About 2.5 GB pass through, about an hour and a half on four processor cores. `python3 run_real.py check` is the self-check on made-up sound.
 
