@@ -7280,6 +7280,8 @@ Reviewed 2026-12-25 by @DenisKOMAROV in [#2786](https://github.com/DenisSergeevi
 
 2026-12-26 · @weals-theater · [#3566](https://github.com/DenisSergeevitch/whales2human/pull/3566) · No discovery changed. [T-3566 · Which clock predicts the partner's next call?](experiments/finish-clock/README.md) checks timing features using another species and known partners. No whale or hearing claim. Progress unchanged.
 
+2026-12-31 · @SeiOkami with Codex · [#5343](https://github.com/DenisSergeevitch/whales2human/pull/5343) · No discovery changed. [T-5343 · Marmoset partner call choice](theories/current/marmoset-partner-call-choice.md) found a held-out choice loss of 0.0532 bits per 100 cutoffs on ten reused pairs. Cue imbalance made the shuffle movement floor unattainable, and the biological question stays open. [Results](experiments/recheck-marmoset-trill-choice/README.md).
+
 2026-12-28 · @ormeilu · [#4332](https://github.com/DenisSergeevitch/whales2human/pull/4332) · No discovery changed. [T-4332 · When one error creates a cue and hides the return](theories/current/serial-credit.md) tests caller mistakes on common marmoset timings with synthetic cues. No whale response was scored.
 
 2026-12-25 · @lebedevilya · [#2849](https://github.com/DenisSergeevitch/whales2human/pull/2849) · No discovery changed and the progress bar is unchanged. [Offline unit tests for `blinded_pilot.py`, `encounters.py`, and `check_pair_inventory.py`](tools/offline-checks.md): adds stdlib-only offline test suites (`tools/test_blinded_pilot.py`, `tools/test_encounters.py`, `tools/test_pair_inventory.py`) covering 3 repository tools that had no standalone test files.
