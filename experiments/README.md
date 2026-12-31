@@ -62729,6 +62729,10 @@ Expect p .6335 on 21 days and .1269 on 15. The recount deals its own chance and 
 
 [Result](../theories/failed/galapagos-clock.md) · [Plan](galapagos-clock/plan.md) · [Record check](galapagos-clock/spans-plan.md) · [Proof and replay](galapagos-clock/README.md) · [#3798](https://github.com/DenisSergeevitch/whales2human/pull/3798). Reuse the two Day talk files. At most 28 matched comparisons, 18 with no record shared across windows.
 
+## T-2543 · Galápagos fluke-up timing and provenance
+
+[Result and replay](recheck-galapagos-fluke-followup/README.md) · [Plan](recheck-galapagos-fluke-followup/plan.md) · @SeiOkami · [#5308](https://github.com/DenisSergeevitch/whales2human/pull/5308). The pinned S1645E table gives 157/161 nonuniform positive multi-bin keys and no date with both timing-compatible arms.
+
 ## Buzz next move
 
 [Result](../theories/failed/buzz-next-move.md) · [Plan](buzz-next-move/plan.md) · [Expected output](buzz-next-move/output.txt) · [Hash](buzz-next-move/inputs.sha256). Second part of [Day talk](#day-talk).
