@@ -17327,6 +17327,8 @@ IDs, calls, unit accuracy, unit chance and cohort-restricted accuracy.
 
 [T-3655 clock audit](trio-click-clock/README.md) checks depth and regular-click boundaries on the Norwegian trio.
 
+[T-3652 and T-3655 feeding transitions](end-transition/) separates regular endings by nearby buzz starts.
+
 [T-3652 earlier movement](slow-depth-controls/README.md) checks every maximum assignment of age and depth controls.
 
 [T-3652 two deadlines](two-beats/) checks B’s next two listed marks against prior pace.
