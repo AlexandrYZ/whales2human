@@ -23,9 +23,11 @@ def direct():
     assert hashlib.sha256(blob).hexdigest() == DIGEST
     streams = defaultdict(list)
     for line, row in enumerate(csv.DictReader(gzip.decompress(blob).decode("utf-8").splitlines()), 2):
+        raw_kind = row["kind"].strip().casefold()
+        kind = "trill" if raw_kind == "tr" else "phee" if raw_kind == "ph" else raw_kind
         streams[int(row["pair"]), row["setting"]].append(
             (Decimal(row["start_s"]), Decimal(row["end_s"]), int(row["animal"]),
-             row["kind"].strip().casefold(), line))
+             kind, line))
     got, eligible, strata = {}, {}, defaultdict(Counter)
     margin = Decimal(".15")
     for (pair, setting), stream in streams.items():

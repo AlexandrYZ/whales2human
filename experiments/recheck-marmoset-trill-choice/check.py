@@ -25,6 +25,7 @@ KINDS = ("trill", "phee", "other", "unknown")
 SETTINGS = ("together", "1-out", "2-out")
 AGE_BINS = tuple(map(Decimal, ("0", ".25", ".5", "1", "2", "4", "8", "16", "30")))
 D = Decimal
+SOURCE_LABELS = {"tr": "trill", "ph": "phee"}
 
 
 @dataclass(frozen=True)
@@ -79,7 +80,8 @@ def load():
         if (pair not in range(1, 11) or animal not in (1, 2) or setting not in SETTINGS
                 or not start.is_finite() or not end.is_finite() or start < 0 or end < start):
             raise ValueError(f"invalid event at row {line}")
-        streams[pair, setting].append(Call(line, animal, start, end, row["kind"].strip().casefold()))
+        label = row["kind"].strip().casefold()
+        streams[pair, setting].append(Call(line, animal, start, end, SOURCE_LABELS.get(label, label)))
     return {key: sorted(values, key=lambda r: (r.start, r.line)) for key, values in streams.items()}
 
 
@@ -421,6 +423,7 @@ def score(rows, label, audit, export=None, shuffle=False):
         print(f"{label} VERDICT {verdict}")
 
 def fixture():
+    assert SOURCE_LABELS == {"tr": "trill", "ph": "phee"} and response_kind("trph") == "other"
     cue = Call(2, 1, D(40), D(41), "trill")
     margin = D(".15")
     cutoff = cue.end + margin
