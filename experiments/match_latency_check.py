@@ -1,14 +1,16 @@
 """Independent recount for experiments/match_latency.py.
 
-Second implementation from experiments/match-latency-plan.md. It does not import the
-scorer. It rebuilds coda types, eligibility, features, leave-one-date-out ridge scores
-and the exact sign-flip test, then checks the documented primary numbers.
+Separate implementation of the original calculation and the forward audit.
+Use integer nanoseconds for forward case selection. No imports from either scorer.
 """
 import csv
 import hashlib
 import math
+from bisect import bisect_left
 from collections import defaultdict
+from decimal import Decimal
 from itertools import product
+from statistics import mean
 
 S01_SHA = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
 DEV = {
@@ -34,21 +36,23 @@ MAX_AGE = 30.0
 
 
 def sha(path):
-    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
 
 
 def load(path):
-    assert sha(path) == S01_SHA, "S01 checksum differs"
+    if sha(path) != S01_SHA:
+        raise SystemExit("S01 checksum differs")
     with open(path, newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
 
 
 class Coda:
-    def __init__(self, row, role, start, gaps):
+    def __init__(self, row, role, start, gaps, unit=1):
         self.row, self.role, self.start, self.gaps = row, role, start, gaps
         self.n = len(gaps) + 1
         self.end = start + sum(gaps)
-        self.ok = 3 <= self.n <= 12 and all(0.02 <= g <= 1.5 for g in gaps)
+        self.ok = 3 <= self.n <= 12 and all(0.02 * unit <= g <= 1.5 * unit for g in gaps)
 
 
 def shape(c):
@@ -80,7 +84,7 @@ def duplicates(rows):
     return flagged
 
 
-def build(rows, dup):
+def build(rows, dup, raw=False):
     groups = defaultdict(list)
     for i, r in enumerate(rows):
         tag = r["REC"][2:6]
@@ -131,11 +135,13 @@ def build(rows, dup):
             if any(c.row in dup for c in (pb, ca, x, pa)):
                 continue
             pbb = mine[k - 2] if k >= 2 else None
+            if pbb is not None and pbb.end > ca.end:
+                raise ValueError("Check unfinished older history before reproducing this fit")
             pbb_ok = pbb is not None and pbb.ok and 0 < pb.start - pbb.start <= MAX_AGE
             previous_other = [c for c in codas if c.role != x.role and c.end <= pb.start]
             previous_other = max(previous_other, key=lambda c: (c.end, c.row)) if previous_other else None
-            if previous_other is not None and 0 <= pb.start - previous_other.end <= HORIZON:
-                prev_delay = max(1e-3, pb.start - previous_other.end)
+            if previous_other is not None and (raw or pb.start - previous_other.end <= HORIZON):
+                prev_delay = pb.start - previous_other.end
                 prev_missing = 0.0
             else:
                 prev_delay = HORIZON
@@ -146,7 +152,7 @@ def build(rows, dup):
                 math.log(pb.start - pbb.start) if pbb_ok else math.log(MAX_AGE),
                 0.0 if pbb_ok else 1.0,
                 math.log(max(1e-3, ca.end - pb.end)),
-                math.log(prev_delay), prev_missing,
+                prev_delay if raw else math.log(max(1e-3, prev_delay)), prev_missing,
                 math.log1p(b_recent), math.log1p(all_recent),
                 float(ca.n), math.log(max(1e-3, ca.end - ca.start)),
                 math.log(max(1e-3, sum(ca.gaps) / len(ca.gaps))),
@@ -160,19 +166,18 @@ def build(rows, dup):
 
 
 def solve(a, b):
+    """Cholesky factorization and two triangular solves for the ridge system."""
     n = len(b)
-    m = [list(a[i]) + [b[i]] for i in range(n)]
+    lower = [[0.0] * n for _ in b]
+    x = list(b)
     for i in range(n):
-        piv = max(range(i, n), key=lambda r: abs(m[r][i]))
-        m[i], m[piv] = m[piv], m[i]
-        if abs(m[i][i]) < 1e-14:
-            m[i][i] = 1e-14
-        for r in range(n):
-            if r != i:
-                q = m[r][i] / m[i][i]
-                for j in range(i, n + 1):
-                    m[r][j] -= q * m[i][j]
-    return [m[i][n] / m[i][i] for i in range(n)]
+        for j in range(i + 1):
+            v = a[i][j] - sum(lower[i][k] * lower[j][k] for k in range(j))
+            lower[i][j] = math.sqrt(v) if i == j else v / lower[j][j]
+        x[i] = (x[i] - sum(lower[i][j] * x[j] for j in range(i))) / lower[i][i]
+    for i in reversed(range(n)):
+        x[i] = (x[i] - sum(lower[j][i] * x[j] for j in range(i+1, n))) / lower[i][i]
+    return x
 
 
 def fit(rows, cue):
@@ -202,6 +207,96 @@ def mse(p, rows):
     return sum((v - o["y"]) ** 2 for v, o in zip(p, rows)) / len(rows)
 
 
+def by_date(ops):
+    gains = {}
+    for d in sorted({o['date'] for o in ops}):
+        tr = [o for o in ops if o["date"] != d]
+        te = [o for o in ops if o["date"] == d]
+        eb = mse(predict(fit(tr, None), te, None), te)
+        ef = mse(predict(fit(tr, "match"), te, "match"), te)
+        gains[d] = eb - ef
+    return gains
+
+
+def forward(rows):
+    """Find the bracket surrounding each decision on a per-role timeline."""
+    second = 10**9
+
+    def ns(s):
+        return round(Decimal(s) * second)
+
+    records = defaultdict(list)
+    for i, r in enumerate(rows, 2):
+        tag = r['REC'][2:6]
+        if tag not in DEV or i in (52, 129, 3514):
+            continue
+        start = ns(r['TsTo'])
+        stop = 30625 * second if tag == '106a' else math.inf
+        if start > stop:
+            continue
+        times = [start]
+        clock = start
+        for j in range(1, int(r['nClicks'])):
+            clock += ns(r[f'ICI{j}'])
+            if clock - times[-1] >= second // 1000:
+                times.append(clock)
+        if clock > stop:
+            raise ValueError('unresolved tag-off straddle')
+        gaps = [b-a for a, b in zip(times, times[1:])]
+        c = Coda(i, r['Whale'], start, gaps, unit=second)
+        records[DEV[tag], r['REC'], stop].append(c)
+
+    keys, ops = [], []
+    for (day, rec, stop), calls in records.items():
+        tracks = defaultdict(list)
+        for c in sorted(calls, key=lambda v: (v.start, v.row)):
+            tracks[c.role].append(c)
+        for role, own in tracks.items():
+            starts = [c.start for c in own]
+            for sender, other in tracks.items():
+                if sender == role:
+                    continue
+                for pa, a in zip(other, other[1:]):
+                    u = a.end
+                    t = u + second // 2
+                    k = bisect_left(starts, t)
+                    if t > stop or k == 0 or not (pa.ok and a.ok) or pa.end > a.start:
+                        continue
+                    p = own[k-1]
+                    if not p.ok or p.end >= a.start or max(t-p.start, a.start-pa.start) > 30*second:
+                        continue
+                    match = int(shape(a) == shape(p))
+                    x = own[k] if k < len(own) and starts[k] <= u + 10*second else None
+                    keys.append((a.row, p.row, pa.row, x.row if x else 0, match))
+                    if x is None:
+                        continue
+                    q = own[k-2] if k > 1 else None
+                    known = q and q.ok and q.end <= u and 0 < p.start - q.start <= 30*second
+                    delays = [(p.start-c.end)/second for c in calls
+                              if c.role != role and 0 <= p.start-c.end <= 10*second]
+                    recent = [c for c in calls if 0 <= u-c.end <= 120*second]
+                    types = [shape(c) for c in recent if c.ok]
+                    def share(c):
+                        return (types.count(shape(c)) + .5)/(len(types)+1)
+                    features = [
+                        math.log((p.start-q.start)/second if known else 30), int(not known),
+                        math.log((u-p.end)/second), math.log(max(.001, min(delays, default=10))),
+                        int(not delays), math.log1p(sum(c.role == role and u-c.end <= 30*second for c in recent)),
+                        math.log1p(sum(u-c.end <= 10*second for c in recent)), a.n,
+                        math.log((u-a.start)/second), math.log(mean(a.gaps)/second), share(a), share(p),
+                        int(shape(q) != shape(p)) if known else .5,
+                        int(shape(a) == (5, 'R')), int(shape(p) == (5, 'R')),
+                    ]
+                    ops.append(dict(date=day, features=features, match=match,
+                                    y=math.log((x.start-u)/second), x=x.row))
+    data = ''.join('%d,%d,%d,%d,%d\n' % key for key in sorted(keys))
+    digest = hashlib.sha256(data.encode('ascii')).hexdigest()
+    print('forward keys', digest)
+    if digest != 'ff448825d7f8a1becfbc53b8f15a1e0e86cfb145fd70f72e6dc5366585770bbb':
+        raise ValueError('Forward opportunity ledger differs')
+    return keys, ops
+
+
 def main():
     import sys
     path = sys.argv[1]
@@ -213,13 +308,7 @@ def main():
     matched = sum(o["match"] for o in ops)
     base = fit(ops, None)
     full = fit(ops, "match")
-    gains = {}
-    for d in dates:
-        tr = [o for o in ops if o["date"] != d]
-        te = [o for o in ops if o["date"] == d]
-        eb = mse(predict(fit(tr, None), te, None), te)
-        ef = mse(predict(fit(tr, "match"), te, "match"), te)
-        gains[d] = eb - ef
+    gains = by_date(ops)
     mean_gain = sum(gains.values()) / len(gains)
     gains_list = [gains[d] for d in dates]
     obs = abs(sum(gains_list))
@@ -234,6 +323,8 @@ def main():
     print(f"mean gain {mean_gain:+.8f} signflip p={p:.4f} coef {coef:+.6f}")
     print(f"in-sample MSE base {mse_b:.8f} full {mse_f:.8f}")
 
+    keys, observed = forward(rows)
+    forward_gains = by_date(observed)
     checks = [
         ("opportunities", n, 282),
         ("matched", int(matched), 143),
@@ -244,6 +335,14 @@ def main():
         ("signflip p", p, 0.15625),
         ("MSE base", mse_b, 0.38969042),
         ("MSE full", mse_f, 0.38854062),
+        ("refit without March 2", mean(by_date([o for o in ops if o['date'] != '20150302']).values()), 0.00082932),
+        ("raw uncapped", mean(by_date(build(rows, dup, raw=True)).values()), -0.00943985),
+        ("forward issued", len(keys), 1256),
+        ("forward scored", len(observed), 598),
+        ("forward matched", sum(o['match'] for o in observed), 292),
+        ("distinct returns", len({o['x'] for o in observed}), 397),
+        ("forward positive dates", sum(g > 0 for g in forward_gains.values()), 3),
+        ("forward gain", mean(forward_gains.values()), -0.00159491),
     ]
     ok = True
     for name, got, want in checks:

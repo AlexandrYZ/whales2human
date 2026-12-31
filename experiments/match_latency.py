@@ -1,8 +1,7 @@
-"""Does a caller coda matching the listener's previous coda predict a quicker reply?
+"""Retrospective T-380 replay: match to the preceding shape and time to a marked return.
 
-Exploratory test on S01 Dominica dialogue annotations (and S05 as reuse).
-Plan: experiments/match-latency-plan.md.
-Standard library only.
+S01 roles are local annotations; S05 labels encode overlap order only.
+See match_latency_audit.py for the separate forward decision and checks.
 """
 import argparse
 import csv
@@ -94,7 +93,7 @@ def ctype(c, secondary):
     return (c.n, "R" if big <= 1.5 * med else c.gaps.index(big) + 1)
 
 
-def duplicate_rows(rows):
+def duplicate_rows(rows, *, usable_only=False):
     """Rows on different tags of the same day with equal length and gaps within 2 ms."""
     by_day = defaultdict(list)
     for i, r in enumerate(rows):
@@ -104,6 +103,8 @@ def duplicate_rows(rows):
         if day is None or n < 2:
             continue
         gaps = [float(r[f"ICI{k}"]) for k in range(1, n)]
+        if usable_only and not Coda(i + 2, r["Whale"], 0, gaps).ok:
+            continue
         by_day[day].append((tag, i + 2, n, gaps))
     dup = set()
     for entries in by_day.values():
@@ -159,22 +160,48 @@ def previous_other(codas, role, t_end):
     return max(cand, key=lambda c: (c.end, c.row)) if cand else None
 
 
-def make_opportunities(recs, secondary, dup=frozenset()):
+def history(codas, ca, pb, pbb, shape, variant="closed"):
+    """Baseline inputs for a fixed cue and role. No outcome argument.
+
+    The original replay did not check that the older row Q had ended.
+    The forward forecast always uses 'closed' and drops unfinished Q.
+    """
+    u = ca.end
+    if variant == "closed" and pbb is not None and pbb.end > u:
+        pbb = None
+    usable = (pbb is not None and pbb.ok and pb.start > pbb.start and
+              (variant == "older Q" or pb.start - pbb.start <= MAX_AGE))
+    switch = (float(ctype(pbb, shape) != ctype(pb, shape)) if usable
+              else (0.0 if variant == "switch zero" else 0.5))
+    prev = previous_other(codas, pb.role, pb.start)
+    missing = prev is None or (variant != "raw uncapped" and pb.start - prev.end > HORIZON)
+    delay = HORIZON if missing else pb.start - prev.end
+    recent = [c for c in codas if u - 120 <= c.end <= u]
+    types = [ctype(c, shape) for c in recent if c.ok]
+
+    def share(c):
+        return (types.count(ctype(c, shape)) + 0.5) / (len(types) + 1)
+
+    return [
+        math.log(pb.start - pbb.start if usable else MAX_AGE), float(not usable),
+        math.log(max(1e-3, u - pb.end)),
+        delay if variant in ("raw", "raw uncapped") else math.log(max(1e-3, delay)),
+        float(missing),
+        math.log1p(sum(c.role == pb.role and c.end >= u - 30 for c in recent)),
+        math.log1p(sum(c.end >= u - 10 for c in recent)), float(ca.n),
+        math.log(max(1e-3, u - ca.start)),
+        math.log(max(1e-3, sum(ca.gaps) / len(ca.gaps))),
+        share(ca), share(pb), switch,
+    ]
+
+
+def make_opportunities(recs, secondary, dup=frozenset(), *, variant="original"):
     out, abst = [], defaultdict(int)
     for key, codas in sorted(recs.items()):
         codas = sorted(codas, key=lambda c: (c.start, c.row))
         by_role = defaultdict(list)
         for c in codas:
             by_role[c.role].append(c)
-        tcache = {c.row: ctype(c, secondary) for c in codas if c.ok}
-
-        def typ(c):
-            return tcache.get(c.row)
-
-        def share(ref_end, ty):
-            recent = [c for c in codas if c.ok and ref_end - 120.0 <= c.end <= ref_end]
-            cnt = sum(1 for c in recent if typ(c) == ty)
-            return (cnt + 0.5) / (len(recent) + 1.0)
 
         for x in codas:
             if not x.ok:
@@ -210,54 +237,20 @@ def make_opportunities(recs, secondary, dup=frozenset()):
                 abst["duplicate view"] += 1
                 continue
             pbb = mine[k - 2] if k >= 2 else None
-            pbb_ok = pbb is not None and pbb.ok and 0 < pb.start - pbb.start <= MAX_AGE
-            if pbb_ok:
-                log_prev_interval = math.log(pb.start - pbb.start)
-                b_switch = float(typ(pbb) != typ(pb))
-            else:
-                log_prev_interval = math.log(MAX_AGE)
-                b_switch = 0.5
-            elapsed = max(1e-3, ca.end - pb.end)
-            prev_other = previous_other(codas, x.role, pb.start)
-            if prev_other is not None and 0 <= pb.start - prev_other.end <= HORIZON:
-                prev_delay = max(1e-3, pb.start - prev_other.end)
-                prev_missing = 0.0
-            else:
-                prev_delay = HORIZON
-                prev_missing = 1.0
-            b_recent = sum(1 for c in codas if c.role == x.role and
-                           ca.end - 30.0 <= c.end <= ca.end)
-            all_recent = sum(1 for c in codas if ca.end - 10.0 <= c.end <= ca.end)
-            feats = [
-                log_prev_interval,
-                0.0 if pbb_ok else 1.0,
-                math.log(elapsed),
-                math.log(prev_delay),
-                prev_missing,
-                math.log1p(b_recent),
-                math.log1p(all_recent),
-                float(ca.n),
-                math.log(max(1e-3, ca.end - ca.start)),
-                math.log(max(1e-3, sum(ca.gaps) / len(ca.gaps))),
-                share(ca.end, typ(ca)),
-                share(ca.end, typ(pb)),
-                b_switch,
-            ]
+            ta, tp = ctype(ca, secondary), ctype(pb, secondary)
             latency = x.start - ca.end
             out.append({
                 "date": key[1], "rec": key[2], "group": key[0],
                 "rows": (pbb.row if pbb is not None else None, pb.row, pa.row, ca.row, x.row),
                 "latency": latency, "y": math.log(latency),
-                "match_shape": float(ctype(ca, True) == ctype(pb, True)),
-                "match_count": float(ctype(ca, False) == ctype(pb, False)),
-                "match": float(typ(ca) == typ(pb)),
-                "features": feats,
-                "type_A": typ(ca), "type_PB": typ(pb),
+                "match": float(ta == tp), "type_A": ta, "type_PB": tp,
+                "features": history(codas, ca, pb, pbb, secondary, variant),
+                "late_q": pbb is not None and pbb.end > ca.end,
             })
     return out, abst
 
 
-# ---------- linear ridge regression (same numerical recipe as type_switch.py) ----------
+# Linear ridge. Only the standardization and penalty follow type_switch.py.
 
 def solve(a, b):
     n = len(b)
@@ -274,9 +267,9 @@ def solve(a, b):
     return [m[i][n] / m[i][i] for i in range(n)]
 
 
-def fit_full(rows, cue):
-    """Fit on raw feature rows + cue, standardizing on these rows; ridge penalty 1."""
-    raw = [o["features"] + [o[cue]] for o in rows]
+def fit(rows, cue=None):
+    """Fit on raw feature rows plus any cue, standardizing on these rows only."""
+    raw = [o["features"] + ([o[cue]] if cue else []) for o in rows]
     y = [o["y"] for o in rows]
     k = len(raw[0])
     mu = [sum(r[j] for r in raw) / len(raw) for j in range(k)]
@@ -291,11 +284,11 @@ def fit_full(rows, cue):
     return w, mu, sd
 
 
-def predict_full(model, rows, cue):
+def predict(model, rows, cue=None):
     w, mu, sd = model
     out = []
     for o in rows:
-        raw = o["features"] + [o[cue]]
+        raw = o["features"] + ([o[cue]] if cue else [])
         z = [1.0] + [(raw[j] - mu[j]) / sd[j] for j in range(len(raw))]
         out.append(sum(a * b for a, b in zip(w, z)))
     return out
@@ -305,48 +298,19 @@ def mse(pred, rows):
     return sum((p - o["y"]) ** 2 for p, o in zip(pred, rows)) / len(rows)
 
 
-def score_lodo(ops, cue, dates=None):
-    """Leave-one-date-out scores; returns per-date gains and pooled errors."""
-    if dates is None:
-        dates = sorted({o["date"] for o in ops})
+def score_lodo(ops, cue="match", predictions=None):
+    """Leave-one-date-out scores, optionally collecting out-of-fold predictions."""
     per_date = {}
-    for d in dates:
+    for d in sorted({o["date"] for o in ops}):
         train = [o for o in ops if o["date"] != d]
         test = [o for o in ops if o["date"] == d]
-        if not test:
-            continue
-        baseline = fit_baseline(train)
-        full = fit_full(train, cue)
-        eb = mse(predict_baseline(baseline, test), test)
-        ef = mse(predict_full(full, test, cue), test)
+        base = predict(fit(train), test)
+        full = predict(fit(train, cue), test, cue)
+        if predictions is not None:
+            predictions.extend(zip(test, base, full))
+        eb, ef = mse(base, test), mse(full, test)
         per_date[d] = (eb, ef, eb - ef, len(test))
     return per_date
-
-
-def fit_baseline(rows):
-    raw = [o["features"] for o in rows]
-    y = [o["y"] for o in rows]
-    k = len(raw[0])
-    mu = [sum(r[j] for r in raw) / len(raw) for j in range(k)]
-    sd = [math.sqrt(sum((r[j] - mu[j]) ** 2 for r in raw) / len(raw)) or 1.0
-          for j in range(k)]
-    z = [[1.0] + [(r[j] - mu[j]) / sd[j] for j in range(k)] for r in raw]
-    d = k + 1
-    g = [[sum(z[i][a] * z[i][b] for i in range(len(z))) + (LAM if a == b and a else 0.0)
-          for b in range(d)] for a in range(d)]
-    rhs = [sum(z[i][a] * y[i] for i in range(len(z))) for a in range(d)]
-    w = solve(g, rhs)
-    return w, mu, sd
-
-
-def predict_baseline(model, rows):
-    w, mu, sd = model
-    out = []
-    for o in rows:
-        raw = o["features"]
-        z = [1.0] + [(raw[j] - mu[j]) / sd[j] for j in range(len(raw))]
-        out.append(sum(a * b for a, b in zip(w, z)))
-    return out
 
 
 def date_gain_summary(per_date):
@@ -451,16 +415,16 @@ def rotation_p(ops, cue="match", n_rot=N_ROT):
 
 def transfer_gain(dev, target_ops, cue, group_key=None):
     """Fit on all development rows; score once on target groups (date or rec)."""
-    model_b = fit_baseline(dev)
-    model_f = fit_full(dev, cue)
+    model_b = fit(dev)
+    model_f = fit(dev, cue)
     if group_key is None:
         group_key = "date"
     groups = sorted({o[group_key] for o in target_ops})
     rows = []
     for g in groups:
         cell = [o for o in target_ops if o[group_key] == g]
-        eb = mse(predict_baseline(model_b, cell), cell)
-        ef = mse(predict_full(model_f, cell, cue), cell)
+        eb = mse(predict(model_b, cell), cell)
+        ef = mse(predict(model_f, cell, cue), cell)
         rows.append((g, len(cell), eb, ef, eb - ef))
     return rows
 
@@ -518,7 +482,8 @@ def main():
     cue = "match"
     describe_ops(dev_ops, cue, "development")
 
-    per_date = score_lodo(dev_ops, cue)
+    predictions = []
+    per_date = score_lodo(dev_ops, cue, predictions)
     mean_gain, gains = date_gain_summary(per_date)
     print(f"LODO date-mean MSE gain {mean_gain:+.8f} (n={len(dev_ops)}); "
           f"per-date gains: " + ", ".join(f"{d}={per_date[d][2]:+.8f} (n={per_date[d][3]})"
@@ -527,25 +492,27 @@ def main():
           f"two-sided sign-flip p={signflip_two_sided(gains):.4f}")
     big = max(per_date, key=lambda d: per_date[d][3])
     rest = [per_date[d][2] for d in per_date if d != big]
-    print(f"drop largest date {big} (n={per_date[big][3]}): mean gain of remaining "
+    print(f"omit score only, no refit: {big} (n={per_date[big][3]}): mean gain of remaining "
           f"{sum(rest) / len(rest):+.8f} over {len(rest)} dates")
-    model = fit_full(dev_ops, cue)
+    model = fit(dev_ops, cue)
     ci = len(FEATURES) + 1  # cue coefficient index (after intercept + baseline features)
     print(f"full-model standardized match coefficient {model[0][ci]:+.6f}")
     # baseline and full pooled errors
-    pb = predict_baseline(fit_baseline(dev_ops), dev_ops)
-    pf = predict_full(fit_full(dev_ops, cue), dev_ops, cue)
+    pb = predict(fit(dev_ops), dev_ops)
+    pf = predict(model, dev_ops, cue)
     print(f"pooled in-sample MSE baseline {mse(pb, dev_ops):.8f} full {mse(pf, dev_ops):.8f}")
 
     if args.rotations:
         obs, p = rotation_p(dev_ops, cue, args.rotations)
-        print(f"rotation null: observed {obs:+.8f}; tail p={p:.3f} over {args.rotations} within-date shifts")
+        print(f"synchronized shifts: observed {obs:+.8f}; descriptive tail={p:.3f} over {args.rotations} within-date shifts")
 
     if args.details:
-        for o in sorted(dev_ops, key=lambda z: (z["date"], z["rows"][3])):
+        for o, base, full in predictions:
             print("op", o["date"], o["rec"], *o["rows"],
                   f"lat={o['latency']:.4f}", f"match={int(o['match'])}",
-                  f"types={o['type_A']}/{o['type_PB']}")
+                  f"types={o['type_A']}/{o['type_PB']}",
+                  f"log predictions={base:.6f}/{full:.6f}",
+                  f"gain={(base-o['y'])**2 - (full-o['y'])**2:+.6f}")
 
     if not args.no_transfer:
         later = later_tags(s01_rows)
@@ -553,6 +520,7 @@ def main():
         later_ops, ab = make_opportunities(later_recs, secondary, dup)
         print(f"\n[sensitivity] later S01 tags: {later} | opportunities {len(later_ops)}; abstentions {dict(sorted(ab.items()))}")
         if later_ops:
+            describe_ops(later_ops, cue, "later")
             tg = transfer_gain(dev_ops, later_ops, cue, "date")
             for g, n, eb, ef, gain in tg:
                 print(f"  later {g} n={n} MSE base {eb:.6f} full {ef:.6f} gain {gain:+.6f}")
@@ -562,8 +530,9 @@ def main():
             birth_rows = read_s05(args.birth)
             birth_recs = haifa_groups(birth_rows)
             birth_ops, ab2 = make_opportunities(birth_recs, secondary, frozenset())
-            print(f"\n[sensitivity] S05 birth: opportunities {len(birth_ops)}; abstentions {dict(sorted(ab2.items()))}")
+            print(f"\n[timing labels only, #159] S05 birth: opportunities {len(birth_ops)}; abstentions {dict(sorted(ab2.items()))}")
             if birth_ops:
+                describe_ops(birth_ops, cue, "timing labels")
                 tg = transfer_gain(dev_ops, birth_ops, cue, "rec")
                 for g, n, eb, ef, gain in tg:
                     print(f"  birth {g} n={n} MSE base {eb:.6f} full {ef:.6f} gain {gain:+.6f}")
