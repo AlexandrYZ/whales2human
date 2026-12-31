@@ -67065,6 +67065,19 @@ python -I -X utf8 experiments/recheck-afternoon-cluster-evidence/check.py PHOTO.
 
 Expect 213 old and 199 same-window positives across 5,618 windows, and paired clock odds ratios 2.793731 and 3.060464. The main score gives an old-to-same-window ratio of 0.912846 (0.828126–1.016603). Both programs give the same window digest. The score also accepts `--private-cases PATH` for a disagreement list kept outside the worktree. No manual steps or network access are required after obtaining the workbook.
 
+## T-3095 Dominica pooled photo trios
+
+[Results](../theories/current/dominica-pooled-photo-trios.md) · [Frozen plan](recheck-dominica-pooled-trios/plan.md) · [#5281](https://github.com/DenisSergeevitch/whales2human/pull/5281)
+
+Use Python 3.10+ and the pinned Konrad photo workbook from [S1645B](../SOURCES.md#s1645b-dominica-sighting-records). Replace `PHOTOS.xlsx` with its path. Both commands validate the SHA-256.
+
+```sh
+python -I -B -X utf8 experiments/recheck-dominica-pooled-trios/score.py PHOTOS.xlsx
+python -I -B -X utf8 experiments/recheck-dominica-pooled-trios/check.py PHOTOS.xlsx
+```
+
+Expect 267 cliques over 65 dates, including 257 direct, 0 timing-unresolved, 8 cross-episode with count coverage and 2 cross-episode without count coverage. The date-weighted covered discrepancy is 0.056703.
+
 ## T-2899 Exact chance for paired dive endings
 
 [Plan](recheck-beyond-clocks-exact-deal/plan.md) · [Results and replay](../theories/current/beyond-clocks-exact-deal.md#replay-and-credit). Exact conditional expectations and a paired swap check on the published Gulf of California dive table.
