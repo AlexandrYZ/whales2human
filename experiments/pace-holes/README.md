@@ -9,11 +9,18 @@
 [Recount](check.txt)
 
 **Verdict under the planned rule.** On 2,291 target moments, allowing
-each of 131 internal gaps a pace between its neighbours gave at most
-−0.009043. No deletion of a whole run reached +0.044. This is a
+each of 131 internal gaps a pace between its neighbours gave a maximum
+of about −0.009043. No deletion of a whole run reached +0.044. This is a
 conditional limit on the fitted slope. The broader test on 2,603
 moments allowed both signs. See [T-5205](../../theories/failed/pacific-pace-follow.md)
 for the original four tests and their uncertainty.
+
+**Precision check added after review.** Decimal limits in this report
+and summaries are rounded. [Computing the ±25% test in integer
+milliseconds](boundary.md) restores six boundary intervals, changes
+three target rows and gives a maximum of about −0.008112. Even the
+largest leave-one-run-out value remains below zero (−0.000372).
+The original calculation below keeps the parent's rounding for comparison.
 
 ## Reproduce
 
@@ -87,8 +94,8 @@ allowed step was −0.3000 to −0.0377. Even the sign there is imposed
 by the two flanks and the step limit.
 
 If every short estimate is instead treated as unknown, 244 of 707
-gaps qualify. The slope on 2,140 targets can reach +0.03171, and at
-most +0.03858 across deletions. This changes the sign of the upper
+gaps qualify. The slope on 2,140 targets can reach +0.03171, and about
++0.03858 at most across deletions. This changes the sign of the upper
 bound but still misses the benchmark.
 
 ## Why the limits are attainable
@@ -113,7 +120,7 @@ would reconstruct from edited audio.
 
 The wide calculation assigns any step of at most 0.30 in magnitude to
 each of the 443 targets, subject to the interval limits in the plan.
-The slope goes from −0.02590 at zero assigned change to at most
+The slope goes from −0.02590 at zero assigned change to a maximum of about
 +0.35472. Relative to zero, the 21 largest possible gains fall short.
 The top 22 suffice. A different question minimizes the root mean
 square change over **all 443**. For a nonnegative multiplier λ each

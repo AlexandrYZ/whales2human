@@ -12,6 +12,11 @@ Even the assignments most favourable to following gave a slope of
 this comparison. A track may have stopped yielding a measurable pace
 altogether.
 
+An [exact endpoint check](../../experiments/pace-holes/boundary.md)
+restored six intervals lost to floating point rounding, including one
+sign change in a predictor. The maximum became −0.00811 on the same
+targets. None of 27 run deletions reached zero.
+
 ## What was missing
 
 [@iegorov553's T-5205](../failed/pacific-pace-follow.md) asked whether,
