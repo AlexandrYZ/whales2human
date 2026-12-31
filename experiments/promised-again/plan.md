@@ -61,3 +61,21 @@ The page, plan, tables and programs of T-2563 with all its outcomes. The log row
 - A plan that gives no chance of passing is not in the sample, and those are most.
 - Plans that state a promise in words that no net knows are missed. T-2563 missed seven of 68 at first.
 - Whether any single miss is a false one. No owner is ranked.
+
+## Added on 31 December 2026, 17:28 UTC, with the promises and before I opened any result page
+
+**The sample.** All 2,427 passages are read. 33 of the 635 plans turned out to be in the tables of T-2563 already and are out. 149 plans seemed to give a chance of passing, some of the 33 among them. Those I read closely. **88 tests of 74 plans and 18 owners count** ([promises.csv](promises.csv)). 19 plans have a number for a size seen before but fail another rule ([left_out.csv](left_out.csv)). The rest name no size that had been seen, or no chance.
+
+**What was promised:** 73.4 passes, if all 88 are scored ([table.txt](table.txt)). 44 tests lie elsewhere, 36 at the same place, 8 at both ([places.csv](places.csv)).
+
+**What I knew.** For 22 tests I know the outcome and for 12 I had a hint. Mostly the plan itself tells it in a note added after the score. For 54 I know nothing.
+
+**What the comparison can see** ([power.txt](power.txt)). If the cut of .368 is right, "repeats" comes out in 92% of made-up samples. If the promises are right, 97% say so. If half of the size is there, it says "another amount" in 90%. With only 60% of the tests scored that falls to 69%. Parts of .18 and .58 by place are told apart in 97%.
+
+**Settled now, where the rules leave a choice:**
+
+- Seven tests ask if a tool or a measure works as well as in its rehearsal, without a number for the case that it does not. They count, but cannot help to find f.
+- Three tests are on made-up numbers. New random numbers are new cases, and their place is the same. I also show the result without them.
+- A plan's own conversion of the size seen to its measure is used, as in [azores-afternoon](../azores-afternoon/plan.md), where odds of 2.8 "would look like 1.5 to 2.2".
+- Six promises can be read in more than one way (column `doubt`). I show the result without them.
+- If a promise turns out to have entered its plan with the outcome or after it, the row is dropped and named.
