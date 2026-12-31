@@ -43,6 +43,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Which questions about calls between whales can the public recordings test at all? | [Twelve questions and their candidates](testable-questions.md) · [#5071](https://github.com/DenisSergeevitch/whales2human/pull/5071) |
 | Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) and [alignment of predicted rises](rise-alignment.md) |
 | When are sperm whales heard along the west coast of North America, and does that show travel? | [Alaska to California](northeast-pacific-summary.md) |
+| Does the summer effect in Ocean Station Papa click marks carry to the next year? | [T-5170 · Papa year transfer](papa-year-transfer.md) · Loss fell by 0.019084 nats on comparable pieces. Coverage and receiver-calibration sample floors were missed. |
 | Do state changes reach unusual destinations during scheduled ship sonar? | [State destinations under controlled exposure](s23-sonar-destinations.md) · [#4966](https://github.com/DenisSergeevitch/whales2human/pull/4966) found +1.003 bits per change across two reused campaigns. The [all-minute follow-up](../../experiments/recheck-s23-destination-opportunities/README.md) ([#5175](https://github.com/DenisSergeevitch/whales2human/pull/5175)) found a reversal in 2009. Test active and silent passes with timed arrivals. |
 | Do elapsed hours add to the evidence from recorded hours without sperm whale clicks? | [T-5177 · Alaska replay](alaska-effort-clock.md) |
 | Is my comparison with chance fair, and could my test see an effect? | [Chance, ranges and power](chance-summary.md) |
@@ -60,6 +61,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3092 · When an answer becomes the next prediction](shared-answers.md) · [#5236](https://github.com/DenisSergeevitch/whales2human/pull/5236) checks which earlier answers constrain a count comparison. Moving only the other count gave nine matches on average, the same as observed.
 
 [T-4486 · Pair membership and timing](same-pair-clock.md) · Any weight-preserving reassignment within a pair leaves 18.51–20.15% saved against 19.47% observed. The lead over the hour remains uncertain. On independently localized tracks, test new departures from both prior motions at another array.
+
+[T-4259 · Pacific companion bearing bend](pacific-bearing-bend.md) · Five opposite-side groups, one below the floor. Test the geometric contrast on independently ranged paths. @SeiOkami · [#5254](https://github.com/DenisSergeevitch/whales2human/pull/5254)
 
 [T-4994 · Slope quarter-delay check](slope-quarter.md) · Can independently ranged pulses stay inside the geometric limits?
 
@@ -157,6 +160,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-5044 · What can we infer about dives when some rhythms go unread?](unread-orders.md) · @eugeneasib · [#5044](https://github.com/DenisSergeevitch/whales2human/pull/5044). Keep stratified counts of movements among unread cases and check which order totals are independently known. The [audit comparison](../../experiments/unread-orders/audit.md) checks which reference counts would guarantee the margin without linking individual orders and dives.
 
+[T-5172 · Can choosing a reader for each signal preserve both orders?](signal-choice.md) · @eugeneasib with OpenAI Codex · [#5172](https://github.com/DenisSergeevitch/whales2human/pull/5172). At equal delays C25 gave 5 forward reports versus 226 reverse on 240 synthetic P5 pairs. In 18 of 36 conditions even perfect selection among the three fixed outputs fell short of 90% paired recovery. Where do all three readers lack a correct option? [Reproduction](../../experiments/signal-choice/README.md).
+
 [T-4064 · Within-buzz pitch shift (pitch_mean - pitch_first) in S299R](s299r-buzz-pitch-change-within-train.md) · @kviz781 · [#4064](https://github.com/DenisSergeevitch/whales2human/pull/4064). `SUPPORTED` (`P1 = +0.1491`, `p_day = 0.00049`, `12/12` pos days, `G1`–`G4` all `p < 0.01`, reused `S299R` before first sonar). Next: Compare high-rate (`>= 5 Hz`) pitch trajectories from buzz onset to buzz end across pelagic and benthic foraging dives on multi-region DTAGs.
 
 [T-4064 · Pitch before deep regular clicking resumes](../../experiments/s299r-nonterminal-buzz-pitch/README.md) · [#4693](https://github.com/DenisSergeevitch/whales2human/pull/4693). Seven matched buzzes in one supported block leave the role of dive ending unresolved. Separate pursuit and ascent using continuous pitch and depth on independent tags.
@@ -189,15 +194,21 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-5190 · A fourth click can change which train wins](dense-bearing-search.md) · @storozhukkk · [#5190](https://github.com/DenisSergeevitch/whales2human/pull/5190). On dense synthetic overlaps three peaks per frame fell 7.18 points short of the full search. Does this hold between steering directions?
 
+[T-5154 · When can four channels distinguish the competing train?](channel-delay.md) · @eugeneasib with OpenAI Codex · [#5154](https://github.com/DenisSergeevitch/whales2human/pull/5154). With equal channel delays in the synthetic P5 test, suppressing the rival left only 8 correct pairs out of 400. Can independent path estimates protect both orders before suppression? [Reproduction](../../experiments/channel-delay/README.md).
+
 [T-2648 · Retesting the fixed window rule](window-retest.md) · [#5214](https://github.com/DenisSergeevitch/whales2human/pull/5214) · @ivanbaluta. At correlation 0.5 the locked rule reduced RMSE by 0.168% against ten seconds on 16,384 new synthetic records. The shift was common across three axes. Test shifts in random directions at the same length.
 
 [T-2648 · Tapering the weight of older noise](rms-taper.md) · [#5226](https://github.com/DenisSergeevitch/whales2human/pull/5226) · @ivanbaluta. A linear taper reduced RMSE by 0.039% against ten seconds and 0.095% against the hard RMS cutoff. A diagnostic with matched weights recovered most of the latter gain. Test a single older weight of 0.24691 below the same cutoff.
+
+[T-2648 · Does the preferred weight change?](shift-reversal.md) · [#5249](https://github.com/DenisSergeevitch/whales2human/pull/5249) · @ivanbaluta. Dropping older noise helped at 0.50. The effect differed from 0.45, where the interval crossed zero. Test both shifts on the same histories to separate a change within a history from a change in which histories qualify.
 
 [T-4992 · When two detectors miss the same train](joint-rescue.md) · @eugeneasib · [#4992](https://github.com/DenisSergeevitch/whales2human/pull/4992). A third detector recovered some artificial signals but kept too many background alerts. Recovery depends on signal level. Resolve the S/X replay difference and seek an independent census including shared negatives. [Track and timing stress](../../experiments/joint-rescue/track.md) test weak detections at a lower alarm budget. The gains depend on interference geometry. [Sampling phase](../../experiments/joint-rescue/phase.md) also changes decisions.
 
 [T-2648 · Estimating the mean of four seconds of noise](noise-mean.md) · [#5151](https://github.com/DenisSergeevitch/whales2human/pull/5151) · @ivanbaluta. At 0.7, using the known zero mean raised the estimate from 0.65256 to 0.69051 on 1,024 synthetic records. It removed 80.0% of the shortfall. Can the previous ten seconds supply the mean when the true one is unknown?
 
 [T-2648 · Dropping older noise under large shifts](large-shifts.md) · [#5234](https://github.com/DenisSergeevitch/whales2human/pull/5234) · @ivanbaluta. At large imposed shifts, dropping older noise reduced simulated RMSE by 0.722% just below the cutoff and 0.615% just above it. Test whether direction agreement between two parts of the history helps choose a weight without knowing the shift.
+
+[T-2648 · Two shifts on the same histories](shared-histories.md) · [#5250](https://github.com/DenisSergeevitch/whales2human/pull/5250) · @ivanbaluta. The difference persisted when membership stayed fixed. Allowing each shift its own eligible histories increased it. At 0.50 test whether dropping helps more on histories newly above the RMS threshold than on those passing twice.
 
 [T-2648 · Choosing the noise window](select-window.md) · [#5212](https://github.com/DenisSergeevitch/whales2human/pull/5212) · @ivanbaluta. A cutoff of 0.14 on the observed mean gap divided by residual scale beat both fixed windows at 0.3. At 0.5 the gain over ten seconds remains uncertain. Retest against ten seconds at 0.5 on new records with the cutoff fixed.
 
@@ -348,6 +359,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4955 · Can the same backgrounds survive both detection and rhythm reading?](rhythm-read.md) · @eugeneasib with OpenAI Codex · [#4955](https://github.com/DenisSergeevitch/whales2human/pull/4955). Equal screening decisions still left 148 and 131 one-sided readings in two families of artificial pulses. [Changing the channel delays](../../experiments/rhythm-read/steer.md) missed the planned gain in difficult noise. [Code and limits](../../experiments/rhythm-read/README.md). [Adapting the threshold](../../experiments/rhythm-read/floor.md) improved paired reading under shared levels. The gains were fragile to endpoint changes. [An alternative](../../experiments/rhythm-read/inner.md) uses the two stronger interior votes.
 
 [T-5118 · Can a reader separate two overlapping rhythms from a single window?](rhythm-delay.md) · @eugeneasib with OpenAI Codex · [#5118](https://github.com/DenisSergeevitch/whales2human/pull/5118). At 4 ms, keeping the duration estimated before editing cut false swap labels from 55 to 7 per 1,000 synthetic cases but lost 15 correct pairs out of 500. Can fitting both trains recover those pairs without the original waveform? [Reproduction and controls](../../experiments/rhythm-delay/README.md).
+
+[T-5146 · Can separating two trains preserve both rhythm orders?](rhythm-mixtures.md) · @eugeneasib with OpenAI Codex · [#5146](https://github.com/DenisSergeevitch/whales2human/pull/5146). On the same 400 complete synthetic pairs at 4 ms, B reported 105 forward and 374 reverse rhythms. Can timing across sensors distinguish competing peaks when the paths nearly coincide? [Reproduction](../../experiments/rhythm-mixtures/README.md).
 
 [T-3411 · Does a 1+1+3 repeat sharpen after an unmarked gap?](repeat-contrast.md) The direction changes with overlap selection and a single date. The next test needs independently located callers on new dates.
 
@@ -604,6 +617,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4935 · Two arrays hear A first](three-sensors.md) · [#4935](https://github.com/DenisSergeevitch/whales2human/pull/4935) · Opposite emission orders fit the same clocks and three base sensors on five pairs individually. A separate layered timing limit remains for one.
 
 [T-4404 · One continuous echo path](echo-route.md) · [#4404](https://github.com/DenisSergeevitch/whales2human/pull/4404). One physically possible path per encounter can carry more than the mean Gulf difference at ±14 ms in a simple reflection model.
+
+[T-5195 · Joint geometry of two Gulf echo fits](gulf-two-image-motion.md) · @SeiOkami · [#5252](https://github.com/DenisSergeevitch/whales2human/pull/5252). The tested one-source model fails 260/260 call and 213/213 matched-control appearances. Verify direct arrivals, bearings and pressure.
 
 [T-4386 · Level swimming at any range](echo-direction.md#level-swimming-at-any-range) keeps a +0.105339 contrast under the fixed-depth bound and its endpoint allowance. Which surface returns track one animal remains open.
 
