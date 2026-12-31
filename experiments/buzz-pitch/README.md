@@ -1,6 +1,6 @@
 # Replaying a forecast of the next minute's steepness
 
-[Verdict](../../theories/failed/buzz-pitch.md) / [Plan](plan.md) ?
+[Verdict](../../theories/failed/buzz-pitch.md) / [Plan](plan.md) /
 [Full counts, examples and refits](result.txt). T-3943, @TeaOwl with Codex.
 Exploratory reuse of the six main groups in [#3943](../buzz-heading/README.md).
 The parent tested heading and reported a pitch restriction. The present
