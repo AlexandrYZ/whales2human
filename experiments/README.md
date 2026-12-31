@@ -11958,6 +11958,10 @@ release expect 17 among 31 and context, latest and older errors of
 
 [T-2648 · Mean subtraction and correlation](../theories/current/noise-mean.md) · [#5151](https://github.com/DenisSergeevitch/whales2human/pull/5151) · @ivanbaluta. At 0.7, using the known zero mean raised the estimate from 0.65256 to 0.69051 on 1,024 synthetic records. It removed 80.0% of the shortfall. [Plan](noise-mean/plan.md), [replay](../theories/current/noise-mean.md#replay) and [results](noise-mean/results.txt).
 
+## Retesting the fixed cutoff at correlation 0.5
+
+[T-2648 · Retesting the fixed window rule](../theories/current/window-retest.md) · [#5214](https://github.com/DenisSergeevitch/whales2human/pull/5214) · @ivanbaluta. At correlation 0.5 the locked rule reduced RMSE by 0.168% against ten seconds on 16,384 new synthetic records. [Plan](noise-borrow/retest-plan.md), [summary](noise-borrow/retest.txt) and [replay and table checksum](../theories/current/window-retest.md#replay).
+
 ## Predicting another spectrum
 
 [Forecast plan](prefix-spectrum-plan.md) · [Reverse plan](reverse-spectrum-plan.md) ·

@@ -8517,6 +8517,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-30 · @ivanbaluta · [#5155](https://github.com/DenisSergeevitch/whales2human/pull/5155) · No discovery changed. [T-2648 · Borrowing a noise mean](theories/current/noise-borrow.md) improved correlation estimates in a stable synthetic setting at 0.7. No downstream sensor or animal response test.
 
+2026-12-31 · @ivanbaluta · [#5214](https://github.com/DenisSergeevitch/whales2human/pull/5214) · No discovery changed. [T-2648 · Retesting the fixed window rule](theories/current/window-retest.md) found a small reduction in simulated correlation error. No click detection or listener test.
+
 2026-12-28 · @weals-theater · [#4235](https://github.com/DenisSergeevitch/whales2human/pull/4235) · No discovery changed. [T-4235](experiments/turn-average/README.md) reproduced [T-2648](discoveries/click-imprint.md) on the original acceleration vectors. A two-channel measure of the spread required by rotation averaging missed the order criteria. Neither the filter nor the emitter was identified. No progress check changed.
 
 2026-12-29 · @ivanbaluta · [#4645](https://github.com/DenisSergeevitch/whales2human/pull/4645) · No discovery changed. [Shifting only the training marks](experiments/training-time/README.md) by 30 seconds either way reduced the preference for the listed late rhythm. The magnetic contrast was larger. Reused dates, no source attribution or progress change.
