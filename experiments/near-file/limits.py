@@ -172,6 +172,25 @@ def filtered(data, policy):
     return out
 
 
+def union_check(data):
+    # Different question: one time can stand for marks listed on multiple rows.
+    total=0
+    changes=Counter()
+    for _,groups,_ in data:
+        rows=Counter(tuple(map(F,t)) for t in groups)
+        total+=len(groups)
+        x=sorted({v for r in rows for v in r})
+        delta=[b-a for a,b in zip(x,x[1:])]
+        assert min(delta)>F(1,2000)
+        previous=0
+        for gap in sorted({0,*delta}):
+            cuts=[0]+[i+1 for i,d in enumerate(delta) if d>gap]+[len(x)]
+            n=sum(rows[tuple(x[i:j])] for i,j in zip(cuts,cuts[1:]))
+            changes[gap]+=n-previous
+            previous=n
+    print('union of times, rows and ceiling',total,top(changes)[0])
+
+
 def remote_check(data,cut):
     e=Counter()
     total=0
@@ -196,5 +215,8 @@ if __name__=='__main__':
     data=local+filtered(other,'T1058')
     cut=run(data,1)
     run(data,10**6)
+    union_check(data[len(local):])
+    print('diagnostic before repeat filtering')
+    remote_check(other,cut)
     for policy in ('within','exact'):
         remote_check(filtered(other,policy),cut)

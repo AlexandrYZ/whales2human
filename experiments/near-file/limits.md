@@ -70,6 +70,24 @@ other signal features change the problem. No statistical independence
 among recordings, true group membership or biological effect is
 assumed. Files from the same day can contain the same whales.
 
+## What counts as one mark?
+
+[T-3276](../../theories/failed/overlap-split.md) already compared
+a time-only tracker with a gap rule chosen on development data.
+Here we find the best possible gap on the scored panel itself.
+Its result is an optimistic bound, not a score on held-out files.
+
+If two surviving worksheet rows list the same time, the main check
+treats the two occurrences as distinct. In a second check inspired
+by T-3276, pool each distinct time once per file and count a row if
+its sequence of times is reproduced. Distinct times in these remote
+sheets are more than 0.5 ms apart. After T-1058 filtering the ceiling
+changes from 556 to **558 of 1,099**. For transparency, the initial
+unfiltered pass with distinct mark identities gave 517 of 1,184. It
+includes duplicate rows and should not be used as an estimate of
+performance. None of these ceilings applies to methods that assign
+interleaved marks using acoustics or source identity.
+
 ## Replay
 
 Use Python 3.12 and xlrd 2.0.1. From the root, supply local directories
