@@ -17339,6 +17339,8 @@ IDs, calls, unit accuracy, unit chance and cohort-restricted accuracy.
 
 [T-3649 regular-click endings in Norway](slow-search-end/README.md) matches prior runs by elapsed time.
 
+[T-3652 Norwegian caller credits](slow-credit/) checks shared slow marks and published spacing constraints.
+
 [Page](../theories/current/near-quiet.md), [plan](near-quiet/plan.md). Without the audio, with Python 3.11 and numpy, in `experiments/near-quiet`:
 
 - `python3 near.py score`, some minutes. Expect x0.60 (0.39 to 0.90) ([output](near-quiet/test.txt)). `near.py known` gives the entrance, `near.py power` the planted studies.

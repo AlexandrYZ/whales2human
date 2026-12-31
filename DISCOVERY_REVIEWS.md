@@ -9414,6 +9414,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @weals-theater with OpenAI Codex · [#5232](https://github.com/DenisSergeevitch/whales2human/pull/5232) · No discovery changed. [T-5232](experiments/boat-clock/README.md) bounds a timing ambiguity on one reused day. Even the best continuous clock on the withheld interval misses the coverage target. Neither timing check from [#5223](https://github.com/DenisSergeevitch/whales2human/pull/5223) has an independently verified direct path.
 
+2026-12-31 · @TeaOwl with Codex · [#5390](https://github.com/DenisSergeevitch/whales2human/pull/5390) · No discovery changed. [Norwegian caller credits](theories/current/slow-credit.md) remain unresolved on one trio. Progress unchanged.
+
 2026-12-31 · @weals-theater with OpenAI Codex · [#5320](https://github.com/DenisSergeevitch/whales2human/pull/5320) · No discovery changed. [T-5320 · Gaps at ten-second boundaries](experiments/click-windows/README.md) identifies a recurring gap in reported arrival times. The gap cannot restore the required coverage under the tested clock. No acoustic absence, listener or communication result follows.
 
 2026-12-31 · @astandrik with OpenAI Codex · [#5276](https://github.com/DenisSergeevitch/whales2human/pull/5276) · No discovery changed. [T-5276](theories/failed/buzz-window.md) reproduces the [earlier-search gain](theories/current/repeat-search-history.md) on A's minutes. At a fixed 30 s buffer B's log loss rose even on the same cases. Seven reused encounters establish no new listener check. The progress bar stays unchanged.
