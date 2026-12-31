@@ -11824,6 +11824,10 @@ The main test recovered 17/96 offsets within 100 ms.
 
 [T-2648 · Choosing the noise window](../theories/current/select-window.md) · [#5212](https://github.com/DenisSergeevitch/whales2human/pull/5212) · @ivanbaluta. A cutoff of 0.14 on the observed mean gap divided by residual scale beat both fixed windows at 0.3. At 0.5 the gain over ten seconds remains uncertain. [Plan](noise-borrow/selector-plan.md), [training risks](noise-borrow/selection.txt), [summary](noise-borrow/selector.txt) and [replay and table checksum](../theories/current/select-window.md#replay).
 
+## Comparing two noise gaps at a matched false switch rate
+
+[T-2648 · Matching the RMS gap to the earlier false switch rate](../theories/failed/rms-window.md) · [#5222](https://github.com/DenisSergeevitch/whales2human/pull/5222) · @ivanbaluta. The RMS gap lowered RMSE by 2.08% against the signed mean gap but lost by 0.134% to ten seconds. [Plan](noise-borrow/rms-plan.md), [calibration](noise-borrow/rms-cutoff.txt), [summary](noise-borrow/rms.txt) and [replay and table checksum](../theories/failed/rms-window.md#replay).
+
 ## Pressure through breaks in clicking
 
 [T-2475](../theories/failed/pressure-bend.md) · [Plan](pressure-bend-plan.md) · Python 3.12.10, NumPy 2.5.1, pandas 3.1.2 and SciPy 1.18.1. Use an external directory `$D`. Save [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) as `$D/clall.txt`. Put the following ten [S06 v2](../SOURCES.md#s06-depth-and-posture) files in `$D/S06` (first command if needed). Uses the checked-in [wear table](../SOURCES.md#s1821w-wear-estimates).
@@ -21620,6 +21624,23 @@ A source key and five keys per recipient (last completed, previous,
 target and two pre-cue bins latest first), outcome, earlier outcome
 and two activity ratios. Clock rows give b and c offsets, matches
 and advantages over chance and control.
+
+## Does a matching caller coda draw a quicker reply?
+
+[T-380](../theories/failed/match-latency.md) · [original plan](match-latency-plan.md) · [scorer](match_latency.py) · [audit plan](match-latency-audit.md) · [forward test](match_latency_audit.py) · [independent check](match_latency_check.py). Python 3.11+ standard library, tested with 3.14.0. Set `D` to an external directory. Save the pinned [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues), [S05 Haifa CSV](../SOURCES.md#s05-birth-encounter) and [S19A retagged CSV](../SOURCES.md#s19a-retagged-deployment) at the paths below. The scripts verify their hashes. S05 is a [timing-label check only](../theories/failed/third-click.md#a-reconstruction-with-the-label-column-hidden).
+
+```sh
+python3 -I experiments/match_latency.py "$D/S01/sperm-whale-dialogues.csv" --birth "$D/S05/Haifa_annotations.csv" --rotations 999
+python3 -I experiments/match_latency.py "$D/S01/sperm-whale-dialogues.csv" --secondary --no-transfer --rotations 999
+python3 -I experiments/match_latency.py "$D/S01/sperm-whale-dialogues.csv" --alt --no-transfer --rotations 0
+python3 -I experiments/match_latency.py "$D/S01/sperm-whale-dialogues.csv" --no-transfer --no-screen --rotations 999
+python3 -I experiments/match_latency_check.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/match_latency_audit.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S05/Haifa_annotations.csv"
+```
+
+Expect 694 rows flagged, 143 matches in 282 cases on six dates, mean gain −0.02869242, 1/6 positive, shift tail .990, and `CHECK OK`. The six later S01 dates yield 71 cases; S05 yields 319 in one encounter. Click count, alternate tags and no screen give −0.03125911, +0.00886576 and −0.00667881 respectively. Use `--details` to inspect individual cases.
+
+The audit regenerates 5,731/5,731 S05 numbers and all 319 cases from timing. On S01 expect 1,256 predictions, 598 scored, 397 distinct returns, history .53126503 → with match .53285994 (gain −.00159491), 3/7 dates improved. Earliest forecast per target −.00098432; restricting each case to a single conversation and dropping paired views −.01458746. The checker rebuilds all forward keys with integer times and an independent fit. Both scripts print the same SHA-256 `ff448825d7f8a1becfbc53b8f15a1e0e86cfb145fd70f72e6dc5366585770bbb`. No manual scoring.
 
 A separate local reconstruction selected endpoints by binary search
 in the complete records and compared decimal cross products. It
@@ -72969,5 +72990,13 @@ Expect 2,085 parent scores and 2,050 same-recorder matches. Current
 depths saved 2.6185% against the earlier file, below 5% (FAIL).
 The opposite array gave 1,009 matches in three blocks.
 
+[T-5220 · Spectra and two echo bands](echo-spectra/README.md) · [#5220](https://github.com/DenisSergeevitch/whales2human/pull/5220). Retrieve 24 verified FLAC intervals outside the repository with `fetch.py`. Run `score.py`, `veto.py` and the independent `check.py`. Both date panels missed the 65% threshold.
+
+[T-5221 · Compare the coda correction with movement in earlier cycles](cycle-residual/README.md) · [#5221](https://github.com/DenisSergeevitch/whales2human/pull/5221) · [Plan](cycle-residual/plan.md). With S2648R v1 as DATA and NumPy installed, run `python3 -IB experiments/cycle-residual/score.py "$DATA"`, then `verify.py` and `challenge.py` with the same argument. Expect D = −.072424 on 28 onsets and 952 exact matches.
+
+[T-5223 · Two checks around the disputed click](clock-flanks/README.md) · [Locators](clock-flanks/README.md#locating-the-three-events) · [Replay](clock-flanks/README.md#replay). Which outside arrivals would rule out T-5051’s first match with one clock change? @weals-theater · [#5223](https://github.com/DenisSergeevitch/whales2human/pull/5223)
+
 [T-5216 · Caller changes on fixed targets](caller-quota/README.md) · [Bounds](caller-quota/proof.md) · [Replay](caller-quota/README.md#replay). Changing training labels alone can reverse the comparison with pooling on 283 always-eligible calls. @weals-theater · [#5216](https://github.com/DenisSergeevitch/whales2human/pull/5216)
 [T-5217 · Can short records and isolated gaps hide pace following?](pace-holes/README.md) · [#5217](https://github.com/DenisSergeevitch/whales2human/pull/5217) · [Plan](pace-holes/plan.md). Run `python3 -I -B experiments/pace-holes/audit.py`, then `widen.py` and `verify.py` in the same directory from the root (NumPy for verification). Expect an upper slope of −0.00904 on 2,291 targets under the planned bracket, against +0.044.
+
+[T-5235 · Two lengths fit but the clicks do not verify the rows](duration-traps/README.md) · [#5235](https://github.com/DenisSergeevitch/whales2human/pull/5235) · [Plan](duration-traps/plan.md) · [Replay](duration-traps/replay.md). Two different dates can pass on the same clip. A peak test gained 48.44 points over displaced marks but failed its transfer threshold.
