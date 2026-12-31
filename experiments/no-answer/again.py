@@ -319,11 +319,15 @@ def run(work, inputs, tables, jobs, limit, stage, only):
     names.pop("may", None)                                         # a folder of S04, but the only command with this word means a sample by it
     (work / "runs").mkdir(exist_ok=True)
     if not (work / "repo").exists():
-        (work / "repo").mkdir()
-        tar = subprocess.run(["git", "archive", "HEAD"], capture_output=True, check=True).stdout
-        subprocess.run(["tar", "-x", "-C", str(work / "repo")], input=tar, check=True)
+        shutil.rmtree(work / "part", ignore_errors=True)
+        (work / "part").mkdir()
+        with subprocess.Popen(["git", "archive", "HEAD"], stdout=subprocess.PIPE) as head:     # more than 1 GB: straight on to tar, not into our memory
+            subprocess.run(["tar", "-x", "-C", str(work / "part")], stdin=head.stdout, check=True)
+        if head.returncode:
+            sys.exit("git archive HEAD failed")
         git = subprocess.run(["git", "rev-parse", "--absolute-git-dir"], capture_output=True, text=True, check=True).stdout
-        (work / "repo/.git").write_text("gitdir: " + git)          # some programs read an older revision with git. The fence lets them write nothing there
+        (work / "part/.git").write_text("gitdir: " + git)          # some programs read an older revision with git. The fence lets them write nothing there
+        (work / "part").rename(work / "repo")                      # a copy gets its name only when it is whole
     todo, ran = queue.Queue(), {}
     for n, (page, line, steps) in enumerate(every):
         f = work / "runs" / f"{n:04d}.gz"

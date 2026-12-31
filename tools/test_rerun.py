@@ -280,4 +280,31 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
         (d / mark).unlink()
         before = held(d)
         assert "Take a new folder" in calls[name](d).stderr and held(d) == before, name
+
+    # The packed repository goes straight on to tar. Until 31 December 2026 the runner and the two audits kept all of it in memory for the whole run
+    PEAK = "import resource,runpy,sys\nsys.argv=sys.argv[1:]\ntry: runpy.run_path(sys.argv[0],run_name='__main__')\nfinally: print('peak',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)"
+    short = {"runner": lambda d: run("run", d, inputs, *fix, "--only", "mean"), **{k: calls[k] for k in ("fault audit", "off-whale audit")}}
+    bare, peak = start, {}
+    start = lambda *a: bare("-c", PEAK, *a)
+    for size in (0, 10 ** 8):
+        (repo / "big.bin").write_bytes(bytes(size))
+        for c in (["add", "-A"], ["commit", "-qm", "x"]):
+            subprocess.run(git + c, cwd=repo, check=True)
+        for name, call in short.items():
+            d = t / f"{name}-{size}".replace(" ", "-")
+            r = call(d)
+            assert r.returncode == 0 and (d / "repo/big.bin").stat().st_size == size, (name, r)
+            peak[name, size] = int(r.stdout.split()[-1])
+    unit = 1 if sys.platform == "darwin" else 1024                # of ru_maxrss, in bytes
+    assert all((peak[name, 10 ** 8] - peak[name, 0]) * unit < 10 ** 8 / 4 for name in short), peak
+    start = bare
+
+    # If git cannot pack it, all three stop, and no half copy gets the name of a whole one
+    shutil.rmtree(repo / ".git")
+    for c in (["init", "-q"], ["add", "-A"]):                      # nothing is committed, so there is no HEAD
+        subprocess.run(git + c, cwd=repo, check=True)
+    for name, call in short.items():
+        d = t / f"{name}-unborn".replace(" ", "-")
+        r = call(d)
+        assert r.returncode and d.exists() and not (d / "repo").exists(), (name, r)
 print("ok")
