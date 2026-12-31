@@ -216,7 +216,7 @@ def synthetic():
     assert abs(bisect_arrival(collinear, "plane", p1, 20.)
                - bisect_arrival(collinear, "plane", p2, 20.)) > .004
     case = dict(day="synthetic", track=0, block=0, queries=[
-        dict(sample=20*FS, envelope={"finite": [19.95]*2, "plane": [20.05]*2}, disjoint=True)
+        dict(sample=20*FS, envelope={"finite": [19.95]*2, "plane": [20.05]*2}, narrow=True, disjoint=True)
     ])
     d = {("synthetic", "D"): [1994900, 1995100, 2005000]}
     independent, counts, _ = recount([case], d)
