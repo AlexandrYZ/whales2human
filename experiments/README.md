@@ -114,6 +114,20 @@ Expect `scored_pairs 586`, `primary 5.883821`, `shift_p 0.4050` and `VERDICT inc
 
 [T-2826 · Off-axis timing in layered water](layered-offaxis/README.md) · @SeiOkami with Codex · [#4846](https://github.com/DenisSergeevitch/whales2human/pull/4846) · Run `python -I experiments/layered-offaxis/check.py`. At ±5 ms, the layered bound separates 2/8 offsets versus 3/8 at constant speed.
 
+## Opening-gap predictability of remaining coda duration
+
+[Summary](../theories/current/first-gap-duration-predictability.md) · [Frozen plan](first-gap-duration-predictability/plan.md) (`9461d8299e`) · [Full report](first-gap-duration-predictability/report.md) · [Scorer](first-gap-duration-predictability/score.py) · [Independent verifier](first-gap-duration-predictability/check.py) · [Doc renderer](first-gap-duration-predictability/render_docs.py) · [Results](first-gap-duration-predictability/results.json) · [Input hashes](first-gap-duration-predictability/inputs.sha256). Standard library only; requires local external CSVs (`S02`, `S782M`, `S01`, `S03`, `S19A`) matching `inputs.sha256`.
+
+```bash
+python3 -I experiments/first-gap-duration-predictability/score.py --self-test
+python3 -I experiments/first-gap-duration-predictability/score.py --data-dir "$WHALES_DATA_DIR"
+python3 -I experiments/first-gap-duration-predictability/check.py --self-test
+python3 -I experiments/first-gap-duration-predictability/check.py --data-dir "$WHALES_DATA_DIR"
+python3 -I experiments/first-gap-duration-predictability/render_docs.py --check
+```
+
+Expect `SELF-TEST PASS`, `DONE verdict=STRONG_CROSS_OCEAN r_RE=+0.6525 p_RE=6.598e-16 median_R2_LODO=+0.3079 corrected: verdict=STRONG_CROSS_OCEAN r_RE=+0.65255`, `CHECK_SELF_TEST PASS`, `CHECK PASS` with 0 mismatches for the frozen and the corrected run, and `RENDER_DOCS CHECK PASS`.
+
 ## Faint trains before beginnings at the later Savannah Deep recorder
 
 [Page](../theories/current/beginnings-savannah-later.md) · [Plan](savannah-later/plan.md) · [Replay](savannah-later/README.md)
