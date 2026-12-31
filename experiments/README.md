@@ -72961,3 +72961,4 @@ Expect 2,085 parent scores and 2,050 same-recorder matches. Current
 depths saved 2.6185% against the earlier file, below 5% (FAIL).
 The opposite array gave 1,009 matches in three blocks.
 
+[T-5216 · Caller changes on fixed targets](caller-quota/README.md) · [Bounds](caller-quota/proof.md) · [Replay](caller-quota/README.md#replay). Changing training labels alone can reverse the comparison with pooling on 283 always-eligible calls. @weals-theater · [#5216](https://github.com/DenisSergeevitch/whales2human/pull/5216)
