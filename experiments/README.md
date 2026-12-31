@@ -919,6 +919,8 @@ Run `python -I experiments/brief-chase-transition/score.py` and
 `python -I experiments/brief-chase-transition/check.py`. Expect 398 cases,
 74 buzz transitions, three-outcome specificity unresolved, and `CHECK PASS 398`.
 
+[T-5371 · Ascent onset before another whale’s pursuit](recheck-ascent-before-companion-pursuit/README.md) · @SeiOkami [#5371](https://github.com/DenisSergeevitch/whales2human/pull/5371) · [Plan](recheck-ascent-before-companion-pursuit/plan.md). On 484 decisions over six reused dates, log loss rose from 0.656983 to 0.657641 nats.
+
 ## Which way after the chase?
 
 [T-3748](../theories/current/chase-side.md) · [Plan](chase-side/plan.md) · [Checks after scoring](chase-side/checks.md). Use Python 3.11+ with its standard library. Save [Isojunno et al., S299R](../SOURCES.md#s299r-regular-search-trains) [Supplement_data.csv](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv) outside the checkout. Both programs verify SHA-256. No manual grading.
@@ -63037,6 +63039,8 @@ python -I experiments/neighbour_style_power.py experiments/neighbour_style_point
 ```
 
 Expect **42 points per panel** with overlaps matching to .000, then **r −0.338, published test p 0.028, relabelling two-sided p 0.315** and **+8.8%, p 0.318**. `neighbour_style_power.py` needs NumPy and SciPy and finds a true slope as large as the published one in **27%** of worlds, 2.7 times as large in 79%. The control and the power check take one to two minutes each, the rest seconds.
+
+[T-1314 follow-up · Shared survey years](recheck-pacific-style-shared-years/README.md) · [#5370](https://github.com/DenisSergeevitch/whales2human/pull/5370). From pinned summaries, expected held-clan MAE 0.935291 to 0.951624 after adding region-year overlap on 21 pairs.
 
 ## Whale accent
 
