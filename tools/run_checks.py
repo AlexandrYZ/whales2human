@@ -46,6 +46,7 @@ CURATED_CHECKS = (
     "tools/test_prior_work_scan.py",
     "tools/test_recheck.py",
     "tools/test_relations.py",
+    "tools/test_replay_merges.py",
     "tools/test_replays.py",
     "tools/test_shared_clicks.py",
     "tools/test_source_wear.py",
