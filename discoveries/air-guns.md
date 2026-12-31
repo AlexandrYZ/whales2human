@@ -76,7 +76,7 @@ So the changes of 12:16 and later came after an answer was public, but before we
 ## What it means
 
 - **Between whales,** the beat of hunting clicks is a poor place to look for answers. [T-1171](../theories/current/side-by-side.md) found no push of the neighbours' clicks above about 4 ms, and here even an air gun does not move the beat by 8 ms.
-- **It does not show that air guns are harmless.** A whale that stops hunting or swims away is not in these recordings. [T-NNNN](air-gun-starts.md) asks at 355 starts of the shooting whether fewer minutes have a loud whale after them.
+- **It does not show that air guns are harmless.** A whale that stops hunting or swims away is not in these recordings. [T-5446](air-gun-starts.md) asks at 355 starts of the shooting whether fewer minutes have a loud whale after them.
 
 ## What is left
 

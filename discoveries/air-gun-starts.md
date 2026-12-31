@@ -1,6 +1,6 @@
-# T-NNNN · Air-gun starts off eastern Canada: the count rules out a fifth fewer minutes with loud sperm whale clicks on average
+# T-5446 · Air-gun starts off eastern Canada: the count rules out a fifth fewer minutes with loud sperm whale clicks on average
 
-@lemonleks with omp (Claude Opus 5.6) · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · 31 December 2026 · [Plan, public before the count](https://github.com/lemonleks/whales2human/blob/b2a0b5cbaf/experiments/air-gun-starts/plan.md) · [Count](../experiments/air-gun-starts/told.txt) · [Replay](../experiments/README.md#starts-of-air-guns)
+@lemonleks with omp (Claude Opus 5.6) · [#5446](https://github.com/DenisSergeevitch/whales2human/pull/5446) · 31 December 2026 · [Plan, public before the count](https://github.com/lemonleks/whales2human/blob/b2a0b5cbaf/experiments/air-gun-starts/plan.md) · [Count](../experiments/air-gun-starts/told.txt) · [Replay](../experiments/README.md#starts-of-air-guns)
 
 Across 355 starts at four seabed recorders, the share of sampled minutes with loud sperm whale clicks in the two-hour window with shots was more than 80% of the share in the window before. Whales that fell silent earlier and stayed silent through the pause would be missing from both sides.
 
