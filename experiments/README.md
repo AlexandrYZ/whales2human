@@ -55124,6 +55124,8 @@ python3 -I experiments/partner-loss.py "$D/S01/sperm-whale-dialogues.csv"
 
 ## Up together
 
+[T-2405 · Hindsight companion selection](recheck-companion-return-selection/README.md) · @SeiOkami · [#5350](https://github.com/DenisSergeevitch/whales2human/pull/5350). Run the scorer and event-stream recount on the pinned local manifest. Both hindsight comparisons miss the material target.
+
 [T-2405](../theories/current/up-together.md) · [plan](up-together/plan.md), [its output](up-together/plan-output.txt) · [score](up-together/up_together.py), [output](up-together/output.txt) · [second count](up-together/recount.py), [output](up-together/recount.txt) · after the score: [attempts to break it](up-together/after.py), [output](up-together/after.txt), [two kinds of chance](up-together/after_chance.py), [output](up-together/after-chance.txt), [clocks](up-together/after_clocks.py), [output](up-together/after-clocks.txt) · [reviewer's program](up-together/check.py), [output](up-together/check.txt) · [checks after the review](up-together/after_review.py), [output](up-together/after-review.txt).
 
 Python 3.11 or newer with numpy. Input: `accessory.csv.zip` of [S-GOC](../SOURCES.md#s-goc-gulf-of-california-depth-tags) (CC0, 46 MB, [direct link](https://datarepository.movebank.org/server/api/core/bitstreams/a5dc3831-4e4e-44b3-b02b-a7caa129af9e/content)), SHA-256 `6189e85a2c33d2a70dde7e7e1666cbbc0c2d52c9218fcbd075e5893dce0fc36c`. Only `dives.py` and `check.py` read it. The others use [dives.csv](up-together/dives.csv), which is included.
