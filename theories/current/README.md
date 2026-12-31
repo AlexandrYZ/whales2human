@@ -72,6 +72,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4430 · After a coda on its tag, does a male off Norway go down?](norway-coda-dives.md) · @sergekzhr · [#4430](https://github.com/DenisSergeevitch/whales2human/pull/4430). Far more than in the hours around the coda (+.435), but from the same point of a dive without a recorded coda most of it comes too: +.081 is left (−.098 to +.264, 29 codas on 15 days). No difference shown, a weak tie stays open. The data do not say who made the codas. Next, tags whose lists name the caller.
 
+[T-4475 · Earlier cycles and the dive forecast](past-cycle.md) · A rule using a previous cycle saved 8.80% over 28 supported onsets. The paired advantage changed sign with control timing on nine. Test attributed nonwearer codas on new synchronized tags with earlier support at both comparison moments.
+
 [T-4429 · Is a whale's own earlier pace its own?](own-other-adeon.md) On the ADEON tables another whale's pace adds +0.17 beside the own in a retrospective fit, but a candidate other whale on the same bearing goes with it about as much as the "own" one. Know the whales by something surer than spacing and direction.
 
 [T-4206 · Fixed-type lag-1 rubato-shape persistence ln(ICI4 / ICI1) in Dominica 5R1 codas (S01)](s01-5r1-rubato-shape-lag1-perm.md) · @kviz781 · [#4206](https://github.com/DenisSergeevitch/whales2human/pull/4206). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.2436`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test whether `5R1` rubato shape persists across distinct callers on independent deployments.
