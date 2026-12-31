@@ -152,6 +152,11 @@ Path(sys.argv[2], "mine.txt").open("a").close()
         self.assertEqual((kept / "mine.txt").read_text(), "mine")
         self.assertEqual((kept / "new" / "x.txt").read_text(), "x")
 
+    def test_a_set_has_one_order_in_all_runs(self):
+        run = self.runs("print({str(n) for n in range(50)})")
+        with mock.patch.object(sys, "flags", mock.Mock(isolated=0)):  # python -I ignores the variable that fixes the order
+            self.assertEqual(len({run()["out"] for _ in range(4)}), 1)
+
     def test_a_slow_program_is_stopped(self):
         r = self.runs("import time; time.sleep(60)", limit=1)()
         self.assertNotEqual(r["code"], 0)
@@ -251,6 +256,27 @@ Path(sys.argv[2]).write_text(f"{len({r['Date'] for r in rows})} days, {len(rows)
         text = self.main("--only", "coda-two-dates", self.program("open(sys.argv[2]).close(); print(sys.argv[1:2], sys.argv[3])"), "--json", self.table, "--limit")
         self.assertIn("1 fault", text.replace("# fault", "1 fault"))
         self.assertFalse((self.home / "--json").exists())
+
+    def test_a_fault_that_another_table_shares_is_not_settled(self):
+        older = self.home / "older.csv"
+        older.write_text("Date\n02/03/2015\n")
+        program = self.program("rows = [list(csv.DictReader(open(p, encoding='utf-8'))) for p in sys.argv[1:]]; print(len(rows[0]), rows[1:])")
+        real, faults = t.beside, "coda-two-dates,s19a-hour-early"
+        with mock.patch.object(t, "beside", lambda *a: ["S01/DominicaCodas.csv"] if str(older) in a[0] else []):
+            alone, both = (self.main("--only", faults, program, self.table, *more) for more in ((), (older,)))
+        self.assertEqual([answer_faults.answered(f, x) for x in (alone, both) for f in faults.split(",")], [True, True, False, True])
+        self.assertIn("coda-two-dates: S01/DominicaCodas.csv", both)
+        self.assertIn("your program also opens S01/DominicaCodas.csv", both)
+        self.assertNotIn("also opens", alone)
+        repository = self.home / "repository"
+        for name in ("experiments/inputs.sha256", "tools/sources.sha256"):
+            (repository / name).parent.mkdir(parents=True)
+            (repository / name).write_text(f"{hashlib.sha256(older.read_bytes()).hexdigest()}  S01/DominicaCodas.csv\n")
+        (repository / "copy.csv").write_bytes(older.read_bytes())
+        with mock.patch.object(t, "ROOT", repository):
+            for opened, copies, sources, found in (([older], [], "S01 S19A", ["S01/DominicaCodas.csv"]), ([older], [str(older)], "S01", []), ([older], [], "S02", []),
+                                                   ([self.table, repository / "copy.csv", self.home], [], "S01", [])):
+                self.assertEqual(real(["[another program]", *map(str, opened)], copies, [dict(sources=sources)]), found)
 
     def test_it_says_so_when_it_can_try_nothing(self):
         for text, said in (("print(1)", "did not open the published table"), ("sys.exit('no such column')", "no such column")):

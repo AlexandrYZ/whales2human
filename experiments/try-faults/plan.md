@@ -29,3 +29,14 @@ Owner @sergey-nechaev with Claude Code (Opus 5.6). 31 December 2026. Committed b
 **Limits known now.** The programs of the lot are published and passed review, so they say little about a first draft. Lots B, C and D try one fault each. The tool shares the repairs of the clicks, the dates and the hour with the audits, so agreement speaks for how it runs programs and compares their output, and not for the repairs.
 
 Every run has a limit of 120 s. The programs run on the same inputs as in T-4592, without network.
+
+## After a first pass, before the pass that counts
+
+*31 December 2026.* The tool as it stood with this plan ran on all 124 commands. I have seen its answers, so the second pass is not blind. What counts stays as written above. This has changed:
+
+- **Another table with the same fault.** 187 answers could be compared and 9 differed, all on the two spellings of a day (commands 43, 94, 95, 97 and 110 to 114). These programs also read `DominicaCodas.csv` of S01, which has the two spellings as well. The audit had repaired both tables, the tool repairs only S19A, and so it said that nothing changes. That is true of S19A and still false comfort. Now it names a fault that another opened table shares and does not call it settled. In the count of what is left to think about such a fault is left.
+- **Programs that refuse to write over their own files** (7, 9 and 22) stopped at the second run. Now the tool removes what the program itself created, if the program stops otherwise.
+- **Found by the tests and by reading the code:** a turn from "held" to "not held" did not count as a change of a word, a worker process that starts afresh opened the published table, and a set could print in another order in each run.
+- **Commands without an answer,** 12 with the three above. For 61, 92, 93 and 101 I now run first the command whose output they need. 10 and 82 need more than the 1.2 GB that I allow and run alone. 47 refuses a link as input, so the inputs are copies. 99 needs `DominicaCodas.csv` under the name `S01.csv`. One input of 98 (S24G) I do not have, so it stays without an answer.
+
+All commands run again with the new tool. [results.csv](results.csv) holds only that pass.

@@ -70,43 +70,53 @@ def run(names, out, part="1/1"):
         print(r["n"], r["program"], p.returncode, flush=True)
 
 
+def right(audit):
+    """What the tool should say where an audit said this (plan.md, What counts, 1)"""
+    return "stops" if audit == "stops" or audit.endswith("*") else "same" if audit in ("same", "no", "not listed") else "changes"
+
+
 def count(out):
     dates = {(r["program"], r["arguments"]): r["one"] for r in rows("experiments/one-day-two-names/commands.csv")}
-    hours = {r["program"] for r in rows("experiments/hour-early/programs.csv") if r["the hour"].startswith("numbers change")}
-    lot, agree, table = rows("experiments/try-faults/lot.csv"), collections.defaultdict(collections.Counter), []
+    hours = {r["program"]: r["the hour"] for r in rows("experiments/hour-early/programs.csv")}
+    asked, differ, silent, table = collections.Counter(), collections.defaultdict(list), [], []
     left, settled, seconds, only_together = [], collections.Counter(), [], []
-    for r in lot:
+    for r in rows("experiments/try-faults/lot.csv"):
         d = json.loads((Path(out) / f"{r['n']}.json").read_text(encoding="utf-8"))
         found = {f: x["result"] for f, x in d.get("faults", {}).items()} | dict.fromkeys(d.get("unused", ()), "not used")
-        table.append([r["n"], r["lot"], r["program"], r["arguments"], r["audit"], *(found.get(f, "") for f in TRIED), (d.get("together") or {}).get("result", ""),
-                      d.get("runs", ""), f"{d['seconds']:.1f}" if "seconds" in d else "", " ".join(d.get("said", "").split())[-160:]])
+        elsewhere = d.get("elsewhere", {})
+        table.append([r["n"], r["lot"], r["program"], r["arguments"], r["audit"], *(found.get(f, "") + " +" * (f in elsewhere) for f in TRIED),
+                      (d.get("together") or {}).get("result", ""), d.get("runs", ""), f"{d['seconds']:.1f}" if "seconds" in d else ""])
         if not found:
-            agree[r["lot"]]["the tool did not run"] += 1
+            silent.append(f"{r['n']:>4} {r['lot']} {r['program']}: {' '.join(d['said'].split())[:230]}")
             continue
+        answers = [(r["audit"], r["only"] or "s19a-click-twice")]
         if r["lot"] == "A":
-            agree["A, clicks"][r["audit"], found["s19a-click-twice"]] += 1
             if one := dates.get((r["program"], r["arguments"])):
-                agree["A, dates"][one, found["coda-two-dates"]] += 1
-            agree["A, starting times"]["numbers change" if r["program"] in hours else "not listed", found["s19a-hour-early"]] += 1
-            left.append(sum(x in ("changes", "stops") for x in found.values()))
-            settled.update(f for f, x in found.items() if x in ("same", "not used"))
+                answers.append((one, "coda-two-dates"))
+            hour = hours.get(r["program"], "")
+            answers.append(("changes" if hour.startswith("numbers change") else hour if hour.startswith("corrected") else "not listed", "s19a-hour-early"))
+            open_still = [f for f, x in found.items() if x in ("changes", "stops") or f in elsewhere]
+            left.append(len(open_still))
+            settled.update(f for f in found if f not in open_still)
             seconds.append(d["runs"] * d["seconds"])
             deep = lambda x: {*x.get("kinds", ())} & {"word", "p"}
             if deep(d["together"] or {}) and not any(deep(x) for x in d["faults"].values()):
-                only_together.append(r["program"])
-        else:
-            agree[r["lot"]][r["audit"], found[r["only"]]] += 1
-    for name, c in agree.items():
-        print(name)
-        for what, n in c.most_common():
-            print(f"  {n:3}  {what if isinstance(what, str) else 'audit: ' + what[0] + ', tool: ' + what[1]}")
-    print(f"\nlot A: of the 14 faults that can be tried, {statistics.median(left):g} are left for the middle program ({min(left)} to {max(left)}). Settled, by fault:")
+                only_together.append(f"{r['n']:>4} {r['program']}: {d['together']['was'][:150]} -> {d['together']['now'][:150]}")
+        for audit, fault in answers:
+            asked[r["lot"], fault] += 1
+            if found[fault] != right(audit):
+                differ[r["lot"], fault].append(f"{r['n']:>4} {r['program']}: audit {audit}, tool {found[fault]}" + f". {', '.join(elsewhere.get(fault, []))} has the fault too" * (fault in elsewhere))
+    for key, n in asked.items():
+        print(f"lot {key[0]}, {key[1]}: {n - len(differ[key])} of {n} answers as in the audit" + ":\n ".join(["", *differ[key]]))
+    print("\n".join([f"\nno answer: {len(silent)}", *silent]))
+    print(f"\nlot A, {len(left)} programs: of the 14 faults that can be tried {statistics.median(left):g} are left in the middle ({min(left)} to {max(left)}), "
+          f"half or fewer for {sum(n <= 7 for n in left)}. Settled, by fault:")
     print("  " + ", ".join(f"{f} {settled[f]}" for f in TRIED))
-    print(f"seconds for one program: {statistics.median(seconds):.0f} in the middle, {max(seconds):.0f} at most, of {len(seconds)}")
-    print(f"a word or a p across a limit changes only with all repairs together: {len(only_together)} {only_together}")
+    print(f"seconds for one program with all 14: {statistics.median(seconds):.0f} in the middle, {max(seconds):.0f} at most")
+    print("\n".join([f"\na word or a p across a limit changes only with all repairs together: {len(only_together)}", *only_together]))
     with open(HERE / "results.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["n", "lot", "program", "arguments", "audit", *TRIED, "all together", "runs", "seconds a run", "said"])
+        w.writerow(["n", "lot", "program", "arguments", "audit", *TRIED, "all together", "runs", "seconds a run"])
         w.writerows(table)
 
 
