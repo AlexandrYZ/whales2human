@@ -8743,3 +8743,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-31 · @SeiOkami with Codex · [#5251](https://github.com/DenisSergeevitch/whales2human/pull/5251) · No discovery changed. The [T-4607 Atlantic audit](experiments/recheck-atlantic-finder-cutoff/README.md) matched 333/736 reference minutes with v4 and 236/736 with v3 after the propeller screen and calibration on other date groups. Judge backing changed +0.21 points (−4.02 to +4.37), leaving the prespecified 3-point noninferiority margin unresolved. The original verdict stands.
