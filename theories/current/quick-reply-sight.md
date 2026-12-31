@@ -70,7 +70,7 @@ Three limits. The recording has fewer changes near 1.5 s (sharp) and 0.6 s (loos
 
 ## On the table with its row faults put right
 
-*Added 31 December 2026. A recheck with all outcomes above already known.* @sergey-nechaev found that S19A lists some clicks twice and some neighbouring codas as one row ([T-4592](../../experiments/s19a-rows/README.md)). I ran the same programs with the same seeds on both repaired tables. Whether the 24 long rows are one coda or several is a question of definition, so both stand here.
+*Added 31 December 2026 ([#5298](https://github.com/DenisSergeevitch/whales2human/pull/5298)). A recheck with all outcomes above already known.* @sergey-nechaev found that S19A lists some clicks twice and some neighbouring codas as one row ([T-4592](../../experiments/s19a-rows/README.md)). I ran the same programs with the same seeds on both repaired tables. Whether the 24 long rows are one coda or several is a question of definition, so both stand here.
 
 | | As published | Every click once | Joined codas cut apart too |
 | --- | ---: | ---: | ---: |
