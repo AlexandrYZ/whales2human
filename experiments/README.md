@@ -70449,6 +70449,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4736 · Within-coda IPI shift (IPI_last - IPI1) vs. coda duration in single-view S19A codas (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s19a-ipi-trend-vs-duration.md) · [Frozen plan](s19a-ipi-trend-vs-duration/plan.md) · [Score](s19a-ipi-trend-vs-duration/score.py) · [Independent check](s19a-ipi-trend-vs-duration/check.py) · [PR #4736](https://github.com/DenisSergeevitch/whales2human/pull/4736)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s19a-ipi-trend-vs-duration/score.py --self-test
+python3 experiments/s19a-ipi-trend-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s19a-ipi-trend-vs-duration.json"
+python3 experiments/s19a-ipi-trend-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s19a-ipi-trend-vs-duration.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0272` (`p=0.3849`, `14` units, `3082` items), `CHECK_PASS max_diff=1.735e-17`.
+
 ### T-4712 · Second vs. first interval ratio ln(ICI2 / ICI1) in 4-click Mediterranean codas (S782M) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s782m-4click-ici2-vs-ici1-ratio.md) · [Frozen plan](s782m-4click-ici2-vs-ici1-ratio/plan.md) · [Score](s782m-4click-ici2-vs-ici1-ratio/score.py) · [Independent check](s782m-4click-ici2-vs-ici1-ratio/check.py) · [PR #4712](https://github.com/DenisSergeevitch/whales2human/pull/4712)
