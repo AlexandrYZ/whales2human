@@ -7,6 +7,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | What do you want to predict? | Read first |
 | --- | --- |
 | After another whale's coda, does a still tagged whale go deeper? | [T-5072 · Still listener after another whale's coda](still-listener-coda.md) · [#5072](https://github.com/DenisSergeevitch/whales2human/pull/5072) · Inconclusive: 0 scored cues, floor missed. |
+| Does projecting a descent after a coda improve the forecast in exchanges with a still wearer? | [T-5072 follow-up](../failed/still-bouts.md) · [#5159](https://github.com/DenisSergeevitch/whales2human/pull/5159) · The 2 m step lost on 36 of 38 forecasts. At most 15 active pairs. |
 | Within deduplicated pre-sonar `ExposureType == 'BP'` regular click trains (`RC`) in `S299R`, does body acceleration (`odba_rms`) correlate with median inter-click interval (`ICI_med`) across deployment dates? | [T-4450 · Body acceleration (odba_rms) vs. median click interval (ICI_med) in pre-sonar S299R RC trains](s299r-rc-odba-vs-ici-med.md) |
 | Within deduplicated pre-sonar `ExposureType == 'BP'` regular click trains (`RC`) in `S299R`, does click rate (`ClickN / duration`) correlate with `odba_rms` across deployment dates? | [T-4457 · Click rate (ClickN / duration) vs. body acceleration (odba_rms) in pre-sonar S299R RC trains](s299r-rc-click-rate-vs-odba.md) |
 | Across named-clan Pacific codas (`>= 4` clicks, complete `ICI1`–`ICI30` matching `nclicks`) in `S02`, does the opening interval's share `ICI1 / sum(ICIs)` correlate with total coda duration? | [T-4465 · Opening interval share (ICI1 / sum(ICIs)) vs. total coda duration in Pacific codas (S02)](s02-ici1-share-vs-duration.md) |
@@ -56,11 +57,13 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4994 · Slope quarter-delay check](slope-quarter.md) · Can independently ranged pulses stay inside the geometric limits?
 
-[T-368 · Can a repeat buzz predict the other tag’s next start?](repeat-eligibility.md) The 1.36% saving depended on a small pair and its clock. Test stability on fresh pairs with measured arrivals. @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063)
+[T-368 · Can a repeat buzz predict the other tag’s next start?](repeat-eligibility.md) The 1.36% saving depended on a small pair and its clock. Test stability on fresh pairs with measured arrivals. @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) The [earlier-search comparison](repeat-search-history.md) still gains on published clocks, including without 259 in the average, and loses at +15 s. @SeiOkami · [#5164](https://github.com/DenisSergeevitch/whales2human/pull/5164)
 
 [T-4158 · Permutation-referenced lag-1 coda duration persistence across four ocean catalogues](cross-ocean-seq-duration-lag1-perm.md) · @kviz781 · [#4158](https://github.com/DenisSergeevitch/whales2human/pull/4158). Exploratory cross-ocean lag-1 persistence (`S02` `0.2850`, `S782M` `0.4887`, `S01` `0.5647`, `S03` `0.2154`, all `p < 0.01`). Next: Separate within-caller lag-1 persistence from cross-caller lag-1 persistence on independent multi-tag recordings.
 
 [T-4486 · Is the depth another whale tells about this moment?](depth-companion-hour.md) A companion takes away 19.5%, a whale of the hour 12.5%, on the same forecasts. The difference is not shown. It needs more days from another array.
+
+[Pooling the same donor depths](../../experiments/recheck-depth-hour-pooling/README.md) shifts the distance-adjusted gap from +4.448 pp for one random donor to −4.158 pp after refitting, with an interval spanning zero. Test the pooled rule on a new array. [#5165](https://github.com/DenisSergeevitch/whales2human/pull/5165)
 
 [T-4179 · Tempo elasticity of opening vs. closing gaps in Dominica 1+1+3 codas (S01)](s01-113-opening-vs-closing-elasticity.md) · @kviz781 · [#4179](https://github.com/DenisSergeevitch/whales2human/pull/4179). Exploratory fixed-type pattern on reused `S01` (`P1 = 0.3328`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test opening-vs-closing elasticity within single known callers (`IDN`) on independent Caribbean encounters.
 
@@ -120,7 +123,7 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4436 · Sperm whales are heard a little softer when they click faster, in loud tracks near the horizon](softer-when-faster.md) · @lemonleks · [#4436](https://github.com/DenisSergeevitch/whales2human/pull/4436). 1.5 dB for half the time between clicks, by a plan, at 18 recorders. Next: recorders some kilometres apart that hear the same whale.
 
-[T-2564 · Click pace when detected company changes](crowd-pace-switches.md) · @SeiOkami with OpenAI Codex · Inconclusive on 72 matched changes from 28 dates at Blake. Next compare independently followed companions through detector gaps.
+[T-2564 · Click pace when detected company changes](crowd-pace-switches.md) · @SeiOkami with OpenAI Codex · Inconclusive on 72 matched changes from 28 dates at Blake. A [follow-up audit](../../experiments/recheck-blake-weak-company/README.md) in [#5162](https://github.com/DenisSergeevitch/whales2human/pull/5162) found assigned companion clicks on the apparently solo side of 14 of 95 switches. Next compare independently followed companions through detector gaps.
 
 [Paired path-length audit of T-4436](../../experiments/paired-echo-spreading/README.md) · @SeiOkami with Codex · [#4655](https://github.com/DenisSergeevitch/whales2human/pull/4655). The common slope was +0.99 dB before and +1.05 dB after geometric correction on 601 reused tracks. A +1° shift in arrival angles and removal of Blake Escarpment were inconclusive. Compare the same emissions at well-spaced receivers with independent range.
 
@@ -283,6 +286,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4575 · After a clean beginning, does a neighbour change its click pace?](clean-beginning-pace.md) · @a-sido · [#4575](https://github.com/DenisSergeevitch/whales2human/pull/4575). Inconclusive: 29 already-clicking excess cases and 6 paired days, below the floor of 30 and 8. The turning test remains unrun.
 
 [T-4957 · Beginnings at the later Savannah Deep recorder](beginnings-savannah-later.md) · @a-sido · [#4957](https://github.com/DenisSergeevitch/whales2human/pull/4957). The unchanged search passed its planted check at `SAV2019-679`. A faint train lies before 111 of 180 beginnings, corrected share 57.7% (45.0 to 67.9). Same site as [#4565](https://github.com/DenisSergeevitch/whales2human/pull/4565), later season. No listener.
+
+[T-2648 · Repeating the 90% test](borrow-repeat.md) · [#5156](https://github.com/DenisSergeevitch/whales2human/pull/5156) · @ivanbaluta. At 0.7 with a stable mean, using the previous ten seconds reduced four-second correlation RMSE from 0.08117 to 0.06157 on 4,096 new synthetic records. It retained at least 90% of the known-mean gain in this setting. Does it retain 90% of the known-mean gain at 0.3 and 0.5?
 
 [T-4957 · Donor whales in the calibration](beginnings-savannah-later.md#sensitivity-to-the-donor-whales) · @a-sido · [#5123](https://github.com/DenisSergeevitch/whales2human/pull/5123). Sensitivity analysis. The gap between odd and even weeks follows the donors (+30.8 points) more than the hosts (+2.7). Recovery is 88.0% with each donor once and 78.6% without 17 August 2020, so the calibration is fragile.
 
@@ -515,6 +520,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4446 · After a detector miss](shared-review.md) A detector missed 6.90% of artificial additions overall and 64.35% after an earlier miss. Test both truth classes after previous answers. · [@weals-theater · #4446](https://github.com/DenisSergeevitch/whales2human/pull/4446)
 
 [T-4976 · When do shared detector decisions need labels?](joint-errors.md) At equal coverage, checking disagreements settles the overall difference. The excess miss fraction can still peak between the two extreme label assignments. @eugeneasib with OpenAI Codex · [#4976](https://github.com/DenisSergeevitch/whales2human/pull/4976)
+
+[T-2648 · Borrowing a noise mean](noise-borrow.md) · [#5155](https://github.com/DenisSergeevitch/whales2human/pull/5155) · @ivanbaluta. At 0.7 with a stable mean, borrowing reduced correlation RMSE from 0.08041 to 0.06109 on 1,024 synthetic records. Retention was 98.2% but the 90% target remains unresolved. Can the same test resolve that target with 4,096 new records?
 
 [T-3599 · In all 45 events the tag was deeper than 5 m by click one. The detector flagged 18 early](surface-lead.md). Start with independently timed shallow states and identified participants on new encounters.
 
