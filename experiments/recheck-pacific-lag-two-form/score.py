@@ -274,6 +274,8 @@ def normalize(values):
 
 
 def multiply(probs, label, factor):
+    if factor == 1:
+        return probs.copy()
     result = probs.copy()
     result[label] *= factor
     return normalize(result)
