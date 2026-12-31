@@ -5037,6 +5037,10 @@ Expect `verdict FAILED may gain -0.002100245628220276`, then `PASS FAILED` with 
 
 [Replay and six checks](restart-clock/README.md) · [Retired forecast](../theories/failed/restart-clock.md). S19A, S01 and S04. On the same May labels the four-second difference is +15.28 percentage points pooled and +0.60 within sheets.
 
+## The next distinct coda on a second recorder
+
+[T-1806 · Three checks on 52 paired starts](joined-paths/README.md) · @stanislavliepa with OpenAI Codex · [#5325](https://github.com/DenisSergeevitch/whales2human/pull/5325). [Eight links](joined-paths/leverage.csv) determine the guarded upper bound's sign. [Unsegmented click paths](joined-paths/clicks.md) admit reordered gaps on seven of eleven candidate links. [Forecasts from earlier starts](joined-paths/forecast.md) distinguish order from recency on only two ambiguous cases. [Reproduction](joined-paths/README.md#reproduction).
+
 ## Duration-aware risk after a joint start
 
 [T-1806 duration audit](../theories/failed/joiner-duration-opportunity.md) · [plan](after-overlap/duration-risk-plan.md). Uses the pinned S19A `retag.csv` from the input directory `$D`; its SHA-256 is `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Set `$OUT` to a local path outside the repository for the derived case ledger.
