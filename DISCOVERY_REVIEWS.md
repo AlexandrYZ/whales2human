@@ -1417,6 +1417,8 @@ Reviewed 2026-12-26 in [#3308](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-29 · @Serouce · [#4664](https://github.com/DenisSergeevitch/whales2human/pull/4664) · No discovery changed. [T-4664](theories/current/third-buoy.md) transfers a pulse inspection rule to Norway. One apparent agreement needs an impossible direct delay. Neither a waveform hit nor a visible control establishes who called, heard it or responded.
 
+2026-12-31 · @Serouce · [#5224](https://github.com/DenisSergeevitch/whales2human/pull/5224) · No discovery changed. [T-5224](theories/current/beyond-five.md) found sound in 63/66 searches vs 22 using local pace. Only eight comparisons had no ordinary mark near any main proposal. This establishes no missed emission or listener response.
+
 *Reviewed 2026-12-24 in [#2464](https://github.com/DenisSergeevitch/whales2human/pull/2464). No discovery changed and the progress bar is unchanged. [The length of a whale's heartbeat](theories/current/fixed-beat.md): exploratory in one blue whale, a planned test on a killer whale is undecided. Physiology, no call between whales.*
 
 *Reviewed 2026-12-24 in [#2439](https://github.com/DenisSergeevitch/whales2human/pull/2439). No discovery changed and the progress bar is unchanged. [The shape of the push of a resting sperm whale](theories/failed/heart-shape.md): three planned tests failed. No call between whales.*

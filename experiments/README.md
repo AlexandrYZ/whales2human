@@ -3568,6 +3568,10 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 [Plan](third-buoy/plan.md) · [Recordings and replay](third-buoy/README.md) · [Result](../theories/current/third-buoy.md). Run `python -I experiments/third-buoy/score.py` with NumPy to recount the 38/41 vs 23 gap hits. Use `visible.py` for the three-buoy control and `separation.py` for the Dec 19 mismatch. [Eight further excerpts and the Jan 4 detector gap](third-buoy/README.md#separate-replay-of-the-fixed-supplement) have a separate replay.
 
+## T-5224 · Beyond the last matched click
+
+[Plan](beyond-five/plan.md) · [Rebuild](beyond-five/README.md) · [Result](../theories/current/beyond-five.md) · [#5224](https://github.com/DenisSergeevitch/whales2human/pull/5224). With NumPy, `python -I experiments/beyond-five/score.py` gives 63/66 hits vs 22 by local pace. With no ordinary marks in the main windows, 7/8 vs 3 on three dates remains inconclusive.
+
 ## T-5099 · When a fixed delay cannot choose
 
 [Plan](tie-break/plan.md) · [Replay](tie-break/README.md) · [Result](../theories/failed/tie-break.md) · [#5099](https://github.com/DenisSergeevitch/whales2human/pull/5099). Run `python -I experiments/tie-break/score.py` with NumPy. Expect 21 additional simultaneous choices on 32 ties and a failed date check. [Rebuild from sound](tie-break/README.md#rebuild-from-sound) covers 45 Norwegian buoy views and 181 US rivals.
