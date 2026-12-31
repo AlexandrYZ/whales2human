@@ -7112,6 +7112,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3055](https://github.com/DenisSergeevitch/whales2human/pull/3055) · No discovery changed and the progress bar is unchanged. [T-2592 follow-up](experiments/recheck-killer-whale-path-components/result.md) assigns +0.402 m/s to faster sampled steps and +0.072 m/s to sampled straightness on six reused dates, versus each killer whale's matched ordinary times. Post-score wider intervals include zero for the speed advantage, leaving the ordering beyond these trials and pilot whale sound specificity open.
 
+2026-12-31 · @SeiOkami with OpenAI Codex · [#5362](https://github.com/DenisSergeevitch/whales2human/pull/5362) · No discovery changed. [T-2592 course comparison](experiments/recheck-killer-whale-course-reset/README.md) averages +36.78° against ordinary movement on five reused pilot playback dates, with only four pre-cue comparisons against five required. Noise specificity remains open.
+
 
 2026-12-25 · @SeiOkami · [#3056](https://github.com/DenisSergeevitch/whales2human/pull/3056) · No discovery changed. The [T-2472 warning-time audit](experiments/recheck-search-buzz-warning-time/result.md) qualifies the next-label comparison: at most 382/863 parent-labeled buzz opportunities have one second of lead after the archived train closes, versus at least 2,046/2,071 regular continuations. The same 12 groups were reused. An independent exact-rational recount agrees on all 2,934 cases. No translation progress check changed.
 
