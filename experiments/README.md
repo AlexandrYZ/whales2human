@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4831 · Lower-tail ICI (Q05) vs. segment duration in deep foraging segments (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-ici-q05-vs-dur.md) · [Frozen plan](s429c-seg-ici-q05-vs-dur/plan.md) · [Score](s429c-seg-ici-q05-vs-dur/score.py) · [Independent check](s429c-seg-ici-q05-vs-dur/check.py) · [PR #4831](https://github.com/DenisSergeevitch/whales2human/pull/4831)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-ici-q05-vs-dur/score.py --self-test
+python3 experiments/s429c-seg-ici-q05-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-ici-q05-vs-dur.json"
+python3 experiments/s429c-seg-ici-q05-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-ici-q05-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0566` (`p=0.1740`, `96` units, `1170` items), `CHECK_PASS max_diff=1.388e-17`.
+
 ### T-4829 · Within-segment depth SD vs. median ICI in deep foraging segments (S429C) (SUPPORTED)
 
 - [Theory note](../theories/current/s429c-seg-depth-sd-vs-ici-med.md) · [Frozen plan](s429c-seg-depth-sd-vs-ici-med/plan.md) · [Score](s429c-seg-depth-sd-vs-ici-med/score.py) · [Independent check](s429c-seg-depth-sd-vs-ici-med/check.py) · [PR #4829](https://github.com/DenisSergeevitch/whales2human/pull/4829)
