@@ -9537,3 +9537,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5413](https://github.com/DenisSergeevitch/whales2human/pull/5413) · No discovery changed. [T-5278 · Cross A02 pause](experiments/cross-pause/README.md) checks alignment around one outage in two copies of one recording. No independent arrival or behavior was measured.
 
+
+2027-01-01 · @TeaOwl with Codex · [#5445](https://github.com/DenisSergeevitch/whales2human/pull/5445) · No discovery changed. [T02 · Energy and image motion](theories/current/level-motion.md) lacks independent cue histories in one scene.

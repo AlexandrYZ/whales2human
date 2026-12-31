@@ -64668,6 +64668,8 @@ Expect `steps of all pairs that report together: 3469, of them within 20 km: 911
 
 ## Position in a sparring video
 
+[T02 Energy and image motion](level-motion/README.md) reuses the three files below for a two-axis displacement test.
+
 [T02 · #2548](../theories/failed/sparring-view.md) · [Rules](sparring-view-plan.md) · [S130](../SOURCES.md#s130-mauritius-sparring) · [Checked files](sparring-view.sha256). Tested with Python 3.12.10, standard library. From the repository root in a POSIX shell, set D to a new external data directory and run
 
 ```sh

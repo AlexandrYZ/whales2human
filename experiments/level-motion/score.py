@@ -92,7 +92,7 @@ def issue(a, ea, b, eb, j):
         return "paceA"
     u, v = change(ea, i), change(eb, j)
     if u is None or v is None:
-        return "energy"
+        return "energy" + ("A" if u is None else "") + ("B" if v is None else "")
     prior = distance(b, j, k)
     base = (3*prior+distance(a, i, h))/8
     predictions = (base*(1+u/2), 0, prior, prior/2, base, base*(1-u/2),
@@ -160,13 +160,43 @@ def omissions(rows, key):
         groups = [[gain(r) for r in rows if r.scene == s
                    and (r.scene, r.name, getattr(r, key)) != (scene, name, rank)] for s in (3, 8)]
         if not all(groups):
-            print(key, "empty after omission")
-            return False
+            print(key, "empty after omission", scene, name, rank)
+            continue
         changes.append((mean(map(mean, groups)), scene, name, rank))
+    if not changes:
+        return False
     lo, *case = min(changes)
     print(key, "distinct", len(ids), "max uses", max(ids.values()),
           "gain range", fmt(lo), fmt(max(changes)[0]), "minimum at", *case)
-    return lo > 0
+    return lo > 0 and len(changes) == len(ids)
+
+
+def slope(rows):
+    return mean((r.base*r.change if r.base > r.target else
+                 -r.base*r.change if r.base < r.target else abs(r.base*r.change))
+                for r in rows)
+
+
+def weights(rows):
+    # Each absolute residual is convex and piecewise linear.
+    knots = {0., 1.}
+    for r in rows:
+        if r.base*r.change:
+            w = (r.target-r.base)/(r.base*r.change)
+            if 0 < w < 1:
+                knots.add(w)
+    best = min((mean(abs(r.base*(1+w*r.change)-r.target) for r in rows), w)
+               for w in knots)
+    print("right slope", fmt(slope(rows)), "knots", len(knots),
+          "minimum error and weight", *map(fmt, best))
+    if len(knots) == 2:
+        print("nearest absolute residual", fmt(min(abs(r.base*(1+w*r.change)-r.target)
+                                                  for r in rows for w in knots)))
+    ids = Counter((r.name, r.i) for r in rows)
+    print("A endpoints", len(ids), "max uses", max(ids.values()))
+    if len(ids) > 1:
+        vals = [slope([r for r in rows if (r.name, r.i) != key]) for key in ids]
+        print("slope omissions", fmt(min(vals)), fmt(max(vals)))
 
 
 def main(data):
@@ -180,6 +210,8 @@ def main(data):
             print(name, "MAE", *map(fmt, errors(part)))
         for label, subset in (("all", rows), ("spaced", [r for r in rows if r.take])):
             print(scene, label, len(subset), *map(fmt, errors(subset)))
+            if scene in (3, 8) and subset:
+                weights(subset)
         if scene in (3, 8):
             primary.extend(rows)
             scores.append((len(rows), errors(rows)))
@@ -188,10 +220,12 @@ def main(data):
                     print("B j A-rank target-rank change base predicted actual gain",
                           r.name, r.j, r.i, r.h, *map(fmt, (r.change, r.base,
                           r.predictions[0], r.target, gain(r))))
-    if any(n < 10 or None in e for n, e in scores):
+    if any(None in e for n, e in scores):
         return "inconclusive"
     print("equal scenes", *[fmt(mean(col)) for col in zip(*(e for n, e in scores))])
     stable = [omissions(primary, key) for key in ("i", "h")]
+    if any(n < 10 for n, e in scores):
+        return "inconclusive"
     return "held here" if all(stable) and all(e[0] < min(e[1:]) for _, e in scores) else "retire"
 
 
