@@ -50,7 +50,7 @@ The five fixtures of the plan came out as written there, together with others in
 - **A column reached by its number,** or under a name that is put together or comes from a file.
 - **Whether an answer is true.** It never says that a program is right.
 - **Whether it helps.** No agent has worked with it. The trial of T-4989 compared the full list with none.
-- The answers on record come from one table and from a draft under review. If they change, the test is repeated and both results stand here.
+- The answers on record come from one table and from a request that is still under review. If they change, the test is repeated and both results stand here.
 
 ## Check it
 
