@@ -9189,3 +9189,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ivan-magda with OpenAI Codex · [#5246](https://github.com/DenisSergeevitch/whales2human/pull/5246) · No discovery changed. [T-5072 · Click count and vertical movement](theories/failed/still-rank.md) failed against prior movement on reused dates. No listener check passed.
 
+2026-12-31 · @Anarh2404 with OpenAI Codex · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · No discovery changed. [T-5072 · Tempo at fixed count](theories/failed/still-tempo.md) failed to improve movement ranking on reused dates. Caller assignment remains uncertain. No progress check changed.
