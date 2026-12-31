@@ -270,7 +270,14 @@ def load_coda_pairs(pairs_path: pathlib.Path) -> Tuple[str, Dict[str, List[Dict[
     return digest, dict(by_table)
 
 
-def load_all_cohorts(inputs_dir: pathlib.Path, pairs_path: pathlib.Path) -> Dict[str, Any]:
+# Second copies listed by T-3340 (experiments/mediterranean-repeats/README.md), by codanum.
+T3340_SECOND_CODANUMS = frozenset(
+    list(range(135, 149)) + [278, 279, 1029, 1030] + list(range(1032, 1039))
+    + [2976, 3090, 3091, 3092, 3095, 3096, 5917, 6101]
+)
+
+
+def load_all_cohorts(inputs_dir: pathlib.Path, pairs_path: pathlib.Path, drop_second: bool = False) -> Dict[str, Any]:
     checksums: Dict[str, str] = {}
     for src_id, rel in REL_PATHS.items():
         fpath = inputs_dir.joinpath(*rel)
@@ -378,6 +385,9 @@ def load_all_cohorts(inputs_dir: pathlib.Path, pairs_path: pathlib.Path) -> Dict
             icis, err = extract_icis(row, n - 1, 9)
             if err is not None:
                 s7_excl[err] += 1
+                continue
+            if drop_second and parse_exact_int(row.get("codanum", "")) in T3340_SECOND_CODANUMS:
+                s7_excl["t3340_second"] += 1
                 continue
             cohort = f"S782M_{loc}"
             rounded = tuple(round(x, 6) for x in icis)
@@ -1029,8 +1039,13 @@ def run_self_test() -> None:
     print("SELF_TEST PASS")
 
 
-def run_analysis(inputs_dir: pathlib.Path, pairs_path: pathlib.Path) -> Dict[str, Any]:
-    loaded = load_all_cohorts(inputs_dir, pairs_path)
+def changed_by_correction(frozen: Dict[str, Any], corrected: Dict[str, Any]) -> Dict[str, Any]:
+    """Keep the verdict and every top-level block that differs from the frozen run."""
+    return {k: v for k, v in corrected.items() if k in ("verdict", "destination") or v != frozen[k]}
+
+
+def run_analysis(inputs_dir: pathlib.Path, pairs_path: pathlib.Path, drop_second: bool = False) -> Dict[str, Any]:
+    loaded = load_all_cohorts(inputs_dir, pairs_path, drop_second)
     cohort_rows: Dict[str, List[Dict[str, Any]]] = loaded["cohort_rows"]
     s19a_drop_both_rows: List[Dict[str, Any]] = loaded["s19a_drop_both_rows"]
 
@@ -1170,6 +1185,8 @@ def main() -> int:
         return 0
 
     results = run_analysis(args.inputs_dir, args.coda_pairs)
+    corrected = run_analysis(args.inputs_dir, args.coda_pairs, drop_second=True)
+    results["corrected_t3340"] = changed_by_correction(results, corrected)
     args.out.write_text(json.dumps(results, indent=2, sort_keys=False) + "\n", encoding="utf-8")
 
     meta = results["primary"]["rollup_12"]["meta"]
@@ -1178,6 +1195,11 @@ def main() -> int:
     print(
         f"RE_12: mu={meta['re_mean']:+.5f} [{meta['re_ci_low']:+.5f}, {meta['re_ci_high']:+.5f}], "
         f"p={meta['re_p']:.6g}, Q={meta['cochran_q']:.2f}, I2={meta['i2_pct']:.1f}%"
+    )
+    cm = corrected["primary"]["rollup_12"]["meta"]
+    print(
+        f"RE_12 corrected (T-3340 second copies left out): mu={cm['re_mean']:+.5f} "
+        f"[{cm['re_ci_low']:+.5f}, {cm['re_ci_high']:+.5f}], verdict={corrected['verdict']}"
     )
     print(
         f"S19A_FOCAL: D={s19['n_qualifying_dates']}, beta={s19['equal_date_slope']:+.5f} "

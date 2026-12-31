@@ -73,6 +73,47 @@ def fmt_dict_counts(d: Dict[str, int]) -> str:
     return ", ".join(f"`{k}`: {v:,}" for k, v in sorted(d.items()))
 
 
+def lead_with_correction(res: Dict[str, Any]) -> Dict[str, Any]:
+    """The run without the T-3340 second copies leads. The frozen run stays under "frozen"."""
+    return {**res, **res["corrected_t3340"], "frozen": res}
+
+
+def correction_section(res: Dict[str, Any]) -> List[str]:
+    old = res["frozen"]
+
+    def row(label: str, pick: Any) -> str:
+        return f"| {label} | {pick(res)} | {pick(old)} |"
+
+    def meta(r: Dict[str, Any]) -> Dict[str, Any]:
+        return r["primary"]["rollup_12"]["meta"]
+
+    def cohort(r: Dict[str, Any], name: str) -> str:
+        c = r["primary"]["cohorts"][name]
+        return f"{c['n_codas']:,}, `{fmt_s(c['equal_date_slope'])}`"
+
+    left = old["dataset_stats"]["S782M"]["retained_unique"] - res["dataset_stats"]["S782M"]["retained_unique"]
+    return [
+        "## Correction in review: repeated Mediterranean codas",
+        "",
+        "[T-3340](../../experiments/mediterranean-repeats/README.md) lists 33 codas that stand twice in `S782M`. "
+        f"The frozen filter removed exact duplicates only, so {left} of the listed second copies stayed in. "
+        "All numbers on this page leave out every listed second copy. This change was made in review, after the outcomes were seen. "
+        "The frozen run is kept here for comparison and in full in `results.json`.",
+        "",
+        "| | Corrected (leads) | Frozen plan |",
+        "| --- | ---: | ---: |",
+        row("Codas in 12 cohorts", lambda r: f"{r['counts']['primary_12_unique_codas']:,}"),
+        row("`S782M` codas", lambda r: f"{r['dataset_stats']['S782M']['retained_unique']:,}"),
+        row("`S782M` second copies left out as listed", lambda r: r["dataset_stats"]["S782M"]["excluded"].get("t3340_second", 0)),
+        row("`S782M` exact duplicates removed", lambda r: r["dataset_stats"]["S782M"]["duplicates_collapsed"]),
+        row("`S782M_BAL` codas, slope", lambda r: cohort(r, "S782M_BAL")),
+        row("`S782M_HEL` codas, slope", lambda r: cohort(r, "S782M_HEL")),
+        row("Pooled slope [95% CI]", lambda r: f"`{fmt_s(meta(r)['re_mean'])}` `{fmt_ci(meta(r)['re_ci_low'], meta(r)['re_ci_high'])}`"),
+        row("Verdict", lambda r: f"`{r['verdict']}`"),
+        "",
+    ]
+
+
 def render_report(res: Dict[str, Any]) -> str:
     verdict = res["verdict"]
     dest = res["destination"]
@@ -109,6 +150,7 @@ def render_report(res: Dict[str, Any]) -> str:
         "[T-3551](../../theories/failed/gap-entropy-scaling.md).",
         f"- **Pre-registered verdict:** **`{verdict}`** (filed under [`{dest}`](../../{dest})).",
         "",
+        *correction_section(res),
         "## 1. Summary of Pre-Registered Outcome & Random-Effects Meta-Analysis",
         "",
         "For every eligible coda with `4 <= n <= 10` clicks, we scored the scale-invariant log terminal-gap ratio "
@@ -172,7 +214,7 @@ def render_report(res: Dict[str, Any]) -> str:
         "| Source ID | Filename | SHA-256 prefix | Total rows | Excluded | Dedup / pairs removed | Retained unique |",
         "| --- | --- | --- | ---: | --- | --- | ---: |",
         f"| `S02` | `pacific_coda_data.csv` | `{res['checksums']['S02'][:12]}...` | {ds['S02']['total_rows']:,} | {fmt_dict_counts(ds['S02']['excluded'])} | exact: {ds['S02']['duplicates_collapsed']:,} (coarse: {ds['S02']['coarse_step_rows_retained']:,}) | {ds['S02']['retained_unique']:,} |",
-        f"| `S782M` | `data_MedSpermWhales_AnalysedCodas.csv` | `{res['checksums']['S782M'][:12]}...` | {ds['S782M']['total_rows']:,} | {fmt_dict_counts(ds['S782M']['excluded'])} | exact: {ds['S782M']['duplicates_collapsed']:,} | {ds['S782M']['retained_unique']:,} |",
+        f"| `S782M` | `data_MedSpermWhales_AnalysedCodas.csv` | `{res['checksums']['S782M'][:12]}...` | {ds['S782M']['total_rows']:,} | {fmt_dict_counts(ds['S782M']['excluded'])} | listed second copies: {ds['S782M']['excluded'].get('t3340_second', 0)}, further exact: {ds['S782M']['duplicates_collapsed']:,} | {ds['S782M']['retained_unique']:,} |",
         f"| `S01` | `DominicaCodas.csv` | `{res['checksums']['S01'][:12]}...` | {ds['S01']['total_rows']:,} | {fmt_dict_counts(ds['S01']['excluded'])} | `coda-pairs`: {ds['S01']['coda_pairs_dropped']:,} ({ds['S01']['coda_pairs_matched']:,} pairs), exact: {ds['S01']['exact_duplicates_collapsed']:,} | {ds['S01']['retained_unique']:,} |",
         f"| `S03` | `codasp.galapagos.20260423.csv` | `{res['checksums']['S03'][:12]}...` | {ds['S03']['total_rows']:,} | {fmt_dict_counts(ds['S03']['excluded'])} | exact: {ds['S03']['duplicates_collapsed']:,} | {ds['S03']['retained_unique']:,} |",
         f"| `S19A` | `dswp-2014-2016-retagged-maor-2025.csv` | `{res['checksums']['S19A'][:12]}...` | {ds['S19A']['total_rows']:,} | {fmt_dict_counts(ds['S19A']['excluded'])} | `coda-pairs` once: {ds['S19A']['coda_pairs_dropped_once']:,} ({ds['S19A']['coda_pairs_matched_dual_focal']:,} dual-focal pairs), exact: {ds['S19A']['exact_duplicates_collapsed_once']:,}; drop-both: {ds['S19A']['retained_unique_drop_both']:,} | {ds['S19A']['retained_unique']:,} |",
@@ -281,13 +323,15 @@ def render_report(res: Dict[str, Any]) -> str:
         "(e.g., Dominica `5R1` vs. `6i`/`7i`/`8i`, or Hellenic 4-click codas vs. longer Mediterranean codas). "
         "Any scaling reflects repertoire/length structure across coda types on the same recording day, not within-type modulation or listener response.",
         "3. **Schema ceiling (`n <= 10`):** `S782M` and `S01` cap at `ICI9` (`n = 10`), so codas with `n >= 11` in `S02`, `S03`, and `S19A` are excluded for cross-catalogue comparability.",
-        "4. **Dominica overlap:** `S19A_FOCAL` overlaps `S01` on 2014–2016 Dominica dates and is therefore excluded from the 12-cohort meta-analysis.",
+        "4. **Credit:** `S782M` comes from Hersh et al. (2026) with the Balearic and Hellenic survey teams, CC BY-SA 4.0.",
+        "5. **Dominica overlap:** `S19A_FOCAL` overlaps `S01` on 2014–2016 Dominica dates and is therefore excluded from the 12-cohort meta-analysis.",
         "",
         "## 8. Reproduce",
         "",
         "```sh",
         "python3 -I experiments/terminal-gap-ratio-scaling/score.py --self-test",
-        "python3 -I experiments/terminal-gap-ratio-scaling/check.py",
+        "python3 -I experiments/terminal-gap-ratio-scaling/score.py --inputs-dir \"$D\"",
+        "python3 -I experiments/terminal-gap-ratio-scaling/check.py --inputs-dir \"$D\"",
         "python3 -I experiments/terminal-gap-ratio-scaling/render_docs.py --check",
         "```",
         "",
@@ -356,7 +400,9 @@ def render_theory(res: Dict[str, Any]) -> str:
         "[S03](../../SOURCES.md#s03-galapagos-codas) Beguš 2026, and "
         "[S19A](../../SOURCES.md#s19a-retagged-deployment) **Assayag, Gero, Paradise & Diamant 2026**, *Bioacoustics* & DSWP). "
         "Zero listener or semantic claim; `README.md` discovery table and `assets/progress.json` unchanged.",
+        "- **Credit for `S782M`:** Hersh et al. 2026 with the Balearic and Hellenic survey teams, CC BY-SA 4.0.",
         "",
+        *correction_section(res),
         "## Cross-Ocean Meta-Analysis & Sensitivities",
         "",
         "| Analysis | Cohorts (`k`) | Pos / Neg | Sig. (`GROWS` / `SHRINKS`) | RE mean [95% CI] | `p_RE` | `Q` (`I^2`) |",
@@ -403,7 +449,7 @@ def render_theory(res: Dict[str, Any]) -> str:
         "## Verification",
         "",
         "- `python3 -I experiments/terminal-gap-ratio-scaling/score.py --self-test` -> `SELF_TEST PASS`",
-        "- `python3 -I experiments/terminal-gap-ratio-scaling/check.py` -> `CHECK PASS` (independent stdlib recomputation within `1e-9`)",
+        "- `python3 -I experiments/terminal-gap-ratio-scaling/check.py --inputs-dir \"$D\"` -> `CHECK PASS` for the frozen and the corrected run (independent stdlib recomputation within `1e-9`)",
         "- `python3 -I experiments/terminal-gap-ratio-scaling/render_docs.py --check` -> `RENDER CHECK PASS`",
         "",
     ]
@@ -416,7 +462,7 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="Verify generated files match disk without writing.")
     args = ap.parse_args()
 
-    res = json.loads(args.results.read_text(encoding="utf-8"))
+    res = lead_with_correction(json.loads(args.results.read_text(encoding="utf-8")))
     report_path = EXP_DIR / "report.md"
     theory_path = ROOT / res["destination"]
 

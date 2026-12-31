@@ -196,7 +196,11 @@ def load_pairs_csv(path: pathlib.Path) -> tuple[str, dict[str, list[tuple[int, i
     return sha, dict(out)
 
 
-def load_dataset_records(inputs_dir: pathlib.Path, pairs_by_tbl: dict[str, list[tuple[int, int, int]]]):
+# The 33 second copies that T-3340 lists in the Mediterranean table.
+SECOND_COPIES = {*range(135, 149), 278, 279, 1029, 1030, *range(1032, 1039), 2976, 3090, 3091, 3092, 3095, 3096, 5917, 6101}
+
+
+def load_dataset_records(inputs_dir: pathlib.Path, pairs_by_tbl: dict[str, list[tuple[int, int, int]]], drop_second: bool = False):
     records = {c: [] for c in COHORT_NAMES}
     counts: dict[str, int] = {}
 
@@ -239,6 +243,7 @@ def load_dataset_records(inputs_dir: pathlib.Path, pairs_by_tbl: dict[str, list[
 
     # S782M
     s7_seen = set()
+    counts["S782M_second"] = 0
     with (inputs_dir / "S782M" / "data_MedSpermWhales_AnalysedCodas.csv").open("r", encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
             if (row.get("codacontam") or "").strip().lower() != "clean":
@@ -258,6 +263,9 @@ def load_dataset_records(inputs_dir: pathlib.Path, pairs_by_tbl: dict[str, list[
                 continue
             icis = read_gaps(row, nc - 1, 9)
             if icis is None:
+                continue
+            if drop_second and to_int(row.get("codanum", "")) in SECOND_COPIES:
+                counts["S782M_second"] += 1
                 continue
             cname = f"S782M_{loc}"
             key = (cname, iso, nc, tuple(round(x, 6) for x in icis))
@@ -711,6 +719,17 @@ def main() -> int:
 
     res = json.loads(args.results.read_text(encoding="utf-8"))
 
+    verdict = verify(args, res, drop_second=False)
+    corrected = verify(args, {**res, **res["corrected_t3340"]}, drop_second=True)
+    print(
+        f"CHECK PASS: 5 CSVs + coda-pairs.csv verified, 13 primary cohorts + 4 sensitivities + "
+        f"DL RE meta-analysis + 12 LOCO folds matched within 1e-9 in both runs: "
+        f"frozen verdict={verdict}, corrected verdict={corrected}."
+    )
+    return 0
+
+
+def verify(args: argparse.Namespace, res: dict, drop_second: bool) -> str:
     # 1. Verify SHA-256 digests
     paths = {
         "S02": args.inputs_dir / "S02" / "pacific_coda_data.csv",
@@ -728,9 +747,10 @@ def main() -> int:
     assert res["checksums"]["coda_pairs_csv"] == pairs_sha
 
     # 2. Load & verify counts
-    records, s19_both_recs, counts = load_dataset_records(args.inputs_dir, pairs_by_tbl)
+    records, s19_both_recs, counts = load_dataset_records(args.inputs_dir, pairs_by_tbl, drop_second)
     for sid in ("S02", "S782M", "S01", "S03", "S19A"):
         assert counts[sid] == res["dataset_stats"][sid]["retained_unique"], f"{sid} retained_unique mismatch"
+    assert counts["S782M_second"] == res["dataset_stats"]["S782M"]["excluded"].get("t3340_second", 0)
     assert counts["S02_coarse"] == res["dataset_stats"]["S02"]["coarse_step_rows_retained"]
     assert counts["S01_pairs_matched"] == res["dataset_stats"]["S01"]["coda_pairs_matched"]
     assert counts["S19A_dates"] == res["dataset_stats"]["S19A"]["canonical_focal_iso_dates"] == 14
@@ -809,11 +829,7 @@ def main() -> int:
     assert verdict == res["verdict"], f"Verdict mismatch: {verdict} vs {res['verdict']}"
     assert dest == res["destination"], f"Destination mismatch: {dest} vs {res['destination']}"
 
-    print(
-        f"CHECK PASS: 5 CSVs + coda-pairs.csv verified, 13 primary cohorts + 4 sensitivities + "
-        f"DL RE meta-analysis + 12 LOCO folds + verdict={verdict} matched within 1e-9."
-    )
-    return 0
+    return verdict
 
 
 if __name__ == "__main__":
