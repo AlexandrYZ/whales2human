@@ -102,6 +102,25 @@ def verify_coding_and_support(root, primary):
     anchors, excluded = primary.trial_anchors(marks)
     assert [(mark.case, mark.row) for mark in anchors] == strike_locators and not excluded
     assert not primary.mates(marks, anchors)
+    # A sensitivity check for the joint pursuit raised during review.
+    # The frozen data and all classifications above remain unchanged.
+    joint = [m for m in marks if (m.case, m.row) == (2, 65)]
+    impact = next(s for s in anchors if (s.case, s.row) == (2, 71))
+    assert {(m.kind, m.actor, m.target) for m in joint} == {
+        ("break", "3", ""), ("ambiguous", "1", "3"), ("ambiguous", "2", "3")}
+    cue = next(m for m in joint if m.pair == impact.pair)
+    assert "whales 1 and 2 turn and follow" in rows[2, 65][2].lower()
+    assert cue.key == impact.key and cue.second == 392 and impact.second - cue.second == 67
+    assert primary.state_at(marks, cue, "3", "1") == "unknown"
+    assert primary.state_at(marks, impact, "3", "1") == "unknown"
+    expanded = set(candidates)
+    for anchor in anchors:
+        if (anchor.key == cue.key and anchor.pair == cue.pair
+                and 61 <= anchor.second - cue.second <= 180):
+            expanded.add((anchor.case, anchor.row, cue.row))
+    assert expanded == {(1, 27, 16), (2, 71, 65)}
+    print("Case 2 joint pursuit: row 65 to 71 = 67 s, both prior recipient states unknown")
+    print("Including the joint turn for timing only: 2 candidates, 0 known-state matches")
     # Recount the first positive candidate for the involved dyad after each
     # impact directly from the source, including the other whales' actions.
     expected = {(1, 27): ("continued", 30), (2, 45): ("unresolved", None),
