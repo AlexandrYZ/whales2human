@@ -9239,3 +9239,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-31 · @Anarh2404 with OpenAI Codex · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · No discovery changed. [T-5072 · Tempo at fixed count](theories/failed/still-tempo.md) failed to improve movement ranking on reused dates. The follow-up by @abarsegov found a tie on 14 disjoint pairs. Caller assignment remains uncertain. No progress check changed.
 2026-12-31 · @ivan-magda with OpenAI Codex · [#5296](https://github.com/DenisSergeevitch/whales2human/pull/5296) · No discovery changed. The [reference buoy audit](experiments/buzz-reference/README.md) changes two precision decisions but neither track estimate has enough prior clicks. No progress check changed.
 
+2026-12-31 · @khakhulin with OpenAI Codex · [#5300](https://github.com/DenisSergeevitch/whales2human/pull/5300) · No discovery changed. [T-5300](theories/failed/still-matches.md) bounds a matched depth contrast on five reused dates. Its sign depends on retaining 2 March and the caller labels lack independent verification.
+
