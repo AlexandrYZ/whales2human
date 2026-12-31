@@ -20,6 +20,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -31,6 +32,9 @@ HERE = Path(__file__).resolve()
 ROOT = HERE.parents[1]
 SHA, SIZE = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856", 2258170      # the published table
 KINDS = ("md5", "sha1", "sha256", "sha512")
+RIGHT = ("s19a-click-twice", "s19a-joined-codas", "dialogue-lost-clicks", "coda-two-dates", "coda-second-tag", "s19a-hour-early")
+CALLED = ("coda-numbers-restart", "coda-two-wearers", "s19a-133b-focal", "coda-after-tag-off")               # only if the program uses who called
+DOUBT = ("coda-loudness-label", "coda-ipi-of-others", "coda-shared-click", "s06-skipped-seconds")            # nobody knows the right value
 LISTS = {                                                          # lists in this repository that name lines of the table
     "tools/coda-pairs.csv": ("line", "other_line", "click_twice"),
     "tools/shared-clicks.csv": ("line", "other_line"),
@@ -46,10 +50,12 @@ def module(path):
 
 
 def child(log, hashes, swap, program, *arguments):
-    """Runs in the process of the program: whoever opens the table to read it gets the copy. The rest is what tools/rerun.py does for a repaired input"""
+    """Runs in the process of the program: whoever opens the table to read it gets the copy, and what the program creates is noted. The rest is what
+    tools/rerun.py does for a repaired input"""
     import multiprocessing
-    start = multiprocessing.set_start_method
-    multiprocessing.set_start_method = lambda method, force=False: start(method, force=True)
+    fork = multiprocessing.get_context("fork")                     # a worker that starts afresh would open the published table
+    multiprocessing.set_start_method("fork")
+    multiprocessing.set_start_method, multiprocessing.get_context = lambda *a, **k: None, lambda method=None: fork
     copies, plain, low = json.loads(Path(swap).read_text(encoding="utf-8")), io.open, os.open
 
     def copy(path):
@@ -60,6 +66,17 @@ def child(log, hashes, swap, program, *arguments):
     if copies:
         builtins.open = io.open = opened
         os.open = lambda path, *a, **k: low(copy(path), *a, **k)
+    log_to, made_to = (low(Path(log).with_name(n), os.O_WRONLY | os.O_APPEND) for n in ("log", "made"))
+
+    def hook(event, args):
+        path = args[1] if event == "os.rename" else args[0] if event == "os.mkdir" or event == "open" and args[2] & os.O_CREAT else None
+        if isinstance(path, (str, bytes, os.PathLike)):
+            name = os.path.abspath(os.fsencode(path)) + b"\n"
+            if event == "os.rename":
+                os.write(log_to, name)                             # a file that gets its name at the end is a result as well
+            if not os.path.lexists(path):
+                os.write(made_to, name)
+    sys.addaudithook(hook)
     module("tools/rerun.py").child(log, hashes, program, *arguments)
 
 
@@ -168,18 +185,27 @@ def shared_clicks(rows):
             r["Duration"] = repr(float(r["Duration"]) + (.004 if click == last else -.004))
 
 
-def faults(rows):
-    """Three groups of {fault: what it does to the rows}: put right, put right if the program uses who called, and fields in doubt"""
+def changes(rows):
+    """{fault: what it does to the rows}"""
     pairs, at = module("tools/coda_pairs.py"), {r["#"]: r for r in rows}
     links = [(r["line"], r["other_line"]) for r in pairs.listed("S19A")]
     both = {n for two in links if all(at[n]["Whale"] == "1" for n in two) for n in two}
-    return (
-        {"s19a-click-twice": mended(rows, False), "s19a-joined-codas": mended(rows, True), "dialogue-lost-clicks": lost_clicks, "coda-two-dates": two_dates,
-         "coda-second-tag": without(pairs.second("S19A")), "s19a-hour-early": hour_early},
-        {"coda-numbers-restart": numbers_restart, "coda-two-wearers": without(both), "s19a-133b-focal": lambda rows: [r for r in rows if r["Focal"]],
-         "coda-after-tag-off": lambda rows: [r for r in rows if r["Tag"] != "sw106a" or float(r["TsTo"]) <= 30625]},
-        {"coda-loudness-label": wearer, "coda-ipi-of-others": pulses, "coda-shared-click": shared_clicks, "s06-skipped-seconds": skipped_seconds},
-    )
+    return {
+        "s19a-click-twice": mended(rows, False),
+        "s19a-joined-codas": mended(rows, True),
+        "dialogue-lost-clicks": lost_clicks,
+        "coda-two-dates": two_dates,
+        "coda-second-tag": without(pairs.second("S19A")),
+        "s19a-hour-early": hour_early,
+        "coda-numbers-restart": numbers_restart,
+        "coda-two-wearers": without(both),
+        "s19a-133b-focal": lambda rows: [r for r in rows if r["Focal"]],
+        "coda-after-tag-off": lambda rows: [r for r in rows if r["Tag"] != "sw106a" or float(r["TsTo"]) <= 30625],
+        "coda-loudness-label": wearer,
+        "coda-ipi-of-others": pulses,
+        "coda-shared-click": shared_clicks,
+        "s06-skipped-seconds": skipped_seconds,
+    }
 
 
 class Table:
@@ -231,31 +257,50 @@ class Table:
 
 # ---- the runs
 
-def run(command, folder, limit, swap=None, hashes=None):
-    """One run of the program: how it ended, what it printed, the files that it opened and the text of those that it wrote"""
-    folder = Path(folder)
-    for name, content in (("log", ""), ("hashes.json", json.dumps(hashes or {})), ("swap.json", json.dumps(swap or {}))):
-        (folder / name).write_text(content, encoding="utf-8")
-    stamp, start, isolated = (folder / "swap.json").stat().st_mtime_ns, time.monotonic(), ["-I"] if sys.flags.isolated else []
-    with subprocess.Popen([sys.executable, *isolated, "-B", str(HERE), "--child", *(str(folder / n) for n in ("log", "hashes.json", "swap.json")), *command],
-                          stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace", start_new_session=True) as p:
-        try:
-            out, err = p.communicate(timeout=limit)
-        except BaseException as stopped:                           # the program may have started others
-            os.killpg(p.pid, signal.SIGKILL)
-            p.communicate()
-            if not isinstance(stopped, subprocess.TimeoutExpired):
-                raise
-            out, err = "", f"no end after {limit:g} s"
-    opened, files = set((folder / "log").read_text(encoding="utf-8", errors="replace").splitlines()), {}
-    for path in (Path(n) for n in sorted(opened) if n.startswith(os.sep) and not n.startswith("/dev/")):
-        if folder not in path.parents and path.suffix != ".pyc" and path.is_file() and path.stat().st_mtime_ns > stamp:
-            data = path.read_bytes()
+class Runs:
+    """Runs the program again and again. If it refuses to write over its own files, those that it created are removed before the next run"""
+    def __init__(self, command, folder, limit):
+        self.command, self.folder, self.limit, self.n, self.made, self.clear = command, Path(folder), limit, 0, set(), False
+
+    def __call__(self, swap=None, hashes=None):
+        """How the run ended, what the program printed, the files that it opened and the text of those that it wrote"""
+        for path in sorted(self.made, key=len, reverse=True) if self.clear else ():
+            if os.path.isdir(path) and not os.path.islink(path):
+                if not os.listdir(path):
+                    os.rmdir(path)
+            elif os.path.lexists(path):
+                os.unlink(path)
+        for name, text in (("log", ""), ("made", ""), ("hashes.json", json.dumps(hashes or {})), ("swap.json", json.dumps(swap or {}))):
+            (self.folder / name).write_text(text, encoding="utf-8")
+        stamp, start, isolated = (self.folder / "swap.json").stat().st_mtime_ns, time.monotonic(), ["-I"] if sys.flags.isolated else []
+        call = [sys.executable, *isolated, "-B", str(HERE), "--child", *(str(self.folder / n) for n in ("log", "hashes.json", "swap.json")), *self.command]
+        with subprocess.Popen(call, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace",
+                              start_new_session=True) as p:
             try:
-                files[str(path)] = data.decode("utf-8") if len(data) < 5e6 else f"SHA-256 {hashlib.sha256(data).hexdigest()}"
-            except UnicodeDecodeError:
-                files[str(path)] = f"SHA-256 {hashlib.sha256(data).hexdigest()}"
-    return dict(code=p.returncode, out=out, err=err, opened=opened, files=files, seconds=time.monotonic() - start)
+                out, err = p.communicate(timeout=self.limit)
+            except BaseException as stopped:                       # the program may have started others
+                os.killpg(p.pid, signal.SIGKILL)
+                p.communicate()
+                if not isinstance(stopped, subprocess.TimeoutExpired):
+                    raise
+                out, err = "", f"no end after {self.limit:g} s"
+        self.n += 1
+        self.made |= {*(self.folder / "made").read_text(encoding="utf-8", errors="surrogateescape").splitlines()}
+        opened, files = {*(self.folder / "log").read_text(encoding="utf-8", errors="surrogateescape").splitlines()}, {}
+        for path in (Path(n) for n in sorted(opened) if n.startswith(os.sep) and not n.startswith("/dev/")):
+            if self.folder not in path.parents and path.suffix != ".pyc" and path.is_file() and path.stat().st_mtime_ns > stamp:
+                files[str(path)] = content(path.read_bytes())
+        return dict(code=p.returncode, out=out, err=err, opened=opened, files=files, seconds=time.monotonic() - start)
+
+
+def content(data):
+    """The text of a file, or for a picture or a very long file a word that changes with it"""
+    try:
+        if len(data) < 5e6:
+            return data.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    return "file " + hashlib.sha256(data).hexdigest().translate(str.maketrans("0123456789", "ghijklmnop"))
 
 
 def last(r):
@@ -280,12 +325,17 @@ def differ(rerun, plain, new, again):
     return pairs, chance
 
 
+def words(rerun, line):
+    """The words of a verdict in a line, with every "not", or "not held" would be the same as "held" here"""
+    return [w.lower() for w in rerun.WORD.findall(line)] + ["not"] * len(re.findall(r"(?i)\bnot\b", line))
+
+
 def weigh(rerun, pairs):
     """What kinds of change there are, the largest change of one number as a share of the larger of the two, and the pair of lines that shows most"""
     every, largest, best = set(), 0, (-1, 0, pairs[0])
     for p, q in pairs:
         kinds, size, numbers = set(), 0, [[float(n) for n in rerun.NUMBER.findall(line)] for line in (p, q)]
-        if [w.lower() for w in rerun.WORD.findall(p)] != [w.lower() for w in rerun.WORD.findall(q)]:
+        if words(rerun, p) != words(rerun, q):
             kinds.add("word")
         if any((float(u) <= t) != (float(v) <= t) for u, v in zip(rerun.P.findall(p), rerun.P.findall(q)) for t in (.05, .025, .01)):
             kinds.add("p")
@@ -294,7 +344,10 @@ def weigh(rerun, pairs):
             if any(u * v < 0 and max(abs(u), abs(v)) > 1e-4 for u, v in zip(*numbers)):
                 kinds.add("sign")
         every, largest, best = every | kinds, max(largest, size), max(best, (len(kinds), size, (p, q)), key=lambda b: b[:2])
-    return [k for k in ("word", "p", "sign") if k in every], largest, best[2]
+    return [k for k in WHAT if k in every], largest, best[2]
+
+
+WHAT = dict(word="a word such as held or true", p="a p across .05, .025 or .01", sign="a sign")
 
 
 def judge(rerun, plain, r, again):
@@ -314,8 +367,8 @@ def said(r):
         return "nothing changes"
     if r["result"] == "stops":
         return f"cannot tell, the program stops: {r['note']}"
-    names = dict(word="a word such as held or true", p="a p across .05, .025 or .01", sign="a sign")
-    return "changes " + ", ".join([*(names[k] for k in r["kinds"]), f"numbers by up to {r['size']:.1%}" if r["size"] >= .0005 else "numbers in the last digits"])
+    numbers = [f"numbers by up to {r['size']:.1%}" if r["size"] >= .0005 else "numbers in the last digits"] if r["size"] else []
+    return f"changes {', '.join([WHAT[k] for k in r['kinds']] + numbers) or 'the text'}, in {r['lines']} line{'s' * (r['lines'] > 1)}"
 
 
 def cut(p, q, most=150):
@@ -325,30 +378,28 @@ def cut(p, q, most=150):
     return [("… " if start else "") + line[start:start + most] + (" …" if len(line) > start + most else "") for line in (p, q)]
 
 
-def report(program, runs, seconds, whole, found, unused, known, doubt, notes):
+def report(program, run, seconds, whole, found, unused, known, notes):
     order = sorted(found, key=lambda f: (found[f]["result"] == "stops", -len(found[f].get("kinds", ())), -found[f].get("size", 0)))
-    print(f"{program}: {runs} runs of about {seconds:.1f} s")
+    print(f"{program}: {run} runs of about {seconds:.1f} s")
     for note in notes:
         print(f"NOTE: {note}")
     if whole:
         print(f"\nAll repairs together: {said(whole)}")
         if whole["result"] == "changes":
             print("    {}\n -> {}".format(*cut(whole["was"], whole["now"])))
-    for title, group in (("One at a time", [f for f in order if f not in doubt]), ("In doubt, changed only to see whether your program uses it", [f for f in order if f in doubt])):
-        if group := [f for f in group if found[f]["result"] != "same"]:
+    for title, doubt in (("One at a time", False), ("In doubt, changed only to see whether your program uses it", True)):
+        if group := [f for f in order if (f in DOUBT) == doubt and found[f]["result"] != "same"]:
             print(f"\n{title}")
         for f in group:
             print(f"  {f}: {said(found[f])}")
-            if f not in doubt and found[f]["result"] == "changes":
+            if not doubt and found[f]["result"] == "changes":
                 print("      {}\n   -> {}".format(*cut(found[f]["was"], found[f]["now"])))
             print(f"      Do: {known[f]['do']}")
     today = datetime.date.today()
     if quiet := [f"# fault {f}: put right, it changes nothing here (try_faults.py, {today})" for f in order if found[f]["result"] == "same"] + \
                 [f"# fault {f}: the program does not use who called (try_faults.py, {today})" for f in unused]:
-        print("\nSettled. If you use tools/answer_faults.py, these lines answer it:")
+        print("\nSettled. tools/answer_faults.py takes these lines as answers:")
         print("\n".join(quiet))
-    if rest := [f for f in known if f not in found and f not in unused]:
-        print(f"\nNot tried, please read them with tools/known_faults.py S19A: {', '.join(rest)}")
 
 
 def main():
@@ -357,64 +408,67 @@ def main():
     p.add_argument("--limit", type=float, default=600, metavar="SECONDS", help="stop a run after this time, 600 if not given")
     p.add_argument("--json", type=Path, metavar="FILE", help="write the result to a file as well")
     p.add_argument("--list", action="store_true", help="what it can try, and what you have to read yourself")
-    p.add_argument("program", nargs="?")
+    p.add_argument("program", nargs="?", help="your program, and after it whatever it needs")
     p.add_argument("arguments", nargs=argparse.REMAINDER)
     a = p.parse_args()
     known = {r["id"]: r for r in module("tools/known_faults.py").load() if "S19A" in r["sources"].split()}
+    able = [*RIGHT, *CALLED, *DOUBT]
     if a.list:
-        table = {f: None for f in known}
-        print("\n".join(f"{f}: {known[f]['fault']}" for f in table))
+        for title, group in (("It puts these right", RIGHT), ("These too, if your program uses who called", CALLED), ("In doubt: it changes them to see whether your program uses them", DOUBT),
+                             ("It cannot try these, please read them", [f for f in known if f not in able])):
+            print("\n  ".join([title, *(f"{f}: {known[f]['fault']}" for f in group)]) + "\n")
         return
     if not a.program:
         p.error("name the program that you want to try, with its arguments")
-    command, rerun = [a.program, *a.arguments], module("tools/rerun.py")
+    only = a.only.split(",") if a.only else able
+    if wrong := [f for f in only if f not in able]:
+        p.error(f"cannot be tried: {', '.join(wrong)}. These can: {', '.join(able)}")
+    rerun = module("tools/rerun.py")
     with tempfile.TemporaryDirectory() as folder:
         folder = os.path.realpath(folder)
-        plain = run(command, folder, a.limit)
+        run = Runs([a.program, *a.arguments], folder, a.limit)
+        plain = run()
         if plain["code"] != 0:
             sys.exit(f"On the published table the program stops, so there is nothing to compare: {last(plain)}")
         copies = sorted({os.path.realpath(n) for n in plain["opened"] if os.path.isfile(n) and os.path.getsize(n) == SIZE
                          and hashlib.sha256(Path(n).read_bytes()).hexdigest() == SHA})
         if not copies:
             sys.exit("The program did not open the published table of S19A where this tool can see it, so nothing was tried. See tools/try-faults.md.")
-        again = run(command, folder, a.limit)
+        again = run()
+        if again["code"] != 0 and run.made:                        # it may refuse to write over what it wrote
+            run.clear = True
+            again = run()
         if again["code"] != 0:
-            sys.exit(f"The program ran once and stops when it runs again: {last(again)}\nRemove what it wrote, or let it write over it.")
+            sys.exit(f"The program ran once and stops when it runs again: {last(again)}")
         if not any(os.path.realpath(n) in copies for n in again["opened"]):
             sys.exit("The program did not open the table a second time. Does it keep a copy of its own? Remove that and switch it off, then try again.")
         table = Table(copies)
-        right, called, doubt = faults(table.rows)
-        every = {**right, **called, **doubt}
-        only = a.only.split(",") if a.only else list(every)
-        if wrong := [f for f in only if f not in every]:
-            sys.exit(f"cannot be tried: {', '.join(wrong)}. These can: {', '.join(every)}")
-        notes = []
+        change, notes = changes(table.rows), []
         if chance := differ(rerun, plain, again, again)[1]:
             notes.append(f"{chance} lines differ between two runs on the published table and are left out. With a fixed seed they would count.")
         if "[another program]" in plain["opened"]:
             notes.append("your program starts another program. What that one reads stays as published.")
-        found, unused, whole, runs = {}, [], None, 2
+        found, unused, whole, called = {}, [], None, (*CALLED, "coda-loudness-label")
 
-        def attempt(*changes):
-            nonlocal runs
-            runs += 1
-            return judge(rerun, plain, run(command, folder, a.limit, *table.write(changes, folder)), again)
+        def attempt(*repairs):
+            return judge(rerun, plain, run(*table.write(repairs, folder)), again)
         try:
-            if any(f in called or f == "coda-loudness-label" for f in only) and attempt(callers)["result"] == "same":
-                unused = [f for f in only if f in called or f == "coda-loudness-label"]
-            fixes = [f for f in only if f not in doubt and f not in unused]
+            if any(f in called for f in only) and attempt(callers)["result"] == "same":
+                unused = [f for f in only if f in called]
+            tried = [f for f in only if f not in unused]
+            fixes = [f for f in able if f in tried and f not in DOUBT]
             if len(fixes) > 1:
-                whole = attempt(*(every[f] for f in every if f in fixes))
-            for f in only:
-                if f not in unused:
-                    found[f] = attempt(every[f])
+                whole = attempt(*(change[f] for f in fixes))
+            for f in tried:
+                found[f] = attempt(change[f])
         finally:
             if plain["files"]:                                     # what the program writes is left as the published table gives it
-                run(command, folder, a.limit)
-                runs += 1
-    report(a.program, runs, plain["seconds"], whole, found, unused, known, doubt, notes)
+                run()
+    report(a.program, run.n, plain["seconds"], whole, found, unused, known, notes)
+    if not a.only:
+        print(f"\nIt cannot try these, please read them with tools/known_faults.py S19A: {', '.join(f for f in known if f not in able)}")
     if a.json:
-        a.json.write_text(json.dumps(dict(program=a.program, arguments=a.arguments, runs=runs, seconds=plain["seconds"], notes=notes, together=whole, faults=found,
+        a.json.write_text(json.dumps(dict(program=a.program, arguments=a.arguments, runs=run.n, seconds=plain["seconds"], notes=notes, together=whole, faults=found,
                                           unused=unused), indent=1), encoding="utf-8")
 
 
