@@ -1,4 +1,4 @@
-"""Independent raw replay for the first Savannah slice from each instrument."""
+"""Independent replay for two initial slices and all guarded sham or negative exceptions."""
 from pathlib import Path
 import sys
 from types import FunctionType
@@ -90,7 +90,11 @@ def verify(cache, tables=HERE):
     checks = {r["view"]: r for r in read(HERE.parent / "both-edges/v-audio.csv")}
     files = {r["view"]: r for r in read(tables / "files.csv")}
     trials = read(tables / "trials.csv")
-    for key in ("V509_001", "V679_001"):
+    # First file per instrument, plus the observed control exceptions.
+    keys = {"V509_001", "V679_001"}
+    keys.update(a["view"] for a in trials if a["split"] != "00" or a["stagger"] != "00"
+                or a["sham"][0] == "3")
+    for key in sorted(keys):
         r, ref = VIEWS[key], checks[key]
         assert (cache / "clips" / (r["file"][:-5] + ".clip")).is_file()
         x, header, raw = savannah(cache, r)
