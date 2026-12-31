@@ -12170,6 +12170,10 @@ release expect 17 among 31 and context, latest and older errors of
 
 [T-2648 · Two weights trained at 0.45](../theories/current/local-switch.md) · [#5338](https://github.com/DenisSergeevitch/whales2human/pull/5338) · @ivanbaluta. At a shift of 0.45 the 14.792% and 15.360% weights reduced RMSE by 0.000885% against a constant 14.859%. [Plan](noise-borrow/split45-plan.md), [weights](noise-borrow/split45-fit.txt), [summary](noise-borrow/split45.txt) and [replay](../theories/current/local-switch.md#replay).
 
+## Averaging the other 29 lower weights
+
+[T-2648 · Averaging the other 29 lower weights](../theories/current/other-lower.md) · [#5407](https://github.com/DenisSergeevitch/whales2human/pull/5407) · @ivanbaluta. Using the other 29 lower weights reduced mean RMSE against both the halfway rule and the full switch. The gain was under one millionth of a correlation unit. [Plan](noise-borrow/other29-plan.md), [figure](noise-borrow/other29.svg), [results](noise-borrow/other29.txt) and [replay](../theories/current/other-lower.md#checks-and-replay).
+
 ## Predicting another spectrum
 
 [Forecast plan](prefix-spectrum-plan.md) · [Reverse plan](reverse-spectrum-plan.md) ·

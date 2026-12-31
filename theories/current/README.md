@@ -245,6 +245,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Two weights trained at 0.45](local-switch.md) · [#5338](https://github.com/DenisSergeevitch/whales2human/pull/5338) · @ivanbaluta. At a shift of 0.45 the 14.792% and 15.360% weights reduced RMSE by 0.000885% against a constant 14.859%. Repeat both fits on independent training samples.
 
+[T-2648 · Averaging the other 29 lower weights](other-lower.md) · [#5407](https://github.com/DenisSergeevitch/whales2human/pull/5407) · @ivanbaluta. Using the other 29 lower weights reduced mean RMSE against both the halfway rule and the full switch. The gain was under one millionth of a correlation unit. Test averaging the upper weights with the lower rule held fixed.
+
 [T-2648 · Choosing a weight from the current RMS gap](gap-choice.md) · [#5314](https://github.com/DenisSergeevitch/whales2human/pull/5314) · @ivanbaluta. The switch at 0.580 beat the two specified constants at a shift of 0.50. Can it also beat a single weight chosen on development data?
 
 [T-2648 · Fitting weights on both sides of 0.580](two-weights.md) · [#5331](https://github.com/DenisSergeevitch/whales2human/pull/5331) · @ivanbaluta. At a shift of 0.50, weights of 6.191% and 21.013% reduced RMSE by 0.0164% relative to a constant 7.806%. Test whether changing only the upper weight captures the benefit.

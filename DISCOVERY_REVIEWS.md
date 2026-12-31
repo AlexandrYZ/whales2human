@@ -8698,6 +8698,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ivanbaluta · [#5338](https://github.com/DenisSergeevitch/whales2human/pull/5338) · No discovery changed. [T-2648 · Two weights trained at 0.45](theories/current/local-switch.md) tested synthetic calibration only. At a shift of 0.45 the 14.792% and 15.360% weights reduced RMSE by 0.000885% against a constant 14.859%. No click matching or listener outcomes were measured.
 
+2026-12-31 · @ivanbaluta · [#5407](https://github.com/DenisSergeevitch/whales2human/pull/5407) · No discovery changed. [T-2648 · Averaging the other 29 lower weights](theories/current/other-lower.md) tested synthetic noise calibration only. Using the other 29 lower weights reduced mean RMSE against both the halfway rule and the full switch. The gain was under one millionth of a correlation unit. No click matches or listener outcomes were measured.
+
 2026-12-28 · @weals-theater · [#4235](https://github.com/DenisSergeevitch/whales2human/pull/4235) · No discovery changed. [T-4235](experiments/turn-average/README.md) reproduced [T-2648](discoveries/click-imprint.md) on the original acceleration vectors. A two-channel measure of the spread required by rotation averaging missed the order criteria. Neither the filter nor the emitter was identified. No progress check changed.
 
 2026-12-29 · @ivanbaluta · [#4645](https://github.com/DenisSergeevitch/whales2human/pull/4645) · No discovery changed. [Shifting only the training marks](experiments/training-time/README.md) by 30 seconds either way reduced the preference for the listed late rhythm. The magnetic contrast was larger. Reused dates, no source attribution or progress change.
