@@ -88,6 +88,17 @@ test; it is listed because the plan asked for it:
 Pass rule: scorer a true, b false, c true, d false; recount a false, b false,
 c true, d false (0 of 2 informative dates positive). Either way b and d fail.
 
+*Added 28 December 2026 by @sergey-nechaev
+([#4543](https://github.com/DenisSergeevitch/whales2human/pull/4543)):*
+the time of day in the model is `TagOnTime`, which is [an hour early for
+seven tags](../../experiments/hour-early/README.md), here 078a, 090b, 091a
+and 091b. With the hour added F is +8.12° (−2.05 to +14.19), the placebo
++11.50° and D −3.38° (−35.21 to +16.19). On 19 March 2015 F is −18.94°,
+and −9.87° without 31 March 2015. The held-out error is smaller and rises
+with the cue (241,037 → 254,182), so none of a to d is met, in the scorer
+and in the recount. No count uses the hour, and the sample is as small as
+before.
+
 ## Post hoc checks after the independent review
 
 From [`identity_coda_turn_review.py`](../../experiments/identity_coda_turn_review.py)
@@ -273,6 +284,13 @@ and loudness);
 @SeiOkami: the wearer's roll contribution to the belly-down projection at
 another whale's `1+1+3` against its other five-click codas: +0.116 after the
 coda, +0.117 before it, difference −0.001, −0.038 to +0.033; unresolved).
+
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [two faults in the rows of
+S19A](../../experiments/s19a-rows/README.md) repaired the difference of
+#2997 is +0.006 (−0.042 to +0.051). With the joined codas cut apart too
+it is +0.008 (−0.038 to +0.052). It is still unresolved.
 
 ## S590Z
 
