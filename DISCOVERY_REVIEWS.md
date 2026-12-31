@@ -66,6 +66,9 @@
 
 # Discovery review history
 
+2026-12-31 · @loglapa with OpenAI Codex · [#5439](https://github.com/DenisSergeevitch/whales2human/pull/5439) · No discovery changed. [T-4219 tempo replay](experiments/paired-bend/check.py) checks membership at nominal timing and both camera edges.
+
+
 2026-12-31 · @loglapa with OpenAI Codex · [#5421](https://github.com/DenisSergeevitch/whales2human/pull/5421) · No discovery changed. [T01 search restart replay](experiments/recheck-paired-search-restart/check.py) now checks for duplicate saved issues at each clock offset.
 
 
