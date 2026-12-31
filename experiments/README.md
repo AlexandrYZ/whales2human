@@ -54620,6 +54620,22 @@ python -I -B experiments/recheck-short-switch-segmentation/check.py ../private/r
 
 Expect the original `356 short 230 mean 242.595` guard, `300 local states`, primary deficits `+12.369369` to `+13.568569`, and `INDEPENDENT PASS 300 local states`. For a per-state comparison, use `--cases ../private/cases.json` on both commands. The scorer writes the cases and the checker reads them. Keep this derived file private.
 
+## Precision of a repeated interval
+
+[T-1268 · Timing precision](../theories/current/reply-clocks.md#how-close-was-the-nearest-period-repeat) · [Plan](clock-zero/plan.md) · [Full replay](clock-zero/README.md#replay)
+
+Use Python 3.12. Set A to the external S19A CSV and B to the S01
+dialogues CSV. No audio files are needed for the mapping check.
+
+```sh
+python3 -IB experiments/clock-zero/audit.py "$A" "$B"
+python3 -IB experiments/clock-zero/check.py "$A" "$B"
+python3 -IB experiments/clock-zero/coverage.py "$A"
+```
+
+Expect no exact repeats in 17 triples, 3,370 linked starts and two
+fully mapped triples. Neither mapped triple is the closest repeat.
+
 ## Reply delays and a shared clock
 
 [T-1268 methods](../theories/current/reply-clocks.md) · [Plan](reply-clocks/plan.md) ·
