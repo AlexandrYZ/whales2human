@@ -510,6 +510,8 @@ Expect: `Arm 1 NO SILENCE >= 25%` (`n=11,654`, `Δ_AB=-0.0654 [-0.2425, +0.0995]
 
 [T-3568 · Forecasting a second path](echo-reply/README.md) · [Plan](echo-reply/plan.md) · [Counts](echo-reply/result.txt) · [Recount](echo-reply/order.txt). One whale supplied 54/95 hits against 22/95. No matched comparison on the second date.
 
+[T-3568 · Minimum acoustic transit](recheck-autec-minimum-transit/README.md) · [#5305](https://github.com/DenisSergeevitch/whales2human/pull/5305). Wide allowances leave 12/530 added transit exclusions beyond order alone, and a third recorder adds 58/530 over two.
+
 
 [T-4548 · Recovery on unmarked windows](window-recovery/README.md) · [Plan](window-recovery/plan.md). Compare hidden listings and natural omissions in two S08 readings, including a [post hoc joint check](window-recovery/joint-plan.md).
 
