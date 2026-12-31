@@ -55,7 +55,9 @@ NCEI [SPIPAN](../../SOURCES.md#spipan-pacific-islands-seabed-recordings)
 (2021) and [SPIPAN200](../../SOURCES.md#spipan200-pacific-islands-seabed-recordings-at-full-quality)
 (2025), CC0. Of 189 rows in the full-rate study, 82 lacked a FLAC path.
 Of 107 Pacific paths, four matched uniquely among 1,497 copy rows.
-The second Hawaii K22 file on 2015-12-23 (142230) was skipped by design.
+The first-per-deployment rule excluded the Hawaii K22 pair on 2016-02-01
+(090000), the fourth eligible date. The 2015-12-23 file at 142230 has
+no matching copy in the inventory.
 The other 103 paths had no unique match in this inventory, which says
 nothing about availability elsewhere. All six selected prefixes decoded.
 No encounters were reserved or counted as new.
