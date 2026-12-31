@@ -4,7 +4,7 @@ T-3401 · @SeiOkami with Codex · 30 December 2026 · [#5161](https://github.com
 
 On 15 of 35 reused video anchors, received peak counts ranked the visual neighbour's new turn more concordantly than its prior movement. The planned directional criterion held at both peak spacings. Three single-anchor deletions removed the support needed to compare the outcomes in one group. The lead was unstable under deletion.
 
-[Follow-up #5440](../turn-rank-bounds/README.md) included seven unresolved ratings. New still outranks prior in all 128 assignments, but 24 lose the positive Dominica ranking.
+[Follow-up #5440](../turn-rank-bounds/README.md) included seven unresolved ratings. New still outranks prior in all 128 assignments, but 24 lose the positive Dominica ranking. [Within individual recordings](../turn-rank-bounds/within.md), Mauritius has no comparison informative about prior motion.
 
 ## Same count, different visual outcomes
 

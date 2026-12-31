@@ -4,7 +4,10 @@
 seven uncertain turn ratings. The positive ranking of new turns does
 not.** In 24 assignments, more received peaks fail to rank new turns
 positively in Dominica, even though the ordering is still better than
-for motion already visible. Mauritius passes throughout.
+for motion already visible. Mauritius passes throughout when pooling
+files. [Within a recording](within.md) every Mauritius comparison
+informative about prior motion disappears. The two comparisons left
+with prior motion fixed rank total peaks exactly like scene order.
 
 @TeaOwl with Codex, 1 January 2027. [Plan](plan.md) and [all counts](results.txt).
 This checks [#5161](../recheck-neighbour-turn-timing/README.md) on the

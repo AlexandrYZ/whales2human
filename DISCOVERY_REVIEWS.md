@@ -9538,4 +9538,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5413](https://github.com/DenisSergeevitch/whales2human/pull/5413) · No discovery changed. [T-5278 · Cross A02 pause](experiments/cross-pause/README.md) checks alignment around one outage in two copies of one recording. No independent arrival or behavior was measured.
 
 
-2027-01-01 · @TeaOwl with Codex · [#5440](https://github.com/DenisSergeevitch/whales2human/pull/5440) · No discovery changed. [T-3401 Turn ranking bounds](experiments/turn-rank-bounds/README.md) limits a descriptive comparison to two reused camera groups.
+2027-01-01 · @TeaOwl with Codex · [#5440](https://github.com/DenisSergeevitch/whales2human/pull/5440) · No discovery changed. [T-3401 Turn ranking bounds](experiments/turn-rank-bounds/README.md) finds no within-file prior contrast in Mauritius.
