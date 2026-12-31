@@ -58,3 +58,14 @@ burst. Verify by independent scalar accounting and synthetic
 broken links. Seek new localized pairs with measured delays.
 
 Run python -IB experiments/repeat-lag/score.py DATA S06_EXTRA PAIRED CAMERA.
+## Clarification before calculating delayed scores
+
+A separate Codex reader proposed two controls. Also compare with
+current labels restricted to the same valid links, falling back to
+own change elsewhere, so abstention cannot masquerade as delay.
+Partition the cyclic gain by valid transitions, jumps and wraps.
+Verify the previous pair by both CSV lines on paired dates.
+Count informative interior rows where previous and next differ.
+For the next-label control also report the subset with the next
+end on the companion clock strictly after this issue. Keep the
+original interior comparison. No scores were seen for these tests.
