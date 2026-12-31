@@ -12122,6 +12122,10 @@ release expect 17 among 31 and context, latest and older errors of
 
 [T-2648 · Tapering the weight of older noise](../theories/current/rms-taper.md) · [#5226](https://github.com/DenisSergeevitch/whales2human/pull/5226) · @ivanbaluta. A linear taper reduced RMSE by 0.039% against ten seconds and 0.095% against the hard RMS cutoff. [Plan](noise-borrow/taper-plan.md), [summary](noise-borrow/taper.txt) and [replay and table checksum](../theories/current/rms-taper.md#replay).
 
+## Separate weight changes in runs 11 and 22
+
+[T-2648 · Separate weight changes in runs 11 and 22](../theories/current/weight-sides.md) · [#5385](https://github.com/DenisSergeevitch/whales2human/pull/5385) · @ivanbaluta. In run 11 the upper change offset about 70% of the lower change's cost. The net effect was unresolved. Run 22 gained overall. [Plan](noise-borrow/sides45-plan.md), [figure](noise-borrow/sides45.svg), [results](noise-borrow/sides45.txt) and [replay](../theories/current/weight-sides.md#checks-and-replay).
+
 ## Comparing two weights at shifts of 0.45 and 0.50
 
 [T-2648 · Does the preferred weight change?](../theories/current/shift-reversal.md) · [#5249](https://github.com/DenisSergeevitch/whales2human/pull/5249) · @ivanbaluta. Zero gave lower error at 0.50. The winner at 0.45 was uncertain on 63,859 pairs. [Plan](noise-borrow/turn-plan.md), [summary](noise-borrow/turn.txt) and [replay and checksum](../theories/current/shift-reversal.md#replay).

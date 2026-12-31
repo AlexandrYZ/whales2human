@@ -220,6 +220,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Tapering the weight of older noise](rms-taper.md) · [#5226](https://github.com/DenisSergeevitch/whales2human/pull/5226) · @ivanbaluta. A linear taper reduced RMSE by 0.039% against ten seconds and 0.095% against the hard RMS cutoff. A diagnostic with matched weights recovered most of the latter gain. Test a single older weight of 0.24691 below the same cutoff.
 
+[T-2648 · Separate weight changes in runs 11 and 22](weight-sides.md) · [#5385](https://github.com/DenisSergeevitch/whales2human/pull/5385) · @ivanbaluta. In run 11 the upper change offset about 70% of the lower change's cost. The net effect was unresolved. Run 22 gained overall. Test only the upper change in the other 28 triples.
+
 [T-2648 · Does the preferred weight change?](shift-reversal.md) · [#5249](https://github.com/DenisSergeevitch/whales2human/pull/5249) · @ivanbaluta. Dropping older noise helped at 0.50. The effect differed from 0.45, where the interval crossed zero. Test both shifts on the same histories to separate a change within a history from a change in which histories qualify.
 
 [T-2648 · Matched current RMS gaps](matched-gap.md) · [#5293](https://github.com/DenisSergeevitch/whales2human/pull/5293) · @ivanbaluta. At nearly equal gaps both groups benefited from dropping older noise. The direct difference remained uncertain. Can a rule using the current gap alone beat both constant weights on fresh histories?
