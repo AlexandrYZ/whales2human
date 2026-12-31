@@ -35,7 +35,7 @@ Ships that look for oil and gas fire air guns about every ten seconds, line afte
 
 Only the first line had a rule. **How small a loss?** We asked this after the count, so it decides nothing: the same rule would also rule out a loss of 14% with all corrections, and of 10% by itself ([all sizes](../experiments/air-gun-starts/least.txt)). A loss of 5% stays possible.
 
-**Start by start:** at 165 of the 355 there is a loud whale on both sides, at 26 only before the shots, at 20 only with them, at 144 on neither side. Equal shares do not show that the same whales went on.
+**Start by start** ([a row for each](../experiments/air-gun-starts/starts-each.csv)): at 165 of the 355 there is a loud whale on both sides, at 26 only before the shots, at 20 only with them, at 144 on neither side. Equal shares do not show that the same whales went on.
 
 ## How loud were the shots?
 

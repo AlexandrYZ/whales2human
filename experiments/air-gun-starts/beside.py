@@ -6,11 +6,13 @@ python3 beside.py least                   after the count: the smallest loss tha
 python3 beside.py without                 after the count: the same with each week, station and season left out
 python3 beside.py second                  after the count: the second ear of wide.py at each station and in each season
 python3 beside.py level                   after the count: the starts by how loud the shots are at the recorder, 40 to 160 Hz, in four quarters
+python3 beside.py each                    starts-each.csv: one row for each of the 355 starts
 python3 beside.py readers FILE            looks.csv of look.py: do the readers take a loud whale for one as often with shots as before? By single pictures and within weeks
 """
 
 import csv
 import datetime
+import gzip
 import itertools
 import sys
 
@@ -81,6 +83,44 @@ def level():
         here = (loud >= edges[i]) & (loud < edges[i + 1] if i < 3 else loud <= edges[4])
         print(f"{edges[i]:.0f} to {edges[i + 1]:.0f} dB re 1 uPa with shots, {np.nanmedian((loud - quiet)[here]):+.0f} dB in the middle:", end=" ")
         s.one("loud whales", before[here].mean(axis=1), after[here].mean(axis=1), week[here])
+
+
+def run(state, i, step):
+    """How many recordings in a row from i on are in the same state"""
+    n = i
+    while state[n] == state[i]:
+        n += step
+        if not 0 <= n < len(state) or np.isnan(state[n]):
+            raise SystemExit("a season begins or ends here, the true number could be larger")
+    return abs(n - i)
+
+
+def each():
+    """The hours count recordings, one every 20 minutes. Up to two unclear ones between two of a kind count as that kind"""
+    look = s.Look(s.stretches(s.STATIONS))
+    before, after, _, _ = sides(look)
+    start = np.flatnonzero(look.kind > 0)
+    low = [look.side([p.low for p in look.parts], begin, s.SIDE)[start] for begin in (look.a - s.SIDE, look.b)]
+    ear, clock = {}, {}
+    with open(s.HERE / "wide.csv") as f:
+        for r in csv.DictReader(f):
+            ear.setdefault((r["station"], r["day"], r["clock"]), {})[int(r["place"])] = "" if r["clicks"] == "" else int(int(r["clicks"]) > 0)
+    for station in s.STATIONS:
+        with gzip.open(s.HERE / f"{station}.csv.gz", "rt") as f:
+            for r in csv.DictReader(f):
+                number, season = s.slot(r["day"], r["clock"])
+                clock[station, r["recorder"], season, number] = r["day"], r["clock"]
+    with open(s.HERE / "starts-each.csv", "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow("station recorder last_without first_with hours_without hours_with level_before level_with loud_before loud_with whale64_before whale64_with".split())
+        for n, i in enumerate(start):
+            p, a, b = look.parts[look.part[i]], look.a[i], look.b[i]
+            when = [clock[p.station, p.recorder, p.season, p.first + k] for k in (a - 1, b)]
+            e = [ear[p.station, *when[1]][k] for k in range(-s.SIDE, s.SIDE)]
+            both = ["" if "" in side else sum(side) for side in (e[: s.SIDE], e[s.SIDE :])]
+            level = ["" if np.isnan(x[n]) else f"{x[n]:.1f}" for x in low]
+            w.writerow([p.station, p.recorder, *(f"{d}T{c[:2]}:{c[2:4]}:{c[4:]}" for d, c in when), f"{run(p.state, a - 1, -1) / 3:.1f}", f"{run(p.state, b, 1) / 3:.1f}", *level, round(before[n].sum() * 11), round(after[n].sum() * 11), *both])
+    print(len(start), "starts")
 
 
 def second():
@@ -172,8 +212,8 @@ if __name__ == "__main__":
     if step in ("turn", "picture") and rest in ([], ["development"]):
         stations = s.DEVELOPMENT if name else s.STATIONS
         turn(stations) if step == "turn" else picture(stations, name)
-    elif step in ("least", "without", "level", "second") and not rest:
-        {"least": least, "without": without, "level": level, "second": second}[step]()
+    elif step in ("least", "without", "level", "second", "each") and not rest:
+        {"least": least, "without": without, "level": level, "second": second, "each": each}[step]()
     elif step == "readers" and len(rest) == 1:
         readers(rest[0])
     else:

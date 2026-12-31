@@ -52355,6 +52355,8 @@ python3 one_ship.py tell       # the shots against those of a ship whose way is 
 
 Expect `ANSWER: no loss of a fifth` from the first and `by the rule of the count, by itself: no loss of a fifth` from the third.
 
+**[starts-each.csv](air-gun-starts/starts-each.csv) has a row for each start:** begin of the last recording without shots and of the first with them (UTC), how many hours were without shots before and with them after, the level from 40 to 160 Hz on both sides in dB re 1 µPa, how many of the 66 minutes on each side have a loud whale, and how many of the six recordings of 64 s a whale by the second ear.
+
 **If you count by yourself:** `shots` is 0 without shots, 1 with them and 2 if unclear. The weeks begin on Sunday. Eleven minutes stand at exactly 14.00 dB, and the rounding of the computer drops two of them, one on each side. With them it is 5,770 and 5,750 minutes, in place of 5,769 and 5,749.
 
 **From the sound, a sealed sample:** `python3 sample.py` fetches eight long recordings and the 64 s after each, 143 MB in a minute, and holds each against its SHA-256 in [sample.csv](air-gun-starts/sample.csv) before it reads it. Four are from before the shots and four with them, half of each with a loud whale and half without any, drawn by lot. The shots, the whales, how loud whale and sea are in each minute, and the second ear come out as in the tables.
