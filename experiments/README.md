@@ -403,6 +403,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 [T-4219 · Companion coda and depth gap on three other pairs](companion-depth-other-pairs/README.md) · [Plan](companion-depth-other-pairs/plan.md) · [Score](companion-depth-other-pairs/output.txt) · [Recount](companion-depth-other-pairs/recount-output.txt). On S19A and S06 expect 194 wearer Focal codas, 57 gap-pass cues and 0 scored cues. Verdict `inconclusive`.
 [T-4229 · Third tagged whale after a companion coda](third-listener-depth/README.md) · [Plan](third-listener-depth/plan.md) · [Score](third-listener-depth/output.txt) · [Recount](third-listener-depth/recount-output.txt). On S19A and S06 expect 1,084 wearer Focal coda entries (679 distinct codas; 061b's 405 codas are counted once for each of its two listeners), 246 scored cues, primary −12.351068 and verdict `failed`. [Post-hoc shifts and clock offsets](third-listener-depth/posthoc-shifts-output.txt): 57 of 999 shifts lacked one date; primary −6.196375 and −15.254253 at the two clock offsets.
 
+[T-2096 · Speed transfer](speed-transfer/README.md) · [#5424](https://github.com/DenisSergeevitch/whales2human/pull/5424) · [Plan](speed-transfer/plan.md) · [Clock bounds](speed-transfer/result.txt) · [Joint check](speed-transfer/check.txt). Both scored dates change sign within the camera margins.
+
 [T-4219 · Two-tag attribution audit](deep-coda-gap-attribution/README.md) · [Plan](deep-coda-gap-attribution/plan.md) · [Scorer](deep-coda-gap-attribution/score.py) · [Independent check](deep-coda-gap-attribution/check.py). Observed closure reached 10 m in 41/57 windows, all among cues where both continued movements also cleared 10 m.
 
 [T-4219 · Tempo correction](paired-bend/README.md) · [#5419](https://github.com/DenisSergeevitch/whales2human/pull/5419) · Only one of 57 forecasts differs from always correcting toward the caller. It loses for any positive step.
@@ -3914,6 +3916,8 @@ Expect `VERDICT: NULL_OR_NO_COUPLING`, `118` listed tags / `838` dives / `2,035,
 ## T-4624 · A pulse inside a detector gap
 
 [Plan](across-the-gap/plan.md) · [Rebuild from audio](across-the-gap/README.md) · [Result](../theories/current/across-the-gap.md). With NumPy, `python3 -I experiments/across-the-gap/score.py` gives 1,172 matches vs 534 for local pace in 1,439 gaps. The date deletion range is +43.26 to +44.98 percentage points.
+
+[T-4624 Bearing and gap recovery](gap-competition/README.md) compares two detector settings within file pairs on eight matched dates.
 
 ## T-5215 · Which outside interval is longer?
 
@@ -63737,6 +63741,8 @@ python3 experiments/openwhale-click-coda-fastscan/recount.py openwhale_sperm_soc
 Expect 604 of 50,572 groups from other sources than S07 and S09 under the strict rule, 574 of them in recordings already searched in #1539 and #1524.
 
 ## S09 multi-hour 3-of-4 pace coupling
+
+[T-1469 One track assignment](one-assignment/README.md) tests all 332 admissible three-buoy deletions on the fixed 140 windows.
 
 [T-1469](../theories/current/s09-3of4-pace.md) · [Frozen plan](s09-3of4-pace-plan.md) · [Primary derived table](s09-3of4-pace-rows.tsv) (SHA-256 `134529f1f1df9711bf2cd8fa8b871118284511fdcd9ce45138f6bdfcdf9bd399`) · [Independent checker derived table](s09-3of4-pace-check-rows.tsv) (SHA-256 `d5e8e2e295c794967990f5fa7f8c53ced41a28ab02146e28932a9ae2311b4859`) · [Tracked clicks behind 202 windows](s09-3of4-pace-clicks.tsv) (SHA-256 `3e87f2f5e5309a4ba319fc3d878bd9c79dab26c3e2634011b8ef4179eba60119`) · [Window-time buoy coordinates](s09-3of4-pace-buoys.tsv) (SHA-256 `e2c1b58334afd401fc720371ef51886ce9b990c8e4654dc770160618f015d457`) · Zero-window decisive tables: [tracks](s09-3of4-pace-zero-tracks.tsv) (`5b909962c675c43381526cebe7a33f9f348e401ba869d56b83348aeabd1e1c9c`), [qualifying clicks](s09-3of4-pace-zero-clicks.tsv) (`3a1b2df43c5f2f114fba742eca14a5a0e1799d1d61278271ad363f2974c4567b`), [window checks](s09-3of4-pace-zero-windows.tsv) (`2b3c19b1bf98eabfcd0ec81ed56b11c319da6cdc68b3cdfda4e39cba4b57d837`), [neighbor checks](s09-3of4-pace-zero-neighbors.tsv) (`109a82f0f97cefba48ace80921df2e32ab31b2f124306a0730a0db80c4d821ce`), [buoys](s09-3of4-pace-zero-buoys.tsv) (`e3bd0020a869ead181b955e63267806770b7065d613dc63f7ef9c7f1af516711`) · [Decoded `<f4` slice digests](s09-3of4-pace-slices.tsv) (`76` rows, SHA-256 `733eaf1a5f35f6b22de93931fb670d6f4b15de6c67800b079ba1478f461fa235`) · [Archive checksums](s09-3of4-pace-archives.sha256)
 

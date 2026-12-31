@@ -64,7 +64,7 @@ The most telling change stands first: a word such as held or true, then a p that
 | `coda-shared-click`, in doubt | the click that two codas share comes 4 ms earlier in the first and 4 ms later in the second |
 | `s06-skipped-seconds`, in doubt | the codas of 091a after 6,432 s come 11.23 s later |
 
-When rows go or are cut, the links from coda to coda are worked out again, and the three lists that name lines of the table follow: `coda-pairs.csv`, `shared-clicks.csv` and `rows.csv`. Each fault has a run of its own, and only that run can settle it. Where the table names two ways, one that changes nothing is enough, except for the joined codas.
+When rows go or are cut, the links from coda to coda are worked out again, and the three lists that name lines of the table follow: `coda-pairs.csv`, `shared-clicks.csv` and `rows.csv`. They do that too if your program takes the whole list from `git show` or `git cat-file` and that version is the one in your checkout. Each fault has a run of its own, and only that run can settle it. Where the table names two ways, one that changes nothing is enough, except for the joined codas.
 
 ## Does it answer right?
 

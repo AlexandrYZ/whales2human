@@ -80,8 +80,8 @@ def faster(clock):
 
 
 def child(log, hashes, swap, program, *arguments):
-    """Runs in the process of the program: whoever opens the table to read it gets the copy. A file of an earlier run that the program reads before it writes
-    it again is noted. The rest is what tools/rerun.py does for a repaired input"""
+    """Runs in the process of the program: whoever opens the table to read it gets the copy, and one of the LISTS also if another program prints it, as git show
+    does. A file of an earlier run that the program reads before it writes it again is noted. The rest is what tools/rerun.py does for a repaired input"""
     import multiprocessing
     fork = multiprocessing.get_context("fork")                     # a worker that starts afresh would open the published table
     multiprocessing.set_start_method("fork")
@@ -97,7 +97,15 @@ def child(log, hashes, swap, program, *arguments):
 
     def opened(file, mode="r", *a, **k):
         return plain(file if set(mode) & set("wax+") else copy(file), mode, *a, **k)
+    printed = {(ROOT / name).read_bytes(): Path(copies[path]).read_bytes() for name in LISTS if (path := os.path.realpath(ROOT / name)) in copies}
+    printed |= {old.decode("utf-8"): new.decode("utf-8") for old, new in printed.items()}
+    ended = subprocess.Popen.communicate
+
+    def communicate(self, *a, **k):
+        out, err = ended(self, *a, **k)
+        return printed.get(out, out), err
     if copies:
+        subprocess.Popen.communicate = communicate                 # subprocess.run and check_output read through it
         builtins.open = io.open = opened
         os.open = lambda path, *a, **k: low(copy(path), *a, **k)
     log_to = low(log, os.O_WRONLY | os.O_APPEND)
@@ -282,6 +290,11 @@ def changes(rows):
     }
 
 
+def blob(data):
+    """The name that git gives to a file with this content"""
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
 class Table:
     def __init__(self, paths, opened=()):
         """paths: the published table. opened: what else the program opens, as one of the LISTS may be there under another name"""
@@ -317,7 +330,8 @@ class Table:
         if place != {n: n for n in old}:
             new = {name: self.follow(name, columns, place, folder) for name, columns in LISTS.items()}
             swap |= {path: new[name] for path, name in self.lists.items()}
-        return swap, {hashlib.new(k, Path(new).read_bytes()).hexdigest(): hashlib.new(k, Path(old).read_bytes()).hexdigest() for old, new in swap.items() for k in KINDS}
+        texts = [(Path(old).read_bytes(), Path(new).read_bytes()) for old, new in swap.items()]
+        return swap, {hashlib.new(k, now).hexdigest(): hashlib.new(k, was).hexdigest() for was, now in texts for k in KINDS} | {blob(now): blob(was) for was, now in texts}
 
     def follow(self, name, columns, place, folder):
         """A copy of a list with the new line numbers, without the rows that are gone"""
@@ -651,7 +665,8 @@ def compared(rerun, plain, again):
         doubts.append(f"its second run did not write this again, or read it before that, so a repair may not reach it:\n      {', '.join(map(shown, kept[:3]))}\n"
                       "      Do: let it write to {out}, where each run finds an empty folder, under the same name in every run")
     if "[another program]" in plain["opened"]:
-        doubts.append("it starts another program, and what that one reads stays as published.\n      Do: try the other program by itself")
+        doubts.append("it starts another program, and what that one reads stays as published, but for a list of lines that it prints whole, as git show does."
+                      "\n      Do: try the other program by itself")
     if engines := sorted(n.removeprefix(ENGINE) for n in plain["opened"] if n.startswith(ENGINE)):
         doubts.append(f"it loads {' and '.join(engines)}, which can open files past this tool.\n      Do: read them with csv, NumPy or pandas and try again, or answer "
                       "for these faults yourself")
