@@ -100,6 +100,8 @@ Rows count the header as one in the retagged CSV.
   R exceeded the preceding R gave 0.059774 versus 0.058315 (196 cases,
   35 fast, 108 misses). Neither restriction reached 5% improvement.
 
+  *Added 29 December 2026 by @sergey-nechaev ([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):* with [every click listed once](../../experiments/s19a-rows/README.md), 124 of 999 shifts within tags and 59 of 999 within blocks do as well. With the joined codas cut apart too it is 139 and 69. So these checks no longer suggest that alignment matters. The forecast cuts the error by 0.47% and 0.39% instead of 1.23%.
+
 ## Coverage and the separate date
 
 Of 2,423 development marks, 1,575 were nonfocal. Exclude 259 short calls,
