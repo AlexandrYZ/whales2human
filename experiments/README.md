@@ -52350,6 +52350,7 @@ python3 wide.py tell           # the second ear (wide.txt)
 python3 wide.py tell shallow   # and at the shallow recorder
 python3 beside.py turn         # how many minutes would have to be false (turn.txt). Also: least, without, level, second, picture
 python3 beside.py readers looks.csv
+python3 how_far.py tell        # what distance the level of the shots means (how_far.txt)
 ```
 
 Expect `ANSWER: no loss of a fifth` from the first and `by the rule of the count, by itself: no loss of a fifth` from the third.
