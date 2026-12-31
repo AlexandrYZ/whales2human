@@ -1,5 +1,7 @@
 # Failed theories and what survived
 
+[T-5316 · HI03 noise](hi03-noise.md) · [#5334](https://github.com/DenisSergeevitch/whales2human/pull/5334) · The January quality flag did not predict a 3 dB rise in all three bands.
+
 [T-5072 · Tempo at fixed count](still-tempo.md) · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · Scaling prior motion by tempo lost on five dates combined.
 
 [T-5072 · Click count and vertical movement](still-rank.md) · [#5246](https://github.com/DenisSergeevitch/whales2human/pull/5246) · Count tied on 102 of 139 comparisons.
