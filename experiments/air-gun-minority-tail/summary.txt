@@ -64,7 +64,7 @@ A_LIMIT size=1in20 score=pause z_zero=+5.2438 z_deaf=+3.9068 add=+0.026696 z_add
 A_LIMIT size=1in40 score=pause z_zero=+1.4915 z_deaf=+1.3480 add=+0.005855 z_add=+4.6095 lowo_min_z=+0.9951 status=not_ruled_out
 A_LIMIT size=1in30 score=pause z_zero=+2.6849 z_deaf=+2.1057 add=+0.011926 z_add=+7.1962 lowo_min_z=+1.7243 status=not_ruled_out
 A_LIMIT size=1in25 score=pause z_zero=+3.7182 z_deaf=+2.7793 add=+0.017430 z_add=+8.9849 lowo_min_z=+2.3710 status=ruled_out
-A_REPLAY_CHECK pass=1 max_val_err=0.000047 max_se_err=0.000049 max_z_err=0.0040 limits_match=1
+A_REPLAY_CHECK pass=1 checked_contrasts=28 max_val_err=0.000049 max_se_err=0.000049 max_z_err=0.0044 limits_match=1
 
 [MODULE_B_UPPER_TAILS]
 B_THRESH score=delay tau_deaf_q95=+0.658310 e95_heard=0.049843 e95_deaf=0.049990 b_used=2000
@@ -282,20 +282,20 @@ D_STATION station=stn19 score=pause ref=stn_deaf stat=Q90 n_heard=3429 n_deaf=13
 D_STATION station=stn19 score=pause ref=stn_deaf stat=Q95 n_heard=3429 n_deaf=1385 heard=+0.675787 deaf=+0.711580 diff=-0.035794 se_jack=0.131877 z_jack=-0.2714
 D_STATION station=stn19 score=pause ref=stn_deaf stat=E95 n_heard=3429 n_deaf=1385 heard=+0.044911 deaf=+0.050542 diff=-0.005630 se_jack=0.021784 z_jack=-0.2585
 D_LOUD_THRESH score=delay tau_deaf_q95=+0.664842 e95_heard=0.051033 e95_deaf=0.050156 b_used=2000
-D_LOUD_STAT score=delay stat=Q90 heard=+0.489873 deaf=+0.477320 diff=+0.012553 se_jack=0.026750 z_jack=+0.4693 se_boot=0.017066 ci95_lo=-0.020564 ci95_hi=+0.044040 p_boot=0.231884
-D_LOUD_STAT score=delay stat=Q95 heard=+0.668850 deaf=+0.664842 diff=+0.004008 se_jack=0.033804 z_jack=+0.1186 se_boot=0.023850 ci95_lo=-0.046288 ci95_hi=+0.047720 p_boot=0.483258
-D_LOUD_STAT score=delay stat=E95 heard=+0.051033 deaf=+0.050156 diff=+0.000878 se_jack=0.005202 z_jack=+0.1687 se_boot=0.004894 ci95_lo=-0.009135 ci95_hi=+0.010393 p_boot=0.477261
-D_LOUD_STAT score=delay stat=Q99 heard=+1.043589 deaf=+1.080400 diff=-0.036811 se_jack=0.020867 z_jack=-1.7641 se_boot=0.053081 ci95_lo=-0.128761 ci95_hi=+0.088133 p_boot=0.771614
-D_LOUD_STAT score=delay stat=Q05 heard=-0.542157 deaf=-0.545936 diff=+0.003779 se_jack=0.019790 z_jack=+0.1909 se_boot=0.012346 ci95_lo=-0.024015 ci95_hi=+0.024671 p_boot=0.415292
-D_LOUD_STAT score=delay stat=Q10 heard=-0.442952 deaf=-0.441275 diff=-0.001677 se_jack=0.018046 z_jack=-0.0930 se_boot=0.011763 ci95_lo=-0.021832 ci95_hi=+0.024152 p_boot=0.512244
+D_LOUD_STAT score=delay stat=Q90 heard=+0.489873 deaf=+0.477320 diff=+0.012553 se_jack=0.026750 z_jack=+0.4693 lowo_min=+0.006817 lowo_max=+0.023155 wk_infl=105175 se_boot=0.017066 ci95_lo=-0.020564 ci95_hi=+0.044040 p_boot=0.231884 boot_le_zero=463
+D_LOUD_STAT score=delay stat=Q95 heard=+0.668850 deaf=+0.664842 diff=+0.004008 se_jack=0.033804 z_jack=+0.1186 lowo_min=-0.010783 lowo_max=+0.014734 wk_infl=105216 se_boot=0.023850 ci95_lo=-0.046288 ci95_hi=+0.047720 p_boot=0.483258 boot_le_zero=966
+D_LOUD_STAT score=delay stat=E95 heard=+0.051033 deaf=+0.050156 diff=+0.000878 se_jack=0.005202 z_jack=+0.1687 lowo_min=-0.002269 lowo_max=+0.001979 wk_infl=105216 se_boot=0.004894 ci95_lo=-0.009135 ci95_hi=+0.010393 p_boot=0.477261 boot_le_zero=954
+D_LOUD_STAT score=delay stat=Q99 heard=+1.043589 deaf=+1.080400 diff=-0.036811 se_jack=0.020867 z_jack=-1.7641 lowo_min=-0.042298 lowo_max=-0.024954 wk_infl=105118 se_boot=0.053081 ci95_lo=-0.128761 ci95_hi=+0.088133 p_boot=0.771614 boot_le_zero=1543
+D_LOUD_STAT score=delay stat=Q05 heard=-0.542157 deaf=-0.545936 diff=+0.003779 se_jack=0.019790 z_jack=+0.1909 lowo_min=-0.004411 lowo_max=+0.008923 wk_infl=105215 se_boot=0.012346 ci95_lo=-0.024015 ci95_hi=+0.024671 p_boot=0.415292 boot_le_zero=830
+D_LOUD_STAT score=delay stat=Q10 heard=-0.442952 deaf=-0.441275 diff=-0.001677 se_jack=0.018046 z_jack=-0.0930 lowo_min=-0.008710 lowo_max=+0.003794 wk_infl=105215 se_boot=0.011763 ci95_lo=-0.021832 ci95_hi=+0.024152 p_boot=0.512244 boot_le_zero=1024
 D_LOUD_PSTAR score=delay mean=0.35 Q90=1.00 Q95=NONE E95=1.00 lowo_mean=0.50 lowo_Q90=NONE lowo_Q95=NONE lowo_E95=NONE
 D_LOUD_THRESH score=pause tau_deaf_q95=+0.623424 e95_heard=0.054606 e95_deaf=0.050156 b_used=2000
-D_LOUD_STAT score=pause stat=Q90 heard=+0.450094 deaf=+0.413904 diff=+0.036191 se_jack=0.032914 z_jack=+1.0996 se_boot=0.022251 ci95_lo=-0.010047 ci95_hi=+0.077599 p_boot=0.057471
-D_LOUD_STAT score=pause stat=Q95 heard=+0.643439 deaf=+0.623424 diff=+0.020015 se_jack=0.027316 z_jack=+0.7327 se_boot=0.024604 ci95_lo=-0.034580 ci95_hi=+0.060841 p_boot=0.237881
-D_LOUD_STAT score=pause stat=E95 heard=+0.054606 deaf=+0.050156 diff=+0.004450 se_jack=0.004624 z_jack=+0.9623 se_boot=0.004462 ci95_lo=-0.006068 ci95_hi=+0.011346 p_boot=0.228886
-D_LOUD_STAT score=pause stat=Q99 heard=+1.149764 deaf=+1.179591 diff=-0.029827 se_jack=0.082211 z_jack=-0.3628 se_boot=0.072261 ci95_lo=-0.156671 ci95_hi=+0.122821 p_boot=0.665667
-D_LOUD_STAT score=pause stat=Q05 heard=-0.515533 deaf=-0.517280 diff=+0.001747 se_jack=0.026275 z_jack=+0.0665 se_boot=0.014577 ci95_lo=-0.026012 ci95_hi=+0.030440 p_boot=0.457271
-D_LOUD_STAT score=pause stat=Q10 heard=-0.418618 deaf=-0.413314 diff=-0.005304 se_jack=0.020422 z_jack=-0.2597 se_boot=0.015958 ci95_lo=-0.036688 ci95_hi=+0.025638 p_boot=0.655172
+D_LOUD_STAT score=pause stat=Q90 heard=+0.450094 deaf=+0.413904 diff=+0.036191 se_jack=0.032914 z_jack=+1.0996 lowo_min=+0.024407 lowo_max=+0.044933 wk_infl=105166 se_boot=0.022251 ci95_lo=-0.010047 ci95_hi=+0.077599 p_boot=0.057471 boot_le_zero=114
+D_LOUD_STAT score=pause stat=Q95 heard=+0.643439 deaf=+0.623424 diff=+0.020015 se_jack=0.027316 z_jack=+0.7327 lowo_min=+0.010707 lowo_max=+0.028824 wk_infl=105177 se_boot=0.024604 ci95_lo=-0.034580 ci95_hi=+0.060841 p_boot=0.237881 boot_le_zero=475
+D_LOUD_STAT score=pause stat=E95 heard=+0.054606 deaf=+0.050156 diff=+0.004450 se_jack=0.004624 z_jack=+0.9623 lowo_min=+0.002254 lowo_max=+0.005163 wk_infl=105166 se_boot=0.004462 ci95_lo=-0.006068 ci95_hi=+0.011346 p_boot=0.228886 boot_le_zero=457
+D_LOUD_STAT score=pause stat=Q99 heard=+1.149764 deaf=+1.179591 diff=-0.029827 se_jack=0.082211 z_jack=-0.3628 lowo_min=-0.047375 lowo_max=+0.008474 wk_infl=105172 se_boot=0.072261 ci95_lo=-0.156671 ci95_hi=+0.122821 p_boot=0.665667 boot_le_zero=1331
+D_LOUD_STAT score=pause stat=Q05 heard=-0.515533 deaf=-0.517280 diff=+0.001747 se_jack=0.026275 z_jack=+0.0665 lowo_min=-0.004605 lowo_max=+0.010073 wk_infl=105168 se_boot=0.014577 ci95_lo=-0.026012 ci95_hi=+0.030440 p_boot=0.457271 boot_le_zero=914
+D_LOUD_STAT score=pause stat=Q10 heard=-0.418618 deaf=-0.413314 diff=-0.005304 se_jack=0.020422 z_jack=-0.2597 lowo_min=-0.014001 lowo_max=+0.001664 wk_infl=105163 se_boot=0.015958 ci95_lo=-0.036688 ci95_hi=+0.025638 p_boot=0.655172 boot_le_zero=1310
 D_LOUD_PSTAR score=pause mean=1.00 Q90=NONE Q95=1.00 E95=1.00 lowo_mean=1.00 lowo_Q90=NONE lowo_Q95=NONE lowo_E95=NONE
 D_LEAK score=delay stat=mean n_heard=5086 n_deaf=4252 heard=+0.009395 deaf=+0.011197 diff=-0.001802 se_jack=0.010000 z_jack=-0.1802
 D_LEAK score=delay stat=Q90 n_heard=5086 n_deaf=4252 heard=+0.495609 deaf=+0.503956 diff=-0.008347 se_jack=0.016450 z_jack=-0.5074

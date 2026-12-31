@@ -1731,24 +1731,43 @@ def build_summary_text() -> str:
     a_loud = run_t2565_verdict(h_loud, d_loud)
     a_limits = run_limits_replay(h_el, d_el)
 
-    # Verify against score.txt reference numbers
-    ref_main = {
-        ("delay", "heard_over_nothing"): (0.0006, 0.0038, 0.16),
-        ("delay", "heard_over_deaf"): (0.0020, 0.0089, 0.22),
-        ("delay", "planted_more_than_shots_over_nothing"): (0.0722, 0.0079, 9.14),
-        ("delay", "planted_more_than_shots_over_deaf"): (0.0708, 0.0107, 6.64),
-        ("delay", "planted_adds"): (0.0728, 0.0051, 14.28),
-        ("pause", "heard_over_nothing"): (-0.0015, 0.0041, -0.35),
-        ("pause", "heard_over_deaf"): (-0.0052, 0.0079, -0.66),
-        ("pause", "planted_more_than_shots_over_nothing"): (0.0282, 0.0054, 5.24),
-        ("pause", "planted_more_than_shots_over_deaf"): (0.0319, 0.0082, 3.91),
-        ("pause", "planted_adds"): (0.0267, 0.0024, 11.35),
+    # Verify against all 28/28 contrasts in score.txt (14 primary + 14 louder half)
+    ref_score = {
+        ("primary", "delay", "heard_over_nothing"): (0.0006, 0.0038, 0.16),
+        ("primary", "delay", "heard_over_deaf"): (0.0020, 0.0089, 0.22),
+        ("primary", "delay", "planted_more_than_shots_over_nothing"): (0.0722, 0.0079, 9.14),
+        ("primary", "delay", "planted_more_than_shots_over_deaf"): (0.0708, 0.0107, 6.64),
+        ("primary", "delay", "planted_adds"): (0.0728, 0.0051, 14.28),
+        ("primary", "delay", "planted_adds_in_deaf"): (0.0932, 0.0083, 11.21),
+        ("primary", "delay", "deaf_over_nothing"): (-0.0014, 0.0082, -0.17),
+        ("primary", "pause", "heard_over_nothing"): (-0.0015, 0.0041, -0.35),
+        ("primary", "pause", "heard_over_deaf"): (-0.0052, 0.0079, -0.66),
+        ("primary", "pause", "planted_more_than_shots_over_nothing"): (0.0282, 0.0054, 5.24),
+        ("primary", "pause", "planted_more_than_shots_over_deaf"): (0.0319, 0.0082, 3.91),
+        ("primary", "pause", "planted_adds"): (0.0267, 0.0024, 11.35),
+        ("primary", "pause", "planted_adds_in_deaf"): (0.1540, 0.0128, 12.02),
+        ("primary", "pause", "deaf_over_nothing"): (0.0037, 0.0065, 0.58),
+        ("louder_half", "delay", "heard_over_nothing"): (-0.0033, 0.0063, -0.52),
+        ("louder_half", "delay", "heard_over_deaf"): (-0.0044, 0.0117, -0.37),
+        ("louder_half", "delay", "planted_more_than_shots_over_nothing"): (0.0788, 0.0134, 5.90),
+        ("louder_half", "delay", "planted_more_than_shots_over_deaf"): (0.0799, 0.0153, 5.22),
+        ("louder_half", "delay", "planted_adds"): (0.0755, 0.0081, 9.35),
+        ("louder_half", "delay", "planted_adds_in_deaf"): (0.0934, 0.0116, 8.05),
+        ("louder_half", "delay", "deaf_over_nothing"): (0.0011, 0.0112, 0.10),
+        ("louder_half", "pause", "heard_over_nothing"): (0.0044, 0.0058, 0.76),
+        ("louder_half", "pause", "heard_over_deaf"): (-0.0010, 0.0103, -0.10),
+        ("louder_half", "pause", "planted_more_than_shots_over_nothing"): (0.0256, 0.0074, 3.44),
+        ("louder_half", "pause", "planted_more_than_shots_over_deaf"): (0.0310, 0.0104, 2.98),
+        ("louder_half", "pause", "planted_adds"): (0.0300, 0.0035, 8.50),
+        ("louder_half", "pause", "planted_adds_in_deaf"): (0.1600, 0.0162, 9.85),
+        ("louder_half", "pause", "deaf_over_nothing"): (0.0055, 0.0089, 0.61),
     }
+    cohort_blocks = {"primary": a_main, "louder_half": a_loud}
     replay_max_v_err = 0.0
     replay_max_e_err = 0.0
     replay_max_z_err = 0.0
-    for (sn, ck), (rv, re, rz) in ref_main.items():
-        v, e = a_main[sn]["contrasts"][ck]
+    for (cname, sn, ck), (rv, re, rz) in ref_score.items():
+        v, e = cohort_blocks[cname][sn]["contrasts"][ck]
         z = v / max(e, 1e-9)
         replay_max_v_err = max(replay_max_v_err, abs(v - rv))
         replay_max_e_err = max(replay_max_e_err, abs(e - re))
@@ -1856,7 +1875,7 @@ def build_summary_text() -> str:
             f"A_LIMIT size={label} score={kind} z_zero={z0:+.4f} z_deaf={zd:+.4f} add={addv:+.6f} z_add={za:+.4f} lowo_min_z={min_l:+.4f} status={status}"
         )
     lines.append(
-        f"A_REPLAY_CHECK pass={int(replay_pass)} max_val_err={replay_max_v_err:.6f} max_se_err={replay_max_e_err:.6f} max_z_err={replay_max_z_err:.4f} limits_match={int(limits_match)}"
+        f"A_REPLAY_CHECK pass={int(replay_pass)} checked_contrasts={len(ref_score)} max_val_err={replay_max_v_err:.6f} max_se_err={replay_max_e_err:.6f} max_z_err={replay_max_z_err:.4f} limits_match={int(limits_match)}"
     )
     lines.append("")
 
@@ -1968,8 +1987,9 @@ def build_summary_text() -> str:
             r = rb["stats"][st]
             lines.append(
                 f"D_LOUD_STAT score={sname} stat={st} heard={r['heard']:+.6f} deaf={r['deaf']:+.6f} diff={r['diff']:+.6f} "
-                f"se_jack={r['se_jack']:.6f} z_jack={r['z_jack']:+.4f} se_boot={r['se_boot']:.6f} ci95_lo={r['ci95_lo']:+.6f} "
-                f"ci95_hi={r['ci95_hi']:+.6f} p_boot={r['p_boot']:.6f}"
+                f"se_jack={r['se_jack']:.6f} z_jack={r['z_jack']:+.4f} lowo_min={r['lowo_min']:+.6f} lowo_max={r['lowo_max']:+.6f} "
+                f"wk_infl={r['wk_infl']} se_boot={r['se_boot']:.6f} ci95_lo={r['ci95_lo']:+.6f} ci95_hi={r['ci95_hi']:+.6f} "
+                f"p_boot={r['p_boot']:.6f} boot_le_zero={r['boot_le_zero']}"
             )
         lc1 = d_loud_c1[sname]
         lines.append(
