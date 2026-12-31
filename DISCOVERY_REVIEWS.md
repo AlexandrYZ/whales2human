@@ -8743,3 +8743,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-31 · @SeiOkami with Codex · [#5273](https://github.com/DenisSergeevitch/whales2human/pull/5273) · No discovery changed. [T-5273 · CalCOFI sighting closure](theories/failed/calcofi-sighting-closure.md) missed the planned cruise sign criterion on 58 matched pairs. The visual log does not establish attention or an acoustic-to-visual order.
