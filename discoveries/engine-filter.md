@@ -8,7 +8,7 @@
 
 - **No more whales are found.** Beside a ship within 1 km the finder has 1,640 of 5,561 known whale lines with the filter and 1,675 without it, −0.6 of 100 (−1.6 to +0.2). Not held.
 - **Whale lines are lost,** 5.7 of 100 (3.0 to 9.7), where at most 5 were allowed, also at the upper end. Not held.
-- **Fewer lines come from the ship.** Of those that seven harmful ships add 47 of 100 are left. Held, but fragile: with the ships drawn again 21 to 84.
+- **Fewer lines come from the ship.** Of those that seven harmful ships add 47 of 100 are left. Held, but fragile: with the ships drawn again 21 to 84. **Three of the seven ships carry it.** At the other four 70 or more of 100 are left.
 - **A close ship hides most of the whale.** Beside one 30 of 100 known lines are found, in quiet recordings 85. The filter cannot bring back a click that lies under the ship's noise.
 
 The first two tests, as they came out:
@@ -90,6 +90,7 @@ The same 39 ship recordings, 30 quiet ones and eight whales, so this is known so
 
 - **All other lines** beside ships fall from 1,266 to 694. With no whale added the finder has 193 lines in these 39 recordings without a filter and 108 with it.
 - **Mark 2 is fragile here, too.** With the seven ships drawn again 21 to 84 of 100 are left, over 50 in 42 of 100 draws. With other limits for a ship that harms it is 36 to 47. At two of the seven the lines rise, 87 to 98 and 102 to 109.
+- **It works at some ships and not at others,** as [@cheack](https://github.com/DenisSergeevitch/whales2human/pull/5435#issuecomment-8265867602) showed after the result, and we get the same from the [output](../experiments/engine-filter/real/count.txt). Of 100 lines over those of quiet recordings 1, 13 and 21 are left at three ships (116, 24 and 647 m), and 70, 100, 108 and 115 at the other four (689, 265, 996 and 803 m). The middle ship has 70 left. So 47 is the sum over all seven and not what one harmful ship can be expected to show.
 - **The mended filter is no better than the first one** on whale lines (+0.1 points, −0.4 to +0.5), and it leaves more of the harmful ships' lines, 400 against 341.
 - **We expected this.** The rehearsal on 11 other ships had spoken against the filter, and the [plan](../experiments/engine-filter/plan-real.md) says so.
 - **Two limits:** all recorders are taken as equally sensitive, because the archive gives no value for each. And the noise of the whale's recording comes along.
