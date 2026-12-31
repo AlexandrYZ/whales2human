@@ -9253,3 +9253,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @vectorvp · [#5295](https://github.com/DenisSergeevitch/whales2human/pull/5295) · No discovery changed and the progress bar is unchanged. [A check of shared seconds](tools/audio-overlap.md) between earlier use and planned test windows. It is a tool and says nothing about whales.
 
+2026-12-31 · @vectorvp · [#5298](https://github.com/DenisSergeevitch/whales2human/pull/5298) · No discovery changed and the progress bar is unchanged. [T-5104 on the repaired S19A](theories/current/quick-reply-sight.md#on-the-table-with-its-row-faults-put-right): the verdicts stand, two limits on hidden replies get weaker.
+

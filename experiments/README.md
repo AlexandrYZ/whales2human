@@ -54551,6 +54551,26 @@ python3 -IB $E/second.py "$D" . variants 200
 
 `check` gives the published .006827, 259 of 415, 230 of 356 and 884 of 999. In each row of `run` the column `share` is the probability with which a change is selected for a reply. Then come the seas in which each test fired, the calls really moved as a fraction of the selected (`chosen`) ones and of all changes, the mean number of short changes in the seas and in their slides, and the seas with fewer short changes than all their slides. The seeds are fixed, so the same numbers come out. No manual step.
 
+**With the row faults of S19A put right** ([T-4592](s19a-rows/README.md)), [mended.py](quick-reply-sight/mended.py) runs the same programs with the same seeds ([every click once](quick-reply-sight/mended-clicks.txt), [joined codas cut apart too](quick-reply-sight/mended-both.txt)). `M` and `C` are empty folders outside the repository.
+
+```sh
+T=S19A/dswp-2014-2016-retagged-maor-2025.csv
+mkdir "$M/S19A" "$C/S19A"
+python3 -I experiments/s19a-rows/mend.py "$D/$T" "$M/$T"
+python3 -I experiments/s19a-rows/mend.py "$D/$T" "$C/$T" --clicks
+for what in check run after; do python3 -IB $E/mended.py $what "$M"; done
+python3 -IB $E/mended.py run "$C" --share 0 0.5
+python3 -IB $E/mended.py after "$C"
+```
+
+`check` gives 240 of 366 short changes on `M` and 230 of 356 on `C`.
+
+With `--ended` a run of calls also ends with its conversation, because the numbers of the whales start again there on 2 March 2015. Expect 227 of 353 on `D` ([output](quick-reply-sight/ended-published.txt)) and 237 of 363 on `M` ([output](quick-reply-sight/ended-both.txt)). About an hour each on three cores.
+
+```sh
+for what in check run after; do for d in "$D" "$M"; do python3 -IB $E/mended.py $what "$d" --ended --jobs 3; done; done
+```
+
 ## Switches at every cutoff
 
 [T-1268 result](../theories/current/switch-distribution.md) · [Plan](switch-distribution-plan.md).
