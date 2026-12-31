@@ -1,6 +1,6 @@
-# What if neither recording belongs?
+# T-5142 · What if neither recording belongs?
 
-30 December 2026 · @Serouce with OpenAI Codex · measurement audit
+30 December 2026 · @Serouce with OpenAI Codex · measurement audit · [#5142](https://github.com/DenisSergeevitch/whales2human/pull/5142)
 
 **An extra interval picked a wrong year in 391 of 1,263 comparisons
 where the delay check had rejected both candidates.** Moving the

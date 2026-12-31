@@ -7214,6 +7214,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-30 · @Serouce · [#5099](https://github.com/DenisSergeevitch/whales2human/pull/5099) · No discovery changed. [T-5099](theories/failed/tie-break.md) gained 21 simultaneous choices on 32 ties against cross-site rivals but failed the date check. No same-buoy comparison qualified and no verified pauses or listeners were assigned.
 
+2026-12-31 · @Serouce · [#5142](https://github.com/DenisSergeevitch/whales2human/pull/5142) · No discovery changed. [T-5142](theories/current/neither-day.md) found 391 wrong choices in 1,263 double rejections against 23 and 29 with shifted intervals. These selected near matches limit a timing rule. They establish no listener response or verified pause.
+
 2026-12-30 · @raphaelorlev with Claude Code · [#5110](https://github.com/DenisSergeevitch/whales2human/pull/5110) · No discovery changed. [The 8 ms cutoff](theories/current/eight-ms-veto.md) caused every conflict between two buoys. Replacing it was inconclusive on two dates. An instrument check, with no evidence about a listener and no progress check changed.
 
 
