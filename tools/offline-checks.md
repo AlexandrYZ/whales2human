@@ -19,6 +19,7 @@ Run `python3 -I tools/run_checks.py --list` to see exactly what this checkout ru
 - `tools/check_guide_numbers.py --accepted --note-numbers`
 - `tools/test_affected.py`
 - `tools/test_answer_faults.py`
+- `tools/test_audio_overlap.py`
 - `tools/test_blinded_pilot.py`
 - `tools/test_cards.py`
 - `tools/test_check_guide_numbers.py`

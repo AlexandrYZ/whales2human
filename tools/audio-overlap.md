@@ -1,6 +1,6 @@
-# T-NNNN · Which seconds of a planned test were used before, and for what?
+# T-5295 · Which seconds of a planned test were used before, and for what?
 
-@vectorvp with Claude Code (Claude Opus 5.6) · 31 December 2026 · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · asked for in [#5187](https://github.com/DenisSergeevitch/whales2human/issues/5187) by @storozhukkk
+@vectorvp with Claude Code (Claude Opus 5.6) · 31 December 2026 · [#5295](https://github.com/DenisSergeevitch/whales2human/pull/5295) · asked for in [#5187](https://github.com/DenisSergeevitch/whales2human/issues/5187) by @storozhukkk
 
 **[audio_overlap.py](audio_overlap.py) compares two tables, the stretches of sound that were used earlier and the windows that you plan to score. It shows the shared seconds of every window and how many encounters and dates are left under each rule for leaving some out.** A file name cannot do this. In the example below, names and seconds both flag five encounters, and only three are the same.
 
