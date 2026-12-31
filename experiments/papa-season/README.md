@@ -83,6 +83,7 @@ Python with numpy, pandas, scipy, numba, soundfile and matplotlib, in this folde
 cd experiments/papa-season
 export NUMBA_CACHE_DIR="$(mktemp -d)" work="$(mktemp -d)"
 python3 -B season.py tell "$work/told" > /dev/null && cmp told.txt "$work/told.txt"    # the count, some seconds
+python3 -B sample.py                                   # the ear on the sound itself: 90 MB from NOAA, a minute, none is kept
 python3 -B after.py | cmp - after.txt
 python3 -B after.py ship | cmp - ship.txt              # fetches one page
 python3 -B season.py days "$work"                      # monterey.csv, from two files of the authors
@@ -94,5 +95,7 @@ rm -r "$work" "$NUMBA_CACHE_DIR"
 ```
 
 [The end of the plan](plan.md#run-it-again) has all commands, also those for the whole 50 GB.
+
+**A sealed sample of the sound.** [`sample.csv`](sample.csv) has the exact bytes and the SHA-256 of the parts of twelve files that `read.py` takes, 7.5 MB each, and for each of their 48 pieces what must come out. Four files were drawn by lot, one for each season and instrument, from those with a marked piece, an unmarked one and laid rows. The other eight hold the clicks that are laid into all other sound. [`sample.py`](sample.py) checks each hash before anything is decoded. Then all 48 pieces, 31 of them marked, and the 32 trials with laid rows come out as in the tables. Piece n is the 1,000,000 samples from n × 1,000,000 on. When we made the list we fetched these files whole, and each has the MD5 of the archive.
 
 **Source records,** with terms and what was used: [the sound of NOAA](../../SOURCES.md#s5170n-noaas-ocean-noise-reference-stations), [Monterey](../../SOURCES.md#s470o-monterey-catalogue), [papers and the ship](../../SOURCES.md#s5170p-papers-on-sperm-whales-at-ocean-station-papa). The finder of rows is that of [T-1778](../oregon-pair/README.md) by @yesetsissenov.
