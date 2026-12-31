@@ -64139,11 +64139,11 @@ Every program but the last takes a few seconds. No manual step.
 
 ```sh
 E=experiments/slope-silence; G=experiments/gulf-pace
-python3 $E/score.py count $E/tables $G      # seconds, from the tables here: 9 tracks, 2 kept, no pair
+python3 $E/score.py count $E/tables $G      # seconds, from the tables here: 9 tracks, 2 kept, no eligible pair
 python3 $E/nearby.py $E/tables              # seconds: trains at S7 in 3 of 607 hours, at S6 in 46 of 672
 mkdir -p $D/tmp $D/clicks $D/new
-python3 $E/weak.py $D/tmp                   # a minute, after 1 GB is fetched: clicks without the damaged hydrophone
-python3 $E/plant.py $D/tmp                  # Canyon whales added to Slope: 19 to 56% of their time found
+python3 $E/weak.py $D/tmp                   # a minute, after 1 GB is fetched and its SHA-256 checked: clicks without the damaged hydrophone
+python3 $E/plant.py $D/tmp                  # 2.1 GB, SHA-256 checked. Canyon whales added to Slope: 19 to 56% of their time found
 # optional, the tables again from 89.5 GB of sound. Each file is deleted once read
 python3 $E/fetch_scan.py $E/files.tsv $D/clicks $D/tmp
 python3 $G/tracks.py $D/clicks slope2018 $D/new

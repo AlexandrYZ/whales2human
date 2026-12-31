@@ -1,19 +1,17 @@
 """Would the reader find whales on the Slope array if they were there? Two hours of the Canyon array with many whales are added to two hours of Slope sound.
 
-    python plant.py TMP      fetches the first part of five files into TMP and keeps it there"""
-import os
-import subprocess
+    python plant.py TMP      fetches the first 420 MB of five files into TMP, checks their SHA-256 (ranges.tsv) and keeps them"""
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "gulf-pace"))
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1] / "gulf-pace")]
+import pinned
 import tracks
 import vla
 
-URL = "https://storage.googleapis.com/noaa-passive-bioacoustic/boem/audio/boem_ngomexpam/shru_2018/boem_ngomexpam_shru_2018_{}/audio/SHRU_{}.flac"
 WHALES, SECONDS = ("canyon", "2018_0707_065929"), 7200
 SLOPE = "2018_0525_052229", "2018_0614_022158", "2018_0615_163237", "2018_0717_034026"
 
@@ -23,8 +21,7 @@ def path(tmp, site, name):
 
 
 def fetch(a):
-    if not os.path.exists(path(*a)):
-        subprocess.run(["curl", "-sSf", "--retry", "3", "-r", "0-420000000", "-o", path(*a), URL.format(*a[1:])], check=True)
+    pinned.get(path(*a), *a[1:], 420_000_000)
 
 
 def run(a):

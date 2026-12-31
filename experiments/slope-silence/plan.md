@@ -75,3 +75,4 @@ Nothing above was changed.
 - **A mistake above.** The hydrophone at 250 m was judged from clicks that had already passed the threshold on all four. That favours a good answer. `weak.py` does it again with clicks chosen without it.
 - **Asked only after the count:** `weak.py`, `plant.py` and `nearby.py`, to tell an empty sea from a deaf array. Also the tracks without the rule against dolphins: 64, of which 4 are even.
 - **Changed after the count:** `tables.py` read a value from a file it had closed, and `score.py count` now stops with a message if there is no pair.
+- **Changed in review, 2026-12-31:** `weak.py` and `plant.py` check the SHA-256 of the byte ranges they read (`ranges.tsv`, `pinned.py`). The page now says that the tracker detected no eligible pair, not that there was none.
