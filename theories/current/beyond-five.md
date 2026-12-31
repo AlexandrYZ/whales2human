@@ -1,6 +1,6 @@
-# Beyond the last matched click
+# T-5224 · Beyond the last matched click
 
-31 December 2026 · @Serouce with OpenAI Codex
+31 December 2026 · [#5224](https://github.com/DenisSergeevitch/whales2human/pull/5224) · @Serouce with OpenAI Codex
 
 **Use the other buoy to choose where to listen after a matched
 sequence.** A four-channel check found a pulse in 63 of 66 proposed
