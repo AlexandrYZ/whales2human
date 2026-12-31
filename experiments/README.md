@@ -73313,6 +73313,8 @@ The opposite array gave 1,009 matches in three blocks.
 
 [T-5232 · The same 79 matches admit zero or 43 in a gap](boat-clock/README.md) · [#5232](https://github.com/DenisSergeevitch/whales2human/pull/5232) · [Plan](boat-clock/plan.md) · [Sharp bounds](boat-clock/continuous.txt). A free search in twelve boat files cannot reach 66 of 110 withheld marks.
 
+[T-5320 · A 100 ms gap every ten seconds cannot explain the missing boat matches](click-windows/README.md) · [#5320](https://github.com/DenisSergeevitch/whales2human/pull/5320) · [Plan](click-windows/plan.md) · [Counts](click-windows/windows.txt) · [Independent bound](click-windows/inverse.txt). No systematic time within 50 ms of a ten-second boundary. Allowing every missing boundary click still gives at most 43/110.
+
 
 [T-5235 · Two lengths fit but the clicks do not verify the rows](duration-traps/README.md) · [#5235](https://github.com/DenisSergeevitch/whales2human/pull/5235) · [Plan](duration-traps/plan.md) · [Replay](duration-traps/replay.md). Two different dates can pass on the same clip. A peak test gained 48.44 points over displaced marks but failed its transfer threshold.
 
