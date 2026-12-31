@@ -548,6 +548,8 @@
 
 2026-12-29 · @SeiOkami with Codex · [#4847](https://github.com/DenisSergeevitch/whales2human/pull/4847) · No discovery changed. [T-553 post-dive departure](theories/failed/own-dive-buzz-shallow-recovery.md) found a Brier gain of 0.005222 against 0.01 required on 95 reused S23 returns in eight groups. The fitted slopes all opposed the predicted direction.
 
+2026-12-31 · @SeiOkami with Codex · [#5398](https://github.com/DenisSergeevitch/whales2human/pull/5398) · No discovery changed. [T-553 · Pursuit timing and shallow time](theories/failed/pursuit-timing-shallow-occupancy.md) found that adding pursuit timing raised MAE from 1.411 to 1.513 shallow minutes across 69 complete returns in 10 reused groups.
+
 2026-12-28 · @ormeilu · [#4309](https://github.com/DenisSergeevitch/whales2human/pull/4309) · No discovery changed. [T-426 · Two late peaks](theories/failed/peak-delay.md) failed to detect most planted delays on two reused dates. Zero matched calls leave the listener question open.
 
 2026-12-27 · @loglapa · [#3897](https://github.com/DenisSergeevitch/whales2human/pull/3897) · No discovery changed. T-3897 · [Where history changes errors](theories/failed/history-transfer.md) localized a change in prediction error.
