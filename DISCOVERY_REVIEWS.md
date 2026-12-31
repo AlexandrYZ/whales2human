@@ -9245,3 +9245,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ivan-magda with OpenAI Codex · [#5311](https://github.com/DenisSergeevitch/whales2human/pull/5311) · No discovery changed. [T-896 · Disputed history](experiments/count-history/README.md) reproduces the failed forecast on the same dates. No retained return used disputed focal history.
 
+2026-12-31 · @vectorvp · [#5262](https://github.com/DenisSergeevitch/whales2human/pull/5262) · No discovery changed and the progress bar is unchanged. [The search for earlier work](tools/prior-plans/README.md) can now read plans and open pull requests. It is a tool and says nothing about whales.
+
