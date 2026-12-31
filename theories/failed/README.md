@@ -2,6 +2,8 @@
 
 [T02 · A late fifth click did not justify delaying the next forecast](fifth-direction.md) · [#5130](https://github.com/DenisSergeevitch/whales2human/pull/5130)
 
+[T-5072 follow-up · A fixed step deeper lost on 36 of 38 still-wearer forecasts](still-bouts.md) · [#5159](https://github.com/DenisSergeevitch/whales2human/pull/5159)
+
 [W03 · The fourth-click delay missed the fifth](w03-delay.md) · [#4991](https://github.com/DenisSergeevitch/whales2human/pull/4991)
 
 [T-1171 · Norway pace gain changes sign under date removal](norway-centering.md)
