@@ -35729,6 +35729,14 @@ With your own readings the numbers will differ. Per-view values are not
 committed: S19A and S04 carry no dataset licence, so only aggregates are
 published.
 
+## T-5095 · Which marked train comes next?
+
+[Replay](may-next-start/README.md) · [Plan](may-next-start/plan.md) · [#5095](https://github.com/DenisSergeevitch/whales2human/pull/5095). Count changes in two S04 overlaps.
+
+```sh
+python3 -IB experiments/may-next-start/count.py
+```
+
 ## Two-tag arrival labels
 
 [Page](../theories/current/two-tag-labels.md) · [plan and attempts](two-tag-labels-plan.md) ·
