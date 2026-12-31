@@ -77,3 +77,21 @@ All this concerns points 2 and 4 of what counts. For point 1 it can only matter 
 **The thirteenth is a running time.** Command 103 takes the date from the name of the tag and never reads the column. It prints how long a step took, and that must be what the audit saw change. Here the audit is wrong. In 102, a program of the same family, the tool makes the same mistake: it calls 0.36 s instead of 0.35 s a change. So this agreement is a shared error. In no other answer do the lines that the tool shows, up to three for each, hold a running time.
 
 **What is left to think about:** 8 of the 14 faults for the program in the middle of lot A (4 to 11), 7 or fewer for 21 of the 60. As I expected, most programs keep more than half. **Time:** 17 s for the program in the middle, 73 s at most. **Only all together:** no program. **No answer:** 98.
+
+To repeat it, first run what four of the commands need from others, and give 99 a folder in which `S01.csv` is a copy of `DominicaCodas.csv`:
+
+```sh
+python3 experiments/tempo-merge/run.py NAMES/R.csv NAMES/C.csv OUT/61/merge-local
+python3 experiments/tempo-merge/uncertainty.py NAMES/R.csv NAMES/C.csv OUT/61/merge-local
+python3 experiments/contact_signals.py NAMES NAMES/DominicaCodas.csv ../contact-output     # for 92 and 93
+python3 experiments/contact_duet.py NAMES ../contact-output                               # for 92
+python3 experiments/opening-voice/study.py NAMES > OUT/101/out
+```
+
+## Once more, on the corrected tool
+
+*31 December 2026, 10:10 UTC.* The mistake in 102 can be removed. The tool leaves out the lines that differ between two runs on the published table, and a running time of a third of a second can be the same twice by chance. Since commit `f8d6f638c2` the clocks of Python's `time` module go ten times as fast in the second of these two runs, so a running time taken from them comes out different there. A test covers it. Then I ran all 124 commands again to see whether anything else moves.
+
+**One answer of 205 changed.** 102 now says `same`. The other answers are the same in every number that the tool gives, apart from how long the runs took. The list of the audit says "changes" for 102, so counted by the rule above the repeat gives 191 of 205, with 11 of 24 in lot C. I keep 192, the pass that counts. [results.csv](results.csv) has the answers of the repeat, those of the pass that counts are in commit `dda2adcee8`.
+
+I also asked again which table makes the change in the twelve commands, and compared the whole output this time: with S01 alone put right every one of the twelve prints the same as with both.
