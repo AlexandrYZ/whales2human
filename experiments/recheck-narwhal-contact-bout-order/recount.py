@@ -1,6 +1,7 @@
 """Independently recount the primary contrast using timestamp-indexed rows."""
 import argparse
 import hashlib
+import math
 from collections import defaultdict
 from datetime import datetime
 from fractions import Fraction
@@ -51,7 +52,7 @@ def recount(path):
 
     observed = opportunities = informative = 0
     expectation = Fraction(0)
-    enumerated = defaultdict(int)
+    deployment_counts = {0: 1}
     for group in groups:
         n = len(group)
         k = sum(marks[row] for row in group)
@@ -64,18 +65,26 @@ def recount(path):
         opportunities += len(edges)
         if edges:
             expectation += len(edges) * Fraction(k * (k - 1), n * (n - 1))
-        if n <= 12:
-            possible = []
-            for case in combinations(range(n), k):
-                assignment = set(case)
-                possible.append(sum(left in assignment and right in assignment for left, right in edges))
-            assert Fraction(sum(possible), len(possible)) == (
-                len(edges) * Fraction(k * (k - 1), n * (n - 1)) if n > 1 else 0
-            )
-            informative += min(possible) != max(possible)
-            enumerated[n] += 1
-    return observed, opportunities, expectation, len(groups), sum(enumerated.values()), informative
+        if math.comb(n, k) > 100_000:
+            raise ValueError("Independent enumeration exceeds its bound")
+        counts = defaultdict(int)
+        for case in combinations(range(n), k):
+            assignment = set(case)
+            hits = sum(left in assignment and right in assignment for left, right in edges)
+            counts[hits] += 1
+        assert Fraction(sum(hits * weight for hits, weight in counts.items()), sum(counts.values())) == (
+            len(edges) * Fraction(k * (k - 1), n * (n - 1)) if n > 1 else 0
+        )
+        informative += len(counts) > 1
+        updated = defaultdict(int)
+        for observed_so_far, global_weight in deployment_counts.items():
+            for local_hits, local_weight in counts.items():
+                updated[observed_so_far + local_hits] += global_weight * local_weight
+        deployment_counts = updated
 
+    total_weight = sum(deployment_counts.values())
+    tail = Fraction(sum(weight for hits, weight in deployment_counts.items() if hits >= observed), total_weight)
+    return observed, opportunities, expectation, len(groups), informative, tail
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -88,9 +97,9 @@ def main():
     for name, pin in pins:
         path = args.inputs / f"{name}_FS.txt"
         assert hashlib.sha256(path.read_bytes()).hexdigest() == pin
-        observed, eligible, expected, bouts, enumerated, informative = recount(path)
+        observed, eligible, expected, bouts, informative, tail = recount(path)
         print(f"Recount {name}: {observed}/{eligible} vs {float(expected):.6f} expected, {bouts} bouts")
-        print(f"  enumerated {enumerated} bouts of at most 12 slots, {informative} informative")
+        print(f"  exact enumeration of all bouts: {informative} informative, p={float(tail):.8g}")
 
 
 if __name__ == "__main__":
