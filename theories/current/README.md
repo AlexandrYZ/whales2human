@@ -16,6 +16,8 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Does ln(ICI3 / ICI2) correlate with duration in single-view 5-click S19A codas? | [T-4792 · 5-click `ln(ICI3/ICI2)` vs. duration in S19A (`-0.5668`, `p=0.0001`, 14 dates; all four sensitivity checks pass on reused data)](s19a-5click-ici32-vs-dur.md) |
 | Does interval CV correlate with total duration in single-view 5-click S19A codas? | [T-4794 · 5-click interval CV vs. duration in S19A (`+0.5353`, `p=0.0004`, 14 dates; all four sensitivity checks pass on reused data)](s19a-5click-cv-vs-duration.md) |
 | Does within-segment depth SD correlate with median ICI in deep S429C segments? | [T-4829 · Depth SD vs. median ICI in S429C (`+0.2121`, `p=0.0001`, 96 tags; all four sensitivity checks pass under equal tag weighting)](s429c-seg-depth-sd-vs-ici-med.md) |
+| Does ln(ICI4 / ICI1) correlate with duration in single-view 5-click S19A codas? | [T-4866 · 5-click `ln(ICI4/ICI1)` vs. duration in S19A (`-0.5727`, `p=0.0001`, 14 dates; all four sensitivity checks pass on reused data)](s19a-5click-ici41-vs-dur.md) |
+| Does segment click rate correlate with within-segment depth SD in deep S429C segments? | [T-4904 · Click rate vs. depth SD in S429C (`-0.2335`, `p=0.0001`, 96 tags; four sensitivity checks pass on reused data)](s429c-seg-crate-vs-depth-sd.md) |
 | Within deduplicated pre-sonar `ExposureType == 'BP'` regular click trains (`RC`) in `S299R`, does body acceleration (`odba_rms`) correlate with median inter-click interval (`ICI_med`) across deployment dates? | [T-4450 · Body acceleration (odba_rms) vs. median click interval (ICI_med) in pre-sonar S299R RC trains](s299r-rc-odba-vs-ici-med.md) |
 | Within deduplicated pre-sonar `ExposureType == 'BP'` regular click trains (`RC`) in `S299R`, does click rate (`ClickN / duration`) correlate with `odba_rms` across deployment dates? | [T-4457 · Click rate (ClickN / duration) vs. body acceleration (odba_rms) in pre-sonar S299R RC trains](s299r-rc-click-rate-vs-odba.md) |
 | Across named-clan Pacific codas (`>= 4` clicks, complete `ICI1`–`ICI30` matching `nclicks`) in `S02`, does the opening interval's share `ICI1 / sum(ICIs)` correlate with total coda duration? | [T-4465 · Opening interval share (ICI1 / sum(ICIs)) vs. total coda duration in Pacific codas (S02)](s02-ici1-share-vs-duration.md) |
@@ -239,6 +241,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Choosing a weight from the current RMS gap](gap-choice.md) · [#5314](https://github.com/DenisSergeevitch/whales2human/pull/5314) · @ivanbaluta. The switch at 0.580 beat the two specified constants at a shift of 0.50. Can it also beat a single weight chosen on development data?
 
+[T-2648 · Fitting weights on both sides of 0.580](two-weights.md) · [#5331](https://github.com/DenisSergeevitch/whales2human/pull/5331) · @ivanbaluta. At a shift of 0.50, weights of 6.191% and 21.013% reduced RMSE by 0.0164% relative to a constant 7.806%. Test whether changing only the upper weight captures the benefit.
+
 [T-3901 · Which hunting clicks must be heard?](collision-coverage.md) With delays varying each minute, a mask of all close marks takes at most 1,449/8,603 in any direction. A post-click-only mask at 0.5 s leaves 8,983 of 18,053 potential triggers. Measure arrivals and availability inside the 15 ms windows.
 
 [T-4493 · Which Pacific starts must overlap?](clock-bound.md) · @alitsvin · [#4493](https://github.com/DenisSergeevitch/whales2human/pull/4493) · Seek independent subsecond data.
@@ -423,6 +427,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3368 · Choosing a hunting depth by pace](pace-depth-choice.md) saved 0.375 m against pooling. Choosing the deeper track did better. Test new tagged trios in which the faster train is shallower.
 
+[T-2061 · Braking during an approach after a partner buzz](partner-buzz-braking.md) · @SeiOkami with Codex · [#4917](https://github.com/DenisSergeevitch/whales2human/pull/4917). The buzz cue tied the movement baseline on 386 forecasts. Three reused dates qualified, one below the floor. Measure direct arrivals and pre-cue movement on new pairs.
+
 [T-2061 · Two companions buzzed](buzz-priority.md). On one trio the first marked depth cost 0.456 m against averaging. Only three of nine shallower-first cases changed the forecast. Seek trios with more such disagreements and measured arrivals.
 
 [T-3697 · Drift relative to a third track](relative-drift.md) · @ormeilu · [#3697](https://github.com/DenisSergeevitch/whales2human/pull/3697). Six forecasts had no paired outcome. Even choosing roles after seeing follow-up left no eligible trio. Measure common turning independently and follow three separated directions continuously.
@@ -484,6 +490,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3568 · Array timing separates mixtures and also splits a single copied train](path-overlap.md). Test verified overlapping sources and measured echo filters on a withheld receiver.
 
 [Forecast credit on two routes](../../experiments/echo-reply/README.md) · A one-whale comparison depends on a single receiver.
+
+[Minimum acoustic transit](../../experiments/recheck-autec-minimum-transit/README.md) · [#5305](https://github.com/DenisSergeevitch/whales2human/pull/5305). Conditional exclusions on the previously assigned Bahamas tracks.
 
 [T-3864 · Adriatic label sensitivity](adriatic-labels.md) · 27/11,041 runs changed on 7/213 days. Under every rule 1,322 sperm whale and 3,962 beaked whale runs kept their labels. Eleven switched species between extreme assignments. Compare timing alone on the stable subset and keep the third deployment out of development. @eugeneasib · [#3864](https://github.com/DenisSergeevitch/whales2human/pull/3864) Review update. At 1.5 s, cleaning changes 27/50 runs with repeated times (54%) and 27/11,041 overall (0.245%). Changes occur on seven of the ten days with repeats. Post hoc review by [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3864#issuecomment-8122511026).
 
@@ -948,6 +956,7 @@ The [T01 surface-run audit](../../experiments/recheck-surface-run-coda/README.md
 | [T02 · Metronome on later dates](metronome-transfer.md) | Seek localized trios with enough history to compare fixed and changing periods. |
 | [T-3237 · First or returning third number](first-or-back.md) | tests whether knowing who called more than seven seconds ago improves return timing. A single March decision carries the advantage outside FORK. Test multiple localized trios within the same conversations. |
 | [T-3118 · A shared echo filter for later arrivals](shared-echo-path.md) · @SeiOkami [#3118](https://github.com/DenisSergeevitch/whales2human/pull/3118) | On matched synthetic pairs the filter scored 200/200 with a fixed path versus 198/200 local correlation, and 50/200 under drift versus 197/200. Bring independent echo and competing-arrival labels from continuous synchronized recordings. |
+| [T-5315 · A missing direct click](missing-direct.md) · [#5315](https://github.com/DenisSergeevitch/whales2human/pull/5315) | Test visibility of direct arrivals and centre accuracy before treating two lag classes as two sources. |
 | [T-2648 · Linear and nearest late reads](late-reads.md) · [#5090](https://github.com/DenisSergeevitch/whales2human/pull/5090) | Both methods gave a larger drop for moving the reads. Does the larger average difference under interpolation survive a larger batch when the pulse and read shifts are also tested separately? |
 | [T-2648 · Local and equal mark weights](pulse-weights.md) · [#4937](https://github.com/DenisSergeevitch/whales2human/pull/4937) | Both sides stayed positive at 10 Hz after second differences. Does fractional sample position explain why local weights increased the contrast? |
 | [T-2648 · Pulse and noise energy](read-energy.md) · [#5109](https://github.com/DenisSergeevitch/whales2human/pull/5109) | The two energy contributions nearly canceled. Does the pulse-noise cross term still dominate with independent noise in the projection? |
