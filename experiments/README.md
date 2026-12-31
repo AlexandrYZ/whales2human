@@ -55237,6 +55237,8 @@ Run from the repository root. Expect 6,216 supported contrasts out of 12,887 can
 
 Match exact catalogue forms and donor years to compare same-clan tempo from elsewhere against local other-clan tempo. On pinned S02 v2, expect 204 supported cells on 75 dates and date-balanced absolute log errors .278827 and .415021.
 
+[T-1298 outside-area follow-up](../theories/current/pacific-outside-tempo.md#replay) · [Frozen plan](recheck-pacific-outside-tempo/plan.md) · [#5288](https://github.com/DenisSergeevitch/whales2human/pull/5288). On pinned S02 v2, expect 34 comparisons on 27 dates, absolute log errors 0.284199 for the nearer other-clan donor and 0.130558 for the farther same-clan donor.
+
 ## Order arrow
 
 [Plan](order-arrow-plan.md) · [analysis](order_arrow.py) · [separate check](order_arrow_check.py) · [result](../theories/failed/order-arrow.md).
