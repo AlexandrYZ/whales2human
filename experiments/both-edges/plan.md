@@ -201,3 +201,17 @@ for signals. Adapt [#5142's target-first search](https://github.com/Serouce/whal
   implementation. Verify score boundaries and input digests. Stop
   after this study. A decisive next test would withhold verified
   arrivals on entirely new multi-receiver encounters.
+
+### Implementation note, 31 December, before matching
+
+The new [contrast guide](../../tools/contrast-check.md) prompted an
+end-to-end synthetic check after the plan commit. We kept the rules.
+In [test.py](test.py) use five marks 10,000 samples apart starting
+at 150,000 and move only the first by 23 on both other dates. Give
+the target intervals 8,000 and 11,000, the second candidate 8,097
+and 10,903. Both choices favour the first candidate with 8,096
+and 10,904. Change just its first interval to 8,097. Old still picks
+that candidate and confirmation abstains. Both cases survive the
+same train, date, flank and middle checks. The decision thresholds
+could pass with broad support and no retained V errors. Sparse
+Norwegian ties would still leave the cost unresolved.

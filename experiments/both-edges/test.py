@@ -60,6 +60,18 @@ def main():
     rows = [dict(dates=("a", "b"), confirm=1), dict(dates=("a", "c"), confirm=0)]
     values = score.fraction(rows, weights)
     assert values[0] == 75 and np.isnan(values[1])
+
+    # Through the actual cone, train and date filters with both sides observed.
+    def recording(r):
+        return marks([r[0]-r[5], *r[:5], r[4]+r[6]])
+
+    for sample, answer in [(both, 1), (after, 0)]:
+        _, pairs = match.match({f: recording(t), g: recording(sample), h: recording(miss)}, {})
+        target, = [dict(zip(match.FIELDS, row)) for row in pairs
+                   if row[0] == "first" and row[1] == f and row[4] == v[2]]
+        verdict = score.vote(*(score.times(target, key) for key in ("target", "one", "two")))
+        assert verdict["passes"] == 0 and verdict["sides"] == 2
+        assert verdict["old"] == 1 and verdict["confirm"] == answer
     print("Boundary and resampling checks passed")
 
 
