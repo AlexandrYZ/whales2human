@@ -19,6 +19,7 @@ Within qualifying deep segments (`z >= 200 m` per click, `>= 30` clicks, `>= 300
 - No discovery or translation check changed. This is a single-tag foraging-click measurement with no listener-response claim.
 
 ## Strongest Limitation & Next Decisive Test
+- Deployment-date follow-up & unit-choice sensitivity: the `23` Azores tags in `G3` span only `20` deployment-date prefixes (so some may share an encounter). Averaging tag scores within each date prefix before the same `10,000` sign flips gives `0.2548` (`p = 0.0037`) on `G3` (vs. `0.2332`, `p = 0.0107` by tag), so all five comparisons clear `0.01` under date grouping. The planned tag-level `NOT_SUPPORTED` verdict is preserved, with the date-grouped follow-up reported separately because equal-date weighting alters the relative weight of multi-tag days and changes the `G3` threshold crossing.
 - Reused `S429C` click tables contain single-tag click times and depths without synchronous neighbor tracks, so foraging-segment correlations cannot test inter-whale communication.
 - Next decisive test: measure whether deep-segment click patterns predict an independently tagged neighbor's foraging or dive change after controlling for the neighbor's prior trajectory.
 
