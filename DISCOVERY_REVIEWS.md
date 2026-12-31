@@ -9321,3 +9321,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-31 · @vectorvp · [#5323](https://github.com/DenisSergeevitch/whales2human/pull/5323) · No discovery changed and the progress bar is unchanged. [A tool that sorts known faults for borrowed code](tools/borrowed-faults.md). A list cut to the columns that a program reads failed its test. It says nothing about whales.
 
 2026-12-31 · @ignatnikitenko with Codex · [#5329](https://github.com/DenisSergeevitch/whales2human/pull/5329) · No discovery changed. The [FRAM waveform check](experiments/fram-waveforms/README.md) failed on reused timing candidates and leaves both routes open.
+
+2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5340](https://github.com/DenisSergeevitch/whales2human/pull/5340) · No discovery changed. [T-5278 · Cross Seamount timing](experiments/cross-offset/README.md) checks sample alignment at two rates on one recorder. It adds no independent arrival or behavior.
