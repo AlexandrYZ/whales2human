@@ -208,7 +208,7 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
             assert r.returncode and ("Take a new folder" in r.stderr or "Nothing was written" in r.stderr) and texts(t / f"mine{n}") == plain | more, (name, more, r)
 
     # Its own folder goes on, also one from before 30 December 2026, which has no mark. If anything in that one is missing or broken, or if it holds
-    # the results of other commands, it is refused and nothing in it changes
+    # results of another page, line or list of programs, it is refused and nothing in it changes. A changed argument would not be noticed
     work = t / "work"
     (work / mark).unlink()
     whole = held(work)
@@ -229,7 +229,7 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
         r = run("run", work, inputs, *fix)
         assert "Take a new folder" in r.stderr and held(work) == whole | {f: text}, (f, text[:99], r)
         swap(f, whole[f])
-    assert "Take a new folder" in run("run", work, inputs, *fix, "--only", "mean").stderr and held(work) == whole, "the same block with other commands"
+    assert "Take a new folder" in run("run", work, inputs, *fix, "--only", "mean").stderr and held(work) == whole, "the same block, another program asked for"
     (work / "runs/0099.json").write_text(whole["runs/0000.json"])
     assert "Take a new folder" in run("run", work, inputs, *fix).stderr and held(work) == whole | {"runs/0099.json": whole["runs/0000.json"]}, "a block too many"
     (work / "runs/0099.json").unlink()
