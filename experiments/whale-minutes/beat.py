@@ -120,7 +120,7 @@ def tell():
     before = v.kind.ne("other") & v.fit.ge(70) & ~v.double
     print(f"In tools/whale_minutes.py: {v.propeller.sum()} propellers, {(before & v.propeller).sum()} of {before.sum():,} whales that would be likely else, {v.paced.sum():,} paced. {wm.minutes().propeller.sum()} of their minutes")
     days = v[before].groupby(["recorder", "day"]).propeller.all()
-    print(f"  {days.sum()} of {len(days):,} days with a likely whale have propellers alone")
+    print(f"  {days.sum()} of {len(days):,} days with a whale that passes the other screens have propellers alone")
     hours = lambda some: len(set(zip(v[some].recorder, v[some].recording.str[:11])) & set(zip(h[h.usable > 0].recorder, h[h.usable > 0].hour)))
     print(f"  {hours(before):,} usable hours have a likely whale with them and {hours(v.likely):,} without")
     of = v[before].groupby("recorder").propeller.agg(["sum", "size"])
