@@ -101,7 +101,47 @@ def contrast(rows):
 
 def remove_each(rows, field):
     group_keys = {(r["ocean"], r[field]) for r in rows}
-    return [contrast([r for r in rows if (r["ocean"], r[field]) != key]) for key in group_keys]
+    return {
+        key: contrast([r for r in rows if (r["ocean"], r[field]) != key])
+        for key in group_keys
+    }
+
+
+def verify_gates(summary, complete, panels, omitted):
+    resolved = [r for r in complete if r["class"] in ("path", "chronological")]
+    counts = Counter(r["class"] for r in complete)
+    n_weeks = len({(r["ocean"], r["week"]) for r in resolved})
+    pooled = panels["All"]
+
+    def verify(name, evidence, passes):
+        assert f"Support gate {name}: {evidence} -> {'PASS' if passes else 'FAIL'}" in summary
+        return passes
+
+    gates = [
+        verify("qualifying tracks", f"{len(resolved)}; need >=10", len(resolved) >= 10),
+        verify("qualifying ocean-weeks", f"{n_weeks}; need >=5", n_weeks >= 5),
+    ]
+    for ocean in ("Atlantic", "Pacific"):
+        n_ocean = sum(r["ocean"] == ocean for r in resolved)
+        gates.append(verify(f"{ocean} qualifying tracks", f"{n_ocean}; need >=3", n_ocean >= 3))
+    atlantic, pacific = panels["Atlantic"], panels["Pacific"]
+    common_sign = (min(pooled, atlantic, pacific) > 0 or max(pooled, atlantic, pacific) < 0)
+    gates.append(verify("direction across oceans",
+                        f"pooled={float(pooled):+.6f}, Atlantic={float(atlantic):+.6f},"
+                        f" Pacific={float(pacific):+.6f}; need common nonzero sign", common_sign))
+    for field, results in omitted.items():
+        n_retained = sum(pooled * omitted_score > 0 for omitted_score in results.values())
+        gates.append(verify(f"ocean-{field} deletions",
+                            f"{n_retained}/{len(results)} retain a nonzero pooled direction",
+                            pooled != 0 and n_retained == len(results)))
+    favored = "path" if pooled > 0 else "chronological" if pooled < 0 else "none"
+    gates.append(verify("favored count above crossed",
+                        f"favored={favored}, path={counts['path']}, chronological={counts['chronological']},"
+                        f" crossed={counts['crossed']}; need favored count > crossed count",
+                        pooled != 0 and counts[favored] > counts["crossed"]))
+    expected = favored.upper() + "_EXCESS" if all(gates) else "INCONCLUSIVE"
+    assert f"Verdict: {expected}" in summary
+    return len(gates)
 
 
 def main():
@@ -118,20 +158,30 @@ def main():
     summary = subprocess.check_output(command, text=True).splitlines()
     complete = [row for row in recounted if row["clear"] == 4]
     groups = {(row["ocean"], row["week"]) for row in complete}
+    panels = {}
     for scope in ("All", "Atlantic", "Pacific"):
         members = complete if scope == "All" else [r for r in complete if r["ocean"] == scope]
         counts = Counter(row["class"] for row in members)
         classes = " ".join(f"{label}={counts[label]}" for label in LABELS)
         value = contrast(members)
+        panels[scope] = value
         assert f"{scope} classes: {classes}" in summary
         assert f"{scope} equal-week contrast: {float(value):+.6f} ({value})" in summary
-    for field in ("week", "deployment"):
-        values = remove_each(complete, field)
+    omitted = {field: remove_each(complete, field) for field in ("week", "deployment")}
+    for field, deletions in omitted.items():
+        values = deletions.values()
         name = f"Omit ocean-{field}: {float(min(values)):+.6f} to {float(max(values)):+.6f};"
         assert any(line.startswith(name) for line in summary)
+        for key, value in deletions.items():
+            count = sum((r["ocean"], r[field]) == key for r in complete)
+            expected = f"  Omit ocean-{field} {' '.join(key)} n={count} contrast={float(value):+.6f} ({value})"
+            assert expected in summary
+    n_gates = verify_gates(summary, complete, panels, omitted)
     counts = Counter(row["class"] for row in complete)
     print(f"Independent integer check passed: {len(recounted)} rows, {len(complete)} four-clear,"
           f" {len(groups)} ocean-weeks, path={counts['path']}, chronological={counts['chronological']}")
+    print(f"Independent support check passed: {n_gates} gates and"
+          f" {sum(len(results) for results in omitted.values())} group deletions")
 
 
 if __name__ == "__main__":

@@ -166,21 +166,34 @@ def verdict(cases, weeks, deployments):
     week_support = len({(case["ocean"], case["week"]) for case in informative})
     ocean_support = Counter(case["ocean"] for case in informative)
     contrast = panel(cases)
-    print("Support:", f"tracks={len(informative)}", f"ocean_weeks={week_support}",
-          *(f"{ocean}={ocean_support[ocean]}" for ocean in OCEANS))
-    if len(informative) < 10 or week_support < 5 or min(ocean_support[o] for o in OCEANS) < 3:
-        return "INCONCLUSIVE"
-    if not contrast:
-        return "INCONCLUSIVE"
-    direction = 1 if contrast > 0 else -1
-    favored = "path" if direction == 1 else "chronological"
+    direction = (contrast > 0) - (contrast < 0)
+    favored = {1: "path", -1: "chronological", 0: "none"}[direction]
     ocean_contrasts = [panel([case for case in cases if case["ocean"] == o]) for o in OCEANS]
-    if any(value * direction <= 0 for value in ocean_contrasts):
-        return "INCONCLUSIVE"
-    if any(value * direction <= 0 for _, _, value in weeks + deployments):
-        return "INCONCLUSIVE"
     counts = Counter(case["class"] for case in cases)
-    return favored.upper() + "_EXCESS" if counts[favored] > counts["crossed"] else "INCONCLUSIVE"
+    week_retained = sum(value * direction > 0 for _, _, value in weeks)
+    deployment_retained = sum(value * direction > 0 for _, _, value in deployments)
+    gates = [
+        ("qualifying tracks", f"{len(informative)}; need >=10", len(informative) >= 10),
+        ("qualifying ocean-weeks", f"{week_support}; need >=5", week_support >= 5),
+        *((f"{ocean} qualifying tracks", f"{ocean_support[ocean]}; need >=3",
+           ocean_support[ocean] >= 3) for ocean in OCEANS),
+        ("direction across oceans",
+         f"pooled={float(contrast):+.6f}, Atlantic={float(ocean_contrasts[0]):+.6f},"
+         f" Pacific={float(ocean_contrasts[1]):+.6f}; need common nonzero sign",
+         all(value * direction > 0 for value in ocean_contrasts)),
+        ("ocean-week deletions", f"{week_retained}/{len(weeks)} retain a nonzero pooled direction",
+         direction != 0 and week_retained == len(weeks)),
+        ("ocean-deployment deletions",
+         f"{deployment_retained}/{len(deployments)} retain a nonzero pooled direction",
+         direction != 0 and deployment_retained == len(deployments)),
+        ("favored count above crossed",
+         f"favored={favored}, path={counts['path']}, chronological={counts['chronological']},"
+         f" crossed={counts['crossed']}; need favored count > crossed count",
+         direction != 0 and counts[favored] > counts["crossed"]),
+    ]
+    for name, evidence, passed in gates:
+        print(f"Support gate {name}: {evidence} -> {'PASS' if passed else 'FAIL'}")
+    return favored.upper() + "_EXCESS" if all(passed for _, _, passed in gates) else "INCONCLUSIVE"
 
 
 def counts_text(cases):
@@ -235,6 +248,8 @@ def main():
         low, high = min(row[2] for row in results), max(row[2] for row in results)
         print(f"Omit {label}: {float(low):+.6f} to {float(high):+.6f};"
               f" largest={' '.join(largest[0])} n={largest[1]} contrast={float(largest[2]):+.6f}")
+        for key, removed, value in results:
+            print(f"  Omit {label} {' '.join(key)} n={removed} contrast={float(value):+.6f} ({value})")
     print("Verdict:", verdict(complete, weeks, deployments))
 
 

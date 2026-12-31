@@ -14,6 +14,23 @@ The [parent finding](../../discoveries/dual-viewpoint-ipi.md) reports that the c
 
 Of 561 tracks, 90 had zero clear readings, 139 had one, 159 had two, and 112 had three. The signed path-minus-time contrast was 0 in 19 equally weighted ocean-weeks and after each week or deployment omission. The largest ocean-week contained 13 tracks (Atlantic 2012-W31). The largest deployment held 24 eligible tracks. The omissions describe sensitivity within this archive. The same whale may contribute several tracks.
 
+## Frozen support gates
+
+The result is **inconclusive**. A qualifying track fits either the persistent-path or shared-time pattern. No gate passed.
+
+| Required by the plan | Observed | Outcome |
+| --- | --- | --- |
+| At least 10 qualifying tracks | 0 | Fail |
+| At least 5 ocean-weeks with qualifying tracks | 0 of 19 scored ocean-weeks | Fail |
+| At least 3 qualifying Atlantic tracks | 0 of 46 four-clear tracks | Fail |
+| At least 3 qualifying Pacific tracks | 0 of 15 four-clear tracks | Fail |
+| A common nonzero sign in the two oceans | Atlantic, Pacific and pooled contrasts all 0 | Fail |
+| Pooled direction retained after each ocean-week deletion | 0 of 19 retain a nonzero sign. All contrasts 0. | Fail |
+| Pooled direction retained after each ocean-deployment deletion | 0 of 8 retain a nonzero sign. All contrasts 0. | Fail |
+| Favored count strictly greater than the crossed-diagonal count | Neither pattern favored. Path 0, time 0, crossed 0. | Fail |
+
+## Diagonal and alternate-band checks
+
 Among the 61 four-clear tracks, 57 agreed on the selected diagonal and 55 agreed on both diagonals. Two selected matches had a clear, disagreeing other diagonal. Of all 172 selected matches, 115 had no clear second diagonal. In the alternate band, both assessable unresolved tracks remained unresolved. Of 20 assessable primary concordances, 19 remained concordant and one became unresolved. The remaining eight unresolved and 31 concordant tracks lacked four clear alternate-band readings.
 
 ## Unresolved cases
@@ -42,4 +59,4 @@ python -I -B experiments/recheck-dual-path-ipi-modes/score.py
 python -I -B experiments/recheck-dual-path-ipi-modes/check.py
 ```
 
-The first scorer was committed before outcomes. The second reconstructs the classes with sorted integer lags and checks all 561 track assignments and the exact grouped and omission comparisons. Run the scorer with `--cases` to recover every classification or abstention as JSON lines. After the first run, the report's UTC diagnostic was corrected to read ISO week from `block_utc` instead of the printed week. As in #4842, three rows differ and fall in development weeks. None have four clear readings. Group assignments and the frozen score were untouched by this diagnostic.
+The first scorer was committed before outcomes. It prints every group deletion and support gate. The second reconstructs the classes with sorted integer lags and checks all 561 track assignments, 27 group deletions and eight gate outcomes. Run the scorer with `--cases` to recover every classification or abstention as JSON lines. After the first run, the report's UTC diagnostic was corrected to read ISO week from `block_utc` instead of the printed week. As in #4842, three rows differ and fall in development weeks. None have four clear readings. Group assignments and the frozen score were untouched by this diagnostic.
