@@ -8743,3 +8743,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-31 · T-89 · @SeiOkami with Codex · [#5349](https://github.com/DenisSergeevitch/whales2human/pull/5349) · No discovery changed. [Next dives after surfacing](theories/failed/sonar-next-dive.md) found +2.22 percentage points (95% component bootstrap 0 to +5.56) for active sonar versus quiet references across 15 reused components. The predicted delay was unsupported and the event-free, silent-first pairs left specificity unresolved.
