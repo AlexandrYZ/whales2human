@@ -1,14 +1,14 @@
 # T-2038 inside the Gulf of Maine · Hunting whales go on hunting when slow clicks begin there too
 
-**At 13 recorders where nobody had asked it, 386 hunting whales changed the time they click by −0.8 points in the minute after slow clicks began (−3.4 to +1.7).** At the entrance to the Gulf, where the finding comes from, it was −1.0 (−2.7 to +0.5). The rule was public before the score, and it was met by all three of its parts. It is an average. It does not show that a listener heard anything.
+**At recorders where nobody had asked it, hunting whales changed the time they click by −0.8 points on average in the minute after slow clicks began (−3.4 to +1.7), in 386 listener cases.** A case is one direction at one beginning, not one whale: they are 372 directions in 214 recordings, 14 of them counted at two beginnings, and one whale may be behind many. 13 deployments were searched, 11 gave cases. At the entrance to the Gulf, where the finding comes from, it was −1.0 (−2.7 to +0.5). The rule was public before the score, and it was met by all three of its parts. It is an average. It does not show that a listener heard anything.
 
 @sergekzhr with Claude Code (Opus 5.6) · [#5253](https://github.com/DenisSergeevitch/whales2human/pull/5253) · 31 December 2026 · [Plan](plan.md), public in [e300859f01](https://github.com/sergekzhr/whales2human/commit/e300859f012ba8f6f8ae6e1557264bf870a752c6) before any listener here was measured · scored once · No person has checked it.
 
-*Slow clicks* are loud clicks of male sperm whales, one every 5 to 8 seconds, thought to be a signal to others. A *listener* is a direction with the usual hunting clicks, more than 15 degrees from every row of slow clicks in the recording. **Closest result:** [T-2038](../../discoveries/slow-click-listeners.md) by @abarsegov, whose program and first rule are used unchanged. No recording is shared.
+*Slow clicks* are loud clicks of male sperm whales, one every 5 to 8 seconds, thought to be a signal to others. A *listener* is a direction with the usual hunting clicks, found after all clicks within 15 degrees of a row of slow clicks are taken out ([what that means](#corrected-after-review)). **Closest result:** [T-2038](../../discoveries/slow-click-listeners.md) by @abarsegov, whose program and first rule are used unchanged. No recording is shared.
 
 ## Result
 
-| [Output](score.txt) | Change, minute after minus minute before | Random moments of the same recordings | Listeners, weeks | Rule |
+| [Output](score.txt) | Change, minute after minus minute before | Random moments of the same recordings | Listener cases, weeks | Rule |
 | --- | --- | --- | ---: | --- |
 | **All** | **−0.8 points (−3.4 to +1.7)** | −1.5 to +3.1 | 386, 81 | inside ±4, as in T-2038: **met** |
 | Steady row of slow clicks | +0.7 (−3.2 to +5.8) | −3.8 to +3.9 | 136, 45 | inside ±8: **met** |
@@ -33,9 +33,20 @@ Made after the score, except the first line ([program](after.py), [output](after
 - **Would silent whales vanish from the list?** We took a minute of clicks away before looking for listeners. 25 of 386 are then no longer found. The test still sees it: with one in ten silent the interval lies below 0 in 98% of 200 trials and the rule is never met. With one in twenty it is met in 5%. These trials start from the real change, which is already slightly below 0, and keep the same whales, so they look better than [the planned ones](power.txt), where one in ten was met in 12%.
 - **Another program:** [check.py](check.py), written from the plan with its own directions, listeners and steps, gives −0.9 (−3.4 to +1.6), +0.7 and +0.5. It has 387 listeners. The extra one lies exactly 15.0 degrees from a row in the rounded table. The same agent wrote both.
 
-**Both places together**, not planned: −1.0 (−2.3 to +0.4) on 1,433 listeners, or −1.0 (−2.2 to +0.1) with the season on which T-2038 made its plan. A small drop of one or two points is not excluded.
+**Both places together**, not planned: −1.0 (−2.3 to +0.4) on 1,433 listener cases, or −1.0 (−2.2 to +0.1) with the season on which T-2038 made its plan. A small drop of one or two points is not excluded.
+
+## Corrected after review
+
+31 December 2026, after [the review](https://github.com/DenisSergeevitch/whales2human/pull/5253) by @DenisSergeevitch and a recount by @cheack with a program of their own, who got the same score. The score and verdict above are the original ones. [Program](review.py), [output](review.txt).
+
+- **Cases, not whales.** This page and the summaries said "386 whales". Counting each of the 372 directions once gives −0.8 (−3.5 to +1.8), and all three parts still pass.
+- **The 15 degrees.** The plan says that a listener is more than 15 degrees from every row. The program of T-2038, which the plan takes unchanged, does something slightly different: it takes out the *clicks* within 15 degrees of a row and then looks for directions among the rest. So the centre of a listener can lie nearer. Three do, at 13.7, 12.1 and 12.4 degrees. Without them: **383 cases, −0.8 (−3.5 to +1.7)**, steady rows +0.7 (−3.1 to +5.8), listeners with a beat +0.6 (−3.9 to +5.4). All three parts pass under either reading.
+- **Other groups than weeks.** With days drawn the range is −3.6 to +1.9, with the four places −2.9 to +2.6. **With the 11 deployments drawn it is −4.6 to +3.7, outside ±4.** So few groups give rough ranges, but the ±4 holds for weeks and days, not for every way to group.
+- **The sound.** [inputs.csv](inputs.csv) now has NOAA's path, the size and the SHA-256 of all 216 recordings, streamed again with the MD5 that T-2859 lists.
 
 ## What it cannot show
+
+- That the average holds at each place. Too few cases for that.
 
 - That slow clicks mean nothing. A turn, a dive, a later answer, or whales that were silent are not tested.
 - Who called, how far away, and whether the listener heard it. A beat makes a sperm whale likely, nobody saw one.
@@ -56,6 +67,8 @@ python3 gulf.py power                  # 1,000 made-up studies a row
 python3 gulf.py clicks "$D"            # 10 GB streamed in two minutes, only click times kept
 python3 gulf.py table "$D"             # cases.csv again
 python3 check.py "$D"                  # the second program
+python3 review.py                      # after the review: cases, 15 degrees, other groups
+python3 review.py hash                 # inputs.csv, 10 GB streamed
 python3 after.py "$D"                  # with silence planted in the clicks
 ```
 

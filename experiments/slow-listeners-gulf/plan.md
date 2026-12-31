@@ -74,3 +74,7 @@ So a yes speaks against one listener in five falling silent, and against three i
 - That a listener heard the slow clicks, how far away the caller was, or who either whale is.
 - A turn, a dive, a change of pace, an answer later than two minutes, or whales that stop while as many others begin.
 - A steady beat makes a sperm whale likely. Nobody saw one.
+
+---
+
+**Note after the score, 31 December 2026.** The plan above is as frozen. Rule 1 says that a listener is a direction more than 15 degrees from every row. `slow.py`, which the rule takes unchanged, takes out the clicks within 15 degrees of a row before it looks for directions, so a listener's centre can be nearer. This was so for 3 of 386 cases. The [result page](README.md#corrected-after-review) gives the count under both readings.
