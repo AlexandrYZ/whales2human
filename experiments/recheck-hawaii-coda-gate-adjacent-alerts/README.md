@@ -15,7 +15,19 @@ The [frozen plan](plan.md) preserves the raw candidate supply in every covered m
 
 Among primary pairs, 417 had an alert on one side and 8,429 had none. The 1,999 whole allocations gave a central reference range of 126–158 pairs and an upper-tail diagnostic of 0.6110. This range describes the allocation model on these minutes. Place deletions gave −1.33 to +0.45 pairs per 100. The largest contributing place (7, with 96 alert minutes) had 32 pairs against 29.80 expected, and removing it gave −1.33 per 100. Place 11 had 28 against 31.44 and its removal gave +0.45 per 100. The score prints all 27 places and their deletions.
 
-From 10,570 published minutes, 34 nominal minutes overlapped other minutes on the same ship and were excluded. Among the remaining sorted rows, 50 same-ship steps were interrupted by missing contiguous coverage. In the ordered pair checks, 357 pairs crossed source units, 167 changed species signature, and 974 otherwise eligible pairs crossed a ten-minute boundary. The primary comparison excludes those edges. No edge crossed a place after the coverage guard. The optional ledger retains the source row numbers of exclusions and misses.
+## From published candidates to paired minutes
+
+| Stage | Distinct listed minutes | Minutes with at least one passing candidate | Passing candidates |
+| --- | ---: | ---: | ---: |
+| Published frame | 10,570 | 411 | 616 |
+| Excluded for same-ship overlap | 34 | 2 | 3 |
+| After overlap exclusions | 10,536 | 409 | 613 |
+| Endpoint of a primary pair | 10,434 | 406 | 608 |
+| Endpoint of a pair with ten-minute boundaries restored | 10,505 | 409 | 613 |
+
+A minute can hold several passing candidates and can belong to two adjacent pairs. Count each eligible alert minute once in the excess denominator. After overlap screening, 102 listed minutes have no eligible primary pair, including three alert minutes with five passing candidates. Restoring boundaries adds 71 distinct endpoint minutes and recovers all three of those alert minutes. The remaining 31 listed minutes without a restored pair hold no passing candidates. All 10,536 covered minutes still supply candidate slots and retained totals for their strata.
+
+Among the remaining sorted rows, 50 same-ship steps were interrupted by missing contiguous coverage. In the ordered pair checks, 357 pairs crossed source units, 167 changed species signature, and 974 otherwise eligible pairs crossed a ten-minute boundary. The primary comparison excludes those edges. No edge crossed a place after the coverage guard. The optional ledger retains the source row numbers of exclusions and misses.
 
 ## Source and limits
 
@@ -32,4 +44,4 @@ python -I -B experiments/recheck-hawaii-coda-gate-adjacent-alerts/score.py
 python -I -B experiments/recheck-hawaii-coda-gate-adjacent-alerts/check.py
 ~~~
 
-Expect `PRIMARY edges=8986 observed=140 expected=141.920228`, `RESTORED edges=9960 observed=159 expected=156.495532` and `VERDICT NOT_SUPPORTED`. The independent reader builds edges by timestamp lookup, computes expectations as exact fractions from sequential nonselection probabilities and replays the allocation diagnostic with slot ranges. It agrees on the guard counts, paired outcomes, place deletions and verdict. To inspect exclusions and every scored pair, optionally run the scorer with `--ledger ../private/coverage.csv` from a worktree alongside an existing private directory, choosing a new filename if that file exists.
+Expect `PRIMARY edges=8986 observed=140 expected=141.920228`, `RESTORED edges=9960 observed=159 expected=156.495532` and `VERDICT NOT_SUPPORTED`. The scorer prints the four frame and endpoint counts above as `FLOW` lines. The independent reader builds edges by timestamp lookup, computes expectations as exact fractions from sequential nonselection probabilities and replays the allocation diagnostic with slot ranges. It prints `COVERAGE FLOW CHECK PASS` after checking the coverage counts, paired outcomes, place deletions and verdict. To inspect exclusions and every scored pair, optionally run the scorer with `--ledger ../private/coverage.csv` from a worktree alongside an existing private directory, choosing a new filename if that file exists.

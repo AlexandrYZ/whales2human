@@ -80,12 +80,24 @@ def build():
     omissions["coverage_breaks"] = len(lookup) - len({ship for ship, _ in lookup}) - exact_steps
     omissions["overlapping_minutes"] = len(rows) - len(lookup)
     omissions["primary_edges"] = len(primary)
-    return places, lookup, cells, omissions, primary, boundary
+    stages = {
+        "published": [minute[-1] for ship_minutes in groups.values() for minute in ship_minutes],
+        "after_overlap": [minute[-1] for minute in lookup.values()],
+    }
+    for stage, edges in (("primary_endpoints", primary), ("restored_endpoints", primary + boundary)):
+        endpoints = {key for left, right in edges for key in (left, right)}
+        stages[stage] = [lookup[key][-1] for key in endpoints]
+    return places, lookup, cells, omissions, primary, boundary, stages
 
 
 def audit(result):
-    places, lookup, cells, omissions, primary, boundary = build()
+    places, lookup, cells, omissions, primary, boundary, stages = build()
     assert all(omissions[key] == value for key, value in result["coverage"].items())
+    for stage, passes in stages.items():
+        positive = [kept for kept in passes if kept]
+        assert result["coverage_flow"][stage] == {
+            "minutes": len(passes), "alert_minutes": len(positive), "passing_candidates": sum(positive),
+        }
     occupancy = {cell: (sum(lookup[key][1] for key in keys), sum(lookup[key][2] for key in keys))
                  for cell, keys in cells.items()}
 
@@ -165,6 +177,7 @@ def audit(result):
     assert result["diagnostic"] == {"low": draws[49], "high": draws[1949], "tail": (1 + tail_count) / 2000}
     print(f"INDEPENDENT CHECK PASS: edges={len(primary)} observed={observed} "
           f"expected={float(expected):.6f} places={len(places)} verdict={verdict}")
+    print("COVERAGE FLOW CHECK PASS")
 
 
 if __name__ == "__main__":

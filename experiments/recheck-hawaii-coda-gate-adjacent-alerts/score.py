@@ -129,6 +129,12 @@ def summarize(edges, totals):
             "excess": 100 * (observed - expected) / alert_minutes if alert_minutes else None}
 
 
+def count_minutes(minutes):
+    return {"minutes": len(minutes),
+            "alert_minutes": sum(minute.retained > 0 for minute in minutes),
+            "passing_candidates": sum(minute.retained for minute in minutes)}
+
+
 def allocation_diagnostic(strata, totals, edges, observed):
     rng = random.Random(1764)
     cells = []
@@ -149,6 +155,13 @@ def allocation_diagnostic(strata, totals, edges, observed):
 
 def analyze(minutes, ledger):
     covered, edges, restored, coverage = edges_and_coverage(minutes, ledger)
+    all_edges = edges + restored
+    coverage_flow = {
+        "published": count_minutes(minutes),
+        "after_overlap": count_minutes(covered),
+        "primary_endpoints": count_minutes({minute for edge in edges for minute in edge}),
+        "restored_endpoints": count_minutes({minute for edge in all_edges for minute in edge}),
+    }
     strata = defaultdict(list)
     by_place = defaultdict(list)
     for minute in covered:
@@ -172,8 +185,8 @@ def analyze(minutes, ledger):
         verdict = "SUPPORTED"
     else:
         verdict = "NOT_SUPPORTED"
-    return {"coverage": coverage, "primary": primary, "places": places,
-            "deletions": deletions, "restored": summarize(edges + restored, totals),
+    return {"coverage": coverage, "coverage_flow": coverage_flow, "primary": primary, "places": places,
+            "deletions": deletions, "restored": summarize(all_edges, totals),
             "diagnostic": allocation_diagnostic(strata, totals, edges, primary["observed"]),
             "verdict": verdict}
 
@@ -183,6 +196,8 @@ def print_summary(result):
         return "NA" if value is None else f"{value:+.6f}"
 
     print("COVERAGE " + " ".join(f"{key}={value}" for key, value in result["coverage"].items()))
+    for stage, counts in result["coverage_flow"].items():
+        print(f"FLOW {stage} " + " ".join(f"{key}={value}" for key, value in counts.items()))
     for key in ("primary", "restored"):
         part = result[key]
         print(f"{key.upper()} edges={part['edges']} observed={part['observed']} expected={part['expected']:.6f} "
