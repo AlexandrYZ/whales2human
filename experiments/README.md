@@ -907,6 +907,8 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T-2930 · Forward pace forecast coverage](../theories/failed/forward-pace-file-coverage.md) · [Plan](recheck-forward-pace-file-coverage/plan.md) · Replay the pinned file inventories and pace decisions to find recording witnesses in 37/45 no-pace-row windows.
 
+[#5061](https://github.com/DenisSergeevitch/whales2human/pull/5061) · [T-2930 · Pair average and pace gap](../theories/failed/paired-pace-order.md#replay) · [Plan](paired-pace-order/plan.md). Run `python3 -IB experiments/paired-pace-order/score.py` then `python3 -IB experiments/paired-pace-order/check.py`. Expect 15 joint returns in 167 reciprocal pairs and a loss of 0.167 points from narrowing the gap alone.
+
 
 [T-3423 · Earlier BLE models against the AR40 bearings](ble-departure-models/README.md) · [Plan](ble-departure-models/plan.md). The median error fell from 20.41° at the reported reference to 8.21° with the ship shift and 4.52° with the anchored projection. The required 5° advantage failed.
 

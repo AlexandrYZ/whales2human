@@ -108,6 +108,8 @@ On the reused T-2911 click records, the retrospective hunt-start flag gave 16 hi
 
 [A smaller weight learned in 2022](../failed/pace-weight.md) raised error from 13.02 to 13.75 on 101 later matches. On those links every positive weight up to a fifth lost. Changing three links allowed a small gain near zero weight.
 
+[Both tracks returned in the same file](../failed/paired-pace-order.md) for only 15 of 167 reciprocal pairs. On those 15 the full change saved 0.183 points, while narrowing the predicted gap alone cost 0.167. Which tracks return together is unknown at forecast time.
+
 On 93 cases with both earlier and later matches, the other track helped estimate the past more than the future. [Removing the earlier match from local history](../failed/pace-time-direction.md) slightly widened the gap (1.011 to 1.084 points). The matches still depend on which tracks were heard again.
 
 [Forward pace follow-up](../failed/forward-pace-file-coverage.md). The published recording manifests attest a file start in 37 of 45 forecast windows with no later pace row. Sampled files alone cannot show whether the proposed listener continued hunting.

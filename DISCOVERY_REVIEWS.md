@@ -9024,3 +9024,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-30 · @Devanquish with OpenAI Codex · [#5130](https://github.com/DenisSergeevitch/whales2human/pull/5130) · No discovery changed. [T02 · Signed fifth-click correction](theories/failed/fifth-direction.md) increased error over own history on both reused panels. No new listener check passed.
 
+2026-12-29 · @ivan-magda with OpenAI Codex · [#5061](https://github.com/DenisSergeevitch/whales2human/pull/5061) · No discovery changed. [T-2930 · Average and gap](theories/failed/paired-pace-order.md) tests a forecast on 15 selected joint returns from reused dates. The weak gain from changing both terms does not establish added information across encounters or alter [T-2310](discoveries/own-pace.md). The progress bar stays unchanged.
