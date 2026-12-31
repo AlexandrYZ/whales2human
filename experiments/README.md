@@ -65828,6 +65828,8 @@ In `commands.csv` the columns `repaired` and `check` say how the output compares
 
 ## T-2815 Sparrow control
 
+[#5282 follow-up on reply retiming](recheck-sparrow-reply-retiming/README.md) · 639 matched cues, early excess unresolved.
+
 [Result](../theories/current/sparrow-control.md) · [plan](sparrow-control/plan.md) · [program](sparrow-control/score.py) with [two faster steps](sparrow-control/fast.py) ([same results](sparrow-control/same.txt)), [invented birds](sparrow-control/made-up.txt), [output](sparrow-control/output.txt) · after the score: [own code](sparrow-control/check.py) ([output](sparrow-control/check.txt)), [dates and birds](sparrow-control/after.py) ([output](sparrow-control/after.txt)), [T-465](sparrow-control/edge.py) ([output](sparrow-control/edge.txt)) · reviewer: [second program](sparrow-control/review_check.py) ([output](sparrow-control/review_check.txt)), [attacks](sparrow-control/review_attack.py) ([output](sparrow-control/review_attack.txt)) · after the review: [corrections](sparrow-control/corrections.py) ([output](sparrow-control/corrections.txt)). Python 3.14, NumPy 2.5, SciPy 1.18, pandas 3.1.
 
 `$B` is a folder with the two CSV files of [S2815J](../SOURCES.md#s2815j-java-sparrows-alone-and-face-to-face), `$W` the table of [S19A](../SOURCES.md#s19a-retagged-deployment), `$O` an empty folder, all outside the repository. The programs stop if a [checksum](sparrow-control/inputs.sha256) differs.
