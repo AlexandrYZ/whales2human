@@ -6,7 +6,7 @@
 
 - **First filter, 98 ship recordings: not passed.** Three of four marks hold. The fourth asked that at most half of the lines that are not the whale's are left. It was 59 of 100.
 - **Mended filter, 39 new recordings with a ship within 1 km: passed, all four marks.** Of 5,561 known whale lines the finder has 4,673 instead of 4,546. Of the lines that harmful ships add 46 of 100 are left.
-- **The gain is small,** 2.3 of 100 known lines (0.5 to 4.4). Most ships do not trouble the finder, and in 13 of the 39 recordings the filter hears no engine at all.
+- **The gain is small,** 2.3 of 100 known lines (0.5 to 4.4). Most ships do not trouble the finder. In 13 of the 39 recordings the filter hears no engine, but 12 of these add nothing: 2.0 other lines in a mix, as without any ship (2.1). The thirteenth is one of the eight that harm.
 - **The mark on the ship's lines held narrowly.** It allowed 50 of 100. Without one or the other ship it would be 39 to 53.
 - **Nothing here is about what whales do.** It is a test of a tool.
 
@@ -89,4 +89,4 @@ GitHub's own list of pushes shows the times: `gh api "repos/Tenischev/whales2hum
 - **The ships and the directions:** @lemonleks ([T-3158](../tools/whale-north.md)). They also found [propellers among the whales](../tools/whale-minutes.md#some-are-the-propeller-of-a-ship) of the common tables by another way, from the times of the clicks. Use their flag for whales that are already in the tables. Our filter is for sound that nobody has read yet.
 - **The sound:** ADEON, University of New Hampshire and JASCO Applied Sciences ([SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)).
 - **The order,** engine first and clicks after, and the hint that a near engine has an echo of its own, are @Tenischev's.
-- **Next:** hear the engines that it misses, made on this sound, which is known now.
+- **Next:** the filter in front of the finder on sound where ships and whales are both real, not laid in.
