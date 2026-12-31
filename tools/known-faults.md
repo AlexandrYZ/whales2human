@@ -1,6 +1,6 @@
 # T-3171 · What is already known to be wrong in these recordings?
 
-**73 faults that 34 people found in the recordings and tables used here, [in one list](known-faults.csv), each with what to do about it and the page that shows it.** A [lookup](known_faults.py) prints those that concern your plan, your program or one tag. Most of them look like behaviour: a tag that has come off and floats up is a slow ascent, a table that skips the calls at the surface is a silence, a recording stored twice is a second whale.
+**The faults that people here found in the recordings and tables, [in one list](known-faults.csv), each with what to do about it and the page that shows it.** A [lookup](known_faults.py) prints those that concern your plan, your program or one tag. Most of them look like behaviour: a tag that has come off and floats up is a slow ascent, a table that skips the calls at the surface is a silence, a recording stored twice is a second whale.
 
 @sergey-nechaev · [#3171](https://github.com/DenisSergeevitch/whales2human/pull/3171) · by Claude Code (Opus 5.6). The faults were found by the people in the last column of the list. No result about whales.
 
@@ -44,4 +44,4 @@ On 26 December 2026 we ran the lookup over the pages, programs and log rows of a
 
 ## Tools beside it
 
-[s06.py](s06.md) opens the movement files with three of these faults mended. [affected.py](affected.md) asks the other way round: which studies did one fault touch? [check_corpus_hygiene.py](corpus-hygiene.md) counts odd rows in your copy of a coda table.
+[s06.py](s06.md) opens the movement files with three of these faults mended. [affected.py](affected.md) asks the other way round: which studies did one fault touch? [check_corpus_hygiene.py](corpus-hygiene.md) counts odd rows in your copy of a coda table. [answer_faults.py](answer-faults.md) is an optional diagnostic for programs that name these tables.
