@@ -69,10 +69,25 @@ def main(click_file, archive):
                     assert value == beats.inspect(clocks[b], (start, end), zero, issue, shift)
                     return value
 
+                if shift == 0 and b == "199a":
+                    rel = arrays[b] - 1000*(t-zero)
+                    print("coverage", b, j, bool(rel[0] <= 0 <= rel[-1]),
+                          np.count_nonzero((rel >= 1000*(runs[j-1][0]-t)) & (rel < 0)),
+                          np.count_nonzero((rel >= -15000000) & (rel < 0)),
+                          bool(np.any((rel >= 0) & (rel <= 15000000))))
                 case = result(j)
                 counts[b, str(case) if isinstance(case, str) else "valid"] += 1
                 for (tag, k), *_ in candidates:
                     control = result(k)
+                    if shift == 0 and (b, j, k) in (("199c", 153, 104), ("182a", 12, 11)):
+                        for m in (j, k):
+                            issue = t + runs[m-1][0]-runs[j-1][0]
+                            rel = arrays[b] - 1000*(issue-zero)
+                            past = rel[rel < 0][-6:]
+                            period = median(np.diff(past))
+                            delay = (rel[rel >= 0][:2]-past[-1])/period
+                            print("lateness", b, m, "%.2f %.2f" %
+                                  (delay[0]-1.5, delay[1]-2.5))
                     if isinstance(case, tuple) and isinstance(control, tuple):
                         choices.append(((tag, k), case[0], control[0]))
                 options.append(choices)
