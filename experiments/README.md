@@ -70302,6 +70302,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4852 · Interval CV vs. total duration in 6-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-6click-cv-vs-duration.md) · [Frozen plan](s782m-6click-cv-vs-duration/plan.md) · [Score](s782m-6click-cv-vs-duration/score.py) · [Independent check](s782m-6click-cv-vs-duration/check.py) · [PR #4852](https://github.com/DenisSergeevitch/whales2human/pull/4852)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-6click-cv-vs-duration/score.py --self-test
+python3 experiments/s782m-6click-cv-vs-duration/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-6click-cv-vs-duration.json"
+python3 experiments/s782m-6click-cv-vs-duration/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-6click-cv-vs-duration.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.3913` (`p=0.0021`, `18` units, `194` items), `CHECK_PASS max_diff=5.551e-17`.
+
 ### T-4832 · Segment click rate vs. median depth in deep foraging segments (S429C) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s429c-seg-crate-vs-depth-med.md) · [Frozen plan](s429c-seg-crate-vs-depth-med/plan.md) · [Score](s429c-seg-crate-vs-depth-med/score.py) · [Independent check](s429c-seg-crate-vs-depth-med/check.py) · [PR #4832](https://github.com/DenisSergeevitch/whales2human/pull/4832)
