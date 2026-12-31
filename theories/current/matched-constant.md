@@ -66,6 +66,8 @@ We checked this **only on the 32 prespecified blocks**, starting with block zero
 
 The upper group supplied 96.83% of the subset gain on 6.10% of its histories. The subset gain exceeds the full estimate. These descriptive figures cannot establish the share on the whole sample or the gain from changing only one weight in a new test.
 
+The 67.03% upper share in [#5411](https://github.com/ivanbaluta/whales2human/blob/0e8440ec19fc9d89f8edc0940cee95f26dae138a/theories/current/both-weights.md) answered a different question. It measured the drop in mean squared error from averaging an existing pair of weights across training runs, using all eligible histories. Here the baseline is an averaged constant, the score is RMSE and the breakdown covers 32 blocks. Subtracting the two percentages would have no useful interpretation.
+
 ## Limits and next test
 
 The intervals cover new test noise conditional on the original fitted values. The study compares two fixed rules at a shift of 0.45 and a true correlation of 0.5. It cannot establish that 0.580 is optimal. This [T-2648](../../discoveries/click-imprint.md) calibration test measured no click matches, caller assignments or listener behavior.
