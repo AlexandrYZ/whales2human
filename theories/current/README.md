@@ -190,6 +190,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Estimating the mean of four seconds of noise](noise-mean.md) · [#5151](https://github.com/DenisSergeevitch/whales2human/pull/5151) · @ivanbaluta. At 0.7, using the known zero mean raised the estimate from 0.65256 to 0.69051 on 1,024 synthetic records. It removed 80.0% of the shortfall. Can the previous ten seconds supply the mean when the true one is unknown?
 
+[T-2648 · Dropping older noise under large shifts](large-shifts.md) · [#5234](https://github.com/DenisSergeevitch/whales2human/pull/5234) · @ivanbaluta. At large imposed shifts, dropping older noise reduced simulated RMSE by 0.722% just below the cutoff and 0.615% just above it. Test whether direction agreement between two parts of the history helps choose a weight without knowing the shift.
+
 [T-2648 · Choosing the noise window](select-window.md) · [#5212](https://github.com/DenisSergeevitch/whales2human/pull/5212) · @ivanbaluta. A cutoff of 0.14 on the observed mean gap divided by residual scale beat both fixed windows at 0.3. At 0.5 the gain over ten seconds remains uncertain. Retest against ten seconds at 0.5 on new records with the cutoff fixed.
 
 [T-3901 · Which hunting clicks must be heard?](collision-coverage.md) With delays varying each minute, a mask of all close marks takes at most 1,449/8,603 in any direction. A post-click-only mask at 0.5 s leaves 8,983 of 18,053 potential triggers. Measure arrivals and availability inside the 15 ms windows.
