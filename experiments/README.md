@@ -13110,6 +13110,13 @@ verification and date-plus-name verification. No manual selection.
 python3 -IB experiments/tag-clock/check.py audio s19a.csv clall.txt s01.csv
 ```
 
+[T-5418 · Eight peaks and a surface echo](paired-surface-lags/README.md) · [Plan](paired-surface-lags/plan.md) · [#5418](https://github.com/DenisSergeevitch/whales2human/pull/5418). Test all 28 pairings in the original stereo file. Expect 24 time and four lag exclusions under the stated assumptions. The optional second command checks the moving tag and fitted alternatives. Supply the [pinned files](paired-surface-lags/inputs.sha256) locally.
+
+```sh
+python3 -IB experiments/paired-surface-lags/check.py /data/1378.wav
+python3 -IB experiments/paired-surface-lags/examples.py /data/1378.wav /data/sw15_061bprh10.mat /data/s19a.csv
+```
+
 [One speaker, four hydrophones](mirror-angle/README.md) · [pressure-only votes](mirror-angle/echo.py) · [voltage check](mirror-angle/truth.py). The omitted receiver test missed 24 of 40 measurable gaps on the last playback.
 
 [Results and exact replay](pulse-path.md#replay) · [Plans and failures](pulse-path-plan.md)

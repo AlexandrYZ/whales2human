@@ -1660,6 +1660,8 @@ Reviewed 2026-12-26 in [#3303](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @wargoblin with OpenAI Codex · [#5353](https://github.com/DenisSergeevitch/whales2human/pull/5353) · No discovery changed. [T-5353 · Two rhythms and another tag’s clock](theories/current/tag-clock.md) shows a conditional timing distinction on one reused day. Timing errors can erase it and the caller remains unknown.
 
+2026-12-31 · @wargoblin with OpenAI Codex · [#5418](https://github.com/DenisSergeevitch/whales2human/pull/5418) · No discovery changed. [T-5418 · Eight peaks and a surface echo](theories/current/paired-surface-lags.md) excludes one echo model conditionally on one reused clip. A single emitter can fit the times and lags. The strength of missing paths is uncalibrated and no caller or listener is assigned.
+
 *Reviewed 2026-12-23 in [#1993](https://github.com/DenisSergeevitch/whales2human/pull/1993). No discovery changed and the progress bar is unchanged. [Lying on a side to look sideways](theories/current/roll-to-look.md): a planned test passed at a modest size. Movement and echolocation, no call between whales.*
 
 *Reviewed 2026-12-23 in [#1985](https://github.com/DenisSergeevitch/whales2human/pull/1985). No discovery changed and the progress bar is unchanged. [A long call to begin with](theories/current/long-hello.md): a planned prediction held on one new set of the same clan, failed on another and failed for the Mediterranean. A planned test on listeners found nothing. PATTERN and LISTENER stay at their levels.*
