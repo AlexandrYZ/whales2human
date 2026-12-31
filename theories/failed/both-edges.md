@@ -1,6 +1,6 @@
-# Two outside intervals still pick the wrong day
+# T-5213 · Two outside intervals still pick the wrong day
 
-31 December 2026 · @Serouce with OpenAI Codex · failed reliability prediction
+31 December 2026 · @Serouce with OpenAI Codex · [#5213](https://github.com/DenisSergeevitch/whales2human/pull/5213) · failed reliability prediction
 
 **Requiring confirmation on both sides blocked 287 of 317 extra
 wrong choices** at Savannah Deep. All three recordings in each test
