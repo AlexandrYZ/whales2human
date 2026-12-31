@@ -43,8 +43,8 @@ DOUBT = ("s19a-133b-focal", "coda-loudness-label", "coda-ipi-of-others", "coda-s
 OTHERWISE = {                                                      # a second way, for a program that deals with the fault itself and does it like this
     "s19a-joined-codas": "if the rows are left out",
     "coda-second-tag": "if of the two rows the one from the tag with fewer rows is left out",
-    "coda-two-wearers": "if the rows stay and another whale made them",
-    "coda-after-tag-off": "if the rows stay and another whale made them",
+    "coda-two-wearers": "if the rows stay and only their caller changes",
+    "coda-after-tag-off": "if the rows stay and only their caller changes",
     "s19a-133b-focal": "if the tag is left out",
 }
 EITHER = tuple(f for f in OTHERWISE if f != "s19a-joined-codas")   # both ways are right, so the fault is settled if one of them changes nothing
@@ -205,12 +205,13 @@ def pulses(rows):
         r.update({n: repr(float(r[n]) * 1.1) for n in names if r["Whale"] != "1" and r[n] not in ("", "0", "0.0")})
 
 
-def another_whale(lines):
-    """whale 2 made these codas of the wearer"""
+def another_caller(lines):
+    """these codas get another caller: whale 2 in place of the wearer, and the wearer in place of any other whale"""
     def change(rows):
+        own = {r["Tag"]: r["IDN"] for r in rows if r["Whale"] == "1"}
         for r in rows:
             if r["from"] in lines:
-                r.update(Whale="2", Focal="0.0", IDN="0")
+                r.update(dict(Whale="2", Focal="0.0", IDN="0") if r["Whale"] == "1" else dict(Whale="1", Focal="1.0", IDN=own.get(r["Tag"], "0")))
     return change
 
 
@@ -250,8 +251,8 @@ def changes(rows):
         "coda-two-dates": [two_dates],
         "coda-second-tag": [without(pairs.second("S19A")), without(fewer(rows, links))],
         "s19a-hour-early": [hour_early],
-        "coda-two-wearers": [without(both), another_whale(both)],
-        "coda-after-tag-off": [without(late), another_whale({n for n in late if at[n]["Whale"] == "1"})],
+        "coda-two-wearers": [without(both), another_caller(both)],
+        "coda-after-tag-off": [without(late), another_caller(late)],
         "coda-numbers-restart": [numbers_restart],
         "s19a-133b-focal": [a_wearer, lambda rows: [r for r in rows if r["Focal"]]],
         "coda-loudness-label": [wearer],

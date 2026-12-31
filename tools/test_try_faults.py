@@ -264,9 +264,9 @@ class TheRepairs(unittest.TestCase):
         self.assertEqual([(r["Whale"], r["Focal"], r["IDN"]) for r in self.rows[:3]], [("2", "0.0", "0"), ("1", "1.0", "5"), ("2", "0.0", "0")])
         self.assertEqual(self.rows[4]["Whale"], "3")
 
-    def test_codas_of_the_wearer_that_another_whale_made(self):
-        t.another_whale({2, 4})(self.rows)
-        self.assertEqual([(r["Whale"], r["Focal"], r["IDN"]) for r in self.rows], [("2", "0.0", "0")] * 4 + [("3", "0.0", "0"), ("1", "1.0", "5"), ("2", "0.0", "0"), ("3", "0.0", "0")])
+    def test_another_caller_for_some_codas(self):
+        t.another_caller({2, 4, 6})(self.rows)
+        self.assertEqual([(r["Whale"], r["Focal"], r["IDN"]) for r in self.rows], [("2", "0.0", "0")] * 4 + [("1", "1.0", "5"), ("1", "1.0", "5"), ("2", "0.0", "0"), ("3", "0.0", "0")])
 
     def test_of_two_rows_the_one_from_the_tag_with_fewer_rows(self):
         self.assertEqual(collections.Counter(r["Tag"] for r in self.rows), {"sw078a": 5, "sw061b": 3})
@@ -349,13 +349,14 @@ print(len(days), "codas")
 
     def test_a_fault_about_the_caller_is_settled_for_a_program_that_does_not_use_the_caller(self):
         """The first way leaves the rows out, so every program that counts rows changes. The second leaves them and changes only their caller"""
-        ways = {f: [t.without({2, 4}), t.another_whale({2, 4})] for f in ("coda-two-wearers", "coda-after-tag-off")}
-        for what, settled in (("r['nClicks'] == '3'", True), ("r['Whale'] == '1'", False), ("r['Focal'] == '1.0'", False), ("r['IDN'] == '5'", False)):
+        ways = {f: [t.without({2, 4, 6}), t.another_caller({2, 4, 6})] for f in ("coda-two-wearers", "coda-after-tag-off")}
+        for what, settled in (("r['nClicks'] == '3'", True), ("r['Whale'] == '1'", False), ("r['Focal'] == '1.0'", False), ("r['IDN'] == '5'", False),
+                              ("r['Whale'] == '3'", False)):
             program = self.program(f"print(sum({what} for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'))), 'codas')")
             with self.subTest(what):
                 text = self.main("--only", ",".join(ways), program, self.table, **ways)
                 self.assertEqual([answer_faults.answered(f, text) for f in ways], [settled] * 2)
-                self.assertEqual("if the rows stay and another whale made them, nothing changes" in text, settled)
+                self.assertEqual("if the rows stay and only their caller changes, nothing changes" in text, settled)
 
     def test_a_second_way_that_is_not_as_good_is_shown_and_settles_nothing(self):
         program = self.program("print(len(open(sys.argv[1], encoding='utf-8').readlines()) - 1, 'codas')")
