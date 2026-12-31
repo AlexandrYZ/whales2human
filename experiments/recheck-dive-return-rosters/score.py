@@ -345,9 +345,15 @@ def self_test():
     sightings = {(d, "1"): [(a, x)], (d, "2"): [(b, y)]}
     assert count_adults("1.00") == 1 and count_adults("0") is None and count_adults("1+") is None
     assert outcome(c, groups, sightings, .5)[0] == "excluded"
+    mate = Case(d, c.names, c.flukes, c.returns, True, True)
+    agreement = summary([(mate, "documented"), (c, "excluded")])
+    assert agreement["bound_pp"] == [100.0, 100.0]
     q = Photo(3, d, 30.2, "", "a", "A", "A", False, 1)
     groups[d, x].append(q)
-    assert outcome(c, groups, sightings, .5)[0] == "one_way"
+    label, _ = outcome(c, groups, sightings, .5)
+    assert label == "one_way"
+    divergence = summary([(mate, "documented"), (c, label)])
+    assert divergence["original_pp"] == 100.0 and divergence["bound_pp"] == [0.0, 100.0]
     assert outcome(c, groups, sightings, 0)[0] == "excluded"
     sightings[d, "1"].append((a, y))
     assert outcome(c, groups, sightings, 0)[0] == "one_way"

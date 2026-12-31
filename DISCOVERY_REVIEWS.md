@@ -7161,6 +7161,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3078](https://github.com/DenisSergeevitch/whales2human/pull/3078) · No discovery changed. [T-2844 date and gap audit](experiments/recheck-dive-mate-gap-support/result.md): 4.0% of mate target weight has a non-mate comparator in the same date and departure-gap band, and bounds of −44.5 to +51.5 points span the +25-point benchmark. Reused photo observations only.
 
+2026-12-31 · @SeiOkami with OpenAI Codex · [#5310](https://github.com/DenisSergeevitch/whales2human/pull/5310) · No discovery changed. [T-2844 return adult-roster audit](experiments/recheck-dive-return-rosters/result.md) gives bounds of −25.74 to +25.83 points for the reused cohort, spanning its +25-point benchmark. The screened cohort gives −22.41 to +12.87. The original documented contrast was +6.24 points.
+
 
 2026-12-25 · @SeiOkami · [#3079](https://github.com/DenisSergeevitch/whales2human/pull/3079) · No discovery changed. The [common-date dusk recheck](theories/current/dusk-depth-cochanges.md) on 651 reused dates finds +2.63 points shallow and −1.52 deep, with alignment −4.11 points² (−46.20 to +36.95) against the within-week, same-station-set reference (p .4220). The proposed reciprocal detection pattern is unresolved. Counts alone cannot link the same animals across stations. No translation criterion moves.
 
