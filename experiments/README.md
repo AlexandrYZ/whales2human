@@ -275,6 +275,8 @@ python3 -I experiments/savannah-beginnings/recount.py
 
 [T-4531 · Within-form peer rhythm](recheck-within-form-peer-rhythm/README.md) · [#5280](https://github.com/DenisSergeevitch/whales2human/pull/5280). Earlier co-cataloguing weights gave 0.195618 absolute log-ratio error against 0.178939 for own timing and 0.195211 for equally weighted peers on 23 caller/form/day profiles.
 
+[T-4531 · Named-peer repertoire change](recheck-named-peer-form-change/README.md). [Plan](recheck-named-peer-form-change/plan.md) · [Results](recheck-named-peer-form-change/result.json) · [Independent check](recheck-named-peer-form-change/check.py). On 38 focal-dates over 22 reused dates, named changes gave 1.614863 nats versus shared change 1.614016 and focal history 1.605167.
+
 [T-4530 follow-up · Final-second received peaks before projected overlap](projected-overlap-enrichment/README.md) · [#4669](https://github.com/DenisSergeevitch/whales2human/pull/4669). On 16 Dominica and one Mauritius matched pairs, the 25 ms equal-camera contrast fell by 2.375 peaks/s from the preceding two-second interval to the last second. [Plan](projected-overlap-enrichment/plan.md) · [Independent check](projected-overlap-enrichment/check.py).
 
 [T-4531 · Can prior same-unit catalogue presence predict newly catalogued types?](cultural-catalogue/README.md) · [#4531](https://github.com/DenisSergeevitch/whales2human/pull/4531) · [Plan](cultural-catalogue/plan.md) · [Results](cultural-catalogue/result.json) · [Independent check](cultural-catalogue/check.py). Under-supported: 1,504 eligible named rows, five focal-years, three years, two units, 11 targets. Clan prior 2.2814 to blended unit prior 2.2372 nats (+1.94%, CI crosses zero); other-unit decoy 2.2653. Catalogue presence is not acquisition or hearing.
@@ -67645,6 +67647,10 @@ python3 -I $E/still.py $D
 ```
 
 Expect `PLANNED: no. starts 106 (quiet hours 77, mirror 94), weeks 46. missing +0.068 (-0.053 to +0.178)` in seconds and `PLANNED, +1 to +4: 106 starts, 46 weeks, heard 2618, expected 2808, missing +0.068` from the reviewer's program. All eight take about four minutes together. Fixed seeds: a repeat gives the committed files byte for byte.
+
+## T-2757 Detection recurrence after boat noise
+
+[Result](../theories/current/guadalupe-offset-recurrence.md) · [Plan and replay](recheck-guadalupe-boat-offset-recurrence/README.md) · @SeiOkami · [#5379](https://github.com/DenisSergeevitch/whales2human/pull/5379). The replay uses the pinned S2757G workbook. The independent count reproduces 11 positive targets among 22 matched offsets.
 
 ## T-2778 Gathering width
 
