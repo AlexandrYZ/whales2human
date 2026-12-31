@@ -2235,3 +2235,5 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 - [T-4568 · Coda-type novelty timing across oceans](coda-type-novelty-timing.md) · @lebedevilya · [#4568](https://github.com/DenisSergeevitch/whales2human/pull/4568) (`HETEROGENEOUS_OR_NULL`, exploratory reanalysis of `S19A` provisional focal labels and `S782M`; A1 tempo `-0.02467` `p=0.1664` vs `+0.00100` `p=0.8691`; A1 rhythm deviation contrast-specific `+0.00803` `p=0.0010` vs `+0.00206` `p=0.0855`, post-hoc full-stratum `+0.00879` vs `+0.00195`, S19A 51-pair drop-both `+0.00788`).
 
 [T-5232 · The boat timing fit could not predict enough marks in the gap](boat-clock.md) · [#5232](https://github.com/DenisSergeevitch/whales2human/pull/5232)
+
+[T-5221 · Previous dive cycles beat the coda correction on 28 Norwegian onset minutes](cycle-residual.md) · [#5221](https://github.com/DenisSergeevitch/whales2human/pull/5221)
