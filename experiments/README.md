@@ -100,6 +100,8 @@ python3 -I experiments/clan-repertoire-evenness/render_docs.py --check
 
 [T-4515 · Reader 2 channel support](s08-reader2-channel-support/README.md) · [#4671](https://github.com/DenisSergeevitch/whales2human/pull/4671) · [Plan](s08-reader2-channel-support/plan.md) · [Check](s08-reader2-channel-support/check.py). Matching beam sums gave identical R2 output with three-phone or one-phone pulses in one synthetic scene.
 
+[T-4329 · Seasonal reference audit](recheck-sanctsound-reference-season/README.md) · [#5402](https://github.com/DenisSergeevitch/whales2human/pull/5402). Station and month alone reach 98.17% balanced accuracy on 479 reused clips. Adding the archived acoustic score gives an unresolved Brier contrast. Run the scorer and checker offline against the pinned reference CSV.
+
 [T-4383 · Two Cabrera releases](paired-release-check/README.md) · [Plan](paired-release-check/plan.md). Run `python3 -I experiments/paired-release-check/check.py` with network access. Expect 6,147 FLAC fingerprint matches, no shared basenames and five flagged endpoint discrepancies.
 
 [T-1469 · Exact four-buoy branches](s09-tdoa-branches/README.md) · [Plan](s09-tdoa-branches/plan.md) · [Output](s09-tdoa-branches/results.txt). Run `python -I experiments/s09-tdoa-branches/check.py` offline. Expect `CHECK PASS: 140 windows x 4 panels` and 3 nominal straddles.
