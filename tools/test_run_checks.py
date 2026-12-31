@@ -48,6 +48,7 @@ def main() -> None:
         "tools/test_five_questions.py",
         "tools/test_ledger_pilot.py",
         "tools/test_listener_family.py",
+        "tools/test_no_answer.py",
         "tools/test_onset_bench.py",
         "tools/test_originals.py",
         "tools/test_pair_inventory.py",
