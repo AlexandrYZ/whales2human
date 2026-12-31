@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4904 · Segment click rate vs. within-segment depth SD in deep foraging segments (S429C) (SUPPORTED)
+
+- [Theory note](../theories/current/s429c-seg-crate-vs-depth-sd.md) · [Frozen plan](s429c-seg-crate-vs-depth-sd/plan.md) · [Score](s429c-seg-crate-vs-depth-sd/score.py) · [Independent check](s429c-seg-crate-vs-depth-sd/check.py) · [PR #4904](https://github.com/DenisSergeevitch/whales2human/pull/4904)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-crate-vs-depth-sd/score.py --self-test
+python3 experiments/s429c-seg-crate-vs-depth-sd/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-crate-vs-depth-sd.json"
+python3 experiments/s429c-seg-crate-vs-depth-sd/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-crate-vs-depth-sd.json"
+```
+
+Expect: `SUPPORTED`, `P1=-0.2335` (`p=0.0001`, `96` units, `1170` items), `CHECK_PASS max_diff=5.551e-17`.
+
 ### T-4903 · Segment click rate vs. maximum segment depth in deep foraging segments (S429C) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s429c-seg-crate-vs-depth-max.md) · [Frozen plan](s429c-seg-crate-vs-depth-max/plan.md) · [Score](s429c-seg-crate-vs-depth-max/score.py) · [Independent check](s429c-seg-crate-vs-depth-max/check.py) · [PR #4903](https://github.com/DenisSergeevitch/whales2human/pull/4903)
