@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5072 · Count versus prior movement](still-rank/README.md) · [#5246](https://github.com/DenisSergeevitch/whales2human/pull/5246) · [Plan](still-rank/plan.md) · [Scores](still-rank/result.txt)
+
 [T-5203, T-4561 timing and date audit](clan-packing-resolution-dates/results.md), [plan](clan-packing-resolution-dates/plan.md), [output](clan-packing-resolution-dates/summary.txt). With S02 under WHALES_DATA_DIR run `python3 -I experiments/clan-packing-resolution-dates/analyze.py` and `python3 -I experiments/clan-packing-resolution-dates/recount.py`. Both reproduce EXPANSION and give joint FAIL (+0.6786, p = 0.1095).
 [T-2565 follow-up - Air-gun upper-tail and reacting-minority audit](air-gun-minority-tail/results.md), [Plan](air-gun-minority-tail/plan.md), [Summary](air-gun-minority-tail/summary.txt). Run `python3 -I experiments/air-gun-minority-tail/analyze.py --no-write` and `python3 -I experiments/air-gun-minority-tail/recount.py` offline (Python 3.11+ standard library). Expect `NO_TAIL_EXCESS` on 7,965 heard vs 5,221 deaf recordings (48 heard calendar weeks, 49 combined shot weeks, 50 two-way jackknife weeks); weighted mean excludes reacting minorities down to `p* = 0.35` (8 ms delay) and `p* = 0.50` (1-in-20 pause), while smaller minorities (`<= 25%` delay, `<= 35%` pause) remain open.
 
@@ -328,6 +330,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 [T-4229 · Third tagged whale after a companion coda](third-listener-depth/README.md) · [Plan](third-listener-depth/plan.md) · [Score](third-listener-depth/output.txt) · [Recount](third-listener-depth/recount-output.txt). On S19A and S06 expect 1,084 wearer Focal coda entries (679 distinct codas; 061b's 405 codas are counted once for each of its two listeners), 246 scored cues, primary −12.351068 and verdict `failed`. [Post-hoc shifts and clock offsets](third-listener-depth/posthoc-shifts-output.txt): 57 of 999 shifts lacked one date; primary −6.196375 and −15.254253 at the two clock offsets.
 
 [T-4219 · Two-tag attribution audit](deep-coda-gap-attribution/README.md) · [Plan](deep-coda-gap-attribution/plan.md) · [Scorer](deep-coda-gap-attribution/score.py) · [Independent check](deep-coda-gap-attribution/check.py). Observed closure reached 10 m in 41/57 windows, all among cues where both continued movements also cleared 10 m.
+
+[T-4219 · Depth forecasts before coda onset](pre-coda-closure/README.md) · [#5245](https://github.com/DenisSergeevitch/whales2human/pull/5245) · [Plan](pre-coda-closure/plan.md) · [Clock sweep](pre-coda-closure/clocks.txt) · [Independent replay](pre-coda-closure/audit.txt). At nominal timing, continuing both paths from 30 s before onset classified 41 closures and 16 negatives on the three reused dates.
 
 [T-3794 · Motion and apparent pulse spacing](moving-bottom/README.md) · [First plan](moving-bottom/plan.md) · [Result](../theories/failed/moving-bottom.md). Test if motion could let a bottom reflection imitate stable pulse spacing and check the estimator with synthetic controls.
 
@@ -11928,6 +11932,10 @@ Expect `main 308 0.16779231 0.17388288 0.17463169`, two expired 241b rows, then 
 ## Does the exact gap help below the RMS cutoff?
 
 [T-2648 · One fixed weight below the cutoff](../theories/failed/fixed-weight.md) · [#5227](https://github.com/DenisSergeevitch/whales2human/pull/5227) · @ivanbaluta. A fixed weight of 0.24691 beat a linear taper by 0.0303% in RMSE on 65,536 new synthetic histories. [Plan](noise-borrow/fixed-plan.md), [summary](noise-borrow/fixed.txt) and [replay and table checksum](../theories/failed/fixed-weight.md#replay).
+
+## Keeping older noise when directions disagree at large RMS gaps
+
+[T-2648 · Zero versus 24.691%](../theories/failed/drop-test.md) · [#5244](https://github.com/DenisSergeevitch/whales2human/pull/5244) · @ivanbaluta. The fixed weight reduced RMSE by 0.691% on 31,741 eligible pairs. [Plan](noise-borrow/drops-plan.md), [summary](noise-borrow/drops.txt) and [replay and checksum](../theories/failed/drop-test.md#replay).
 
 ## Does alignment need interpolation?
 
@@ -51107,6 +51115,8 @@ and outcomes including misses.
 [T-3883 · Switching to five](../theories/failed/visible-five.md#replay) · [Plan](visible-five/plan.md) · [Program](visible-five/check.py)
 
 [T-3092 · Which role offered five?](../theories/failed/count-roles.md#scope-and-replay) replays the 156 disagreements below. Save [three pinned tables](count-roles/plan.md#inputs-and-split) in `DATA`. With Python 3.10+ run `python -I experiments/count-roles/audit.py DATA` and `python -I experiments/count-roles/check.py DATA`. Expect 101 repeats, 21 copies and 34 neither. After restoring sections the mean lead under shifts is 1093/15 versus 80 observed. The strict comparison gives 27 versus 29.
+
+[T-3092 · Which neighbour matches?](../theories/failed/count-sides.md#coverage-and-replay) uses those three files. Run `python3 -I experiments/count-roles/sides.py DATA` and `python3 -I experiments/count-roles/check-sides.py DATA`. Expect 43 earlier and 42 later matches in 72 exchanges.
 
 [T-3092 · Shared answers](../theories/current/shared-answers.md) uses the same files. Run `python3 -I experiments/shared-answers/check.py DATA --cases` to reproduce the bounds and all misses.
 
