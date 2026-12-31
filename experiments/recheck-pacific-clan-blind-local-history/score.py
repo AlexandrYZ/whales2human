@@ -175,8 +175,22 @@ def evaluate(path):
     blocks = {(area, day.year) for day, area, *_ in scheduled}
     if len(date_areas) < 10 or len({area for area, _ in blocks}) < 3 or len(blocks) < 6:
         raise ValueError("Inadequate support before scoring")
+    unlabeled_by_date = {
+        (day, area): sum(counts.values())
+        for (day, area, clan), counts in all_cells.items() if not clan
+    }
+    active_unlabeled_dates = set()
+    unlabeled_forecasts = 0
+    unlabeled_uses = 0
     records = defaultdict(list)
     for day, area, clan, target, history, shared in scheduled:
+        matched_dates = {
+            (old, area) for year in shared for old in history["area_alone"][year]
+            if (old, area) in unlabeled_by_date
+        }
+        active_unlabeled_dates.update(matched_dates)
+        unlabeled_forecasts += bool(matched_dates)
+        unlabeled_uses += sum(unlabeled_by_date[key] for key in matched_dates)
         records[day.isoformat()].append({
             "area": area, "clan": clan, "calls": sum(target.values()),
             "unseen_calls": sum(count for form, count in target.items() if form not in vocabulary[day.year]),
@@ -195,6 +209,14 @@ def evaluate(path):
                    "candidate_cells": len(cells), "target_cells": len(scheduled), "target_dates": len(dates),
                    "areas": len({area for area, _ in blocks}), "area_years": len(blocks),
                    "target_calls": sum(row["calls"] for row in dates.values())},
+        "unlabeled_donors": {
+            "base_rows": sum(unlabeled_by_date.values()),
+            "date_screen_rows": sum(n for key, n in unlabeled_by_date.items() if key in local_dates),
+            "matched_donor_rows": sum(unlabeled_by_date[key] for key in active_unlabeled_dates),
+            "matched_donor_date_areas": len(active_unlabeled_dates),
+            "target_cells_using_rows": unlabeled_forecasts,
+            "row_target_uses": unlabeled_uses,
+        },
         "exclusions": dict(exclusions), "abstained": abstained, "dates": dates,
         **summarize(dates),
     }
@@ -206,6 +228,8 @@ def render(report):
         print(f"{key}: {value}")
     for key, value in sorted(report["exclusions"].items()):
         print(f"excluded {key}: {value}")
+    for key, value in report["unlabeled_donors"].items():
+        print(f"unlabeled {key}: {value}")
     for arm, value in zip(ARMS, report["mean_losses"]):
         print(f"{arm} mean loss: {value:.6f}")
     contrasts = ("area minus oracle", "other clans minus oracle", "other clans minus area")

@@ -69,6 +69,8 @@ def recount(path):
         add_row(locality, (day, place), kind)
     candidates = {key: forms for key, forms in groups.items() if len(forms) >= 20}
     abstained, dates = [], {}
+    eligible_local_dates = {key for key, forms in locality.items() if len(forms) >= 20}
+    area_opportunities = []
     for (day, area, clan), targets in sorted(candidates.items()):
         year = day[:4]
         local_other, area_only, clan_elsewhere = {}, {}, {}
@@ -88,6 +90,7 @@ def recount(path):
         if not year_keys:
             abstained.append([day, area, clan, len(targets), [sorted(pool) for pool in support]])
             continue
+        area_opportunities.append((area, year, set(year_keys)))
         vocab = {kind for donor_day, _, _, kind in rows if donor_day[:4] < year}
         expected = []
         donor_sizes = {y: [] for y in year_keys}
@@ -152,7 +155,26 @@ def recount(path):
         verdict = "AREA_ALONE_COMPETITIVE"
     else:
         verdict = "UNRESOLVED"
+    unlabelled = [(day, place) for day, place, clan, _ in rows if not clan]
+    eligible = [(day, place) for day, place in unlabelled if (day, place) in eligible_local_dates]
+    row_uses = [0] * len(eligible)
+    targets_using_rows = 0
+    for area, target_year, donor_years in area_opportunities:
+        used_any = False
+        for i, (day, place) in enumerate(eligible):
+            if place == area and day[:4] < target_year and int(day[:4]) in donor_years:
+                row_uses[i] += 1
+                used_any = True
+        targets_using_rows += used_any
     return {
+        "unlabeled_donors": {
+            "base_rows": len(unlabelled),
+            "date_screen_rows": len(eligible),
+            "matched_donor_rows": sum(n > 0 for n in row_uses),
+            "matched_donor_date_areas": len({row for row, n in zip(eligible, row_uses) if n}),
+            "target_cells_using_rows": targets_using_rows,
+            "row_target_uses": sum(row_uses),
+        },
         "counts": {
             "retained_rows": len(rows), "unknown_clan_rows": sum(not clan for _, _, clan, _ in rows),
             "small_known_cells": len(groups) - len(candidates), "candidate_cells": len(candidates),
@@ -193,3 +215,6 @@ if __name__ == "__main__":
     error = compare(checked, scored)
     print(f"Independent check passed on {checked['counts']['target_dates']} target dates")
     print(f"Roster, donor-year support, scores, bootstrap and omissions match within 1e-10 (max {error:.3g})")
+    audit = checked["unlabeled_donors"]
+    print(f"Unlabeled row recount matched: {audit['base_rows']} retained, "
+          f"{audit['date_screen_rows']} date-eligible, {audit['matched_donor_rows']} used")

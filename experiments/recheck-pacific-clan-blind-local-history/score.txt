@@ -11,6 +11,12 @@ target_calls: 6172
 excluded invalid_date_or_year: 36
 excluded outside_click_scope: 807
 excluded year_conflict: 1
+unlabeled base_rows: 600
+unlabeled date_screen_rows: 184
+unlabeled matched_donor_rows: 24
+unlabeled matched_donor_date_areas: 1
+unlabeled target_cells_using_rows: 7
+unlabeled row_target_uses: 168
 local_other mean loss: 6.524161
 area_alone mean loss: 6.485639
 oracle_clan mean loss: 4.559609
