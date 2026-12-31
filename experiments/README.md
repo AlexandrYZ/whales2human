@@ -73108,12 +73108,12 @@ Expect `3933 rows, 77 changed: 24 cut, 27 new` for the first repair and `54 chan
 
 ```sh
 python3 -I experiments/try-faults/check.py draw > experiments/try-faults/lot.csv     # the same file again
-python3 experiments/try-faults/check.py run NAMES OUT           # 35 minutes, needs NumPy, pandas and SciPy
+python3 experiments/try-faults/check.py run NAMES OUT           # 40 minutes, needs NumPy, pandas and SciPy
 python3 -I experiments/try-faults/check.py count OUT            # writes results.csv and prints the counts
 python3 -I tools/test_try_faults.py                             # no source data
 ```
 
-Expect `lot A, s19a-click-twice: 60 of 60 answers as in the audit`, then 60 of 60 and 21 of 22, 30 of 30 in lot B, 11 of 24 in lot C and 9 of 9 in lot D, together 191 of 205. The pass that counts gave 192: there the tool took a printed running time for a change, as the audit had done. Command 98 has no answer without a file of S24G. The tests say `Ran 42 tests` and `OK`.
+Expect `lot A, s19a-click-twice: 60 of 60 answers as in the audit`, then 60 of 60 and 21 of 22, 30 of 30 in lot B, 11 of 23 in lot C and 9 of 9 in lot D, together 191 of 204. The pass named in the plan gave 192 of 205: there the tool, at an earlier commit, took a printed running time for a change, as the audit had done, and had an answer for command 110. Command 98 has no answer without a file of S24G, and 110 has none because it is a self test that prints nothing from the rows of S19A. The tests end with `OK`.
 
 ## Which earlier tracks matter for pace?
 

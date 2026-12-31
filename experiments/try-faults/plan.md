@@ -97,3 +97,38 @@ python3 experiments/opening-voice/study.py NAMES > OUT/101/out
 Outside the lot I ran the tool on the [eight short programs](../../tools/answer-faults-trial) of the trial of T-4989, which count one thing. They keep 3 to 5 of the 14 faults.
 
 I also asked again which table makes the change in the twelve commands, and compared the whole output this time: with S01 alone put right every one of the twelve prints the same as with both.
+
+## After the review
+
+*31 December 2026, 14:02 UTC.* [The review](https://github.com/DenisSergeevitch/whales2human/pull/5294#pullrequestreview-6573993810) by @DenisSergeevitch found three faults in the tool. They are corrected, and so are the others that I found on the way. The pass named in this plan keeps its 192 of 205.
+
+**Found in the review**
+
+- **Settled without its own repair.** One run let all callers change places. Where that changed nothing, five faults about the caller counted as settled. On sw133b, the tag with the 157 empty `Focal` fields, all callers are whale 2 or 3, and that run left the fields empty. So a program that counts empty fields would have been told that `s19a-133b-focal` is settled, while both of its repairs bring the count to 0. Now each fault has a run of its own repair, and nothing else settles it.
+- **Files removed by their path.** When a program refused to write over its own file, the tool removed what it had seen the program write, and ran it again. In the meantime another process may have put a file there. Now the tool removes nothing outside its own temporary folder. `{out}` in a command stands for a folder in there, empty in each run. Without it, such a program ends the trial at the second run.
+- **"Put back" without a look.** After a last run on the published table the tool said that the files of the program hold those numbers again, even if that run had failed. Now it compares each file with what the first run left. If one is not the same, it names it and ends with status 1.
+
+**Found by me**
+
+- **More ways to a false "settled": the tool did not see everything.** A line that differs from run to run was left out. A file kept from an earlier run held the old number. Another program or duckdb read the published table by itself. Or an earlier step of the study had made a file from S19A, and the repair did not reach that file. In all of these the faults now stay open, and the tool says why. The last kind is no theory: in lot A programs 12 and 32 read a list with one row for each row of S19A.
+- **And it passed over changes.** A result in the same line as a running time was left out with it. A result on stderr was not compared. Now both are. Two probes left rows as they were: the one for the loudness label the 716 labelled codas of whales beyond the second, the one for shared clicks the first of the two codas. Now they change every row that the fault concerns.
+- **Other tables were known by two lists of hashes only.** So files of S58B, S82R and S04 went unnamed. Now the tool takes all lists of hashes in this repository, and it says so if a program opens a file that is in none of them.
+- **A program that says the same about any table,** for example only "held". In one of the runs the table now has a single row. If the program says the same then, the tool stops, because it would not see a repair either.
+- **Two repairs leave rows out,** those for `coda-two-wearers` and `coda-after-tag-off`, and that changes every count. A second way now keeps the rows and changes only their caller. If one of the two ways changes nothing, the fault is settled.
+
+[The tests](../../tools/test_try_faults.py) cover all of them. I also ran sixteen small programs as commands on both versions. The reviewed one called the fault settled in 14 of them, although it was not or nobody could tell. It removed the file of the other process, and it left a number of the repaired table in the file of a program whose last run had failed, without a word. The new one does none of this.
+
+**All 124 commands again,** with the tool at commit `bb340d2966`. While they ran I compared the answers with those of the repeat before. The new probe for shared clicks moved the click by 2 ms in each coda, and the output of program 11 stayed the same. The old one, 4 ms in the second coda, had changed it. So the step is now 4 ms in each, commit `894ac3fe93`, and that one probe ran again on the 60 programs of lot A. Nothing else differs between the two commits, and since then only the wording of one message changed. [results.csv](results.csv) has these answers, those of the repeat before are in commit `94f73702fc`.
+
+| Fault | Same answer as the audit |
+| --- | --- |
+| `s19a-click-twice` | 90 of 90 |
+| `s19a-hour-early` | 69 of 69 |
+| `coda-two-dates` | 32 of 45 |
+| Together | **191 of 204** |
+
+- **110 has no answer any more.** It is the self test of a program. It prints nothing from the rows of S19A, only the start of the hash of a damaged copy of S01, and the audit had taken that for a change. With a table of one row it says the same, so the tool stops. In the pass named in this plan it was one of the 13 differences. Of those, the other twelve are the same now, and 102 has joined them. So there are 13 again: eleven programs that read a second table with the fault, and two whose running times the audit had taken for changes.
+- **40 answers had been settled without a run of their own,** five faults in eight programs of lot A. Each has one now, and all 40 say "same". They were right, but nobody had tested them.
+- **33 of the other 800 answers in lot A changed.** 24 of them belong to the two repairs that leave rows out. If the rows stay and get another caller, nothing changes in these programs.
+- **More is left to the author.** For the program in the middle 9 of the 14 faults, 3 to 14, where it had been 8. In 17 of the 60 programs nothing is settled, because they open a data file that the tool does not know. The version before did not look for such files.
+- **Time.** 21 seconds for the program in the middle, 94 at most, about 40 minutes for all 124.

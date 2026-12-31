@@ -85,7 +85,7 @@ def count(out):
         found = {f: x["result"] for f, x in d.get("faults", {}).items()}
         elsewhere = d.get("elsewhere", {})
         table.append([r["n"], r["lot"], r["program"], r["arguments"], r["audit"], *(found.get(f, "") + " +" * (f in elsewhere) for f in TRIED),
-                      (d.get("together") or {}).get("result", ""), d.get("runs", ""), f"{d['seconds']:.1f}" if "seconds" in d else ""])
+                      (d.get("together") or {}).get("result", ""), "yes" * bool(d.get("doubts")), d.get("runs", ""), f"{d['seconds']:.1f}" if "seconds" in d else ""])
         if not found:
             silent.append(f"{r['n']:>4} {r['lot']} {r['program']}: {' '.join(d['said'].split())[:230]}")
             continue
@@ -95,7 +95,7 @@ def count(out):
                 answers.append((one, "coda-two-dates"))
             hour = hours.get(r["program"], "")
             answers.append(("changes" if hour.startswith("numbers change") else hour if hour.startswith("corrected") else "not listed", "s19a-hour-early"))
-            open_still = [f for f, x in found.items() if x in ("changes", "stops") or f in elsewhere]
+            open_still = [f for f, x in found.items() if x in ("changes", "stops") or f in elsewhere or d["doubts"]]
             left.append(len(open_still))
             settled.update(f for f in found if f not in open_still)
             seconds.append(d["runs"] * d["seconds"])
@@ -116,7 +116,7 @@ def count(out):
     print("\n".join([f"\na word or a p across a limit changes only with all repairs together: {len(only_together)}", *only_together]))
     with open(HERE / "results.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["n", "lot", "program", "arguments", "audit", *TRIED, "all together", "runs", "seconds a run"])
+        w.writerow(["n", "lot", "program", "arguments", "audit", *TRIED, "all together", "nothing settled", "runs", "seconds a run"])
         w.writerows(table)
 
 
