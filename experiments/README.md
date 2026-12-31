@@ -70449,6 +70449,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4711 · Edge vs. interior interval ratio in 5-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-5click-edge-vs-interior.md) · [Frozen plan](s782m-5click-edge-vs-interior/plan.md) · [Score](s782m-5click-edge-vs-interior/score.py) · [Independent check](s782m-5click-edge-vs-interior/check.py) · [PR #4711](https://github.com/DenisSergeevitch/whales2human/pull/4711)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-5click-edge-vs-interior/score.py --self-test
+python3 experiments/s782m-5click-edge-vs-interior/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-5click-edge-vs-interior.json"
+python3 experiments/s782m-5click-edge-vs-interior/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-5click-edge-vs-interior.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.1644` (`p=0.0001`, `29` units, `444` items), `CHECK_PASS max_diff=2.776e-17`.
+
 ### T-4907 · First-listed-click depth vs. segment duration in deep foraging segments (S429C) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s429c-seg-opening-depth-vs-dur.md) · [Frozen plan](s429c-seg-opening-depth-vs-dur/plan.md) · [Score](s429c-seg-opening-depth-vs-dur/score.py) · [Independent check](s429c-seg-opening-depth-vs-dur/check.py) · [PR #4907](https://github.com/DenisSergeevitch/whales2human/pull/4907)
