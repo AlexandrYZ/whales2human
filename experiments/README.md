@@ -66626,6 +66626,10 @@ python3 -I $E/still.py $D
 
 Expect `PLANNED: no. starts 106 (quiet hours 77, mirror 94), weeks 46. missing +0.068 (-0.053 to +0.178)` in seconds and `PLANNED, +1 to +4: 106 starts, 46 weeks, heard 2618, expected 2808, missing +0.068` from the reviewer's program. All eight take about four minutes together. Fixed seeds: a repeat gives the committed files byte for byte.
 
+## T-2757 Detection recurrence after boat noise
+
+[Result](../theories/current/guadalupe-offset-recurrence.md) · [Plan and replay](recheck-guadalupe-boat-offset-recurrence/README.md) · @SeiOkami · [#5379](https://github.com/DenisSergeevitch/whales2human/pull/5379). The replay uses the pinned S2757G workbook. The independent count reproduces 11 positive targets among 22 matched offsets.
+
 ## T-2778 Gathering width
 
 [Result](../theories/current/gathering-width.md) · [plan](gathering-width/plan.md) · [position errors](gathering-width/blur.txt), [trials](gathering-width/synthetic.txt), [score](gathering-width/output.txt), [second program](gathering-width/check.txt) · after the score: [checks](gathering-width/after.txt), [company](gathering-width/company.txt), [honesty of the limits](gathering-width/limits.txt), [checks asked for by the reviews](gathering-width/review_checks.txt), [runs](gathering-width/runs.txt) · by the reviewing agent: [own program](gathering-width/recheck.txt), [short without company](gathering-width/recheck_company.txt).
