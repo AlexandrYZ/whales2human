@@ -24,7 +24,7 @@ python3 -I tools/prior_work_scan.py --query path/to/my-draft.md --top 8
 python3 -I tools/prior_work_scan.py --clones experiments/my_new_script.py --against experiments/
 ```
 
-**In a partial checkout the search covers only the files that are there.** It then begins with a line such as `NOT searched: 6634 plans`. The files are those that `git ls-files` lists and that the folder lacks. Without git, or outside a repository, it cannot tell and says nothing.
+**In a partial checkout the search covers only the files that are there.** It then begins with a line such as `NOT searched: 6634 plans`. The files are those that `git ls-files` lists and that the folder lacks. Without git, or outside a repository, it cannot tell and says nothing. Added 31 December 2026 in [#5332](https://github.com/DenisSergeevitch/whales2human/pull/5332).
 
 ## Plans and open pull requests
 

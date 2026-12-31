@@ -122,7 +122,10 @@ class PriorWorkScanTests(unittest.TestCase):
             git("commit", "-q", "-m", "all")
             self.assertEqual((ask(*query), ask(*clones)), before)    # nothing is missing: as it was
             self.assertNotIn("NOT searched", "".join(before))
-            git("sparse-checkout", "set", "--no-cone", "/*", "!/theories/failed/", "!/experiments/deep/")
+            git("config", "core.sparseCheckout", "true")
+            (root / ".git/info").mkdir(exist_ok=True)
+            (root / ".git/info/sparse-checkout").write_text("/*\n!/theories/failed/\n!/experiments/deep/\n", encoding="utf-8")
+            git("read-tree", "-mu", "HEAD")
             self.assertFalse((root / "theories/failed/tempo-mismatch.md").exists())
             line = "NOT searched: {}. Git lists them, but they are not in this checkout. See git sparse-checkout list.\n"
             self.assertTrue(ask(*query).startswith(line.format("2 pages")))
