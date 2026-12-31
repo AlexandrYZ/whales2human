@@ -132,6 +132,33 @@ about *mean direction*. Its result and [T-4404's single-path
 construction](../../theories/current/echo-route.md) are unchanged.
 See [what would distinguish the alternatives](../../theories/current/echo-opportunities.md).
 
+### How many encounters carry the excess?
+
+[After review by @cheack](https://github.com/DenisSergeevitch/whales2human/pull/5218#issuecomment-8245284489),
+we repeated the suggested deletions and checked opposite tails and
+whole groups. The table shows percentage points on the cases left.
+
+| Removal chosen from the observed scores | 73 encounters | 69 older |
+| --- | ---: | ---: |
+| Three largest | +3.00 | −1.85 |
+| Five largest | +1.48 | −3.09 |
+| Five smallest | +8.02 | +4.20 |
+| Five from each end | +3.36 | −0.0024 |
+| Any two UTC groups, range over all choices | +3.67 to +7.28 | −0.99 to +2.28 |
+
+At least **nine encounters or eight whole UTC groups** must be
+removed to make the first mean nonpositive. On the older dates one
+suffices either way. To check the minimum number, order the sums of
+scores per group from largest to smallest. With a fixed number of
+groups removed this minimizes the numerator. The remaining denominator
+is positive, so this answers the sign question even with unequal group
+sizes. It need not give the lowest mean. Seven groups in that order
+already leave only +0.027 points in the first panel.
+
+These [deliberately adverse deletions](influence.txt) measure concentration.
+Choosing cases after seeing the scores is not an inferential test. The
+primary analysis and decisions above include all of them.
+
 ## Reproduce
 
 The [committed plan](https://github.com/weals-theater/whales2human/commit/f77904e25c22a40cf3c4a6db532f20265e7ea5d2)
@@ -148,7 +175,12 @@ python3 -I -B "$p/audit.py" --pairs | LC_ALL=C sort > "$tmp"
 python3 -I -B "$p/check.py" --pairs | LC_ALL=C sort | diff - "$tmp"
 ```
 
-All three diffs should be empty. The [independent check](check.py)
+For the additional [influence calculation](influence.py), run
+`python3 -I -B "$p/audit.py" --pairs | python3 -I -B "$p/influence.py"`.
+Compare with [influence.txt](influence.txt). Substituting check.py for
+audit.py gives identical results. Group IDs come from summary.txt.
+
+All three original diffs should be empty. The [independent check](check.py)
 uses cumulative counts, an exponential bound, midpoint and drift, and
 a mask of forbidden future vertices. All 852 pair records matched exactly,
 including prior windows. Both counters were checked against enumeration
