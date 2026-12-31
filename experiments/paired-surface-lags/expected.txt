@@ -29,6 +29,16 @@ terminal centers and maximum 191573 202199 140
 terminal centers and maximum 186461 192509 372
 terminal centers and maximum 173156 179923 116
 Conditional lower bound on largest selected/partner energy ratio: 3234/31, 20.183783 dB
+Review checks: pick_ms residual_us time lag margin_us floor_frames cap_m energy
+4 2.00 24 4 0.557803 4548 5.635978 empty
+4 2.05 24 4 0.457803 4492 5.716700 empty
+4 2.20 24 4 0.157803 4324 5.973432 empty
+4 2.25 24 4 0.057803 4268 6.064236 inconclusive
+4 2.50 24 3 -0.442197 3988 6.563284 inconclusive
+5 2.00 24 4 0.309478 4538 5.840077 empty
+One-sample check: input energy_at_142898 exact_ratio round_20dB
+original 124 empty empty
+modified 128 inconclusive empty
 Interpolated depth min/max (m), speed bounds (m/s) midpoint and phone
 253.396005 259.672316 2.400507 2.401286
 Proxy |vertical|, close-pair change bound and one-tick change

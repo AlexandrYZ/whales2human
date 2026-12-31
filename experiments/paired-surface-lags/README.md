@@ -71,3 +71,9 @@ Last digits of floating-point results can vary. A failed assertion, a
 nonempty final set or loss of a strict inequality calls for rechecking
 the corresponding result. The receiver depth, geometry, motion, path
 model and lag accuracy are assumptions even when the example succeeds.
+
+The first command also prints [post-review sensitivity checks](proof.md#checks-prompted-by-review-31-december-2026-utc).
+The column "empty" requires both energy intersections empty after the
+assignment tests. An inconclusive result can follow from a failed assignment
+test or a surviving interval. One in-memory perturbation changes the
+exact-ratio result but leaves the round 20 dB result intact.

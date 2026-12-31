@@ -67,6 +67,27 @@ stronger counterparts. This is a ≥20.18 dB contrast in a chosen recording
 statistic. Attenuation, directionality or cancellation can leave such
 a weak return. There is no calibrated lower bound on its strength.
 
+## What changed on review?
+
+[@YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/5418#pullrequestreview-6578751799)
+and [@storozhukkk](https://github.com/DenisSergeevitch/whales2human/pull/5418#pullrequestreview-6578784496)
+reproduced the main calculation with agent assistance. The two limits
+depend differently on lag accuracy. At ±2.25 µs **all 28 pairs still
+fail**, but the 6 m range premise no longer forces the two assignments
+needed for the energy result. Both checks still work at ±2.20 µs.
+One altered sample defeats the exact 20.18 dB argument. The round
+20 dB check survives that edit. [Checks and derivations](../../experiments/paired-surface-lags/proof.md#checks-prompted-by-review-31-december-2026-utc).
+
+The [channel distortion example](https://github.com/DenisSergeevitch/whales2human/pull/5418#issuecomment-8265576798)
+shows why high correlation alone cannot calibrate ±2 µs. At ±2.5 µs,
+[@abarsegov's rigid-spacing bound](https://github.com/DenisSergeevitch/whales2human/pull/5418#issuecomment-8262758347)
+and [variable-spacing example](https://github.com/DenisSergeevitch/whales2human/pull/5418#issuecomment-8264226578)
+give different outcomes for the last pair. See also the
+[second construction](https://github.com/DenisSergeevitch/whales2human/pull/5418#issuecomment-8265587103)
+and [other clips with unresolved pairs](https://github.com/DenisSergeevitch/whales2human/pull/5418#issuecomment-8265597948).
+These are reviewers' additional tests on reused data. Reported speed
+reversals in the constructions need not be realistic tag motion.
+
 ## What would settle it?
 
 Calibrate the baseline and per-pick lag errors on known direct and

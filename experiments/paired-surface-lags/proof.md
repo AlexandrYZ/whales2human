@@ -140,3 +140,45 @@ shows an empty intersection on both assignments. The comparison grants
 credit to any waveform, including unrelated clicks and background.
 Only one counterpart has to be weak. This does not identify which one,
 give an acoustic reflection coefficient or infer the animal's perception.
+
+## Checks prompted by review, 31 December 2026 UTC
+
+These checks were chosen after the outcomes. The original trace is retained.
+For a [longer gap](https://github.com/DenisSergeevitch/whales2human/pull/5418#discussion_r5112783901)
+the premise M/(C−W) < A can fail. Then d ≤ A or, for opposite signs,
+d ≤ M/(C−W). Consequently min(2A, M/(C−W)) is safe in this branch.
+The pair calculation now reports every outcome before the 1378 regression
+checks. For other frames pass sorted frames, the corresponding lag intervals,
+depth limits in metres, pick error in frames and lag error in µs to
+`pair_test`. Use integers or fractions and the same sampling rate, speed
+and baseline hypotheses. The energy analysis remains specific to 1378.
+
+Following [@YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/5418#pullrequestreview-6578751799)
+and [@storozhukkk](https://github.com/DenisSergeevitch/whales2human/pull/5418#discussion_r5112783890),
+in the sensitivity rows substitute twice the per-pick residual for 4 in
+the lag and Z tests. Recompute the first delay floor in frames and round
+it down. Abstain on energy if any of the four range or six assignment checks
+fails. For each of ±2, 2.05, 2.20, 2.25, 2.50 µs use e=483. The first
+floor falls below 4500 frames by ±2.05. At ±2.20 both intersections remain
+empty. At ±2.25 the largest range cap is 6.064 m and the assignments
+cease to be forced.
+
+For [the wider pick check](https://github.com/DenisSergeevitch/whales2human/pull/5418#discussion_r5112783898)
+take e=603, add .010 s instead of .008 in the pair test, and keep ±2 µs.
+Assume depth ≤275 m at **both** midpoint receptions even for hidden paths.
+Reflect the second midpoint in the surface. The two distances from the
+same source differ by cg. By the reverse triangle inequality this cannot
+exceed the distance between the first and reflected second midpoints.
+Their horizontal separation is at most Vg and vertical separation at most
+550 m. Thus (C²−V²)g² ≤ 550². Compare squared times directly. Intersect
+each projected offset with [−603,47145+603] frames, rounding the delay
+ceiling outward. All four lag exclusions survive with minimum margin
+0.309478 µs and both energy intersections are empty.
+
+For [the amplitude check](https://github.com/DenisSergeevitch/whales2human/pull/5418#discussion_r5112783894)
+use the recalculated floor at ±2 µs, e=483, and compare 3234/31 and 100.
+Repeat after changing only channel one, frame 142898 from −2004 to −2005
+in memory. This lies outside all eight measurement windows. Its energy
+rises from 124 to 128, crossing the 125 cutoff for 104455. The exact
+ratio loses its empty-set guarantee. At 100 both intersections remain
+empty on each input. A surviving interval is inconclusive about feasibility.

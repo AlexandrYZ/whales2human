@@ -113,77 +113,100 @@ def contrast(hulls, i, j):
     return max(a - d, c - b, 0)
 
 
-def caps(frames):
-    t = Q(frames + 960, FS)
+def caps(frames, depth=240, pick=480):
+    t = Q(frames + 2 * pick, FS)
     p = C * A
     image = Q(591, 1000) * ((C + V) * t + 2 * p)
-    old = (D + B * ((image + V * t + p) / 240 + Q(2 * W, C - W))) / C
-    m = D + B * (image + V * t + D / 2) / 240
-    assert m / (C - W) < A
+    old = (D + B * ((image + V * t + p) / depth + Q(2 * W, C - W))) / C
+    m = D + B * (image + V * t + D / 2) / depth
+    if m / (C - W) >= A:
+        # The two signed delays can have opposite signs and differ by > A.
+        return old * SCALE, min(2 * A, m / (C - W)) * SCALE
     return old * SCALE, (m + 2 * W * A) * SCALE / (C + W)
 
 
-def pairs(hulls):
+def pair_test(frames, hulls, depth=(240, 275), pick=480, residual=2, mirrored=False):
+    """Report each pair. Use exact inputs, frames for pick error and us for lag error."""
     assert C * A / (2 * (C - V)) < Q(3, FS)
-    timing = 0
-    residuals = []
-    print("frames contrast_us old_us refined_us margin_us residual_limit_us")
-    for i, j in combinations(range(8), 2):
-        delta = F[j] - F[i]
-        if Q(delta - 2 * E, FS) > Q(550, C - V):
-            timing += 1
+    low, high = depth
+    assert 0 < low <= high and len(frames) == len(hulls) and pick >= 0 and residual >= 0
+    for i, j in combinations(range(len(frames)), 2):
+        delta = frames[j] - frames[i]
+        assert delta > 0
+        delay = max(0, Q(delta - 2 * (pick + 3), FS))
+        too_late = (
+            delay**2 * (C * C - V * V) > (2 * high) ** 2
+            if mirrored
+            else delay * (C - V) > 2 * high
+        )
+        if too_late:
+            yield i, j, "time", None
             continue
-        assert i % 2 == 0 and j == i + 1
+        _, bound = caps(delta, low, pick)
+        margin = contrast(hulls, i, j) - 2 * residual - bound
+        yield i, j, "lag" if margin > 0 else "unresolved", margin
+
+
+def pairs(hulls):
+    primary = list(pair_test(F, hulls))
+    close = [(i, j) for i, j, kind, _ in primary if kind != "time"]
+    assert close == [(0, 1), (2, 3), (4, 5), (6, 7)]
+    print("frames contrast_us old_us refined_us margin_us residual_limit_us")
+    for i, j in close:
         gap = contrast(hulls, i, j)
-        old, bound = caps(delta)
+        old, bound = caps(F[j] - F[i])
         assert gap > old + 4 > bound + 4
-        residuals.append((gap - bound) / 2)
         print(
             F[i],
             F[j],
             *(
                 f"{float(v):.6f}"
-                for v in (gap, old, bound, gap - bound - 4, residuals[-1])
+                for v in (gap, old, bound, gap - bound - 4, (gap - bound) / 2)
             ),
         )
-    assert timing == 24 and len(residuals) == 4
-    for allowance in [2, Q(5, 2)]:
-        print(
-            f"At {float(allowance)} us: {timing} by time and {sum(r > allowance for r in residuals)} by lag"
-        )
+    for allowance, expected in [(2, 4), (Q(5, 2), 3)]:
+        outcomes = [r[2] for r in pair_test(F, hulls, residual=allowance)]
+        timing, lag = outcomes.count("time"), outcomes.count("lag")
+        assert timing == 24 and lag == expected
+        print(f"At {float(allowance)} us: {timing} by time and {lag} by lag")
 
 
-def geometry(hulls):
+def geometry(hulls, residual=2, e=E, report=False):
     # Equivalent lengths. The 26 mm covers any point on the chord.
     p = Q(26, 1000)
     assert C * A / 2 + Q(3 * V, FS) < p
     r = 10 * Q(141, 139)
 
     def terms(i, j, change):
-        t = Q(F[j] - F[i] + 2 * E, FS)
+        t = Q(F[j] - F[i] + 2 * e, FS)
         m = (r + V) * t + 2 * p
-        z = (contrast(hulls, i, j) - 4) * C / (SCALE * B) - Q(2 * W, C - W) - change / B
-        assert z > 0
+        z = (
+            (contrast(hulls, i, j) - 2 * residual) * C / (SCALE * B)
+            - Q(2 * W, C - W)
+            - change / B
+        )
         return m, z
 
-    limits = []
-    for i in range(0, 8, 2):
-        m, z = terms(i, i + 1, D)
-        limits.append(p + m / z)
-        if i == 0:
-            floor = (240 * z - 3 * m) / (C + V + 3 * r)
-            assert floor * FS >= 4500
-    assert max(limits) < 6
-    print("Common-route range caps (m)", *(f"{float(v):.6f}" for v in limits))
-    for k in range(0, 6, 2):
-        for i, j in [(k, k + 3), (k + 1, k + 2)]:
-            m, z = terms(i, j, Q(75, 10000))
-            assert p + m / z < 240
-    assert Q(550 * FS, C - V) < 47491
-    print(
-        "Six changes of surface label excluded. First-pair delay floor (ms)",
-        f"{float(floor * 1000):.6f}",
-    )
+    def limit(m, z):
+        return p + m / z if z > 0 else math.inf
+
+    limits = [limit(*terms(i, i + 1, D)) for i in range(0, 8, 2)]
+    switches = [
+        limit(*terms(i, j, Q(75, 10000)))
+        for k in range(0, 6, 2)
+        for i, j in [(k, k + 3), (k + 1, k + 2)]
+    ]
+    m, z = terms(0, 1, D)
+    floor = (240 * z - 3 * m) / (C + V + 3 * r)
+    valid = max(limits) < 6 and max(switches) < 240
+    if report:
+        assert valid and floor * FS >= 4500
+        print("Common-route range caps (m)", *(f"{float(v):.6f}" for v in limits))
+        print(
+            "Six changes of surface label excluded. First-pair delay floor (ms)",
+            f"{float(floor * 1000):.6f}",
+        )
+    return max(0, math.floor(floor * FS)), max(limits), valid
 
 
 def merge(parts):
@@ -198,17 +221,17 @@ def merge(parts):
     return out
 
 
-def allowed(energy, f, direct, threshold):
+def allowed(energy, f, direct, threshold, e):
     # Continuous offsets, not just integer arrival times. Each high
     # sample permits a closed interval. File margins always pass.
     n = len(energy)
-    windows = [(-math.inf, 31 + E), (n - 32 - E, math.inf)]
-    windows.extend((i - E, i + E) for i, v in enumerate(energy) if v >= threshold)
+    windows = [(-math.inf, 31 + e), (n - 32 - e, math.inf)]
+    windows.extend((i - e, i + e) for i, v in enumerate(energy) if v >= threshold)
     for x, y in merge(windows):
         yield (x - f, y - f) if direct else (f - y, f - x)
 
 
-def trace(energy, chain):
+def trace(energy, chain, floor, e, ratio, limit=None, verbose=False):
     assert Q(97, 100) < Q(139, 141) ** 2
     previous = None
     intervals = []
@@ -217,38 +240,106 @@ def trace(energy, chain):
         u, v = (100, 97) if direct else (97, 100)
         if previous is None:
             assert f == 51617
-            projection = [(4500 - E, 47491 + E)]
+            projection = [(floor - e, (limit or 47491) + e)]
         else:
             a, b, prev, prev_direct = previous
-            assert f > prev + 2 * E
+            assert f > prev + 2 * e
             if prev_direct and not direct:
-                assert prev + max(y for x, y in intervals) < f - E
+                assert prev + max(y for x, y in intervals) < f - e
             offset = 3 * (f - prev)
             projection = merge(
                 (
-                    (a * x - (b + v) * E - offset) // u,
-                    -(-(b * y + (a + u) * E + offset) // v),
+                    (a * x - (b + v) * e - offset) // u,
+                    -(-(b * y + (a + u) * e + offset) // v),
                 )
                 for x, y in intervals
             )
-        threshold = energy[f] * 31 // 3234 + 1
+        if limit is not None:
+            projection = merge((max(-e, x), min(limit + e, y)) for x, y in projection)
+        threshold = energy[f] * ratio.denominator // ratio.numerator + 1
         intervals = merge(
             (max(i, x), min(j, y))
-            for i, j in allowed(energy, f, direct, threshold)
+            for i, j in allowed(energy, f, direct, threshold, e)
             for x, y in projection
         )
+        previous = u, v, f, direct
+        if not verbose:
+            if not intervals:
+                return []
+            continue
         print(f, role, threshold, projection, intervals)
         if f == chain[-1][0]:
             assert not intervals
             for x, y in projection:
-                l, h = (f + x - E, f + y + E) if direct else (f - y - E, f - x + E)
+                l, h = (f + x - e, f + y + e) if direct else (f - y - e, f - x + e)
                 assert 31 < l <= h < len(energy) - 32
                 peak = max(energy[l : h + 1])
                 assert peak < threshold
                 print("terminal centers and maximum", l, h, peak)
         else:
             assert intervals
-        previous = u, v, f, direct
+    return intervals
+
+
+CHAINS = (
+    [(51617, "S"), (155869, "D")],
+    [(51617, "D"), (103106, "S"), (104455, "D"), (155869, "S"), (206869, "S")],
+)
+
+
+def check_energy(energy, hulls, residual=2, e=E, ratio=Q(3234, 31), mirrored=False):
+    floor, cap, valid = geometry(hulls, residual, e)
+    if not valid:
+        return floor, cap, "inconclusive"
+    limit = None
+    if mirrored:
+        limit = 47145
+        assert limit**2 * (C * C - V * V) > (550 * FS) ** 2
+    branches = [trace(energy, chain, floor, e, ratio, limit) for chain in CHAINS]
+    return floor, cap, "empty" if branches == [[], []] else "inconclusive"
+
+
+def sensitivity(x, energy, hulls):
+    print(
+        "Review checks: pick_ms residual_us time lag margin_us floor_frames cap_m energy"
+    )
+    for pick, residual in [(480, Q(n, 100)) for n in [200, 205, 220, 225, 250]] + [
+        (600, Q(2))
+    ]:
+        mirrored = pick == 600
+        rows = list(
+            pair_test(F, hulls, pick=pick, residual=residual, mirrored=mirrored)
+        )
+        status = [r[2] for r in rows]
+        margin = min(r[-1] for r in rows if r[-1] is not None)
+        floor, cap, result = check_energy(
+            energy, hulls, residual, pick + 3, mirrored=mirrored
+        )
+        print(
+            pick // 120,
+            f"{float(residual):.2f}",
+            status.count("time"),
+            status.count("lag"),
+            f"{float(margin):.6f}",
+            floor,
+            f"{float(cap):.6f}",
+            result,
+        )
+        assert result == ("empty" if residual <= Q(22, 10) else "inconclusive")
+    # Change one sample in memory, far from the measurement windows.
+    j = 142898
+    assert x[0][j] == -2004 and min(abs(j - f) for f in F) > 255
+    edited = energies((x[0][:j] + (-2005,) + x[0][j + 1 :], x[1]))
+    assert (energy[j], edited[j]) == (124, 128)
+    print("One-sample check: input energy_at_142898 exact_ratio round_20dB")
+    for data, tag in [(energy, "original"), (edited, "modified")]:
+        exact = check_energy(data, hulls)[-1]
+        lower = check_energy(data, hulls, ratio=Q(100))[-1]
+        print(tag, data[j], exact, lower)
+        assert (
+            exact == ("empty" if tag == "original" else "inconclusive")
+            and lower == "empty"
+        )
 
 
 def main(file):
@@ -257,17 +348,17 @@ def main(file):
     assert len(energy) == 216695
     hulls = measured(x, energy)
     pairs(hulls)
-    geometry(hulls)
+    geometry(hulls, report=True)
+    assert Q(550 * FS, C - V) < 47491
     print("frame route threshold projected retained")
-    trace(energy, [(51617, "S"), (155869, "D")])
-    trace(
-        energy,
-        [(51617, "D"), (103106, "S"), (104455, "D"), (155869, "S"), (206869, "S")],
-    )
+    for chain in CHAINS:
+        assert trace(energy, chain, 4500, E, Q(3234, 31), verbose=True) == []
     print(
         "Conditional lower bound on largest selected/partner energy ratio: 3234/31,",
         f"{10 * math.log10(3234 / 31):.6f} dB",
     )
+
+    sensitivity(x, energy, hulls)
 
 
 if __name__ == "__main__":
