@@ -9,6 +9,8 @@ python -m pip install numpy==2.5.5
 python -IB experiments/norway-retrace/transfer.py clall.txt experiment_clean.RData
 ~~~
 
+[Additional order check and replay](extrema.md) uses the same files.
+
 ## Inputs and replay
 
 * [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).

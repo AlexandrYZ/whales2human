@@ -82,6 +82,12 @@ Additional checks after scoring, with no change to the verdict.
   +15 s gives +9.455 or -0.446 m. Moving only 259a later by 150 s
   gives +7.580 m overall.
 
+[Within-minute check](../../experiments/norway-retrace/extrema.md)
+after review. Shortest travel through the extremes gives +9.596 m
+overall and -1.697 m before the flag. Both signs depend on the
+unknown path. A scale difference may contribute to the 199c depth
+disagreement. We kept all clocks fixed.
+
 ## Open test
 
 The [fault list](../../tools/known-faults.csv) matters here. Removing
