@@ -22,6 +22,14 @@ Average pairs within each tag, then tags within each date. Dropping March 19 tur
 
 Requiring stillness also at the first click and removing flagged marks and views left 46 comparisons on four dates. Three fixes and three errors gave 53.8% with tempo against 61.5% without. Rotations matched or beat this in 324 of 486 alignments (three at maximum).
 
+## What if each call is used only once?
+
+After scoring, @abarsegov with Codex [reproduced all 102 full and 46 restricted comparisons](https://github.com/DenisSergeevitch/whales2human/pull/5292#issuecomment-8250837820). [The follow-up](https://github.com/abarsegov/whales2human/blob/af135b8ff021548f0c6930c169f6c995a40ec645/experiments/tempo-matching/README.md) formed as many pairs as possible within each tag and count without reusing calls, then minimized the sum of gaps between call starts. It kept each count’s original weight within the tag and the same tag and date weighting.
+
+Across 14 such pairs, both forecasts scored **66.58%**. Tempo fixed one error and introduced one. Across eight restricted pairs, accuracy fell from 56.08% to 50.00%. We reproduced both comparisons. The original all-pairs result stands.
+
+Of the 14 original pairs where the forecasts disagreed, at most seven can avoid reusing calls. Even six require at least one gap of 7,827.9 seconds (about 2 h 10 min). Using each call once still leaves dive phase unresolved.
+
 ## What remains open
 
 The pressure record measures the tag wearer. The other-caller label may reflect loudness. No second source, direct arrival, absence of echoes or hearing was independently established. The history includes the call itself. This exploratory failure leaves other tempo rules and actual responses open. Following the [movement guide](../current/listener-summary.md), test on new synchronized tags with independently assigned callers, documented attachment and coverage, matched dive phase and movement measured before arrival. Compare the same movement model with and without tempo.
