@@ -5,8 +5,9 @@
     python3 tools/try_faults.py --only coda-two-dates,coda-second-tag experiments/mine/score.py S19A.csv out.json
     python3 tools/try_faults.py --list               what it can try, and what you have to read yourself
 
-It runs your program twice on the published table and once more for each fault, with that fault put right, and prints what changed. Neither your
-program nor the table is touched: when the program opens the table it is handed a repaired copy. Run only what you would run anyway.
+It runs your program twice on the published table, then once or twice for each fault with that fault put right, up to 22 times in all, and prints
+what changed. Neither your program nor the table is touched: when the program opens the table it is handed a repaired copy. Run only what you would
+run anyway.
 
 What it cannot see and how it was tested: tools/try-faults.md. Python 3.11 or later on macOS or Linux, standard library only."""
 import argparse
@@ -55,6 +56,12 @@ def module(path):
     return loaded
 
 
+def faster(clock):
+    """This clock at ten times its speed"""
+    start = clock()
+    return lambda: start + (clock() - start) * 10
+
+
 def child(log, hashes, swap, program, *arguments):
     """Runs in the process of the program: whoever opens the table to read it gets the copy, and what the program creates is noted. The rest is what
     tools/rerun.py does for a repaired input"""
@@ -62,7 +69,11 @@ def child(log, hashes, swap, program, *arguments):
     fork = multiprocessing.get_context("fork")                     # a worker that starts afresh would open the published table
     multiprocessing.set_start_method("fork")
     multiprocessing.set_start_method, multiprocessing.get_context = lambda *a, **k: None, lambda method=None: fork
-    copies, plain, low = json.loads(Path(swap).read_text(encoding="utf-8")), io.open, os.open
+    given, plain, low = json.loads(Path(swap).read_text(encoding="utf-8")), io.open, os.open
+    copies = given["copies"]
+    for name in ("time", "perf_counter", "monotonic", "process_time", "thread_time") if given["fast"] else ():
+        for clock in (name, name + "_ns"):
+            setattr(time, clock, faster(getattr(time, clock)))
 
     def copy(path):
         return copies.get(os.path.realpath(os.fsdecode(path)), path) if isinstance(path, (str, bytes, os.PathLike)) else path
@@ -290,15 +301,16 @@ class Runs:
     def __init__(self, command, folder, limit):
         self.command, self.folder, self.limit, self.n, self.made, self.clear = command, Path(folder), limit, 0, set(), False
 
-    def __call__(self, swap=None, hashes=None):
-        """How the run ended, what the program printed, the files that it opened and the text of those that it wrote"""
+    def __call__(self, swap=None, hashes=None, fast=False):
+        """How the run ended, what the program printed, the files that it opened and the text of those that it wrote. With a fast clock a running time
+        that the program prints is another one, also if the run takes as long as the one before"""
         for path in sorted(self.made, key=len, reverse=True) if self.clear else ():
             if os.path.isdir(path) and not os.path.islink(path):
                 if not os.listdir(path):
                     os.rmdir(path)
             elif os.path.lexists(path):
                 os.unlink(path)
-        for name, text in (("log", ""), ("made", ""), ("hashes.json", json.dumps(hashes or {})), ("swap.json", json.dumps(swap or {}))):
+        for name, text in (("log", ""), ("made", ""), ("hashes.json", json.dumps(hashes or {})), ("swap.json", json.dumps(dict(copies=swap or {}, fast=fast)))):
             (self.folder / name).write_text(text, encoding="utf-8")
         stamp, start, isolated = (self.folder / "swap.json").stat().st_mtime_ns, time.monotonic(), ["-I"] if sys.flags.isolated else []
         call = [sys.executable, *isolated, "-B", str(HERE), "--child", *(str(self.folder / n) for n in ("log", "hashes.json", "swap.json")), *self.command]
@@ -554,10 +566,10 @@ def main():
             print(f"One run takes {plain['seconds']:.0f} s. There will be up to {len(only) + len(OTHERWISE.keys() & {*only}) + 5}.", file=sys.stderr, flush=True)
         if not copies:
             sys.exit("The program did not open the published table of S19A where this tool can see it, so nothing was tried. See tools/try-faults.md.")
-        again = run()
+        again = run(fast=True)
         if again["code"] != 0 and run.made:                        # it may refuse to write over what it wrote
             run.clear = True
-            again = run()
+            again = run(fast=True)
         if again["code"] != 0:
             sys.exit(f"The program ran once and stops when it runs again: {last(again)}")
         if not any(os.path.realpath(n) in copies for n in again["opened"]):
@@ -565,7 +577,7 @@ def main():
         table = Table(copies)
         change, notes = changes(table.rows), []
         if chance := differ(rerun, plain, again, again)[1]:
-            notes.append(f"{chance} lines differ between two runs on the published table and are left out. With a fixed seed they would count.")
+            notes.append(f"Lines that differ between two runs on the published table are left out, here {chance}: running times, or numbers drawn without a fixed seed.")
         if "[another program]" in plain["opened"]:
             notes.append("your program starts another program. What that one reads stays as published.")
         others = beside(plain["opened"], copies, listed)

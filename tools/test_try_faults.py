@@ -337,6 +337,12 @@ print(len(days), "codas")
         self.assertIn("If the rows are left out: nothing changes", text)
         self.assertFalse(answer_faults.answered("s19a-joined-codas", text))
 
+    def test_a_fault_in_doubt_is_not_called_put_right(self):
+        program = self.program("print(len(open(sys.argv[1], encoding='utf-8').readlines()) - 1, 'codas')")
+        text = self.main("--only", "coda-ipi-of-others,coda-two-dates", program, self.table, **{"coda-ipi-of-others": [t.pulses]})
+        self.assertIn("# fault coda-ipi-of-others: with other values there nothing changes", text)
+        self.assertIn("# fault coda-two-dates: put right, it changes nothing here", text)
+
     def test_a_program_that_only_counts_the_codas_of_the_wearer_uses_who_called(self):
         program = self.program("print(sum(r['Whale'] == '1' for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'))), 'codas of the wearer')")
         self.assertNotIn("does not use who called", self.main("--only", "coda-after-tag-off,coda-two-wearers", program, self.table))
@@ -366,6 +372,17 @@ print(len({{r["Date"] for r in rows}}), "days,", sum(r["Tag"] == "{tag}" for r i
         text = self.main("--only", "coda-two-dates,coda-second-tag", self.program(self.DAYS + "print(Path(sys.argv[2]).read_text())"), self.table, out)
         self.assertEqual(text.count("in 1 line\n"), 4)
         self.assertEqual(text.count("3 days, 8 codas"), 3)
+
+    def test_a_running_time_is_not_a_change_even_if_two_runs_take_equally_long(self):
+        text = self.main("--only", "coda-two-dates", self.program("""
+import time
+from time import perf_counter
+start, began, days = time.time(), perf_counter(), {r["Date"] for r in csv.DictReader(open(sys.argv[1], encoding="utf-8"))}
+time.sleep(.1 if len(days) == 3 else .3)
+print(f"took {perf_counter() - began:.1f} s, {(time.time() - start) / 60:.3f} min")
+"""), self.table)
+        self.assertIn("Lines that differ between two runs on the published table are left out, here 1: running times", text)
+        self.assertTrue(answer_faults.answered("coda-two-dates", text))
 
     def test_the_options_of_the_program_go_to_the_program(self):
         text = self.main("--only", "coda-two-dates", self.program("open(sys.argv[2]).close(); print(sys.argv[1:2], sys.argv[3])"), "--json", self.table, "--limit")
