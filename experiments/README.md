@@ -73171,3 +73171,22 @@ The opposite array gave 1,009 matches in three blocks.
 
 [T-3883 · Leaving five](../theories/failed/leave-five.md) · [Plan](leave-five/plan.md) · [Score](leave-five/score.py) · [Independent check](leave-five/check.py) · [#5239](https://github.com/DenisSergeevitch/whales2human/pull/5239)
 
+
+## Wet recorder
+
+[T-4928](../theories/failed/wet-recorder.md) · [#4928](https://github.com/DenisSergeevitch/whales2human/pull/4928) · @khakhulin with OpenAI Codex.
+[Instructions and hashes](wet-recorder/) for the companion-recorder comparison in
+[T-1577](../theories/current/next-move.md) and the [forward clock](dive-risk/).
+Set `D` to the absolute external directory holding `S06/` and `retag.csv`.
+Expect 2,708 historical and 2,454 forward pairs. Each diff should be empty.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+cd experiments/wet-recorder
+python3 -IB test.py
+python3 -IB study.py "$D" | diff -u results.txt -
+python3 -IB transfer.py "$D" | diff -u transfer.txt -
+python3 -IB allocation.py "$D" | diff -u allocation.txt -
+python3 -IB audit.py "$D" | diff -u audit.txt -
+python3 -IB review.py "$D" | diff -u review.txt -
+```
