@@ -2495,6 +2495,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-24 · @SeiOkami · [#2392](https://github.com/DenisSergeevitch/whales2human/pull/2392) · No discovery changed. [Buzz minutes and start counts around sonar](theories/current/buzz-minute-count.md) compared binary and exact annotated counts in reused minutes. Both measures had wide intervals.
 
+2026-12-31 / @SeiOkami with Codex / [#5404](https://github.com/DenisSergeevitch/whales2human/pull/5404) / No discovery changed. [T-1417 depth-ranking follow-up](experiments/recheck-s2648r-depth-attack-rate-vs-positive-minute/README.md) found both positive minutes and marked starts per usable search minute ranked deep above shallow on the same 505 minutes from 54 reused dives. Independent endpoint recount agreed. The stricter search-duration sensitivity leaves three components.
+
 *Reviewed 2026-12-21 in [#203](https://github.com/DenisSergeevitch/whales2human/pull/203). No discovery changed. The [clan-mixture check](discoveries/galapagos-clan-mixture.md) reports TV 0.141 at the seven-clan likelihood fit and 0.113 when TV is minimized directly. The date interval keeps S02 fixed, and the multinomial p-value treats calls as independent. The comparison concerns these seven empirical distributions.*
 
 2026-12-26 · @weals-theater · [#3490](https://github.com/DenisSergeevitch/whales2human/pull/3490) · No discovery changed. [Acceleration limits](theories/current/force-limit.md) test extra sensor assumptions on reused records. The unknown filters prevent a claim about actual motion. Pressure and timing alone still permit the ambiguity in #3461.

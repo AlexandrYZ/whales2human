@@ -19594,6 +19594,8 @@ python3 -I -X utf8 experiments/buzz-minute-count/check.py "$D/S148M/Manuscript_m
 
 Expect 150 annotated starts in 117 occupied out of 1,370 active-sonar minutes and 51 starts in 46 occupied out of 410 vessel-approach minutes.
 
+[T-1417 follow-up / Depth ranking of two pursuit measures](recheck-s2648r-depth-attack-rate-vs-positive-minute/README.md) compares positive minutes with marked starts per minute of search within 54 reused dives. @SeiOkami with Codex / [#5404](https://github.com/DenisSergeevitch/whales2human/pull/5404).
+
 ## Other voice count
 
 [T-298](../theories/failed/other-count.md) tests the other voice's last
