@@ -46,6 +46,7 @@ SEEDS = {
     "nonzero_delta": 20261243,
     "rsym_raw": 20261244,
     "rsym_clip": 20261245,
+    "unpaired_boot": 20261246,
     "event_shuffle": 2026123101,
 }
 
@@ -159,6 +160,158 @@ def paired_bootstrap_ci(diffs: list[Fraction], seed: int, reps: int = BOOT_REPS)
         means.append(s / scale_div)
     means.sort()
     return linear_quantile(means, 0.025), linear_quantile(means, 0.975)
+
+
+def unpaired_bootstrap_ci(
+    vals1: list[Fraction],
+    vals2: list[Fraction],
+    seed: int,
+    reps: int = BOOT_REPS,
+) -> tuple[float, float]:
+    """Unpaired stretch-level bootstrap 95% CI for mean(vals1) - mean(vals2)."""
+    n1, n2 = len(vals1), len(vals2)
+    lcm1 = 1
+    for v in vals1:
+        lcm1 = math.lcm(lcm1, v.denominator)
+    lcm2 = 1
+    for v in vals2:
+        lcm2 = math.lcm(lcm2, v.denominator)
+    s1 = [int(v * lcm1) for v in vals1]
+    s2 = [int(v * lcm2) for v in vals2]
+    div1 = float(n1 * lcm1)
+    div2 = float(n2 * lcm2)
+    rng = random.Random(seed)
+    diffs: list[float] = []
+    for _ in range(reps):
+        m1 = sum(s1[rng.randrange(n1)] for _ in range(n1)) / div1
+        m2 = sum(s2[rng.randrange(n2)] for _ in range(n2)) / div2
+        diffs.append(m1 - m2)
+    diffs.sort()
+    return linear_quantile(diffs, 0.025), linear_quantile(diffs, 0.975)
+
+
+def unpaired_loso_range(
+    map1: dict[str, Fraction],
+    map2: dict[str, Fraction],
+) -> tuple[Fraction, Fraction]:
+    """Leave-one-stretch-out range omitting each stretch in the union of both arms."""
+    union_stretches = sorted(set(map1) | set(map2))
+    omitted: list[Fraction] = []
+    for drop in union_stretches:
+        v1 = [v for k, v in map1.items() if k != drop]
+        v2 = [v for k, v in map2.items() if k != drop]
+        omitted.append(frac_mean(v1) - frac_mean(v2))
+    return min(omitted), max(omitted)
+
+
+def exact_r_sym_stats(
+    pairs: list[tuple[Row, Row]],
+    clip_limit: Fraction | None = None,
+) -> tuple[int, Fraction, Fraction, Fraction]:
+    """Exact sufficient statistics (count, sum(x+y), sum(x^2+y^2), sum(x*y)) for double-entry r_sym."""
+    cnt = 0
+    s_sum = Fraction(0)
+    s_sq = Fraction(0)
+    s_prod = Fraction(0)
+    for b, c in pairs:
+        db = b.delta
+        dc = c.delta
+        if clip_limit is not None:
+            if db > clip_limit:
+                db = clip_limit
+            elif db < -clip_limit:
+                db = -clip_limit
+            if dc > clip_limit:
+                dc = clip_limit
+            elif dc < -clip_limit:
+                dc = -clip_limit
+        cnt += 1
+        s_sum += db + dc
+        s_sq += db * db + dc * dc
+        s_prod += db * dc
+    return cnt, s_sum, s_sq, s_prod
+
+
+def r_sym_from_exact_stats(cnt: int, s_sum: Fraction, s_sq: Fraction, s_prod: Fraction) -> Fraction:
+    if cnt == 0:
+        raise ValueError("Empty pairs in r_sym_from_exact_stats")
+    mu = s_sum / (2 * cnt)
+    var = s_sq / (2 * cnt) - mu * mu
+    if var <= 0:
+        raise ValueError("Zero variance in r_sym_from_exact_stats")
+    cov = s_prod / cnt - mu * mu
+    return cov / var
+
+
+def r_sym_sign_flip_and_loso(
+    buzz_by_stretch: dict[str, list[tuple[Row, Row]]],
+    calm_by_stretch: dict[str, list[tuple[Row, Row]]],
+    shared_stretches: list[str],
+    clip_limit: Fraction | None = None,
+) -> tuple[Fraction, Fraction, float, float]:
+    """Exact paired arm-swap sign-flip p-values (2^n) and LOSO range for r_sym(buzz) - r_sym(calm)."""
+    n = len(shared_stretches)
+    b_stats = [exact_r_sym_stats(buzz_by_stretch[s], clip_limit) for s in shared_stretches]
+    c_stats = [exact_r_sym_stats(calm_by_stretch[s], clip_limit) for s in shared_stretches]
+
+    # Scale exact Fractions to integers for fast exact 2^n enumeration
+    def scale_stats(stats_list: list[tuple[int, Fraction, Fraction, Fraction]], denom: int) -> list[tuple[int, int, int, int]]:
+        d2 = denom * denom
+        return [(cnt, int(s1 * denom), int(s2 * d2), int(sp * d2)) for cnt, s1, s2, sp in stats_list]
+
+    # Find common denominator of all deltas (10 or 100 in practice)
+    base_denom = 1
+    for s in shared_stretches:
+        for b, c in buzz_by_stretch[s] + calm_by_stretch[s]:
+            base_denom = math.lcm(base_denom, b.delta.denominator, c.delta.denominator)
+    bs = scale_stats(b_stats, base_denom)
+    cs = scale_stats(c_stats, base_denom)
+
+    def r_exact_int(cnt: int, s1: int, s2: int, sp: int) -> Fraction:
+        # 4*cnt^2 * cov = 4*cnt*sp - s1^2 ; 4*cnt^2 * var = 2*cnt*s2 - s1^2
+        num = 4 * cnt * sp - s1 * s1
+        den = 2 * cnt * s2 - s1 * s1
+        return Fraction(num, den)
+
+    tot_b = [sum(x[i] for x in bs) for i in range(4)]
+    tot_c = [sum(x[i] for x in cs) for i in range(4)]
+    obs_diff = r_exact_int(*tot_b) - r_exact_int(*tot_c)
+    abs_obs = abs(obs_diff)
+
+    # LOSO over the 13 shared stretches
+    loso_diffs: list[float] = []
+    for k in range(n):
+        rb_k = r_exact_int(*(tot_b[i] - bs[k][i] for i in range(4)))
+        rc_k = r_exact_int(*(tot_c[i] - cs[k][i] for i in range(4)))
+        loso_diffs.append(float(rb_k - rc_k))
+
+    # Exact 2^n paired arm-swap enumeration
+    ge_one = 0
+    ge_two = 0
+    total_masks = 1 << n
+    for mask in range(total_masks):
+        a_cnt = a_s1 = a_s2 = a_sp = 0
+        b_cnt = b_s1 = b_s2 = b_sp = 0
+        for k in range(n):
+            if (mask >> k) & 1:
+                x, y = bs[k], cs[k]
+            else:
+                x, y = cs[k], bs[k]
+            a_cnt += x[0]
+            a_s1 += x[1]
+            a_s2 += x[2]
+            a_sp += x[3]
+            b_cnt += y[0]
+            b_s1 += y[1]
+            b_s2 += y[2]
+            b_sp += y[3]
+        d_mask = r_exact_int(a_cnt, a_s1, a_s2, a_sp) - r_exact_int(b_cnt, b_s1, b_s2, b_sp)
+        if d_mask >= obs_diff:
+            ge_one += 1
+        if abs(d_mask) >= abs_obs:
+            ge_two += 1
+
+    return Fraction(ge_one, total_masks), Fraction(ge_two, total_masks), min(loso_diffs), max(loso_diffs)
 
 
 def loso_range(diffs: list[Fraction]) -> tuple[Fraction, Fraction]:
@@ -651,8 +804,23 @@ def run_analysis() -> str:
         calm_pairs_by_st[stretch_1[k[2][:8]]].extend(ps)
 
     shared_bc = c_primary.stretches
+    # Raw pooled pair proportions on the 13 shared stretches (for transparency vs equal-stretch means)
+    sh_buzz_pairs = [p for s in shared_bc for p in buzz_pairs_by_st[s]]
+    sh_calm_pairs = [p for s in shared_bc for p in calm_pairs_by_st[s]]
+    sh_buzz_hits = sum(int(pair_metric_same_sign(b, c)) for b, c in sh_buzz_pairs)
+    sh_calm_hits = sum(int(pair_metric_same_sign(b, c)) for b, c in sh_calm_pairs)
+    sh_buzz_pooled = Fraction(sh_buzz_hits, len(sh_buzz_pairs))
+    sh_calm_pooled = Fraction(sh_calm_hits, len(sh_calm_pairs))
+    sh_pooled_diff = sh_buzz_pooled - sh_calm_pooled
+
     r_raw = bootstrap_r_sym_diff(buzz_pairs_by_st, calm_pairs_by_st, shared_bc, SEEDS["rsym_raw"], None)
+    r_raw_p1, r_raw_p2, r_raw_loso_lo, r_raw_loso_hi = r_sym_sign_flip_and_loso(
+        buzz_pairs_by_st, calm_pairs_by_st, shared_bc, None
+    )
     r_clip = bootstrap_r_sym_diff(buzz_pairs_by_st, calm_pairs_by_st, shared_bc, SEEDS["rsym_clip"], 5.0)
+    r_clip_p1, r_clip_p2, r_clip_loso_lo, r_clip_loso_hi = r_sym_sign_flip_and_loso(
+        buzz_pairs_by_st, calm_pairs_by_st, shared_bc, Fraction(5)
+    )
     all_b_pairs = [p for ps in buzz_pairs_by_st.values() for p in ps]
     all_c_pairs = [p for ps in calm_pairs_by_st.values() for p in ps]
     r_raw_all_b, _ = compute_r_sym(all_b_pairs, None)
@@ -696,9 +864,15 @@ def run_analysis() -> str:
     c_nz = paired_contrast("nonzero_delta", s_bnz, s_cnz, ebnz, pbnz, ecnz, pcnz, SEEDS["nonzero_delta"])
 
     # 6. Unpaired all-stretches mean difference (16 buzz stretches vs 14 calm stretches)
-    unpaired_b = frac_mean(list(s_buzz_ss.values()))
-    unpaired_c = frac_mean(list(s_calm_ss.values()))
+    unpaired_b_vals = [s_buzz_ss[s] for s in sorted(s_buzz_ss)]
+    unpaired_c_vals = [s_calm_ss[s] for s in sorted(s_calm_ss)]
+    unpaired_b = frac_mean(unpaired_b_vals)
+    unpaired_c = frac_mean(unpaired_c_vals)
     unpaired_diff = unpaired_b - unpaired_c
+    unpaired_ci_lo, unpaired_ci_hi = unpaired_bootstrap_ci(
+        unpaired_b_vals, unpaired_c_vals, SEEDS["unpaired_boot"]
+    )
+    unpaired_loso_lo, unpaired_loso_hi = unpaired_loso_range(s_buzz_ss, s_calm_ss)
 
     # Evaluate frozen verdict gates from plan.md
     support_ok = (
@@ -793,6 +967,12 @@ def run_analysis() -> str:
     lines.append(
         f"  LOSO diff range: {fmt_pp(c_primary.loso_lo)} to {fmt_pp(c_primary.loso_hi)} pp"
     )
+    lines.append(
+        f"  Raw pooled pairs on shared 13 stretches: "
+        f"buzz={sh_buzz_hits}/{len(sh_buzz_pairs)} ({fmt_pct(sh_buzz_pooled)}), "
+        f"calm={sh_calm_hits}/{len(sh_calm_pairs)} ({fmt_pct(sh_calm_pooled)}), "
+        f"diff={fmt_pp(sh_pooled_diff)} pp"
+    )
     lines.append("")
     lines.append("PRIMARY CONTRAST B: event-locked buzz vs cross-event control (same_sign_delta, sep >= 20 deg)")
     lines.append(
@@ -840,7 +1020,8 @@ def run_analysis() -> str:
         )
     lines.append(
         f"unpaired_all_stretch  16/14 {fmt_pct(unpaired_b)} {fmt_pct(unpaired_c)} {fmt_pp(unpaired_diff)}  "
-        "(16 buzz stretches vs 14 calm stretches)"
+        f"[{fmt_pp(unpaired_ci_lo)}, {fmt_pp(unpaired_ci_hi)}]  (unpaired, seed={SEEDS['unpaired_boot']})  "
+        f"[{fmt_pp(unpaired_loso_lo)}, {fmt_pp(unpaired_loso_hi)}]"
     )
     lines.append("")
     lines.append("SYMMETRIC PAIRWISE CORRELATION r_sym(delta_B, delta_C):")
@@ -849,8 +1030,16 @@ def run_analysis() -> str:
         f"diff={r_raw[2]:+.4f} (95% boot CI: {r_raw[3]:+.4f} to {r_raw[4]:+.4f}, valid={r_raw[5]}/{BOOT_REPS})"
     )
     lines.append(
+        f"    arm-swap sign-flip p (1s/2s):   {float(r_raw_p1):.6f} / {float(r_raw_p2):.6f}, "
+        f"LOSO diff: {r_raw_loso_lo:+.4f} to {r_raw_loso_hi:+.4f}"
+    )
+    lines.append(
         f"  Shared 13 stretches (clip +-5):   buzz={r_clip[0]:+.4f}, calm={r_clip[1]:+.4f}, "
         f"diff={r_clip[2]:+.4f} (95% boot CI: {r_clip[3]:+.4f} to {r_clip[4]:+.4f}, valid={r_clip[5]}/{BOOT_REPS})"
+    )
+    lines.append(
+        f"    arm-swap sign-flip p (1s/2s):   {float(r_clip_p1):.6f} / {float(r_clip_p2):.6f}, "
+        f"LOSO diff: {r_clip_loso_lo:+.4f} to {r_clip_loso_hi:+.4f}"
     )
     lines.append(
         f"  All stretches (raw):              buzz={r_raw_all_b:+.4f}, calm={r_raw_all_c:+.4f}, diff={r_raw_all_b - r_raw_all_c:+.4f}"

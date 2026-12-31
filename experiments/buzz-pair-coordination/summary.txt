@@ -23,6 +23,7 @@ PRIMARY CONTRAST A: buzz vs calm (same_sign_delta, sep >= 20 deg, paired stretch
   buzz= 48.67%, calm= 50.90%, diff= -2.23 pp (95% boot CI: -14.93 to  +9.99 pp)
   Exact paired sign-flip p (1-sided upper): 0.623779, (2-sided): 0.752930
   LOSO diff range:  -4.90 to  +2.21 pp
+  Raw pooled pairs on shared 13 stretches: buzz=159/321 ( 49.53%), calm=528/1099 ( 48.04%), diff= +1.49 pp
 
 PRIMARY CONTRAST B: event-locked buzz vs cross-event control (same_sign_delta, sep >= 20 deg)
   Eligible stretches: 14 (169 events, 364 pairs)
@@ -45,11 +46,13 @@ sep_ge_0               14  48.17%  50.16%  -1.99  [-14.37,  +9.09]  0.61969  0.7
 week_gap_7              8  47.95%  52.81%  -4.87  [-24.22, +12.62]  0.68750  0.63281  [ -9.83,  +2.36]
 no_hum                 12  47.85%  52.84%  -4.99  [-20.84,  +8.68]  0.73096  0.53906  [ -7.91,  -0.20]
 nonzero_delta          13  48.67%  50.90%  -2.23  [-15.54,  +9.58]  0.62378  0.75293  [ -4.90,  +2.21]
-unpaired_all_stretch  16/14  51.21%  51.55%  -0.34  (16 buzz stretches vs 14 calm stretches)
+unpaired_all_stretch  16/14  51.21%  51.55%  -0.34  [-12.61, +11.64]  (unpaired, seed=20261246)  [ -3.60,  +3.83]
 
 SYMMETRIC PAIRWISE CORRELATION r_sym(delta_B, delta_C):
   Shared 13 stretches (raw):        buzz=-0.0870, calm=-0.0372, diff=-0.0498 (95% boot CI: -0.1389 to +0.0561, valid=10000/10000)
+    arm-swap sign-flip p (1s/2s):   0.800415 / 0.399414, LOSO diff: -0.0929 to +0.0011
   Shared 13 stretches (clip +-5):   buzz=-0.0589, calm=-0.0341, diff=-0.0248 (95% boot CI: -0.1795 to +0.0569, valid=10000/10000)
+    arm-swap sign-flip p (1s/2s):   0.686768 / 0.626709, LOSO diff: -0.0948 to +0.0054
   All stretches (raw):              buzz=-0.0931, calm=-0.0296, diff=-0.0635
   All stretches (clip +-5):         buzz=-0.0792, calm=-0.0260, diff=-0.0531
 

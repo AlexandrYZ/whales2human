@@ -2,8 +2,9 @@
 
 Written solely from plan.md without importing analyze.py. Uses independent
 data structures (Decimal parsing, direct hierarchical aggregation inside every
-Monte Carlo replicate, bitmask sign-flip enumeration) and checks exact agreement
-against experiments/buzz-pair-coordination/summary.txt.
+Monte Carlo replicate, bitmask sign-flip enumeration, direct double-entry r_sym)
+and verifies EVERY count, table row, per-stretch entry, CI, p-value, LOSO range,
+correlation, and gate in experiments/buzz-pair-coordination/summary.txt.
 
 Run from repository root:
     python3 -I experiments/buzz-pair-coordination/recount.py
@@ -14,7 +15,6 @@ import csv
 import hashlib
 import math
 import random
-import re
 from collections import defaultdict
 from datetime import date
 from decimal import Decimal
@@ -92,15 +92,37 @@ def sign_flip_bitmask(diffs: list[Fraction]) -> tuple[Fraction, Fraction]:
 def boot_ci_frac(diffs: list[Fraction], seed: int, reps: int = 10_000) -> tuple[float, float]:
     rng = random.Random(seed)
     n = len(diffs)
-    fl = [float(x) for x in diffs]
-    # Use scaled exact integers for exact agreement with plan specification
     lcm_d = 1
     for x in diffs:
         lcm_d = math.lcm(lcm_d, x.denominator)
     ints = [int(x * lcm_d) for x in diffs]
     denom = float(n * lcm_d)
     draws = [sum(ints[rng.randrange(n)] for _ in range(n)) / denom for _ in range(reps)]
-    _ = fl
+    return quantile_linear(draws, 0.025), quantile_linear(draws, 0.975)
+
+
+def unpaired_boot_ci_frac(
+    vals1: list[Fraction],
+    vals2: list[Fraction],
+    seed: int,
+    reps: int = 10_000,
+) -> tuple[float, float]:
+    rng = random.Random(seed)
+    n1, n2 = len(vals1), len(vals2)
+    l1 = 1
+    for x in vals1:
+        l1 = math.lcm(l1, x.denominator)
+    l2 = 1
+    for x in vals2:
+        l2 = math.lcm(l2, x.denominator)
+    i1 = [int(x * l1) for x in vals1]
+    i2 = [int(x * l2) for x in vals2]
+    d1, d2 = float(n1 * l1), float(n2 * l2)
+    draws = [
+        sum(i1[rng.randrange(n1)] for _ in range(n1)) / d1
+        - sum(i2[rng.randrange(n2)] for _ in range(n2)) / d2
+        for _ in range(reps)
+    ]
     return quantile_linear(draws, 0.025), quantile_linear(draws, 0.975)
 
 
@@ -110,13 +132,14 @@ def hierarchical_means(
     smap: dict[str, str],
     scorer,
     drop_zero_delta: bool = False,
-) -> tuple[dict[str, Fraction], int, int]:
+) -> tuple[dict[str, Fraction], dict[str, Fraction], int, int, int]:
     events: dict[tuple, list[dict]] = defaultdict(list)
     for r in rows:
         events[r["ekey"]].append(r)
     by_day: dict[str, list[Fraction]] = defaultdict(list)
     ev_cnt = 0
     pair_cnt = 0
+    zero_delta_cnt = 0
     for ekey, erows in events.items():
         erows.sort(key=lambda x: x["idx"])
         pscores: list[Fraction] = []
@@ -125,17 +148,20 @@ def hierarchical_means(
                 rb, rc = erows[i], erows[j]
                 if ang_sep(rb["b"], rc["b"]) < min_sep:
                     continue
-                if drop_zero_delta and (rb["delta"] == 0 or rc["delta"] == 0):
-                    continue
+                if rb["delta"] == 0 or rc["delta"] == 0:
+                    zero_delta_cnt += 1
+                    if drop_zero_delta:
+                        continue
                 pscores.append(scorer(rb, rc))
         if pscores:
             ev_cnt += 1
             pair_cnt += len(pscores)
             by_day[ekey[2][:8]].append(avg_frac(pscores))
+    day_scores = {d: avg_frac(ev_list) for d, ev_list in by_day.items()}
     by_st: dict[str, list[Fraction]] = defaultdict(list)
-    for d, ev_list in by_day.items():
-        by_st[smap[d]].append(avg_frac(ev_list))
-    return {s: avg_frac(dlist) for s, dlist in by_st.items()}, ev_cnt, pair_cnt
+    for d, val in day_scores.items():
+        by_st[smap[d]].append(val)
+    return {s: avg_frac(dlist) for s, dlist in by_st.items()}, day_scores, ev_cnt, pair_cnt, zero_delta_cnt
 
 
 def eval_paired(
@@ -181,6 +207,111 @@ def double_entry_r(pairs: list[tuple[dict, dict]], clip: float | None = None) ->
     vx = sum((a - mx) ** 2 for a, _ in vals) / m
     cv = sum((a - mx) * (b - mx) for a, b in vals) / m
     return cv / vx if vx > 0 else 0.0
+
+
+def exact_double_entry_r_frac(pairs: list[tuple[dict, dict]], clip: Fraction | None = None) -> Fraction:
+    s1 = Fraction(0)
+    s2 = Fraction(0)
+    sp = Fraction(0)
+    n = len(pairs)
+    for rb, rc in pairs:
+        x = rb["delta"]
+        y = rc["delta"]
+        if clip is not None:
+            x = max(-clip, min(clip, x))
+            y = max(-clip, min(clip, y))
+        s1 += x + y
+        s2 += x * x + y * y
+        sp += x * y
+    return (4 * n * sp - s1 * s1) / (2 * n * s2 - s1 * s1)
+
+
+def r_sym_exact_armswap_and_loso(
+    bp_st: dict[str, list[tuple[dict, dict]]],
+    cp_st: dict[str, list[tuple[dict, dict]]],
+    shared_keys: list[str],
+    clip: Fraction | None = None,
+) -> tuple[Fraction, Fraction, float, float]:
+    """Independent exact 2^n arm-swap sign-flip and LOSO using Fraction sums."""
+    n = len(shared_keys)
+    # Precompute exact Fraction 4-tuples per stretch independently
+    def st_tuple(pairs: list[tuple[dict, dict]]) -> tuple[int, Fraction, Fraction, Fraction]:
+        s1 = Fraction(0)
+        s2 = Fraction(0)
+        sp = Fraction(0)
+        for rb, rc in pairs:
+            x = rb["delta"]
+            y = rc["delta"]
+            if clip is not None:
+                x = max(-clip, min(clip, x))
+                y = max(-clip, min(clip, y))
+            s1 += x + y
+            s2 += x * x + y * y
+            sp += x * y
+        return len(pairs), s1, s2, sp
+
+    bt = [st_tuple(bp_st[s]) for s in shared_keys]
+    ct = [st_tuple(cp_st[s]) for s in shared_keys]
+
+    def r_from_t(cnt: int, s1: Fraction, s2: Fraction, sp: Fraction) -> Fraction:
+        return (4 * cnt * sp - s1 * s1) / (2 * cnt * s2 - s1 * s1)
+
+    obs_b = r_from_t(
+        sum(x[0] for x in bt),
+        sum((x[1] for x in bt), Fraction(0)),
+        sum((x[2] for x in bt), Fraction(0)),
+        sum((x[3] for x in bt), Fraction(0)),
+    )
+    obs_c = r_from_t(
+        sum(x[0] for x in ct),
+        sum((x[1] for x in ct), Fraction(0)),
+        sum((x[2] for x in ct), Fraction(0)),
+        sum((x[3] for x in ct), Fraction(0)),
+    )
+    obs_d = obs_b - obs_c
+    abs_obs = abs(obs_d)
+
+    # Direct LOSO from raw pair lists
+    loso_vals: list[float] = []
+    for drop_s in shared_keys:
+        b_rem = [p for s in shared_keys if s != drop_s for p in bp_st[s]]
+        c_rem = [p for s in shared_keys if s != drop_s for p in cp_st[s]]
+        loso_vals.append(float(exact_double_entry_r_frac(b_rem, clip) - exact_double_entry_r_frac(c_rem, clip)))
+
+    # Exact 2^n arm-swap sign-flip
+    ge1 = 0
+    ge2 = 0
+    for mask in range(1 << n):
+        a0 = b0 = 0
+        a1 = a2 = ap = b1 = b2 = bp = Fraction(0)
+        for bit in range(n):
+            if (mask >> bit) & 1:
+                x, y = bt[bit], ct[bit]
+            else:
+                x, y = ct[bit], bt[bit]
+            a0 += x[0]
+            a1 += x[1]
+            a2 += x[2]
+            ap += x[3]
+            b0 += y[0]
+            b1 += y[1]
+            b2 += y[2]
+            bp += y[3]
+        d = r_from_t(a0, a1, a2, ap) - r_from_t(b0, b1, b2, bp)
+        if d >= obs_d:
+            ge1 += 1
+        if abs(d) >= abs_obs:
+            ge2 += 1
+
+    return Fraction(ge1, 1 << n), Fraction(ge2, 1 << n), min(loso_vals), max(loso_vals)
+
+
+def fmt_pct(val: float | Fraction) -> str:
+    return f"{float(val) * 100.0:6.2f}%"
+
+
+def fmt_pp(val: float | Fraction) -> str:
+    return f"{float(val) * 100.0:+6.2f}"
 
 
 def main() -> int:
@@ -229,12 +360,8 @@ def main() -> int:
             "firm": r["both_say_buzz"],
         })
 
-    assert len(raw_rows) == 6457
-    assert excl_site == 467 and excl_day == 2 and len(kept) == 5988
-
     smap1 = stretch_labels(ble_dates, 1)
     smap7 = stretch_labels(ble_dates, 7)
-    assert len(ble_dates) == 37 and len(set(smap1.values())) == 24 and len(set(smap7.values())) == 14
 
     buzz = [r for r in kept if r["what"] == "buzz"]
     calm = [r for r in kept if r["what"] == "calm"]
@@ -247,14 +374,10 @@ def main() -> int:
     rv = lambda rb, rc: Fraction(1) if (rb["rev"] == 1 and rc["rev"] == 1) else Fraction(0)
 
     sep20 = Fraction(20)
-    sb, eb, pb = hierarchical_means(buzz, sep20, smap1, ss)
-    sc, ec, pc = hierarchical_means(calm, sep20, smap1, ss)
-    ssil, esil, psil = hierarchical_means(silent, sep20, smap1, ss)
-    sf, ef, pf = hierarchical_means(firm, sep20, smap1, ss)
-    assert (eb, pb) == (171, 367)
-    assert (ec, pc) == (493, 1104)
-    assert (esil, psil) == (155, 478)
-    assert (ef, pf) == (106, 236)
+    sb, db, eb, pb, zdb = hierarchical_means(buzz, sep20, smap1, ss)
+    sc, _, ec, pc, zdc = hierarchical_means(calm, sep20, smap1, ss)
+    ssil, _, esil, psil, zds = hierarchical_means(silent, sep20, smap1, ss)
+    sf, _, ef, pf, _ = hierarchical_means(firm, sep20, smap1, ss)
 
     contrasts = {}
     contrasts["primary_buzz_vs_calm"] = eval_paired(sb, sc, 20261231)
@@ -303,7 +426,21 @@ def main() -> int:
         20261243,
     )
 
-    # Event-locked cross-event control (direct hierarchical aggregation, no linear weights)
+    # Unpaired all-stretches sensitivity (16 buzz vs 14 calm)
+    unp_b_list = [sb[s] for s in sorted(sb)]
+    unp_c_list = [sc[s] for s in sorted(sc)]
+    unp_b = avg_frac(unp_b_list)
+    unp_c = avg_frac(unp_c_list)
+    unp_diff = unp_b - unp_c
+    unp_ci_lo, unp_ci_hi = unpaired_boot_ci_frac(unp_b_list, unp_c_list, 20261246)
+    union_bc = sorted(set(sb) | set(sc))
+    unp_loso = [
+        avg_frac([v for k, v in sb.items() if k != drop]) - avg_frac([v for k, v in sc.items() if k != drop])
+        for drop in union_bc
+    ]
+    unp_loso_lo, unp_loso_hi = min(unp_loso), max(unp_loso)
+
+    # Event-locked cross-event control (direct hierarchical aggregation)
     ev_buzz: dict[tuple, list[dict]] = defaultdict(list)
     for r in buzz:
         ev_buzz[r["ekey"]].append(r)
@@ -338,7 +475,8 @@ def main() -> int:
                 if cb and cc:
                     el_pairs.append((k, k[2][:8], st, rb, rc, cb, cc))
     el_pairs.sort(key=lambda x: (x[0], x[3]["idx"], x[4]["idx"]))
-    assert len(el_pairs) == 364
+    el_events = {x[0] for x in el_pairs}
+    el_dates = {x[1] for x in el_pairs}
 
     def agg_direct(pair_values: list[tuple[tuple, str, str, Fraction]]) -> dict[str, Fraction]:
         ev_acc: dict[tuple, list[Fraction]] = defaultdict(list)
@@ -368,18 +506,15 @@ def main() -> int:
         for k, d, st, rb, rc, cb, cc in el_pairs
     ])
     el_res = eval_paired(el_obs_st, el_null_st, 20261232)
-    assert el_res["n"] == 14
 
-    # Direct hierarchical Monte Carlo shuffle (independent of analyze.py's linear weight method)
+    # Direct hierarchical Monte Carlo shuffle
     rng_shuf = random.Random(2026123101)
     obs_el_mean = el_res["m1"]
     shuf_vals_float: list[float] = []
     ge_cnt = 0
-    # Pre-group indices by (stretch, day, event) for direct hierarchical averaging
     tree: dict[str, dict[str, dict[tuple, list[int]]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     for idx_p, (k, d, st, _, _, _, _) in enumerate(el_pairs):
         tree[st][d][k].append(idx_p)
-    # Pre-extract 0/1 flags for candidates so rng.choice sequence matches plan.md identically
     cb_flags = [[1 if rb["delta"] * o["delta"] > 0 else 0 for o in cb] for _, _, _, rb, _, cb, _ in el_pairs]
     cc_flags = [[1 if rc["delta"] * o["delta"] > 0 else 0 for o in cc] for _, _, _, _, rc, _, cc in el_pairs]
 
@@ -407,7 +542,7 @@ def main() -> int:
     shuf_hi = quantile_linear(shuf_vals_float, 0.975)
     p_shuf = Fraction(1 + ge_cnt, 2001)
 
-    # Symmetric pairwise correlation r_sym (raw & clip +-5)
+    # Pairs by stretch for raw pooled counts and r_sym
     def pairs_by_stretch(rows: list[dict]) -> dict[str, list[tuple[dict, dict]]]:
         ev_map: dict[tuple, list[dict]] = defaultdict(list)
         for r in rows:
@@ -425,12 +560,24 @@ def main() -> int:
     bp_st = pairs_by_stretch(buzz)
     cp_st = pairs_by_stretch(calm)
     shared_keys = contrasts["primary_buzz_vs_calm"]["keys"]
-    rb_raw = double_entry_r([p for s in shared_keys for p in bp_st[s]], None)
-    rc_raw = double_entry_r([p for s in shared_keys for p in cp_st[s]], None)
-    rb_clp = double_entry_r([p for s in shared_keys for p in bp_st[s]], 5.0)
-    rc_clp = double_entry_r([p for s in shared_keys for p in cp_st[s]], 5.0)
 
-    def r_boot(seed: int, clip: float | None) -> tuple[float, float]:
+    sh_b_pairs = [p for s in shared_keys for p in bp_st[s]]
+    sh_c_pairs = [p for s in shared_keys for p in cp_st[s]]
+    sh_b_hits = sum(int(ss(b, c)) for b, c in sh_b_pairs)
+    sh_c_hits = sum(int(ss(b, c)) for b, c in sh_c_pairs)
+    sh_b_pool = Fraction(sh_b_hits, len(sh_b_pairs))
+    sh_c_pool = Fraction(sh_c_hits, len(sh_c_pairs))
+
+    rb_raw = double_entry_r(sh_b_pairs, None)
+    rc_raw = double_entry_r(sh_c_pairs, None)
+    rb_clp = double_entry_r(sh_b_pairs, 5.0)
+    rc_clp = double_entry_r(sh_c_pairs, 5.0)
+    rb_raw_all = double_entry_r([p for ps in bp_st.values() for p in ps], None)
+    rc_raw_all = double_entry_r([p for ps in cp_st.values() for p in ps], None)
+    rb_clp_all = double_entry_r([p for ps in bp_st.values() for p in ps], 5.0)
+    rc_clp_all = double_entry_r([p for ps in cp_st.values() for p in ps], 5.0)
+
+    def r_boot(seed: int, clip: float | None) -> tuple[float, float, int]:
         rng = random.Random(seed)
         n = len(shared_keys)
         ds: list[float] = []
@@ -439,10 +586,12 @@ def main() -> int:
             b_draw = [p for i in idxs for p in bp_st[shared_keys[i]]]
             c_draw = [p for i in idxs for p in cp_st[shared_keys[i]]]
             ds.append(double_entry_r(b_draw, clip) - double_entry_r(c_draw, clip))
-        return quantile_linear(ds, 0.025), quantile_linear(ds, 0.975)
+        return quantile_linear(ds, 0.025), quantile_linear(ds, 0.975), len(ds)
 
     r_raw_ci = r_boot(20261244, None)
     r_clp_ci = r_boot(20261245, 5.0)
+    r_raw_p1, r_raw_p2, r_raw_loso_lo, r_raw_loso_hi = r_sym_exact_armswap_and_loso(bp_st, cp_st, shared_keys, None)
+    r_clp_p1, r_clp_p2, r_clp_loso_lo, r_clp_loso_hi = r_sym_exact_armswap_and_loso(bp_st, cp_st, shared_keys, Fraction(5))
 
     # Independent verdict evaluation
     p_res = contrasts["primary_buzz_vs_calm"]
@@ -463,71 +612,161 @@ def main() -> int:
     else:
         verdict = "UNRESOLVED"
 
-    # Cross-check EVERY line in summary.txt
-    summary_text = SUMMARY_PATH.read_text(encoding="utf-8")
+    # Build expected lines and verify EVERY data line in summary.txt
+    summary_lines = set(SUMMARY_PATH.read_text(encoding="utf-8").splitlines())
+    checked = 0
 
-    def must_contain(snippet: str) -> None:
-        if snippet not in summary_text:
-            raise AssertionError(f"summary.txt mismatch! Expected snippet not found:\n  {snippet}")
+    def must_match_line(expected: str) -> None:
+        nonlocal checked
+        if expected not in summary_lines:
+            raise AssertionError(f"summary.txt line mismatch!\n  Expected exact line:\n    {expected!r}")
+        checked += 1
 
-    # Check primary contrasts
-    must_contain(
-        f"buzz={float(p_res['m1'])*100:6.2f}%, calm={float(p_res['m2'])*100:6.2f}%, "
-        f"diff={float(p_res['diff'])*100:+6.2f} pp "
-        f"(95% boot CI: {p_res['ci_lo']*100:+6.2f} to {p_res['ci_hi']*100:+6.2f} pp)"
+    # SHA-256 lines
+    for rel, dig in SHA_SPEC.items():
+        must_match_line(f"  {rel}: {dig}")
+
+    # Row filtering & stretch construction
+    must_match_line(f"  Total minutes.csv rows: {len(raw_rows)}")
+    must_match_line(f"  Excluded other_site: {excl_site}, day_screen: {excl_day}")
+    must_match_line(
+        f"  Retained BLE rows: {len(kept)} (buzz={len(buzz)}, calm={len(calm)}, silent={len(silent)})"
     )
-    must_contain(
-        f"Exact paired sign-flip p (1-sided upper): {float(p_res['p1']):.6f}, (2-sided): {float(p_res['p2']):.6f}"
+    must_match_line(
+        f"  All BLE UTC dates (before day screen): {len(ble_dates)} "
+        f"-> stretches(gap<=1)={len(set(smap1.values()))}, stretches(gap<=7)={len(set(smap7.values()))}"
     )
-    must_contain(
-        f"LOSO diff range: {float(p_res['loso_lo'])*100:+6.2f} to {float(p_res['loso_hi'])*100:+6.2f} pp"
+
+    # Qualifying pair support
+    must_match_line(
+        f"  buzz:   {eb:3d} events, {pb:4d} pairs, {len(db):2d} dates, {len(sb):2d} stretches "
+        f"(zero-delta pairs: {zdb}/{pb})"
     )
-    must_contain(
-        f"obs_buzz={float(el_res['m1'])*100:6.2f}%, exact_cross_event={float(el_res['m2'])*100:6.2f}%, "
-        f"excess={float(el_res['diff'])*100:+6.2f} pp "
-        f"(95% boot CI: {el_res['ci_lo']*100:+6.2f} to {el_res['ci_hi']*100:+6.2f} pp)"
+    must_match_line(
+        f"  firm:   {ef:3d} events, {pf:4d} pairs, {len(sf):2d} stretches (both_say_buzz == yes)"
     )
-    must_contain(
-        f"MC event-shuffle (M=2000, seed=2026123101): "
-        f"null_mean={shuf_mean*100:6.2f}% (95% null: {shuf_lo*100:6.2f}% to {shuf_hi*100:6.2f}%), "
+    must_match_line(
+        f"  calm:   {ec:3d} events, {pc:4d} pairs, {len(sc):2d} stretches "
+        f"(zero-delta pairs: {zdc}/{pc})"
+    )
+    must_match_line(
+        f"  silent: {esil:3d} events, {psil:4d} pairs, {len(ssil):2d} stretches "
+        f"(zero-delta pairs: {zds}/{psil})"
+    )
+    must_match_line(
+        f"  event-locked buzz: {len(el_events):3d} events, {len(el_pairs):4d} pairs, "
+        f"{len(el_dates):2d} dates, {el_res['n']:2d} stretches"
+    )
+
+    # Primary Contrast A (every line)
+    must_match_line(f"  Shared stretches: {p_res['n']}")
+    must_match_line(
+        f"  buzz={fmt_pct(p_res['m1'])}, calm={fmt_pct(p_res['m2'])}, diff={fmt_pp(p_res['diff'])} pp "
+        f"(95% boot CI: {fmt_pp(p_res['ci_lo'])} to {fmt_pp(p_res['ci_hi'])} pp)"
+    )
+    must_match_line(
+        f"  Exact paired sign-flip p (1-sided upper): {float(p_res['p1']):.6f}, (2-sided): {float(p_res['p2']):.6f}"
+    )
+    must_match_line(
+        f"  LOSO diff range: {fmt_pp(p_res['loso_lo'])} to {fmt_pp(p_res['loso_hi'])} pp"
+    )
+    must_match_line(
+        f"  Raw pooled pairs on shared 13 stretches: "
+        f"buzz={sh_b_hits}/{len(sh_b_pairs)} ({fmt_pct(sh_b_pool)}), "
+        f"calm={sh_c_hits}/{len(sh_c_pairs)} ({fmt_pct(sh_c_pool)}), "
+        f"diff={fmt_pp(sh_b_pool - sh_c_pool)} pp"
+    )
+
+    # Primary Contrast B (every line, including exact sign-flip p and LOSO)
+    must_match_line(
+        f"  Eligible stretches: {el_res['n']} ({len(el_events)} events, {len(el_pairs)} pairs)"
+    )
+    must_match_line(
+        f"  obs_buzz={fmt_pct(el_res['m1'])}, exact_cross_event={fmt_pct(el_res['m2'])}, "
+        f"excess={fmt_pp(el_res['diff'])} pp "
+        f"(95% boot CI: {fmt_pp(el_res['ci_lo'])} to {fmt_pp(el_res['ci_hi'])} pp)"
+    )
+    must_match_line(
+        f"  Exact paired sign-flip p (1-sided upper): {float(el_res['p1']):.6f}, (2-sided): {float(el_res['p2']):.6f}"
+    )
+    must_match_line(
+        f"  LOSO excess range: {fmt_pp(el_res['loso_lo'])} to {fmt_pp(el_res['loso_hi'])} pp"
+    )
+    must_match_line(
+        f"  MC event-shuffle (M=2000, seed=2026123101): "
+        f"null_mean={fmt_pct(shuf_mean)} (95% null: {fmt_pct(shuf_lo)} to {fmt_pct(shuf_hi)}), "
         f"ge={ge_cnt}/2000, p_shuf={float(p_shuf):.6f}"
     )
 
-    # Check every row of the secondary & sensitivity table
+    # All 12 paired contrast rows + unpaired row with CI & LOSO
     for name, res in contrasts.items():
-        expected_row = (
-            f"{name:20s} {res['n']:4d} {float(res['m1'])*100:6.2f}% {float(res['m2'])*100:6.2f}% "
-            f"{float(res['diff'])*100:+6.2f}  [{res['ci_lo']*100:+6.2f}, {res['ci_hi']*100:+6.2f}]  "
+        must_match_line(
+            f"{name:20s} {res['n']:4d} {fmt_pct(res['m1'])} {fmt_pct(res['m2'])} "
+            f"{fmt_pp(res['diff'])}  [{fmt_pp(res['ci_lo'])}, {fmt_pp(res['ci_hi'])}]  "
             f"{float(res['p1']):.5f}  {float(res['p2']):.5f}  "
-            f"[{float(res['loso_lo'])*100:+6.2f}, {float(res['loso_hi'])*100:+6.2f}]"
+            f"[{fmt_pp(res['loso_lo'])}, {fmt_pp(res['loso_hi'])}]"
         )
-        must_contain(expected_row)
-
-    # Check unpaired all-stretches mean
-    unp_b = avg_frac(list(sb.values()))
-    unp_c = avg_frac(list(sc.values()))
-    must_contain(
-        f"unpaired_all_stretch  16/14 {float(unp_b)*100:6.2f}% {float(unp_c)*100:6.2f}% {float(unp_b - unp_c)*100:+6.2f}"
+    must_match_line(
+        f"unpaired_all_stretch  16/14 {fmt_pct(unp_b)} {fmt_pct(unp_c)} {fmt_pp(unp_diff)}  "
+        f"[{fmt_pp(unp_ci_lo)}, {fmt_pp(unp_ci_hi)}]  (unpaired, seed=20261246)  "
+        f"[{fmt_pp(unp_loso_lo)}, {fmt_pp(unp_loso_hi)}]"
     )
 
-    # Check r_sym raw and clipped
-    must_contain(
-        f"Shared 13 stretches (raw):        buzz={rb_raw:+.4f}, calm={rc_raw:+.4f}, "
-        f"diff={rb_raw - rc_raw:+.4f} (95% boot CI: {r_raw_ci[0]:+.4f} to {r_raw_ci[1]:+.4f}, valid=10000/10000)"
+    # All 6 r_sym lines (shared raw/clip + arm-swap p + LOSO + all-stretch raw/clip)
+    must_match_line(
+        f"  Shared 13 stretches (raw):        buzz={rb_raw:+.4f}, calm={rc_raw:+.4f}, "
+        f"diff={rb_raw - rc_raw:+.4f} (95% boot CI: {r_raw_ci[0]:+.4f} to {r_raw_ci[1]:+.4f}, valid={r_raw_ci[2]}/10000)"
     )
-    must_contain(
-        f"Shared 13 stretches (clip +-5):   buzz={rb_clp:+.4f}, calm={rc_clp:+.4f}, "
-        f"diff={rb_clp - rc_clp:+.4f} (95% boot CI: {r_clp_ci[0]:+.4f} to {r_clp_ci[1]:+.4f}, valid=10000/10000)"
+    must_match_line(
+        f"    arm-swap sign-flip p (1s/2s):   {float(r_raw_p1):.6f} / {float(r_raw_p2):.6f}, "
+        f"LOSO diff: {r_raw_loso_lo:+.4f} to {r_raw_loso_hi:+.4f}"
+    )
+    must_match_line(
+        f"  Shared 13 stretches (clip +-5):   buzz={rb_clp:+.4f}, calm={rc_clp:+.4f}, "
+        f"diff={rb_clp - rc_clp:+.4f} (95% boot CI: {r_clp_ci[0]:+.4f} to {r_clp_ci[1]:+.4f}, valid={r_clp_ci[2]}/10000)"
+    )
+    must_match_line(
+        f"    arm-swap sign-flip p (1s/2s):   {float(r_clp_p1):.6f} / {float(r_clp_p2):.6f}, "
+        f"LOSO diff: {r_clp_loso_lo:+.4f} to {r_clp_loso_hi:+.4f}"
+    )
+    must_match_line(
+        f"  All stretches (raw):              buzz={rb_raw_all:+.4f}, calm={rc_raw_all:+.4f}, diff={rb_raw_all - rc_raw_all:+.4f}"
+    )
+    must_match_line(
+        f"  All stretches (clip +-5):         buzz={rb_clp_all:+.4f}, calm={rc_clp_all:+.4f}, diff={rb_clp_all - rc_clp_all:+.4f}"
     )
 
-    # Check verdict line
-    m_verdict = re.search(r"^  VERDICT: (\S+)$", summary_text, re.MULTILINE)
-    assert m_verdict and m_verdict.group(1) == verdict, f"Verdict mismatch: {m_verdict} vs {verdict}"
+    # Entire per-stretch table (all 17 stretches, every column)
+    all_shown = sorted(set(sb) | set(sc) | set(ssil))
+    assert len(all_shown) == 17
+    for st in all_shown:
+        b_s = fmt_pct(sb[st]) if st in sb else "    -- "
+        c_s = fmt_pct(sc[st]) if st in sc else "    -- "
+        bc_s = fmt_pp(sb[st] - sc[st]) if (st in sb and st in sc) else "    --"
+        si_s = fmt_pct(ssil[st]) if st in ssil else "    -- "
+        eo_s = fmt_pct(el_obs_st[st]) if st in el_obs_st else "    -- "
+        en_s = fmt_pct(el_null_st[st]) if st in el_null_st else "    -- "
+        ep_s = fmt_pp(el_obs_st[st] - el_null_st[st]) if st in el_obs_st else "    --"
+        must_match_line(f"{st:8s}  {b_s}  {c_s}  {bc_s}  {si_s}   {eo_s}   {en_s}  {ep_s}")
+
+    # All 6 frozen verdict gates + verdict
+    must_match_line(
+        f"  Support gate (n_shared>=10, n_el>=10, n_firm>=10): {'PASS' if support_ok else 'FAIL'} "
+        f"({p_res['n']}, {el_res['n']}, {f_res['n']})"
+    )
+    must_match_line(f"  G1 (buzz-calm >= +5pp, CI_lo>0, p_1s<=0.05):       {'PASS' if g1 else 'FAIL'}")
+    must_match_line(f"  G2 (event-locked >= +5pp, CI_lo>0, p_shuf<=0.05):  {'PASS' if g2 else 'FAIL'}")
+    must_match_line(f"  G3 (both_say_buzz - calm > 0):                     {'PASS' if g3 else 'FAIL'}")
+    must_match_line(f"  G4 (LOSO min > 0 for both primary contrasts):      {'PASS' if g4 else 'FAIL'}")
+    must_match_line(f"  G5 (buzz-calm > silent-calm):                      {'PASS' if g5 else 'FAIL'}")
+    must_match_line(f"  VERDICT: {verdict}")
 
     print(
-        f"RECOUNT PASS: all 3 SHA-256 checksums, counts (367 buzz / 1104 calm / 478 silent / 364 event-locked pairs), "
-        f"12 paired contrasts, unpaired contrast, r_sym (raw & clipped), MC event-shuffle (ge={ge_cnt}/2000), "
-        f"and verdict ({verdict}) match summary.txt exactly."
+        f"RECOUNT PASS: verified {checked} exact data lines in summary.txt "
+        f"(all 3 SHA-256 digests, filtering/support counts, Primary A + raw pooled pairs, "
+        f"Primary B + sign-flip p/LOSO/MC shuffle ge={ge_cnt}/2000, all 12 paired contrasts, "
+        f"unpaired CI/LOSO, all 6 r_sym lines incl. exact arm-swap p & LOSO, all 17 per-stretch rows, "
+        f"and all 6 frozen gates + verdict={verdict})."
     )
     return 0
 

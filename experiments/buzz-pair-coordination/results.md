@@ -1,6 +1,6 @@
 # T-4258 - Do two separated neighbours coordinate their bearing shifts after a rapid run of clicks?
 
-**Verdict: FAIL (no large buzz-locked pairwise coordination on these tracks).** Across 13 shared Blake Escarpment date stretches, two simultaneously audible neighbours separated by at least 20 degrees shifted their bearings in the same direction relative to whale `A` in **48.67%** of pairs after a rapid click run (`buzz`) versus **50.90%** during ordinary clicking (`calm`), a paired difference of **-2.23 percentage points** (95% stretch-block bootstrap CI **-14.93 to +9.99 pp**, exact one-sided paired sign-flip *p* = 0.6238). Against an **event-locked cross-event control** pairing each neighbour with neighbours from *other* rapid runs on the same recorder and date stretch (14 stretches, 169 events, 364 pairs), same-event pairs agreed **less**, not more, than cross-event pairs (**47.81%** vs **54.22%**, excess **-6.41 pp**, 95% CI **-13.51 to +1.09 pp**, Monte Carlo shuffle one-sided *p* = 0.9910). Both primary 95% upper bounds lie well below the pre-registered +20.0 pp threshold, and all five frozen `PASS` gates failed.
+**Verdict: FAIL (no large buzz-locked pairwise coordination on these tracks).** Giving each of the 13 shared Blake Escarpment date stretches equal weight (stretch-weighted means, as pre-specified in [plan.md](plan.md)), two simultaneously audible neighbours separated by at least 20 degrees shifted their bearings in the same direction relative to whale `A` at **48.67%** after a rapid click run (`buzz`) versus **50.90%** during ordinary clicking (`calm`), a paired stretch-weighted difference of **-2.23 percentage points** (95% stretch-block bootstrap CI **-14.93 to +9.99 pp**, exact one-sided paired sign-flip *p* = 0.6238). For transparency, the raw pooled pair proportions across those exact same 13 stretches (where busier stretches carry more weight) have the opposite sign: **49.53%** (`159/321`) for `buzz` versus **48.04%** (`528/1,099`) for `calm` (**+1.49 pp**). Against an **event-locked cross-event control** pairing each neighbour with neighbours from *other* rapid runs on the same recorder and date stretch (14 stretches, 169 events, 364 pairs), same-event pairs agreed **less**, not more, than cross-event pairs (**47.81%** vs **54.22%** stretch-weighted, excess **-6.41 pp**, 95% CI **-13.51 to +1.09 pp**, Monte Carlo shuffle one-sided *p* = 0.9910). Both primary 95% upper bounds lie well below the pre-registered +20.0 pp threshold, and all five frozen `PASS` gates failed.
 
 31 December 2026 - @antonakulov with Gemini Neon - Exploratory reanalysis of [T-4258](../../theories/failed/turn-to-hunter.md) (`SADEON` Blake Escarpment).
 [Frozen plan](plan.md) - [Full numerical output](summary.txt) - [Analysis script](analyze.py) - [Independent recount](recount.py) - [Movement guide](../../theories/current/listener-summary.md)
@@ -13,14 +13,14 @@ Earlier T-4258 tests on the same Blake Escarpment records asked what a single ne
 
 All filtering, bearing-separation checks, per-pair indicators, and four-level hierarchical averages (`pairs -> events -> UTC dates -> consecutive-date stretches`, equal stretch weight) followed [plan.md](plan.md) without post-hoc edits.
 
-| Primary contrast (`same_sign_delta`, `sep >= 20 deg`) | Stretches | Arm 1 | Arm 2 | Difference | 95% boot CI | Exact sign-flip *p* (1-sided / 2-sided) | LOSO range |
+| Primary contrast (`same_sign_delta`, `sep >= 20 deg`, equal stretch weight) | Stretches | Arm 1 | Arm 2 | Difference | 95% boot CI | Exact sign-flip *p* (1-sided / 2-sided) | LOSO range |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **A. `buzz` vs `calm` (paired stretches)** | 13 | 48.67% | 50.90% | **-2.23 pp** | -14.93 to +9.99 pp | 0.6238 / 0.7529 | -4.90 to +2.21 pp |
 | **B. Event-locked `buzz` vs cross-event baseline** | 14 | 47.81% | 54.22% | **-6.41 pp** | -13.51 to +1.09 pp | 0.9362 / 0.1278 | -8.61 to -4.74 pp |
 
-In the 2,000-replicate fixed-seed Monte Carlo event shuffle (`seed = 2026123101`), the cross-event null mean was **54.19%** (95% null range **48.74% to 59.65%**), matching the exact analytical cross-event expectation (**54.22%**), with `1,982 / 2,000` shuffled replicates at or above the observed same-event rate (`p_shuf = 0.9910`).
+On the 13 shared stretches, raw pooled pair proportions were `159/321` (**49.53%**) for `buzz` vs `528/1,099` (**48.04%**) for `calm` (`+1.49 pp`), showing why equal stretch weighting matters when a few busy stretches hold many pairs. In the 2,000-replicate fixed-seed Monte Carlo event shuffle (`seed = 2026123101`), the cross-event null mean was **54.19%** (95% null range **48.74% to 59.65%**), matching the exact analytical cross-event expectation (**54.22%**), with `1,982 / 2,000` shuffled replicates at or above the observed same-event rate (`p_shuf = 0.9910`).
 
-**Why the cross-event control matters.** On several date stretches (`20190410`, `20191003`, `20200703`, `20200706`), cross-event agreement exceeded 60%, reflecting mild shared-day directional drift across tracks on the same recorder and stretch. Conditioning on the specific `buzz` event did not increase pairwise agreement above that shared-day background; if anything, same-event pairs agreed slightly less than cross-event pairs across every leave-one-stretch-out subset (`-8.61` to `-4.74 pp`).
+**Why the cross-event control matters.** On several date stretches (`20190410`, `20191003`, `20200703`, `20200706`), cross-event agreement exceeded 60%, yielding an observed cross-event background of **54.22%** across pairs drawn from different rapid runs on the same recorder and date stretch (these tracks alone do not establish the cause of that background). Conditioning on the specific `buzz` event did not increase pairwise agreement above that cross-event background; same-event pairs agreed less than cross-event pairs across every leave-one-stretch-out subset (`-8.61` to `-4.74 pp`).
 
 ### Frozen gate evaluation
 
@@ -36,12 +36,12 @@ In the 2,000-replicate fixed-seed Monte Carlo event shuffle (`seed = 2026123101`
 
 ## Secondary contrasts and sensitivity checks
 
-| Contrast (paired stretches, equal stretch weight) | Stretches | Arm 1 | Arm 2 | Diff (pp) | 95% boot CI (pp) | Sign-flip *p* (1s / 2s) | LOSO (pp) |
+| Contrast (equal stretch weight) | Stretches | Arm 1 | Arm 2 | Diff (pp) | 95% boot CI (pp) | Sign-flip *p* (1s / 2s) | LOSO (pp) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `both_toward` (`delta_B > 0` and `delta_C > 0`) | 13 | 29.74% | 32.22% | -2.48 | -18.29 to +12.23 | 0.6162 / 0.7686 | -6.83 to +2.99 |
 | `both_away` (`delta_B < 0` and `delta_C < 0`) | 13 | 18.93% | 18.68% | +0.25 | -9.43 to +10.60 | 0.4810 / 0.9619 | -2.96 to +2.36 |
 | `both_rev` (both neighbours reverse bearing sign) | 13 | 8.69% | 8.75% | -0.05 | -9.34 to +8.78 | 0.5068 / 0.9873 | -2.99 to +3.23 |
-| `firm` (`both_say_buzz == "yes"`) vs `calm` | 13 | 46.56% | 50.90% | -4.34 | -18.59 to +8.84 | 0.7105 / 0.5796 | -7.88 to +0.61 |
+| `firm` (`both_say_buzz == "yes"`) vs `calm` | 13 | 46.56% | 50.90% | -4.34 | -18.59 to +8.84 | 0.7104 / 0.5796 | -7.88 to +0.61 |
 | `silent` pauses vs `calm` | 13 | 59.29% | 47.83% | +11.47 | +1.04 to +24.09 | 0.0371 / 0.0742 | +6.87 to +13.18 |
 | `buzz` vs `silent` | 13 | 49.63% | 55.45% | -5.82 | -18.37 to +4.77 | 0.7974 / 0.4058 | -7.72 to -1.44 |
 | Sensitivity: `sep >= 30 deg` (`buzz` vs `calm`) | 13 | 49.75% | 51.83% | -2.08 | -16.86 to +11.61 | 0.6089 / 0.7832 | -5.73 to +2.88 |
@@ -49,14 +49,20 @@ In the 2,000-replicate fixed-seed Monte Carlo event shuffle (`seed = 2026123101`
 | Sensitivity: 7-day stretch grouping (`gap <= 7`) | 8 | 47.95% | 52.81% | -4.87 | -24.22 to +12.62 | 0.6875 / 0.6328 | -9.83 to +2.36 |
 | Sensitivity: `no-hum` (`BLE2018-384` min 46 dropped) | 12 | 47.85% | 52.84% | -4.99 | -20.84 to +8.68 | 0.7310 / 0.5391 | -7.91 to -0.20 |
 | Sensitivity: zero-delta excluded (`0` pairs dropped) | 13 | 48.67% | 50.90% | -2.23 | -15.54 to +9.58 | 0.6238 / 0.7529 | -4.90 to +2.21 |
-| Sensitivity: unpaired all stretches (`16` vs `14`) | 16/14 | 51.21% | 51.55% | -0.34 | -- | -- | -- |
+| Sensitivity: unpaired all stretches (`16` vs `14`) | 16/14 | 51.21% | 51.55% | -0.34 | -12.61 to +11.64 | unpaired (`seed=20261246`) | -3.60 to +3.83 |
+
+The unpaired all-stretches CI resamples 16 `buzz` stretches and 14 `calm` stretches independently (`M = 10,000`, `seed = 20261246`, added during implementation because `plan.md` assigned seeds only to paired contrasts), and its LOSO range omits each of the 17 union stretches in turn.
 
 **Symmetric pairwise correlation `r_sym(delta_B, delta_C)` (13 shared stretches):**
 
-- Raw slopes: `buzz` = **-0.0870**, `calm` = **-0.0372**, difference = **-0.0498** (95% stretch-block bootstrap CI **-0.1389 to +0.0561**; all stretches: `-0.0931` vs `-0.0296`).
-- Slopes clipped to `[-5, +5]` deg/min: `buzz` = **-0.0589**, `calm` = **-0.0341**, difference = **-0.0248** (95% CI **-0.1795 to +0.0569**; all stretches: `-0.0792` vs `-0.0260`).
+| Variant | `buzz` `r_sym` | `calm` `r_sym` | Diff | 95% boot CI | Exact arm-swap sign-flip *p* (1s / 2s) | LOSO diff | All stretches (`buzz` / `calm` / diff) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Raw slopes | -0.0870 | -0.0372 | -0.0498 | -0.1389 to +0.0561 | 0.8004 / 0.3994 | -0.0929 to +0.0011 | -0.0931 / -0.0296 / -0.0635 |
+| Clipped `[-5, +5]` deg/min | -0.0589 | -0.0341 | -0.0248 | -0.1795 to +0.0569 | 0.6868 / 0.6267 | -0.0948 to +0.0054 | -0.0792 / -0.0260 / -0.0531 |
 
-**Note on the `silent` pause control:** Ordinary silent pauses of 10 to 40 s showed higher same-sign agreement than `calm` minutes (`+11.47 pp`, 95% CI `+1.04` to `+24.09 pp`, two-sided sign-flip *p* = 0.0742) and higher agreement than `buzz` events (`buzz - silent = -5.82 pp`). Here `silent` served only as an acoustic specificity control for `buzz`, not as a pre-registered claim; any apparent pause excess is strictly exploratory and could reflect shared group pauses, tracking continuity, or recording geometry rather than an acoustic response.
+The `r_sym` sign-flip p-values enumerate all `2^13 = 8,192` paired arm swaps (`buzz` vs `calm`) across the 13 shared stretches in exact rational arithmetic, and its LOSO range omits each shared stretch in turn before recomputing pooled `r_sym(buzz) - r_sym(calm)`.
+
+**Note on the `silent` pause control:** Ordinary silent pauses of 10 to 40 s showed higher stretch-weighted same-sign agreement than `calm` minutes (`+11.47 pp`, 95% CI `+1.04` to `+24.09 pp`, two-sided sign-flip *p* = 0.0742) and higher agreement than `buzz` events (`buzz - silent = -5.82 pp`). Here `silent` served only as an acoustic specificity control for `buzz`, not as a pre-registered claim; any apparent pause excess is strictly exploratory and could reflect shared group pauses, tracking continuity, or recording geometry rather than an acoustic response.
 
 ## Data accounting, faults, and limits
 
@@ -77,4 +83,4 @@ python3 -I experiments/buzz-pair-coordination/analyze.py
 python3 -I experiments/buzz-pair-coordination/recount.py
 ```
 
-`analyze.py` verifies the SHA-256 digests of all three input files, reproduces [summary.txt](summary.txt), and prints the verdict (`FAIL`). `recount.py` implements the full specification independently from [plan.md](plan.md) without importing `analyze.py` (using `Decimal` parsing, bitmask sign-flip enumeration, and direct hierarchical aggregation inside every Monte Carlo replicate) and asserts exact agreement on every count, rate, interval, p-value, and verdict in [summary.txt](summary.txt).
+`analyze.py` verifies the SHA-256 digests of all three input files, reproduces [summary.txt](summary.txt), and prints the verdict (`FAIL`). `recount.py` implements the full specification independently from [plan.md](plan.md) without importing `analyze.py` (using `Decimal` parsing, bitmask sign-flip enumeration, exact rational `r_sym` arm-swaps, and direct hierarchical aggregation inside every Monte Carlo replicate) and asserts exact agreement on every data line of [summary.txt](summary.txt), including all 17 per-stretch rows, all secondary/sensitivity rows, all correlations, and every frozen gate.
