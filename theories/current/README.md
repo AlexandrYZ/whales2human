@@ -2154,3 +2154,5 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 [T-5223 · Two arrivals around a disputed click](clock-flanks.md) · [#5223](https://github.com/DenisSergeevitch/whales2human/pull/5223) · Independent confirmation of two specified pairs could test [T-5051](pair-stress.md) even with a single change in clock correction.
 
 [T-5216 · Caller changes on fixed targets](caller-quota.md) · [#5216](https://github.com/DenisSergeevitch/whales2human/pull/5216) · Keep test calls fixed and constrain training labels using independent arrivals. An unrestricted choice within date and type can reverse the advantage over pooling.
+
+[T-5235 · Which waveform fits the row?](duration-traps.md) · [#5235](https://github.com/DenisSergeevitch/whales2human/pull/5235) · Two lengths yielded no verified 15-click link. Test independent clocks on long click trains.
