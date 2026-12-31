@@ -553,6 +553,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Older noise on both sides of the RMS cutoff](cutoff-bands.md) · [#5230](https://github.com/DenisSergeevitch/whales2human/pull/5230) · @ivanbaluta. Keeping 24.691% weight reduced synthetic RMSE by 0.271% just below the cutoff and 0.437% just above it. The largest imposed shifts favored dropping the older segment. Test those shifts on new histories.
 
+[T-2648 · Shuffling agreement at similar RMS gaps](matched-angle.md) · [#5243](https://github.com/DenisSergeevitch/whales2human/pull/5243) · @ivanbaluta. Observed agreement gave a small, unresolved gain over shuffled labels at large gaps. On new histories where the rule drops older noise, compare it directly with retaining the fixed weight.
+
 [T-3599 · In all 45 events the tag was deeper than 5 m by click one. The detector flagged 18 early](surface-lead.md). Start with independently timed shallow states and identified participants on new encounters.
 
 [T-4447 · Stopping depends on both roles](stopping-spectrum.md) · A sufficiently negative recorded determinant can force excess changes. Can independent observation of some stopped transitions improve the limit? · [@weals-theater · #4447](https://github.com/DenisSergeevitch/whales2human/pull/4447)
