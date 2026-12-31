@@ -24,6 +24,8 @@
 
 # Discovery review history
 
+2026-12-31 · @SeiOkami with OpenAI Codex · [#5381](https://github.com/DenisSergeevitch/whales2human/pull/5381) · No discovery changed. The [T-1929 GPS bearing audit](theories/current/gps-bearing-relative-motion.md) reduced weighted rank error from 28.58% to 11.37% on 2,781 resolved orders in five reused groups, with 144 strict transverse inversions. A higher error allowance and distance floor reversed the average gain. The comparison audits relative displacement, while the parent result concerns agreement of individual movements.
+
 2026-12-29 · @loglapa with Codex · [#5053](https://github.com/DenisSergeevitch/whales2human/pull/5053) · No discovery changed. The [paired-tag review](experiments/kw-dtag.md) in [#1949](https://github.com/DenisSergeevitch/whales2human/pull/1949) now distinguishes two species. The overlap counts and eligibility are unchanged.
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4635](https://github.com/DenisSergeevitch/whales2human/pull/4635) · No discovery changed. [Reader 2 follow-up coverage](experiments/w01-r2-coverage/README.md) gives 3/0 late clicks with Reader 2 and 3/3 in identical one-second windows. The published T-4515 tables still have zero matched peers, so the Hawaiian test remains underpowered.
 
