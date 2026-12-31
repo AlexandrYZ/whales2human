@@ -52,3 +52,7 @@ Predict strictly positive separation (specific minimum minus generic maximum) po
 Role labels alone cannot establish separate animals, direct paths, audibility or response latency. Overlapping marks can include shared clicks and echoes. No silence inferred in gaps. Next test requires independent arrivals, calibrated tags and isolated movements to constrain shapes.
 
 Synthetic checks before reading the table: put an isolated target and control far apart. A shape confined to the first 25 samples should distinguish the models. Add an unsupported other-type call ending two seconds after the target. Its entire pulse now fits inside target C, making the models tie. Test through grouping and scoring.
+
+## Exploratory follow-up, 31 December, after the first score
+
+The adjusted ranges overlapped by .0021213, with no overlap after dropping sw090b or FORK. Can both explanations give **the same score with the same shape**? Keep everything fixed, subtract generic coefficients from specific before optimizing. Report the paired min, flat and max. Zero in the closed interval means a tie is possible by linear interpolation. Positive minimum means an independently known common shape would order the models in every case on that panel. Check the extrema with direct traces. This cannot rescue the original unknown-shape test.
