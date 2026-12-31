@@ -343,6 +343,17 @@ print(len(days), "codas")
         self.assertIn("# fault coda-ipi-of-others: with other values there nothing changes", text)
         self.assertIn("# fault coda-two-dates: put right, it changes nothing here", text)
 
+    def test_the_json_file_gives_an_answer_only_where_nothing_changes(self):
+        program = self.program("print(len(open(sys.argv[1], encoding='utf-8').readlines()) - 1, 'codas')")
+        to = self.home / "result.json"
+        self.main("--json", to, "--only", "s19a-joined-codas,coda-ipi-of-others,coda-two-dates", program, self.table,
+                  **{"s19a-joined-codas": [t.without({6}), lambda rows: None], "coda-ipi-of-others": [t.pulses]})
+        faults = json.loads(to.read_text(encoding="utf-8"))["faults"]
+        self.assertEqual({f: (r["result"], r.get("why")) for f, r in faults.items()}, {
+            "s19a-joined-codas": ("changes", None), "coda-ipi-of-others": ("same", "with other values there nothing changes"),
+            "coda-two-dates": ("same", "put right, it changes nothing here")})
+        self.assertEqual(faults["s19a-joined-codas"]["otherwise"], {"result": "same", "why": "if the rows are left out, nothing changes"})
+
     def test_a_program_that_only_counts_the_codas_of_the_wearer_uses_who_called(self):
         program = self.program("print(sum(r['Whale'] == '1' for r in csv.DictReader(open(sys.argv[1], encoding='utf-8'))), 'codas of the wearer')")
         self.assertNotIn("does not use who called", self.main("--only", "coda-after-tag-off,coda-two-wearers", program, self.table))

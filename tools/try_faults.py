@@ -586,17 +586,19 @@ def main():
             notes.append(f"your program also opens {short(others)}. What it takes from there stays as published. See tools/known_faults.py {sources}")
         found, ways, unused, whole, called = {}, {}, [], None, (*CALLED, "s19a-133b-focal", "coda-loudness-label")
 
-        def attempt(*repairs):
-            return judge(rerun, plain, run(*table.write(repairs, folder)), again)
+        def attempt(*repairs, why=None):
+            """why: the answer that goes into the report if nothing changes"""
+            r = judge(rerun, plain, run(*table.write(repairs, folder)), again)
+            return r | dict(why=why) if why and r["result"] == "same" else r
         try:
             if any(f in called for f in only) and attempt(callers)["result"] == "same":
                 unused = [f for f in only if f in called]
             tried = [f for f in only if f not in unused]
             for f in tried:
                 ways[f], *second = change[f]
-                found[f] = attempt(ways[f]) | dict(why="with other values there nothing changes" if f in DOUBT else "put right, it changes nothing here")
+                found[f] = attempt(ways[f], why="with other values there nothing changes" if f in DOUBT else "put right, it changes nothing here")
                 if second and found[f]["result"] != "same":
-                    other = attempt(*second) | dict(why=f"{OTHERWISE[f]}, nothing changes")
+                    other = attempt(*second, why=f"{OTHERWISE[f]}, nothing changes")
                     if f in EITHER and (other["result"] == "stops", strength(other)) < (found[f]["result"] == "stops", strength(found[f])):
                         ways[f] = second[0]                        # with the others together goes the way that changes less
                     found[f] = other if f in EITHER and other["result"] == "same" else found[f] | dict(otherwise=other)
