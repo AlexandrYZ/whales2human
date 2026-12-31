@@ -1987,7 +1987,7 @@ python3 -ISB experiments/two-parallaxes/run.py
 
 [T01 · Paired coda pitch phase](recheck-paired-coda-pitch-phase/README.md) · [Frozen plan](recheck-paired-coda-pitch-phase/plan.md) · [Pinned inputs](recheck-paired-coda-pitch-phase/inputs.sha256). Run the two replays on authorized inputs. Expect seven readable pairs in one group, zero held-group forecasts, and 78.53% planted recovery.
 
-[T01 · Paired opening and prior pitch](recheck-paired-opening-pitch/README.md) · [Frozen plan](recheck-paired-opening-pitch/plan.md) · [#5345](https://github.com/DenisSergeevitch/whales2human/pull/5345). Rebuild 31 scores on 70 linked cases and independently verify the pitch forecasts and order classifications.
+[T01 · Paired opening and prior pitch](recheck-paired-opening-pitch/README.md) · [Frozen plan](recheck-paired-opening-pitch/plan.md) · [#5345](https://github.com/DenisSergeevitch/whales2human/pull/5345). Rebuild 31 scores on 70 linked cases and verify the pitch forecasts, order classifications and the short-window geometry that prevented early-third confirmation on all 29 slowing links at ±0.5 s.
 
 [T02 · Nominated role return timing](recheck-partner-onset-reflection/README.md) · [Frozen plan](recheck-partner-onset-reflection/plan.md) · [Summary](../theories/current/partner-onset-reflection.md). Replay the pinned S01 CSV with Python 3.11 and NumPy 1.26.4 using score.py and check.py. Expect 18 paired anchors before the date minimum and 218 broad direct returns scored.
 
