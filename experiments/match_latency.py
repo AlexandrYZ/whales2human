@@ -455,13 +455,13 @@ def describe_ops(ops, cue, label):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("s01_root", help="directory containing S01/sperm-whale-dialogues.csv")
-    ap.add_argument("--birth", metavar="CSV", help="S05 Haifa_annotations.csv")
+    ap.add_argument("s01_root", help="S01 CSV or directory containing S01/sperm-whale-dialogues.csv")
+    ap.add_argument("--birth", metavar="CSV", help="S05 Haifa_annotations.csv, timing labels only")
     ap.add_argument("--secondary", action="store_true",
                     help="sensitivity: use click-count type definition instead of rhythm shape")
     ap.add_argument("--alt", action="store_true", help="alternate tag on five development dates")
     ap.add_argument("--no-transfer", action="store_true")
-    ap.add_argument("--details", action="store_true")
+    ap.add_argument("--details", action="store_true", help="show development row IDs and both held-out log predictions")
     ap.add_argument("--rotations", type=int, default=N_ROT)
     ap.add_argument("--no-screen", action="store_true",
                     help="post hoc sensitivity: do not exclude cross-view duplicate rows")

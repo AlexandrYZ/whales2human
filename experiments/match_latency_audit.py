@@ -137,7 +137,9 @@ def original(source, recs, paired, details):
     print("recordings", len(by_rec), "mixed", mixed)
     for rec, rows in sorted(by_rec.items()):
         if rows[0]['date'] == '20150319' or len(rows) == max(map(len, by_rec.values())):
-            print(rec, locations(rows))
+            means = {int(k): round(mean(o['y'] for o in v), 6)
+                     for k, v in group(rows, lambda o: o['match']).items()}
+            print(rec, locations(rows), "mean ln by match", means)
     sizes = [len(rs) for rs in group(ops, lambda r: r['date']).values()
              if len({r['match'] for r in rs}) == 2]
     shifts = [tuple(j * n // 1000 for n in sizes) for j in range(1, 1000)]
@@ -235,7 +237,7 @@ def next_mark(calls, role, u):
     return next((c for c in calls if c.role == role and u + .5 <= c.start <= u + 10), None)
 
 
-def forward(recs):
+def forward(recs, details=False):
     counts, issued, scored, keys = Counter(), Counter(), [], []
     for (_, date, rec), calls, stop in clean(recs):
         counts['recordings'] += 1
@@ -251,6 +253,8 @@ def forward(recs):
                 issued[date, o['match']] += 1
                 x = next_mark(calls, role, a.end)
                 keys.append((a.row, o['rows'][1], o['rows'][2], x.row if x else 0, o['match']))
+                if details and not x:
+                    print(f"  unresolved {date} {rec} rows={o['rows']} match={o['match']}")
                 if x:
                     gap = x.start - a.end
                     scored.append(dict(o, date=date, rec=rec, t=t, rows=o['rows'] + (x.row,),
@@ -347,7 +351,7 @@ def main():
     paired = both_views()
     old = original(source, recs, paired, args.details)
     birth_check(args.s05, old)
-    rows = forward(recs)
+    rows = forward(recs, args.details)
     folds = compare('forward', rows, table=True, details=args.details)
     largest = max(folds, key=lambda d: folds[d][3])
     compare('forward refit without largest', [o for o in rows if o['date'] != largest])

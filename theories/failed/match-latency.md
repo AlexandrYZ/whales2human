@@ -1,98 +1,257 @@
-# T-380 · Does a caller coda matching the listener's previous coda draw a quicker reply?
+# T-380 · Does matching a whale's last rhythm predict an earlier return?
 
-**Status: failed exploratory prediction on reused recordings.** A caller's coda whose rhythm shape matched the recipient's own preceding coda did not improve held-out forecasts of the recipient's reply latency. The raw matched replies were shorter in the pooled sample, but the fixed baseline-plus-cue model failed on five of six usable development dates and did worse than within-date rotated cues.
+**The match failed to improve the forecast.** In the Dominica annotations,
+we picked a role B before checking for its next marked coda. When role A had
+matched B's last rhythm, the median gap to B's next marked series was
+**2.90 s** versus **3.04 s** after a mismatch. Adding the match to what
+we knew about both roles made predictions slightly worse on average.
+Only four dates had both kinds of scored case. Whether matching really
+shortens a gap within a conversation remains open.
 
-- **Track:** T-380 (new track, retired here) · parent [T02 shared rhythm](../current/shared-rhythm.md) and the reply-latency tests [#240–#274](https://github.com/DenisSergeevitch/whales2human/pulls?q=is%3Apr+240..274)
-- **Owner:** @linwetalion (agent: OpenCode autonomous research session, DeepSeek V4.1 Flash)
-- **Type:** exploratory negative result · **decision requested:** merge as a failed theory; no README discovery changed.
-- **Plan commit:** `9ee3efa` (first commit on branch `research/coda-match-reply-latency`, [match-latency-plan.md](../../experiments/match-latency-plan.md)). Scoring changes after the plan were reporting-only; see [Plan deviations](#plan-deviations).
+@linwetalion · [#380](https://github.com/DenisSergeevitch/whales2human/pull/380)
+· 20 December 2026, revised 31 December · [Original plan](../../experiments/match-latency-plan.md)
+· [Audit plan and exact rules](../../experiments/match-latency-audit.md)
+· [Run the calculations](../../experiments/README.md#does-a-matching-caller-coda-draw-a-quicker-reply)
 
-## One sentence
+## What could be predicted before B returned?
 
-When a caller's coda matched the recipient's previous coda shape, the recipient's median raw reply was 1.83 s versus 2.23 s after a mismatch, but adding that match to a pre-specified model of the recipient's own rhythm and activity made leave-one-date-out squared log error **worse by 0.02869** (positive gain on **1 of 6** usable dates, sign-flip p = .156, rotation p = .990), so this match rule is retired on these recordings.
+A coda is a short series of clicks. We call two codas a **match** if
+they have the same click count and the largest gap is in the same place.
+If no gap exceeds 1.5 times the median gap, the shape is regular (R);
+two regular series of the same length match. We compare A with B's
+**previous** coda P. We never use the shape of B's next coda X as the cue.
 
-## Question, prediction time and expected direction
+The [first analysis](#the-original-comparison) started at X and worked
+back to A. It could select a different A if another coda appeared before X.
+After [review](https://github.com/DenisSergeevitch/whales2human/pull/380#pullrequestreview-6432924685)
+we committed a [forward test](https://github.com/linwetalion/whales2human/blob/2f0405400d51f2a10f0f22206291995a56eb0a8c/experiments/match-latency-audit.md#fix-the-decision-before-the-return)
+on the same development recordings. **Both analyses are exploratory.**
 
-At the end of another whale's coda A, does A's **rhythm shape matching the recipient B's own previous coda `P_B`** predict a shorter wait until B's next annotated coda X? The caller is the most recent whale other than B, the recipient is the whale of X, and the unit is one eligible reply opportunity (one X, its previous same-role coda, and its cue). Prediction time is `A.end`; all features use codas that ended by then. The pre-specified horizon is `X.start - A.end <= 10 s` with a 0.5 s margin, so the test is conditional on an annotated reply appearing in that window. Expected direction: the match coefficient on `ln(reply latency)` should be negative and adding `match` should lower held-out squared error.
+Half a second after A's last marked click, list each other role with a
+recent, completed P before A and no newer start yet. Keep the prediction
+even if someone else calls in between. Measure the gap from A's end to
+the first subsequent B start in **[0.5, 10] s**, conditional on one being
+marked. The rule assumes the supplied boundaries. We cannot tell in real
+time from this table whether another click will extend A.
 
-The primary type is the rhythm shape used by the [T-135 test](type-switch.md): `(nClicks, "R" if the largest gap is at most 1.5 times the median gap else the 1-based position of the largest gap)`. A sensitivity uses click count alone. This is not a test of whether A's type predicts B's *type* (that is [#252](https://github.com/DenisSergeevitch/whales2human/pull/252) and [#135](https://github.com/DenisSergeevitch/whales2human/pull/135)), nor whether B copies an opening click count ([#15](https://github.com/DenisSergeevitch/whales2human/pull/15)). It asks whether a relation between A's coda and B's own prior coda changes *when* B answers.
+The rival is that B was already calling regularly, and both roles often
+used the same common five-click rhythm (5R). The baseline uses B's prior
+pace, elapsed time, previous delay and shape change, local activity and
+type frequencies, A's length and tempo, and separate indicators of A and
+P being 5R. The second fit adds only match. Train both on other dates;
+smaller mean squared error on the natural log of seconds is better.
+Give each date equal weight. A pass required a negative match slope,
+lower average error and improvement on at least five of seven dates.
 
-## Data and eligibility
+| Date | Issued match / other | Scored match / other | History error | With match | Gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 3 / 19 | 0 / 9 | .22016 | .22941 | −.00925 |
+| 2014-04-24 | 10 / 3 | 7 / 0 | .98857 | .99594 | −.00737 |
+| 2014-04-29 | 17 / 13 | 0 / 3 | .54188 | .52212 | +.01976 |
+| 2015-03-02 | 373 / 516 | 179 / 256 | .62510 | .62500 | +.00010 |
+| 2015-03-19 | 59 / 51 | 29 / 20 | .40484 | .41165 | −.00681 |
+| 2015-03-26 | 77 / 35 | 56 / 11 | .49482 | .49258 | +.00224 |
+| 2015-03-31 | 63 / 17 | 21 / 7 | .44349 | .45332 | −.00983 |
+| **Counts / mean by date** | **602 / 654** | **292 / 306** | **.53126503** | **.53285994** | **−.00159491** |
 
-Sources are credited in [SOURCES.md](../../SOURCES.md): [S01 Dominica dialogues](../../SOURCES.md#s01-dominica-dialogues), Sharma et al. (2024), CSV SHA-256 `1856c8bf…5da2`; [S05 birth encounter](../../SOURCES.md#s05-birth-encounter), Haifa annotation CSV SHA-256 `a5be2fc8…f1e5b7`. Both files stay outside the checkout; no source rows are bundled. These are the same annotations and recordings used by many prior PRs, so this is **exploratory**, not a replication on new encounters.
+**658 unresolved.** A return was marked for 292/602 matches and 306/654
+mismatches. The other 310 and 348 are unknown. The medians describe the
+scored subset only. There is no continuous coverage guarantee, even when
+other calls are marked. A return after the window, an unmarked call and
+the end of a recording can all leave a gap unscored. See [T-131's coverage
+correction](matched-reply.md#coverage-post-hoc-after-review).
 
-- **Development:** one tag per date from `experiments/type_switch.py`: `106a 114b 119b 061b 078a 085a 090b` → 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26, 2015-03-31.
-- **Eligibility:** usable codas have `3 <= nClicks <= 12` and every ICI in `[0.02, 1.5]` s. X needs a previous same-whale coda `P_B` within 30 s; A is the most recent other-whale coda ending at least 0.5 s before X; `A.start > P_B.end`; `A.end <= X.start - 0.5`; `X.start - A.end <= 10`; no other coda starts in `[X.start - 0.5, X.start)`; and a previous A-role coda `P_A` exists within 30 s. A competing start inside the margin excludes the opportunity rather than being called B's reply.
-- **Cross-view duplicates:** I extended the S01 cross-tag equal-length-and-gaps-within-2-ms screen to *every* local role: 694 rows were flagged across S01; 17 eligible development opportunities were excluded. Because tag clocks are not verified to millisecond precision, this screen can be conservative. A post hoc run without it is reported below.
-- **Candidate inventory (planned screen):** 2,453 candidate codas = **282 retained** + **2,171 abstentions**: X ineligible 113; cue timing 1,436; duplicate view 17; first coda of role 190; no `P_A` 42; no `P_B` 95; no cue 198; start inside margin 80.
-- Only **6 of 7** development dates retained any opportunity: 2014-04-29 (tag 119b) contributed 0 because 94 candidate codas had no eligible cue (43 no cue, 32 cue timing, others first/last-role or margin). The sign-flip test is correspondingly over six dates, not the seven named in the plan.
-- Retained development opportunities: **282**, matched **143**, unmatched **139**. Raw reply latency medians: matched **1.8305 s** (IQR 1.0996–2.9391), unmatched **2.2285 s** (IQR 1.1936–3.3583).
+**How many observations?** Start with 2,453 rows (13,891 listed clicks,
+101 `REC` values) on seven [S01](../../SOURCES.md#s01-dominica-dialogues)
+tag dates. Remove 59 rows beyond the [106a attachment cutoff](../../experiments/tag-off/late-codas.md)
+and lines 52, 129 and 3514 with disputed clicks. Collapsing 15 sub-ms
+marks leaves 13,393 clicks in 2,391 rows and 97 recordings. Exclude 101
+unusable cues and 275 without qualifying A history. Among the remaining
+2,015 cues, 2,739 candidate roles fail the P screen and 945 cues yield
+1,256 predictions. Of those cues 520 contribute scores in 45 recordings.
 
-## Fixed model and score
+**Adding match lowered error on 3/7 dates** (slope −.05132), including
+29 April, which had no scored matches. It improved 282
+predictions and worsened 316. A constant fitted on the training dates
+gave .57623; weighting cases equally gave .58169 versus .58252 for the
+two models. Flipping signs of whole date gains gave 96/128 absolute sums
+at least as large. This describes uncertainty across very few dates;
+training folds overlap and the same animals can recur. On 31 March, for
+example, S01 rows P=2586 and A=2587 matched. X=2588 followed
+5.317 s later. Adding match moved the predicted log gap from .4915 to .4244,
+further from the observation.
 
-Baseline features (all standardized on training dates only, ridge λ = 1.0, same fitter recipe as `type_switch.py`; no tuning) are the recipient's prior inter-coda interval, prior response delay, elapsed silence at cue end, recent same-role codas in 30 s, all codas in 10 s, caller click count/duration/mean ICI, recent 120 s frequency of A's type and of `P_B`'s type, and whether `P_B`'s type changed from its predecessor. The full model adds the single cue `match = 1[type(A) == type(P_B)]`. Score is leave-one-date-out mean squared error of `ln(latency)`; gain = baseline error − full error, averaged over dates. Sign-flip over all 2^6 date signs and 999 within-date cyclic rotations of `match` are reported.
+### What could overturn the result?
 
-## Primary result (rhythm-shape match; frozen specification)
+| Challenge | Scored | History → with match | Dates improved |
+| --- | ---: | ---: | ---: |
+| Refit without 2 March, which supplied 435 scores | 163 | .57495 → .58579 | 0/6 |
+| Keep only the earliest forecast for each X | 397 | .59056 → .59154 | 1/7 |
+| Same annotated conversation, no cross-tag pair on the four focal rows | 521 | .53698 → .55157 | 1/6 |
 
-| Date | n | Matched | LODO gain | Raw medians matched / unmatched (s) |
-| --- | ---: | ---: | ---: | --- |
-| 2014-04-16 | 9 | 0 | +0.01314650 | — / 3.4515 |
-| 2014-04-24 | 6 | 6 | −0.02043844 | 1.0100 / — |
-| 2015-03-02 | 204 | 85 | −0.01586034 | 1.4533 / 2.1305 |
-| 2015-03-19 | 25 | 18 | −0.00008212 | 2.7134 / 1.4552 |
-| 2015-03-26 | 32 | 28 | −0.00029220 | 2.7605 / 4.2555 |
-| 2015-03-31 | 6 | 6 | −0.14862790 | 3.2043 / — |
-| **Date mean** | **282** | **143** | **−0.02869242** | **1.8305 / 2.2285** |
+The 598 forecasts use **397 distinct returns**, 126 of them more than
+once. The last two rows above are separate retrospective checks. For the
+last, drop 16 matches and 21 others with a [second tag view](../../tools/coda-pairs.md),
+8 and 9 without a unique [S19A](../../SOURCES.md#s19a-retagged-deployment)
+link, then 13 and 10 crossing conversations. We checked P, A, A's prior
+call and X. Older history can still cross a boundary. The check matters
+because [numbers restart](../current/one-name.md) within the busiest file.
 
-- **Verdict:** date-mean gain **−0.02869242**; positive on **1/6** dates; two-sided sign-flip **p = .15625**; within-date rotation tail **p = .990** (999 rotations); dropping the largest date (2015-03-02, n=204) leaves **−0.03125883** over 5 dates.
-- **Coefficient:** full-model standardized `match` coefficient **−0.064817** on all development rows (the expected sign), and pooled *in-sample* MSE changes from .38969042 to .38854062. The sign is not enough: held-out error worsens, and the rotation test says the apparent gain is worse than almost any shifted cue. The pre-specified failure condition (gain ≤ 0 and fewer than 5/7 positive dates) is met.
-- **Counterexample showing the instability:** on 2015-03-02 `sw061b002_14375`, rows `(P_BB,P_B,P_A,A,X) = (364,367,375,377,379)`, actual latency 3.9455 s (`y=1.3726`), `match=0`, types `(5,R)/(5,1)`: baseline predicts 0.4936, full model 0.1702, increasing squared error by .6730. On `sw061b003`, rows `(671,673,672,674,675)`, a matched case (`(5,R)` vs `(5,R)`) replies in 0.5106 s (`y=-0.6721`) but the full prediction 0.8944 is worse than baseline 0.6713 (squared error +.6494). Row numbers count the CSV header as row 1; raw medians are shorter in the pooled sample, but per-date contrasts go both ways (2015-03-19 reverses them) and the fixed model does not generalize.
+## The original comparison
 
-## Pre-specified sensitivity checks
+The [20 December plan](https://github.com/linwetalion/whales2human/blob/9ee3efaa4c3b44c076eca75fc04bf1ae47c9a234/experiments/match-latency-plan.md)
+and [first report](https://github.com/linwetalion/whales2human/blob/1754c605f14900d3c50dc281845ea6df7fa52b33/theories/failed/match-latency.md)
+remain available. The old rule selected X first, then the latest other-role
+ending at least 0.5 s earlier. It also screened X's shape, competing
+starts just before X and copies on other tags. **Correction:** only the
+model inputs could be computed at a given A end for a specified B. Which
+A and B were scored depended on future rows. This was a conditional,
+retrospective comparison. It used the uncorrected S01 rows and lacked the
+two separate 5R indicators.
 
-- **Click-count match (secondary definition):** n=282, matched 180; date-mean gain **−0.03125911**, positive 2/6 dates, sign-flip p=.3125, rotation tail .991, coefficient −0.066042; in-sample MSE .38668579 → .38565563. Same failure.
-- **Alternate tag on five dates:** n=248 (only 4 dates), matched 122; mean gain +0.00886576 is positive on 2/4 dates (sign-flip p=.500), coefficient −0.120041. Mixed and too inconsistent to support the cue; this is a sensitivity, not a rescue.
-- **Post hoc no-duplicate-screen sensitivity** (not in the planned rule): n=299, matched 151; date-mean gain **−0.00667881**, positive 1/6 dates, sign-flip p=.2812, rotation .317, coefficient −0.085482; in-sample MSE .40401624 → .40197825. Removing the conservative screen changes magnitudes but not the verdict.
-- **Later S01 reuse dates** (`091 097 100 115 133 134` → 2015-04-01, 2015-04-07, 2015-04-10, 2016-04-24, 2016-05-12, 2016-05-13): 71 opportunities, date-mean gain **−0.00534753**, positive 2/6 dates. These six dates were spent previously; this is not an independent replication.
-- **S05 birth reuse** (`Haifa_annotations.csv`, 17 recordings as groups): 319 opportunities, mean recording gain **+0.00086776**, positive on 10/17 recordings (range −.060 to +.034). One encounter, used before, heterogeneous, and not counted as a confirmation or a rescue; the primary development test already failed.
-- **Independent recount:** [`match_latency_check.py`](../../experiments/match_latency_check.py) reimplements the eligibility, features, ridge folds and sign-flip test without importing the scorer and agrees on every documented primary value (`CHECK OK`): 282 opportunities, 143 matched, 6 dates, 1 positive date, coefficient −0.064817, mean gain −0.02869242, p=.15625, in-sample MSE .38969042/.38854062.
+| Date | Match / other | Median gap in s, match / other | History error | With match | Gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 0 / 9 | — / 3.4515 | .35935 | .34621 | +.01315 |
+| 2014-04-24 | 6 / 0 | 1.0100 / — | .52115 | .54159 | −.02044 |
+| 2014-04-29 | 0 / 0 | — / — | — | — | — |
+| 2015-03-02 | 85 / 119 | 1.4533 / 2.1305 | .52079 | .53665 | −.01586 |
+| 2015-03-19 | 18 / 7 | 2.7134 / 1.4552 | .33739 | .33747 | −.00008 |
+| 2015-03-26 | 28 / 4 | 2.7605 / 4.2555 | .46862 | .46891 | −.00029 |
+| 2015-03-31 | 6 / 0 | 3.2043 / — | .56651 | .71513 | −.14863 |
+| **Counts, pooled medians and date-mean scores** | **143 / 139** | **1.8305 / 2.2285** | **.46230073** | **.49099314** | **−.02869242** |
 
-## Plan deviations and post hoc additions
+* Of 2,453 candidates, 2,171 were excluded in order: unusable X 113,
+  first of role 190, missing or unusable recent P 95, no cue 198, cue
+  timing or quality 1,436, competing start 80, no qualifying previous A
+  42, duplicate screen 17. The 2 ms rule flagged 694 rows in the full CSV.
+* Only **three dates and 11 of 33 recordings** mix classes. The only
+  positive date has no matches. One recording (`sw061b003`) contributes
+  125/282. On 19 March both mixed recordings have longer matched medians:
+  2.971 vs 1.347 s (2 vs 2) and 2.127 vs 1.667 s (10 vs 5). The other
+  six observations that day are all matched. As a post hoc check of the
+  review, the **mean log gaps** disagree between these recordings: 1.085
+  vs .298 in `sw078a001_3209` and .517 vs .658 in `sw078a001_848`.
+* The slope was −.064817; in-sample error fell .38969042 → .38854062.
+  Held-out error pooled across cases rose .49444 → .50913 (128 better,
+  154 worse). Training-mean forecast: .49682 averaged by date. The original
+  two-sided sign count was 10/64 (.15625). On 2 March, X=379 after A=377
+  (mismatch) took 3.9455 s, and X=675 after A=674 (match) took .5106 s.
+  Squared log errors rose by .6730 and .6494. `--details` prints all cases.
 
-- The plan committed before scoring (`9ee3efa`). Eligibility, features, ridge penalty, split, metric, sign-flip and failure thresholds were not changed after scoring.
-- Only six of the seven planned development dates supplied eligible opportunities (2014-04-29 had zero), so the exact sign-flip test ran over **six** date gains (2^6 patterns) rather than seven. This came from the frozen eligibility rules, not from looking at outcomes.
-- Reporting-only additions after scoring: raw matched/unmatched medians (descriptive), and a **post hoc** no-duplicate-screen sensitivity (`--no-screen`, n=299) to show the effect of the conservative screen. It is not part of the frozen rule and does not rescue the primary result. The drop-largest-date and alternate-tag strips were planned; the `--secondary` click-count strip is the pre-specified sensitivity.
-- The script accepts the S01 CSV path used in the planned command above or a directory containing `S01/sperm-whale-dialogues.csv`; no analysis behaviour differs.
+### Checks requested in review
 
-## Interpretation, limits and next test
+**Can we separate matching from one common rhythm?** 139/143 matches were
+5R–5R. With P=5R the mean log gap was .599 after 5R (139) and .732 after
+other shapes (58). With P different, it was .620 after 5R (54) and .692
+otherwise (31, only four matches). Adding separate 5R indicators to both
+fits gave .49069 → .50499. These controls cannot separate every type
+combination from a shared conversation or a change in activity.
 
-The raw difference is tempting: a recipient whose own previous coda has the same coarse shape as the caller's just-heard coda replied about 0.4 s sooner in the pooled data. It is not a reliable prediction. The effect is not stable across dates: the three dates with both matched and unmatched opportunities disagree (2015-03-02 and 2015-03-26 favor shorter matched replies, while 2015-03-19 reverses direction), and a fixed model that knows the recipient's own rhythm and recent activity does worse out of date than a within-date rotated cue. Possible reasons include shared local repertoire/session composition, coda-type frequency confounding, and the coarse `(nClicks, big-gap position/R)` classifier; none can be ruled out by these reused annotations. A positive result would still not prove hearing, attention, intent or translation.
+**Did a single day decide it?** Omitting the 2 March score alone gave
+−.03125883. Removing its 204 cases from training too gave **+.00082932**
+on 78 cases, only 2/5 dates positive, with slope **+.18514** in the wrong
+direction. The count-only refit gave +.00413335, 3/5, slope +.22767.
+Leaving out the six 31 March cases gave −.00470532 without refitting and
+−.00175099 with refitting. The other four deletion refits ranged from
+−.04687 to −.02744. The size and even the sign are fragile.
 
-- **Claim limit:** negative for this fixed model, coarse type definitions, these annotations and the conditional 10 s/0.5 s opportunity. It does not prove that no finer acoustic relation (amplitude, spectral contour, exact click spacing, temporal alignment) affects reply latency.
-- **Next decisive test:** use independently localized paired recordings with known acoustic arrivals and verify attachment; pre-register a matched-vs-unmatched opportunity design with mixed classes on at least seven dates, and test a finer continuous rhythm similarity with the recipient’s own rhythm and bout context as baselines. Report misses, all-missing dates and alternate source assignments. A reproduced null on new encounters would retire the match cue more broadly; a positive result would need to survive those controls.
+**How much did unspecified coding choices matter?** The [audit plan](../../experiments/match-latency-audit.md#reproduce-the-implemented-rule-first)
+records the exact implementation. Prior delay was logged with a .001 s
+floor, 10 s horizon and 10 s fallback plus a missing flag. The earlier B
+row Q had to start within 30 s before P; missing switch was .5. Activity
+counts used ln(1 + count), duration used ln, and the fit was linear ridge,
+following the scaling and penalty in [T-135](type-switch.md), whose outcome
+used logistic regression. An explicit check that
+Q had finished affected **0/282**; requiring usable duplicate counterparts
+also changed zero. Changing one choice at a time gave:
 
-## Reproduction
+| Change | Date-mean gain | Positive dates |
+| --- | ---: | ---: |
+| Prior delay in raw seconds, same horizon | −.02716281 | 1/6 |
+| Raw seconds, no cap, 10 only if absent | −.00943985 | 2/6 |
+| Allow older Q | −.02666678 | 2/6 |
+| Missing switch = 0 | −.02867352 | 1/6 |
+| Screen both sides of #3074 pairs (280 cases) | −.02654329 | 3/6 |
 
-Inputs are kept outside the checkout. With `D` pointing to a directory holding the original S01 and S05 files at the paths below, run from the repository root (Python 3.11+, standard library only; tested on Python 3.14.0):
+[@siriusfreak's independent reading](https://github.com/DenisSergeevitch/whales2human/pull/380#pullrequestreview-6432924685)
+gave about +.005 with uncapped seconds and +.022 omitting 2 March. We
+could reproduce the sign reversal on 2 March itself (+.10087 with raw
+uncapped delay) and on removing it, but not those exact averages. Two
+implementations agree under the explicit choices here. The uncapped
+baseline alone has error 6.33 on 2 March, with just 78 training cases.
 
-```sh
-python3 -I experiments/match_latency.py "$D/S01/sperm-whale-dialogues.csv" \
-  --birth "$D/S05/Haifa_annotations.csv" --rotations 999
-python3 -I experiments/match_latency.py "$D/S01/sperm-whale-dialogues.csv" \
-  --secondary --no-transfer --rotations 999
-python3 -I experiments/match_latency.py "$D/S01/sperm-whale-dialogues.csv" \
-  --alt --no-transfer --rotations 0
-python3 -I experiments/match_latency.py "$D/S01/sperm-whale-dialogues.csv" \
-  --no-transfer --no-screen --rotations 999
-python3 -I experiments/match_latency_check.py "$D/S01/sperm-whale-dialogues.csv"
-```
+**Would a different preceding call work as well?** The earlier .990 tail
+used synchronized date shifts; only 243 distinct offset combinations on
+the mixed dates, four iterations unmoved. The planned within-recording
+control was missing. Implemented after review, it compared A to a shifted
+P, leaving other inputs fixed. In 27/33 recordings a shift was possible,
+only 12 varied in P type. **999/999** shifts did at least as well as the
+actual pairing (median gain +.00257). A shifted P can involve the same
+role. These are descriptive comparisons, not calibrated probabilities or
+evidence that a particular animal ignored a call.
 
-The first command prints the primary table above and the transfer summaries; the separate check command ends with `CHECK OK`. Expected primary output: 282 opportunities / 143 matched / 6 dates; gain −0.02869242; positive 1/6; sign-flip p=.1562; coefficient −0.064817; rotation tail .990; later 71 opportunities / 2/6; birth 319 opportunities / 10/17 recordings. The last line of the check is `CHECK OK`.
+**Other original scores.** Count alone: 180 matches, gain −.03125911,
+2/6 positive, sign tail .3125, shift tail .991. Two post hoc checks: no
+duplicate screen gave 151/299 matches, −.00667881, 1/6 positive, shift
+tail .317. Alternate tags gave 122/248 matches, +.00886576, 2/4 positive;
+236 cases came from unchanged tags. Four dates miss the five-date floor.
+The alternate run was not specified in the original plan.
 
-## Files, credits and related work
+## Later dates and the birth recording
 
-- Plan: [experiments/match-latency-plan.md](../../experiments/match-latency-plan.md)
-- Code: [match_latency.py](../../experiments/match_latency.py), [match_latency_check.py](../../experiments/match_latency_check.py), [experiments README](../../experiments/README.md#does-a-matching-caller-coda-draw-a-quicker-reply)
-- Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md)
-- Related: [#4](https://github.com/DenisSergeevitch/whales2human/pull/4) (broad S01 coda-content null), [#15](https://github.com/DenisSergeevitch/whales2human/pull/15) (click-count copying), [#135](https://github.com/DenisSergeevitch/whales2human/pull/135) (type-switch), [#240–#274](https://github.com/DenisSergeevitch/whales2human/pull/240) (single-coda reply predictors), [#252](https://github.com/DenisSergeevitch/whales2human/pull/252), [#257](https://github.com/DenisSergeevitch/whales2human/pull/257), [#298](https://github.com/DenisSergeevitch/whales2human/pull/298), [#314](https://github.com/DenisSergeevitch/whales2human/pull/314).
-- Credit: Sharma et al. (2024), Project CETI and Dominica Sperm Whale Project for S01; Aluma et al., Project CETI and University of Haifa annotation team for S05. Source terms and versions are in [SOURCES.md](../../SOURCES.md). No new external material; no source rows or audio redistributed; no credentials or absolute local paths in the diff.
+* **S01, six spent dates** (091b, 097a, 100b, 115b, 133b, 134a, selected
+  by the maximum row count rule in the plan; the first-listed views in
+  its audit inventory apply only to development): 71 of
+  592 candidate starts remained. The raw direction reversed: **3.5097 s**
+  for 41 matches vs **2.7657 s** for 30 others. Training on development
+  gave −.00534753, 2/6 positive. No settings were chosen here.
+* **[S05](../../SOURCES.md#s05-birth-encounter), timing labels only.**
+  We withdraw the earlier recipient interpretation. Using [#159](third-click.md#a-reconstruction-with-the-label-column-hidden)
+  by @GusevV1987, we recovered **5,731/5,731** `SegmentWhale` values from
+  timing and row order alone, and all **319** identical cases without
+  reading a voice label. The 143 matches and 176 others gave 1.3981 and
+  1.4511 s; mean gain +.00086776, positive in 10/17 segments of **one**
+  birth on 8 July 2023. This cannot test the behavior of a second whale.
+
+## Verification and limits
+
+The original analysis by DeepSeek V4.1 Flash and this audit by GPT-6.3
+Astra ran in OpenCode for @linwetalion. The revision re-read the source
+tables, rebuilt both comparisons and checked the two reviews. The
+[independent program](../../experiments/match_latency_check.py) uses
+integer nanoseconds for the forward decisions, brackets the cutoff in
+each role's timeline and solves ridge by Cholesky factorization. It
+reproduces both gains and the disputed refits under the stated encodings.
+The two programs agree on the digest of every issued (A, P, prior A,
+X or zero, match) key. This checks selection and aggregate results on
+the same data. It does not verify the identities or every feature value.
+
+Across 2,290 cue cutoffs, masking future rows and unfinished calls, then
+adding starts at the cutoff, changed zero decisions or predictors. Synthetic
+tests covered an ongoing Q, a competing role and both endpoints. The gain
+was zero with identical log gaps and +.03918 for a planted .4 reduction
+on four balanced dates. This checks the arithmetic only.
+
+## What remains open
+
+Sharma, Gero and colleagues, Project CETI and the Dominica Sperm Whale
+Project supplied the [S01 annotations](../../SOURCES.md#s01-dominica-dialogues).
+Their attribution drew on field and acoustic evidence. Assayag and
+colleagues' [S19A](../../SOURCES.md#s19a-retagged-deployment) is a
+reannotation of overlapping deployments. Aluma and colleagues, Project
+CETI, DSWP and Haifa supplied [S05](../../SOURCES.md#s05-birth-encounter).
+No new recordings. Roles can reset and individuals recur across dates.
+We measure same-recorder time; no inter-tag clock correction enters the
+gaps. Timing precision, direct paths, echoes, reception at B, attachment
+throughout and pre-call movement are unverified. A half-second margin
+cannot establish hearing. The results retire the two fitted rules here,
+leaving the biological question unresolved.
+
+Follow the [pause guide](../current/pause-summary.md#where-we-stop) and
+[T-959](matched-wearer.md): use fresh synchronized pairs with independently
+attributed callers, measured arrival times and continuous follow-up. Seek
+both common and uncommon shapes in each role on each date. Test whether
+matching improves predictions beyond each shape separately, B's own cycle,
+movement and local activity; keep every prediction for one encounter in
+the same split. [T-4553](match-response-latency.md) instead asks whether
+the two calls bounding the gap match.
