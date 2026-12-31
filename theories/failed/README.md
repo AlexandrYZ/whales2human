@@ -2246,3 +2246,5 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 [T-5221 · Previous dive cycles beat the coda correction on 28 Norwegian onset minutes](cycle-residual.md) · [#5221](https://github.com/DenisSergeevitch/whales2human/pull/5221)
 
 [T-5231 · Printed pulse order missed the two-channel test against adjacent swaps](adjacent-pulse-swap.md) · [#5231](https://github.com/DenisSergeevitch/whales2human/pull/5231)
+[T-3883 · Leaving five](leave-five.md) · [#5239](https://github.com/DenisSergeevitch/whales2human/pull/5239) · A mismatch gave a 0.19 point matched advantage that reversed after two prior fives.
+
