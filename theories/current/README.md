@@ -615,6 +615,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4404 · One continuous echo path](echo-route.md) · [#4404](https://github.com/DenisSergeevitch/whales2human/pull/4404). One physically possible path per encounter can carry more than the mean Gulf difference at ±14 ms in a simple reflection model.
 
+[T-5195 · Joint geometry of two Gulf echo fits](gulf-two-image-motion.md) · @SeiOkami · [#5252](https://github.com/DenisSergeevitch/whales2human/pull/5252). The tested one-source model fails 260/260 call and 213/213 matched-control appearances. Verify direct arrivals, bearings and pressure.
+
 [T-4386 · Level swimming at any range](echo-direction.md#level-swimming-at-any-range) keeps a +0.105339 contrast under the fixed-depth bound and its endpoint allowance. Which surface returns track one animal remains open.
 
 [T-3606 · A shared role assignment per scene still allows the partner gain to change sign](role-envelope.md). Obtain independent role annotations before scoring partner history on new encounters.
