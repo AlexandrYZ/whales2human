@@ -2,15 +2,19 @@
 
 python3 beside.py turn [development]      the share of the loud whales with shots that would have to be false, or missed, until the answer falls
 python3 beside.py picture [development]   starts.png and starts-steps.csv: the share of the minutes with a whale for each 20 minutes round a start
+python3 beside.py least                   after the count: the smallest loss that the same rule would rule out, with all corrections at once
+python3 beside.py without                 after the count: the same with each week, station and season left out
 python3 beside.py readers FILE            looks.csv of look.py: do the readers take a loud whale for one as often with shots as before? By single pictures and within weeks
 """
 
 import csv
+import datetime
 import itertools
 import sys
 
 import numpy as np
 
+# isort: split
 import starts as s
 
 
@@ -32,6 +36,36 @@ def turn(stations):
                 continue
             x = next(x for x in np.arange(0, 1, 0.001) if not s.says(off, on * (1 + sign * x), week, extra)[k])
             print(f"{name}, {how}: falls if {x:.1%} of the minutes with shots are {'missed' if sign > 0 else 'false'}, {round(x * after.sum() * 11)} minutes")
+
+
+def least():
+    """The rule of `starts.py tell`, with every share in place of a fifth, 1 to 20%."""
+    parts = s.stretches(s.STATIONS)
+    look, w = s.Look(parts), s.whales(parts)
+    before, after, week, like = sides(look)
+    off, on = before.mean(axis=1), after.mean(axis=1)
+    every = look.sides(w)[0][look.kind > 0].mean()
+    shift = s.turned(look, w, np.random.default_rng(s.SEED), 4000)[:, 0].mean() * off.mean() / every
+    for loss in np.arange(0.01, 0.205, 0.01):
+        s.FIFTH = float(loss)
+        plain, hard = s.says(off, on, week)[1], s.says(off, on, week, like, s.feigned()[4], shift)[1]
+        print(f"a loss of {loss:3.0%}: {'ruled out' if plain else 'open'} by itself, {'ruled out' if hard else 'open'} with all corrections")
+
+
+def without():
+    """The count by itself without each week, station and season: the difference, and whether the answer stands."""
+    look = s.Look(s.stretches(s.STATIONS))
+    before, after, week, _ = sides(look)
+    off, on = before.mean(axis=1), after.mean(axis=1)
+    where = [look.parts[i] for i in look.part[look.kind > 0]]
+    for name, group in (("week", week), ("station", np.array([p.station for p in where])), ("season", np.array([s.SEASONS[p.season][0][:4] for p in where]))):
+        out = []
+        for x in np.unique(group):
+            keep = group != x
+            label = f"that of {datetime.date.fromordinal(int(x) * 7)}" if name == "week" else str(x)
+            out.append((100 * (on - off)[keep].mean(), label, int((~keep).sum()), s.says(off[keep], on[keep], week[keep])[1]))
+        low, high = min(out), max(out)
+        print(f"without one {name}: {low[0]:+.1f} (without {low[1]}, {low[2]} starts) to {high[0]:+.1f} points (without {high[1]}, {high[2]} starts). No loss of a fifth, by itself, in {sum(o[3] for o in out)} of {len(out)}")
 
 
 def steps(look, values, begin, places, use):
@@ -73,9 +107,10 @@ def picture(stations, name):
         ax.errorbar(x, 100 * m, 100 * s.Z * e, fmt="o", color="#0f172a", ms=4, lw=1.2)
         for side in (k < 0, k >= 0):
             ax.hlines(100 * m[side].mean(), x[side][0] - 0.17, x[side][-1] + 0.17, color="#0284c7", lw=2, alpha=0.8)
-        ax.set(xlabel="hours of recordings before and after the change, unclear ones between left out", ylim=(0, None), title=title)
+        ax.set(ylim=(0, None), title=title)
         ax.spines[["top", "right"]].set_visible(False)
     a[0].set_ylabel("minutes with a whale, %")
+    fig.supxlabel("hours of recordings before and after the shooting began", fontsize=10)
     a[1].text(0.15, 0.03, "ship shoots", transform=a[1].get_xaxis_transform(), color="#b45309")
     fig.savefig(s.HERE / f"starts{name}.png", dpi=110)
     print(f"starts{name}.png")
@@ -107,6 +142,8 @@ if __name__ == "__main__":
     if step in ("turn", "picture") and rest in ([], ["development"]):
         stations = s.DEVELOPMENT if name else s.STATIONS
         turn(stations) if step == "turn" else picture(stations, name)
+    elif step in ("least", "without") and not rest:
+        least() if step == "least" else without()
     elif step == "readers" and len(rest) == 1:
         readers(rest[0])
     else:
