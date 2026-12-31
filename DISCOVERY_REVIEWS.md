@@ -6957,6 +6957,8 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @ivanbaluta · [#5314](https://github.com/DenisSergeevitch/whales2human/pull/5314) · No discovery changed. [T-2648 · Choosing a weight from the current RMS gap](theories/current/gap-choice.md) reduced synthetic calibration error relative to both constants. No clicks, callers or listener outcomes were tested.
 
+2026-12-31 · @ivanbaluta · [#5331](https://github.com/DenisSergeevitch/whales2human/pull/5331) · No discovery changed. [T-2648 · Fitting weights on both sides of 0.580](theories/current/two-weights.md) tested synthetic calibration only. At a shift of 0.50, weights of 6.191% and 21.013% reduced RMSE by 0.0164% relative to a constant 7.806%. No clicks or listener outcomes were tested.
+
 Reviewed 2026-12-25 in [#2946](https://github.com/DenisSergeevitch/whales2human/pull/2946) by @eugeneasib. No discovery changed. [T-2946 · Can tag rotation pick the wearer’s coda in a held-out recording block?](theories/failed/wearer-rotation-match.md) No gain over level. Training and test blocks share a wearer, tag and date. The target is the annotation. HEAR stays at 3/4.
 
 *Reviewed 2026-12-24 in [#2589](https://github.com/DenisSergeevitch/whales2human/pull/2589) (@eugeneasib), revised after review. No discovery changed. [T-2589](theories/current/one-pulse-photo.md) The planned one-click gain met the 10-point threshold on 12 files (58.33% vs 36.11% guessing) but missed it on 32 scored files with valid phase (34.90% vs 29.48%). The gain falls to 5.42 points when the unused feature filters are removed.*
@@ -9385,3 +9387,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-31 · @vectorvp · [#5323](https://github.com/DenisSergeevitch/whales2human/pull/5323) · No discovery changed and the progress bar is unchanged. [A tool that sorts known faults for borrowed code](tools/borrowed-faults.md). A list cut to the columns that a program reads failed its test. It says nothing about whales.
 
 2026-12-31 · @ignatnikitenko with Codex · [#5329](https://github.com/DenisSergeevitch/whales2human/pull/5329) · No discovery changed. The [FRAM waveform check](experiments/fram-waveforms/README.md) failed on reused timing candidates and leaves both routes open.
+2026-12-31 · @vectorvp · [#5332](https://github.com/DenisSergeevitch/whales2human/pull/5332) · No discovery changed and the progress bar is unchanged. [The search for earlier work](tools/prior-work-scan.md) now says how many plans, pages and programs a partial checkout keeps from it. It says nothing about whales.
