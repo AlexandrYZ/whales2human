@@ -18299,6 +18299,8 @@ and existing T-3375 index give 392 scored targets and 60 returns. Expect
 46 rejected offsets, .005158 nats saved versus .001925 after moving
 marks and rebuilding history. Shifting 259b forward 6 s cost .001227.
 
+[Joint timing check](repeat-tail/README.md) · [Result](../theories/failed/repeat-tail.md). Same inputs and fits. Expect 19,587 of 200,000 draws at least as good.
+
 ## T-368 · Repeat buzzes after earlier search
 
 [Result](../theories/current/repeat-search-history.md) · [Plan](recheck-repeat-search-history/plan.md) · [Commands and checks](recheck-repeat-search-history/README.md). On the same 392 forecasts, adding the fixed repeat cue to the earlier-search model saves .006497 nats against .003069 after rotations.

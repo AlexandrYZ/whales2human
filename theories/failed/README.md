@@ -1,5 +1,7 @@
 # Failed theories and what survived
 
+[T-368 · Shifted repeat buzzes](repeat-tail.md) · [#5299](https://github.com/DenisSergeevitch/whales2human/pull/5299) · 9.79% of eligible arrangements matched or beat the observed gain. The prediction required at most 5%.
+
 [T-5072 · Click count and vertical movement](still-rank.md) · [#5246](https://github.com/DenisSergeevitch/whales2human/pull/5246) · Count tied on 102 of 139 comparisons.
 
 [T02 · A late fifth click did not justify delaying the next forecast](fifth-direction.md) · [#5130](https://github.com/DenisSergeevitch/whales2human/pull/5130)
