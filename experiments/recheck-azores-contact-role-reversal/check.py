@@ -60,7 +60,8 @@ def read_primary():
 
 def verify_coding_and_support(root, primary):
     rows, missing = visual_rows(root)
-    assert missing == [(3, 19), (3, 38)]
+    assert not missing
+    assert rows[3, 19][1] == rows[3, 38][1] == 0
     with Path(__file__).with_name("visual-coding.tsv").open(encoding="utf-8", newline="") as file:
         coding = list(csv.DictReader(file, delimiter="\t"))
     by_kind = defaultdict(list)

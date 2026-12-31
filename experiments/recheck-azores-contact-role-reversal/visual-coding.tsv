@@ -125,6 +125,7 @@ case	row	kind	actor	target
 3	16	other	-	-
 3	17	other	-	-
 3	18	barrier	-	-
+3	19	other	-	-
 3	20	new	1	2
 3	21	new	2	1
 3	22	contact	-	-
@@ -144,6 +145,7 @@ case	row	kind	actor	target
 3	35	break	-	-
 3	36	other	-	-
 3	37	barrier	-	-
+3	38	other	-	-
 3	39	other	-	-
 3	40	other	-	-
 3	41	contact	-	-
