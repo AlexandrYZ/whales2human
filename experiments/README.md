@@ -921,6 +921,8 @@ Run `python -I experiments/brief-chase-transition/score.py` and
 `python -I experiments/brief-chase-transition/check.py`. Expect 398 cases,
 74 buzz transitions, three-outcome specificity unresolved, and `CHECK PASS 398`.
 
+[T-5371 · Ascent onset before another whale’s pursuit](recheck-ascent-before-companion-pursuit/README.md) · @SeiOkami [#5371](https://github.com/DenisSergeevitch/whales2human/pull/5371) · [Plan](recheck-ascent-before-companion-pursuit/plan.md). On 484 decisions over six reused dates, log loss rose from 0.656983 to 0.657641 nats.
+
 ## Which way after the chase?
 
 [T-3748](../theories/current/chase-side.md) · [Plan](chase-side/plan.md) · [Checks after scoring](chase-side/checks.md). Use Python 3.11+ with its standard library. Save [Isojunno et al., S299R](../SOURCES.md#s299r-regular-search-trains) [Supplement_data.csv](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv) outside the checkout. Both programs verify SHA-256. No manual grading.
@@ -2033,6 +2035,8 @@ python3 -ISB experiments/two-parallaxes/run.py
 
 [T-3996 · Pitch and paired tag motion](paired-jerk-mechanisms/README.md). Run the scorer and independent checker without input files. Both synthetic mechanisms pass on the planted panel with 512 directional forecasts and a 99.886% gain.
 
+
+[T01 · Search restart and vertical movement](recheck-paired-search-restart/README.md) · [#5368](https://github.com/DenisSergeevitch/whales2human/pull/5368) · 11 close-pair windows, no opposing forecasts. The scorer and independent check use pinned S2648R extracts and S160W pressure.
 [T-1254 · Relative range on ADEON](recheck-adeon-differential-range-persistence/README.md) · [Frozen plan](recheck-adeon-differential-range-persistence/plan.md). Replay score.py and check.py with the three pinned CSVs and a private cases file as described in the result. Seven groups fall below the required eight; projection correction reverses 3/229 resolved comparisons beyond rounding.
 [T-3999 · Coda dispersion across dates](../theories/current/idcall-caller-dispersion.md) · [Frozen plan](recheck-idcall-caller-dispersion/plan.md) · [Replay](recheck-idcall-caller-dispersion/README.md#replay-and-limits). The six-call rule covers 2/16 pairs; use the pinned inputs to replay the descriptive contrast and independent check.
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
@@ -5826,6 +5830,10 @@ Expect strictly pre-exposure baseline (`2,934` trains, `863` buzzes, 12 day-clus
 ## T-2472 · Warning time after a completed search train ([#3056](https://github.com/DenisSergeevitch/whales2human/pull/3056))
 
 [Result](recheck-search-buzz-warning-time/result.md) · [Plan](recheck-search-buzz-warning-time/plan.md) · [Scorer](recheck-search-buzz-warning-time/score.py) · [Independent check](recheck-search-buzz-warning-time/check.py). Python 3.11+ standard library. Pass the pinned [S299R Supplement_data.csv](../SOURCES.md#s299r-regular-search-trains) as a positional input to both scripts. Expect 5/863 buzz opportunities with one second of lead (377 unresolved) versus 2,046/2,071 regular continuations (25 unresolved) and `INDEPENDENT_CHECK PASS` for all 2,934 cases. Keep per-case details outside Git.
+
+## T-2893 · Depth reversal before a search transition
+
+[Plan, result and replay](recheck-s2648r-own-depth-reversal-pursuit-vs-generic-search-ending/README.md). Tests whether a completed depth reversal helps distinguish the wearer's next marked BUZZ from other RC exits.
 
 ## T-2472 · Search continuity before the next marked mode
 
@@ -63037,6 +63045,8 @@ python -I experiments/neighbour_style_power.py experiments/neighbour_style_point
 ```
 
 Expect **42 points per panel** with overlaps matching to .000, then **r −0.338, published test p 0.028, relabelling two-sided p 0.315** and **+8.8%, p 0.318**. `neighbour_style_power.py` needs NumPy and SciPy and finds a true slope as large as the published one in **27%** of worlds, 2.7 times as large in 79%. The control and the power check take one to two minutes each, the rest seconds.
+
+[T-1314 follow-up · Shared survey years](recheck-pacific-style-shared-years/README.md) · [#5370](https://github.com/DenisSergeevitch/whales2human/pull/5370). From pinned summaries, expected held-clan MAE 0.935291 to 0.951624 after adding region-year overlap on 21 pairs.
 
 ## Whale accent
 
