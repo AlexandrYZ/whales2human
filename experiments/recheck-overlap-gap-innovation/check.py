@@ -220,6 +220,24 @@ def estimate(rows):
             'interval': [low, high], 'slope': regress(cases, 11)[1], 'cases': case_results}
 
 
+def check_entry_control():
+    for strength in (0.0, 0.06):
+        rows = []
+        for day in range(6):
+            for placement in range(4):
+                # Late entry opportunities have longer target gaps even without an update.
+                lead = 0.03 + 0.02 * placement
+                for direction in (-1, 1):
+                    signed = 0.4 * direction * (1 + placement / 10)
+                    rows.append({
+                        'date': str(day), 'b': len(rows),
+                        'features': [0.2, 0.3, 0.1, 3, 3, placement, placement, lead, 1, abs(signed), signed],
+                        'y': 0.15 + 0.03 * placement + strength * signed,
+                    })
+        gain = estimate(rows)['gain']
+        assert abs(gain) < 1e-12 if strength == 0 else gain > 0.02
+
+
 def compare(audit, rows, estimates):
     base = {row['b']: row for row in audit['decisions']}
     assert base.keys() == rows.keys()
@@ -250,6 +268,7 @@ def main():
     parser.add_argument('pairs', type=Path)
     parser.add_argument('--audit', type=Path)
     args = parser.parse_args()
+    check_entry_control()
     views, conflicts, links = records(args.dialogues, args.pairs)
     rows = inventory(views, conflicts, links)
     sample = list(rows.values())
