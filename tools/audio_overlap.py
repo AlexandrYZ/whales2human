@@ -137,7 +137,8 @@ def compare(used: list[dict], windows: list[dict], names: dict[str, set[str]]) -
                 sure = len(streams) == 1 and len(names.get(u["stream"], "1")) == 1
                 if b > a and sure:
                     e["hits"].append((a, b, u))
-                if -slack < b - a <= slack or b > a and not sure:
+                margin = min(u["b"] - w["a"], w["b"] - u["a"])      # the shift that parts them, or brings them together
+                if -slack < margin <= slack or b > a and not sure:
                     e["near"].append(u)              # the clocks or the names decide whether it overlaps at all
     return list(out.values())
 

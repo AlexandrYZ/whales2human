@@ -97,8 +97,11 @@ class Overlap(unittest.TestCase):
         self.assertIn("? both may be A or B", self.text(["A,0,50,search,read,,x"], ["both,0,300,1,d,b,target"], "--alias", names))
 
     def test_a_clock_that_may_be_off(self):
+        """The question is whether they overlap at all, not how long. A short read deep inside a window stays inside."""
         clock = dict(head=USED + ",clock_s", whead=WINDOWS + ",clock_s")
-        for start, end, open_ in ((301, 400, True), (299, 400, True), (303, 400, False), (290, 400, False)):
+        for start, end, open_ in ((301, 400, True), (299, 400, True), (303, 400, False), (290, 400, False),        # partly
+                                  (300, 400, True), (298, 400, True), (302, 400, False),                            # ends that touch
+                                  (100, 101, False), (298, 299, True), (0, 1, True), (3, 4, False), (0, 900, False)):  # one inside the other
             out = self.text([f"A,{start},{end},search,read,,x,1"], ["A,0,300,1,d,b,target,1"], "--all", **clock)
             self.assertEqual("clock or name decides" in out, open_, start)
 
