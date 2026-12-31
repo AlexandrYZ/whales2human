@@ -274,7 +274,7 @@ class Runs:
             (self.folder / name).write_text(text, encoding="utf-8")
         stamp, start, isolated = (self.folder / "swap.json").stat().st_mtime_ns, time.monotonic(), ["-I"] if sys.flags.isolated else []
         call = [sys.executable, *isolated, "-B", str(HERE), "--child", *(str(self.folder / n) for n in ("log", "hashes.json", "swap.json")), *self.command]
-        with subprocess.Popen(call, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace",
+        with subprocess.Popen(call, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf-8", errors="replace",
                               env={"PYTHONHASHSEED": "0"} | os.environ, start_new_session=True) as p:     # a set then has the same order in every run
             try:
                 out, err = p.communicate(timeout=self.limit)
@@ -294,17 +294,33 @@ class Runs:
 
 
 def beside(opened, copies, rows):
-    """Other published tables that the program opened and that have faults on the list, as SOURCE/FILE"""
+    """{SOURCE/FILE: its columns, or None if it is no csv} for the other published tables that the program opened and that have faults on the list"""
     pins, sources = {}, {s for r in rows for s in r["sources"].split()}
     for name in ("experiments/inputs.sha256", "tools/sources.sha256"):
         pins.update(line.split("  ", 1) for line in (ROOT / name).read_text(encoding="utf-8").splitlines() if "  " in line)
-    ours, found = (ROOT, *(Path(p).resolve() for p in (sys.prefix, sys.base_prefix))), set()
+    ours, found = (ROOT, *(Path(p).resolve() for p in (sys.prefix, sys.base_prefix))), {}
     for path in {Path(os.path.realpath(n)) for n in opened if n.startswith(os.sep) and os.path.isfile(n)}:
         if str(path) not in copies and not any(o in path.parents for o in ours) and 0 < path.stat().st_size < 1e8:
-            name = pins.get(hashlib.sha256(path.read_bytes()).hexdigest(), "")
+            data = path.read_bytes()
+            name = pins.get(hashlib.sha256(data).hexdigest(), "")
             if name.split("/")[0] in sources:
-                found.add(name)
-    return sorted(found)
+                found[name] = {*next(csv.reader([data.split(b"\n", 1)[0].decode("utf-8-sig").strip()]))} if name.endswith(".csv") else None
+    return dict(sorted(found.items()))
+
+
+def shares(row, name, columns, ours):
+    """Can this other table have the fault of the row? Not if it has none of the columns that the row names, nor if it is the record of another tag"""
+    named, tag = {*row["field"].split()}, re.search(r"(sw|pm)\d\d_\d{3}[a-z]", name)
+    return (name.split("/")[0] in row["sources"].split() and not (columns and named & {*ours} and not named & columns)
+            and not (tag and row["recordings"] != "all" and tag[0] not in row["recordings"].split()))
+
+
+def short(names):
+    """S01/DominicaCodas.csv, S06 (20 files)"""
+    sources = collections.defaultdict(list)
+    for name in names:
+        sources[name.split("/")[0]].append(name)
+    return ", ".join(f"{s} ({len(n)} files)" if len(n) > 2 else ", ".join(n) for s, n in sources.items())
 
 
 def content(data):
@@ -413,7 +429,7 @@ def report(program, run, seconds, whole, found, unused, elsewhere, known, notes)
     if still := [f for f in quiet if f in elsewhere]:
         print("\nNothing changes, but another table that your program opens has the same fault, and that table stayed as published")
         for f in still:
-            print(f"  {f}: {', '.join(elsewhere[f])}\n      Do: {known[f]['do']}")
+            print(f"  {f}: {short(elsewhere[f])}\n      Do: {known[f]['do']}")
     if settled := [f"# fault {f}: {why} (try_faults.py, {datetime.date.today()})" for f, why in quiet.items() if f not in elsewhere]:
         print("\nSettled. tools/answer_faults.py takes these lines as answers:")
         print("\n".join(settled))
@@ -473,7 +489,7 @@ def main():
         others = beside(plain["opened"], copies, listed)
         if others:
             sources = " ".join(sorted({n.split("/")[0] for n in others}))
-            notes.append(f"your program also opens {', '.join(others)}, with known faults of its own. That stays as published here. See tools/known_faults.py {sources}")
+            notes.append(f"your program also opens {short(others)}. What it takes from there stays as published. See tools/known_faults.py {sources}")
         found, unused, whole, called = {}, [], None, (*CALLED, "coda-loudness-label")
 
         def attempt(*repairs):
@@ -490,7 +506,7 @@ def main():
         finally:
             if plain["files"]:                                     # what the program writes is left as the published table gives it
                 run()
-    elsewhere = {f: names for f in (*found, *unused) if (names := [n for n in others if n.split("/")[0] in known[f]["sources"].split()])}
+    elsewhere = {f: names for f in (*found, *unused) if (names := [n for n, columns in others.items() if shares(known[f], n, columns, table.fields)])}
     report(a.program, run.n, plain["seconds"], whole, found, unused, elsewhere, known, notes)
     if not a.only:
         print(f"\nIt cannot try these, please read them with tools/known_faults.py S19A: {', '.join(f for f in known if f not in able)}")

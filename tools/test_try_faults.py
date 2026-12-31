@@ -262,7 +262,7 @@ Path(sys.argv[2]).write_text(f"{len({r['Date'] for r in rows})} days, {len(rows)
         older.write_text("Date\n02/03/2015\n")
         program = self.program("rows = [list(csv.DictReader(open(p, encoding='utf-8'))) for p in sys.argv[1:]]; print(len(rows[0]), rows[1:])")
         real, faults = t.beside, "coda-two-dates,s19a-hour-early"
-        with mock.patch.object(t, "beside", lambda *a: ["S01/DominicaCodas.csv"] if str(older) in a[0] else []):
+        with mock.patch.object(t, "beside", lambda *a: {"S01/DominicaCodas.csv": {"Date"}} if str(older) in a[0] else {}):
             alone, both = (self.main("--only", faults, program, self.table, *more) for more in ((), (older,)))
         self.assertEqual([answer_faults.answered(f, x) for x in (alone, both) for f in faults.split(",")], [True, True, False, True])
         self.assertIn("coda-two-dates: S01/DominicaCodas.csv", both)
@@ -274,9 +274,19 @@ Path(sys.argv[2]).write_text(f"{len({r['Date'] for r in rows})} days, {len(rows)
             (repository / name).write_text(f"{hashlib.sha256(older.read_bytes()).hexdigest()}  S01/DominicaCodas.csv\n")
         (repository / "copy.csv").write_bytes(older.read_bytes())
         with mock.patch.object(t, "ROOT", repository):
-            for opened, copies, sources, found in (([older], [], "S01 S19A", ["S01/DominicaCodas.csv"]), ([older], [str(older)], "S01", []), ([older], [], "S02", []),
-                                                   ([self.table, repository / "copy.csv", self.home], [], "S01", [])):
+            for opened, copies, sources, found in (([older], [], "S01 S19A", {"S01/DominicaCodas.csv": {"Date"}}), ([older], [str(older)], "S01", {}), ([older], [], "S02", {}),
+                                                   ([self.table, repository / "copy.csv", self.home], [], "S01", {})):
                 self.assertEqual(real(["[another program]", *map(str, opened)], copies, [dict(sources=sources)]), found)
+
+    def test_a_table_without_the_field_does_not_share_the_fault(self):
+        known = {r["id"]: r for r in t.module("tools/known_faults.py").load()}
+        asked = lambda fault, name, columns: t.shares(known[fault], name, columns, FIELDS)
+        dominica, dialogues = ("S01/DominicaCodas.csv", {"Date", "nClicks", "IDN"}), ("S01/sperm-whale-dialogues.csv", {"REC", "nClicks", "Whale"})
+        self.assertEqual([asked("coda-two-dates", *x) for x in (dominica, dialogues, ("S02/pacific_coda_data.csv", {"Date"}))], [True, False, False])
+        self.assertEqual([asked("coda-numbers-restart", *x) for x in (dominica, dialogues)], [False, True])
+        self.assertEqual([asked("coda-second-tag", *x) for x in (dominica, dialogues)], [True, True])
+        self.assertEqual([asked("s06-skipped-seconds", f"S06/{tag}prh10.mat", None) for tag in ("sw15_091a", "sw14_106a")], [True, False])
+        self.assertEqual(t.short(["S01/a.csv", "S01/b.csv", "S06/1", "S06/2", "S06/3"]), "S01/a.csv, S01/b.csv, S06 (3 files)")
 
     def test_it_says_so_when_it_can_try_nothing(self):
         for text, said in (("print(1)", "did not open the published table"), ("sys.exit('no such column')", "no such column")):
