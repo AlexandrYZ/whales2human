@@ -8,6 +8,8 @@
 
 [T-5278 · Cross A02 pause](cross-pause/README.md) · [#5413](https://github.com/DenisSergeevitch/whales2human/pull/5413) · Four +100 µs matches around a 20-minute recorder gap.
 
+[T-5072 · First sustained change of depth](still-exit/README.md) checks first crossings and every smaller weight on gap order.
+
 [T-5278 · Cross Seamount timing](cross-offset/README.md) · [#5340](https://github.com/DenisSergeevitch/whales2human/pull/5340) · [Plan](cross-offset/plan.md) · [Scores](cross-offset/output.txt)
 
 [T-5278 · PIPAN sample timing](pipan-align/README.md) · [#5278](https://github.com/DenisSergeevitch/whales2human/pull/5278) · [Plan](pipan-align/plan.md) · [Scores](pipan-align/scores.csv)
@@ -4595,6 +4597,10 @@ python3 -I experiments/three-tag-history/check.py DATA
 ## Shared test of 30 frozen switches
 
 [T-2648 · Shared test of 30 frozen switches](../theories/current/shared-panel.md) · [#5360](https://github.com/DenisSergeevitch/whales2human/pull/5360) · @ivanbaluta. Mean RMSE fell by 0.00476% on one shared sample. Run 22 reversed its earlier loss and run 11 remained uncertain. [Plan](noise-borrow/same30-plan.md), [weights](noise-borrow/same30-fit.txt), [figure](noise-borrow/same30.svg), [results](noise-borrow/same30.txt) and [replay](../theories/current/shared-panel.md#checks-and-replay).
+
+## Two averaged weights against one averaged constant
+
+[T-2648 · Two averaged weights against one averaged constant](../theories/current/matched-constant.md) · [#5416](https://github.com/DenisSergeevitch/whales2human/pull/5416) · @ivanbaluta. Two averaged weights reduced mean RMSE by 0.006585% against a constant averaged over the same 29 training runs. All 30 exclusions favored the split. [Plan](noise-borrow/pool29-plan.md), [figure](noise-borrow/pool29.svg), [results](noise-borrow/pool29.txt) and [replay](../theories/current/matched-constant.md#checks-and-replay).
 
 ## T-2547 Names from photographs
 
