@@ -146,6 +146,7 @@ def reconcile(assembled, forecast):
     assert list(map(str, (info_repeats, info_null, info_static))) == forecast["informative_repeat_totals"]
     if effects:
         assert str(mean(effects.values())) == forecast["exact_effect"]
+    return effects
 
 
 def synthetic_check():
@@ -175,7 +176,11 @@ def main():
     grouped = inventory(args.input_dir)
     primary = assemble(grouped, "primary", None)
     assert len(primary[2]) == 51 and sum(n for n, _ in primary[2].values()) == 5409
-    reconcile(primary, published["primary"])
+    effects = reconcile(primary, published["primary"])
+    signs = Counter((value > 0) - (value < 0) for value in effects.values())
+    assert (signs[1], signs[-1], signs[0]) == (3, 4, 1)
+    assert effects["2000-11-07"] == 0
+    print("Informative dates: 3 above, 4 below, 1 tied (2000-11-07)")
     for mode, comparison in published["sensitivity"].items():
         reconcile(assemble(grouped, mode, primary[2]), comparison)
     synthetic_check()
