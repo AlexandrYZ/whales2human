@@ -48042,6 +48042,23 @@ grep '^date 0 ' "$D/retract.log"
 
 Expect an empty diff across 60 rows. Fields give shift in ms, tag or date, policy, initial notices, withdrawals, final false alerts, hits, provisional leads and confirmed leads. Nominal tempo false counts are 10 and 136 against first-resumption counts 8 and 132.
 
+## The engine filter with real sounds
+
+[Page](../discoveries/engine-filter.md) · [Third plan](engine-filter/plan-real.md) · [Count](engine-filter/real/count.txt) · [Second program](engine-filter/real/recount.txt) · [Rehearsal](engine-filter/real-rehearsal/count.txt) · the first two tests are [here](#the-engine-filter)
+
+**The counts need no sound,** only Python 3.12, NumPy and pandas (a few seconds):
+
+```sh
+cd experiments/engine-filter; D=$(mktemp -d)
+python3 count_real.py close.csv real > "$D/a.txt"; cmp "$D/a.txt" real/count.txt && echo "third count is the same"
+python3 recount_real.py real > "$D/b.txt"; cmp "$D/b.txt" real/recount.txt && echo "third recount is the same"
+python3 without_whale.py > "$D/c.txt"; cmp "$D/c.txt" real/without_whale.txt && echo "without each whale is the same"
+```
+
+Expected: 3 lines that end in "is the same".
+
+**From the sound,** with SciPy, soundfile, Numba and numcodecs, too: `sh run_real.sh SOUND`. SOUND is an empty folder outside the repository. About 2.5 GB pass through, about an hour and a half on four processor cores. `python3 run_real.py check` is the self-check on made-up sound.
+
 ## Pulse rival
 
 [T-634](../theories/failed/pulse-rival.md) tests if the second reference
