@@ -72986,7 +72986,7 @@ Expect 2,085 parent scores and 2,050 same-recorder matches. Current
 depths saved 2.6185% against the earlier file, below 5% (FAIL).
 The opposite array gave 1,009 matches in three blocks.
 
-[T-5218 · Equal chances to find two echoes](echo-opportunities/README.md) · [#5218](https://github.com/DenisSergeevitch/whales2human/pull/5218). Run `python3 -I -B experiments/echo-opportunities/audit.py` and repeat with `check.py`. The equal-count contrast passes in one panel and is inconclusive in the other.
+[T-5218 · Equal chances to find two echoes](echo-opportunities/README.md) · [#5218](https://github.com/DenisSergeevitch/whales2human/pull/5218). Run `python3 -I -B experiments/echo-opportunities/replay.py`. See [shallow checkout and pinned ledger](echo-opportunities/README.md#isolated-replay-on-a-checkout-with-a-newer-ledger). The equal-count contrast passes in one panel and is inconclusive in the other.
 
 [T-5220 · Spectra and two echo bands](echo-spectra/README.md) · [#5220](https://github.com/DenisSergeevitch/whales2human/pull/5220). Retrieve 24 verified FLAC intervals outside the repository with `fetch.py`. Run `score.py`, `veto.py` and the independent `check.py`. Both date panels missed the 65% threshold.
 
