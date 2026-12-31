@@ -876,6 +876,8 @@ Expect 4/9 and 9/12 graded, pair error 32.29867° and 69.07846°, site error 32.
 
 [T-4475 follow-up · Earlier cycles and the dive forecast](past-cycle/README.md) · [Plan](past-cycle/plan.md) · [Result](../theories/current/past-cycle.md). Reconstruct earlier-only support, omit days with refitting, then restrict training to earlier years.
 
+[T-4475 · Surface to 200 m](norway-dive-forecast/README.md) · [#5279](https://github.com/DenisSergeevitch/whales2human/pull/5279) · [Plan](norway-dive-forecast/plan.md) · [Six changes and training groups](norway-dive-forecast/folds.txt) · [Result](../theories/current/norway-entry.md). Rebuild 27 UTC blocks from S2648R v1 and verify the forecasts with exact fractions.
+
 ## T-4435 Silent and up
 
 [Page](../theories/current/after-last-click.md). In `after-last-click`: `python3 rules.py score` prints how often a whale that is there has not clicked for so many minutes, from [rules.csv](after-last-click/rules.csv) with numpy and pandas ([output](after-last-click/rules.txt)). `python3 ships.py score` counts the sightings from seismic ships in [ships.csv](after-last-click/ships.csv) ([output](after-last-click/ships.txt)). `python3 cues.py count` sets clicks beside visits to the surface ([output](after-last-click/cues.txt)) and needs the tables named in the [plan](after-last-click/plan-rules.md). `silence.py` is the first count, whose guess of the depth failed off Norway.

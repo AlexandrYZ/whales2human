@@ -47,6 +47,43 @@ cannot be read as changes in the probability of a dive. The count 12/18
 is descriptive. It is neither accuracy nor an estimate across all surface
 minutes. See [scores by group](../../experiments/norway-dive-forecast/initial.txt).
 
+## Which forecasts actually changed?
+
+[Review follow-up](https://github.com/DenisSergeevitch/whales2human/pull/5279#pullrequestreview-6573087399) · 31 December 2026.
+The conditional rule changed all six probabilities with a past match, even
+after clipping to [0,1]. It left twelve alone. Each row below is one
+held-out UTC block. The training column counts other blocks supplying at
+least one supported marked residual after excluding both the evaluation
+block and each residual's own block from its baseline. The earlier cycles
+come from the held-out recorder and only determine eligibility.
+
+| Held out | Scored | With past control | Changed | Training blocks | Baseline Brier | Conditional Brier |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| sw08_152 | 3 | 0 | 0 | 7 | .134141 | .134141 |
+| sw09_141 | 3 | 0 | 0 | 7 | .291229 | .291229 |
+| sw16_130 | 1 | 1 | 1 | 7 | .080160 | .017383 |
+| sw16_134 | 3 | 2 | 2 | 7 | .312286 | .246145 |
+| sw17_179 | 1 | 0 | 0 | 7 | .212582 | .212582 |
+| sw17_182 | 4 | 2 | 2 | 6 | .125347 | .175816 |
+| sw19_241 | 1 | 0 | 0 | 7 | .250000 | .250000 |
+| sw19_259 | 2 | 1 | 1 | 6 | .184956 | .143142 |
+
+Losses include all scored minutes in the block. The ninth eligible block,
+sw16_131, had no supported target. Eight scored blocks satisfy the first
+floor. Only four supply past controls, below the separate floor of eight.
+None of the eight fits has the required eight training blocks. When holding
+out sw17_182 or sw19_259, sw19_241 also loses support for its residual.
+The [full recount](../../experiments/norway-dive-forecast/folds.txt)
+lists training IDs, control counts and each baseline and clipped
+conditional probability. Within-block ordinals follow recorder then time
+among changed forecasts. The two identical forecasts in sw16_134 are
+distinct target minutes and contribute to one block.
+
+The [earlier-error comparison](../failed/cycle-residual.md) in #5221
+concerns movement. Here no earlier residual enters the conditional
+probability. Testing whether the mark adds anything after using that
+residual for deep entry would be a different comparison.
+
 ## Does the coda add more than selecting a well-observed cycle?
 
 - **Direct decision.** The smallest full fit had six contributing training
@@ -82,7 +119,8 @@ minutes. See [scores by group](../../experiments/norway-dive-forecast/initial.tx
 
 Alec Burslem, Patrick Miller and Saana Isojunno deposited the
 [2025 OSF supplement](https://doi.org/10.17605/osf.io/g698z). Credit
-the 3S-2019-OPS field and acoustic audit teams for recording and annotation.
+the Norwegian 3S field and acoustic audit teams, including 3S-2019-OPS,
+and the earlier field teams credited under [S148M](../../SOURCES.md#s148m-norwegian-minute-records).
 We reused [S2648R v1](../../SOURCES.md#s2648r-norwegian-sound-intervals),
 CC BY 4.0, with @codeproger's primitive reader and @sergekzhr's sound
 locator. See [T-4430](norway-coda-dives.md), @weals-theater's
