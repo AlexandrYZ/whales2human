@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4763 · Final-listed-click vs. first-listed-click depth difference in deep segments (S429C) (SUPPORTED)
+
+- [Theory note](../theories/current/s429c-seg-opening-vs-closing-depth.md) · [Frozen plan](s429c-seg-opening-vs-closing-depth/plan.md) · [Score](s429c-seg-opening-vs-closing-depth/score.py) · [Independent check](s429c-seg-opening-vs-closing-depth/check.py) · [PR #4763](https://github.com/DenisSergeevitch/whales2human/pull/4763)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-opening-vs-closing-depth/score.py --self-test
+python3 experiments/s429c-seg-opening-vs-closing-depth/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-opening-vs-closing-depth.json"
+python3 experiments/s429c-seg-opening-vs-closing-depth/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-opening-vs-closing-depth.json"
+```
+
+Expect: `SUPPORTED`, `P1=201.7018` (`p=0.0001`, `96` units, `1170` items), `CHECK_PASS max_diff=5.684e-14`.
+
 ### T-4762 · Segment click rate vs. depth range in deep foraging segments (S429C) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s429c-seg-click-rate-vs-depth-range.md) · [Frozen plan](s429c-seg-click-rate-vs-depth-range/plan.md) · [Score](s429c-seg-click-rate-vs-depth-range/score.py) · [Independent check](s429c-seg-click-rate-vs-depth-range/check.py) · [PR #4762](https://github.com/DenisSergeevitch/whales2human/pull/4762)
