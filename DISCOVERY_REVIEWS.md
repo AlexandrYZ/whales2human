@@ -4567,6 +4567,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 *Reviewed 2026-12-23 in [#2333](https://github.com/DenisSergeevitch/whales2human/pull/2333). No discovery changed. [T-2333](theories/failed/id-fourblind.md) Only 5722 supplied later 4D returns. Shape got 16/28 of its issued return choices right versus 28/28 by prior frequency.*
 
+*Reviewed 2026-12-31 in [#5337](https://github.com/DenisSergeevitch/whales2human/pull/5337) by @Tenischev. A finding about our tools added, none about whales, the progress bar unchanged. [The engine filter](discoveries/engine-filter.md): two locked tests on reported ships. The first filter misses one of four marks (59 of 100 other lines left, 50 allowed). The mended one holds all four on 39 other recordings with a ship within 1 km: 4,673 instead of 4,546 of 5,561 echo lines of known whales that we laid in, and 46 of 100 of the lines that eight harmful ships add are left. The gain is small, the second mark held narrowly and is fragile (18 to 71 of 100 with the ships drawn again), @cheack recounted the second test with the same numbers, and the direction of the sounds taken out does not back the filter. The row of [take the echoes out first](discoveries/distil-echoes.md) in the README says so. The mixtures add loudness curves, each over its own noise, and do not keep the recorded levels, so how a ship's noise covers a whale is not tested. No earlier result was counted again with it.*
+
 
 *Reviewed 2026-12-22 in [#1679](https://github.com/DenisSergeevitch/whales2human/pull/1679). No discovery changed. [T-1679](theories/failed/id-driftrank.md) The 30% recovery target failed despite high conditional agreement.*
 

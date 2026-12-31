@@ -34461,7 +34461,7 @@ python3 known.py known_lines.csv.gz > "$D/known.txt"
 python3 beats_check.py new > "$D/beats_check.txt"
 python3 after_here.py test.csv new > "$D/after_here.txt"
 python3 ship_rows.py count test.csv new > "$D/ship_rows.txt"
-python3 coverage.py test.csv new > "$D/coverage.txt"
+python3 covered_days.py test.csv new > "$D/coverage.txt"
 for f in known.txt beats_check.txt after_here.txt ship_rows.txt coverage.txt; do cmp "$D/$f" $f && echo "$f is the same"; done
 python3 figure_here.py test.csv new "$D/california-test.png"
 ```
@@ -40205,6 +40205,28 @@ The second command checks 115 full and 85 disjoint cases.
 ## Assigning two pulse estimates
 
 [T-957](../theories/failed/pulse-pairs.md) · Use [S120](../SOURCES.md#s120-dominica-pulse-intervals) and NumPy. Run `python3 -IB experiments/pulse_pairs.py /path/to/IPI_dataset.xlsx`. Expect 7,272 later pairs on 22 dates, accuracy .5174131 vs .5053336 for interpolation. Add `--misses` for all cases where interpolation alone was correct in that comparison. Add `--round9` separately for the exploratory precision check.
+
+## The engine filter
+
+[Page](../discoveries/engine-filter.md) · [First plan](engine-filter/plan.md) · [Second plan](engine-filter/plan-close.md) · Output: [first test](engine-filter/new/count.txt), [its second program](engine-filter/new/recount.txt), [second test](engine-filter/close/count.txt), [its second program](engine-filter/close/recount.txt) · Afterwards: [without one ship each](engine-filter/close/without_one.txt), [after the first review](engine-filter/close/after_review.txt)
+
+**The counts need no sound,** only Python 3.12, NumPy, SciPy and pandas, and Matplotlib for the picture (under a minute):
+
+```sh
+cd experiments/engine-filter; D=$(mktemp -d)
+python3 count.py test.csv new > "$D/a.txt"; cmp "$D/a.txt" new/count.txt && echo "first count is the same"
+python3 recount.py new > "$D/b.txt"; cmp "$D/b.txt" new/recount.txt && echo "first recount is the same"
+python3 count_close.py close.csv close > "$D/c.txt"; cmp "$D/c.txt" close/count.txt && echo "second count is the same"
+python3 recount_close.py close > "$D/d.txt"; cmp "$D/d.txt" close/recount.txt && echo "second recount is the same"
+python3 without_one.py close > "$D/e.txt"; cmp "$D/e.txt" close/without_one.txt && echo "without_one is the same"
+python3 after_review.py > "$D/f.txt"; cmp "$D/f.txt" close/after_review.txt && echo "after_review is the same"
+python3 engine_filter.py | tail -1; python3 loud_clicks.py | tail -1
+python3 figure.py close "$D/close.png"
+```
+
+Expected: 6 lines that end in "is the same" and two lines "self-check passed". The picture can differ by some bytes with another Matplotlib.
+
+**From the sound,** with soundfile, Numba and numcodecs, too: `sh run.sh SOUND` and `sh run_close.sh SOUND`. SOUND is an empty folder outside the repository. About 3.5 GB and 2.5 GB pass through, one recording after another, about an hour and a half each on four processor cores.
 
 ## T-958 Azores buzzes and stroke marks
 
