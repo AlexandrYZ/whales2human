@@ -3,8 +3,10 @@
     python3 -I tools/pr_snapshot.py OUT.json [--repo OWNER/NAME]
 
 Needs the network and the GitHub CLI, logged in. Reads titles, file names and files named like a plan
-under experiments/, at the head commit of each request. It fetches no code and runs nothing it fetches.
-It saves no account names, comments or descriptions. OUT.json holds texts of others: keep it outside the repository.
+under experiments/, at the head commit of each request. It asks for no other file, no comment and no description,
+and runs nothing it fetches. Titles and plans are saved as their authors wrote them, so OUT.json can hold account
+names, code and anything else that stands in a plan. Keep it outside the repository and do not publish it.
+A plan is cut after 400,000 characters. The snapshot says which plans were cut and what could not be read.
 """
 from __future__ import annotations
 
@@ -51,18 +53,19 @@ def snapshot(repo: str, ask=gh, jobs: int = 6) -> tuple[dict, list[str]]:
             text = ask("api", "-H", "Accept: application/vnd.github.raw", f"repos/{repo}/contents/{quote(path)}?ref={pr['headRefOid']}")
         except RuntimeError as error:                # for example a plan that the request deletes
             return pr["number"], path, None, str(error)
-        return pr["number"], path, text[:LONGEST], None
+        return pr["number"], path, text, None
 
     wanted = [(pr, f["path"]) for pr in listed for f in pr["files"] if is_plan(f["path"])]
     with ThreadPoolExecutor(jobs) as pool:
         got = list(pool.map(plan, wanted))
     missing += [f"#{number} {path}: {error}" for number, path, text, error in got if text is None]
     missing += [f"#{pr['number']}: GitHub lists only the first 100 of its files" for pr in listed if len(pr["files"]) >= 100]
+    cut = [f"#{number} {path}" for number, path, text, _ in got if text is not None and len(text) > LONGEST]
     requests = [dict(number=pr["number"], title=pr["title"], url=pr["url"], head=pr["headRefOid"],
                      files=[f["path"] for f in pr["files"] if is_page(f["path"]) or is_plan(f["path"])],
-                     plans=[dict(path=path, text=text) for number, path, text, _ in got if number == pr["number"] and text is not None])
+                     plans=[dict(path=path, text=text[:LONGEST]) for number, path, text, _ in got if number == pr["number"] and text is not None])
                 for pr in listed]
-    return dict(repository=repo, captured=captured, missing=missing, pull_requests=requests), missing
+    return dict(repository=repo, captured=captured, missing=missing, cut=cut, pull_requests=requests), missing
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -81,6 +84,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{len(data['pull_requests'])} open pull requests, {sum(len(p['plans']) for p in data['pull_requests'])} plans, {data['captured']}")
     for line in missing:
         print("  not read:", line)
+    for line in data["cut"]:
+        print(f"  cut after {LONGEST:,} characters:", line)
     return 0
 
 

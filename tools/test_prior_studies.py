@@ -98,6 +98,15 @@ class Studies(Fixture):
         self.assertEqual(studies["experiments/purple-buoy/order-plan.md"]["files"], ["experiments/purple-buoy/order-plan.md"])
         self.assertEqual(studies["theories/failed/order.md"]["files"], ["theories/failed/order.md"])
 
+    def test_the_text_of_a_plan_that_belongs_to_a_page_is_not_searched(self):
+        """A known limit: "ebb" stands only in the plan of the tide page. The first lines have to say so."""
+        out = self.ask("ebb", prs=None)
+        self.assertIn("Searched: 4 pages, 3 plans without a page.\nText NOT searched: 3 plans that belong to a page.", out)
+        self.assertIn("No match among studies with a page.", out)
+        self.assertIn("No match among studies with a plan and no page.", out)
+        self.assertNotIn("tide-pace", out)
+        self.assertNotIn("Text NOT searched", self.ask("ebb", plans=False, prs=None))
+
     def test_no_file_is_in_two_studies(self):
         _, studies = ps.load(self.root, True, ps.read_snapshot(self.snap))
         files = [f for s in studies.values() for f in s["files"]]
@@ -150,7 +159,7 @@ class Snapshots(Fixture):
         self.assertIn("Open pull requests: 3 of some/where searched, snapshot of 2026-12-31 10:00 UTC.", empty)
         self.assertIn("No match among open pull requests on other studies.", empty)
         self.assertNotIn("No match among open pull requests", none + gone)
-        self.assertNotIn("NOT searched", empty)
+        self.assertNotIn("requests: NOT searched", empty)
 
     def test_old_snapshot(self):
         self.assertNotIn("OLD", self.ask("tide"))
@@ -191,6 +200,24 @@ class Snapshots(Fixture):
         self.assertIn("#5 experiments/kelp/plan.md", out)
         self.assertIn("INCOMPLETE SNAPSHOT: 1 items could not be read, first #5 experiments/kelp/old-plan.md: HTTP 404", out)
 
+    def test_a_plan_that_is_too_long_is_cut_and_named(self):
+        def gh(*args):
+            if args[0] == "pr":
+                return json.dumps([dict(number=5, title="Kelp", url="https://example.org/5", headRefOid="d" * 40,
+                                        files=[dict(path=f"experiments/{n}/plan.md") for n in ("gone", "just", "long")])])
+            if "gone" in args[-1]:
+                raise RuntimeError("HTTP 404")
+            return "kelp " * 4 + ("" if "just" in args[-1] else "walrus")
+        with mock.patch.object(pr_snapshot, "LONGEST", 20):
+            data, _ = pr_snapshot.snapshot("some/where", gh)
+        self.assertEqual([len(p["text"]) for p in data["pull_requests"][0]["plans"]], [20, 20])
+        self.assertEqual(data["cut"], ["#5 experiments/long/plan.md"])
+        self.snap.write_text(json.dumps(data), encoding="utf-8")
+        out = self.ask("walrus")
+        self.assertIn("INCOMPLETE SNAPSHOT: 1 items could not be read, first #5 experiments/gone/plan.md", out)
+        self.assertIn("INCOMPLETE SNAPSHOT: 1 plans are too long and were cut, the rest of them is not searched, first #5 experiments/long/plan.md", out)
+        self.assertNotIn("INCOMPLETE", self.ask("walrus", prs=None))
+
     def test_a_dropped_connection_is_tried_again_and_saves_nothing(self):
         def ends(*results):
             return mock.patch.object(pr_snapshot.subprocess, "run", side_effect=list(results))
@@ -220,7 +247,7 @@ class CommandLine(Fixture):
     def test_options(self):
         new = self.run_tool("--query", "purple buoys", "--plans", "--prs", "open.json")
         self.assertEqual(new.returncode, 0, new.stderr)
-        self.assertIn("Searched: 4 pages, 6 plans.", new.stdout)
+        self.assertIn("Searched: 4 pages, 3 plans without a page.", new.stdout)
         self.assertIn("experiments/purple-buoy/plan.md", new.stdout)
         self.assertEqual(self.run_tool("--plans").returncode, 2)
 

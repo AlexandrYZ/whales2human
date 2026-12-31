@@ -37,9 +37,11 @@ The [plan](plan.md) had listed three patterns and not the rule. The maintainer [
 | At least 50% of the parents that have only plans | Held, 54% in one list and 63% in a list of their own |
 | At most 5 points lost where the parent has a page | **Failed for one list: 8 points.** It loses 23 parents and gains 11 |
 | At least 36 of 40 plans on the right page | Held, 39 and one doubtful ([list](groups.csv)) |
-| Invented files | Held, [22 tests](../test_prior_studies.py) |
+| Invented files | Held, [24 tests](../test_prior_studies.py) |
 
 The plan had named the way out for the second line. So pages, plans without a page and open pull requests have a list each, and the list of pages is the old one.
+
+**Only 1,635 of the 6,503 plans are searched.** The other 4,868 belong to a page and are only named under it, so that the list of pages stays the old one. The maintainer counted this. A word that stands in such a plan and not on its page finds nothing.
 
 **The old search itself finds the parent in only 35% of the cases, although it reads the page.** Neither search shows that a question is new.
 
@@ -51,6 +53,7 @@ On 31 December at 09:45 UTC 340 requests were open, with 334 plans. 30 of those 
 
 - **A request with a page or plan of its own is a new study.** The plan said that a request belongs to the study whose page it changes. Many new studies leave a note on the page of their parent and would have vanished under it. We saw this before the open requests were scored.
 - **A request that belongs to a study here is shown under that study.** If the study is not among those listed, the request stands in the list of requests.
+- **What the snapshot holds.** The plan said that it holds titles and plans and no code. Plans are saved as they are, and many name an account or show code. The guide and the program now say so. A plan over 400,000 characters is cut, and the search says which.
 - **Several plans in one folder.** `foo/order-plan.md` goes to a page `order` that links to it, then to the one page that links to it, then to the page `foo`.
 
 ## Limits
@@ -58,7 +61,7 @@ On 31 December at 09:45 UTC 340 requests were open, with 334 plans. 30 of those 
 - The first link stands in for the closest earlier study. Some lead to a data page or a check.
 - Whoever links a parent has read it and may use its words. Someone who does not know it may use others, so the shares are likely too high for the case that matters.
 - All studies of today are in the search, also those younger than the child.
-- 1,586 counts plans without a page in the three folders. 778 of them lie in a folder with another text, often a report. This search does not read those texts either.
+- 1,586 counts plans without a page in the three folders. The search has 1,635 on its own list, because a plan that several pages link to goes under none of them, unless one has its name. 778 of them lie in a folder with another text, often a report. This search does not read those texts either.
 - The 40 plans were read by the agent that wrote the program.
 
 ## Replay

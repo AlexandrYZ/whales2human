@@ -3,6 +3,7 @@
 Python 3.9+ standard library only. Reads local files, writes nothing, opens no connection, runs nothing it reads.
 Three lists: the pages as prior_work_scan.py ranks them without these options, studies that have only plans,
 and open pull requests whose study is in neither list above them. The scores are those of prior_work_scan.py.
+The text of a plan that belongs to a page is not scored: such a plan is only named under its page.
 One list for all lost more known studies than the plan allowed (tools/prior-plans/README.md).
 """
 from __future__ import annotations
@@ -211,10 +212,13 @@ def report(root: Path, query_arg: str, top: int, plans: bool, prs: Path | None, 
         own = file.resolve().relative_to(root).as_posix()
         skip = next((s for s, v in studies.items() if own in v["files"]), None)
     short = file is None and len(pws.tokenize(query)) < 30
-    n_plans = sum(is_plan(f) for v in studies.values() for f in v["files"])
+    alone = sum(is_plan(f) for s, v in studies.items() if is_plan(s) for f in v["files"])
+    under = sum(is_plan(f) for s, v in studies.items() if not is_plan(s) for f in v["files"])
     n_pages = sum(is_page(f) for v in studies.values() for f in v["files"])
-    out = [f"Searched: {n_pages} pages" + (f", {n_plans} plans" if plans else "") + "."]
-    if not plans:
+    out = [f"Searched: {n_pages} pages" + (f", {alone} plans without a page" if plans else "") + "."]
+    if plans:
+        out.append(f"Text NOT searched: {under} plans that belong to a page. They are only named under it.")
+    else:
         out.append("Plans: not searched (--plans).")
     if prs is None:
         out.append("Open pull requests: NOT searched, no snapshot given (--prs FILE, made by tools/pr_snapshot.py).")
@@ -226,6 +230,8 @@ def report(root: Path, query_arg: str, top: int, plans: bool, prs: Path | None, 
                    f"snapshot of {snapshot['captured']:%Y-%m-%d %H:%M} UTC.")
         if snapshot.get("missing"):
             out.append(f"  INCOMPLETE SNAPSHOT: {len(snapshot['missing'])} items could not be read, first {plain(snapshot['missing'][0])}")
+        if snapshot.get("cut"):
+            out.append(f"  INCOMPLETE SNAPSHOT: {len(snapshot['cut'])} plans are too long and were cut, the rest of them is not searched, first {plain(snapshot['cut'][0])}")
         if hours > OLD_HOURS or hours < -1:
             out.append(f"  OLD SNAPSHOT: {hours:.0f} hours. Make a new one, others open pull requests every hour." if hours > 0
                        else "  The snapshot is from the future. Check the clock.")
