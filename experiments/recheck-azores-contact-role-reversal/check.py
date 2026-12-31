@@ -85,7 +85,12 @@ def verify_coding_and_support(root, primary):
             if c == case and v == clip and (striker, recipient) == (a, b) and 61 <= second - s <= 180
         ]
         candidates.extend((case, row, r) for r in earlier)
-    assert not candidates, candidates
+    assert candidates == [(1, 27, 16)], candidates
+    # The source records the target first entering already moving at 548 s.
+    # There is no known eligible B state before the 547 s control. The latest
+    # positive target-directed movement is outside the strike's 60 s history.
+    assert rows[1, 16][1] == 547 and rows[1, 17][1] == 548
+    assert rows[1, 27][1] - rows[1, 17][1] > 60
     assert [rows[key][1] for key in [(2, 67), (2, 71), (2, 72)]] == [441, 459, 463]
     assert "turns back" in rows[2, 67][2] and "join whales 1 and 3" in rows[2, 72][2]
     assert rows[1, 17][1] == 548 and "swimming towards whale 1" in rows[1, 17][2]
@@ -104,7 +109,7 @@ def verify_coding_and_support(root, primary):
     for anchor in anchors:
         decision, event = primary.assess(marks, anchor)
         assert (decision, event.row if event else None) == expected[anchor.case, anchor.row]
-    print("Independent visual recount: 4 directed strikes, 0 same-pair control candidates before state matching")
+    print("Independent visual recount: 4 directed strikes, 1 time-matched approach, 0 known-state matches")
     print("Case 2 return/impact/third-whale join: 441 / 459 / 463 s")
     print("Matched contrasts and fresh Case 1 recipient onsets: 0 / 0")
 
