@@ -43,8 +43,12 @@ pairs. Give each affected earlier score zero or one on both channels
 for outer bounds. The current windows remain measurable. Direct
 products and zero-padded FFT agree within 10⁻¹¹. Filtering uses
 surrounding samples and the earlier windows can contain other sounds.
+The contrast here is specific to the control 30 ms earlier. The
+scored windows are disjoint but the two 60 ms contexts used for
+filtering overlap by 30 ms. The offset could arise in recording
+or export.
 
-**Recorder offset.** On all 359 nonfocal positions in the main pairs
+**Offset in the WAV samples.** On all 359 nonfocal positions in the main pairs
 the window means were negative. In earlier windows their magnitudes
 reached 90% of the uncentered peak at 316 and 318 positions. Median
 peaks fell from 0.06116 and 0.06085 of full scale to 0.000575 and

@@ -80,7 +80,7 @@ click within 50 ms of either member. No nonfocal pair exceeded the
 clipping screen. Median unfiltered peak magnitudes on the main
 nonfocal marks were 0.148 and 0.142 of full scale, versus 0.061 and
 0.061 earlier. Each contributing position counts once for these
-peaks. A recorder offset accounts for much of the earlier peak.
+peaks. A DC offset in the WAV samples accounts for much of the earlier peak.
 After demeaning, the earlier medians are 0.000575 and 0.000577.
 See [filter and offset checks](filter.md) for the comparison.
 The main score already removes each window mean.
