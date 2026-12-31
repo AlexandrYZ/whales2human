@@ -951,6 +951,8 @@
 
 2026-12-28 · @ormeilu · [#4346](https://github.com/DenisSergeevitch/whales2human/pull/4346) · No discovery changed. [T-3568 · Forecasting a second path](experiments/echo-reply/README.md) reuses fitted tracks. One whale gave 54/95 hits against 22/95, and the multiple-whale recording supplied no comparable surface forecasts. No listener check passed.
 
+2026-12-31 · @SeiOkami with Codex · [#5305](https://github.com/DenisSergeevitch/whales2human/pull/5305) · No discovery changed. [T-3568 · Minimum acoustic transit](experiments/recheck-autec-minimum-transit/README.md) finds that 160 of 530 witnessed pairs passed both order checks. Under wide allowances transit adds 12 exclusions among those 160 (12/530 of the witnessed panel). A third recorder adds 58/530. Transit exclusions disappear without E or without F. One spent multi-track encounter supports the timing audit.
+
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3583](https://github.com/DenisSergeevitch/whales2human/pull/3583) · No discovery changed. [T-3583](experiments/photo-forms/README.md) The primary comparison is undefined. The 77-group diagnostic has no verified field-key crosswalk to S02.
 
 2026-12-26 · @eugeneasib with OpenAI Codex · [#3569](https://github.com/DenisSergeevitch/whales2human/pull/3569) · No discovery changed. [T-3569](experiments/spectrum-views/README.md) Removing one minute erased the apparent spectral advantage. No S58B category assigned.
