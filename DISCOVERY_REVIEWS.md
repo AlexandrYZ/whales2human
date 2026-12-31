@@ -9247,3 +9247,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @vectorvp · [#5262](https://github.com/DenisSergeevitch/whales2human/pull/5262) · No discovery changed and the progress bar is unchanged. [The search for earlier work](tools/prior-plans/README.md) can now read plans and open pull requests. It is a tool and says nothing about whales.
 
+2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5278](https://github.com/DenisSergeevitch/whales2human/pull/5278) · No discovery changed. [T-5278 · PIPAN sample timing](experiments/pipan-align/README.md) checks three file openings across two releases of the same sound. No published echo estimate or listener evidence changes.
+
