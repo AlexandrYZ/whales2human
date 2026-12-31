@@ -74,7 +74,7 @@ Merged audits had put three of these faults right in thousands of runs. So for m
 - **Twelve of the 13 others read a second table with the same fault,** `DominicaCodas.csv` of S01. The audit had repaired both. With S19A alone put right nothing changes in any of the twelve. With S01 alone the change is there. The tool names that table and does not call the fault settled. If you count these twelve as wrong, it misses the limit that I had set, one wrong answer in 20.
 - **The last one is a running time** that the program prints. The audit took it for a change, and in one more command so did the tool. Now it leaves running times out. I ran all 124 commands again after that, and no other answer changed.
 - **Eleven of the 14 repairs have no such record.** They run and are compared in the same way, but whether each of them is right rests on [the tests](test_try_faults.py) and on the audits that it takes the repair from.
-- **For the program in the middle 8 of the 14 faults were left,** 4 to 11 in the 60 programs that were asked about all. That took about 17 seconds, 73 at most. A new program that counts one thing should keep fewer.
+- **For the program in the middle 8 of the 14 faults were left,** 4 to 11 in the 60 programs that were asked about all. That took about 17 seconds, 73 at most. The eight short programs of the trial of [T-4989](answer-faults.md), which count one thing, keep 3 to 5.
 
 ## What it cannot do
 

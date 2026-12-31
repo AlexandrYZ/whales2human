@@ -94,4 +94,6 @@ python3 experiments/opening-voice/study.py NAMES > OUT/101/out
 
 **One answer of 205 changed.** 102 now says `same`. The other answers are the same in every number that the tool gives, apart from how long the runs took. The list of the audit says "changes" for 102, so counted by the rule above the repeat gives 191 of 205, with 11 of 24 in lot C. I keep 192, the pass that counts. [results.csv](results.csv) has the answers of the repeat, those of the pass that counts are in commit `dda2adcee8`.
 
+Outside the lot I ran the tool on the [eight short programs](../../tools/answer-faults-trial) of the trial of T-4989, which count one thing. They keep 3 to 5 of the 14 faults.
+
 I also asked again which table makes the change in the twelve commands, and compared the whole output this time: with S01 alone put right every one of the twelve prints the same as with both.
