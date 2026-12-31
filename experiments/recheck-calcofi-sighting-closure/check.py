@@ -206,7 +206,7 @@ def report(scored, counts):
     p = Fraction(min(denominator, 2 * sum(comb(nonzero, k)
                  for k in range(min(positive, negative) + 1))), denominator)
     print(f"Weighted closure-minus-position asymmetry: {float(effect) * 100:+.3f} pp")
-    print(f"Cruise signs +/−/tie: {positive}/{negative}/{len(cruises) - nonzero}; sign reference {float(p):.5f}")
+    print(f"Cruise signs +/-/tie: {positive}/{negative}/{len(cruises) - nonzero}; sign reference {float(p):.5f}")
     if omissions:
         print(f"Leave-one-cruise-out: {float(min(omissions)) * 100:+.3f} to {float(max(omissions)) * 100:+.3f} pp")
     verdict = "INCONCLUSIVE"
