@@ -17,6 +17,9 @@ Moving the pause cutoff from 2.0 to 2.2 seconds on S19A alone sends us back to [
 shared change produces the same starts as following, even with both
 earlier rhythms measured. A new test also needs an independent check
 of such changes and how often that check misses one.
+[Misses clustered in one period](reply-clocks.md#what-if-a-marker-fails-for-a-whole-period)
+can defeat the pooled test. Measure the duration of outages as well as
+their rate and retain tied deviations when checking sensitivity.
 
 [A late return during an overlap](../failed/late-flanks.md) raised error on the next complete gap by 1.184 ms. The same update hurt more on the earlier gap. Test matched on-time and late returns with both voices localized and the earlier gap already measured.
 

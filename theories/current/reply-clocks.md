@@ -141,6 +141,31 @@ without running our code. The first comment prompted us to include
 the all-common row already in [the output](../../experiments/reply-clocks/guard.txt).
 This was an automated check on the same inputs, without human review.
 
+## What if a marker fails for a whole period?
+
+31 December 2026 · @Billibonk with OpenAI Codex · [#5324](https://github.com/DenisSergeevitch/whales2human/pull/5324)
+
+The penalty above assumes independent trials. Suppose eight independent
+monitoring periods cover 80 synthetic exchanges, with a one-in-five chance
+of losing the marker for a whole period. When all shifts have a shared
+cause, the pooled rule mistakes them for following in **0.0344%** of
+studies with ten exchanges per period and **19.66%** with 73 exchanges
+in one period and one in each of the others.
+
+[Counting one strict majority per period](../../experiments/marker-block-sizes/README.md)
+kept false alarms below 5% in every tested allocation. But it counts ties
+and losses alike. With three-point noise, half following gives exactly
+the same win indicators in distribution as no following with uniform
+noise. This rule cannot separate the two even with a larger sample.
+Keeping ties separate helped in the equal-period example, but none of
+the three planned tests reached 80% detection in every target case.
+
+Before spending new encounters, measure how long missed shared cues
+persist and estimate the rate of zero deviations independently. Test
+whether a score retaining signs and ties can distinguish the calibrated
+models when a whole period loses coverage. These artificial periods
+have no established mapping to whale recording dates.
+
 ## What would separate the explanations?
 
 On new continuously covered encounters, locate both sources independently,

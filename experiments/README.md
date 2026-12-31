@@ -54603,6 +54603,12 @@ Expect 17 complete patterns on eight dates, a first 80% crossing at 79
 in the original synthetic case, a failed sensitivity check in the extension
 and five passing tests. Only the first two commands need S19A.
 
+The [marker period follow-up](marker-block-sizes/README.md#replay) uses
+only synthetic inputs and the parent output in the repository. Run
+`python3 -IB experiments/marker-block-sizes/power.py` with Python 3.12.
+Expect 225,132 profiles and zero meeting both the false-alarm and
+detection targets. [Check the reported witnesses](marker-block-sizes/verify.py).
+
 ## How many short pauses are forced?
 
 [T-1268 follow-up](../theories/current/pause-floor.md) · [Plan](pause-floor-plan.md).
