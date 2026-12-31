@@ -1851,6 +1851,8 @@ Expect `SELF_TEST PASS` and `PASS 8193 calls 124 groups ORD_SHARE=0.182892 RAW_S
 
 [T-5213 · Confirm a timing choice on both sides](both-edges/README.md) · [Plan](both-edges/plan.md) · [Result](../theories/failed/both-edges.md) · [#5213](https://github.com/DenisSergeevitch/whales2human/pull/5213). Run `python -I experiments/both-edges/score.py` with NumPy. Expect 30/317 additional wrong choices retained at Savannah Deep and 13/23 additional simultaneous choices retained in Norway. Both date checks failed. [Rebuild](both-edges/README.md#rebuild-from-recordings) from verified acoustic cuts and buoy tracks.
 
+[T-5233 · A second fit for rejected peaks](second-look/README.md) · [Plan](second-look/plan.md) · [Stricter test](second-look/veto-plan.md) · [Result](../theories/current/second-look.md) · [#5233](https://github.com/DenisSergeevitch/whales2human/pull/5233). With NumPy, `python -I experiments/second-look/score.py` gives 3,663 vs 3,466 on 4,427 weakened pulse trials. `python -I experiments/second-look/strict_score.py` gives 1,849 vs 1,796 on 2,337 further trials. Neither test labels untouched sound.
+
 [T-3991 · Pairing pulse shapes](phase-products/README.md) · [Result](../theories/failed/phase-products.md) · [#3991](https://github.com/DenisSergeevitch/whales2human/pull/3991). Match three marked clicks between recorders, test proposed reflections and repeat with local background added.
 
 [T-5036 · Filtered click order](may-filter-order/README.md) · [Failed test](../theories/failed/may-filter-order.md) · [Plan](may-filter-order/plan.md) · [#5036](https://github.com/DenisSergeevitch/whales2human/pull/5036).
