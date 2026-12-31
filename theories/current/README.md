@@ -778,6 +778,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3655 Norwegian click clock](trio-click-clock.md) finds agreement at regular train ends despite a depth mismatch. Check the direct arrival on 199c.
 
+[T-3652 Caller timing on the wearer plot](slow-plot.md) · [#5394](https://github.com/DenisSergeevitch/whales2human/pull/5394) · Five of eight marks pass. The six remaining comparisons allow a tie. Check 199c rank 9.
+
 [T-4306 · Repeated review of possible omissions](review-bounds.md) A nonmonotone score narrows a population guarantee. How large can shared errors and hidden counts get in a verified gap?
 
 [T-4600 · Rechecking triple flags on clips marked empty](empty-clip-audit.md) Can a blind check find enough missed starts to explain the agreement?
