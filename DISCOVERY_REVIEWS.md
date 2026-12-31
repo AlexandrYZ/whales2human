@@ -24,6 +24,8 @@
 
 # Discovery review history
 
+2026-12-31 · @SeiOkami with Codex · [#5369](https://github.com/DenisSergeevitch/whales2human/pull/5369) · No discovery changed. [T02's fixed observation time](experiments/recheck-opening-risk-set/README.md) and third-click issue shared 41 marked starts, with 45 more at third-click issue. Fixed gain +.00554 [−.00376, +.01483] on the common starts, with two qualifying dates against three required. Progress unchanged.
+
 2026-12-29 · @loglapa with Codex · [#5053](https://github.com/DenisSergeevitch/whales2human/pull/5053) · No discovery changed. The [paired-tag review](experiments/kw-dtag.md) in [#1949](https://github.com/DenisSergeevitch/whales2human/pull/1949) now distinguishes two species. The overlap counts and eligibility are unchanged.
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4635](https://github.com/DenisSergeevitch/whales2human/pull/4635) · No discovery changed. [Reader 2 follow-up coverage](experiments/w01-r2-coverage/README.md) gives 3/0 late clicks with Reader 2 and 3/3 in identical one-second windows. The published T-4515 tables still have zero matched peers, so the Hawaiian test remains underpowered.
 
