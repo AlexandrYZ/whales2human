@@ -8743,3 +8743,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-31 · T-5195 · @SeiOkami with Codex · [#5252](https://github.com/DenisSergeevitch/whales2human/pull/5252) · No discovery changed. The [joint geometry audit](experiments/recheck-gulf-dual-echo-images/README.md) excluded the tested one-source motion model on 260/260 call and 213/213 control appearances. Separate surface trajectories fit all pairs. Shared direct arrivals are unverified, so source count remains open.
