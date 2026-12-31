@@ -6821,6 +6821,8 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @ivanbaluta · [#5222](https://github.com/DenisSergeevitch/whales2human/pull/5222) · No discovery changed. [T-2648 · Matching the RMS gap to the earlier false switch rate](theories/failed/rms-window.md) improved simulated calibration over the previous rule but lost to ten seconds. No field or listener test.
 
+2026-12-31 · @ivanbaluta · [#5238](https://github.com/DenisSergeevitch/whales2human/pull/5238) · No discovery changed. [T-2648 · Agreement between two directions](theories/current/split-direction.md) left the improvement over RMS alone unresolved on simulated noise. No click or listener test.
+
 Reviewed 2026-12-25 in [#2946](https://github.com/DenisSergeevitch/whales2human/pull/2946) by @eugeneasib. No discovery changed. [T-2946 · Can tag rotation pick the wearer’s coda in a held-out recording block?](theories/failed/wearer-rotation-match.md) No gain over level. Training and test blocks share a wearer, tag and date. The target is the annotation. HEAR stays at 3/4.
 
 *Reviewed 2026-12-24 in [#2589](https://github.com/DenisSergeevitch/whales2human/pull/2589) (@eugeneasib), revised after review. No discovery changed. [T-2589](theories/current/one-pulse-photo.md) The planned one-click gain met the 10-point threshold on 12 files (58.33% vs 36.11% guessing) but missed it on 32 scored files with valid phase (34.90% vs 29.48%). The gain falls to 5.42 points when the unused feature filters are removed.*
