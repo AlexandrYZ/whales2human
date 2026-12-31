@@ -47,18 +47,19 @@ def taper(n, flat):
 
 
 def edit(x, sites, power, noise, arm):
-    assert arm in ARMS
+    assert arm in (*ARMS, "common")
     offsets = (7,)*4 if arm in ("pulse", "sham") else (1, 3, 5, 7)
     mix, hann = taper(640, 480), taper(128, 80)
     y = x.copy()
     for p in sites.t:
         bg = np.stack([x[c, p+d*FS-640:p+d*FS+640] for c, d in enumerate(offsets)])
         seg = bg*mix + x[:, p-640:p+640]*(1-mix)
-        if arm in ("pulse", "stagger"):
+        if arm in ("pulse", "stagger", "common"):
             gain = np.sqrt(10**1.6 * noise[p//FS] / power[p])
             for c in range(4):
                 a = 512 + (16*c if arm == "stagger" else 0)
-                seg[c, a:a+256] += x[c, p-128:p+128]*hann*gain
+                channel = 0 if arm == "common" else c
+                seg[c, a:a+256] += x[channel, p-128:p+128]*hann*gain
         y[:, p-640:p+640] = seg
     return y
 

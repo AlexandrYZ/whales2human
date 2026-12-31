@@ -70,7 +70,25 @@ def analyse(wave, cal):
     return first, extra, guard, power, noise
 
 
-def detect(wave, cal):
+def separated(first, guarded):
+    """Keep a new mark only if neither the old set nor its peers conflict."""
+    t = np.concatenate((first.t, guarded.t))
+    u = np.vstack((first.u, guarded.u))
+    order = t.argsort()
+    t, u = t[order], u[order]
+    ok = []
+    for p, v in zip(guarded.t, guarded.u):
+        a, b = t.searchsorted([p-2400, p+2401])
+        d = abs(t[a:b]-p)
+        close = (d <= 320) | (u[a:b] @ v >= CONE)
+        ok.append(not np.any((d > 0) & close))
+    return np.array(ok, dtype=bool)
+
+
+def detect(wave, cal, *, strict=False):
     """Two disjoint sets of marks in local samples. Only the second is new."""
     first, extra, guard, _, _ = analyse(wave, cal)
-    return first, extra.subset(guard)
+    added = extra.subset(guard)
+    if strict:
+        added = added.subset(separated(first, added))
+    return first, added
