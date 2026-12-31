@@ -11925,6 +11925,10 @@ Expect `main 308 0.16779231 0.17388288 0.17463169`, two expired 241b rows, then 
 
 [T-2648 · One fixed weight below the cutoff](../theories/failed/fixed-weight.md) · [#5227](https://github.com/DenisSergeevitch/whales2human/pull/5227) · @ivanbaluta. A fixed weight of 0.24691 beat a linear taper by 0.0303% in RMSE on 65,536 new synthetic histories. [Plan](noise-borrow/fixed-plan.md), [summary](noise-borrow/fixed.txt) and [replay and table checksum](../theories/failed/fixed-weight.md#replay).
 
+## Keeping older noise when directions disagree at large RMS gaps
+
+[T-2648 · Zero versus 24.691%](../theories/failed/drop-test.md) · [#5244](https://github.com/DenisSergeevitch/whales2human/pull/5244) · @ivanbaluta. The fixed weight reduced RMSE by 0.691% on 31,741 eligible pairs. [Plan](noise-borrow/drops-plan.md), [summary](noise-borrow/drops.txt) and [replay and checksum](../theories/failed/drop-test.md#replay).
+
 ## Does alignment need interpolation?
 
 [T-2648 · Reading whole samples](sample-readout/README.md) · [#4678](https://github.com/DenisSergeevitch/whales2human/pull/4678) · @ivanbaluta. Both patterns from #4665 survived direct reads, even with reversal and backgrounds on integer indices. [Plan](sample-readout/plan.md), [replay without recordings](sample-readout/README.md#replay) and [output](sample-readout/results.txt).
