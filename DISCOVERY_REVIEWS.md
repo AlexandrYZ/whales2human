@@ -7312,6 +7312,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-25 · @SeiOkami · [#3057](https://github.com/DenisSergeevitch/whales2human/pull/3057) · No discovery changed. [Disjoint short-call rhythm and Pacific tempo](experiments/recheck-pacific-disjoint-tempo/README.md) found 195 of 650 candidate comparisons with earlier local support, all off the Galápagos. The three-area coverage floor failed. The date-balanced error was 0.33574 with the clan layer and 0.33458 with the common baseline. Independent code agreed. All recordings were reused.
 
+2026-12-31 · @ivan-magda with Codex · [#5241](https://github.com/DenisSergeevitch/whales2human/pull/5241) · No discovery changed. [A tie on synthetic movement](experiments/roll-common/README.md) limits the score on reused schedules. No observed response or progress check changed.
+
 
 2026-12-25 · @SeiOkami · [#3058](https://github.com/DenisSergeevitch/whales2human/pull/3058) · No discovery changed. [Paired minke next starts](theories/failed/minke-next-start.md) missed its planned gain: Brier 0.24041 with timing history and 0.24018 adding dive-edge order, 373 landmarks in five supported groups. The only gain came from group 6. Four clock adjustments gave zero gain or higher loss. All groups are reused.
 
