@@ -63,6 +63,10 @@ def main():
     places('Animals, and only outcomes not known beforehand', [x for x in animals if x[0]['known'] == 'no'])
     places('Doubtful outcomes towards a pass', Q.scored(flip='for'))
     places('Doubtful outcomes against a pass', Q.scored(flip='against'))
+    late = [x for x in t if not x[0]['early']]
+    places('Without plans begun before the cutoff', late)
+    print('  squared error, without plans begun before the cutoff')
+    Q.third(late)
     print('\nAnimals only, same place less elsewhere without each owner')
     for o in sorted({r['owner'] for r, _ in animals}):
         lo, hi = Q.middle(Q.gap([x for x in animals if x[0]['owner'] != o], 2000))

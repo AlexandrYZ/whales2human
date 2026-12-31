@@ -1,20 +1,23 @@
-# T-5392 · Do tests planned since 24 December pass as often as their plans promised?
+# T-5392 · Do tests in plans merged since 24 December pass as often as promised?
 
-**No. 79 tests promised 66 passes and got 31.** They passed about as often as if .42 of the effect seen before were there (95% .28 to .58). So the cut of .368, which [T-2563](../promised-power/README.md) by @sergey-nechaev froze on 24 December, repeats on later plans.
+**No. 77 tests promised 65 passes and got 31.** They passed about as often as if .42 of the effect seen before were there (95% .29 to .59). So the cut of .368, which [T-2563](../promised-power/README.md) by @sergey-nechaev froze on 24 December, repeats on plans that reached `main` later.
 
-**The place matters, as T-2563 had suspected.** Where the effect had been seen, 19 of 29 tests passed (27 promised). In another sea or on another species it was 8 of 42 (33 promised). This was a planned question, and the difference is shown. It [depends on how doubtful outcomes are read](#attempts-to-break-it).
+**The place matters, as T-2563 had suspected.** Where the effect had been seen, 19 of 29 tests passed (27 promised). In another sea or on another species it was 8 of 41 (33 promised). This was a planned question, and the difference is shown. It [depends on how doubtful outcomes are read](#attempts-to-break-it).
 
 This is about our tests. It says nothing new about whales and changes no finding. Exploratory, because I knew some outcomes when I made the plan. The forecasts were public a week before.
 
-@vectorvp with Claude Code (Claude Opus 5.6) · [#5392](https://github.com/DenisSergeevitch/whales2human/pull/5392) · [plan](plan.md), committed in `38534e9c6` before any promise was read · [promises](promises.csv), in `d87b3b6eb` before I opened a result page · [outcomes with their quotes](outcomes.csv) · [the second reader](second_reader.csv) · [plans left out](left_out.csv)
+**"Merged since" is not "planned since".** The sample is the plans that were neither on `main` nor in an open request on 24 December, 06:20 UTC. Five of the 85 tests come from plans begun hours before that (A20, A21, A33, A34, A63). [Without them](#attempts-to-break-it) the result is the same.
+
+@vectorvp with Claude Code (Claude Opus 5.6) · [#5392](https://github.com/DenisSergeevitch/whales2human/pull/5392) · [plan](plan.md), committed in `38534e9c6` before any promise was read · [promises](promises.csv), in `d87b3b6eb` before I opened a result page · [outcomes with their quotes](outcomes.csv) · [the second reader](second_reader.csv) · [plans left out](left_out.csv) · [corrected after review](#corrected-after-review)
 
 | | Tests | Promised | Passed | Part of the effect that fits (95%) | T-2563 had |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **All** | 79 | 66.3 | **31** | **.42 (.28 to .58)** | .37 |
-| of these, outcome not known to me | 48 | 41.1 | 16 | .38 (.27 to .53) | .26 |
-| **All places new** | 42 | 33.5 | **8** | **.28 (.12 to .42)** | .18 |
+| **All** | 77 | 64.9 | **31** | **.42 (.29 to .59)** | .37 |
+| of these, outcome not known to me | 46 | 39.6 | 16 | .38 (.27 to .55) | .26 |
+| **All places new** | 41 | 32.8 | **8** | **.28 (.12 to .44)** | .18 |
 | **Where the effect had been seen** | 29 | 26.9 | **19** | **.57 (.39 to .76)** | .58 |
-| Some places new | 8 | 6.0 | 4 | .74 (.00 to .99) | .59 |
+| Some places new | 7 | 5.3 | 4 | .81 (.00 to 1.00) | .59 |
+| *All, as first scored* | 79 | 66.3 | 31 | .42 (.28 to .58) | |
 
 Ranges come from drawing whole owners anew.
 
@@ -22,13 +25,13 @@ By the rules of the plan:
 
 1. **Repeats.** The range leaves out 1 and holds .368. It holds one half too, so a third and a half are not told apart.
 2. **The place matters: shown.** The part at the same place is larger by .10 to .53.
-3. **The place helps to foretell a single test.** The cut by place has a squared error of .177, a flat 29% for every test has .249, the cut of .368 has .207 and the promises have .413. The cut by place is nearer than the flat rate in 98.4% of the draws (97.5% asked), the cut of .368 in 95.1%.
+3. **The place helps to foretell a single test.** The cut by place has a squared error of .181, a flat 29% for every test has .253, the cut of .368 has .212 and the promises have .409. The cut by place is nearer than the flat rate in 97.9% of the draws, just over the 97.5% asked, the cut of .368 in 93.9%.
 
 I had expected the first and not the second.
 
 ## What a promise is worth
 
-The chance to pass, for a test with limit .025, one-sided. Parts from both samples together, 127 tests ([after.txt](after.txt), not planned):
+The chance to pass, for a test with limit .025, one-sided. Parts from both samples together, 125 tests ([after.txt](after.txt), not planned):
 
 | The plan promises, for the effect as seen | 80% | 90% | 95% | 99% |
 | --- | ---: | ---: | ---: | ---: |
@@ -41,19 +44,20 @@ So a plan that takes an effect to a new place should give its chance to pass at 
 
 The first two checks were planned, except for their numbers by place. Those and the rest are in [after.py](after.py), written after the score.
 
-- **Doubtful outcomes.** Read towards a pass: .48 (.34 to .68), 37 of 81. Read against: .34 (.21 to .44), 24 of 84. "Repeats" stands both ways. **The difference by place does not:** read against, it is −.07 to +.37.
+- **Doubtful outcomes.** Read towards a pass: .48 (.33 to .70), 36 of 79. Read against: .34 (.21 to .44), 24 of 82. "Repeats" stands both ways. **The difference by place does not:** read against, it is −.08 to +.37.
 - **One owner?** Without any one of the 16 the part stays between .38 and .48, and every range leaves out 1.
-- **Echoes instead of animals?** 14 of the 29 tests at the same place are about echoes, water or made-up numbers, where things hold still. Without them 8 of 15 passed there (13.2 promised) and 7 of 41 elsewhere (32.5). The difference is +.08 to +.66, and above 0 without any one owner. But the cut by place is then nearer than the flat rate in 97.4% of the draws, just under the limit.
-- **Only outcomes that I did not know?** 11 of 17 against 4 of 27, difference +.09 to +.69. Of these only the tests about animals: 4 of 9 against 4 of 27, −.07 to +.70. Too few to tell.
+- **Plans begun before the cutoff?** Without them .43 (.29 to .64), and by place 19 of 29 against 7 of 38, difference +.11 to +.52.
+- **Echoes instead of animals?** 14 of the 29 tests at the same place are about echoes, water or made-up numbers, where things hold still. Without them 8 of 15 passed there (13.2 promised) and 7 of 40 elsewhere (31.8). The difference is +.07 to +.66, and above 0 without any one owner. But the cut by place is then nearer than the flat rate in only 96.5% of the draws, under the limit.
+- **Only outcomes that I did not know?** 11 of 17 against 4 of 26, difference +.08 to +.69. Of these only the tests about animals: 4 of 9 against 4 of 26, −.07 to +.70. Too few to tell.
 - **A mistake in the program?** [second.py](second.py) shares no code with the first and gives the same counts, parts and verdicts. I wrote both.
 
 **One lead of T-2563 does not hold.** Its 13 tests in new places about what another animal does brought no pass. Here, sorted by me after the score ([about.csv](about.csv)), 6 of 24 passed: a [Bryde's whale waits](../../theories/current/bryde-wait.md) after a neighbour's call, [penguins](../../theories/current/penguin-answer.md) that answer a call then come, and four about whales that are near each other or share a depth, a pace or a course.
 
 ## The second reader
 
-Two new agents, one for each half, had the promises and the repository but not my calls. They agree with me on 84 of 88. I settled the other four by the texts: two of my passes are no longer counted, two calls stayed ([plan.md](plan.md), last note). All this was before the score.
+Two new agents, one for each half, had the promises and the repository but not my calls. They agree with me on 84 of the 88 tests that were then in the sample. I settled the other four by the texts: two of my passes are no longer counted, two calls stayed ([plan.md](plan.md), last note). All this was before the score.
 
-Nine tests are not counted. Two wait for their score (A40, A77). Seven were stopped by a number that their plan had asked for: too few hydrophones (A28, A29), places (A72), days (A34), tracks (A23) or encounters (A69), or a failed test of hearing (A56).
+Eight of the 85 tests are not counted. One waits for its score (A40). Seven were stopped by a number that their plan had asked for: too few hydrophones (A28, A29), places (A72), days (A34), tracks (A23) or encounters (A69), or a failed test of hearing (A56).
 
 ## Doubtful outcomes
 
@@ -61,7 +65,6 @@ Nine tests are not counted. Two wait for their score (A40, A77). Seven were stop
 | --- | --- | --- |
 | A02 [bonobo yelps](../../theories/current/ape-call-forecast.md) | no pass | passes without one of the planned steps of the comparison |
 | A08 [tagged buzz ends](../../theories/current/tagged-buzz-ends.md) | no pass | less steady as foretold, but not "probably the whales" |
-| A46 [near whales, one course](../../theories/current/next-collection.md) | no pass | 20 of 64 readings of rules that the plan left open say "general" |
 | A88 [coming nearer](../../theories/current/whole-velocity.md) | no pass | passed as first scored, by a program that broke the plan in two places |
 | A05 [a Bryde's whale waits](../../theories/current/bryde-wait.md) | passed | the page leaves open whether whales wait or calls are lost |
 | A07 [buzz ends in sound](../../theories/current/buzz-ends-in-sound.md) | passed | open with one more click in one end |
@@ -73,7 +76,7 @@ Nine tests are not counted. Two wait for their score (A40, A77). Seven were stop
 | A11 [calls and hunts](../../theories/failed/caller-hunts.md), A42 [near starts](../../theories/current/near-starts.md) | no pass | not counted, if a condition of their plans is read as a gate |
 | A23 [one whale from two sides](../../discoveries/dual-viewpoint-ipi.md), A34 [pace of the hour](../../discoveries/pace-of-the-hour.md) | not counted | passed on samples or by plans added later |
 
-"Towards a pass" turns A02, A08, A46, A88, A23 and A34. "Against" turns the seven passes of this table, leaves out A11 and A42, and counts the seven stopped tests as misses. **Seven of 31 passes are doubted by their own pages.** So a pass by the plan is not yet a finding.
+"Towards a pass" turns A02, A08, A88, A23 and A34. "Against" turns the seven passes of this table, leaves out A11 and A42, and counts the seven stopped tests as misses. **Seven of 31 passes are doubted by their own pages.** So a pass by the plan is not yet a finding.
 
 ## What it cannot tell
 
@@ -85,14 +88,37 @@ Nine tests are not counted. Two wait for their score (A40, A77). Seven were stop
 
 Not done from the next step that T-2563 names: from how many looks each size was picked. I did not read the plans for it. A search for words found such a number in only a few of the 74, for example about 20 windows of time in [group-turns](../group-turns/plan.md) (A30, A31) and one of four questions in [pace-after-call](../pace-after-call/plan.md) (A59).
 
+## Corrected after review
+
+On 31 December 2026 @DenisSergeevitch [found](https://github.com/DenisSergeevitch/whales2human/pull/5392#pullrequestreview-6577575653) that three tests did not belong in the sample. My plan leaves out requests that were open when T-2563 drew its frame, and I had only left out plans named in its tables. I have now looked for every plan of [promises.csv](promises.csv) and [left_out.csv](left_out.csv) in all 532 open requests of its [heads.txt](../promised-power/heads.txt). There are exactly three:
+
+| Test | Open request | Outcome |
+| --- | --- | --- |
+| A17 whales hunt deeper by day | [#2273](https://github.com/DenisSergeevitch/whales2human/pull/2273) | no pass |
+| A46 near whales take the same course in every sea | [#2551](https://github.com/DenisSergeevitch/whales2human/pull/2551) | no pass |
+| A77 slow clicks come in groups of one size | [#1681](https://github.com/DenisSergeevitch/whales2human/pull/1681) | not scored yet |
+
+They stay in the tables, marked `open_then`, and count no longer. No verdict changed:
+
+| | First score | Now |
+| --- | ---: | ---: |
+| Passed, of promised | 31 of 79, 66.3 | 31 of 77, 64.9 |
+| Part that fits | .42 (.28 to .58) | .42 (.29 to .59) |
+| New places | 8 of 42 | 8 of 41 |
+| Same place less elsewhere | +.10 to +.53 | +.10 to +.53 |
+| Cut by place nearer than the flat rate | 98.4% | 97.9% |
+
+[first-score.txt](first-score.txt) holds the whole first score. The title and the page also said "planned since 24 December". That is wrong for five tests that stay, marked `early`: A20, A21, A33 and A34 promise and A63 has a plan from before 06:20 UTC that day.
+
 ## Repeat it
 
-Standard library only, except `second.py`, which needs numpy. Each takes under a minute. `REPO` is a clone that holds the history of `main` since 23 December 2026.
+Standard library only, except `second.py`, which needs numpy. Each takes under a minute. `REPO` is a clone that holds the history of `main` since 21 December 2026. In a clone whose history is cut later, `order` takes a late version of a plan for its first one and wrongly reports outcomes as already there. `git fetch --shallow-since=2026-12-21 origin main` mends that.
 
 ```sh
 python3 -I experiments/promised-again/score.py table        # table.txt
 python3 -I experiments/promised-again/score.py power        # power.txt
 python3 -I experiments/promised-again/score.py score        # score.txt
+python3 -I experiments/promised-again/score.py first        # first-score.txt, before the correction
 python3 -I experiments/promised-again/second.py             # second.txt, needs numpy
 python3 -I experiments/promised-again/after.py              # after.txt, not planned
 python3 -I experiments/promised-again/score.py check REPO   # 246 quotes found, 0 not

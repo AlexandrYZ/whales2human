@@ -104,3 +104,11 @@ So 79 tests count: 31 passed and 48 did not. Two wait for their score, seven wer
 **Taken out:** the column `back` with the sizes that came back. No question uses it, and the two readers did not give it in the same units.
 
 **A second program** ([second.py](second.py)) for the three questions was written before the score, from the words of the plan, and tried on made-up outcomes only.
+
+## Added on 31 December 2026, 18:54 UTC, after the score and its review
+
+**Three tests should never have been in.** The frame above leaves out plans "that were open requests then". I had left out only those named in the tables of T-2563. The plans of A17, A46 and A77 lie in the heads of [#2273](https://github.com/DenisSergeevitch/whales2human/pull/2273), [#2551](https://github.com/DenisSergeevitch/whales2human/pull/2551) and [#1681](https://github.com/DenisSergeevitch/whales2human/pull/1681), which its [heads.txt](../promised-power/heads.txt) lists. @DenisSergeevitch found this in review. They are marked `open_then` in [promises.csv](promises.csv) and do not count. No other rule changed. The first score is kept in [first-score.txt](first-score.txt).
+
+**The title of this plan is too wide.** The frame holds plans *merged* since then. A20, A21, A33, A34 and A63 come from plans begun before 06:20 UTC on 24 December, in requests opened after it. They are marked `early`. They count by the frame, and the result is shown without them.
+
+The power above was worked out for all 88 tests and stays as it was.

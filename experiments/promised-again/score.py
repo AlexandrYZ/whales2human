@@ -1,10 +1,12 @@
-"""Do tests planned since 24 December pass as often as their plans promised? Repeats T-2563 on later plans.
+"""Do tests in plans merged since 24 December pass as often as promised? Repeats T-2563 on later plans.
 
 score.py table          the promise read from every row of promises.csv
 score.py power          what this comparison can see; uses the promises only
 score.py check REPO     every quote stands in its plan, on its page and in the printed output at the commit of the frame
 score.py order REPO     which promises stood in the plan before its outcome was there
 score.py score [FILE]   the three questions of plan.md, and what is shown beside them
+score.py first          the same as first scored, with the three tests whose plans were in open requests on
+                        24 December. plan.md leaves such plans out, and I had overlooked them
 
 FILE is outcomes.csv if not named. Reading of a promise and fit of the cut are those of
 ../promised-power/score.py, imported unchanged. Only the standard library.
@@ -157,13 +159,13 @@ def gap(t, draws=DRAWS, seed=SEED):
     return out
 
 
-def scored(name='outcomes.csv', flip=None):
+def scored(name='outcomes.csv', flip=None, first_score=False):
     out = {o['id']: o for o in S.rows(name)}
     t = []
     for r in S.rows('promises.csv'):
         o = out.get(r['id'])
         v = o and ((flip and o.get(flip)) or o['passed'])
-        if v in ('yes', 'no') and not r['late']:
+        if v in ('yes', 'no') and not r['late'] and (first_score or not r['open_then']):
             t.append((r, v == 'yes'))
     return t
 
@@ -189,12 +191,12 @@ def third(t):
     print('  the place helps' if wins['cut by place'] >= .975 * DRAWS else '  not shown that the place helps')
 
 
-def score(name='outcomes.csv'):
-    t, rs = scored(name), S.rows('promises.csv')
+def score(name='outcomes.csv', first_score=False):
+    t, rs = scored(name, None, first_score), S.rows('promises.csv')
     out = {o['id']: o for o in S.rows(name)}
     for r in rs:
         o = out.get(r['id'], {})
-        mark = 'late' if r['late'] else {'yes': 'passed', 'no': 'no pass'}.get(o.get('passed'), 'not counted')
+        mark = 'late' if r['late'] else 'open then' if r['open_then'] and not first_score else {'yes': 'passed', 'no': 'no pass'}.get(o.get('passed'), 'not counted')
         print(f"{r['id']} #{r['pr']:<5}{S.read(r)[0]:.2f} {mark:12}{group(r):16}| {r['test']}")
     print('\nFIRST QUESTION')
     say('all counted tests', t)
@@ -219,8 +221,11 @@ def score(name='outcomes.csv'):
         say({'rule': 'number for the whole rule', 'limit': 'number for the limit on p alone'}[k], [x for x in t if x[0]['covers'] == k])
     say('without doubtful promises', [x for x in t if not x[0]['doubt']])
     say('without made-up numbers', [x for x in t if x[0]['owner'] != 'ivanbaluta'])
-    say('doubtful outcomes towards a pass', scored(name, 'for'))
-    say('doubtful outcomes against a pass', scored(name, 'against'))
+    say('doubtful outcomes towards a pass', scored(name, 'for', first_score))
+    say('doubtful outcomes against a pass', scored(name, 'against', first_score))
+    if not first_score:
+        say('without plans begun before the cutoff', [x for x in t if not x[0]['early']])
+        say('as first scored, with three open plans', scored(name, None, True))
     for o in sorted({r['owner'] for r, _ in t}):
         say(f'without {o}', [x for x in t if x[0]['owner'] != o])
 
@@ -253,4 +258,4 @@ def order(repo):
 
 if __name__ == '__main__':
     a = sys.argv[1:] or ['']
-    {'table': table, 'power': power, 'check': check, 'order': order, 'score': score}.get(a[0], lambda *_: print(__doc__))(*a[1:])
+    {'table': table, 'power': power, 'check': check, 'order': order, 'score': score, 'first': lambda: score(first_score=True)}.get(a[0], lambda *_: print(__doc__))(*a[1:])
