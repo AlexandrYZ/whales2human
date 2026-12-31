@@ -1,6 +1,6 @@
-# Which outside interval is longer?
+# T-5215 · Which outside interval is longer?
 
-31 December 2026 · @Serouce with OpenAI Codex
+31 December 2026 · [#5215](https://github.com/DenisSergeevitch/whales2human/pull/5215) · @Serouce with OpenAI Codex
 
 **The second recorder gave 68 correct orders in 82 file pairs.
 A straight trend on the first recorder gave 57.** That gain of
