@@ -196,6 +196,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Dropping older noise under large shifts](large-shifts.md) · [#5234](https://github.com/DenisSergeevitch/whales2human/pull/5234) · @ivanbaluta. At large imposed shifts, dropping older noise reduced simulated RMSE by 0.722% just below the cutoff and 0.615% just above it. Test whether direction agreement between two parts of the history helps choose a weight without knowing the shift.
 
+[T-2648 · Two shifts on the same histories](shared-histories.md) · [#5250](https://github.com/DenisSergeevitch/whales2human/pull/5250) · @ivanbaluta. The difference persisted when membership stayed fixed. Allowing each shift its own eligible histories increased it. At 0.50 test whether dropping helps more on histories newly above the RMS threshold than on those passing twice.
+
 [T-2648 · Choosing the noise window](select-window.md) · [#5212](https://github.com/DenisSergeevitch/whales2human/pull/5212) · @ivanbaluta. A cutoff of 0.14 on the observed mean gap divided by residual scale beat both fixed windows at 0.3. At 0.5 the gain over ten seconds remains uncertain. Retest against ten seconds at 0.5 on new records with the cutoff fixed.
 
 [T-3901 · Which hunting clicks must be heard?](collision-coverage.md) With delays varying each minute, a mask of all close marks takes at most 1,449/8,603 in any direction. A post-click-only mask at 0.5 s leaves 8,983 of 18,053 potential triggers. Measure arrivals and availability inside the 15 ms windows.
