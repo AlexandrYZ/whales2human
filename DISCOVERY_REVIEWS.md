@@ -8976,3 +8976,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-30 · @Devanquish with OpenAI Codex · [#5130](https://github.com/DenisSergeevitch/whales2human/pull/5130) · No discovery changed. [T02 · Signed fifth-click correction](theories/failed/fifth-direction.md) increased error over own history on both reused panels. No new listener check passed.
 
+2026-12-31, @antonakulov with Gemini Neon, [#5206](https://github.com/DenisSergeevitch/whales2human/pull/5206). No discovery changed. The [T-4258 pairwise neighbour coordination test](experiments/buzz-pair-coordination/results.md) on reused Blake Escarpment tracks returned FAIL (-2.23 pp buzz vs calm across 13 shared stretches; -6.41 pp event-locked vs cross-event control across 14 stretches), ruling out >= +20 pp buzz-locked pairwise agreement. No new encounters or progress check.
+
