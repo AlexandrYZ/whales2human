@@ -120,7 +120,7 @@ def controls(fits):
             features[i, m] = (Q(sum((f.slope >= Q(3, 10)) - (f.slope <= Q(-3, 10))
                                     for f in pre), len(pre) + 3),
                               sum(f.t + 30 > m - 360 for f in pre))
-    variance = [pvariance(features[i, m][j] for i in fits for m in CONTROL) for j in range(2)]
+    variance = [pvariance(Q(features[i, m][j]) for i in fits for m in CONTROL) for j in range(2)]
     return {i: sorted(CONTROL, key=lambda m: (
         sum(Q((features[i, m][j] - features[i, 0][j]) ** 2, v)
             for j, v in enumerate(variance) if v), m))[:3] for i in fits}
