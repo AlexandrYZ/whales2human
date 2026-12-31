@@ -4,7 +4,7 @@
     new     the same, but engine_filter.py goes first
 
 look(L, engine)   -> the echo lines [(middle s, delay ms, drift)], the sounds listed, the blocks with an engine
-mixed(A, B)       -> the loudness curve of two sounds at once, over the noise of both
+mixed(A, B)       -> two loudness curves added and centred again. Each is over the noise of its own recording, so the recorded levels are not kept (review of #5337)
 """
 import pathlib, sys
 sys.modules["coverage"] = None                      # ../california-four has a program of that name, and numba would take it for the package
