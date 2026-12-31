@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4901 · Closing step ratio ln(ICI5 / ICI4) vs. total duration in 6-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-6click-ici54-vs-dur.md) · [Frozen plan](s782m-6click-ici54-vs-dur/plan.md) · [Score](s782m-6click-ici54-vs-dur/score.py) · [Independent check](s782m-6click-ici54-vs-dur/check.py) · [PR #4901](https://github.com/DenisSergeevitch/whales2human/pull/4901)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-6click-ici54-vs-dur/score.py --self-test
+python3 experiments/s782m-6click-ici54-vs-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-6click-ici54-vs-dur.json"
+python3 experiments/s782m-6click-ici54-vs-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-6click-ici54-vs-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=-0.1095` (`p=0.2378`, `18` units, `194` items), `CHECK_PASS max_diff=5.551e-17`.
+
 ### T-4899 · Log ratio ln(ICI2 / ICI1) vs. total duration in 6-click Mediterranean codas (S782M) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s782m-6click-ici21-vs-dur.md) · [Frozen plan](s782m-6click-ici21-vs-dur/plan.md) · [Score](s782m-6click-ici21-vs-dur/score.py) · [Independent check](s782m-6click-ici21-vs-dur/check.py) · [PR #4899](https://github.com/DenisSergeevitch/whales2human/pull/4899)
