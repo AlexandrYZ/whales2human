@@ -2147,6 +2147,8 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 
 [T-4910 · Caller counts after repair](caller-repairs.md) The lower bound stays positive after splitting rows with name counts fixed by date and type. Can plausible exchanges across types reverse gain on fixed calls? · @weals-theater · [#4910](https://github.com/DenisSergeevitch/whales2human/pull/4910)
 
+[T-5218 · Equal numbers of echo fits](echo-opportunities.md) · [#5218](https://github.com/DenisSergeevitch/whales2human/pull/5218). Do independent source assignments separate overlapping rising delays? A residual of 5.94 points fell to 1.03 on different dates.
+
 [T-5220 · Do the two rising delays track different streams?](echo-spectra.md) · [#5220](https://github.com/DenisSergeevitch/whales2human/pull/5220). Can independent bearings explain the partial separation by initial spectrum?
 
 [T-5223 · Two arrivals around a disputed click](clock-flanks.md) · [#5223](https://github.com/DenisSergeevitch/whales2human/pull/5223) · Independent confirmation of two specified pairs could test [T-5051](pair-stress.md) even with a single change in clock correction.
