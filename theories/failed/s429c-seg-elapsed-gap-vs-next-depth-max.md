@@ -6,7 +6,7 @@
 Across consecutive qualifying deep segments (`z >= 200 m` per click, `>= 30` clicks, `>= 300 s`) within each tag in `S429C`, does elapsed time between qualifying deep segments (`t_next_first - t_prev_last`, not claimed as acoustic silence) correlate with the next segment's maximum depth?
 
 ## Results
-| Spec | Tags | Segments | Mean stat | 95% CI | Two-sided sign-flip `p` | Positive tags |
+| Spec | Tags | Gap pairs | Mean stat | 95% CI | Two-sided sign-flip `p` | Positive tags |
 | --- | ---: | ---: | ---: | --- | ---: | ---: |
 | `P1` | 86 | 1024 | 0.0233 | [-0.0605, 0.1058] | 0.5815 | 43/86 |
 | `G1` | 43 | 701 | -0.0098 | [-0.1055, 0.0869] | 0.8428 | 19/43 |
@@ -19,6 +19,7 @@ Across consecutive qualifying deep segments (`z >= 200 m` per click, `>= 30` cli
 - No discovery or translation check changed. This is a single-tag foraging-click measurement with no listener-response claim.
 
 ## Strongest Limitation & Next Decisive Test
+- Denominator note: the table above counts `1,024` usable consecutive-segment **gap pairs** (from `1,110` qualifying segments across `86` tags), because `>= 6` gap pairs per tag requires at least `7` qualifying segments in `P1` and `>= 10` gap pairs requires at least `11` qualifying segments in `G1`.
 - Reused `S429C` click tables contain single-tag click times and depths without synchronous neighbor tracks, so foraging-segment correlations cannot test inter-whale communication.
 - Next decisive test: measure whether deep-segment click patterns predict an independently tagged neighbor's foraging or dive change after controlling for the neighbor's prior trajectory.
 
