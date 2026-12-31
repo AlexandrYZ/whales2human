@@ -11804,6 +11804,10 @@ python3 -I experiments/search_halves.py "$D/clall.txt" "$D"
 
 Expect `main 308 0.16779231 0.17388288 0.17463169`, two expired 241b rows, then `fresh-main 306 0.16750311 0.17442001 0.17525006`. These first three losses are B alone, context and context with A’s shortening. The separate 186 comparison has 42 cases, 16 under the strict screen with no positive outcome.
 
+## Can ten earlier seconds retain 90% of the gain at lower correlations?
+
+[T-2648 · The 90% target at 0.3 and 0.5](../theories/failed/mean-retention.md) · [#5158](https://github.com/DenisSergeevitch/whales2human/pull/5158) · @ivanbaluta. On 4,096 new synthetic records with a stable mean, using the previous ten seconds retained 59.81% of the known-mean gain at 0.3 and 91.74% at 0.5. The target failed at 0.3 and remains unresolved at 0.5. [Plan](noise-borrow/retention-plan.md), [replay and table checksum](../theories/failed/mean-retention.md#replay) and [summary](noise-borrow/retention.txt).
+
 ## Does alignment need interpolation?
 
 [T-2648 · Reading whole samples](sample-readout/README.md) · [#4678](https://github.com/DenisSergeevitch/whales2human/pull/4678) · @ivanbaluta. Both patterns from #4665 survived direct reads, even with reversal and backgrounds on integer indices. [Plan](sample-readout/plan.md), [replay without recordings](sample-readout/README.md#replay) and [output](sample-readout/results.txt).
