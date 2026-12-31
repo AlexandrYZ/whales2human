@@ -17,7 +17,7 @@ In clean 5-click Mediterranean codas (`nclicks == 5`, `len(icis) == 4`) in `S782
 ## Interpretation & Scope
 - `S782M` (`med.csv`, SHA-256 `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`) is filtered to `codacontam == 'clean'`, excludes the 33 documented duplicate `codanum` rows (`SOURCES.md#s782m-mediterranean-dialects`) and reads basin from `loc` (`BAL` vs. `HEL`), and enforces `nclicks == len(icis) + 1`.
 - In this 5-click subset, only `2006-07-23` pools both basins (`10 BAL` and `20 HEL` codas; `2006-07-24` has `8 HEL` codas and `0 BAL`); `G2` separates `(basin, date)` explicitly, and `G3`/`G4` test `BAL` and `HEL` separately.
-- Note on `G3` (`BAL`) coverage: with only `6` qualifying `BAL` dates, even unanimous signs have an exact two-sided sign-flip floor of `2 / 2^6 = 0.03125`, so the planned `< 0.01` threshold is unreachable on `G3` (insufficient coverage rather than a directional reversal).
+- Note on `G3` (`BAL`): with only `6` qualifying `BAL` dates, the exact two-sided sign-flip floor is `2 / 2^6 = 0.03125` (above `0.01`), AND `G3` also reverses sign (`+0.1066`, `4/6` positive dates vs. `-0.3791` in `P1`), failing both parts of the planned rule.
 - No discovery or translation check changed. This is a within-coda structural measurement on a reused catalogue with no caller-identity or listener-response claim.
 
 ## Strongest Limitation & Next Decisive Test
