@@ -3,8 +3,11 @@
 [T-5358](https://github.com/DenisSergeevitch/whales2human/pull/5358) ·
 @wargoblin with OpenAI Codex · exploratory · 31 December 2026
 
-**Giving the preceding outside coda's ending a small weight made our
-forecast worse on 12 dates.** In a later two-day collection the forecast
+**Giving the preceding outside coda's ending a small weight increased
+mean squared forecast error by 0.595% with equal weight across 12 dates.
+Error rose on seven dates and fell on five.** On 10 April 2015, for
+example, [the gain was +0.000053486249](../../experiments/form-switch/expected.txt).
+In a later two-day collection the forecast
 improved, but replacing the actual ending with local alternatives did
 better still. Would a rule for a particular rhythm switch be easier to
 recognize? Among 173 eligible returns, **none of 900 such rules** has an
