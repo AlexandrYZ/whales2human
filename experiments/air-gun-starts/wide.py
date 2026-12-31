@@ -1,6 +1,6 @@
 """A second ear, after the count: the 64 s at 250,000 samples a second that the recorders take right after each long recording. See wide.md.
 
-  python3 wide.py read OUT K N [PART]    every Nth start from K on, a line for each (some 80 GB of sound in all, none is kept)
+  python3 wide.py read OUT K N [PART]    every Nth start from K on, a line for each (36 GB of sound in all, none is kept)
   python3 wide.py table OUT [PART]       wide.csv from these lines
   python3 wide.py tell [PART]            do these 64 s have a whale less often after the start? And how often is a loud whale of the last minute before them heard in them, too?
 

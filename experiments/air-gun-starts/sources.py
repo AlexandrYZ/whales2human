@@ -1,4 +1,4 @@
-"""Which files were used here that T-2565 had not: their number, size and MD5, as NOAA's archive lists them. Nothing is fetched. A few minutes.
+"""Which files were used here that T-2565 had not: their number, size and MD5, as NOAA's archive lists them. No sound is fetched. Some ten minutes.
 
 python3 sources.py > sources.txt
 """
@@ -8,6 +8,7 @@ import hashlib
 import re
 
 import starts as s
+import wide
 
 # isort: split
 from listing import objects  # of T-2565
@@ -24,6 +25,10 @@ if __name__ == "__main__":
     about = {o["name"]: o for folder in sorted({j[2].rsplit("/", 1)[0] for j in jobs}) for o in objects(folder + "/")}
     for name, some in (("Long recordings that T-2565 left out, stations 13, 15, 17 and 19", s.STATIONS), ("Long recordings of station 7", s.SHALLOW)):
         told(name, [(j[2], about[j[2]]) for j in jobs if j[0] in some])
+    for name, stations in (("the test stations", s.STATIONS), ("stations 14 and 16", s.DEVELOPMENT), ("station 7", s.SHALLOW)):
+        names = sorted(n for _, (_, some) in wide.jobs(stations) for n in some if n)
+        about = {o["name"]: o for folder in sorted({n.rsplit("/", 1)[0] for n in names}) for o in objects(folder + "/")}
+        told(f"The 64 s at 250,000 samples a second after each of twelve long recordings, {name}", [(n, about[n]) for n in sorted(set(names))])
     rows = []
     for station in s.STATIONS + s.DEVELOPMENT + s.SHALLOW:
         for folder in s.g.a.listing(s.LEVELS, True):

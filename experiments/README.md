@@ -52336,6 +52336,28 @@ The two lines with `CROSS` leave out the nine recordings that could not be read 
 **The check of a yes** was not needed. `check_yes_trial.py` and `timing.py` show what it does on changed sound ([trial](air-gun-pause/check_yes_trial.txt), [timing](air-gun-pause/timing.txt)).
 
 **From the recordings.** `air_gun_pause.py scan test`, then `heard`, `deaf` and `verdict`, streams 756 GB from NOAA and keeps none of it. We ran all of it once on GitHub's runners with public logs: [test](https://github.com/lemonleks/whales2human/actions/runs/51528805195), [second program](https://github.com/lemonleks/whales2human/actions/runs/51548691352), [its score of our clicks](https://github.com/lemonleks/whales2human/actions/runs/51562080730). `listing.py` lists the recordings with their MD5 ([output](air-gun-pause/listing.txt)).
+## Starts of air guns
+
+[Plan](air-gun-starts/plan.md) · [result](../discoveries/air-gun-starts.md) · [the count](air-gun-starts/told.txt) · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). Python 3.12, numpy 2.5.5, scipy 1.18.1, soundfile 0.14.0, matplotlib 3.11.2.
+
+**From this repository alone.** `stnNN.csv.gz` has a row for each recording, `minutes.csv.gz` one for each minute round the 355 starts, `laid.csv` the whales that we laid in.
+
+```sh
+cd experiments/air-gun-starts
+python3 starts.py tell         # 15 s: the count and all that stands beside it (told.txt)
+python3 starts.py made         # 10 s: how often the rule is wrong (made.txt)
+python3 wide.py tell           # the second ear (wide.txt)
+python3 wide.py tell shallow   # and at the shallow recorder
+python3 beside.py turn         # how many minutes would have to be false (turn.txt). Also: least, without, level, second, picture
+python3 beside.py readers looks.csv
+```
+
+Expect `ANSWER: no loss of a fifth` from the first and `by the rule of the count, by itself: no loss of a fifth` from the third.
+
+**If you count by yourself:** `shots` is 0 without shots, 1 with them and 2 if unclear. The weeks begin on Sunday. Eleven minutes stand at exactly 14.00 dB, and the rounding of the computer drops two of them, one on each side. With them it is 5,770 and 5,750 minutes, in place of 5,769 and 5,749.
+
+**From the sound at NOAA,** streamed and not kept: `starts.py scan` (212 GB), `starts.py table`, `loud.py read` (35 GB), `loud.py table`, `wide.py read` (36 GB), `wide.py table`. The head of each program says what goes in, and [sources.txt](air-gun-starts/sources.txt) seals the files. We ran the three long ones on GitHub's runners, with public logs: [23,331 recordings](https://github.com/lemonleks/whales2human/actions/runs/52852849949), [355 starts](https://github.com/lemonleks/whales2human/actions/runs/52868835487), [the 64 s after them](https://github.com/lemonleks/whales2human/actions/runs/52875774863). A PC read 2,436 of the first and 17 of the second again, with the same result to the last digit.
+
 ## A pause after a coda
 
 [T-3823 · A moving source leaves a fixed listening direction](moving-aperture/README.md) · [Plan](moving-aperture/plan.md) · [Result](../theories/current/moving-aperture.md). Run `python3 -I experiments/moving-aperture/toy.py` with NumPy. Only the central time flags on 279/2,005 paths with every click present.

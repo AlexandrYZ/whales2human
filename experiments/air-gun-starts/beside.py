@@ -4,6 +4,8 @@ python3 beside.py turn [development]      the share of the loud whales with shot
 python3 beside.py picture [development]   starts.png and starts-steps.csv: the share of the minutes with a whale for each 20 minutes round a start
 python3 beside.py least                   after the count: the smallest loss that the same rule would rule out, with all corrections at once
 python3 beside.py without                 after the count: the same with each week, station and season left out
+python3 beside.py second                  after the count: the second ear of wide.py at each station and in each season
+python3 beside.py level                   after the count: the starts by how loud the shots are at the recorder, 40 to 160 Hz, in four quarters
 python3 beside.py readers FILE            looks.csv of look.py: do the readers take a loud whale for one as often with shots as before? By single pictures and within weeks
 """
 
@@ -66,6 +68,34 @@ def without():
             out.append((100 * (on - off)[keep].mean(), label, int((~keep).sum()), s.says(off[keep], on[keep], week[keep])[1]))
         low, high = min(out), max(out)
         print(f"without one {name}: {low[0]:+.1f} (without {low[1]}, {low[2]} starts) to {high[0]:+.1f} points (without {high[1]}, {high[2]} starts). No loss of a fifth, by itself, in {sum(o[3] for o in out)} of {len(out)}")
+
+
+def level():
+    look = s.Look(s.stretches(s.STATIONS))
+    before, after, week, _ = sides(look)
+    start = look.kind > 0
+    quiet, loud = (look.side([p.low for p in look.parts], begin, s.SIDE)[start] for begin in (look.a - s.SIDE, look.b))
+    print(f"{np.isfinite(loud).sum()} of {len(loud)} starts have JASCO's levels for all six recordings with shots")
+    edges = np.nanpercentile(loud, (0, 25, 50, 75, 100))
+    for i in range(4):
+        here = (loud >= edges[i]) & (loud < edges[i + 1] if i < 3 else loud <= edges[4])
+        print(f"{edges[i]:.0f} to {edges[i + 1]:.0f} dB re 1 uPa with shots, {np.nanmedian((loud - quiet)[here]):+.0f} dB in the middle:", end=" ")
+        s.one("loud whales", before[here].mean(axis=1), after[here].mean(axis=1), week[here])
+
+
+def second():
+    by = {}
+    with open(s.HERE / "wide.csv") as f:
+        for r in csv.DictReader(f):
+            by.setdefault((r["station"], r["day"][:4], r["day"], r["clock"], int(r["week"])), {})[int(r["place"])] = float(int(r["clicks"]) > 0) if r["clicks"] else np.nan
+    whole = {k: [v[p] for p in range(-s.SIDE, s.SIDE)] for k, v in sorted(by.items()) if np.isfinite(list(v.values())).all()}
+    keys, v = list(whole), np.array(list(whole.values()))
+    for i, name in ((0, "station"), (1, "season")):
+        for x in sorted({k[i] for k in keys}):
+            here = np.array([k[i] == x for k in keys])
+            off, on, week = v[here, : s.SIDE].mean(axis=1), v[here, s.SIDE :].mean(axis=1), np.array([k[4] for k in keys])[here]
+            m, e = s.error(on - off, week)
+            print(f"{name} {x}: {here.sum()} starts, a whale in {off.mean():.1%} of the recordings before and {on.mean():.1%} with shots, {100 * m:+.1f} points ({100 * (m - s.Z * e):+.1f} to {100 * (m + s.Z * e):+.1f})")
 
 
 def steps(look, values, begin, places, use):
@@ -142,8 +172,8 @@ if __name__ == "__main__":
     if step in ("turn", "picture") and rest in ([], ["development"]):
         stations = s.DEVELOPMENT if name else s.STATIONS
         turn(stations) if step == "turn" else picture(stations, name)
-    elif step in ("least", "without") and not rest:
-        least() if step == "least" else without()
+    elif step in ("least", "without", "level", "second") and not rest:
+        {"least": least, "without": without, "level": level, "second": second}[step]()
     elif step == "readers" and len(rest) == 1:
         readers(rest[0])
     else:

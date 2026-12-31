@@ -1,0 +1,7 @@
+station stn13: 46 starts, a whale in 22.1% of the recordings before and 18.5% with shots, -3.6 points (-11.4 to +4.2)
+station stn15: 121 starts, a whale in 22.6% of the recordings before and 21.6% with shots, -1.0 points (-5.6 to +3.7)
+station stn17: 85 starts, a whale in 48.4% of the recordings before and 48.0% with shots, -0.4 points (-6.2 to +5.5)
+station stn19: 102 starts, a whale in 54.6% of the recordings before and 54.4% with shots, -0.2 points (-5.9 to +5.6)
+season 2015: 96 starts, a whale in 45.0% of the recordings before and 43.4% with shots, -1.6 points (-10.3 to +7.1)
+season 2016: 179 starts, a whale in 37.7% of the recordings before and 38.2% with shots, +0.5 points (-3.1 to +4.0)
+season 2017: 79 starts, a whale in 30.0% of the recordings before and 26.6% with shots, -3.4 points (-9.3 to +2.5)
