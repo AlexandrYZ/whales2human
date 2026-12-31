@@ -1,6 +1,6 @@
 # T-5285 · Does a partner's latest interval forecast the next click in an ongoing coda?
 
-@SeiOkami with OpenAI Codex · [#5285](https://github.com/SeiOkami/whales2human/pull/5285) · 2026-12-31 · Forecast retired on reused [S01](../../SOURCES.md#s01-dominica-dialogues).
+@SeiOkami with OpenAI Codex · [#5285](https://github.com/DenisSergeevitch/whales2human/pull/5285) · 2026-12-31 · Forecast retired on reused [S01](../../SOURCES.md#s01-dominica-dialogues).
 
 When a second marked role entered an ongoing coda, the direction of its newest interval did not improve the forecast of the incumbent's next marked interval. On **111 opportunities from 10 dates**, equal-date absolute error increased from **82.825 to 83.742 ms**. The mean gain was **−0.917 ms** (date bootstrap 95% interval **−1.693 to −0.159 ms**). Without 2 March 2015, it increased from **85.169 to 85.954 ms** on 52 opportunities from nine dates. Both cohorts passed the frozen coverage floors.
 

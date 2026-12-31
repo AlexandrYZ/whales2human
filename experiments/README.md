@@ -814,7 +814,7 @@ Check why excluding overlaps reverses the estimate across 647 pairs and why a fi
 
 [T02 · Does the reply predict two unfinished click times?](../theories/failed/predictive-text.md#replay-and-limits) · [Plan](predictive-text/plan.md). Using the first reply gap cost 8.48 ms on 241 overlaps and 1.17 ms on 22 May overlaps.
 
-[T-5285 · Does a partner's latest interval forecast the next click in an ongoing coda?](../theories/failed/overlap-gap-innovation.md) · [Plan](recheck-overlap-gap-innovation/plan.md) · [#5285](https://github.com/SeiOkami/whales2human/pull/5285). Replay the pinned S01 dialogue and T-3074 link tables to recover 111 decisions scored over ten dates, with 82.825 to 83.742 ms absolute error.
+[T-5285 · Does a partner's latest interval forecast the next click in an ongoing coda?](../theories/failed/overlap-gap-innovation.md) · [Plan](recheck-overlap-gap-innovation/plan.md) · [#5285](https://github.com/DenisSergeevitch/whales2human/pull/5285). Replay the pinned S01 dialogue and T-3074 link tables to recover 111 decisions scored over ten dates, with 82.825 to 83.742 ms absolute error.
 
 [T-3133 · Delay paths within Hawaiian coda overlaps](../theories/current/overlap-local-delay.md#replay) · [Frozen plan](recheck-overlap-local-delay/plan.md). Replays eight passing pairs and three sparse abstentions from five pinned derived tables.
 
