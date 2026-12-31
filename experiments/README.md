@@ -621,7 +621,7 @@ python3 -I experiments/search-after-chase/score.py ../Supplement_data.csv --rows
 
 [T-3775 · The sign of a dive response](../theories/current/dive-sign.md) · [Plan](dive-sign/plan.md) · [Results](dive-sign/result.txt). Run `python3 -I experiments/dive-sign/paths.py` and `python3 -I experiments/dive-sign/check.py` with no inputs. The forward tree and separate risk calculation agree on both horizons. Four mechanisms share all 23,700 recorded probabilities.
 
-## T-5152 At the entrance of the Gulf of Maine the pulse spacings of large sperm whales are shorter from August to October, in three seasons
+## T-5152 At the entrance of the Gulf of Maine pulse spacings of 4.3 ms and more in the clicks of sperm whales are shorter from August to October, in three seasons
 
 [Page](gulf-sizes/README.md), [plan](gulf-sizes/plan.md), [second plan](gulf-sizes/plan-inside.md), [104 measured sperm whales](gulf-sizes/catches.csv). In `experiments/gulf-sizes`, with numpy and pandas: `python3 -B sizes.py count` gives the count in five seconds, expect "BY THE PLAN: shorter from August to October".
 

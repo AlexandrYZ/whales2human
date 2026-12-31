@@ -94,6 +94,15 @@ def main():
         w = g.groupby(["week", "loud_half"]).tallest.agg(["median", "size"]).query(f"size >= {sizes.LEAST}")["median"].unstack().dropna()
         late = sizes.inside(w.index.to_numpy() * 7 + 3)
         print(f"  {r}: {late.sum()} weeks of August to October and {(~late).sum()} others. Quieter half {w[False][late].mean() - w[False][~late].mean():+.2f} ms, louder half {w[True][late].mean() - w[True][~late].mean():+.2f} ms")
+    print("The two readings take mostly the same tracks, so they are not two proofs. By the tallest good peak from 4.3 ms on, 2023 and 2024:")
+    test = test.reset_index(drop=True)
+    clear, near, far = test.by_2310.notna(), *sizes.spacings.back(test, "tallest")
+    print(f"  of the {clear.sum():,} tracks that pass the rule of T-2310 {(clear & test.tallest.notna()).sum():,} are in the other reading too, {(clear & np.isclose(test.tallest, test.by_2310)).sum():,} with the same spacing")
+    print(f"  of the {test.tallest.notna().sum():,} tracks of the other reading {test[test.tallest.notna()].pulses.isna().sum()} have no spacing in T-2986 and {(test[test.tallest.notna()].pulses <= sizes.spacings.LONG).sum()} one up to 4.3 ms")
+    for title, some in (("tracks that pass the rule of T-2310", clear), ("tracks that do not", ~clear)):
+        sizes.say(title, test[some], "tallest")
+        k = some & np.isfinite(near) & np.isfinite(far)
+        print(f"    of the tracks in other recordings within 3 hours {100 * near[k].mean():.1f}% have the same spacing in the mean, 5 and 7 days away {100 * far[k].mean():.1f}% ({k.sum():,} tracks)")
     print("As the words of the plan have it: the column `pulses` of T-2986 from 4.3 ms on, in place of the tallest good peak")
     sizes.say("pulses", test.assign(tallest=test.pulses.where(test.pulses > sizes.spacings.LONG)), "tallest")
 

@@ -45,5 +45,12 @@ The noise, in the same weeks: tallest good peak, weeks with three tracks or more
   2022: 10 weeks of August to October and 16 others. Quieter half -0.78 ms, louder half -0.27 ms
   2023: 10 weeks of August to October and 6 others. Quieter half -0.60 ms, louder half +0.19 ms
   2024: 7 weeks of August to October and 10 others. Quieter half -0.28 ms, louder half -0.17 ms
+The two readings take mostly the same tracks, so they are not two proofs. By the tallest good peak from 4.3 ms on, 2023 and 2024:
+  of the 1,428 tracks that pass the rule of T-2310 1,425 are in the other reading too, 1,422 with the same spacing
+  of the 3,057 tracks of the other reading 872 have no spacing in T-2986 and 457 one up to 4.3 ms
+  tracks that pass the rule of T-2310: 1,425 tracks, -0.50 ms (-0.38, -0.62), 1.8% of the turns give as little, 98.2% as much. With both seasons turned alike 6.1% as little
+    of the tracks in other recordings within 3 hours 20.0% have the same spacing in the mean, 5 and 7 days away 7.8% (1,172 tracks)
+  tracks that do not: 1,632 tracks, -0.10 ms (+0.10, -0.30), 32.1% of the turns give as little, 68.0% as much. With both seasons turned alike 30.8% as little
+    of the tracks in other recordings within 3 hours 11.9% have the same spacing in the mean, 5 and 7 days away 6.8% (1,473 tracks)
 As the words of the plan have it: the column `pulses` of T-2986 from 4.3 ms on, in place of the tallest good peak
   pulses: 1,728 tracks, -0.53 ms (-0.30, -0.76), 1.7% of the turns give as little, 98.4% as much. With both seasons turned alike 5.9% as little
