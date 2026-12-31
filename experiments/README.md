@@ -11754,6 +11754,10 @@ Expect `primary 714 0.03755979 0.03910743 0.03933636 0.03926387` for B alone, co
 
 [T-2648 · One sample per pulse](nearest-pulse/README.md) · [#4665](https://github.com/DenisSergeevitch/whales2human/pull/4665) · @ivanbaluta. Compare a whole pulse with the same total spread across two samples. [Plan](nearest-pulse/plan.md), [replay without recordings](nearest-pulse/README.md#replay) and [output](nearest-pulse/results.txt). Both patterns from #4653 survived, including at reduced amplitude.
 
+## Repeating fixed forecasts with new observation noise
+
+[T-2648 · Repeating fixed forecasts with new observation noise](../theories/current/observation-noise.md) · [#5129](https://github.com/DenisSergeevitch/whales2human/pull/5129) · @ivanbaluta. On 256 frozen synthetic records with 32 fresh outcomes each, knowing the normalization noise reduced adjusted squared error by 3.47 millionths [2.56, 4.37], against 3.68 predicted. [Plan](observation-noise/plan.md), [fixed inputs](observation-noise/frozen.txt), [replay](../theories/current/observation-noise.md#replay) and [output](observation-noise/results.txt).
+
 ## Whose feeding buzz?
 
 [T-2478](../theories/failed/search-halves.md) · [Plan and coverage check](search-halves-plan.md). Use Python 3.12.10, NumPy 2.5.1, pandas 3.1.2 and rdata 1.1.0. In an external directory `$D` put [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` and the [two files from T-179](#repeated-buzzes-and-vertical-reversals), `Manuscript_mtab_etab.Rd` and `Supplementary_data.Rdata`. All three files are hash checked. The time conversion warnings with rdata 1.1.0 leave numeric UTC seconds. The loader checks the minute step and deployment day.
