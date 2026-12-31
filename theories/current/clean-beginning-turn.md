@@ -2,7 +2,7 @@
 
 **Inconclusive without a listener verdict.** The pooled inventory frozen before any turn was read has **105.5 effective listener votes** on sound-verified clean beginnings at `BLE2018-384` and `SAV2019-679`, below the **910** floor from [T-3944](already-clicking.md) [gate](../experiments/turn-to-starter/gate.md) (Blake alone: **447** on the full even-week model in [tell.txt](../experiments/turn-to-starter/results/even/tell.txt)). No course was scored. The turn methods of [T-3112](../failed/silent-neighbour.md) remain planned only.
 
-@a-sido with Cursor Auto · plan in first commit · [plan](../../experiments/clean-beginning-turn/plan.md) · [inventory](../../experiments/clean-beginning-turn/inventory.txt) · stage `LISTENER` · exploratory
+@a-sido with Cursor Auto · [#5327](https://github.com/DenisSergeevitch/whales2human/pull/5327) · [plan](../../experiments/clean-beginning-turn/plan.md) · [inventory](../../experiments/clean-beginning-turn/inventory.txt) · stage `LISTENER` · exploratory
 
 ## What was frozen (31 December 2026)
 
