@@ -137,6 +137,22 @@ print(hashlib.sha256(Path(path).read_bytes()).hexdigest() == sys.argv[2], hashli
                               ROOT / name, hashlib.sha256(was).hexdigest(), len(was))(swap, hashes)
                 self.assertEqual((r["code"], r["out"].split()), (0, ["True", "False"]))
 
+    def test_a_list_that_another_program_prints_whole_follows_the_rows_too(self):
+        swap, hashes = t.Table([str(self.table)]).write([t.without({3})], self.work)
+        for name in t.LISTS:
+            with self.subTest(name):
+                was, now = (ROOT / name).read_bytes(), Path(swap[str(ROOT / name)]).read_bytes()
+                r = self.runs("""
+import subprocess
+def prints(most): return [sys.executable, "-c", "import sys; sys.stdout.buffer.write(open(sys.argv[1], 'rb').read(int(sys.argv[2])))", sys.argv[2], most]
+data = subprocess.check_output(prints("-1"))
+print(len(data), subprocess.run(prints("-1"), capture_output=True, encoding="utf-8").stdout.encode() == data)
+print(hashlib.sha256(data).hexdigest() == sys.argv[3], hashlib.sha1(b"blob %d\\0" % len(data) + data).hexdigest() == sys.argv[4])
+print(len(subprocess.check_output(prints("999"))))
+""", ROOT / name, hashlib.sha256(was).hexdigest(), t.blob(was))(swap, hashes)
+                self.assertNotEqual(len(was), len(now))
+                self.assertEqual((r["code"], r["out"].splitlines()), (0, [f"{len(now)} True", "True True", "999"]), r["err"])
+
     def test_worker_processes_get_the_copy_as_well(self):
         run = self.runs("""
 import multiprocessing
