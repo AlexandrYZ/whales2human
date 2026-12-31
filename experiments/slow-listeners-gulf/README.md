@@ -2,7 +2,7 @@
 
 **At 13 recorders where nobody had asked it, 386 hunting whales changed the time they click by −0.8 points in the minute after slow clicks began (−3.4 to +1.7).** At the entrance to the Gulf, where the finding comes from, it was −1.0 (−2.7 to +0.5). The rule was public before the score, and it was met by all three of its parts. It is an average. It does not show that a listener heard anything.
 
-@sergekzhr with Claude Code (Opus 5.6) · 31 December 2026 · [Plan](plan.md), public in [e300859f01](https://github.com/sergekzhr/whales2human/commit/e300859f012ba8f6f8ae6e1557264bf870a752c6) before any listener here was measured · scored once · No person has checked it.
+@sergekzhr with Claude Code (Opus 5.6) · [#5253](https://github.com/DenisSergeevitch/whales2human/pull/5253) · 31 December 2026 · [Plan](plan.md), public in [e300859f01](https://github.com/sergekzhr/whales2human/commit/e300859f012ba8f6f8ae6e1557264bf870a752c6) before any listener here was measured · scored once · No person has checked it.
 
 *Slow clicks* are loud clicks of male sperm whales, one every 5 to 8 seconds, thought to be a signal to others. A *listener* is a direction with the usual hunting clicks, more than 15 degrees from every row of slow clicks in the recording. **Closest result:** [T-2038](../../discoveries/slow-click-listeners.md) by @abarsegov, whose program and first rule are used unchanged. No recording is shared.
 
