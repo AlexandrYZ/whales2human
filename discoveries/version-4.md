@@ -1,6 +1,6 @@
 # T-4607 · Version 4 of our echo tools on new recordings: it hears faint whales and takes more echoes out, the distance and the waves do not hold
 
-29 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#4607](https://github.com/DenisSergeevitch/whales2human/pull/4607), corrected in [PR to follow](https://github.com/DenisSergeevitch/whales2human/pulls/Tenischev) · [Plan](../experiments/echo-version-4/plan.md) · [Details](../experiments/mended-finder/details.md) · [Replay](../experiments/README.md#version-4-of-the-echo-tools)
+29 December 2026 · @Tenischev with Claude Code (Claude Opus 5.6) · [#4607](https://github.com/DenisSergeevitch/whales2human/pull/4607), corrected in [#5447](https://github.com/DenisSergeevitch/whales2human/pull/5447) · [Plan](../experiments/echo-version-4/plan.md) · [Details](../experiments/mended-finder/details.md) · [Replay](../experiments/README.md#version-4-of-the-echo-tools)
 
 **A microphone near the sea floor hears a whale's click twice: straight, and again as an echo from the surface. Our tools find whales by the line that these echoes make, take the echoes out of the sound, and read the distance and the sea from them. The version so far, version 3, listened only to clicks 18 dB over the noise. @Tenischev asked why, and there was no reason. Version 4 listens to everything from 6 dB on. We locked it in public and only then read 392 recordings that no echo tool of ours had met, with the old and the new version side by side.**
 

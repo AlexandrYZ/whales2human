@@ -66943,6 +66943,16 @@ Expect 29 descent and 65 rest-stage pairs, 1.325748 local versus 2.463675 wide, 
 python3 -IB experiments/form-switch/check.py s19a.csv may
 ```
 
+## T-5438 · Can the opposite array separate two arrivals in one peak?
+
+[Result](../theories/current/blake-fronts.md) · [Plan](blake-fronts/plan.md) · [Inputs and replay](blake-fronts/README.md) · [#5438](https://github.com/DenisSergeevitch/whales2human/pull/5438). Tables only by default. With local recordings and the listed dependencies expect 29 of 160 matches and 19 of 22 fitted single-launch controls.
+
+```sh
+python3 -IB experiments/blake-fronts/verify.py
+python3 -IB experiments/blake-fronts/verify.py --mode eligible --audio /data/FLACs
+python3 -IB experiments/blake-fronts/reflections.py /data/FLACs
+```
+
 ## T-4097 How many source labels should we check?
 
 [Result](../theories/current/role-audit.md) · [Plan](role-audit/plan.md) · [Proof](role-audit/bounds.md) · [Source replay and blind panel](role-audit/README.md). From the root, Python 3.12 standard library only for the graph.

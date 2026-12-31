@@ -13,6 +13,18 @@ sys.path.insert(0, str(here.parent / "deep-coda-gap-attribution"))
 import score as parent
 
 
+def check_membership(rows, name, cases):
+    saved = [(x[1], int(x[2])) for x in rows if x[0] == "case"]
+    if name == "nominal":
+        assert sorted(saved) == sorted(cases), "nominal case roster differs"
+        return
+    base = {line for day, line in saved}
+    actual = {line for day, line in cases}
+    removed, = [" ".join(x) for x in rows if x[:2] == [name, "removed"]]
+    expected = f"{name} removed {sorted(base - actual)} added {sorted(actual - base)}"
+    assert removed == expected, (removed, expected)
+
+
 def check(csv_path, folder):
     parent.require_pin(csv_path, parent.cfg.S19A)
     with csv_path.open(encoding="utf-8-sig", newline="") as f:
@@ -24,6 +36,7 @@ def check(csv_path, folder):
     rows = [x.split() for x in (here / "result.txt").read_text().splitlines()]
     for edge, name in [(0, "nominal"), (-1, "early"), (1, "late")]:
         _, cases = parent.screens(calls, records, edge)
+        check_membership(rows, name, cases)
         losses = defaultdict(list)
         for (day, line), window in sorted(cases.items()):
             r = annotations[line]
