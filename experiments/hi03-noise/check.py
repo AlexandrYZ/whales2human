@@ -1,4 +1,5 @@
 """Check archived HI03 levels. Only the current FLAC prefix stays in memory."""
+from argparse import ArgumentParser
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -15,7 +16,7 @@ API = ROOT + 'storage/v1/b/' + BUCKET + '/o?'
 BANDS = [(100, 1000), (1000, 8000), (8000, 20000)]
 
 
-def inventory():
+def inventory(slots):
     meta = ROOT + BUCKET + '/' + BASE + 'metadata/SanctSound_HI03_01.json'
     with urlopen(meta, timeout=30) as response:
         assert sha256(response.read()).hexdigest() == (
@@ -85,12 +86,24 @@ def report(v):
 
 slots = [(d, h) for d in range(12, 26) for h in (14, 20)] + [(26, 14)]
 if __name__ == '__main__':
+    parser = ArgumentParser()
+    parser.add_argument('--review', action='store_true', help='compare January 31 with January 30')
+    review = parser.parse_args().review
+    if review:
+        slots = [(d, h) for d in (30, 31) for h in (14, 20)]
     digest = sha256()
     values = {}
     np.set_printoptions(precision=3, suppress=True)
-    for s, key, version in inventory():
+    for s, key, version in inventory(slots):
         values[s] = levels(key, version, digest)
         print(key.split('_')[-1], values[s][0], flush=True)
+    if review:
+        assert digest.hexdigest() == (
+            "ef55a187cf4661fdadba8f9c9b835ed286eeb4da917cc30650b088588134ac36")
+        print(digest.hexdigest())
+        for hour in (14, 20):
+            print(hour, 'quiet and median changes', values[31, hour] - values[30, hour])
+        raise SystemExit
     assert digest.hexdigest() == (
         'b70a726441d3602c0d18ba34b7cb53621d0055ce4d26022d1b605b8dcc7f8fae')
     print(digest.hexdigest())

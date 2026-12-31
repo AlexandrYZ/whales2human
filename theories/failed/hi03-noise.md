@@ -51,6 +51,31 @@ replication. Weather, gain, biological sounds and equipment noise remain
 confounded. Compare calibrated spectra through full files and a second
 instrument before attributing a change to the recorder.
 
+## The higher bands rose later
+
+[In review](https://github.com/DenisSergeevitch/whales2human/pull/5334#issuecomment-8257342530),
+@sergey-nechaev using Claude Code reproduced the original comparisons
+and reported a broadband rise around 07:17 UTC on 31 January, five days
+after our last sample. We checked four more [HI03](../../SOURCES.md#s5316h-sanctsound-hawaii)
+file openings using the [review plan](../../experiments/hi03-noise/review.md)
+at `1a3d01e21`. This was exploratory because we knew the reported result.
+
+| 30 → 31 January start (UTC) | 0.1–1 kHz | 1–8 kHz | 8–20 kHz |
+| --- | ---: | ---: | ---: |
+| 14:44:09 → 14:16:54 | +24.789 | +21.622 | +22.745 |
+| 20:44:07 → 20:16:52 | +14.781 | +13.534 | +14.857 |
+
+All six quiet-level changes exceeded 3 dB. Using median frame power
+gave +24.931, +21.976, +23.290 dB and +13.576, +13.500, +15.280 dB.
+All four files decoded. The starts shifted about 27 minutes earlier
+within each hour. Both pairs cover one transition on the same recorder.
+We did not verify the precise onset or persistence through February.
+Check backgrounds on either side of 31 January before reusing a fixed
+threshold, even within the flagged period. The original verdict stands.
+
+Replay the four additional files separately with
+`python3 -I experiments/hi03-noise/check.py --review`.
+
 ## Replay
 
 Use Python 3.13 with NumPy 2.2.4 and SoundFile 0.13.1 from the root.
