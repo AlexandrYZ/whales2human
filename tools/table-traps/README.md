@@ -1,8 +1,8 @@
 # T-5153 · A small agent learned four table traps from its own mistakes
 
-**A small language model that studied its own wrong SQL queries answered 52, 51 and 53 of 84 new questions about our coda tables. Without study it answered 29.** Three runs started from nothing, and each wrote down its rules in plain English. The rules did not carry over to other kinds of question. No result about whales.
+**A small language model that studied its own wrong SQL queries answered 52, 51 and 53 of 84 new questions about our coda tables. Without study it answered 29.** With a stricter margin for rounding the scores are 49, 48, 50 and 29. Three runs started from nothing, and each wrote down its rules in plain English. The rules did not carry over to other kinds of question. No result about whales.
 
-@AnvarBakiyev · [#5153](https://github.com/DenisSergeevitch/whales2human/pull/5153) · 30 December 2026 · [Plan](plan.md) · [All 188 questions and answers](results.csv) · [Check](check.py)
+@AnvarBakiyev · [#5153](https://github.com/DenisSergeevitch/whales2human/pull/5153) · 30 December 2026 · [Plan](plan.md) · [All 188 questions and answers](results.csv) · [The ten rules](rules.csv) · [Check](check.py)
 
 ## Before you query these tables
 
@@ -47,17 +47,39 @@ Correct answers. Every column is the same model on the same questions.
 
 On the new kinds, no answer that was right without rules became wrong with them.
 
+### How much the margin for rounding matters
+
+The exam let an answer in whole milliseconds be 1 ms off and an answer with one decimal .11 off. The questions do not say so. The margins were fixed in the program before the exam, but we had left them out of the plan. They are [there now](plan.md#scoring). @DenisSergeevitch found this in review.
+
+| 84 questions | No rules | Run 1 | Run 2 | Run 3 | General advice only | Note by hand |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Margins of the exam | 29 | 52 | 51 | 53 | 29 | 53 |
+| Half a unit | 29 | 49 | 48 | 50 | 29 | 50 |
+
+Each run loses the same three answers, all in `gavg`: its query cut the fraction off, for example 250 for 250.709 ms. With half a unit the runs repair 20, 19 and 21 answers and break none, and all three still meet the four conditions. We also left out three S05 rows with a zero between gaps. Putting them back changes no mark.
+
 ## What the agent did, step by step
 
 1. It answered 12 questions of one kind and was told the right numbers.
 2. If at least three were wrong, it studied up to four of them. It could look at rows of the tables or try a corrected query, one command at a time.
 3. It wrote one rule. The program tested the rule on new questions, with and without it, and kept it only if the rule clearly helped and did not spoil other kinds.
 
-Two of the ten rules that were kept, word for word except for stray quote marks at the end:
+The three runs wrote 27 rules and kept ten, 3, 4 and 3. [rules.csv](rules.csv) has all ten, word for word except for stray quote marks at the end. "Repaired" and "broken" count answers on new questions of the same kind, with the rule against without it. "Other kinds" is the check on 33 questions, three of each other kind.
 
-> When averaging any ici column in galapagos, exclude empty strings by adding AND iciN != '' AND iciN IS NOT NULL to the WHERE clause, because empty ici values are stored as '' and would be treated as 0 by AVG.
+| Run | Kind | Trap | Attempt | New questions | Repaired | Broken | Other kinds, repaired / broken |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | `gavg` | empty cells | 1 | 8 | 8 | 0 | 2 / 0 |
+| 1 | `days` | date | 2 | 16 | 13 | 0 | 0 / 0 |
+| 1 | `gmax` | empty cells | 1 | 40 | 9 | 0 | 1 / 0 |
+| 2 | `grtypes` | `#N/A` | 1 | 16 | 9 | 0 | 1 / 0 |
+| 2 | `hclicks` | zeros | 1 | 16 | 7 | 0 | 0 / 0 |
+| 2 | `whales` | none, our wrong reading | 1 | 8 | 8 | 0 | 0 / 0 |
+| 2 | `gavg` | empty cells | 1 | 8 | 8 | 0 | 0 / 0 |
+| 3 | `least` | empty cells | 3 | 40 | 10 | 0 | 0 / 0 |
+| 3 | `grtypes` | `#N/A` | 1 | 24 | 12 | 0 | 0 / 0 |
+| 3 | `gavg` | empty cells | 1 | 8 | 8 | 0 | 1 / 0 |
 
-> When counting distinct types, exclude rows where type is '#N/A' by adding AND type != '#N/A' to the WHERE clause.
+Without the `whales` rule run 2 still has three. The counts come from our logs. `check.py` tests that they meet the [conditions for keeping a rule](plan.md#the-learning-loop), but nobody can recount them without the runs.
 
 ## How it was made
 
@@ -85,6 +107,6 @@ python3 -I tools/table-traps/check.py
 python3 -I tools/table-traps/check.py --data "$D"    # $D/S02, $D/S03 and $D/S05 hold the files named in SOURCES.md
 ```
 
-Expected last line with data: `96 right answers recomputed, 0 differ; 672 marks recomputed, 0 differ`.
+With data it also prints the scores with half a unit of tolerance. Expected last line: `96 right answers recomputed, 0 differ; 672 marks recomputed, 0 differ`.
 
 The learning runs themselves need an Extella account and were not repeated by anybody else. `results.csv` holds totals and averages, no source rows.

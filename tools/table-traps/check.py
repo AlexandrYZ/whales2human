@@ -1,7 +1,8 @@
 """Recount the scores of tools/table-traps from results.csv. Standard library only, Python 3.9 or later.
 
     python3 -I tools/table-traps/check.py               scores and planned conditions
-    python3 -I tools/table-traps/check.py --data DIR    also the right answers to the 96 new questions, from the source tables
+    python3 -I tools/table-traps/check.py --data DIR    also the right answers to the 96 new questions, from the source tables,
+                                                        and the scores with half a unit of tolerance
 
 DIR holds S02/pacific_coda_data.csv, S03/codasp.galapagos.20260423.csv and S05/Haifa_annotations.csv."""
 import argparse
@@ -9,19 +10,21 @@ import csv
 import hashlib
 import re
 from datetime import date
-from math import comb
+from math import comb, log
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ARMS = ["no_rules", "run_1", "run_2", "run_3", "advice_only", "earlier_rules", "human_note"]
-RUNS = {"run_1": 3, "run_2": 4, "run_3": 3}  # rules kept
 FILES = {
     "S02/pacific_coda_data.csv": "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf",
     "S03/codasp.galapagos.20260423.csv": "7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d",
     "S05/Haifa_annotations.csv": "a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e1e7eda8c116e399372f1e5b7",
 }
 NTH = {w: i for i, w in enumerate("first second third fourth fifth sixth seventh eighth".split(), 1)}
-MARGIN = dict(gavg=1.51, gmax=1.51, hclicks=.11, group=.11)  # how far an answer may be off; others exact
+# How far an answer may be from the unrounded right number; other kinds must be exact. The exam compared with the
+# rounded number and allowed 1 ms or .11. Rounding adds up to .5 ms, hence 1.51 here. See plan.md, "Scoring".
+MARGIN = dict(gavg=1.51, gmax=1.51, hclicks=.11, group=.11)
+HALF = dict(gavg=.501, gmax=.501, hclicks=.0501, group=.0501)  # half a unit of the last digit asked for
 
 
 def number(cell):
@@ -96,12 +99,22 @@ def counts(rows, run, rules):
     return rules >= 2 and clear(duel(new, run, "no_rules")) and kinds >= 2 and safe[0] - safe[1] >= -5 and clear(duel(new, run, "advice_only"))
 
 
+def passes(rule):
+    """The two checks of plan.md, "The learning loop", steps 3 and 4, from the counts in rules.csv"""
+    n = {k: int(rule[k]) for k in ("attempt", "repaired", "broken", "others_repaired", "others_broken")}
+    helped = n["repaired"] * log(1.6) + n["broken"] * log(.4) >= log(20) + log(n["attempt"])
+    return helped and n["others_broken"] - n["others_repaired"] <= 1
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--data")
     folder = p.parse_args().data
     with open(HERE / "results.csv", encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
+    with open(HERE / "rules.csv", encoding="utf-8", newline="") as f:
+        rules = list(csv.DictReader(f))
+    kept = {a: sum(r["run"] == a and passes(r) for r in rules) for a in ARMS if a.startswith("run_")}
     fair = [r for r in rows if r["kind"] != "whales"]
     print(f"{'':26}" + "".join(f"{a:>15}" for a in ARMS))
     parts = [("new, without whales", [r for r in fair if r["set"] == "new"])]
@@ -109,11 +122,12 @@ def main():
     parts += [("  " + k, [r for r in rows if r["kind"] == k]) for k in dict.fromkeys(r["kind"] for r in rows if r["set"] == "new")]
     for name, part in parts:
         print(f"{name:20}{len(part):6}" + "".join(f"{sum(int(r[a + '_ok']) for r in part):15}" for a in ARMS))
+    print(f"{len(rules)} rules listed, {sum(map(passes, rules))} meet the checks for keeping: " + ", ".join(f"{a} {n}" for a, n in kept.items()))
     for name, part in (("as planned", rows), ("without whales", fair)):
         new = [r for r in part if r["set"] == "new"]
-        for run, rules in RUNS.items():
+        for run, number_kept in kept.items():
             won, lost, _ = duel(new, run, "no_rules")
-            print(f"{name}: {run} repairs {won}, breaks {lost}, {'counts' if counts(part, run, rules) else 'does not count'}")
+            print(f"{name}: {run} repairs {won}, breaks {lost}, {'counts' if counts(part, run, number_kept) else 'does not count'}")
     if folder:
         tables = read(folder)
         new = [r for r in rows if r["set"] == "new"]
@@ -124,6 +138,16 @@ def main():
             for a in ARMS:
                 ok = r[a] != "" and abs(float(r[a]) - t) <= MARGIN.get(r["kind"], 1e-6)
                 marks += ok != (r[a + "_ok"] == "1")
+        for r in rows:  # the same answers, marked with half a unit of tolerance
+            if r["set"] == "new":
+                t = right(r["kind"], r["question"], *tables)
+                r.update({a + "_ok": int(r[a] != "" and abs(float(r[a]) - t) <= HALF.get(r["kind"], 1e-6)) for a in ARMS})
+        for name, part in (("half a unit, as planned", rows), ("half a unit, without whales", fair)):
+            new_part = [r for r in part if r["set"] == "new"]
+            print(f"{name}, {len(new_part)}: " + ", ".join(f"{a} {sum(r[a + '_ok'] for r in new_part)}" for a in ARMS))
+            for run, number_kept in kept.items():
+                won, lost, _ = duel(new_part, run, "no_rules")
+                print(f"  {run} repairs {won}, breaks {lost}, {'counts' if counts(part, run, number_kept) else 'does not count'}")
         print(f"{len(new)} right answers recomputed, {wrong} differ; {len(new) * len(ARMS)} marks recomputed, {marks} differ")
 
 

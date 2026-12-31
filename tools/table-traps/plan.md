@@ -48,6 +48,19 @@ A run counts if all four hold:
 
 Spending limit: $4.00 at assumed prices.
 
+## Scoring
+
+**The plan did not state these rules.** They stood only in the program. They were set with it before the exam, and we add them here after the review of [#5153](https://github.com/DenisSergeevitch/whales2human/pull/5153).
+
+- **What is marked:** the first number in the first row that the query returns. No number is a wrong answer.
+- **Whole milliseconds** (`gavg`, `gmax`; `avg`, `median`, `min`, `medgap` among the earlier kinds): right if within 1 ms of the rounded right number. The margin lets through an answer that cuts the fraction off instead of rounding, 250 for 250.709.
+- **One decimal** (`hclicks`, `group`; `share`, `whale`): right if within .11 of the rounded right number, one unit of the last digit and .01 for floating point.
+- **Everything else** is a count and must be exact.
+- **Three S05 rows are left out.** They have a zero between two gaps, so the number of clicks is unclear. This was set in the first round, in the program that reads the tables.
+- **When:** each question was saved with its margin. The file with the 188 questions, right numbers and margins was written on 30 December 2026 at 08:17:45 UTC, its checksum with those of the plan and the programs at 08:17:58, and the first model answer after 08:21. SHA-256 of the question file: `275ef1c0de6448416b4eca92cae785c69b84a964609c08b8445872241eff61ea`. As with the plan, the times come from our computer and rest on our word.
+
+`check.py` compares with the unrounded number, which can differ from the rounded one by another .5 ms. Hence its 1.51. All 672 marks come out as in the exam.
+
 ## Weak points named before the start
 
 We made up the kinds knowing the tables and their traps. The tables are the same as before, and some traps resemble old ones. The agent is shown right answers while it learns. The three runs share one exam, and questions of a kind are alike, so p is approximate. The agent does not change its own language of commands.
@@ -57,3 +70,5 @@ We made up the kinds knowing the tables and their traps. The tables are the same
 **30 December 2026.** All three runs met the four conditions. Three requests were refused by the provider's content filter, all during learning, and counted as wrong answers. Transfer was not shown (net 0, 4 and 3).
 
 **30 December 2026, while preparing this page.** The kind `whales` rests on a wrong reading of `SegmentWhale`, see the [result page](README.md#one-of-our-own-questions-was-wrong). Leaving it out was decided after the scores were known. Without it, runs 1 to 3 repair 23, 22 and 24 answers, break none and still meet all four conditions.
+
+**31 December 2026, after review.** The section "Scoring" and the file [rules.csv](rules.csv) were added. The review asked how much the margins matter. With half a unit of tolerance runs 1 to 3 score 49, 48 and 50 of 84, repair 20, 19 and 21, break none and still meet all four conditions. With the three S05 rows put back, no mark changes.
