@@ -60963,6 +60963,8 @@ python3 -I experiments/vertical-retrace/verify.py "$DATA/clall.txt"
 
 Expect 16, 20, 0 and 3 complete matches chronologically, equal-date score −1.00378 m. The recount prints tags in prefix order. [Full score output](vertical-retrace/output.txt). The third command checks 56 prefixes and counts 72 unique B minutes. See the [archive queries](vertical-retrace/archives.md).
 
+[T-1774 Pressure transfer](partner-retrace/README.md) follows B across click gaps on five Dominica deployment dates.
+
 ## T-1706 · Shortening shared trains
 
 [Plan](train-braking-plan.md) · [Forecast](train_braking.py) · [Independent check](train_braking_check.py) · [Result and commands](../theories/failed/train-braking.md). Norway 241a/b, 18 forecasts. Prior travel beats the braking adjustment.
