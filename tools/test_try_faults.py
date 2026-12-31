@@ -295,7 +295,7 @@ class TheRepairs(unittest.TestCase):
             with mock.patch.object(t, "ROOT", Path(folder)):
                 t.shared_clicks(self.rows)
         self.assertEqual([[round(float(r[k]), 3) for k in ("TsTo", "Duration", "ICI1", "ICI2")] for r in self.rows[:5]],
-                         [[10, .498, .2, .298], [12.002, .498, .198, .3], [15, .5, .198, .302], [90, .5, .202, .298], [93, .5, .2, .3]])
+                         [[10, .496, .2, .296], [12.004, .496, .196, .3], [15, .5, .196, .304], [90, .5, .204, .296], [93, .5, .2, .3]])
 
     def test_another_caller_for_some_codas(self):
         t.another_caller({2, 4, 6})(self.rows)

@@ -241,10 +241,10 @@ def skipped_seconds(rows):
 
 
 def shared_clicks(rows):
-    """the mark that two codas share comes 2 ms earlier in the first of them and 2 ms later in the second"""
+    """the mark that two codas share comes 4 ms earlier in the first of them and 4 ms later in the second"""
     with open(ROOT / "tools/shared-clicks.csv", encoding="utf-8", newline="") as f:
         shared = [(int(r[line]), int(r[click]), by) for r in csv.DictReader(f) if r["table"] == "S19A"
-                  for line, click, by in (("line", "click", -.002), ("other_line", "other_click", .002))]
+                  for line, click, by in (("line", "click", -.004), ("other_line", "other_click", .004))]
     at = {r["#"]: r for r in rows}
     for line, click, by in shared:
         r, last = at[line], int(at[line]["nClicks"])
