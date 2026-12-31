@@ -69081,6 +69081,8 @@ Expect four tests, printed post hoc checks by date and speed tolerance, support.
 
 [T-4425](watkins-tape/README.md) · [plan](watkins-tape/plan.md). `python3 -I experiments/watkins-tape/tape.py file_hashes` with the public checksum list of the BEANS benchmark, fixed to one revision on the page. Expect 317 of 339.
 
+[T-4486 follow-up · Pair membership and timing](same-pair-clock/README.md) · [Plan](same-pair-clock/plan.md) · [Result](../theories/current/same-pair-clock.md). Reproduce the 1,551 forecasts, bound all timing changes preserving the pair distributions and score earlier measurements.
+
 ## Companion against a whale of the hour, for depth
 
 [Page](../theories/current/depth-companion-hour.md), [plan](depth-companion-hour/plan.md). From the committed [minute tables](forecast/), under a minute with Python 3 and numpy:
