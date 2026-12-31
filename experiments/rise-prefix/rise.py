@@ -13,7 +13,7 @@ sys.path.insert(0, str(E / "still-bouts"))
 import score as parent
 
 
-def sample(root):
+def inputs(root):
     manifest = (E / "still-bouts/result.txt").read_bytes().replace(b"\r\n", b"\n")
     assert sha256(manifest).hexdigest() == "ddfc75cdac2b978e1b145fdbfc18c853cdf5c747e6acf1709b8ef1407bce7caa"
     cases = [s.split() for s in manifest.decode().splitlines() if s.startswith("case sw") and s.split()[3] == "0"]
@@ -38,6 +38,11 @@ def sample(root):
         full = parent.s06.tag_of(path)
         tr = parent.Track(path, deployment[full])
         assert tr.fs == 10
+        yield full, tag, tr, calls, bad, cases
+
+
+def sample(root):
+    for full, tag, tr, calls, bad, cases in inputs(root):
         for r in cases:
             if r[1] != tag:
                 continue
