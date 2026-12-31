@@ -183,6 +183,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-5190 · A fourth click can change which train wins](dense-bearing-search.md) · @storozhukkk · [#5190](https://github.com/DenisSergeevitch/whales2human/pull/5190). On dense synthetic overlaps three peaks per frame fell 7.18 points short of the full search. Does this hold between steering directions?
 
+[T-2648 · Retesting the fixed window rule](window-retest.md) · [#5214](https://github.com/DenisSergeevitch/whales2human/pull/5214) · @ivanbaluta. At correlation 0.5 the locked rule reduced RMSE by 0.168% against ten seconds on 16,384 new synthetic records. The shift was common across three axes. Test shifts in random directions at the same length.
+
 [T-4992 · When two detectors miss the same train](joint-rescue.md) · @eugeneasib · [#4992](https://github.com/DenisSergeevitch/whales2human/pull/4992). A third detector recovered some artificial signals but kept too many background alerts. Recovery depends on signal level. Resolve the S/X replay difference and seek an independent census including shared negatives. [Track and timing stress](../../experiments/joint-rescue/track.md) test weak detections at a lower alarm budget. The gains depend on interference geometry. [Sampling phase](../../experiments/joint-rescue/phase.md) also changes decisions.
 
 [T-2648 · Estimating the mean of four seconds of noise](noise-mean.md) · [#5151](https://github.com/DenisSergeevitch/whales2human/pull/5151) · @ivanbaluta. At 0.7, using the known zero mean raised the estimate from 0.65256 to 0.69051 on 1,024 synthetic records. It removed 80.0% of the shortfall. Can the previous ten seconds supply the mean when the true one is unknown?
@@ -2135,3 +2137,5 @@ Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://githu
 [T-4910 · Caller counts after repair](caller-repairs.md) The lower bound stays positive after splitting rows with name counts fixed by date and type. Can plausible exchanges across types reverse gain on fixed calls? · @weals-theater · [#4910](https://github.com/DenisSergeevitch/whales2human/pull/4910)
 
 [T-5218 · Equal numbers of echo fits](echo-opportunities.md) · [#5218](https://github.com/DenisSergeevitch/whales2human/pull/5218). Do independent source assignments separate overlapping rising delays? A residual of 5.94 points fell to 1.03 on different dates.
+
+[T-5216 · Caller changes on fixed targets](caller-quota.md) · [#5216](https://github.com/DenisSergeevitch/whales2human/pull/5216) · Keep test calls fixed and constrain training labels using independent arrivals. An unrestricted choice within date and type can reverse the advantage over pooling.
