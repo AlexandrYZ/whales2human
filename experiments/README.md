@@ -5829,6 +5829,10 @@ Expect strictly pre-exposure baseline (`2,934` trains, `863` buzzes, 12 day-clus
 
 [Result](recheck-search-buzz-warning-time/result.md) · [Plan](recheck-search-buzz-warning-time/plan.md) · [Scorer](recheck-search-buzz-warning-time/score.py) · [Independent check](recheck-search-buzz-warning-time/check.py). Python 3.11+ standard library. Pass the pinned [S299R Supplement_data.csv](../SOURCES.md#s299r-regular-search-trains) as a positional input to both scripts. Expect 5/863 buzz opportunities with one second of lead (377 unresolved) versus 2,046/2,071 regular continuations (25 unresolved) and `INDEPENDENT_CHECK PASS` for all 2,934 cases. Keep per-case details outside Git.
 
+## T-2893 · Depth reversal before a search transition
+
+[Plan, result and replay](recheck-s2648r-own-depth-reversal-pursuit-vs-generic-search-ending/README.md). Tests whether a completed depth reversal helps distinguish the wearer's next marked BUZZ from other RC exits.
+
 ## T-2472 · Search continuity before the next marked mode
 
 [Result](../theories/failed/search-continuity.md) · [Frozen plan](https://github.com/SeiOkami/whales2human/blob/af0fd11ccdc2927f72b4457ead7ef6765cd02dc2/experiments/search-continuity/plan.md) · [#4963](https://github.com/DenisSergeevitch/whales2human/pull/4963) · [Scorer](search-continuity/score.py) · [Independent check](search-continuity/check.py)
