@@ -68859,6 +68859,37 @@ give gains in metres. fixed_n and refit_n count pairs yielding a gain
 ≤1e−10 m even for forecasts already nonpositive. Pair names are S19A
 CSV line numbers on A and B. The diagnostic includes a full-panel row.
 
+## T-5150 Next train pace
+
+[Finding](../discoveries/next-train-pace.md) · [Plan and split](next-train-pace/plan.md)
+· [Input hash](next-train-pace/inputs.sha256) · [Output by week](next-train-pace/results.txt)
+· [Further checks](next-train-pace/checks.md)
+
+From the repository root, CPython 3.10 with the standard library.
+Both programs verify the [T-4020 table](pace-hours-canada/clear-trains.csv.gz)
+at 26537f3b42a6ae776be4d55dd05fb5488e3223e5. No audio, downloads or manual steps.
+Choose a new output directory outside the checkout.
+
+```sh
+out=$(mktemp -d)
+python3 -I experiments/next-train-pace/score.py --rows "$out/cases.csv"
+python3 -I experiments/next-train-pace/check.py --rows "$out/cases.csv"
+```
+
+Expect `test 4139 2801 0.182938 0.177625 0.180106 0.176278 0.057243 0.042062`
+and `lead`. The second program should print `fit and test 4825 2003 8424 4139`,
+a maximum difference below 1e-8 and savings of 0.05724 and 0.04206.
+
+The local CSV contains all 8,424 test forecasts. A, B and donors
+are one-based data rows in the input, without the header. Issue
+is seconds since 2015-01-01 00:00 UTC, lag is file start difference
+in seconds and pulse_us is spacing within A's clicks in microseconds.
+Available counts file representatives in the horizon. Blank B and y
+mean no qualifying train. Strong requires both reported peaks to
+double their runner-up or better. H, P, R, Q and y are log seconds.
+Gain is H minus P squared loss. Other is P's mean squared loss with
+A's pace replaced by earlier-day matches, blank without B or donors.
+
 ## Hours apart off eastern Canada
 
 [Page](../discoveries/pace-hours-canada.md), [plan](pace-hours-canada/plan.md). Without the sound, a few minutes with Python 3 and numpy. `clear-trains.csv.gz` holds the 19,788 trains with a clear spacing, `clean-trains.csv.gz` recorder, hour and pace of all 44,406 clean trains (used for D):
