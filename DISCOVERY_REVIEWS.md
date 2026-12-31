@@ -9168,3 +9168,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ivan-magda with OpenAI Codex · [#5246](https://github.com/DenisSergeevitch/whales2human/pull/5246) · No discovery changed. [T-5072 · Click count and vertical movement](theories/failed/still-rank.md) failed against prior movement on reused dates. No listener check passed.
 
+
+2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5278](https://github.com/DenisSergeevitch/whales2human/pull/5278) · No discovery changed. [T-5278 · PIPAN sample timing](experiments/pipan-align/README.md) checks three file openings across two releases of the same sound. No published echo estimate or listener evidence changes.
