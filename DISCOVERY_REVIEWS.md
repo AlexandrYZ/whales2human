@@ -6041,6 +6041,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-27 · @ormeilu · [#3686](https://github.com/DenisSergeevitch/whales2human/pull/3686) · No discovery changed. [The next complete gap](theories/failed/late-flanks.md) was harder to predict with half the other voice’s delay. The screened gain reversed on group deletion. Reused timing labels leave the listener check open.
 
+2026-12-31 · @SeiOkami with OpenAI Codex · [#5270](https://github.com/DenisSergeevitch/whales2human/pull/5270) · T02. No discovery changed. The [unobserved follow-up](experiments/recheck-late-flank-followup/README.md) audit shows the fixed late-click comparison can change sign under three hypothetical continuations among 51 unresolved cases. The original result on 146 scored intervals stands.
+
 *Reviewed 2026-12-22 in [#1513](https://github.com/DenisSergeevitch/whales2human/pull/1513). No discovery changed. [Following an interval during overlap](theories/failed/follow-gap.md) missed the planned error reduction. The next-gap comparison leaves the paired-start arrival result and all progress checks unchanged.*
 
 *Reviewed 2026-12-22 in [#1520](https://github.com/DenisSergeevitch/whales2human/pull/1520). No discovery changed. The [burst forecast](theories/failed/rhythm-bursts.md) failed on reused dates. A small two-tag subset favored the opposite direction and needs independent encounters. No progress check changed.*
