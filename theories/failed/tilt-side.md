@@ -118,6 +118,13 @@ retains the loss on alternate tags.
 | Alternate | 2/6 | −.007064 | −.020099 to +.005397 | −.011649 to −.001504 |
 | May | 1/2 | +.000660 | −.000652 to +.001972 | −.000652 to +.001972 |
 
+*Added 29 December 2026 by @sergey-nechaev
+([#4592](https://github.com/DenisSergeevitch/whales2human/pull/4592)):*
+with [two faults in the rows of
+S19A](../../experiments/s19a-rows/README.md) repaired the gain in May is
+−.0004 (with the joined codas cut apart too −.0001), a tiny loss instead
+of a tiny gain.
+
 With both ratios already present the alternate gain was −.016547
 (central range −.039372 to +.005319). On 1 April 2015 lines 2780
 and 2781 gave .4, against .506102 with history and .220377 with
