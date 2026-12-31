@@ -366,6 +366,15 @@ def main() -> None:
     data_dir = locate_inputs(args.data_dir)
     saved = json.loads(Path(args.results).read_text(encoding="utf-8"))
 
+    for run, drop_second in ((saved, False), ({**saved, **saved["corrected_t3340"]}, True)):
+        verdict = verify(root, data_dir, run, drop_second)
+        print(
+            f"CHECK PASS ({'corrected' if drop_second else 'frozen'} run): verified SHA-256, all S19A/S782M counts, "
+            f"FE-OLS slopes, 4,000-draw CIs & permutations, LODO ranges, per-type heterogeneity, and verdict={verdict}."
+        )
+
+
+def verify(root: Path, data_dir: Path, saved: dict[str, Any], drop_second: bool) -> str:
     # Verify SHA-256 hashes
     shas = {}
     for k, (rel, exp) in EXPECTED_INPUTS.items():
@@ -558,6 +567,7 @@ def main() -> None:
     s782m_t3340: list[dict[str, Any]] = []
     raw_dups = 0
     clean_dups = 0
+    second_copies = 0
     with (data_dir / EXPECTED_INPUTS["S782M"][0]).open(newline="", encoding="utf-8-sig") as fh:
         for idx, raw in enumerate(csv.DictReader(fh)):
             dt = mdy_iso(raw["date"])
@@ -601,6 +611,9 @@ def main() -> None:
                 "nc": nc,
                 "r": [v / tot_i for v in icis],
             }
+            if drop_second and int(round(cnum)) in T3340_DUPS:
+                second_copies += 1
+                continue
             s782m_all.append(rec)
             ck = (dt, loc, nc, tuple(round(v, 6) for v in icis))
             if ck in seen_clean:
@@ -613,6 +626,7 @@ def main() -> None:
 
     check_equal("hygiene_counts.S782M.raw_exact_dups", raw_dups, saved["hygiene_counts"]["S782M"]["raw_exact_dups"])
     check_equal("hygiene_counts.S782M.clean_exact_dups_removed", clean_dups, saved["hygiene_counts"]["S782M"]["clean_exact_dups_removed"])
+    check_equal("hygiene_counts.S782M.dropped_t3340_second", second_copies, saved["hygiene_counts"]["S782M"].get("dropped_t3340_second", 0))
     check_equal("hygiene_counts.S782M.clean_dedup_rows", len(s782m_dedup), saved["hygiene_counts"]["S782M"]["clean_dedup_rows"])
 
     r78_prim = build_s782m_runs(compute_deviations(s782m_dedup, "codatype"))
@@ -696,11 +710,7 @@ def main() -> None:
     assert saved["verdict"] == exp_v, f"verdict {saved['verdict']} != {exp_v}"
     assert saved["destination"] == exp_d, f"destination {saved['destination']} != {exp_d}"
 
-    print(
-        f"CHECK PASS: verified SHA-256, all S19A/S782M counts, FE-OLS slopes, "
-        f"4,000-draw CIs & permutations, LODO ranges, per-type heterogeneity, "
-        f"and verdict={exp_v} ({exp_d})."
-    )
+    return exp_v
 
 
 if __name__ == "__main__":

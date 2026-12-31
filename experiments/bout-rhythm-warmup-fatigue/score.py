@@ -307,7 +307,7 @@ def load_s19a(
     return valid_all, meta
 
 
-def load_s782m(path: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+def load_s782m(path: Path, drop_second: bool = False) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     counts: collections.Counter[str] = collections.Counter()
     seen_raw_exact: set[tuple[Any, ...]] = set()
     seen_clean_exact: set[tuple[Any, ...]] = set()
@@ -384,6 +384,9 @@ def load_s782m(path: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], 
                 "n_clicks": n_clicks,
                 "r_vec": r_vec,
             }
+            if drop_second and int(round(codanum_f)) in MED_T3340_DUPS:
+                counts["dropped_t3340_second"] += 1
+                continue
             clean_all.append(rec)
             counts["clean_valid_rows"] += 1
 
@@ -399,6 +402,7 @@ def load_s782m(path: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], 
                 clean_t3340_dedup.append(rec)
                 counts["clean_t3340_dedup_rows"] += 1
 
+    counts.setdefault("clean_exact_dups_removed", 0)
     return clean_dedup, clean_all, clean_t3340_dedup, dict(counts)
 
 
@@ -766,22 +770,12 @@ def run_self_test() -> None:
     print("SELF_TEST_PASS")
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--self-test", action="store_true", help="Run synthetic unit tests and exit.")
-    parser.add_argument("--data-dir", default=None, help="Directory containing S19A/ and S782M/")
-    parser.add_argument(
-        "--out",
-        default="experiments/bout-rhythm-warmup-fatigue/results.json",
-        help="Output JSON path",
-    )
-    args = parser.parse_args()
+def changed_by_correction(frozen: dict[str, Any], corrected: dict[str, Any]) -> dict[str, Any]:
+    """Keep the verdict and every top-level block that differs from the frozen run."""
+    return {k: v for k, v in corrected.items() if k in ("verdict", "destination") or v != frozen[k]}
 
-    if args.self_test:
-        run_self_test()
-        return
 
-    data_dir = resolve_data_dir(args.data_dir)
+def analyse(data_dir: Path, drop_second: bool = False) -> dict[str, Any]:
     verified_sha = verify_inputs(data_dir)
     pairs_s19a = load_coda_pairs_s19a(repo_root() / CODA_PAIRS_REL)
 
@@ -844,7 +838,7 @@ def main() -> None:
 
     # Load S782M
     s782m_dedup, s782m_all_clean, s782m_t3340, s782m_meta = load_s782m(
-        data_dir / PINNED_SHA256["S782M"][0]
+        data_dir / PINNED_SHA256["S782M"][0], drop_second
     )
     s782m_primary_tok = attach_full_stratum_deviations(s782m_dedup, "codatype")
     s782m_primary_runs = segment_s782m_runs(s782m_primary_tok)
@@ -928,7 +922,7 @@ def main() -> None:
         verdict = "HETEROGENEOUS_OR_NULL"
         destination = "theories/failed/bout-rhythm-warmup-fatigue.md"
 
-    output = {
+    return {
         "experiment": "bout-rhythm-warmup-fatigue",
         "frozen_plan_commit": FROZEN_PLAN_COMMIT,
         "seeds": {"bootstrap": BOOT_SEED, "permutation": PERM_SEED},
@@ -959,10 +953,31 @@ def main() -> None:
         "S782M_per_type": s782m_per_type,
     }
 
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--self-test", action="store_true", help="Run synthetic unit tests and exit.")
+    parser.add_argument("--data-dir", default=None, help="Directory containing S19A/ and S782M/")
+    parser.add_argument(
+        "--out",
+        default="experiments/bout-rhythm-warmup-fatigue/results.json",
+        help="Output JSON path",
+    )
+    args = parser.parse_args()
+
+    if args.self_test:
+        run_self_test()
+        return
+
+    data_dir = resolve_data_dir(args.data_dir)
+    output = analyse(data_dir)
+    corrected = analyse(data_dir, drop_second=True)
+    output["corrected_t3340"] = changed_by_correction(output, corrected)
+
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(output, indent=2, sort_keys=False) + "\n", encoding="utf-8")
-    print(f"Wrote {out_path} | verdict={verdict} | destination={destination}")
+    print(f"Wrote {out_path} | verdict={output['verdict']} | corrected verdict={corrected['verdict']}")
 
 
 if __name__ == "__main__":

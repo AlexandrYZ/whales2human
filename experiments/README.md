@@ -69075,7 +69075,7 @@ for w in 1 2 3 6 7 8 9; do python3 -I $E/quieter.py laid $D CODAS.csv clall.txt 
 
 [Result](../theories/failed/bout-rhythm-warmup-fatigue.md) · [Frozen plan](bout-rhythm-warmup-fatigue/plan.md) · [Report](bout-rhythm-warmup-fatigue/report.md) · [Pinned input SHA-256s](bout-rhythm-warmup-fatigue/inputs.sha256)
 
-Place pinned `S19A` and `S782M` CSVs in an external directory `$D` outside git (SHA-256 digests of `S19A`, `S782M`, and `tools/coda-pairs.csv` are verified automatically at runtime). Python 3.11+ standard library only (`score.py` and independent `check.py` share zero imports). Expect `SELF_TEST_PASS`, `verdict=HETEROGENEOUS_OR_NULL`, `CHECK PASS`, and `RENDER_CHECK_PASS`:
+Place pinned `S19A` and `S782M` CSVs in an external directory `$D` outside git (SHA-256 digests of `S19A`, `S782M`, and `tools/coda-pairs.csv` are verified automatically at runtime). Python 3.11+ standard library only (`score.py` and independent `check.py` share zero imports). Expect `SELF_TEST_PASS`, `verdict=HETEROGENEOUS_OR_NULL | corrected verdict=HETEROGENEOUS_OR_NULL`, `CHECK PASS` for the frozen and the corrected run, and `RENDER_CHECK_PASS`:
 
 ```sh
 python3 -I experiments/bout-rhythm-warmup-fatigue/score.py --self-test
