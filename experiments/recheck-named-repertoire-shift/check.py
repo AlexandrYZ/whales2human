@@ -113,7 +113,8 @@ def components(cells, u, a, b, earlier, later):
     sums = Counter()
     types = {t for _, t in fa.keys() | fb.keys()}
     for t in types:
-        actual = [sum(v for (_, key), v in row.items() if t == key) for row in (fa, fb, sa, sb)]
+        actual = [sum((v for (_, key), v in row.items() if t == key), Fraction())
+                  for row in (fa, fb, sa, sb)]
         full_delta = actual[1] - actual[0]
         fixed_early = standardized(sb, sa, roster, t)
         fixed_late = standardized(sa, sb, roster, t)
@@ -128,6 +129,10 @@ def components(cells, u, a, b, earlier, later):
         sums["full_tv"] += abs(full_delta) / 2
         sums["composition_error"] += abs(actual[3] - fixed_early) / 2
         sums["returner_tv"] += abs(actual[3] - actual[2]) / 2
+        returner_delta = actual[3] - actual[2]
+        direction = Fraction((returner_delta > 0) - (returner_delta < 0), 2)
+        sums["returner_share"] += direction * (weight_a + weight_b) / 2
+        sums["returner_within"] += direction * (behavior_a + behavior_b) / 2
     sums["wish"] = sums["within"] - sums["share"] - sums["coverage"]
     assert sums["full_tv"] == sums["share"] + sums["within"] + sums["coverage"]
     return sums
@@ -195,7 +200,8 @@ def verify(cells, comparison):
         assert expected_cells == actual_cells
         for u, a, b, stats, samples in detail:
             row = scored[u, a, b]
-            assert all(Fraction(row[k]) == value for k, value in stats.items())
+            for key, value in stats.items():
+                assert Fraction(row[key]) == value, (u, a, b, key, row[key], str(value))
             assert set(samples) == set(row["sampling"])
             for caller, sample in samples.items():
                 counterpart = row["sampling"][caller]
