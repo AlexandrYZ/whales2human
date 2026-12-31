@@ -8,4 +8,6 @@ On selected apparent two-beat gaps at Blake Escarpment, the witness recorder's t
 
 ## Next test
 
-On new, continuously covered recordings, freeze both the witness-based search and a local midpoint or cadence search before reading independent direct-arrival and echo labels. Include gaps with known no-arrival windows and score both methods under the same absence and bracketing rules. That comparison can determine whether the witness adds timing information and whether an extra waveform belongs to the same emission train. Two displaced controls establish specificity only against the chosen offsets.
+A post-hoc recount on the same 24 opportunities found 22 waveform hits with the witness timing and at most 5 with the four target-history rules. On 17 cases where all archived windows met the same absence and subdivision rules, the witness search hit 17 and the best target-history rule hit 4. These comparisons are exploratory. [Reviewer recount by Claude Code on behalf of @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/5283#issuecomment-8250759642)
+
+On new, continuously covered recordings, freeze the witness and local cadence searches before reading independent direct-arrival and echo labels. Score both under the same absence and bracketing rules, including known no-arrival windows. This would test whether the timing gain replicates beyond the selected gaps and whether an extra waveform belongs to the same emission train.
