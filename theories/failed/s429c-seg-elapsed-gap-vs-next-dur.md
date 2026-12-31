@@ -6,7 +6,7 @@
 Across consecutive qualifying deep segments (`z >= 200 m` per click, `>= 30` clicks, `>= 300 s`) within each tag in `S429C`, does elapsed time between qualifying deep segments (`t_next_first - t_prev_last`, not claimed as acoustic silence) correlate with the next segment's duration?
 
 ## Results
-| Spec | Tags | Segments | Mean stat | 95% CI | Two-sided sign-flip `p` | Positive tags |
+| Spec | Tags | Gap pairs | Mean stat | 95% CI | Two-sided sign-flip `p` | Positive tags |
 | --- | ---: | ---: | ---: | --- | ---: | ---: |
 | `P1` | 86 | 1024 | 0.0366 | [-0.0476, 0.1174] | 0.3725 | 51/86 |
 | `G1` | 43 | 701 | -0.0475 | [-0.1525, 0.0534] | 0.3677 | 20/43 |
@@ -19,6 +19,7 @@ Across consecutive qualifying deep segments (`z >= 200 m` per click, `>= 30` cli
 - No discovery or translation check changed. This is a single-tag foraging-click measurement with no listener-response claim.
 
 ## Strongest Limitation & Next Decisive Test
+- Tag-dependence & implemented vs. frozen cutoff note: the `86` qualifying tags span `69` distinct deployment-day prefixes, so tags can share encounters or animals and treating them independently can overstate precision. In addition, the table above counts `1,024` consecutive-segment **gap pairs** because `score.py` requires `>= 6` pairs/tag (`>= 7` segments) in `P1` and `>= 10` pairs/tag (`>= 11` segments) in `G1`. Applying the frozen `plan.md` segment-count cutoff (`>= 6` segments/tag) yields `1,074` gap pairs across `96` tags (`P1 = 0.0255`, `p = 0.5501`), leaving the `NOT_SUPPORTED` verdict unchanged across all sensitivity checks. The frozen `plan.md` is preserved intact.
 - Reused `S429C` click tables contain single-tag click times and depths without synchronous neighbor tracks, so foraging-segment correlations cannot test inter-whale communication.
 - Next decisive test: measure whether deep-segment click patterns predict an independently tagged neighbor's foraging or dive change after controlling for the neighbor's prior trajectory.
 
