@@ -62127,6 +62127,8 @@ python -I experiments/recheck-pacific-identity-placement/check.py PATH_TO_PACIFI
 Each prints the [same JSON summary](recheck-pacific-identity-placement/results.json). Expect 3,814 pairs on 187 dates, 28.6643% versus 27.0406%, +1.6237 percentage points, p .162781 and verdict `UNRESOLVED`. To regenerate the full private miss list append `--cases PATH_OUTSIDE_THE_PUBLIC_TREE.json` to the first command. This includes every pair's own-clan indicators and excluded source row locators. Use source catalogue row numbers with the header counted as row 1. Keep this file local.
 
 ## Identity near
+
+[T-1334 · Pacific identity codebook](recheck-pacific-identity-codebook/README.md) · @SeiOkami · [#5346](https://github.com/DenisSergeevitch/whales2human/pull/5346). The held-out catalogue label comparison and two independent replay commands use the single pinned S02 v2 CSV.
 [Finding](../theories/current/identity-near.md) · [plan](identity-near-plan.md). Needs Python 3.10 or later with NumPy and `rdata`, and `pacific_coda_data.csv` and `Figure4_Data.RData` from
 [S02](../SOURCES.md#s02-pacific-codas). Run from the repository root with both files in `$D`.
 

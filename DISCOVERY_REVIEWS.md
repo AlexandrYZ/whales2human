@@ -8743,3 +8743,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+2026-12-31 · T-1334 · @SeiOkami with OpenAI Codex · [#5346](https://github.com/DenisSergeevitch/whales2human/pull/5346) · No discovery changed. The identity codebook improved recovery of acoustically assigned catalogue labels by 0.033349 nats on 84 reused dates. The [recount](experiments/recheck-pacific-identity-codebook/README.md) gives the same three classification misses in both arms. Independent clan assignment is needed for a biological result.

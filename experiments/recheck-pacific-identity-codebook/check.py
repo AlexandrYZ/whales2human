@@ -11,6 +11,7 @@ from itertools import groupby
 import json
 import math
 from pathlib import Path
+from random import Random
 import re
 import statistics
 import subprocess
@@ -217,6 +218,7 @@ def compare(panels, across, dates, audit):
     given = {tuple(c["key"]): c for c in audit["cases"]}
     folds = {tuple(f["campaign"]): f for f in audit["folds"]}
     losses = {}
+    informative = defaultdict(set)
     target_keys = defaultdict(list)
     for k, panel in panels.items():
         target_keys[panel["campaign"]].append(k)
@@ -249,6 +251,10 @@ def compare(panels, across, dates, audit):
             logs = {c: evidence(panel, c, panels, weights, counts, forms, markers) for c in candidates}
             used = {f for f in panel["types"].values() if f in markers}
             assert used == {(n, t) for _, n, t, _ in row["marker_rows"]}
+            differs = any(len({logs[c][2][form] for c in candidates}) > 1 for form in used)
+            assert differs == row["differentiating"]
+            if differs:
+                informative[block].add(k[0])
             for i, field in enumerate(("baseline", "revealed")):
                 p = distribution(logs, i)
                 for c in candidates:
@@ -283,6 +289,46 @@ def compare(panels, across, dates, audit):
         close(gain([v for (area, _), v in means.items() if area != a]), values[2])
     for year, values in summary["omit_year"].items():
         close(gain([v for (_, y), v in means.items() if min(across[y]) != int(year)]), values[2])
+    dates = Counter(k[0] for k in losses)
+    largest_date = min(dates, key=lambda d: (-dates[d], d))
+    assert largest_date == summary["dominant_date"]
+    remaining = defaultdict(list)
+    for k, pair in losses.items():
+        if k[0] != largest_date:
+            block, clan = panels[k]["campaign"], panels[k]["clan"]
+            remaining[block, clan, k[0]].append(pair)
+    date_scores = defaultdict(list)
+    for (block, clan, _), rows in remaining.items():
+        date_scores[block, clan].append([statistics.mean(col) for col in zip(*rows)])
+    clan_scores = defaultdict(list)
+    for (block, _), rows in date_scores.items():
+        clan_scores[block].append([statistics.mean(col) for col in zip(*rows)])
+    remaining_campaign_scores = [
+        [statistics.mean(col) for col in zip(*rows)] for rows in clan_scores.values()
+    ]
+    left_b, left_r = [statistics.mean(col) for col in zip(*remaining_campaign_scores)]
+    for expected, observed in zip((left_b, left_r, left_b-left_r), summary["omit_date"]):
+        close(expected, observed)
+    assert summary["dates"] == len(dates) and summary["panels"] == len(losses)
+    assert summary["campaigns"] == len(means)
+    assert summary["areas"] == len({block[0] for block in means})
+    informative_blocks = {block for block, ds in informative.items() if len(ds) >= 2}
+    assert summary["informative_campaigns"] == len(informative_blocks)
+    assert summary["informative_areas"] == len({block[0] for block in informative_blocks})
+    assert summary["informative_dates"] == len(set().union(*informative.values()))
+    components = sorted({min(across[y]) for _, y in means})
+    rng = Random(1334)
+    draws = []
+    for _ in range(10_000):
+        counts = Counter(rng.choice(components) for _ in components)
+        points = [(v, counts[min(across[y])]) for (_, y), v in means.items()]
+        n = sum(count for _, count in points)
+        x, z = [math.fsum(pair[i]*count for pair, count in points)/n for i in (0, 1)]
+        draws.append((x, z, x-z))
+    for independently, observed in zip(zip(*draws), summary["intervals"]):
+        ordered = sorted(independently)
+        close(ordered[249], observed[0])
+        close(ordered[9749], observed[1])
     return len(losses), len(means)
 
 
