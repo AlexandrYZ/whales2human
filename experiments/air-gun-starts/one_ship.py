@@ -1,13 +1,16 @@
-"""How far away were the ships at the starts? After the count. One ship, the Sanco Spirit, shot long lines round station 13 from 14 August to 5 October 2015, and Canada's regulator
-has released the log and the drawing of these lines. So there we know what its shots sound like from which distance, and can compare the starts with that.
+"""How loud were the shots at the starts? Against those of a ship whose way is known. After the count, no whale is looked at
 
-  python3 how_far.py ship FOLDER    ship13.csv.gz: how far the ship was from station 13, every five minutes in which it shot. Fetches the report (PDF, 1.5 MB) and the drawing (0.1 MB) of
-                                    the lines into FOLDER, outside of this repository, and holds each against its SHA-256. Needs pyshp and pdftotext
-  python3 how_far.py tell           the clock of the ship, the level of its shots by distance, and how many starts are as loud. From the tables here
+The Sanco Spirit shot long lines round station 13 from 14 August to 5 October 2015, and Canada's regulator has released the log and the drawing of these lines. So there we know from
+which distance which level came. That is no ruler for other ships, guns and places: the same ship gave 105 and 126 dB from some 80 km.
 
-The log has the clock of the first shot of each line, its speed and its first and last shotpoint, 25 m from one to the next, but no date. The lines follow each other. So each begins at the
-first such clock time after the end of the line before. The daily table of the report has three breaks that need a date: line 38 begins on 12 September, line 42 on the 17th and line 62 on
-4 October. Line 15, the first after the crew change, begins on 14 August. Between two shots the ship is on the drawn line, at the place of its shotpoint.
+  python3 one_ship.py ship FOLDER    ship13.csv.gz: how far the ship was from station 13, every five minutes of its lines. Fetches the report (PDF, 1.5 MB) and the drawing (0.1 MB) of
+                                     the lines into FOLDER, outside of this repository, and holds each against its SHA-256. Needs pyshp and pdftotext
+  python3 one_ship.py tell           the clock of the ship, the level of its shots by distance, and at how many starts the level was as high. From the tables here
+
+The log has the clock at which each line began, its speed and its first and last shotpoint, 25 m from one to the next, but no date. Before that the guns were started one by one for 20 to
+40 minutes, which is not in the table. The lines follow each other. So each begins at the first such clock time after the end of the line before. The daily table of the report has breaks
+that need a date: line 38 begins on 12 September, line 42 on the 17th and line 62 on 4 October. Line 15, the first after the crew change, begins on 14 August. Along a line the ship is at
+the place of its shotpoint in the drawing.
 """
 
 import csv
@@ -98,10 +101,10 @@ def seconds(day, clock="000000"):
 
 def tell():
     with gzip.open(s.HERE / "ship13.csv.gz", "rt") as f:
-        track = np.array([((datetime.datetime.fromisoformat(r["time"]) - FIRST).total_seconds(), float(r["km"])) for r in csv.DictReader(f)])
+        track = np.array([((datetime.datetime.fromisoformat(r["time"]) - FIRST).total_seconds(), float(r["km"]), int(r["number"])) for r in csv.DictReader(f)])
 
     def away(t):
-        """The distance at these moments, nothing if the ship did not shoot then"""
+        """The distance at these moments, nothing if the ship was on no line then"""
         i = np.clip(np.searchsorted(track[:, 0], t), 1, len(track) - 1)
         i -= np.abs(track[i - 1, 0] - t) < np.abs(track[i, 0] - t)
         return np.where(np.abs(track[i, 0] - t) <= EVERY, track[i, 1], np.nan)
@@ -116,27 +119,25 @@ def tell():
         fits.append((np.corrcoef(np.log(d[near]), level[near])[0, 1], hours))
     print(f"the ship's clock: within 60 km the level follows the distance best if the clock of the log is moved by {min(fits)[1]:+.2f} h (r = {min(fits)[0]:.2f}, as it is {next(r for r, h in fits if h == 0):.2f}). So it is UTC")
     d, middle = away(t), []
-    print("station 13, 14 August to 5 October 2015, recordings with regular shots while this ship shot. Level from 40 to 160 Hz, dB re 1 uPa, the middle minute of each")
+    print("station 13, 14 August to 5 October 2015, recordings with regular shots while this ship was on a line. Level from 40 to 160 Hz, dB re 1 uPa, the median of the minutes of each")
     for a, b in zip(CLASSES, CLASSES[1:]):
         here = level[(d >= a) & (d < b)]
         middle.append(np.median(here))
-        print(f"  {a} to {b} km: {len(here)} recordings, {middle[-1]:.0f} dB, eight of ten from {np.percentile(here, 10):.0f} to {np.percentile(here, 90):.0f}")
+        print(f"  {a} to {b} km: {len(here)} recordings, {middle[-1]:.1f} dB in the middle, eight of ten from {np.percentile(here, 10):.0f} to {np.percentile(here, 90):.0f}")
+    first = []
+    for n in np.unique(track[:, 2]):
+        begin = track[track[:, 2] == n, 0].min()
+        k = np.flatnonzero(t >= begin)[: s.SIDE]
+        if len(k) == s.SIDE and t[k[-1]] - begin < 7800 and np.isfinite(d[k]).all():
+            first.append((np.mean(level[k]), np.mean(d[k]), int(n)))
+    far = sorted(x for x in first if 75 <= x[1] < 100)
+    print(f"no ruler: the first two hours of {len(far)} lines were 75 to 100 km away in the mean. Their level goes from {far[0][0]:.0f} dB (line {far[0][2]}, {far[0][1]:.0f} km) to {far[-1][0]:.0f} (line {far[-1][2]}, {far[-1][1]:.0f} km)")
     look = s.Look(s.stretches(s.STATIONS))
     loud = look.side([p.low for p in look.parts], look.b, s.SIDE)[look.kind > 0]
     have = np.isfinite(loud)
-    print(f"{have.sum()} of {len(loud)} starts at the four stations have a level for all six recordings with shots. The mean of the six is as high as the middle of this ship's or higher:")
+    print(f"{have.sum()} of {len(loud)} starts at the four stations have a level for all six recordings with shots, {np.median(loud[have]):.1f} dB in the middle. The mean of the six is at or above the middle of this ship's:")
     for a, b, m in zip(CLASSES, CLASSES[1:], middle):
-        print(f"  at {a} to {b} km ({m:.0f} dB): {np.sum(loud[have] >= m)} starts")
-    mine = []
-    for i, k, b in zip(look.part, look.kind, look.b):
-        p = look.parts[i]
-        if k > 0 and p.station == "stn13" and p.season == 0:
-            first = seconds(datetime.date.fromordinal(p.day0 + b // s.DAY).isoformat()) + b % s.DAY * 1200 + MIDDLE
-            x = away(first + 1200 * np.arange(s.SIDE) + 300)
-            if np.isfinite(x).any():
-                mine.append(np.nanmean(x))
-    q = np.percentile(mine, (0, 25, 50, 75, 100))
-    print(f"at {len(mine)} starts at station 13 this ship shot in the two hours after it: {q[0]:.0f} km away at the least, {q[2]:.0f} in the middle, half of them from {q[1]:.0f} to {q[3]:.0f}, {q[4]:.0f} at the most")
+        print(f"  from {a} to {b} km ({m:.1f} dB): at {np.sum(loud[have] >= m)} starts, below it at {np.sum(loud[have] < m)}")
 
 
 if __name__ == "__main__":

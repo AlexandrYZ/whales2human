@@ -4,7 +4,7 @@
 
 Across 355 starts at four seabed recorders, the share of sampled minutes with loud sperm whale clicks in the two-hour window with shots was more than 80% of the share in the window before. Whales that fell silent earlier and stayed silent through the pause would be missing from both sides.
 
-**It was 24.6% before and 24.5% with shots,** a difference of −0.1 points (−2.5 to +2.3). This came out as we had predicted. [A second finder on other sound](#a-second-ear) of the same recorders says the same. By the level of the shots [most of the ships were roughly 100 km away or more](#how-far-were-the-ships).
+**It was 24.6% before and 24.5% with shots,** a difference of −0.1 points (−2.5 to +2.3). This came out as we had predicted. [A second finder on other sound](#a-second-ear) of the same recorders says the same. Most of the shots were [faint at the recorders](#how-loud-were-the-shots). How far away most ships were we cannot tell.
 
 ![Share of the minutes with a whale for each 20 minutes, two hours before and two hours after 355 starts: all twelve points lie between 23 and 26%. For 258 starts with six hours of shots the share of all whales goes from 36% before to 34% on average.](../experiments/air-gun-starts/starts.png)
 
@@ -37,16 +37,18 @@ Only the first line had a rule. **How small a loss?** We asked this after the co
 
 **Start by start:** at 165 of the 355 there is a loud whale on both sides, at 26 only before the shots, at 20 only with them, at 144 on neither side. Equal shares do not show that the same whales went on.
 
-## How far were the ships?
+## How loud were the shots?
 
-**Most of them roughly 100 km or more.** From 14 August to 5 October 2015 one of them, the *Sanco Spirit*, shot long lines round station 13, and Canada's regulator has released [the log](https://cnlopb.maps.arcgis.com/home/item.html?id=dc11a5825fcd4ba6a28d2f8663bd3fa9) and [the drawing](https://cnlopb.maps.arcgis.com/home/item.html?id=4bfd914b276041dc9efd0bd9ae11cc77) of these lines. So there we know how loud its shots are from which distance ([program](../experiments/air-gun-starts/how_far.py), [output](../experiments/air-gun-starts/how_far.txt)):
+**Mostly faint. How far away most ships were we cannot tell, but we can compare.** From 14 August to 5 October 2015 the *Sanco Spirit* shot long lines round station 13, and Canada's regulator has released [the log](https://cnlopb.maps.arcgis.com/home/item.html?id=dc11a5825fcd4ba6a28d2f8663bd3fa9) and [the drawing](https://cnlopb.maps.arcgis.com/home/item.html?id=4bfd914b276041dc9efd0bd9ae11cc77) of these lines. So we know from which distance which level came there ([program](../experiments/air-gun-starts/one_ship.py), [output](../experiments/air-gun-starts/one_ship.txt)):
 
 | Distance of this ship, km | 5 to 10 | 10 to 20 | 20 to 30 | 30 to 50 | 50 to 75 | 75 to 100 | 100 to 150 | 150 to 200 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Level at station 13, dB re 1 µPa, 40 to 160 Hz, in the middle | 136 | 131 | 128 | 124 | 121 | 117 | 115 | 110 |
-| Starts at all four stations with this level or a higher one, of 354 | 1 | 5 | 7 | 17 | 46 | 78 | 109 | 205 |
+| Middle level at station 13, 40 to 160 Hz, dB re 1 µPa | 135.9 | 131.4 | 128.3 | 124.5 | 120.8 | 117.4 | 115.4 | 109.9 |
+| Starts at all four stations that were as loud or louder, of 354 | 1 | 5 | 7 | 17 | 46 | 78 | 109 | 205 |
 
-At 31 starts at station 13 itself this ship was the one that shot: 39 km away at the least, 103 in the middle, 373 at the most. Other ships, guns and places differ, so the table is a rough guide. And it is the distance to the recorder, not to a whale.
+At 245 of 354 starts the level was lower than the middle one of this ship from 100 to 150 km, at seven it was as high as from 20 to 30 km or higher.
+
+**That is no ruler for the other ships.** The first two hours of two lines of this same ship came from some 81 km, the one with 105 dB, the other with 126. A ship with weaker guns sounds farther away than it is. So does one that only begins: this one started its guns one by one, for 20 to 40 minutes before each line, to give whales time to leave (section 2.9 of the report). Other ships and the sea make a ship sound nearer. Up to three surveys shot at once.
 
 ## Could the answer be wrong?
 
@@ -69,7 +71,7 @@ At 31 starts at station 13 itself this ship was the one that shot: 39 km away at
 - **Whales that had already gone.** Half of the pauses are short. Only 39 starts come after eight hours or more without shots: +1.6 points (−7.2 to +10.3), too few. A slow comparison, hours with shots against long quiet at the same time of day and in the same week, gives +6.0 points (−1.9 to +13.9), undecided too
 - **The stations differ.** Two have fewer loud whales with shots, 13 and 15, two have more, 17 and 19: −1.9, −3.8, +2.2 and +3.2 points. Only at 15 do the limits leave out zero, −7.4 to −0.2 of 16.8%. Of four stations one can lie so far off by chance, and the second ear has −1.0 there (−5.6 to +3.7, [all stations](../experiments/air-gun-starts/second.txt))
 - **Hours two to six** after a start: −3.0 points of 35.8% (−8.3 to +2.2), all whales, not corrected for the time of day, undecided
-- **How whales near the ship behave.** Only seven starts were as loud as a ship at 20 to 30 km. In the quarter with the highest levels, 117 to 138 dB re 1 µPa, the difference is −0.8 points (−6.5 to +4.9), and no quarter stands out ([all four](../experiments/air-gun-starts/level.txt)). The reports with the lines of 2016 are still closed. The regulator plans to open the first of them [in May 2027](https://cnlopb.maps.arcgis.com/home/item.html?id=79301334ed6c475aaf6ba2261b9c6be1)
+- **How whales near a ship behave.** Few starts were loud, and the sound at the recorder is not the sound at the whale. In the quarter with the highest levels, 117 to 138 dB re 1 µPa, the difference is −0.8 points (−6.5 to +4.9), and no quarter stands out ([all four](../experiments/air-gun-starts/level.txt)). With the tracks of the ships one could ask more. The reports of the surveys of 2016 are still closed, and the regulator plans to open the first of them [in May 2027](https://cnlopb.maps.arcgis.com/home/item.html?id=79301334ed6c475aaf6ba2261b9c6be1)
 - **A minute counts with one whale found.** If one of several falls silent, we do not see it
 - **It does not show that the shooting is harmless.** Tagged whales near air guns made [19% fewer buzzes](https://doi.org/10.1016/j.dsr.2009.02.008) in an hour, a sign that they tried to catch prey less often, with too few whales to be sure (P = 0.14, Miller and others 2009). A whale can click on and hunt less
 
