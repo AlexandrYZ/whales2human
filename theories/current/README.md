@@ -291,6 +291,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Repeating the 90% test](borrow-repeat.md) · [#5156](https://github.com/DenisSergeevitch/whales2human/pull/5156) · @ivanbaluta. At 0.7 with a stable mean, using the previous ten seconds reduced four-second correlation RMSE from 0.08117 to 0.06157 on 4,096 new synthetic records. It retained at least 90% of the known-mean gain in this setting. Does it retain 90% of the known-mean gain at 0.3 and 0.5?
 
+[T-2648 · Ten or forty seconds of noise](longer-mean.md) · [#5210](https://github.com/DenisSergeevitch/whales2human/pull/5210) · @ivanbaluta. Forty seconds retained at least 90% of the known-mean gain at 0.3 and 0.5 in stable synthetic noise. Only at 0.3 did it clearly beat the last ten seconds. Does it still help when only the oldest thirty seconds have a different mean?
+
 [T-4957 · Donor whales in the calibration](beginnings-savannah-later.md#sensitivity-to-the-donor-whales) · @a-sido · [#5123](https://github.com/DenisSergeevitch/whales2human/pull/5123). Sensitivity analysis. The gap between odd and even weeks follows the donors (+30.8 points) more than the hosts (+2.7). Recovery is 88.0% with each donor once and 78.6% without 17 August 2020, so the calibration is fragile.
 
 [T-4988 · Does a faint train lie before about half of the beginnings at Cape Hatteras?](beginnings-hatteras.md) · @a-sido · [#4988](https://github.com/DenisSergeevitch/whales2human/pull/4988). The planted check, read before any share, found 116 of 150 trains at 5.8 dB and 22 of 150 minutes with nothing planted, so no vote. Uncounted, a find came before 159 of 214 beginnings, 74%, corrected for the background 71%. A failed calibration moves no progress check.
