@@ -10,6 +10,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Does projecting a descent after a coda improve the forecast in exchanges with a still wearer? | [T-5072 follow-up](../failed/still-bouts.md) · [#5159](https://github.com/DenisSergeevitch/whales2human/pull/5159) · The 2 m step lost on 36 of 38 forecasts. At most 15 active pairs. |
 | Do pulse-spacing disagreements follow reception path or change with the click sequence? | [T-3412 · Path and time in pulse-spacing discrepancies](dual-path-ipi-modes.md) · [#5179](https://github.com/DenisSergeevitch/whales2human/pull/5179). Zero of 61 four-clear tracks resolved as either proposed pattern. |
 | Which direction accounts for the paired depth difference? | [T-5072 audit](../../experiments/depth-components/README.md) · Upward deviations after wearer-labelled calls contributed 2.054 m of 2.677 m. Compare both labels with a neutral baseline matched on dive phase. |
+| Across non-overlapping sperm whale coda cohorts (`4 <= nClicks <= 10` in `S02`, `S782M`, `S01`, `S03`, plus `S19A_FOCAL` validation), does the opening gap `ln(ICI_1)` predict remaining coda duration `ln(Duration - ICI_1)` on held-out dates, within completed codas selected afterwards? | [Opening-gap predictability of remaining coda duration across five catalogues](first-gap-duration-predictability.md) (`STRONG_CROSS_OCEAN`, `r_RE = +0.6526`, `12/12` cohorts positive) · [#5076](https://github.com/DenisSergeevitch/whales2human/pull/5076) |
 | Within deduplicated pre-sonar `ExposureType == 'BP'` regular click trains (`RC`) in `S299R`, does body acceleration (`odba_rms`) correlate with median inter-click interval (`ICI_med`) across deployment dates? | [T-4450 · Body acceleration (odba_rms) vs. median click interval (ICI_med) in pre-sonar S299R RC trains](s299r-rc-odba-vs-ici-med.md) |
 | Within deduplicated pre-sonar `ExposureType == 'BP'` regular click trains (`RC`) in `S299R`, does click rate (`ClickN / duration`) correlate with `odba_rms` across deployment dates? | [T-4457 · Click rate (ClickN / duration) vs. body acceleration (odba_rms) in pre-sonar S299R RC trains](s299r-rc-click-rate-vs-odba.md) |
 | Across named-clan Pacific codas (`>= 4` clicks, complete `ICI1`–`ICI30` matching `nclicks`) in `S02`, does the opening interval's share `ICI1 / sum(ICIs)` correlate with total coda duration? | [T-4465 · Opening interval share (ICI1 / sum(ICIs)) vs. total coda duration in Pacific codas (S02)](s02-ici1-share-vs-duration.md) |
@@ -43,6 +44,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Which questions about calls between whales can the public recordings test at all? | [Twelve questions and their candidates](testable-questions.md) · [#5071](https://github.com/DenisSergeevitch/whales2human/pull/5071) |
 | Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) and [alignment of predicted rises](rise-alignment.md) |
 | When are sperm whales heard along the west coast of North America, and does that show travel? | [Alaska to California](northeast-pacific-summary.md) |
+| Does the summer effect in Ocean Station Papa click marks carry to the next year? | [T-5170 · Papa year transfer](papa-year-transfer.md) · Loss fell by 0.019084 nats on comparable pieces. Coverage and receiver-calibration sample floors were missed. |
 | Do state changes reach unusual destinations during scheduled ship sonar? | [State destinations under controlled exposure](s23-sonar-destinations.md) · [#4966](https://github.com/DenisSergeevitch/whales2human/pull/4966) found +1.003 bits per change across two reused campaigns. The [all-minute follow-up](../../experiments/recheck-s23-destination-opportunities/README.md) ([#5175](https://github.com/DenisSergeevitch/whales2human/pull/5175)) found a reversal in 2009. Test active and silent passes with timed arrivals. |
 | Do elapsed hours add to the evidence from recorded hours without sperm whale clicks? | [T-5177 · Alaska replay](alaska-effort-clock.md) |
 | Is my comparison with chance fair, and could my test see an effect? | [Chance, ranges and power](chance-summary.md) |
@@ -60,6 +62,10 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-3092 · When an answer becomes the next prediction](shared-answers.md) · [#5236](https://github.com/DenisSergeevitch/whales2human/pull/5236) checks which earlier answers constrain a count comparison. Moving only the other count gave nine matches on average, the same as observed.
 
 [T-4486 · Pair membership and timing](same-pair-clock.md) · Any weight-preserving reassignment within a pair leaves 18.51–20.15% saved against 19.47% observed. The lead over the hour remains uncertain. On independently localized tracks, test new departures from both prior motions at another array.
+
+[T-4259 · Pacific companion bearing bend](pacific-bearing-bend.md) · Five opposite-side groups, one below the floor. Test the geometric contrast on independently ranged paths. @SeiOkami · [#5254](https://github.com/DenisSergeevitch/whales2human/pull/5254)
+
+[T-5261 · Nearest listed coda](s782m-subtype-adjacency.md) · The primary subtype contrast remains unresolved on 105 decisions. Verify recording order and callers. @SeiOkami · [#5261](https://github.com/DenisSergeevitch/whales2human/pull/5261)
 
 [T-4994 · Slope quarter-delay check](slope-quarter.md) · Can independently ranged pulses stay inside the geometric limits?
 
@@ -614,6 +620,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4935 · Two arrays hear A first](three-sensors.md) · [#4935](https://github.com/DenisSergeevitch/whales2human/pull/4935) · Opposite emission orders fit the same clocks and three base sensors on five pairs individually. A separate layered timing limit remains for one.
 
 [T-4404 · One continuous echo path](echo-route.md) · [#4404](https://github.com/DenisSergeevitch/whales2human/pull/4404). One physically possible path per encounter can carry more than the mean Gulf difference at ±14 ms in a simple reflection model.
+
+[T-5195 · Joint geometry of two Gulf echo fits](gulf-two-image-motion.md) · @SeiOkami · [#5252](https://github.com/DenisSergeevitch/whales2human/pull/5252). The tested one-source model fails 260/260 call and 213/213 matched-control appearances. Verify direct arrivals, bearings and pressure.
 
 [T-4386 · Level swimming at any range](echo-direction.md#level-swimming-at-any-range) keeps a +0.105339 contrast under the fixed-depth bound and its endpoint allowance. Which surface returns track one animal remains open.
 
