@@ -71,7 +71,7 @@ class Studies(Fixture):
         self.assertEqual(old, [])
 
     def test_names_of_plans(self):
-        for name in ("plan.md", "PLAN.md", "plan-2.md", "PLAN-2.md", "order-plan.md", "order_plan_3.md"):
+        for name in ("plan.md", "PLAN.md", "plan-2.md", "PLAN-2.md", "order-plan.md", "order_plan.md", "why-plan-2.md", "PLAN_50.md"):
             self.assertTrue(ps.is_plan(f"experiments/x/{name}"), name)
         for name in ("explanation.md", "plane.md", "planted.md", "plan.txt", "airplan.md", "README.md"):
             self.assertFalse(ps.is_plan(f"experiments/x/{name}"), name)
@@ -225,9 +225,17 @@ class CommandLine(Fixture):
         self.assertEqual(self.run_tool("--plans").returncode, 2)
 
     def test_without_the_options_nothing_changes(self):
-        out = self.run_tool("--query", "tide pace").stdout
-        self.assertEqual(out.splitlines()[0], "Top 1 closest prior studies (0.5*3-gram containment + 0.5*IDF-weighted token containment):")
-        self.assertNotIn("experiments", out)
+        """The whole output of the program as it was before the options, at 7114388b01."""
+        self.assertEqual(self.run_tool("--query", "tide pace moon clicks").stdout, """\
+Top 2 closest prior studies (0.5*3-gram containment + 0.5*IDF-weighted token containment):
+  0.3750 (3g=0.0000, tok=0.7500)  theories/current/tide-pace.md  |  Tide and pace
+  0.1250 (3g=0.0000, tok=0.2500)  theories/failed/moon.md  |  Moon phase
+""")
+        self.assertEqual(self.run_tool("--query", "theories/current/tide-pace.md").stdout, """\
+Top 2 closest prior studies (0.7*3-gram Jaccard + 0.3*token Jaccard):
+  0.0600 (3g=0.0000, tok=0.2000)  theories/failed/moon.md  |  Moon phase
+  0.0200 (3g=0.0000, tok=0.0667)  theories/failed/order.md  |  Order of forms
+""")
 
 
 if __name__ == "__main__":

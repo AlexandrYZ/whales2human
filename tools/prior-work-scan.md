@@ -33,7 +33,7 @@ python3 -I tools/pr_snapshot.py ../open-prs.json     # needs the network and `gh
 python3 -I tools/prior_work_scan.py --query path/to/my-plan.md --plans --prs ../open-prs.json
 ```
 
-- `--plans` reads the files under `experiments/` named `plan.md`, `plan-2.md` or `something-plan.md`.
+- `--plans` reads the files under `experiments/` named `plan.md`, `plan-2.md`, `something-plan.md` and the like ([exact rule](prior-plans/README.md#which-files-count-as-plans)).
 - `--prs FILE` reads titles and plans of the open pull requests from the snapshot. The first lines say how many were searched, when the snapshot was made, and whether it is missing, old or incomplete.
 - There is one list each for studies with a page, studies with only a plan, and open requests. A study stands there once with its plans and open requests. Different IDs inside it are shown.
 - Use your plan as the query where you can. It found the earlier study in 57 of 91 cases, its heading alone in 34 ([test](prior-plans/README.md)).

@@ -6,6 +6,21 @@
 
 This tests a tool. It says nothing about whales.
 
+## Which files count as plans
+
+The name of a file under `experiments/` has to match `(?:.+[-_])?plan(?:[-_]?\d+)?\.md` as a whole, in any case of letters. At `7114388b01`:
+
+| Name | Files |
+| --- | ---: |
+| `plan.md`, 23 of them `PLAN.md` | 2,791 |
+| `something-plan.md` | 3,649 |
+| `plan-2.md` and other numbers, one as `PLAN_50.md` | 50 |
+| `something_plan.md` | 12 |
+| `something-plan-2.md` | 1 |
+| **All** | **6,503** |
+
+The [plan](plan.md) had listed three patterns and not the rule. The maintainer [saw](https://github.com/DenisSergeevitch/whales2human/pull/5262) that they give 6,463 files, or 6,489 with every number after `plan-`. The other 14 have an underscore or a number after a longer name. The rule stood in the program before anything was scored and has not changed.
+
 ## What was measured
 
 [measure.py](measure.py) took each plan and the first link in it that leads to another study. That study is called the parent. The query was the plan of the child without links, IDs, names and paths. **Found** means that the parent is among the first eight. 146 plans link first to a study that has only plans. No parent and no folder was used twice, which left 91. From the 2,971 plans that link first to a study with a page 150 were drawn. [Every pair with its places](pairs.csv), [output](measure.txt).

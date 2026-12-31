@@ -57,3 +57,7 @@ Short queries, the open pull requests of the day and the running time are report
 ## Seen before this plan
 
 The counts above, the file names and how plans link to pages. No rank and no search result of the new or the old search on these cases.
+
+## Added on 31 December 2026, after the score
+
+The exact rule for the names of plans is `(?:.+[-_])?plan(?:[-_]?\d+)?\.md`, in any case of letters. It gives the 6,503 files above, the three patterns in the text give 6,463. The maintainer asked for it. [Counts by name](README.md#which-files-count-as-plans).
