@@ -39,6 +39,13 @@ for line, row in enumerate(csv.DictReader(raw.decode().splitlines()), 2):
         stats['restored'] += 1
     sections[row['Tag'], row['REC']].append((times[0], line, row['Focal'], times, n))
 
+flagged = set()
+if '--screen' in sys.argv:
+    faults = (Path(__file__).resolve().parents[1] / 's19a-rows' / 'rows.csv').read_bytes()
+    if hashlib.sha256(faults).hexdigest() != 'cc8a588baa38900467b28ee3a0ca0a633abcd31f4bc0b908f520e7aeaf8e0494':
+        raise ValueError("Expected T-4592 row list")
+    flagged = {int(r['line']) for r in csv.DictReader(faults.decode().splitlines())}
+
 groups = defaultdict(list)
 for (tag, rec), calls in sections.items():
     previous = None
@@ -69,6 +76,9 @@ for (tag, rec), calls in sections.items():
         _, a, k = max(choices)
         if k < 3:
             stats['short'] += 1
+            continue
+        if flagged.intersection((p[0], a, line)):
+            stats['flagged'] += 1
             continue
         stats['used'] += 1
         groups[tag, rec].append((t, k, n != 5, prior_run, line))
