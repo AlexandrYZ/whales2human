@@ -6,6 +6,8 @@
 
 A [boundary-free click check](clicks.md) recovers the eleven listed partners, including after dropping any one additional reference click. Reordering nearby gaps still gives a match for seven links.
 
+A [forecast from earlier starts](forecast.md) improves by 0.081 bits on the reference labels. Predicting against the joiner and predicting against the most recent class give identical probabilities in 50 of 52 cases. The other two are on one date. Changing either of those uncertain outcomes alone can reverse the gain.
+
 ## What changed
 
 One source starts a series of clicks. A second starts within one second. At that cutoff forecast which class starts the next series in the following 15 seconds. W is the reference tag wearer. C is *any* other annotated source, potentially a third whale. Compare C's observed fraction minus its [end-aware clock](../../theories/failed/joiner-duration-opportunity.md) expectation when C joined with that same residual when W joined. A negative contrast means C is relatively less likely to start next after joining. The clock uses earlier activity, including ends of ongoing calls that can occur after issue. This first check keeps that retrospective forecast fixed.
@@ -40,12 +42,16 @@ out=$(mktemp -d)
 python3 -IB -W error "$e/test.py"
 python3 -IB -W error "$e/run.py" "$D" "$out"
 python3 -IB -W error "$e/verify.py" "$D" "$out"
-for f in contrasts endpoints links leverage subsets shifts segments
+python3 -IB -W error "$e/clicks.py" "$D" "$out"
+python3 -IB -W error "$e/check_clicks.py" "$D" "$out"
+python3 -IB -W error "$e/forecast.py" "$D" "$out"
+python3 -IB -W error "$e/check_forecast.py" "$D" "$out"
+for f in contrasts endpoints links leverage subsets shifts segments queries identity identity-score fits issued forecast single-credit
 do
   cmp "$out/$f.csv" "$e/$f.csv" || exit 1
 done
 ```
 
-Expected 52 endpoints, 120 contrast rows, 2,048 choices and 128 clock segments. Nine synthetic checks exercise cutoffs, missing labels and a changed future. The independent program uses the same parent probabilities and reference locators. It reinterprets the original tables with fractions, recomputes endpoint candidates and checks all subsets plus endpoints and interiors of clock intervals. No independent biological replication.
+Expected 52 endpoints, 120 contrast rows, 2,048 choices and 128 clock segments. Nine synthetic checks exercise cutoffs, missing labels and a changed future. The independent program uses the same parent probabilities and reference locators. It reinterprets the original tables with fractions, recomputes endpoint candidates and checks all subsets plus endpoints and interiors of clock intervals. The click check covers 52 queries, eleven links, 56 single deletions and 931 decoys. The forecast check covers 104 predictions, 120 summary rows and 1,024 binary completions per fit. Compare all fourteen files. No independent biological replication.
 
 Field data by the Dominica Sperm Whale Project. Retagged S19A by Assayag, Gero, Paradise and Diamant (2026), aab40e2, link only. [#3074](../../tools/coda-pairs.md) links by @lemonleks, [#5019](https://github.com/DenisSergeevitch/whales2human/pull/5019) shared marks by @egbred following [#2524](https://github.com/DenisSergeevitch/whales2human/pull/2524). Source-line locators and derived scores only.
