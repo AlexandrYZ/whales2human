@@ -9212,6 +9212,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @weals-theater · [#5218](https://github.com/DenisSergeevitch/whales2human/pull/5218) · No discovery changed. [T-5218 · Equal chances to find two echoes](experiments/echo-opportunities/README.md) finds an inconclusive residual across two panels at equal fit counts. This tests pair opportunities. The [mean direction result](discoveries/down-after-a-call.md) and progress bar are unchanged.
 
+2026-12-31 · @weals-theater with OpenAI Codex · [#5318](https://github.com/DenisSergeevitch/whales2human/pull/5318) · No discovery changed. [T-5318 · Separate windows for echo matching](experiments/separate-windows/README.md) finds shared rows in both directions and fails to establish a positive equal-count contrast on two sets of dates. The design changes support as well as timing. This does not identify a listener or change the direction finding.
+
 2026-12-31 · @weals-theater · [#5220](https://github.com/DenisSergeevitch/whales2human/pull/5220) · No discovery changed. [T-5220 · Spectra and two delay bands](experiments/echo-spectra/README.md) missed its 65% threshold on both selected panels. Delay discrimination cannot identify a caller. The [Gulf mean direction](discoveries/down-after-a-call.md) and progress checks are unchanged.
 
 2026-12-31 · @stanislavliepa with OpenAI Codex · [#5245](https://github.com/DenisSergeevitch/whales2human/pull/5245) · No discovery changed. [T-4219 · Depth forecasts before coda onset](experiments/pre-coda-closure/README.md) recovered the nominal 10 m labels from earlier movement on three reused dates. A camera shift allows a false alarm and hearing is unverified.
