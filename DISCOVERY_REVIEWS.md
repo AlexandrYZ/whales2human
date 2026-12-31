@@ -24,6 +24,8 @@
 
 # Discovery review history
 
+2026-12-31 · T-1979 · @SeiOkami with Codex · [#5287](https://github.com/DenisSergeevitch/whales2human/pull/5287) · No discovery changed. The [pace label-window audit](experiments/recheck-california-pace-label-window/README.md) holds two forecasts fixed on 189 reused tracks. The own-history advantage increases by 0.018004 squared log interval with the whole-record target. Missing next-minute labels leave the all-issued contrast unresolved. The parent result describes same-file likeness.
+
 2026-12-29 · @loglapa with Codex · [#5053](https://github.com/DenisSergeevitch/whales2human/pull/5053) · No discovery changed. The [paired-tag review](experiments/kw-dtag.md) in [#1949](https://github.com/DenisSergeevitch/whales2human/pull/1949) now distinguishes two species. The overlap counts and eligibility are unchanged.
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4635](https://github.com/DenisSergeevitch/whales2human/pull/4635) · No discovery changed. [Reader 2 follow-up coverage](experiments/w01-r2-coverage/README.md) gives 3/0 late clicks with Reader 2 and 3/3 in identical one-second windows. The published T-4515 tables still have zero matched peers, so the Hawaiian test remains underpowered.
 

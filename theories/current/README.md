@@ -40,6 +40,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Is my comparison with chance fair, and could my test see an effect? | [Chance, ranges and power](chance-summary.md) |
 | Who made this coda, and how far can the caller label be trusted? | [Caller labels](caller-label-summary.md) |
 | Does click pace change when a companion is detected or lost? | [Within-track switches at Blake Escarpment](crowd-pace-switches.md) · Inconclusive against stable-company triples. |
+| Does companion pace help with separately measured follow-up? | [T-1979 · California pace window](california-pace-window.md) · [#5287](https://github.com/DenisSergeevitch/whales2human/pull/5287). The whole-record target added 0.018004 to the own-history advantage on 189 reused tracks. Test incremental gain on independently tracked recordings. |
 | Can a coda tell the whale, the family, the clan or the sea? | [Whale, unit, clan or sea](who-from-coda-summary.md) |
 | Does a male's slow click tell anything about other whales, or about his own next move? | [Male slow clicks](slow-click-summary.md) |
 | Is the timing error in a repeated coda fixed in milliseconds or in percent? | [Timing error](timing-error-guide.md) · [#4032](https://github.com/DenisSergeevitch/whales2human/pull/4032) |
