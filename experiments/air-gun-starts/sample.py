@@ -30,11 +30,17 @@ def rows(name):
         return list(csv.DictReader(f))
 
 
-def make():
+def by_recording():
+    """The minutes of each recording, and whether one has a loud whale, none has any, or neither"""
     by = {}
     for r in rows("minutes.csv.gz"):
         by.setdefault((r["station"], r["day"], r["clock"], int(r["place"])), []).append(r)
     kinds = {k: "loud" if any(r["whale"] and float(r["whale"]) >= float(r["sea"]) + s.LOUD for r in v) else "none" if not any(r["whale"] for r in v) else "" for k, v in by.items()}
+    return by, kinds
+
+
+def make():
+    by, kinds = by_recording()
     short = {(h["station"], h["day"], h["clock"]): names for _, (h, names) in wide.jobs(s.STATIONS)}
     long = {(h["station"], h["day"], h["clock"]): names for _, (h, names, *_) in loud.jobs(s.STATIONS, None)}
     rng, out = np.random.default_rng([s.SEED, 7]), []
@@ -63,18 +69,17 @@ def same(what, here, there):
 
 
 def main():
-    minutes, short, held = {}, {(r["station"], r["day"], r["clock"], r["place"]): r for r in rows("wide.csv")}, {}
-    for r in rows("minutes.csv.gz"):
-        minutes.setdefault((r["station"], r["day"], r["clock"], r["place"]), []).append([float(r["background"]), float(r["whale"]) if r["whale"] else None])
+    (minutes, kinds), short, held = by_recording(), {(r["station"], r["day"], r["clock"], int(r["place"])): r for r in rows("wide.csv")}, {}
     g.a.fetch = held.__getitem__  # nothing else can be read
     text = lambda *v: ["" if x is None else str(x) for x in v]
     for r in rows("sample.csv"):
         for k in ("long", "short"):
             raw = urllib.request.urlopen(r[k + "_url"], timeout=300).read()
-            if hashlib.sha256(raw).hexdigest() != r[k + "_sha256"] or len(raw) != int(r[k + "_bytes"]):
+            if hashlib.sha256(raw).hexdigest() != r[k + "_sha256"] or len(raw) != int(r[k + "_bytes"]) or f"/{urllib.parse.quote(r[k + '_name'])}?" not in r[k + "_url"]:
                 raise SystemExit(f"{r[k + '_url']} is not the file of sample.csv")
             held[r[k + "_name"]] = raw
-        name, key = r["long_name"], (r["station"], r["day"], r["clock"], r["place"])
+        name, key = r["long_name"], (r["station"], r["day"], r["clock"], int(r["place"]))
+        same(f"{name}, loud whale or none", kinds.get(key), r["whale"])
         recorder, _, stamp, _ = name.split("/")[-1].split(".")
         day, clock = f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}", stamp[9:15]
         x = g.work((r["station"], day, name))
@@ -87,7 +92,7 @@ def main():
         for i, w in enumerate(g.pieces(t)):
             floor, found = loud.background(t[w], env[w]), loud.whale(t[w], env[w], g.number(name) + i)
             here.append([round(loud.db(floor), 2), round(loud.db(floor) + loud.strongest(found[1]), 2) if found else None])
-        same(f"{name}, the minutes", here, minutes[key])
+        same(f"{name}, the minutes", here, [[float(m["background"]), float(m["whale"]) if m["whale"] else None] for m in minutes[key]])
         same(f"{r['short_name']}", text(*wide.ear(r["short_name"])), [short[key][c] for c in ("clicks", "deep", "leak", "background")])
         held.clear()
         print(
