@@ -488,11 +488,11 @@ def last(r):
 
 def differ(rerun, plain, new, again):
     """Pairs of lines that differ, without the lines that differ between the two runs on the published table as well"""
-    pairs, (a, b, c), times = [], (rerun.texts(r) for r in (plain, new, again)), again.get("times")
+    pairs, (a, b, c), times = [], (rerun.texts(r) for r in (plain, new, again)), again.get("times", {})
     for name in sorted({*a, *b}):
         x, y, z = (rerun.lines(flat(t.get(name, ""))) for t in (a, b, c))
-        if times:
-            x, y, z = ([untimed(rerun, line, times) for line in side] for side in (x, y, z))
+        if name in times:
+            x, y, z = (untimed(rerun, side, times[name]) for side in (x, y, z))
         if len(x) == len(y) == len(z):
             pairs += [(p, q) for p, q, r in zip(x, y, z) if p != q and p == r]
             continue
@@ -540,20 +540,40 @@ def back(rerun, first, again, now):
     return True
 
 
-def timed(rerun, p, q):
+def timed(rerun, p, q, most):
     """The places of the running times among the numbers of a line, if the two runs on the published table differ there by nothing else. In the second, with
-    the fast clock, a running time is some ten times as long"""
-    numbers = [*zip(*([float(n) for n in rerun.NUMBER.findall(line)] for line in (p, q)))]
-    named = re.search(r"(?i)(?<![a-z])(s|secs?|seconds?|ms|mins?|minutes?|h|hours?|took|elapsed|runtime|time)(?![a-z])", p.replace("_", " "))
-    if named and shape(rerun, p) == shape(rerun, q) and all(u == v or u == 0 < v or u and 2 <= v / u <= 40 for u, v in numbers):
-        return {n for n, (u, v) in enumerate(numbers) if u != v}
-    return set()
+    the fast clock, a running time is some ten times as long. most: the seconds that the two runs took by the clock that the program saw. No running time in
+    them is longer, but for the rounding of its last digit"""
+    numbers = [*zip(*(rerun.NUMBER.findall(line) for line in (p, q)))]
+    units = re.findall(r"(?i)(?<![a-z])(s|secs?|seconds?|ms|mins?|minutes?|h|hours?|took|elapsed|runtime|time)(?![a-z])", p.replace("_", " "))
+
+    def fits(two):
+        u, v = map(float, two)
+        return (0 == u < v or 0 < 2 * u <= v <= 40 * u) and all(float(n) <= s * (1000 if "ms" in units else 1) + 10 ** -len(n.partition(".")[2]) for n, s in zip(two, most))
+    places = {n for n, two in enumerate(numbers) if float(two[0]) != float(two[1])}
+    return places if units and shape(rerun, p) == shape(rerun, q) and all(fits(numbers[n]) for n in places) else set()
 
 
-def untimed(rerun, line, times):
-    """The line without its running times. The places are known by what the line says, so the rest of it can still be compared"""
-    places, n = times.get(shape(rerun, line)), itertools.count()
-    return rerun.NUMBER.sub(lambda m: "…" if next(n) in places else m[0], line) if places else line
+def by_wording(rerun, lines):
+    """The numbers of the lines, those together that say the same but for a number or a verdict"""
+    found = collections.defaultdict(list)
+    for n, line in enumerate(lines):
+        found[shape(rerun, line)].append(n)
+    return found
+
+
+def untimed(rerun, lines, times):
+    """The lines of a file without its running times. times: by what a line says, the places of the running times in the first line that says so, in the second
+    and so on. If there are more of these lines here, or fewer, nobody knows which is which. Then they lose only what is a running time in every one"""
+    lines, found = [*lines], by_wording(rerun, lines)
+    for says, places in times.items():
+        here = found[says]
+        if len(places) != len(here):
+            places = [set.intersection(*places)] * len(here)
+        for n, now in zip(here, places):
+            place = itertools.count()
+            lines[n] = rerun.NUMBER.sub(lambda m: "…" if next(place) in now else m[0], lines[n])
+    return lines
 
 
 def words(rerun, line):
@@ -608,15 +628,22 @@ def compared(rerun, plain, again):
     """What two runs on the published table show about the comparison: notes for the report, and the reasons why a fault that changes nothing is not settled"""
     both, notes, doubts = {*rerun.texts(plain)} & {*rerun.texts(again)}, [], []               # the files that both wrote. "" is what they printed
     first, second = ({**r, "files": {n: x for n, x in r["files"].items() if rerun.TEMP.sub("tmp", n) in both}} for r in (plain, again))
-    apart, times = differ(rerun, first, second, first), collections.defaultdict(set)           # all lines there that are not the same in the two
-    for two in apart:
-        times[shape(rerun, two[0])] |= timed(rerun, *two)
-    again["times"] = times = {line: places for line, places in times.items() if places}
+    times, left, most, theirs = {}, [], (plain["seconds"], 10 * again["seconds"]), rerun.texts(second)
+    for name, text in rerun.texts(first).items():
+        x, z = (rerun.lines(flat(t)) for t in (text, theirs[name]))
+        if x != z:
+            others = by_wording(rerun, z)
+            for says, here in by_wording(rerun, x).items():
+                if any(places := [timed(rerun, x[n], z[k], most) for n, k in zip(here, others[says])]):
+                    times.setdefault(name, {})[says] = places
+                    left += [x[n].strip() for n, now in zip(here, places) if now]
+    again["times"] = times
     chance = differ(rerun, first, second, first | dict(times=times))
     if sum(line.strip() != "" for x in rerun.texts(first).values() for line in rerun.lines(flat(x))) <= sum(p.strip() != "" for p, _ in chance):
         sys.exit("The program prints nothing, and writes nothing to a file that Python opens, that is the same in two runs. So there is nothing to compare. Nothing was tried.")
-    if left := len(apart) - len(chance):
-        notes.append(f"Running times are left out, here in {left} line{'s' * (left > 1)}.")
+    if left:
+        some = [*{shape(rerun, line): cut(line, line)[0] for line in reversed(left)}.values()][::-1]
+        notes.append(f"Running times are left out, here in {len(left)} line{'s' * (len(left) > 1)}: {'; '.join(some[:3])}{'; and others' * (len(some) > 3)}")
     if chance:
         doubts.append("{} of its lines differ between two runs on the published table, and not as a running time does. They are left out:\n      {}\n   -> {}\n"
                       "      Do: give the program a fixed seed, or leave the time of day out, and try again".format(len(chance), *cut(*chance[0])))

@@ -198,14 +198,27 @@ class TheComparison(unittest.TestCase):
 
     def test_a_running_time_is_ten_times_as_long_with_the_fast_clock(self):
         for p, q, places in (("took 0.35 s", "took 3.42 s", {0}), ("elapsed_s: 0.0", "elapsed_s: 0.3", {0}), ("8 tags in 1.2 seconds", "8 tags in 13 seconds", {1}),
-                             ("p = 0.03", "p = 0.3", set()), ("gap 1.2 s", "gap 1.3 s", set()), ("p = 0.03 in 2 s", "p = 0.04 in 20 s", set()),
+                             ("p = 0.03", "p = 0.3", set()), ("gap 1.2 s", "gap 1.3 s", set()), ("gap 0.1 s", "gap 4.5 s", set()), ("p = 0.03 in 2 s", "p = 0.04 in 20 s", set()),
                              ("took 2 s", "took 2 s, slow", set()), ("shift 0 s", "shift -3 s", set())):
             with self.subTest(p):
-                self.assertEqual(t.timed(RERUN, p, q), places)
+                self.assertEqual(t.timed(RERUN, p, q, (2, 20)), places)
+
+    def test_a_running_time_is_no_longer_than_the_run(self):
+        for p, q, places in (("0.2 s", "1.9 s", {0}), ("0.3 s", "2.1 s", {0}), ("1 s", "3 s", {0}), ("190 ms", "1900 ms", {0}), ("0.4 s", "1.9 s", set()),
+                             ("0.2 s", "2.2 s", set()), ("205.4 s", "890.1 s", set()), ("240 ms", "1900 ms", set()), ("190 s", "1900 s", set())):
+            with self.subTest(p):                                  # a run of 0.2 s, and 2 s by the fast clock
+                self.assertEqual(t.timed(RERUN, p, q, (.2, 2)), places)
 
     def test_the_rest_of_a_line_with_a_running_time_is_compared(self):
-        times = {t.shape(RERUN, "8 tags in 1.2 seconds, held"): {1}}
-        self.assertEqual([t.untimed(RERUN, line, times) for line in ("9 tags in 14 seconds, failed", "9 dates in 14 seconds")], ["9 tags in … seconds, failed", "9 dates in 14 seconds"])
+        times = {t.shape(RERUN, "8 tags in 1.2 seconds, held"): [{1}]}
+        self.assertEqual(t.untimed(RERUN, ["9 tags in 14 seconds, failed", "9 dates in 14 seconds"], times), ["9 tags in … seconds, failed", "9 dates in 14 seconds"])
+
+    def test_another_line_that_says_the_same_keeps_its_number(self):
+        for places, lines, rest in (([set(), {0}], ["3 rows", "8.5 s", "0.1 s"], ["3 rows", "8.5 s", "… s"]), ([{0}, set()], ["0.1 s", "a line more", "8.5 s"], ["… s", "a line more", "8.5 s"]),
+                                    ([set(), {0}], ["8.5 s", "9.5 s", "0.1 s"], ["8.5 s", "9.5 s", "0.1 s"]), ([set(), {0}], ["8.5 s"], ["8.5 s"]),
+                                    ([{0}, {0}], ["0.1 s", "0.2 s", "0.1 s"], ["… s"] * 3), ([{0, 1}, {1}], ["0.1 s"], ["0.1 s"]), ([{0}], [], [])):
+            with self.subTest(places=places, lines=lines):         # with a line more or less nobody knows which of them is the running time
+                self.assertEqual(t.untimed(RERUN, lines, {"# s": places}), rest)
 
     def test_a_line_more_does_not_move_the_others(self):
         self.assertEqual(self.compare("a 1\nb 2\n", "new\na 1\nb 2\n", "a 1\nb 2\n"), [("", "new")])
@@ -588,7 +601,7 @@ time.sleep(.1 if len({r["Date"] for r in rows}) == 3 else .3)
 print(len(rows), "codas")
 print(f"took {perf_counter() - began:.1f} s, {(time.time() - start) / 60:.3f} min")
 """), self.table)
-        self.assertIn("NOTE: Running times are left out, here in 1 line.", text)
+        self.assertRegex(text, r"NOTE: Running times are left out, here in 1 line: took 0\.\d s, 0\.\d{3} min\n")
         self.assertTrue(answer_faults.answered("coda-two-dates", text))
 
     def test_a_result_beside_a_running_time_is_compared(self):
@@ -602,6 +615,40 @@ print(f"{days} days in {time.time() - start:.3f} s")
 """ + more), self.table)
             self.assertIn("      3 days in … s\n   -> 2 days in … s\n", text)
             self.assertNotIn("Settled", text)
+
+    def test_a_result_that_says_the_same_as_a_running_time_is_compared(self):
+        """The case of the third review of #5294. Before, one running time took the numbers out of every line of the same wording, and the fault was called settled"""
+        begins = """
+import json, time
+start, rows = time.time(), list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))
+print(len(rows), "rows")
+days = len({r["Date"] for r in rows})
+mean = f"{sum(float(r['Duration']) for r in rows) / days:.3f} s"
+time.sleep(.02)
+took, out = f"{time.time() - start:.3f} s", Path(sys.argv[2])
+"""
+        plain = "in 1 line\n      1.333 s\n   -> 2.000 s\n"
+        for ends, times, change in (("print(mean)\nprint(took)", 1, plain), ("print(took)\nprint(mean)", 1, plain), ("print(took)\nout.write_text(mean)", 1, plain),
+                                    ("print(mean)\nout.write_text(took)", 1, plain), ("print(took)\nout.write_text(mean + '\\n' + took)", 2, plain),
+                                    ("out.write_text(json.dumps([dict(value=mean), dict(value=took)]))", 1, 'in 1 line\n      [0].value: "1.333 s"\n   -> [0].value: "2.000 s"\n'),
+                                    ("print(mean)\nprint(took)\nif days < 3: print('1 s')", 1, "in 3 lines\n      1.333 s\n   -> 2.000 s\n")):       # the running time stays in
+            with self.subTest(ends):
+                text = self.main("--only", "coda-two-dates", self.program(begins + ends), self.table, "{out}/out.txt")
+                self.assertRegex(text, rf'NOTE: Running times are left out, here in {times} lines?: (\[1\]\.value: ")?0\.\d{{3}} s"?\n')
+                self.assertIn(change, text)
+                self.assertFalse(answer_faults.answered("coda-two-dates", text))
+
+    def test_a_result_that_is_longer_than_the_run_is_no_running_time(self):
+        """In the second run, which the program here knows by the fast clock, the result is another one, as if it were drawn without a fixed seed"""
+        text = self.main("--only", "coda-two-dates", self.program("""
+import time
+start, rows = time.time(), list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))
+time.sleep(.05)
+print(len(rows), "rows")
+print("gap", 90 if time.time() - start > .4 else 40, "s")
+"""), self.table)
+        self.assertIn("Because 1 of its lines differ between two runs on the published table, and not as a running time does. They are left out:\n      gap 40 s\n   -> gap 90 s", text)
+        self.assertFalse(answer_faults.answered("coda-two-dates", text))
 
     def test_what_changes_by_itself_settles_nothing(self):
         """Where a line differs from run to run the tool cannot see a repair in it. Before, the fault was called settled all the same"""

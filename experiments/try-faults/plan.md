@@ -142,3 +142,14 @@ I also asked again which table makes the change in the twelve commands, and comp
 - [The tests](../../tools/test_try_faults.py) run the program of the review with a last run that leaves the file, with one that writes other numbers, with a random number in place of the running time, and with a file that has nothing but a random number. The tool as it was reviewed calls all four restored.
 
 **No answer of the trial can change,** because this comparison comes after them. Seven of the 124 commands write files outside `{out}` (40, 45, 52, 55, 92, 93 and 105). I ran these again. The answers are the same, and all their files are as after the first run.
+
+## After the third review
+
+*31 December 2026, 16:35 UTC.* [The third review](https://github.com/DenisSergeevitch/whales2human/pull/5294#pullrequestreview-6576226421) by @DenisSergeevitch found a false "settled". A program prints `3933 rows`, then `205.432 s`, the length of all codas together divided by the number of dates, and `0.1 s`, its running time. With one form for every date the second line says `264.126 s`. The tool knew a running time only by what its line says without the numbers. So it took the number out of both lines that say `s`, and of such lines in any other file of the program too. I ran this program on the published table, and the tool did call the fault settled.
+
+- **A running time now belongs to its line.** The tool remembers the file, and which of the lines that read the same it is. If a repaired table gives more or fewer of these lines, the number stays in, unless all of them are running times.
+- **And it is no longer than the run.** When I read this part again I found a second way to the same mistake. A result in seconds that is drawn without a fixed seed, say 40 s in the first run and 90 s in the second, passed for a running time as well, though the program was done in a tenth of a second. Now it is a line that changes by itself, and that leaves the faults open.
+- **The report shows what it took for running times,** one line for each wording, three at most. A number without a seed can still grow like a running time by chance, and only a reader can see that.
+- [The tests](../../tools/test_try_faults.py) run the program of the review in seven forms, among them with both orders of the lines, with result and running time in two files or in one JSON file, and with a line more after the repair. Another one draws the 40 and the 90 seconds. The tool as it was reviewed calls the fault settled in seven of these eight, and now in none.
+
+**No answer of the trial changes.** In the last pass only commands 102 and 103 printed running times. I ran both again, and they give the same answers from the same numbers. Command 110, which has no answer, still has none.
