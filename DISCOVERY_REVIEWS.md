@@ -1696,6 +1696,8 @@ Reviewed 2026-12-26 in [#3238](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @Serouce · [#5229](https://github.com/DenisSergeevitch/whales2human/pull/5229) · No discovery changed. [T-5229](theories/current/unmarked-blake.md) found sound in 87/90 searches vs 24 by local pace on fresh Blake files. Only three fresh cases cleared the isolation guard. A waveform match cannot identify a missed emission or a listener response.
 
+2026-12-31 · @storozhukkk with OpenAI Codex · [#5322](https://github.com/DenisSergeevitch/whales2human/pull/5322) · No discovery changed. [T-5229](experiments/blake-echo-audit/README.md) found two possible duplicate arrivals among 22 witness hits on reused recordings. A delay and direction match leaves the reflection path unverified.
+
 2026-12-29 · @raphaelorlev with OpenAI Codex · [#4683](https://github.com/DenisSergeevitch/whales2human/pull/4683) · No discovery changed. [Earlier alignment](theories/current/gap-sound.md) located pulses in selected recording gaps. Only one probe was in a coda gap and its direction failed. Both unlisted candidates lost directional support [one sample later](experiments/gap-sound/adjacent.txt). No response or new progress check follows.
 
 *Reviewed 2026-12-23 in [#2164](https://github.com/DenisSergeevitch/whales2human/pull/2164). No discovery changed and the progress bar is unchanged. [Groups of females before and after a large whale](theories/failed/gulf-males.md): in the Gulf of Mexico groups are heard as much in the day after a presumed adult male as in the day before, 1.06 (0.89 to 1.27) on 168 cases, plan public before the score. Labels made from click rhythm without the clock agree. An excess in the first hours was mostly the beginning of the group's own visit.*
