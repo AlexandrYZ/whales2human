@@ -13039,6 +13039,12 @@ verification and date-plus-name verification. No manual selection.
 
 [T-5045 · Forecast the time and direction of a later pulse](first-front-clock/README.md) · [Decision rule](first-front-clock/plan.md) · [Failed forecast](../theories/failed/first-front-clock.md) · [#5045](https://github.com/DenisSergeevitch/whales2human/pull/5045).
 
+[T-5353 · Two rhythms and another tag’s clock](tag-clock/README.md) · [Plan](tag-clock/plan.md) · [#5353](https://github.com/DenisSergeevitch/whales2human/pull/5353). Search the timing lists from original audio, check 71 windows and compare all local four-pulse rows. Supply the [pinned files](tag-clock/inputs.sha256) locally.
+
+```sh
+python3 -IB experiments/tag-clock/check.py audio s19a.csv clall.txt s01.csv
+```
+
 [One speaker, four hydrophones](mirror-angle/README.md) · [pressure-only votes](mirror-angle/echo.py) · [voltage check](mirror-angle/truth.py). The omitted receiver test missed 24 of 40 measurable gaps on the last playback.
 
 [Results and exact replay](pulse-path.md#replay) · [Plans and failures](pulse-path-plan.md)
