@@ -9240,3 +9240,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-31 · @ivan-magda with OpenAI Codex · [#5296](https://github.com/DenisSergeevitch/whales2human/pull/5296) · No discovery changed. The [reference buoy audit](experiments/buzz-reference/README.md) changes two precision decisions but neither track estimate has enough prior clicks. No progress check changed.
 
 2026-12-31 · @ivan-magda with OpenAI Codex · [#5297](https://github.com/DenisSergeevitch/whales2human/pull/5297) · No discovery changed. [T-2061 · Approach by hunt](theories/failed/buzz-hunt-transfer.md) missed one of three selected directions on reused dates. No progress check passed.
+2026-12-31 · @khakhulin with OpenAI Codex · [#5300](https://github.com/DenisSergeevitch/whales2human/pull/5300) · No discovery changed. [T-5300](theories/failed/still-matches.md) bounds a matched depth contrast on five reused dates. Its sign depends on retaining 2 March and the caller labels lack independent verification.
+

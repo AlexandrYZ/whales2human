@@ -33,3 +33,5 @@ This is an exploratory loss on reused data. A [caller label](../current/caller-l
 ## Could a learned correction help?
 
 [On these same six dates](../../experiments/still-median/README.md), [#5242](https://github.com/DenisSergeevitch/whales2human/pull/5242) allowed a shift either way. For 38 other-labelled calls, median corrections learned from other dates reduced error from 2.495 m to 2.321 m using other-labelled examples alone and to 2.287 m pooling both labels. The label failed to beat pooling. The ordering reversed on 23 stricter cases.
+
+[T-5300 · Reselecting both labels](still-matches.md) · With the same number of pairs per tag and no larger total mismatch in prior trend, depth or time on each tag, the smallest relative difference was +1.064 m. The larger upward contribution in [#5240](../../experiments/depth-components/) could reverse. Without 2 March even the total could change sign (minimum −0.915 m). The original step forecast stays unchanged.
