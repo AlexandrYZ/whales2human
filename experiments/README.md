@@ -63174,6 +63174,9 @@ Each prints the [same JSON summary](recheck-pacific-identity-placement/results.j
 ## Identity near
 
 [T-1334 · Pacific identity codebook](recheck-pacific-identity-codebook/README.md) · @SeiOkami · [#5346](https://github.com/DenisSergeevitch/whales2human/pull/5346). The held-out catalogue label comparison and two independent replay commands use the single pinned S02 v2 CSV.
+
+[T-1334 · Early Pacific markers](pacific-prefix/README.md) · @Billibonk with OpenAI Codex · [#5444](https://github.com/DenisSergeevitch/whales2human/pull/5444). [Plan](pacific-prefix/plan.md) and three Python 3.12 commands for a forecast of later ordinary forms from S02 and the S20 clock join. [Failed across areas](../theories/failed/pacific-prefix.md).
+
 [Finding](../theories/current/identity-near.md) · [plan](identity-near-plan.md). Needs Python 3.10 or later with NumPy and `rdata`, and `pacific_coda_data.csv` and `Figure4_Data.RData` from
 [S02](../SOURCES.md#s02-pacific-codas). Run from the repository root with both files in `$D`.
 
