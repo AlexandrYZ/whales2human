@@ -3,8 +3,9 @@
 python3 beside.py turn [development]      the share of the loud whales with shots that would have to be false, or missed, until the answer falls
 python3 beside.py picture [development]   starts.png and starts-steps.csv: the share of the minutes with a whale for each 20 minutes round a start
 python3 beside.py least                   after the count: the smallest loss that the same rule would rule out, with all corrections at once
-python3 beside.py without                 after the count: the same with each week, station and season left out
-python3 beside.py second                  after the count: the second ear of wide.py at each station and in each season
+python3 beside.py without                 after the count: the same with each week, station and season left out, by itself and with all corrections at once
+python3 beside.py equal                   after the count: each station counts the same, whatever its number of starts
+python3 beside.py second                  after the count: the second ear of wide.py at each station and in each season, and without it
 python3 beside.py level                   after the count: the starts by how loud the shots are at the recorder, 40 to 160 Hz, in four quarters
 python3 beside.py each                    starts-each.csv: one row for each of the 355 starts
 python3 beside.py readers FILE            looks.csv of look.py: do the readers take a loud whale for one as often with shots as before? By single pictures and within weeks
@@ -56,20 +57,77 @@ def least():
         print(f"a loss of {loss:3.0%}: {'ruled out' if plain else 'open'} by itself, {'ruled out' if hard else 'open'} with all corrections")
 
 
+def laid(look):
+    """Of the six whales laid into both sides of a start, how many count before it and after it. The starts in the order of `sides`."""
+    at = {}
+    with open(s.HERE / "laid.csv") as f:
+        for r in csv.DictReader(f):
+            row = [r[c] != "" and float(r[c]) >= float(r["sea"]) + s.LOUD for c in ("before", "after")]
+            at.setdefault((r["station"], r["day"], int(r["clock"][:2]) * 3 + int(r["clock"][2:4]) // 20), []).append(row)
+    out = []
+    for i, k, b in zip(look.part, look.kind, look.b):
+        if k > 0:
+            p = look.parts[i]
+            out.append(np.sum(at[p.station, datetime.date.fromordinal(p.day0 + int(b) // s.DAY).isoformat(), int(b) % s.DAY], axis=0))
+    return np.array(out)
+
+
+def above(off, on, week, like=None, false=(0.0, 0.0), shift=0.0):
+    """The second half of the rule, `says` in starts.py, as a number: by how many errors the share with shots stands above 80% of the one without. It takes 2.24."""
+    like = like or dict.fromkeys((None, *np.unique(week)), 1.0)
+    left = np.array([like[w] for w in np.unique(week)]) * s.without(on, week) - (1 - s.FIFTH) * s.without(off, week)
+    out = (like[None] * on.mean() - (1 - s.FIFTH) * off.mean() - false[1] - shift) / s.spread(left)
+    assert (out > s.Z) == s.says(off, on, week, like, false, shift)[1]
+    return out
+
+
 def without():
-    """The count by itself without each week, station and season: the difference, and whether the answer stands."""
+    """The count without each week, station and season, by itself and with all corrections worked out again on the starts that are left."""
     look = s.Look(s.stretches(s.STATIONS))
-    before, after, week, _ = sides(look)
-    off, on = before.mean(axis=1), after.mean(axis=1)
-    where = [look.parts[i] for i in look.part[look.kind > 0]]
+    w, start, rng, false = s.whales(look.parts), look.kind > 0, np.random.default_rng(s.SEED), s.feigned()[4]
+    before, after, week, known = sides(look)
+    off, on, n, every = before.mean(axis=1), after.mean(axis=1), laid(look), look.sides(w)[0][start]
+    days = np.array([np.subtract(*look.sides(w, s.turns(rng))[::-1])[start] for _ in range(4000)])  # the whales of other days, as in `turned`
+
+    def stands(keep):
+        """The errors above 80% by itself and with all corrections, and the answer if it must stand both ways."""
+        like = {x: float(np.divide(*n[keep & (week != x)].sum(axis=0))) for x in np.unique(week[keep])} | {None: float(np.divide(*n[keep].sum(axis=0)))}
+        shift = np.nanmean(days[:, keep], axis=1).mean() * off[keep].mean() / every[keep].mean()
+        assert not keep.all() or all(abs(like[k] - known[k]) < 1e-12 for k in known)
+        ways = [(off[keep], on[keep], week[keep], *more) for more in ((), (like, false, shift))]
+        return *(above(*x) for x in ways), s.answer(*(all(x) for x in zip(*(s.says(*x) for x in ways))))
+
+    tell = lambda x: f"{x[0]:.2f} errors by itself, {x[1]:.2f} with all corrections at once: {x[2]}"
+    print(f"By how many errors the share with shots stands above 80% of the share without them. The rule asks for {s.Z}, both ways.")
+    print("all starts:", tell(stands(np.full(len(off), True))))
+    where = [look.parts[i] for i in look.part[start]]
     for name, group in (("week", week), ("station", np.array([p.station for p in where])), ("season", np.array([s.SEASONS[p.season][0][:4] for p in where]))):
         out = []
         for x in np.unique(group):
-            keep = group != x
             label = f"that of {datetime.date.fromordinal(int(x) * 7)}" if name == "week" else str(x)
-            out.append((100 * (on - off)[keep].mean(), label, int((~keep).sum()), s.says(off[keep], on[keep], week[keep])[1]))
+            out.append((100 * (on - off)[group != x].mean(), label, int((group == x).sum()), stands(group != x)))
         low, high = min(out), max(out)
-        print(f"without one {name}: {low[0]:+.1f} (without {low[1]}, {low[2]} starts) to {high[0]:+.1f} points (without {high[1]}, {high[2]} starts). No loss of a fifth, by itself, in {sum(o[3] for o in out)} of {len(out)}")
+        print(f"\nwithout one {name}: {low[0]:+.1f} (without {low[1]}, {low[2]} starts) to {high[0]:+.1f} points (without {high[1]}, {high[2]} starts)")
+        for o in out if name != "week" else ():
+            print(f"without {o[1]}, {o[2]} starts: {o[0]:+.1f} points, {tell(o[3])}")
+        if name == "week":
+            print(f"no loss of a fifth in {sum(o[3][2] == 'no loss of a fifth' for o in out)} of {len(out)}, at least {min(o[3][0] for o in out):.2f} errors by itself and {min(o[3][1] for o in out):.2f} with all corrections at once")
+
+
+def equal():
+    """@cheack asked: what if each station counts the same? In points, and as the geometric mean of the four relative changes."""
+    look = s.Look(s.stretches(s.STATIONS))
+    before, after, week, _ = sides(look)
+    off, on = before.mean(axis=1), after.mean(axis=1)
+    station = np.array([look.parts[i].station for i in look.part[look.kind > 0]])
+    levels = lambda keep: np.array([[x[keep & (station == k)].mean() for k in s.STATIONS] for x in (off, on)])
+    every, weeks = np.full(len(off), True), np.unique(week)
+    a, b = levels(every).mean(axis=1)
+    e = s.Z * s.spread(np.array([np.subtract(*levels(week != w).mean(axis=1)[::-1]) for w in weeks]))
+    print(f"each station counts the same: {a:.1%} of the minutes without shots and {b:.1%} with them, {100 * (b - a):+.1f} points ({100 * (b - a - e):+.1f} to {100 * (b - a + e):+.1f})")
+    change = lambda keep: np.log(np.divide(*levels(keep)[::-1])).mean()
+    m, e = change(every), s.Z * s.spread(np.array([change(week != w) for w in weeks]))
+    print(f"the geometric mean of the four relative changes: {np.exp(m) - 1:+.0%} ({np.exp(m - e) - 1:+.0%} to {np.exp(m + e) - 1:+.0%})")
 
 
 def level():
@@ -136,6 +194,8 @@ def second():
             off, on, week = v[here, : s.SIDE].mean(axis=1), v[here, s.SIDE :].mean(axis=1), np.array([k[4] for k in keys])[here]
             m, e = s.error(on - off, week)
             print(f"{name} {x}: {here.sum()} starts, a whale in {off.mean():.1%} of the recordings before and {on.mean():.1%} with shots, {100 * m:+.1f} points ({100 * (m - s.Z * e):+.1f} to {100 * (m + s.Z * e):+.1f})")
+            off, on, week = v[~here, : s.SIDE].mean(axis=1), v[~here, s.SIDE :].mean(axis=1), np.array([k[4] for k in keys])[~here]
+            print(f"  without it {100 * (on - off).mean():+.1f} points, {above(off, on, week):.2f} errors above 80%, {s.Z} are needed. By itself: {s.answer(*s.says(off, on, week))}")
 
 
 def steps(look, values, begin, places, use):
@@ -212,8 +272,8 @@ if __name__ == "__main__":
     if step in ("turn", "picture") and rest in ([], ["development"]):
         stations = s.DEVELOPMENT if name else s.STATIONS
         turn(stations) if step == "turn" else picture(stations, name)
-    elif step in ("least", "without", "level", "second", "each") and not rest:
-        {"least": least, "without": without, "level": level, "second": second, "each": each}[step]()
+    elif step in ("least", "without", "equal", "level", "second", "each") and not rest:
+        {"least": least, "without": without, "equal": equal, "level": level, "second": second, "each": each}[step]()
     elif step == "readers" and len(rest) == 1:
         readers(rest[0])
     else:

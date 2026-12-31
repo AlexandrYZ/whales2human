@@ -6,6 +6,8 @@ Across 355 starts at four seabed recorders, the share of sampled minutes with lo
 
 **It was 24.6% before and 24.5% with shots,** a difference of −0.1 points (−2.5 to +2.3). This came out as we had predicted. [A second finder on other sound](#a-second-ear) of the same recorders says the same. Most of the shots were [faint at the recorders](#how-loud-were-the-shots). How far away most ships were we cannot tell.
 
+**It needs nearly all of the starts.** Leave out station 17, station 19 or the season of 2016, and with all corrections at once the answer is [undecided](#could-the-answer-be-wrong).
+
 ![Share of the minutes with a whale for each 20 minutes, two hours before and two hours after 355 starts: all twelve points lie between 23 and 26%. For 258 starts with six hours of shots the share of all whales goes from 36% before to 34% on average.](../experiments/air-gun-starts/starts.png)
 
 *Dots: 20-minute steps. Blue: the mean of each side. Each bar is ±2.24 standard errors of that level, from leaving out each week. The error of the difference between the sides is much smaller, 1.1 points. Up to an hour of unclear recordings between the two sides is left out, as at 114 of the 355 starts.*
@@ -33,7 +35,9 @@ Ships that look for oil and gas fire air guns about every ten seconds, line afte
 | Whales of 16 dB or more | 17.9% | 18.5% | +0.6 (−1.8 to +3.1) |
 | All whales that the program finds | 35.2% | 34.7% | −0.5 (−3.1 to +2.0) |
 
-Only the first line had a rule. **How small a loss?** We asked this after the count, so it decides nothing: the same rule would also rule out a loss of 14% with all corrections, and of 10% by itself ([all sizes](../experiments/air-gun-starts/least.txt)). A loss of 5% stays possible.
+Only the first line had a rule. @cheack [counted it again](https://github.com/DenisSergeevitch/whales2human/pull/5446#issuecomment-8268032284) from `minutes.csv.gz`, with a program of their own that was written from the plan: the same numbers. That does not cover the finder, the shots, the choice of the starts and the corrections.
+
+**How small a loss?** We asked this after the count, so it decides nothing: the same rule would also rule out a loss of 14% with all corrections, and of 10% by itself ([all sizes](../experiments/air-gun-starts/least.txt)). A loss of 5% stays possible.
 
 **Start by start** ([a row for each](../experiments/air-gun-starts/starts-each.csv)): at 165 of the 355 there is a loud whale on both sides, at 26 only before the shots, at 20 only with them, at 144 on neither side. Equal shares do not show that the same whales went on.
 
@@ -55,14 +59,27 @@ At 245 of 354 starts the level was lower than the middle one of this ship from 1
 - **Do the shots hide clicks?** We laid short pulses into both sides, at the times and heights of the clicks of real whales. 1,666 of 2,130 such rows count without shots and 1,645 with them
 - **Do the shots look like whales?** At a shallow recorder on the Grand Banks, where the makers list no sperm whale, the program finds "whales" in 2.3% of the minutes before 23 starts and in 1.6% after. By the limits of this check shots could add 0.8 points, and that is taken off. In deep water it may be otherwise
 - **The time of day:** whales of other days at the same hours give a difference of +0.03 points
-- **Does it hang on one week?** Without any one of the 46 weeks the difference stays between −0.5 and +0.4 points, without any one station between −1.4 and +1.8. By itself the answer stands each time ([output](../experiments/air-gun-starts/without.txt))
+- **Does it hang on one week?** No. Without any one of the 46 the difference stays between −0.5 and +0.4 points, and the answer stands, with all corrections at once, too
+- **Does it hang on one station or season? Yes,** as @cheack [suspected](https://github.com/DenisSergeevitch/whales2human/pull/5446#issuecomment-8268032284). The share with shots must stand 2.24 errors above 80% of the share before, by itself and with all corrections at once. By itself it does so each time. With all corrections it does not without station 19, without 17 or without 2016 ([output](../experiments/air-gun-starts/without.txt)). Then the rule says "undecided", not "a loss":
+
+| Left out | Starts left | Difference, points | Errors by itself | Errors with all corrections |
+| --- | ---: | ---: | ---: | ---: |
+| Nothing | 355 | −0.1 | 4.46 | 3.27 |
+| Station 13 | 309 | +0.2 | 4.98 | 3.56 |
+| Station 15 | 234 | +1.8 | 5.47 | 4.20 |
+| Station 17 | 270 | −0.8 | 3.03 | **2.14** |
+| Station 19 | 252 | −1.4 | 2.26 | **1.43** |
+| 2015 | 258 | 0.0 | 4.06 | 2.81 |
+| 2016 | 176 | −0.6 | 2.57 | **1.92** |
+| 2017 | 276 | +0.1 | 4.22 | 3.20 |
+
 - **Two readers doubt.** Two AI agents of different makers judged 96 pictures without being told the time ([answers](../experiments/air-gun-starts/looks.csv)). In 48 pictures of minutes in which the program had found no whale they saw two rows and none. Of 24 loud whales from before the shots they called 19 and 16 a row, of 24 with shots only 15 and 12. For each reader alone such a gap comes by chance [in one of three trials](../experiments/air-gun-starts/readers.txt). But it matters: if at every start 10.5% of the loud minutes with shots were false, 604 of 5,749, and none before the shots, the answer would fall, already with the correction for hidden clicks alone ([output](../experiments/air-gun-starts/turn.txt)). So we listened once more, to other sound
 
 ### A second ear
 
 **Two seconds after each long recording the recorders take 64 s at 250,000 samples a second.** There a click of a sperm whale is heard between 4 and 16 kHz, far above most of the sound of a distant shot. We read these 64 s with another finder, that of [T-2184](../theories/current/air-gun-beat.md), unchanged ([plan](../experiments/air-gun-starts/wide.md), public before anybody compared the two sides, [output](../experiments/air-gun-starts/wide.txt)). 354 starts have all twelve, 4,248 recordings:
 
-- **The same answer.** A whale is in 37.9% of them before the starts and in 37.0% with shots, −0.9 points (−3.9 to +2.1). By the same rule that is no loss of a fifth
+- **The same answer.** A whale is in 37.9% of them before the starts and in 37.0% with shots, −0.9 points (−3.9 to +2.1). By the same rule that is no loss of a fifth. It stands without any one station, too, by 3.55 errors or more, but not without 2016, 2.02 ([output](../experiments/air-gun-starts/second.txt)). We did not work out corrections for this ear
 - **No shot is taken for a whale at the shallow recorder:** no whale in 276 recordings round the 23 starts there
 - **After a loud whale in the last minute** of a long recording it finds a whale in the 64 s that follow in 466 of 518 cases before the shots and in 467 of 527 with them, 90 and 89%. That does not prove each single minute. A few false whales with shots could hide behind real ones that click on for longer
 
@@ -70,6 +87,7 @@ At 245 of 354 starts the level was lower than the middle one of this ship from 1
 
 - **Whales that had already gone.** Half of the pauses are short. Only 39 starts come after eight hours or more without shots: +1.6 points (−7.2 to +10.3), too few. A slow comparison, hours with shots against long quiet at the same time of day and in the same week, gives +6.0 points (−1.9 to +13.9), undecided too
 - **The stations differ.** Two have fewer loud whales with shots, 13 and 15, two have more, 17 and 19: −1.9, −3.8, +2.2 and +3.2 points. Only at 15 do the limits leave out zero, −7.4 to −0.2 of 16.8%. Of four stations one can lie so far off by chance, and the second ear has −1.0 there (−5.6 to +3.7, [all stations](../experiments/air-gun-starts/second.txt))
+- **"On average" means over the starts.** If each station counts the same it is 24.0 and 23.9%, −0.1 points (−2.8 to +2.7). But the mean of the four relative changes is −6% (−21 to +13, [output](../experiments/air-gun-starts/equal.txt)), and that does not rule out a fifth. @cheack [found this](https://github.com/DenisSergeevitch/whales2human/pull/5446#issuecomment-8268032284)
 - **Hours two to six** after a start: −3.0 points of 35.8% (−8.3 to +2.2), all whales, not corrected for the time of day, undecided
 - **How whales near a ship behave.** Few starts were loud, and the sound at the recorder is not the sound at the whale. In the quarter with the highest levels, 117 to 138 dB re 1 µPa, the difference is −0.8 points (−6.5 to +4.9), and no quarter stands out ([all four](../experiments/air-gun-starts/level.txt)). With the tracks of the ships one could ask more. The reports of the surveys of 2016 are still closed, and the regulator plans to open the first of them [in May 2027](https://cnlopb.maps.arcgis.com/home/item.html?id=79301334ed6c475aaf6ba2261b9c6be1)
 - **A minute counts with one whale found.** If one of several falls silent, we do not see it

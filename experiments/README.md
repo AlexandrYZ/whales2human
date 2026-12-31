@@ -53126,7 +53126,7 @@ python3 starts.py tell         # 15 s: the count and all that stands beside it (
 python3 starts.py made         # 10 s: how often the rule is wrong (made.txt)
 python3 wide.py tell           # the second ear (wide.txt)
 python3 wide.py tell shallow   # and at the shallow recorder
-python3 beside.py turn         # how many minutes would have to be false (turn.txt). Also: least, without, level, second, picture
+python3 beside.py turn         # how many minutes would have to be false (turn.txt). Also: least, without, equal, level, second, picture
 python3 beside.py readers looks.csv
 python3 one_ship.py tell       # the shots against those of a ship whose way is known (one_ship.txt)
 ```
