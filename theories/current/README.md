@@ -95,6 +95,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-4475 · Earlier cycles and the dive forecast](past-cycle.md) · A rule using a previous cycle saved 8.80% over 28 supported onsets. The paired advantage changed sign with control timing on nine. Test attributed nonwearer codas on new synchronized tags with earlier support at both comparison moments.
 
+[T-4475 · From the surface to 200 m](norway-entry.md) · @Billibonk · [#5279](https://github.com/DenisSergeevitch/whales2human/pull/5279) · Only four date groups supported past controls. Test against earlier cycle errors on fresh records.
+
 [T-4429 · Is a whale's own earlier pace its own?](own-other-adeon.md) On the ADEON tables another whale's pace adds +0.17 beside the own in a retrospective fit, but a candidate other whale on the same bearing goes with it about as much as the "own" one. Know the whales by something surer than spacing and direction.
 
 [T-4206 · Fixed-type lag-1 rubato-shape persistence ln(ICI4 / ICI1) in Dominica 5R1 codas (S01)](s01-5r1-rubato-shape-lag1-perm.md) · @kviz781 · [#4206](https://github.com/DenisSergeevitch/whales2human/pull/4206). Exploratory fixed-type lag-1 persistence on reused `S01` (`P1 = 0.2436`, `p = 0.0001`, `G1`–`G4` all `p < 0.01`). Next: Test whether `5R1` rubato shape persists across distinct callers on independent deployments.
