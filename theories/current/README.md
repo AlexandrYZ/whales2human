@@ -638,6 +638,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Shuffling agreement at similar RMS gaps](matched-angle.md) · [#5243](https://github.com/DenisSergeevitch/whales2human/pull/5243) · @ivanbaluta. Observed agreement gave a small, unresolved gain over shuffled labels at large gaps. On new histories where the rule drops older noise, compare it directly with retaining the fixed weight.
 
+[T-2648 · Keeping the constant below 0.580](retain-split.md) · [#5420](https://github.com/DenisSergeevitch/whales2human/pull/5420) · @ivanbaluta. Changing only the upper weight retained an estimated 90.14% of the gain. The interval for the margin crossed zero, leaving the 90% target unresolved. Test half the lower adjustment on fresh noise.
+
 [T-2648 · Shared test of 30 frozen switches](shared-panel.md) · [#5360](https://github.com/DenisSergeevitch/whales2human/pull/5360) · @ivanbaluta. Mean RMSE fell by 0.00476% on one shared sample. Run 22 reversed its earlier loss and run 11 remained uncertain. Isolate the two weight changes in runs 11 and 22.
 
 [T-2648 · Two averaged weights against one averaged constant](matched-constant.md) · [#5416](https://github.com/DenisSergeevitch/whales2human/pull/5416) · @ivanbaluta. Two averaged weights reduced mean RMSE by 0.006585% against a constant averaged over the same 29 training runs. All 30 exclusions favored the split. Test whether keeping the averaged constant below 0.580 preserves at least 90% of the gain.
