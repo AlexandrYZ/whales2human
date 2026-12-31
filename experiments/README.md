@@ -70959,6 +70959,19 @@ python3 second_calls.py list GROUP_TURNS          # a second: draws the 161 call
 python3 second_calls.py power FOLDER | diff - second-power.txt && echo the same     # a minute and a half
 ```
 
+### T-4851 · Edge vs. interior interval ratio in 6-click Mediterranean codas (S782M) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s782m-6click-edge-vs-interior.md) · [Frozen plan](s782m-6click-edge-vs-interior/plan.md) · [Score](s782m-6click-edge-vs-interior/score.py) · [Independent check](s782m-6click-edge-vs-interior/check.py) · [PR #4851](https://github.com/DenisSergeevitch/whales2human/pull/4851)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s782m-6click-edge-vs-interior/score.py --self-test
+python3 experiments/s782m-6click-edge-vs-interior/score.py --data-dir "$DATA_DIR" --json-out "$D/s782m-6click-edge-vs-interior.json"
+python3 experiments/s782m-6click-edge-vs-interior/check.py --data-dir "$DATA_DIR" --json-in "$D/s782m-6click-edge-vs-interior.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.1768` (`p=0.0002`, `18` units, `194` items), `CHECK_PASS max_diff=5.551e-17`.
+
 ### T-4849 · Closing vs. opening interval ratio ln(ICI5 / ICI1) in 6-click Mediterranean codas (S782M) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s782m-6click-last-vs-first-ici.md) · [Frozen plan](s782m-6click-last-vs-first-ici/plan.md) · [Score](s782m-6click-last-vs-first-ici/score.py) · [Independent check](s782m-6click-last-vs-first-ici/check.py) · [PR #4849](https://github.com/DenisSergeevitch/whales2human/pull/4849)
