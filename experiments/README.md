@@ -12235,6 +12235,10 @@ release expect 17 among 31 and context, latest and older errors of
 
 [T-2648 · Two weights trained at 0.45](../theories/current/local-switch.md) · [#5338](https://github.com/DenisSergeevitch/whales2human/pull/5338) · @ivanbaluta. At a shift of 0.45 the 14.792% and 15.360% weights reduced RMSE by 0.000885% against a constant 14.859%. [Plan](noise-borrow/split45-plan.md), [weights](noise-borrow/split45-fit.txt), [summary](noise-borrow/split45.txt) and [replay](../theories/current/local-switch.md#replay).
 
+## Averaging the other 29 lower weights
+
+[T-2648 · Averaging the other 29 lower weights](../theories/current/other-lower.md) · [#5407](https://github.com/DenisSergeevitch/whales2human/pull/5407) · @ivanbaluta. Using the other 29 lower weights reduced mean RMSE against both the halfway rule and the full switch. The gain was under one millionth of a correlation unit. [Plan](noise-borrow/other29-plan.md), [figure](noise-borrow/other29.svg), [results](noise-borrow/other29.txt) and [replay](../theories/current/other-lower.md#checks-and-replay).
+
 ## Predicting another spectrum
 
 [Forecast plan](prefix-spectrum-plan.md) · [Reverse plan](reverse-spectrum-plan.md) ·
@@ -17349,6 +17353,8 @@ IDs, calls, unit accuracy, unit chance and cohort-restricted accuracy.
 
 [T-3652 two deadlines](two-beats/) checks B’s next two listed marks against prior pace.
 
+[T-3652 prior rhythm](pace-controls/README.md) matches the five previous gaps and time since the last detection.
+
 [T-3649 regular-click endings in Norway](slow-search-end/README.md) matches prior runs by elapsed time.
 
 [T-3652 Norwegian caller credits](slow-credit/) checks shared slow marks and published spacing constraints.
@@ -17382,6 +17388,8 @@ predicted IDs and credit for both models.
 ## Headings of tagged whales off Norway
 
 [T-3847](../theories/current/norway-heading.md) · [#3847](https://github.com/DenisSergeevitch/whales2human/pull/3847) · [Table, programs and commands](tagged-course/norway/README.md) · [Plan of the test](tagged-course/norway/plan.md) · [Score](tagged-course/norway/score.txt).
+
+[T-3652 sonar flags](sonar-runs/README.md) checks paired regular runs before the first flagged minute and outside flagged windows.
 
 [T-3847 · Relative turns after a buzz](../theories/failed/relative-swimmer-turn.md) · [Plan](relative-swimmer-turn/plan.md) · [Two page ranges and replay](relative-swimmer-turn/README.md) · [Counts and controls](relative-swimmer-turn/results.txt).
 
