@@ -8743,3 +8743,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivan-magda · [#5063](https://github.com/DenisSergeevitch/whales2human/pull/5063) · No discovery changed. The [repeat buzz forecast](theories/current/repeat-eligibility.md) improved equal-pair loss on four reused encounters but depended on one alignment. No verified reception or new progress check.
 
+
+2026-12-31 · @SeiOkami with OpenAI Codex · [#5397](https://github.com/DenisSergeevitch/whales2human/pull/5397) · No discovery changed. [T-4259](theories/failed/onc-array-misfit.md) missed the fixed bearing-stability forecast on reused ONC tracks. Recent array misfit tied target history on 835 cases and gained 0.000588° against older misfit. The endpoint concerns the agreement of later bearing estimates within an assigned track.
