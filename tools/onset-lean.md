@@ -110,7 +110,7 @@ At 30% of beginnings two listeners exchange their clicks for 65 s, so the listen
 3. **H finds a silence more often than the two comparisons that kept their rate in T-5027.** In U with the silence at 5%: 44.5% against 30.8% for G and 26.0% for D. H alone finds it in 904 studies where G does not, and G alone in 220.
 4. **H does not hold against a state of the last 15 s.** Its rate stays (135 and 143 of 2,000), and its sight moves: 52.0 and 38.0% for the silence at 5% where U has 44.5%, +7.5 and −6.5 points, the same direction as G and the reverse of A. With nobody responding its mean score there is −0.11 and +0.12 points. The line reads the minute, and the state there is of the 15 s.
 5. **H2 holds there.** Its sight is within 0.8 points of U at all four ends for both silences. It gives up about one point of H's sight for it. With nothing there it has 142 studies of 2,000 in M−, where the plan allowed 140, and so it fails the plan's rule. It does not differ from U there study by study (52 gained, 40 lost), and with the seeds of the second count it has 129 there.
-6. **Matching more closely costs sight.** G3 draws from fewer and nearer seconds than G, and finds a silence at 5% in 16.8% of studies where G finds it in 30.8%. On the tables as they are 46% of its seconds lie in the onset step itself, and 114 of 449 beginnings have 5 seconds or fewer to draw from, one step's worth (second count). That fits what was measured for G, and was not measured for G3 itself: a band that is drawn from the seconds around the onset takes the response into itself, as [the second count of T-5027](../experiments/onset-planted-state/second-count.md#what-is-weak-or-wrong-in-the-design) said of G.
+6. **Matching more closely costs sight.** G3 draws from fewer and nearer seconds than G, and finds a silence at 5% in 16.8% of studies where G finds it in 30.8%. On the tables as they are, on average 46% of the seconds that a beginning may draw from lie in its own onset step, and 114 of 449 beginnings have 5 seconds or fewer to draw from, one step's worth (second count). That fits what was measured for G, and was not measured for G3 itself: a band that is drawn from the seconds around the onset takes the response into itself, as [the second count of T-5027](../experiments/onset-planted-state/second-count.md#what-is-weak-or-wrong-in-the-design) said of G.
 7. **None of this sees an exchange.** D does, and reads a quarter of the cases.
 
 ## Why G2 fails
@@ -168,7 +168,7 @@ T-2038 concluded that its test "speaks against a net silence of about one listen
 
 **Recounted by another contributor, 30 December 2026.** @raphaelorlev's agent recounted the four numbers of this reading from the nine tables with its own code and ran none of the programs here ([comment](https://github.com/DenisSergeevitch/whales2human/pull/5080#issuecomment-8216965865)). It gets −0.79 and −0.78 points on the same cases, beginnings and weeks, with p = .145 and .210 from 20,000 draws of its own, and −1.03 to −0.61 and −1.09 to −0.50 with any one week left out. It did not repeat the made-up studies.
 
-**The two sets agree less than their means say.** Seen by that recount after the result, and the same in the program here: in 2023 the 93 cases in recordings of 5 minutes give +1.18 points and the 466 in recordings of 9 minutes −1.17. In 2022 with 2024 the two lengths give −0.92 (147 cases) and −0.77 (900). No range was put on the split. The matching −0.79 and −0.78 are no repeat of a small drop.
+**The two sets agree less than their means say.** Seen by that recount after the result, and the same with the line of the program here ([`extra.py length`](../experiments/onset-lean/extra.txt)): in 2023 the 93 cases in recordings of 5 minutes give +1.18 points and the 466 in recordings of 9 minutes −1.17. In 2022 with 2024 the two lengths give −0.92 (147 cases) and −0.77 (900). No range was put on the split. The matching −0.79 and −0.78 are no repeat of a small drop.
 
 ## The order of things
 
@@ -182,7 +182,7 @@ On 30 December 2026, Moscow time.
 | 05:05 | The program, thirteen tests and eleven notes on rules settled while coding (`a3e3e99446`), pushed. That commit also held an unfinished copy of the second agent's program, added by mistake from the shared folder and not opened. The next commit took it out. |
 | 05:05 to 05:53 | The first run, 32 cells, on ten cores. |
 | 06:16 | The second agent is done: its program, three runs and a report. |
-| After | `extra.py bands` and `away`, the first page, then `extra.py share` and `agree` with the second count in hand, and this page. |
+| After | `extra.py bands` and `away`, the first page, then `extra.py share` and `agree` with the second count in hand, and this page. Later that day, after a review of the pull request: `extra.py length`, and two of the thirteen tests rewritten, because they never called the program ([note](../experiments/onset-lean/plan.md#notes-after-this-plan)). Then three changes to what `lean.py` says and not to what it counts, two more tests, and the full run again: `output.txt` to the byte. |
 
 ## The second count
 
@@ -230,7 +230,7 @@ print(ob.false_alarm(lambda s, rng: lean.forecast(s)["H"], state=("minute", 0.51
 ## Repeat it
 
 ```sh
-python3 -I experiments/onset-lean/test_lean.py                                                  # 13 tests on made-up records
+python3 -I experiments/onset-lean/test_lean.py                                                  # 15 tests on made-up records
 python3 -I experiments/onset-lean/lean.py --jobs 10 | diff experiments/onset-lean/output.txt -   # every cell, 48 minutes on ten cores
 python3 -I experiments/onset-lean/extra.py | diff experiments/onset-lean/extra.txt -             # the counts after the first run, 3 minutes
 python3 -I experiments/onset-lean/recount.py --jobs 8                                           # the second program, 30 minutes

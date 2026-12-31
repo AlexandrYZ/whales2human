@@ -1,7 +1,7 @@
 """Does a score read against what the level before predicts keep its rate and its sight under a shared state? T-5080
 
     python3 -I experiments/onset-lean/lean.py              every cell: 2,000 studies without a response, 5,000 with one
-    python3 -I experiments/onset-lean/lean.py --quick      a tenth of the studies, the check on the kept output left out
+    python3 -I experiments/onset-lean/lean.py --quick      a tenth of the studies; no check on the kept output, no verdict on the level
     python3 -I experiments/onset-lean/lean.py --jobs 4     processes to use (default: all cores)
 
 Standard library only. The worlds and the responses are those of T-5027 (experiments/onset-planted-state), made by
@@ -123,6 +123,11 @@ def both(table):
     return table.alike3
 
 
+def far(table, at, i):
+    """G2: the onset steps of the seconds as busy as step i in the minute before, AWAY steps or more from every beginning in at"""
+    return [j for j in table.equally_busy()[table.busy(i)] if all(abs(j - k) >= AWAY for k in at)]
+
+
 def matched(study, rng):
     """G2 and G3 on one study, 200 sets each, G2 first"""
     away, near, cases = [], [], 0
@@ -131,9 +136,9 @@ def matched(study, rng):
         t, at = u.table, u.marks.at
         for i in at:
             cases += t.cases
-            far = [t.change[j] for j in t.equally_busy()[t.busy(i)] if all(abs(j - k) >= AWAY for k in at)]
-            if far:
-                away.append(far)
+            moments = far(t, at, i)
+            if moments:
+                away.append([t.change[j] for j in moments])
                 seen2 += t.change[i]
                 cases2 += t.cases
             near.append([t.change[j] for j in both(t)[t.busy(i), t.busy(i, 3)]])
@@ -195,6 +200,25 @@ def kept_output():
     return {k: v[0] for k, v in cells.items()}
 
 
+def off_kept(res, kept, where, label=None):
+    """Check 2 for one cell: the lines whose studies at p <= .05 are not those of the kept output, with both counts"""
+    pairs = [(k, sum(found(res, k)), kept[where, label, k]) for k in planted.JUDGED]
+    return [f"{k} here {here}, kept {there}" for k, here, there in pairs if here != there]
+
+
+def stop_if_off(res, kept, where, label=None):
+    off = off_kept(res, kept, where, label)
+    if off:
+        sys.exit(f"The studies are not those of T-5027: {label or 'nothing there'}, world {where}: {'; '.join(off)}. No table.")
+
+
+# ------------------------------------------------------------------ the verdicts
+def verdict(checks):
+    """Of checks that are True, False or None (not judged): False if one is False, else None if one is None, else True"""
+    checks = list(checks)
+    return False if any(c is False for c in checks) else None if any(c is None for c in checks) else True
+
+
 # ------------------------------------------------------------------ the reading of the tables as they are
 def reading(key):
     lines = []
@@ -244,7 +268,7 @@ def main(argv):
     full = quiet == 2000
     where = {w: st for w, _, st, _ in places}
     kept = kept_output() if full else {}
-    none, resp, same = {}, {}, True
+    none, resp = {}, {}
     keys = BESIDE + NEW
 
     with Pool(asked.jobs) as pool:
@@ -254,14 +278,14 @@ def main(argv):
         print(f"{'':6s}" + "".join(f"{SHORT[k]:>7s}" for k in keys) + "   cases left for G2   against U study by study, for H, H2, G2, G3: gained, lost, standard errors")
         for w in where:
             none[w] = run(where[w], None, None, range(quiet))
+            if full:
+                stop_if_off(none[w], kept, w)
             line_ = f"{w:6s}" + "".join(f"{sum(found(none[w], k)):7d}" for k in keys) + f"{100 * sum(r['left G2'] for r in none[w]) / quiet:17.1f}%  "
             if w not in ("R", "U"):
                 for k in NEW:
                     g, l, z = side_by_side(found(none[w], k), found(none["U"], k))
                     line_ += f"  {SHORT[k]} {g:3d} {l:3d} {z:+5.1f}{'*' if differs(z) else ' '}"
             print(line_, flush=True)
-            if full:
-                same &= all(sum(found(none[w], k)) == kept[w, None, k] for k in planted.JUDGED)
         print("By side: of the studies found with nothing there, those with the score below 0")
         for w in where:
             print(f"{w:6s}" + "".join(f"  {k} {sum(f and r['score ' + k] < 0 for f, r in zip(found(none[w], k), none[w])):4d} of {sum(found(none[w], k)):4d}" for k in ("A", "H", "H2")))
@@ -276,7 +300,7 @@ def main(argv):
             for w in where:
                 res = resp[label, w] = run(where[w], how, share, seeds)
                 if full:
-                    same &= all(sum(found(res, k)) == kept[w, label, k] for k in planted.JUDGED)
+                    stop_if_off(res, kept, w, label)
                 print(f"\n{label}, world {w}: {loud} studies, seeds 10000 to {10000 + loud - 1}. Cases left for G2: {100 * sum(r['left G2'] for r in res) / loud:.1f}%")
                 print(f"{'':58s}|{'found at p <= .05':>24s} | mean score | below 0 |  own 5% "
                       + ("" if w in ("R", "U") else "| against U, study by study: gained, lost, standard errors"))
@@ -292,10 +316,7 @@ def main(argv):
                     print(line_.rstrip(), flush=True)
 
     if full:
-        print("\n\nCheck against the kept output of T-5027: the studies at p <= .05 of its twelve lines in all 32 cells are "
-              + ("the same" if same else "NOT THE SAME"))
-        if not same:
-            sys.exit("The studies are not those of T-5027. No verdict.")
+        print("\n\nCheck against the kept output of T-5027: the studies at p <= .05 of its twelve lines in all 32 cells are the same")
     else:
         print("\n\nNot compared with the kept output of T-5027: fewer studies.")
 
@@ -317,17 +338,16 @@ def main(argv):
     nothing = lambda w, k: sum(found(none[w], k))
 
     def said(number, text, checks):
-        good = all(yes for yes, _ in checks)
-        print(f"{number}. {text}: {'came out' if good else 'DID NOT COME OUT'}. " + "; ".join(t for _, t in checks))
-        return good
+        came = {True: "came out", False: "DID NOT COME OUT", None: "not judged, fewer studies"}[verdict(yes for yes, _ in checks)]
+        print(f"{number}. {text}: {came}. " + "; ".join(t for _, t in checks))
 
     def level(k):
-        return [(LEVEL[0] <= nothing(w, k) <= LEVEL[1] or not full, f"{k} in {w} {nothing(w, k)}") for w in ("R", "U")]
+        return [(LEVEL[0] <= nothing(w, k) <= LEVEL[1] if full else None, f"{k} in {w} {nothing(w, k)}") for w in ("R", "U")]
 
     def holds(k, w):
         g, l, z = side_by_side(found(none[w], k), found(none["U"], k))
-        yes = not differs(z) and (nothing(w, k) <= LEVEL[1] or not full)
-        return yes, f"{k} in {w} {nothing(w, k)} (U {nothing('U', k)}, gained {g}, lost {l}){'' if yes else ' NOT SO'}"
+        yes = verdict((not differs(z), nothing(w, k) <= LEVEL[1] if full else None))
+        return yes, f"{k} in {w} {nothing(w, k)} (U {nothing('U', k)}, gained {g}, lost {l}){' NOT SO' if yes is False else ''}"
 
     def sees(k, w, label):
         a, b = count(label, w, k), count(label, "U", k)
@@ -336,9 +356,9 @@ def main(argv):
 
     kept_rate = {"H": MINUTES, "H2": ENDS, "G2": MINUTES, "G3": ENDS}
     good = {}
-    good[1] = {k: all(y for y, _ in level(k)) for k in NEW}
+    good[1] = {k: verdict(y for y, _ in level(k)) for k in NEW}
     said(1, f"With nothing there each of the four is found in {LEVEL[0]} to {LEVEL[1]} of 2,000 studies in R and in U", [c for k in NEW for c in level(k)])
-    good[2] = {k: all(holds(k, w)[0] for w in kept_rate[k]) for k in NEW}
+    good[2] = {k: verdict(holds(k, w)[0] for w in kept_rate[k]) for k in NEW}
     said(2, "The rate is kept under a state", [holds(k, w) for k in NEW for w in kept_rate[k]])
     print("   No expectation: " + "; ".join(holds(k, w)[1] for k in ("H", "G2") for w in ("Q-", "Q+")))
     good[3] = {k: all(sees(k, w, label)[0] for w in kept_rate[k] for label in (s5, s10)) for k in ("H", "H2")}
@@ -358,8 +378,9 @@ def main(argv):
     print("   No expectation: " + "; ".join(holds(k, w)[1] for k in ("H", "H2") for w in BEYOND))
 
     # ------------------------------------------------------------------ usable, and the reading
-    usable = {k: good[1][k] and good[2][k] and good[3][k] for k in ("H", "H2")}
-    print(f"\n\nUsable by the rule of the plan: H2 {'yes' if usable['H2'] else 'no'}, H {'yes' if usable['H'] else 'no'}")
+    usable = {k: verdict(good[x][k] for x in (1, 2, 3)) for k in ("H", "H2")}
+    said_so = {True: "yes", False: "no", None: "not judged"}
+    print(f"\n\nUsable by the rule of the plan: H2 {said_so[usable['H2']]}, H {said_so[usable['H']]}")
     read = "H2" if usable["H2"] else "H" if usable["H"] else None
     if not full:
         print("Nothing is read on the tables as they are: not the full run.")

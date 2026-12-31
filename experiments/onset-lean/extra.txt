@@ -49,3 +49,11 @@ agree. The first program (output.txt) and the second (recount.txt), as they are 
   H         4716  4717          4602  4630          4619  4621          4617  4630          4731  4730          4480  4474          4604  4644          4616  4651    
   H2        4667  4662          4575  4571          4568  4597          4559  4583          4550  4586          4565  4604          4567  4578          4588  4584    
   G3        2985  2846          2503  2479          2480  2545          2477  2446          2515  2496          2515  2481          2551  2483          2510  2445    
+
+length. H on the tables as they are, by the length of the recording. Points of active steps.
+  test         recordings of 533 s  H -0.77 points,  900 cases at 374 beginnings
+  test         recordings of 293 s  H -0.92 points,  147 cases at  75 beginnings
+  test         all                  H -0.79 points, 1047 cases at 449 beginnings
+  development  recordings of 533 s  H -1.17 points,  466 cases at 170 beginnings
+  development  recordings of 293 s  H +1.18 points,   93 cases at  40 beginnings
+  development  all                  H -0.78 points,  559 cases at 210 beginnings

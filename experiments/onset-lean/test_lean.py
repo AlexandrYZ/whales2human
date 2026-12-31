@@ -7,6 +7,7 @@ import sys
 import unittest
 from fractions import Fraction
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lean
@@ -147,16 +148,39 @@ class Counting:
 
 class Matched(unittest.TestCase):
     def setUp(self):
-        self.long = recording("x_20220103T000000", 533, 2, [70, 250], 4)
+        # a name of its own: onset_bench keeps the beginnings of a name and a length. Seed: 24 or 26 steps give other moments.
+        self.long = recording("x_20220106T000000", 533, 2, [70, 250], 318)
         self.short = recording("x_20220110T000000", 293, 2, [150], 5)
         self.study = study_of(self.long, self.short)
 
     def candidates(self, rec, i, at):
-        t = rec.table
-        seconds = [round(u / ob.BIN) for u in range(ob.EDGE, rec.seconds - ob.EDGE + 1)]
-        away = [j for j in seconds if t.busy(j) == t.busy(i) and all(abs(j - k) >= 25 for k in at)]
-        both = [j for j in seconds if t.busy(j) == t.busy(i) and t.busy(j, 3) == t.busy(i, 3)]
+        """The onset steps that G2 and G3 may draw for the beginning at step i, straight from the clicks"""
+        rows = by_hand(rec)[0]
+        level = {j: (b, q) for j, b, q, _ in rows}
+        away = [j for j, b, _, _ in rows if b == level[i][0] and all(abs(j - k) >= 25 for k in at)]
+        both = [j for j, b, q, _ in rows if (b, q) == level[i]]
         return away, both
+
+    def bands(self, seed):
+        """The score and the 200 sets of G2 and of G3 as lean.matched hands them to the band, and the same by hand"""
+        with mock.patch.object(ob, "band_one", lambda score, sets: (score, sets)):
+            got = lean.matched(self.study, random.Random(seed))
+        away, near = [], []
+        kept, every = [0, 0], [0, 0]
+        for u in self.study.units:
+            change = {j: c for j, _, _, c in by_hand(u.rec)[0]}
+            for i in u.marks.at:
+                a, b = self.candidates(u.rec, i, u.marks.at)
+                near.append([change[j] for j in b])
+                every = [every[0] + change[i], every[1] + 2]
+                if a:
+                    away.append([change[j] for j in a])
+                    kept = [kept[0] + change[i], kept[1] + 2]
+        rng = random.Random(seed)
+        hand = {}
+        for key, lists, (score, cases) in (("G2", away, kept), ("G3", near, every)):
+            hand[key] = ((score, cases), [(sum(v[rng.randrange(len(v))] for v in lists), cases) for _ in range(ob.SETS)])
+        return got, hand
 
     def test_draws_are_g2_first_then_g3_by_recording_and_beginning(self):
         rng = Counting()
@@ -172,7 +196,13 @@ class Matched(unittest.TestCase):
         self.assertEqual(rng.asked, away * ob.SETS + near * ob.SETS)
         self.assertEqual(got["left G2"], left / 6)
 
-    def test_a_moment_of_g2_is_25_steps_from_every_beginning(self):
+    def test_g2_is_the_beginnings_it_keeps_against_moments_25_steps_from_every_beginning(self):
+        self.assertEqual([u.marks.at for u in self.study.units], [[14, 50], [30]])
+        got, hand = self.bands(7)
+        self.assertEqual(got["G2"], hand["G2"])
+        self.assertNotEqual(hand["G2"][0], hand["G3"][0])          # a beginning is left out, and the score shows it
+        self.assertGreater(len(set(hand["G2"][1])), 1)
+        self.assertEqual(lean.matched(self.study, random.Random(7))["G2"], ob.band_one(*hand["G2"]))
         for u in self.study.units:
             for i in u.marks.at:
                 away, _ = self.candidates(u.rec, i, u.marks.at)
@@ -190,10 +220,17 @@ class Matched(unittest.TestCase):
         got = lean.matched(only, random.Random(1))
         self.assertEqual((got["left G2"], got["G2"]), (0.0, 1.0))
 
-    def test_g3_always_has_the_second_of_the_beginning(self):
+    def test_g3_is_every_beginning_against_moments_of_both_levels_its_own_second_among_them(self):
+        got, hand = self.bands(7)
+        self.assertEqual(got["G3"], hand["G3"])
+        self.assertGreater(len(set(hand["G3"][1])), 1)
+        self.assertEqual(lean.matched(self.study, random.Random(7))["G3"], ob.band_one(*hand["G3"]))
         for u in self.study.units:
+            t = u.table
             for i in u.marks.at:
-                self.assertIn(i, self.candidates(u.rec, i, u.marks.at)[1])
+                moments = lean.both(t)[t.busy(i), t.busy(i, 3)]
+                self.assertIn(i, moments)
+                self.assertEqual(moments, self.candidates(u.rec, i, u.marks.at)[1])
 
     def test_a_planted_silence_is_read_by_the_line(self):
         """The comparisons read the records with the response in them: a new table gets a new line"""
@@ -203,6 +240,27 @@ class Matched(unittest.TestCase):
         for u in study.units:
             self.assertIsNone(getattr(u.table, "line", None))
         self.assertLess(lean.forecast(study)["score H"], before)
+
+
+class Verdicts(unittest.TestCase):
+    def test_what_is_not_judged_is_not_said_to_come_out(self):
+        self.assertIs(lean.verdict([True, True]), True)
+        self.assertIs(lean.verdict([True, None]), None)
+        self.assertIs(lean.verdict([None, None]), None)
+        self.assertIs(lean.verdict([None, False, True]), False)
+        self.assertIs(lean.verdict(c for c in (None, False)), False)
+
+    def test_a_cell_that_is_not_the_kept_one_stops_the_program_and_is_named(self):
+        res = [{k: p <= 0.05 if k.startswith("rule") else p for k in lean.planted.JUDGED} for p in (0.01, 0.05, 0.2)]
+        for label in (None, "silence at 5%"):
+            kept = {("M-", label, k): 2 for k in lean.planted.JUDGED}
+            self.assertIsNone(lean.stop_if_off(res, kept, "M-", label))
+            kept["M-", label, "G+"] = 3
+            self.assertEqual(lean.off_kept(res, kept, "M-", label), ["G+ here 2, kept 3"])
+            with self.assertRaises(SystemExit) as stop:
+                lean.stop_if_off(res, kept, "M-", label)
+            for part in (label or "nothing there", "world M-", "G+ here 2, kept 3"):
+                self.assertIn(part, stop.exception.code)
 
 
 if __name__ == "__main__":
