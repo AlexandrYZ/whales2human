@@ -131,7 +131,7 @@ The power above was worked out for all 88 tests and stays as it was.
 - The three questions, their limits and the forecasts stay. Every change since the first score stands in [corrected.csv](corrected.csv).
 - Shown, deciding nothing: the owners who used the same recordings drawn as one ([links.csv](links.csv)), whole places drawn in place of owners, and the cut by place against the one cut of .368. The second review proposed the first and the last and has their results. I have seen all three with the corrections above.
 
-## Added on 1 January 2027, 06:00 UTC, after the three readers and with the score of their corrections seen
+## Added on 1 January 2027, 05:56 UTC, after the three readers and with the score of their corrections seen
 
 **Calls.** The three readers agree with 82 of the 85 calls that the tables held after review. A49 they had under its old name. On **A11** they are right: its plan gives the second question no reading unless the first holds, so it is not counted. On **A23** I do not follow: 40 tracks in 12 weeks were asked for, 14 in 5 weeks came, as settled before the first score.
 
@@ -150,4 +150,19 @@ The power above was worked out for all 88 tests and stays as it was.
 
 **What it does to the answers.** The first two stay. **The third does not:** the cut by place is nearer than the flat rate in 91.9% of the draws, and 97.5% were asked.
 
-**Still to come:** the readers found overlooked tests only in plans that I had in my tables. So three more agents read all passages of the other 513 caught plans, by the same four rules. I write this before I see their answers, and will treat what they find in the same way.
+**Still to come:** A90 lies in a plan that the search had caught and I had passed over. So three more agents read all passages of the other 513 caught plans, by the same four rules. I write this before I see their answers, and will treat what they find in the same way.
+
+## Added on 1 January 2027, 06:14 UTC, after the three screeners and before I open an outcome of what they found
+
+The note above was written at 05:56 UTC, before their answers, and is first committed with this one.
+
+**62 tests to look at.** The screeners named every test that meets the four rules or comes close. I had told them no score. Two readers then judged all 62 from the plans alone, apart from each other: I, and a fresh agent that was told to open no result. We agree on 49. Three of the other 13 fall by date. I settled ten by the words of the plans, four my way and six the other's. In one more case I changed what both of us had said: numbers 31 and 32 are two answers of one test, so only the one that repeats the finding counts ([screened.csv](screened.csv), with both verdicts and the reason).
+
+- **In: 30.** One is A90, already in the tables. 29 are new, of 26 plans.
+- **Out by date: eight.** Their seven plans lay in requests that were open on 24 December. Every other plan in the tables was checked against the same 533 heads, and no further one lay there.
+- **Outside: seven.** The chance stands only in a printed output. They join the X rows and do not count.
+- **Out: 17,** each with the rule it fails.
+
+**What I knew.** I know the outcome of nine of the 30: numbers 1, 2, 4, 6, 11, 13, 14, 15 and 62. The other agent met ten outcomes or hints by accident, most of them in the plans, and says that it did not use them. The score of the 81 tests was known to me when I settled the list. So was the direction in which a pass or a miss would move it.
+
+**What follows.** Each outcome is read twice, by me and by another new agent that has the promises without my calls. A test that was stopped by a gate of its plan is listed and not counted. All else stays as it is. The result with the 81 tests alone will be shown beside the new one.
