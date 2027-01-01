@@ -7705,6 +7705,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 
 [T-2215 · Optimal monotone abstention fell one hit short of 25% on the natural schedule](id-frontier.md)
+
+[T-5500 · Can opposite local directions flag timing conflicts?](../theories/failed/side-fronts.md) · [Plan](side-fronts/plan.md) · [Replay](../theories/failed/side-fronts.md#replay) · [Results](side-fronts/results.txt) · [#5500](https://github.com/DenisSergeevitch/whales2human/pull/5500)
 [T-1512 · When silence in a tag table means silence](covered/README.md)
 
 [T-3437 · Speed limits with free matching](clock-free-ray/README.md) · [Result](../theories/current/clock-free-ray.md). At ±0.5 ms the two speed floors are 5.362 and 20.591 m/s. At ±1 ms both admit 10 m/s even without omissions.

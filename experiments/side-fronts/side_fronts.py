@@ -1,6 +1,7 @@
 """Test opposed local arrival signs on fixed #5498 links."""
 
 import argparse
+from collections import Counter
 from fractions import Fraction
 from math import cos, radians, sqrt
 from pathlib import Path
@@ -146,8 +147,10 @@ def describe(label, rows):
     below = sum(1 in s and -1 not in s for s in indicators)
     above = sum(-1 in s and 1 not in s for s in indicators)
     both = sum(e.mixed for e in rows)
+    signed = sum(e.signed >= 2 for e in rows)
     print(label, len(rows), sum(e.complete for e in rows), below, above, both,
-          len(rows) - below - above - both, sum(e.strict for e in rows), sum(e.signed >= 2 for e in rows))
+          len(rows) - below - above - both, sum(e.strict for e in rows), signed,
+          pp(Fraction(both, signed)) if signed else "NA")
 
 
 def describe_marks(label, marks):
@@ -198,7 +201,7 @@ def report(ticks, labels, kept, data):
         complete.append(sum(e.complete for e in rows))
         contrasts.append(diff)
         print("shift_ticks", shift)
-        print("events n sides4 below_only above_only mixed neither strict signed2")
+        print("events n sides4 below_only above_only mixed neither strict signed2 mixed_given_signed2_pct")
         describe("all", rows)
         for group in GROUPS:
             describe(group, [e for e in rows if e.group == group])
@@ -212,7 +215,7 @@ def report(ticks, labels, kept, data):
         describe_contrast("strict", contrast(rows, "strict"))
         describe_contrast("disjoint", contrast(sub))
         if not shift:
-            print("events n sides4 below_only above_only mixed neither strict signed2")
+            print("events n sides4 below_only above_only mixed neither strict signed2 mixed_given_signed2_pct")
             for group in GROUPS:
                 describe("disjoint_" + group, [e for e in sub if e.group == group])
             for block in sorted({e.block for e in rows}):
@@ -224,6 +227,13 @@ def report(ticks, labels, kept, data):
             for block, value in diff.items():
                 print(block, pp(value), pp(mean(x for k, x in diff.items() if k != block)))
             fronts(data, rows)
+            # Post-score coverage check. Keep the original three-tick rule.
+            triples = [m.lags for e in rows for m in e.marks if m.lags is not None]
+            counts = Counter(-sum(p) for p in triples)
+            print("usable distinct_lag_triples", len(triples), len(set(triples)))
+            print("3*delta_ticks count")
+            for value, n in sorted(counts.items()):
+                print(value, n)
     print("Mixed direction prediction", decision(complete, contrasts[0],
                                                  [mean(d.values()) for d in contrasts[1:]]))
 
