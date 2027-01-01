@@ -9,6 +9,13 @@ hypothetical missed return.** That does not make its failed prediction
 work. It shows why even a marked next call does not certify that the
 first return was observed. No new whale response was found.
 
+**Recorded-onset follow-up:** an independent recount of
+[@abarsegov's observation](#recorded-starts-removed-by-cleanup) confirms
+that one earlier return was already in both source tables but removed
+by cleanup. Restoring that start makes the fixed forecast comparison
+more negative, **-0.00375730**. The synthetic sign reversals and the
+original failed forecast remain on record.
+
 ## What was tested
 
 A coda is a short group of clicks. [T-380](match-latency.md) asked
@@ -149,14 +156,109 @@ extreme witness locators, affected counts, bounds and the 397-target
 subset agree within 1e-8. Equal predictions, a planted advantage,
 affine bounds, shared targets and irrelevant-role controls pass.
 
+## Recorded starts removed by cleanup
+
+2027-01-01 · **Exploratory reproduction, not new recordings.** Credit
+@abarsegov for distinguishing an excluded recorded onset from an
+unmarked return in [this comment](https://github.com/DenisSergeevitch/whales2human/pull/5436#issuecomment-8266744647)
+and [pinned report](https://github.com/abarsegov/whales2human/blob/b87d46d2b2bd3bed4a4a6b87c7c3b3ad5bb74c8a/experiments/marked-returns/README.md).
+We read the reported cases and scores before committing the
+[follow-up plan](../../experiments/match-coverage/recorded-onsets-plan.md)
+in b2b5e8656e, with precision and anchor details in cb12c52174.
+Both programs were committed in e7d7b901f5 before their first run.
+No collaborator code was run and no thresholds changed after scoring.
+
+The original cleanup omitted S01 lines 52, 129 and 3514 because their
+complete click sequences were disputed. We restored only their listed
+starts, REC and numeric roles, separately and together. Every original
+decision, history, match indicator, fit and scoring denominator stayed
+fixed. We reconstructed **all 1,256 opportunities**, checked the original
+ledger digest and 2,290 future-masking/cutoff tests, and then recounted
+the first post-decision mark without selecting cases from the comment.
+
+| Restored S01 onset | Same-tag S19A line | Changed original opportunities | Fixed 598-score mean gain |
+| --- | ---: | --- | ---: |
+| 52 | 52 | 0; all 1,256 unchanged | -0.00159491 |
+| 129 | 129 | 1 unresolved; 1,255 unchanged | -0.00159491 |
+| 3514 | 3608 | 1 scored; 1,255 unchanged | -0.00375730 |
+| All three | All above | 1 scored and 1 unresolved; 1,254 unchanged | -0.00375730 |
+
+Each restored start has one same-tag, same-role S19A match, with exactly
+equal listed onset and first two raw intervals. This checks agreement
+between annotations, not identity, hearing, coverage or an independent
+encounter. The first four intervals of 3514 also differ from S01 3419's
+other-tag view by only 40.0, 21.9, 1.1 and 10.7 microseconds. We did not
+derive a cross-tag offset or use this second view as a new sample.
+
+On **29 April 2014**, A=3512, P=3511, role 2, sw119b001_1020,
+the decision is at 1030.0706334 recording seconds. Restored line 3514
+begins at 1033.3636000. It replaces X=3516, changing the delay from
+**9.5221666 to 3.7929666 s** after A ended. This is a nonmatch. On
+**2 March 2015**, A=128, P=126, role 2, sw061b001_3872, the decision
+is at 3976.4406166 and restored line 129 starts at 3978.6087000,
+**2.6680834 s** after A ended. That nonmatch was unresolved and stays
+outside the fixed 598-score metric: 657 of the 658 originally unresolved
+windows remain unresolved under this restoration.
+
+| Date | Original scored n | Original gain | Gain with all three starts |
+| --- | ---: | ---: | ---: |
+| 2014-04-16 | 9 | -0.00924697 | -0.00924697 |
+| 2014-04-24 | 7 | -0.00736881 | -0.00736881 |
+| 2014-04-29 | 3 | +0.01975569 | +0.00461898 |
+| 2015-03-02 | 435 | +0.00009932 | +0.00009932 |
+| 2015-03-19 | 49 | -0.00680968 | -0.00680968 |
+| 2015-03-26 | 67 | +0.00223623 | +0.00223623 |
+| 2015-03-31 | 28 | -0.00983015 | -0.00983015 |
+| Equal-date mean | 598 | -0.00159491 | -0.00375730 |
+
+Equal-date history MSE changes from **0.53126503 to 0.47642852**;
+with match, from **0.53285994 to 0.48018581**. Thus the match model
+still has higher error, with improvement on only three dates. Omitting
+any one date's contribution, without refitting, leaves the revised mean
+gain negative, from **-0.00515334 to -0.00274515**. These are influence
+checks on seven reused dates, not confidence bounds for a population.
+
+The prespecified conservative anchor check links A and P reciprocally
+by onset, first two intervals and numeric role and requires one nonempty
+S19A bout for both and any restored target. It retains **571/598 scored**
+and **604/658 originally unresolved** opportunities. Both changed cases
+qualify. The 81 failures are listed in the output: 15 nonunique A links,
+17 nonunique P links, and 49 empty/different-bout cases. These counts
+differ from the commenter's 551/583 under our explicitly documented
+rule; we did not tune it to match. This is descriptive and does not
+refit or replace the primary sample. Older histories can cross bouts.
+
+An absent-role restoration changes zero outcomes and exactly preserves
+the baseline. Moving the starts 30 s later changes three originally
+unresolved opportunities but none of the fixed 598 scores. That is a
+timing diagnostic, not evidence that a shifted call occurred. Synthetic
+checks cover already-retained, earlier within-window and pre-decision
+starts. The separate reconstruction uses raw decimal-to-integer times,
+direct timeline searches and Cholesky fits. It agrees on **every target
+in all seven scenarios**, every date loss and mean gain within 1e-8;
+the largest forecast difference is **7.73e-12**. It independently rereads
+the three source links and other-tag gap differences. Both implementations
+were written and run by Codex in the same session, without a separate
+human or agent review.
+
+[Commands, sources and expected output](../../experiments/match-coverage/README.md#recorded-onset-reproduction)
+include the complete derived breakdown and all anchor failures. This
+corrects the description of one measurement problem: an unreliable
+complete call need not imply an unsupported start. We did not reproduce
+the commenter's nine full-history refits and claim none of their results
+as independently checked here. The original forecasts still fail; no
+new discovery-table row or translation-progress check follows.
+
 ## Claim limit and next decisive evidence
 
 **SIGN NOT ROBUST** describes a fixed score under permissible synthetic
-outcome changes, not a recovered biological effect. No witness was
-heard or seen. An inserted return can change later histories and
+outcome changes, not a recovered biological effect. The synthetic
+witnesses were not heard or seen; the later reproduction above instead
+restores starts already listed by the researchers. An inserted return
+can change later histories and
 qualifying decisions; this audit deliberately does not recompute
 them, so it is not a reconstruction of a fully annotated encounter.
-The 658 unresolved predictions remain outside the score. The envelope
+The 658 originally unresolved predictions remain outside the score. The envelope
 allows missed calls even before already marked returns, and does
 not assume that the marked X is the true first one.
 

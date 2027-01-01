@@ -8,7 +8,7 @@
 
 [T-5072 · First change of depth](still-exit.md) · [#5415](https://github.com/DenisSergeevitch/whales2human/pull/5415) · Tightening gaps lost to travel and mean rate for first sustained two-metre crossings.
 
-[T-5436 · A single synthetic earlier return can reverse T-380's fixed score](match-coverage.md) · [#5436](https://github.com/DenisSergeevitch/whales2human/pull/5436). The original prediction remains failed; three of 593 candidate insertions change the mean sign.
+[T-5436 · Synthetic and recorded earlier returns change a fixed timing score](match-coverage.md) · [#5436](https://github.com/DenisSergeevitch/whales2human/pull/5436). Three of 593 synthetic starts reverse the mean sign; restoring a supported cleanup-excluded onset instead makes it more negative. The original prediction remains failed.
 
 [T-5072 · Click count and vertical movement](still-rank.md) · [#5246](https://github.com/DenisSergeevitch/whales2human/pull/5246) · Count tied on 102 of 139 comparisons.
 
