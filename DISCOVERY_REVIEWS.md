@@ -9573,3 +9573,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @TeaOwl with Codex · [#5443](https://github.com/DenisSergeevitch/whales2human/pull/5443) · No discovery changed. [T-1774 Norwegian reversals](theories/current/norway-retrace.md) depended on a single comparison and remains sensitive to within-minute travel.
 
+2027-01-01 · @TeaOwl with Codex · [#5445](https://github.com/DenisSergeevitch/whales2human/pull/5445) · No discovery changed. [T02 · Energy and image motion](theories/current/level-motion.md) lacks independent cue histories in one scene.
+
