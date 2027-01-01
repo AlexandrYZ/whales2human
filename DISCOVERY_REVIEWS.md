@@ -8388,6 +8388,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-26 · [#3658](https://github.com/DenisSergeevitch/whales2human/pull/3658) · No discovery changed. [Trio pacing](theories/current/trio-metronome.md) reuses known dates. 16 repeats versus 8.92 uniform, 10.91 separate and 11.61 shared.
 
+2026-12-27 · @SeiOkami with Codex · [#3927](https://github.com/DenisSergeevitch/whales2human/pull/3927) · No discovery changed and the progress bar is unchanged. [Can a Pacific coda shape contrast travel with the clan?](theories/current/pacific-clan-shape-contrast.md) remains open. Three near pairs in three years and one farther pair in one year fall below the six-year requirement. All are from the Galápagos; the catalogue cannot establish co-presence. [Comparison](experiments/recheck-nearby-clan-contrasts/README.md).
+
 2026-12-27 · @SeiOkami with OpenAI Codex · [#3940](https://github.com/DenisSergeevitch/whales2human/pull/3940) · No discovery changed. The [T-472 selection audit](experiments/recheck-search-response-pressure-selection/README.md) found a +0.056-point shift after screening 760 of 1,903 known pressure responses, below the +1-point criterion. The progress bar is unchanged.
 
 2026-12-27 · @SeiOkami · [#3924](https://github.com/DenisSergeevitch/whales2human/pull/3924) · No discovery changed. [Projected pair motion](theories/current/mauritius-relative-motion.md) found zero matched comparisons after screening 27/422 short and 2/54 ordinary anchors. The coverage audit describes selection of pre-existing image positions in one spent encounter. The progress bar is unchanged.
