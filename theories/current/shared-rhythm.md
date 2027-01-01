@@ -217,6 +217,8 @@ The [projected collision test](projected-clash.md) could not reliably beat a con
 
 For the [nominated role timing audit](partner-onset-reflection.md), 10 paired anchors on two dates survived the date minimum. The direct conditional gain cannot resolve reflected order.
 
+A [two-return test](../../experiments/return-pace-two-horizons/README.md) compared a temporary advance with a persistent shift or a changing rate. Only one date had five paired returns, and just one of 14 pairs had no marked intervening role. Count usable windows on localized recordings before comparing persistence.
+
 ## When both voices return
 
 If B starts one second after A and both repeat at equal periods, B should still lag by one second. A model favoring nearly simultaneous returns predicts a smaller gap. In [the paired-return test](../../experiments/duet/README.md) (@ERuban, [#1604](https://github.com/DenisSergeevitch/whales2human/pull/1604)), we changed how the two predicted times fit together without changing either voice's individual timing distribution.

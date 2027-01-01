@@ -384,6 +384,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 
 [T-4497 · Audit size for tied calibration cells](three-role-cell-audit/README.md) · [Plan](three-role-cell-audit/plan.md) · [Exact checker](three-role-cell-audit/check.py). Compare six fixed-budget decisions for two cells in one reported class.
 
+[T02 · Two return times after a marked opening](return-pace-two-horizons/README.md) · [Plan](return-pace-two-horizons/plan.md) · 14 pairs on five reused dates. The scorer and independent reconstruction use the pinned dialogue and retagged tables.
+
 [T-4494 · Whole-second schedules](stamp-runs/README.md) · [Plan](stamp-runs/plan.md) · [Proof](stamp-runs/method.md). Exact changes and deletion costs when each coda has an uncertain start and a fixed span.
 
 [T-3891 · Which voice stays fixed?](../theories/current/switch-cuts.md) · [Plan](switch-cuts/plan.md) · [Replay](switch-cuts/README.md). Includes an exact four-ring example, uniform cuts conditional on change counts and an independent reconstruction.
