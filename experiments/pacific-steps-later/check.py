@@ -75,6 +75,13 @@ def leaves(x, at=""):
         yield at, x
 
 
+def decimal_number(text):
+    try:
+        return "." in text and float(text) == float(text)
+    except ValueError:
+        return False
+
+
 def check_numbers(work, out):
     rows, cache, n, bad = table(out), {}, 0, []
     for r in rows:
@@ -97,7 +104,7 @@ def check_numbers(work, out):
             name = r["statistic"].split(".")[-1]
             if name.startswith("verdict"):
                 assert (a != b) == (f"{kind}: verdict" in r["moves"]), (r["study"], kind, "verdict")
-            elif not name.startswith("p") and not any(p.startswith("ci") for p in r["statistic"].split(".")) and "." in a and "." in b:
+            elif not name.startswith("p") and not any(p.startswith("ci") for p in r["statistic"].split(".")) and decimal_number(a) and decimal_number(b):
                 x, y = float(a), float(b)
                 assert (x * y < 0 and max(abs(x), abs(y)) > 1e-4) == (f"{kind}: sign" in r["moves"]), (r["study"], r["statistic"], kind, "sign")
     assert not bad, f"{len(bad)} values differ, first {bad[:3]}"
