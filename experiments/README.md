@@ -69960,6 +69960,10 @@ python3 score.py table T     # writes trains.csv.gz, SHA-256 5f35cacc5c8ac171981
 python3 score.py score
 ```
 
+## 29 ideas from the papers of the Earth Species Project
+
+[T-4479](esp-ideas/README.md) · [program](esp-ideas/form_check.py) · [output](esp-ideas/form_check.txt) · [made-up studies](esp-ideas/power.py) · [their output](esp-ideas/power.txt). 29 ideas with what became of each, and 5R1 against sinking speed.
+
 ## T-3333 Could the pace forecast ever have passed?
 
 [Result](../theories/failed/pace-coverage.md) ·
