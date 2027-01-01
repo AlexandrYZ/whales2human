@@ -31,6 +31,16 @@ Python 3.11+ standard library from the repository root, tested on 3.14.
 python -IB experiments/level-motion/score.py DATA
 ~~~
 
+For a local audit of all primary cases, append `--details` after DATA.
+The extra lines show each change in absolute error (base minus energy,
+positive means better) and whether the case passes the spacing rule.
+They also give equally weighted scene errors and endpoint and target
+omissions on spaced cases. A dash means a control is unavailable.
+These diagnostics do not change the primary decision. Keep the detailed
+output local under the same restrictions as the source files.
+
+Run `python -IB experiments/level-motion/check_details.py` for synthetic checks without the archive.
+
 Expect 26, 3, 1 and 4 scored cases in scenes 3, 8, 4 and 9, then
 primary inconclusive. The script verifies each SHA-256. Source and
 recipient are roles on separate published manual tracks. As in

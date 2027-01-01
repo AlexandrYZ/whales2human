@@ -122,8 +122,13 @@ window. For example, HI01 at 8–20 kHz went from −80.258 and −80.211
 to −80.207 and −79.888 dB relative to full scale. Even the largest
 increase is only 0.370 dB. All eight ten-second windows decoded.
 The four HI03 windows revisit the [review](../../experiments/hi03-noise/review.md)
-on the same episode. Our levels differ from its rounded readings by
-up to 0.32 dB using whole-second starts. The reason is unresolved.
+on the same episode. Across the 12 comparisons with the
+[printed levels](https://github.com/DenisSergeevitch/whales2human/pull/5334#issuecomment-8257342530),
+the largest absolute difference was 0.37 dB (previously misstated as
+0.32 dB). At 07:19:10 UTC in the 0.1–1 kHz band we measured −67.671 dB
+against −67.3 dB. At 07:20:27 the same band gave −65.731 against −66.1 dB.
+The reason for the differences remains unresolved. This correction
+leaves the station comparison unchanged.
 
 Both NOAA and US Navy [S5316H](../../SOURCES.md#s5316h-sanctsound-hawaii)
 stations use nominal file clocks. Unknown drift, local sound sources
