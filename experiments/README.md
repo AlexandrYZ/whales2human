@@ -128,6 +128,8 @@ python3 -I experiments/clan-repertoire-evenness/render_docs.py --check
 
 [T-5172 · Choosing a reader for each mixture](signal-choice/README.md) · [Plan](signal-choice/plan.md) · [Results](../theories/current/signal-choice.md) · [#5172](https://github.com/DenisSergeevitch/whales2human/pull/5172) · @eugeneasib with OpenAI Codex. C25 recovered more correct pairs than D2 in 29 of 36 synthetic conditions. The minimum fell from 72 to 5 out of 240 at equal delays.
 
+[T-5373 · Joint edge recovery](joint-edges/README.md) · [Plan](joint-edges/plan.md) · [Results](../theories/current/joint-edges.md) · [#5373](https://github.com/DenisSergeevitch/whales2human/pull/5373). Expect 400 synthetic groups and a minimum J2 change of −2 points versus H400. Check paired deletions, equal false counts and drift. [Whole-pair upper bounds](joint-edges/pair-ceiling.md) (post hoc). Even perfect selection of one complete answer from five readers misses 360/400 in all ten distorted conditions. The best reaches 342.
+
 [T-4578 · Resident closing after a listed appearance](../theories/current/resident-close-newcomer.md) · [Plan](resident-close-newcomer/plan.md) · [score](resident-close-newcomer/score.py) · [recount](resident-close-newcomer/recount.py) · [post hoc](resident-close-newcomer/posthoc.py). Inconclusive: 586 pairs, equal-day excess 5.883821 m, shift p 0.4050.
 
 ```sh
