@@ -74494,6 +74494,7 @@ python3 -I $E/run.py --self-test
 python3 -I $E/run.py run "$D" "$WORK" --jobs 4
 python3 -I $E/run.py table "$WORK" "$WORK/results.csv" $E/hand.csv
 python3 -I $E/check.py "$WORK" "$WORK/results.csv"
+python3 -I $E/units.py "$WORK"
 ```
 
-Expect `SELF_TEST_PASS`, then `72 studies, 71 tested (99%): class 1: 2, class 2: 0, class 3: 69, class 4: 0, not tested: 1` and `CHECK PASS`.
+Expect `SELF_TEST_PASS`, then `72 studies, 71 tested (99%): class 1: 2, class 2: 0, class 3: 69, class 4: 0, not tested: 1`, `CHECK PASS`, and from `units.py` for T-4466 G4 `p >= .01 in 338`.

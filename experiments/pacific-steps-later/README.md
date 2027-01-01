@@ -13,7 +13,7 @@ Both studies are by @kviz781, and we leave their pages as they are.
 
 Smoothing the steps keeps each row and changes only its gaps, and the stored duration with them. It keeps both verdicts. So these two hang on which rows are in the table, and we have not shown that the step size causes it.
 
-**Other days, as a control.** For each study where something moved we left out 20 other sets of whole days with about as many rows. The first verdict change appears in 1 of 20 sets, the second in none.
+**Other days, as a control.** For each study where something moved we left out 20 other sets of whole days with about as many rows. The first verdict change appears in 1 of 20 sets, the second in none. These sets are too mild a control for the checks that decide the two verdicts. A [fairer one](#a-fairer-control-for-the-two-verdicts) was added later: without the ten coarse days the T-4466 check on the Short clan misses by more than without any ten others drawn in 2,000 tries.
 
 ## What moves in the 61 studies with JSON output
 
@@ -55,6 +55,22 @@ Smoothing the steps keeps each row and changes only its gaps, and the stored dur
 
 The table has 31 rows, 2 verdicts and 29 signs or p values, in 21 studies. 24 of the 31 moves appear with the rows out, 9 with the steps smoothed. Other days make 7 of them in 10 or more of 20 sets, and 14 in 2 or fewer. It leaves out the seven-clan recount that T-4466 also prints: its check on the Short clan is the same number as G4 here. P1 is the main test of a study, G1 to G4 are its checks.
 
+## A fairer control for the two verdicts
+
+*Added 1 January 2027, after the results and after a [comment by @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/5505#issuecomment-8281990510), whose idea and first run this is. Exploratory.*
+
+The sets of other days take days of any clan and place. The checks that decide count days of one clan, or places, and the coarse rows take many more of those. So [units.py](units.py) leaves out as many **other units of the same check**, 2,000 times, and keeps the coarse ones. Our counts are the same as in the comment.
+
+| Check | Units, published and rows out | p, published and rows out | Random other units out |
+| --- | --- | --- | --- |
+| T-4466, days of the Short clan (G4) | 50, 40 | .0027, .0844 | misses p < .01 in 338 of 2,000; the highest p is .0625 |
+| T-4466, places (G2) | 19, 14 | .0013, .0205 | misses in 610; p is .0205 or higher in 121 |
+| T-4187, places (G2) | 22, 16 | .0258, .0076 | p is never below .01; the lowest is .0135 |
+
+- **T-4466, Short clan.** The mean correlation is −.48 on the ten days that go and −.13 on the other 40. The comment also laid 12.5 ms steps on the other 40 days, and their mean hardly changed (−.121 to −.124). So the steps are not shown to cause it. What else sets the ten days apart is open: the place, the whales or the measuring. We have not repeated that part.
+- **T-4466, places.** Losing any five places often costs this check its p < .01.
+- **T-4187, places.** The pass with the rows out needs these six places to go, not any six.
+
 ## Studies that only print text
 
 Eleven of the 72 studies print text, and `t2018-circularity` among them was not testable. In six of the other ten a line with a verdict word, a sign or a p was flagged, and we read these against the rule of the page ([hand.csv](hand.csv)). No verdict changes with the rows out or the steps smoothed. Single signs do move, and the table above leaves them out. In `step-mixture` the S02 random mean goes from -.0028 to +.0174 with the rows out (-.0087 smoothed), and it is above zero in 14 of the 20 sets of other days. `recheck-s02-local-tempo-scale` has many values near zero that change sign, and `gap-factorization` has one such row.
@@ -80,6 +96,10 @@ Eleven of the 72 studies print text, and `t2018-circularity` among them was not 
 | `when-done` | Needs S05 and saved model inputs |
 | `fair-chance-replay`, `runs` | T-3399 ran them by hand |
 | `mediterranean-repeats`, `one-day-two-names`, `fault-audit` | They only name S02 |
+
+**Run by someone who has the files.** In the same [comment](https://github.com/DenisSergeevitch/whales2human/pull/5505#issuecomment-8281990510) @sergey-nechaev reports `recheck-closing-disjoint`, `slowdown-heldout` and parts 1 to 3 of `hunting-rows`: no answer changes with the rows out or the steps smoothed. `hunts-in-sound` and `chirrups` read none of the coarse rows. We have not repeated these runs, and they are not in our counts.
+
+**Three studies that our scan missed.** It read `experiments/*/*.py` and not the programs directly in `experiments/`. The comment names T-1298 (`pacific_clan_area_tempo.py`), T-1997 (`tempo_innovation.py`) and T-3477 (`w01_peer_model.py`), and reports that none changes its answer.
 
 ## Seen on the way
 
@@ -120,6 +140,7 @@ python3 -I $E/run.py --self-test
 python3 -I $E/run.py run "$D" "$WORK" --jobs 4
 python3 -I $E/run.py table "$WORK" "$WORK/results.csv" $E/hand.csv
 python3 -I $E/check.py "$WORK" "$WORK/results.csv"
+python3 -I $E/units.py "$WORK"
 ```
 
-Expect `SELF_TEST_PASS`, then `72 studies, 71 tested (99%): class 1: 2, class 2: 0, class 3: 69, class 4: 0, not tested: 1` and `CHECK PASS`.
+Expect `SELF_TEST_PASS`, then `72 studies, 71 tested (99%): class 1: 2, class 2: 0, class 3: 69, class 4: 0, not tested: 1`, `CHECK PASS`, and the counts of the table above from `units.py`.
