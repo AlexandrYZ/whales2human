@@ -74486,7 +74486,6 @@ Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT`, `N=244`, `beta_co
 
 ## Commands that stopped when two shared files grew
 
-<a id="commands-that-stopped-when-two-shared-files-grew"></a>
 [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · @lebedevilya with an AI agent · 1 January 2027 · [Helper](../tools/as_published.py) · [Test](../tools/test_as_published.py)
 
 **Published programs of 20 studies get past their input check again.** Each compares [known-faults.csv](../tools/known-faults.csv) or [s06.py](../tools/s06.py) with the SHA-256 it was published with. Both files have grown since, so the programs stopped although nothing was wrong with them. Now [tools/as_published.py](../tools/as_published.py) reads the pinned version from the history of this repository. The program reads the same bytes as when it was published, and its own check still runs. A file that was edited and never committed still stops it. No rule, plan, expected output or verdict changes.
@@ -74512,7 +74511,7 @@ Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT`, `N=244`, `beta_co
 | [Fixed stretches](fixed-stretches/README.md) | @weals-theater, [#4443](https://github.com/DenisSergeevitch/whales2human/pull/4443) | `gates.py`, `check.py`, `padding.py` | `AssertionError` | Known-fault file passes | Check alone |
 | [End swap](../theories/current/end-swap.md) | @weals-theater, [#3372](https://github.com/DenisSergeevitch/whales2human/pull/3372) | `end_swap.py` | Hash mismatch on `s06.py` | Input check passes | Check, stand-ins for S06 and NumPy |
 | [Surface lead](surface-lead/README.md) | @eugeneasib, [#3599](https://github.com/DenisSergeevitch/whales2human/pull/3599) | `check.py`, `pressure.py` | `ValueError: s06.py` | Stops at the missing S01 table | Program run without data, NumPy stood in |
-| [Coda in progress](coda-in-progress/README.md), `timing` and `full` stages | @yes-i-like-pina-coladas, [#4534](https://github.com/DenisSergeevitch/whales2human/pull/4534) | `fetch.py`, and `run.py` through `context.py` | `s06.py` version or checksum failed | Stops at the first missing recording | Check, NumPy stood in |
+| [Coda in progress](coda-in-progress/README.md), `timing` and `full` stages | @yes-i-like-pina-coladas, [#3324](https://github.com/DenisSergeevitch/whales2human/pull/3324) | `fetch.py`, and `run.py` through `context.py` | `s06.py` version or checksum failed | Stops at the first missing recording | Check, NumPy stood in |
 
 "Check alone" means that the function which reads the shared file was run on the file in this repository. "Stand-ins" are placeholder files or modules for data and packages that were not at hand. **No field score was computed again** where a source file is missing. The method of falling back to git was already used by @weals-theater in [separate-windows](separate-windows/readers.py).
 
