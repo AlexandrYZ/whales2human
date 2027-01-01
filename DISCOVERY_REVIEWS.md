@@ -68,6 +68,9 @@
 
 # Discovery review history
 
+2027-01-01 · @loglapa with OpenAI Codex · [#5453](https://github.com/DenisSergeevitch/whales2human/pull/5453) · No discovery changed. [T02 spaced motion report](experiments/level-motion/check_details.py) adds optional diagnostics without changing the original forecasts.
+
+
 2026-12-31 · @loglapa with OpenAI Codex · [#5439](https://github.com/DenisSergeevitch/whales2human/pull/5439) · No discovery changed. [T-4219 tempo replay](experiments/paired-bend/check.py) checks membership at nominal timing and both camera edges.
 
 
