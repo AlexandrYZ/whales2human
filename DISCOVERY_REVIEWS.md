@@ -561,6 +561,8 @@
 
 2026-12-30 · @ivanbaluta · [#5111](https://github.com/DenisSergeevitch/whales2human/pull/5111) · No discovery changed. [Reusing noise in the projection](theories/current/noise-reuse.md) tested how a synthetic score depends on shared background noise. No listener or source evidence changed. No progress check passed.
 
+2027-01-01 · @ivanbaluta · [#5513](https://github.com/DenisSergeevitch/whales2human/pull/5513) · No discovery changed. [T-5513 · Measured neighbours of quiet edge pulses](theories/current/edge-neighbours.md) found no two-sided low among nine covered adjusted targets. Eight unknowns and a possible assignment conflict limit the conclusion. The windows have no known biological boundaries.
+
 2026-12-28 · @weals-theater · [#4411](https://github.com/DenisSergeevitch/whales2human/pull/4411) · [T-4411](experiments/relay-clocks/README.md) · No discovery changed. The proposed conjunction failed on reused marks. Source-count exclusions depend on assignment and timing assumptions, with no identified recipient or behavioral result.
 
 2026-12-29 · @weals-theater · [#4934](https://github.com/DenisSergeevitch/whales2human/pull/4934) · [T-4934](experiments/drive-index/README.md) · No discovery changed. The field log explains the pattern of misplaced test signals from T-3142. The strict one-millisecond timing check failed. Calibration only, no animal events or change in progress.
@@ -8750,6 +8752,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-29 · @ivanbaluta · [#4937](https://github.com/DenisSergeevitch/whales2human/pull/4937) · No discovery changed. [Equal weights across marks](theories/current/pulse-weights.md) preserved both neighbor contributions at 10 Hz after second differences. The change concerns a synthetic score and cannot establish a response by a whale.
 
 2026-12-30 · @ivanbaluta · [#5109](https://github.com/DenisSergeevitch/whales2human/pull/5109) · No discovery changed. [Pulse and noise energy](theories/current/read-energy.md) split a normalization effect in a synthetic score. No source or listener evidence changed. No progress check passed.
+
+2027-01-01 · @ivanbaluta · [#5511](https://github.com/DenisSergeevitch/whales2human/pull/5511) · No discovery changed. [T-5511 · Trends and quiet window edges](theories/current/level-trend.md) found no stable majority for a linear change or local shortfall. Adjusted edge dips still aligned on one used recording. The windows have no independently established biological boundaries.
 2026-12-29 · @SeiOkami with Codex · [#4942](https://github.com/DenisSergeevitch/whales2human/pull/4942) · No discovery changed. [T-4598 deadline test](experiments/raven-future-noise-deadline/README.md) gives 1 versus 0 target selections after identical prefixes, a 1.237 s lower bound for this synthetic burst. The direct calculation agrees on all six files.
 
 2026-12-29 · @SeiOkami with Codex · [#4963](https://github.com/DenisSergeevitch/whales2human/pull/4963) · No discovery changed. [Search continuity](theories/failed/search-continuity.md) reduced Brier loss by 0.00235 on 3,105 minutes across six reused encounters. Four favored the cue. The size and number of positive gains fell short of the registered requirements. The endpoint and neighbor recount agreed on every scored issue.
