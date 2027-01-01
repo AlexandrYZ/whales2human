@@ -6691,6 +6691,8 @@ Reviewed 2026-12-25 in [#2922](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-23 · @SeiOkami · [#2306](https://github.com/DenisSergeevitch/whales2human/pull/2306) · **No discovery changed.** The [workload-matched follow-up](theories/current/after-tagging.md#workload-matched-recovery-follow-up) retained nine of 15 paired arrivals against a minimum of 12. The test stopped at coverage before scoring departures.
 
+*Reviewed 2026-12-23 in [#2276](https://github.com/DenisSergeevitch/whales2human/pull/2276), @SeiOkami. No discovery changed. [Timing after the latest switch](theories/current/final-nonfocal-switch.md) found zero matched opportunities among seven eligible annotated sequences on spent dates. The timing contrast remains open.*
+
 *Reviewed 2026-12-23 by @SeiOkami in [#2274](https://github.com/DenisSergeevitch/whales2human/pull/2274). No discovery changed. The [heading dwell test](theories/current/heading-dwell.md) found one dwell in ten eligible ongoing turns and fell short of the required date support.*
 
 Reviewed 2026-12-25 in [#2924](https://github.com/DenisSergeevitch/whales2human/pull/2924) by @eugeneasib. No discovery changed. [T-2924 · How many distinct delay paths survive a simultaneous coda screen off Hawaii?](theories/failed/overlap-directions.md) A path group in a towed array is an acoustic observation. An echo can give one whale several groups. HEAR stays at 3/4.
