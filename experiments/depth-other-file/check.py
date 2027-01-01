@@ -90,10 +90,15 @@ if __name__ == "__main__":
     with (HERE.parent / "which-animal/kinds.csv").open() as src:
         other = {(r["recorder"][:3], r["recorder"][-3:], r["day"])
                  for r in csv.DictReader(src) if r["kind"] == "other"}
+    saved = (HERE / "results.txt").read_text().splitlines()
+    figures = iter([line.split()[1:] for line in saved if line.startswith("total ")])
+    sizes = iter([int(line.split()[1]) for line in saved if line.startswith("rows ")])
     for exclude in (None, other):
         days = {}
         fit, early, late = [list(cases(s, exclude, days))
                             for s in ("2018-2019", "2017-2018", "2019-2020")]
+        if exclude is None:
+            old_fit, old_test = fit, early + late
         for history in (False, True):
             for gap, absolute in [(7200, False), (1800, False), (7200, True)]:
                 if exclude is not None and (gap != 7200 or absolute):
@@ -101,3 +106,18 @@ if __name__ == "__main__":
                 n, values = enumerate_losses(fit, early+late, gap, absolute, history)
                 print("strict", exclude is not None, "history", history, gap,
                       "absolute", absolute, n, *(f"{v:.5f}" for v in values))
+
+                assert n == next(sizes)
+                np.testing.assert_allclose(values, np.array(next(figures), float), atol=5.1e-6, rtol=0)
+    assert next(figures, None) is None and next(sizes, None) is None
+
+    # Post-score diagnostic. Same file support must give the same weighted edges.
+    strict_test = early + late
+    keys = {row[0][0] for row in strict_test}
+    restricted = [r for r in old_test if r[0][0] in keys]
+    assert {row[0][0] for row in restricted} == keys
+    print("Strict file pool:", len(keys), "files before requiring another file")
+    for label, rows in [("original rows on strict files", restricted),
+                        ("strict rows with original slope", strict_test)]:
+        n, values = enumerate_losses(old_fit, rows, 7200, False, False)
+        print(label, n, *(f"{v:.5f}" for v in values))

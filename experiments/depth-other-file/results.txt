@@ -5,6 +5,7 @@ A coefficient 0.47835847
 parent 3439 rows 21.27668
 original seconds 7200 absolute False file pairs 402
 rows 2975 B-minutes 1291 files 99 dates 8
+local tracks 418 directed pairs 924
 runs 6 S D S-D D-S/2 (points)
 total 18.28212 -35.51075 53.79287 -44.65181
 RMSE baseline recorded exchanged 194.33408 175.67402 226.22253
@@ -28,6 +29,7 @@ extremes: delta_m2 file A B m donor recorded_m2 expected_m2
 270210.85 AMAR508.20180910T142934Z 1 8 6 AMAR508.20180910T220934Z 87408.20 357619.06
 original seconds 1800 absolute False file pairs 630
 rows 3378 B-minutes 1565 files 134 dates 19
+local tracks 521 directed pairs 1064
 runs 15 S D S-D D-S/2 (points)
 total 15.67252 -15.00778 30.68030 -22.84404
 RMSE baseline recorded exchanged 196.63481 180.56974 210.87448
@@ -62,6 +64,7 @@ extremes: delta_m2 file A B m donor recorded_m2 expected_m2
 270210.85 AMAR508.20180910T142934Z 1 8 6 AMAR508.20180910T220934Z 87408.20 357619.06
 original seconds 7200 absolute True file pairs 402
 rows 2975 B-minutes 1291 files 99 dates 8
+local tracks 418 directed pairs 924
 runs 6 S D S-D D-S/2 (points)
 total 18.28212 -33.03767 51.31978 -42.17873
 RMSE baseline recorded exchanged 194.33408 175.67402 224.14873
@@ -86,6 +89,7 @@ extremes: delta_m2 file A B m donor recorded_m2 expected_m2
 A coefficient 0.00924698
 original+history seconds 7200 absolute False file pairs 402
 rows 2975 B-minutes 1291 files 99 dates 8
+local tracks 418 directed pairs 924
 runs 6 S D S-D D-S/2 (points)
 total 1.21243 -0.55100 1.76343 -1.15721
 RMSE baseline recorded exchanged 41.17934 40.92894 41.29263
@@ -109,6 +113,7 @@ extremes: delta_m2 file A B m donor recorded_m2 expected_m2
 2331.75 AMAR508.20180910T142934Z 4 5 10 AMAR508.20180910T220934Z 41254.64 43586.40
 original+history seconds 1800 absolute False file pairs 630
 rows 3378 B-minutes 1565 files 134 dates 19
+local tracks 521 directed pairs 1064
 runs 15 S D S-D D-S/2 (points)
 total 0.96857 0.00718 0.96139 -0.47710
 RMSE baseline recorded exchanged 44.07099 43.85704 44.06941
@@ -143,6 +148,7 @@ extremes: delta_m2 file A B m donor recorded_m2 expected_m2
 2420.86 AMAR508.20180910T010934Z 0 1 5 AMAR508.20180910T014934Z 96582.56 99003.42
 original+history seconds 7200 absolute True file pairs 402
 rows 2975 B-minutes 1291 files 99 dates 8
+local tracks 418 directed pairs 924
 runs 6 S D S-D D-S/2 (points)
 total 1.21243 -0.42165 1.63408 -1.02786
 RMSE baseline recorded exchanged 41.17934 40.92894 41.26606
@@ -170,6 +176,7 @@ extremes: delta_m2 file A B m donor recorded_m2 expected_m2
 A coefficient 0.41969143
 strict seconds 7200 absolute False file pairs 101
 rows 881 B-minutes 464 files 40 dates 5
+local tracks 177 directed pairs 336
 runs 4 S D S-D D-S/2 (points)
 total 14.93139 2.54448 12.38691 -4.92122
 RMSE baseline recorded exchanged 184.77575 170.42356 182.40981
@@ -191,6 +198,7 @@ extremes: delta_m2 file A B m donor recorded_m2 expected_m2
 A coefficient 0.01957875
 strict+history seconds 7200 absolute False file pairs 101
 rows 881 B-minutes 464 files 40 dates 5
+local tracks 177 directed pairs 336
 runs 4 S D S-D D-S/2 (points)
 total 3.27427 2.29143 0.98284 0.65430
 RMSE baseline recorded exchanged 45.55018 44.79826 45.02528

@@ -104,6 +104,8 @@ def exchange(rows, files, fit, delay, absolute, label, writer):
     print("rows", len(used), "B-minutes", len({(rows[i].file, rows[i].B, rows[i].minute)
                                                for i in used}),
           "files", len({rows[i].file for i in used}), "dates", len(daily))
+    print("local tracks", len({(rows[i].file, a) for i in used for a in (rows[i].A, rows[i].B)}),
+          "directed pairs", len({(rows[i].file, rows[i].A, rows[i].B) for i in used}))
     summarize(daily, seasons)
     print("extremes: delta_m2 file A B m donor recorded_m2 expected_m2")
     for d, f, a, b, m, g, l1, l2 in (min(extremes), max(extremes)):
@@ -134,7 +136,10 @@ def main(writer):
                 print(f"parent {len(rows)} rows {skill:.5f}")
                 if len(rows) != 3439 or round(skill, 1) != 21.3:
                     raise ValueError("Parent mismatch")
-            for delay, absolute in [(7200, False), (1800, False), (7200, True)][:1 if strict else 3]:
+            comparisons = [(7200, False)]
+            if not strict:
+                comparisons.extend([(1800, False), (7200, True)])
+            for delay, absolute in comparisons:
                 exchange(rows, files, fit, delay, absolute, label, writer)
 
 
