@@ -59,3 +59,43 @@ At an observed focal B onset, M0 uses B history and available motion, M1 adds ti
 28. **Retrospective audit correction.** An intermediate local merge used only 399 S01 cases and gave 380 shared starts. The final predictions in #4576 have 584 original and 602 S01 cases. Of 575 matched starts seven change B class. Using entry 20's formula gives +0.01220945 from those 575, +0.01691183 from nine changed A starts and −0.01199438 from 18 S01-only cases. Total +0.01712690. Both original means remain negative (−0.02959 and −0.01247). No published prediction was replaced.
 
 For a new test, freeze the segmentation, history rule and weighting before collecting independent dates with localized callers and recipient motion. Until then the direction of a gain on a reused date is a sensitivity check.
+
+## Rebuild the evidence and inspect the additional screen results
+
+For a single offline check use CPython 3.12 (the original run used 3.12.14 on Linux). Run from the repository root with the sibling [#5069 manifest](../s19a-replay-audit/outputs.csv) and [sensor checksums](../s19a-replay-audit/availability.sha256) in place.
+
+```sh
+python3 -I -S experiments/replay-supplement/check.py
+```
+
+The check uses a temporary directory, reconstructs the evidence **before** running the regression checks, compares the bytes and verifies the stored screen outputs against the earlier PR. To keep the regenerated files, use two new output directories.
+
+```sh
+python3 -I -S experiments/replay-supplement/build.py rebuilt
+cmp rebuilt/evidence.jsonl experiments/replay-supplement/evidence.jsonl
+python3 -I -S experiments/replay-supplement/contrasts.py changes
+```
+
+[build.py](build.py) reads [portable inputs](inputs.jsonl). No expected answer file or existing evidence file is used by the builder. The extracts retain derived path predictors, selected diagnostic lines, scored onsets for the annotation joins, fold sums for pooled checks, two-back probabilities and anonymous conditional cell assignments. The #diagnostics and #labels keys preserve secondary timing-model results and W01 control labels, respectively. Day and tag are reused units. For the matching tables each tuple gives tag suffix, B onset, A onset, B count class and M2 vs M1 bits. The early annotation table itself stays outside Git.
+
+For holders of the original run archive, use `python3 -I -S experiments/replay-supplement/check.py --archive INPUTS` or `python3 -I -S experiments/replay-supplement/build.py fresh --archive INPUTS`. Put the 68 byte streams at the relative paths in [sources.jsonl](sources.jsonl) below INPUTS, including compressed files as stored. This mode verifies SHA-256 before extraction and regenerates both JSONL files. It was checked separately from the public offline route. The portable extracts cannot establish the completeness of the historical archive or regenerate the parent fits. Floating point summation differs between Python versions, so use 3.12 for byte comparison.
+
+### Diagnostic contrasts from #5069
+
+The [complete captured outputs](captures.jsonl) include the 44 pinned screen texts. [contrasts.py](contrasts.py) checks their hashes and emits all 28 zero-context unified diffs. The 13 IDs below account for 22 comparisons. IDs 20, 98 and 100 account for the other six and are retained for context. The two separate sensor comparisons for 6 and 11 hold the annotation fixed. Identical texts are shared across the manifests. For the original programs, input requirements and researcher credit see [screen replay](../s19a-replay-audit/coverage.md#replay-28-additional-output-differences) and [sensor coverage](../s19a-replay-audit/coverage.md#what-changed-when-six-more-s06-files-became-available). These diagnostics do not add independent tests or alter the 19 decisions. Each entry below points to all changed lines via files named ID-clicks.diff (C), ID-both.diff (B) or ID-exact.diff (E).
+
+| ID | Repair | Additional values, original → repaired |
+|---|---|---|
+| 11 | B, E | Development mean gains in squared degrees, C1 −0.636 → −0.645 and C3 −0.623 → −0.632. Positive dates stay 4/7 and 3/7. With only seven sensor files on the original labels the corresponding gains were −1.479 and −1.028 (4/7 and 1/4 positive). |
+| 17 | C | Pooled mean of medians 88.7833 → 88.7667 ms. Late links 92 → 96, none reversed. |
+| 24 | C, B, E | April 16 edges 102 → 104, 108, 110. Mapped 97 → 99, 103, 105. |
+| 33 | C, B, E | Held-out matched 144 → 147, single credits 84 → 85. |
+| 88 | C, B, E | Study 4173 primary last column 0.402602 → 0.407838, 0.399317, 0.400626. The parent example concerns 4169. |
+| 111 | B, E | At setting 30, 161 blocks in both, switches 1292 → 1300. |
+| 127 | C | Uncapped chains 25 → 27. Two-second chains 7 → 8. |
+| 128 | C | Last range [−10/891, 31/1782] → [−7/648, 11/648]. Minimum tail 1/2, failed the 5% criterion. |
+| 129 | C | Final cancelled shares 73/154 and 47/93 → 73/155 and 47/95. Both above half remains false. |
+| 130 | C | Uncapped chains 1957 → 1976. Two-second chains 2361 → 2392. |
+| 132 | B, E | Local-offset G +1.804239 → +1.805797, unavailable local clocks 29 → 30. Support and materiality both false. |
+| 134 | C | First Rates row, initial/delete/delete guarded/insert 59/13/13/7 → 66/13/14/8. |
+| 135 | C | First whole microsecond with score changing 1 → 0, in output order (176, 176, 65, 82, 111, 872, 97) → (190, 190, 75, 108, 87, 950, 89). |
