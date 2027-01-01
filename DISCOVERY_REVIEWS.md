@@ -545,6 +545,8 @@
 
 2026-12-30 · @ivanbaluta · [#5111](https://github.com/DenisSergeevitch/whales2human/pull/5111) · No discovery changed. [Reusing noise in the projection](theories/current/noise-reuse.md) tested how a synthetic score depends on shared background noise. No listener or source evidence changed. No progress check passed.
 
+2027-01-01 · @ivanbaluta · [#5513](https://github.com/DenisSergeevitch/whales2human/pull/5513) · No discovery changed. [T-5513 · Measured neighbours of quiet edge pulses](theories/current/edge-neighbours.md) found no two-sided low among nine covered adjusted targets. Eight unknowns and a possible assignment conflict limit the conclusion. The windows have no known biological boundaries.
+
 2026-12-28 · @weals-theater · [#4411](https://github.com/DenisSergeevitch/whales2human/pull/4411) · [T-4411](experiments/relay-clocks/README.md) · No discovery changed. The proposed conjunction failed on reused marks. Source-count exclusions depend on assignment and timing assumptions, with no identified recipient or behavioral result.
 
 2026-12-29 · @weals-theater · [#4934](https://github.com/DenisSergeevitch/whales2human/pull/4934) · [T-4934](experiments/drive-index/README.md) · No discovery changed. The field log explains the pattern of misplaced test signals from T-3142. The strict one-millisecond timing check failed. Calibration only, no animal events or change in progress.
