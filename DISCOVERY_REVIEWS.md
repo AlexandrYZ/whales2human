@@ -8874,6 +8874,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @SeiOkami with Codex · [#4670](https://github.com/DenisSergeevitch/whales2human/pull/4670) · No discovery changed. [Paired-date listener selection](experiments/paired-date-listener-selection/README.md) measures false passage in a synthetic null under paired-date screening.
 
+2026-12-29 · @SeiOkami with Codex · [#4694](https://github.com/DenisSergeevitch/whales2human/pull/4694) · No discovery changed. The [T-3216 immediate-repeat test](experiments/s01-third-entrant-repeat/README.md) had two eligible date folds and nine resolved third-role entries on reused recordings, below its support requirements.
+
 2026-12-28 · @ivan-magda · [#4541](https://github.com/DenisSergeevitch/whales2human/pull/4541) · No discovery changed. The [Norway pace audit](theories/failed/norway-centering.md) preserves the overall loss on reused dates but finds sensitivity to date removal. No progress check changes.
 
 2026-12-29 · @SeiOkami with Codex · [#4836](https://github.com/DenisSergeevitch/whales2human/pull/4836) · No discovery changed. T-1613 · [Compass and posture audit](experiments/compass-stay-turns/README.md). A fixed posture frame changed the 10° label for 388/1,307 and 262/1,540 compass-repaired windows on two reused dates. Independent heading remains unavailable.

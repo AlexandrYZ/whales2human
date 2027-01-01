@@ -750,6 +750,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-3216 · Pair order after a third role enters](pair-order-restoration.md) found two clean pair returns and no resolved disagreement with the two roles' own clocks. Continuous coverage with three identified callers is needed.
 
+The [T-3216 immediate-repeat test](../../experiments/s01-third-entrant-repeat/README.md) scored two date folds and found that the entrant indicator increased Brier error, with too few resolved entries for its decision rule.
+
 [T-3420 · An early bearing check for BLE AMAR705](ble-departure-bearing.md) · @eugeneasib · [#3420](https://github.com/DenisSergeevitch/whales2human/pull/3420). Median error was 20.41° on 100 accepted five-second blocks, above 15°. The moving track beat a constant bearing by only 0.29°. Separate a fixed angle error from a position error using independent passes.
 
 [T-3216 · An outsider and the next click](third-stop.md) found three matched repeats, all after two clicks where the table always supplies a third. Retain shorter attempts and localized sources.
