@@ -8850,6 +8850,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivanbaluta · [#4645](https://github.com/DenisSergeevitch/whales2human/pull/4645) · No discovery changed. [Shifting only the training marks](experiments/training-time/README.md) by 30 seconds either way reduced the preference for the listed late rhythm. The magnetic contrast was larger. Reused dates, no source attribution or progress change.
 
+2027-01-01 · @ivanbaluta · [#5509](https://github.com/DenisSergeevitch/whales2human/pull/5509) · No discovery changed. [T-5509 · Fourth-pulse falls across four buoys](theories/current/four-buoys.md) found more joint falls than under circular shifts on one reused recording. The comparison does not identify a source, a response or a role specific to position four.
+
 2026-12-30 · @ivanbaluta · [#5139](https://github.com/DenisSergeevitch/whales2human/pull/5139) · No discovery changed. [Can four seconds of background replace ten?](theories/current/noise-confirm.md) tested the cost of shortening calibration on 1,024 new synthetic records. No source or listener evidence changed. No progress check passed.
 
 2026-12-28 · @ivanbaluta · [#4296](https://github.com/DenisSergeevitch/whales2human/pull/4296) · No discovery changed. [Fitting offsets to mixed lists](theories/failed/mixed-offsets.md) recovered 17/96 imposed errors within 100 ms on three reused dates. This tests a calibration procedure and leaves the T-2648 timing result and progress checks intact.
