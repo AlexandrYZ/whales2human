@@ -142,7 +142,7 @@ def errors(train, test):
     base, plus = fit(4), fit(5)
     turned = test.copy()
     turned[:, 4] = test[:, 4, ::-1] * [-1, 1]
-    return np.column_stack((loss(test, base), loss(test, plus), loss(turned, plus))), plus
+    return np.column_stack((loss(test, base), loss(test, plus), loss(turned, plus))), plus, base
 
 
 def synthetic():
@@ -156,10 +156,10 @@ def synthetic():
     t[PAIR[0]] = fixes("a", 4)
     assert len(rows(t)[0]) == 1
     z = np.eye(6).reshape(6, 6, 1) * np.array([1., 0.])
-    e, _ = errors(z, z)
+    e, _, _ = errors(z, z)
     assert np.allclose(e[:, 0], e[:, 1])
     z[:, 5] += z[:, 4]
-    e, _ = errors(z, z)
+    e, _, _ = errors(z, z)
     assert e[:, 1].sum() < min(e[:, 0].sum(), e[:, 2].sum())
     print("synthetic screen, tie and win passed")
 
@@ -187,7 +187,7 @@ def forward(tracks):
             or len(set(days)) < 4 or min(np.bincount(who, minlength=2)) < 15):
         print("insufficient support")
         return
-    e, w = errors(*[np.array([r.z for r in month]) for month in months])
+    e, w, base = errors(*[np.array([r.z for r in month]) for month in months])
     print("July companion weight %.9f" % w[-1])
     print("August: group n wins ties misses baseline augmented turned gain turned_gain")
     def report(name, a):
@@ -197,8 +197,8 @@ def forward(tracks):
     report("pooled", e)
     g, turn = gain(e)
     guards = []
-    for i, w in enumerate(PAIR):
-        report(w[-5:], e[who == i])
+    for i, animal in enumerate(PAIR):
+        report(animal[-5:], e[who == i])
         guards.append(gain(e[who == i])[0])
     for day in sorted(set(days)):
         report(day, e[days == day])
@@ -206,9 +206,10 @@ def forward(tracks):
         print("  omitted gain %.9f" % guards[-1])
     print("transfer", "FAIL" if g <= 0 or g <= turn else
           "PASS" if g >= .005 and min(guards) > 0 else "MIXED")
+    return august, np.r_[base, 0, -1], np.r_[w, -1], (e[:, 0]-e[:, 1]).sum()
 
 
-def budgets(tracks, pair):
+def budgets(tracks, pair, scales):
     v = []
     by = []
     for quality in (0, 1):
@@ -228,8 +229,10 @@ def budgets(tracks, pair):
         v.append(np.mean(values))
     if not pair:
         for name in sorted(set(by[0]) | set(by[1])):
-            print("omit", name, "RMS m", *("%.6f" % (1000*np.sqrt(np.mean(
-                [x for w in s if w != name for x in s[w]]))) for s in by))
+            samples = [[x for w in s if w != name for x in s[w]] for s in by]
+            scales[name] = np.array([np.mean(x) for x in samples])
+            print("omit", name, "RMS m", *("%.6f" % (1000*np.sqrt(x)) for x in scales[name]),
+                  "steps", *(len(x) for x in samples))
     return np.array(v)
 
 
@@ -308,12 +311,52 @@ def retrospective(tracks, v):
         bounds = bound(matrix, d[use].sum(axis=0), v)
         print(day, sum(use), "%.9f" % weight(matrix),
               "unresolved" if bounds is None else " ".join("%.9f" % x for x in bounds))
+    return data
+
+
+def stress(tracks, original, transfer, scales):
+    print("post-score diagnostic, fixed weights")
+    rows_old = [r for r, _ in original]
+    g = sum(r.z @ r.z.T for r in rows_old)
+    d = sum(r.noise for r in rows_old)
+    august, b, a, saving = transfer
+    ga = sum(r.z @ r.z.T for r in august)
+    da = sum(r.noise for r in august)
+    cost = b @ da @ b - a @ da @ a
+    print("saving %.9f costs %.9f %.9f" % (saving, *cost))
+    if cost.sum() > 0:
+        zero = saving/cost.sum()
+        print("common zero m %.6f positive definite" % (1000*np.sqrt(zero)),
+              bool(np.linalg.eigvalsh(ga-zero*da.sum(axis=0))[0] > 0))
+    print("scale, minimum saving, August valid, pooled lower, pooled attained")
+    for name, v in scales.items():
+        minimum = min(saving - cost @ (v * mask) for mask in ((0, 0), (0, 1), (1, 0), (1, 1)))
+        valid = np.linalg.eigvalsh(ga - np.einsum("i,ijk->jk", v, da))[0] > 0
+        limits = bound(g, d, v)
+        print(name, "%.9f" % minimum, bool(valid),
+              "unresolved" if limits is None else "%.9f %.9f" % limits[:2])
+    steps = [(distance(p, q)**2, w, p, q) for w, fixes in tracks.items() if w not in PAIR
+             for p, q in zip(fixes, fixes[1:]) if p.tag == q.tag and q.t-p.t <= 300
+             and p.quality == q.quality == 0]
+    totals = Counter()
+    for size, w, _, _ in steps:
+        totals[w] += size
+    largest, name, p, q = max(steps)
+    kept = filtered(tracks[name])
+    print("5 satellites, largest animal %s share %.9f" %
+          (max(totals, key=totals.get), max(totals.values())/sum(totals.values())))
+    print("largest step among", len(steps), "on", name, "share %.9f" %
+          (largest/sum(totals.values())), "endpoints removed", int(p not in kept) + int(q not in kept))
 
 
 if __name__ == "__main__":
     synthetic()
     raw = load(*sys.argv[1:])
-    forward(project(raw))
+    transfer = forward(project(raw))
     tracks = project(raw, old=True)
-    budgets(tracks, True)
-    retrospective(tracks, budgets(tracks, False))
+    scales = {}
+    scales["pair"] = budgets(tracks, True, scales)
+    scales["others"] = budgets(tracks, False, scales)
+    original = retrospective(tracks, scales["others"])
+    if transfer is not None:
+        stress(tracks, original, transfer, scales)
