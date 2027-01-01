@@ -9794,3 +9794,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @lebedevilya · [#5463](https://github.com/DenisSergeevitch/whales2human/pull/5463) · No discovery changed and the progress bar is unchanged. [T-4567](theories/current/ipi-anatomical-invariance.md) is corrected from `INVARIANT_WITHIN_WHALE` to `MIXED_OR_OVERLAP_ARTIFACT`: with the known faults of S19A repaired the click-count test is borderline (p = .048). No effect is shown. Found by @sergey-nechaev.
 
+2027-01-01 · @lebedevilya with an AI agent · [#5469](https://github.com/DenisSergeevitch/whales2human/pull/5469) · No discovery changed. Published programs of 22 studies stopped because [known-faults.csv](tools/known-faults.csv), [s06.py](tools/s06.py) or [inputs.sha256](experiments/inputs.sha256) had grown since they pinned them. They now [read the pinned version from git](experiments/README.md#commands-that-stopped-when-three-shared-files-grew). No rule, expected output or verdict changes.
+
