@@ -21,6 +21,10 @@ def sha256(path):
     return h.hexdigest()
 
 
+def join_key(recorder, recording, begin):
+    return recorder, recording, "%.2f" % float(begin)
+
+
 def ident(recording, begin):
     return recording + "@" + ("%.2f" % float(begin))
 
@@ -60,10 +64,16 @@ def main():
         sha256(ROOT / "experiments/turn-to-starter/results/marks.csv")
         == "917958a3abb405f23b1df9bd96ca31a0e399636f89ddbced0296a758a053c9f9"
     )
+    kinds = {}
+    for r in csv.DictReader(gzip.open(ROOT / "experiments/turn-to-starter/begin.csv.gz", "rt")):
+        if r["recorder"] in ("BLE2018-384", "SAV2019-679"):
+            kinds[join_key(r["recorder"], r["recording"], r["begin"])] = r["kind"]
+
     ble_clean = []
     for r in csv.DictReader(open(ROOT / "experiments/turn-to-starter/results/marks.csv")):
         if clean_row(r):
-            ble_clean.append(r)
+            ble_clean.append(r | {"kind": kinds[join_key("BLE2018-384", r["recording"], r["begin"])]})
+
     begin = {
         ident(r["recording"], r["begin"]): r
         for r in csv.DictReader(gzip.open(ROOT / "experiments/turn-to-starter/begin.csv.gz", "rt"))
@@ -92,14 +102,26 @@ def main():
                 "listeners": k["listeners"],
                 "clicks_before": str(clicks[i]),
                 "clicks_60_to_120": "" if b120 < 0 else str(b120 - int(k["before60"])),
+                "kind": kinds[join_key("SAV2019-679", r["recording"], k["begin"])],
             }
             if clean_row(row):
                 sav_clean.append(row)
+
     pooled = ble_clean + sav_clean
-    raw, d, eff = effective(pooled)
-    print(f"ble_clean {len(ble_clean)} sav_clean {len(sav_clean)} raw {raw} d {d:.4f} effective {eff:.1f} floor {FLOOR} met {eff >= FLOOR}")
+    sens = [r for r in pooled if r["kind"] != ""]
+    _, _, eff = effective(pooled)
+    _, _, sens_eff = effective(sens)
+    empty_ble = sum(r["kind"] == "" for r in ble_clean)
+    empty_sav = sum(r["kind"] == "" for r in sav_clean)
+    print(
+        f"primary {len(pooled)} beginnings {effective(pooled)[0]} votes {eff:.1f} effective; "
+        f"sensitivity {len(sens)} votes {effective(sens)[0]} {sens_eff:.1f}; "
+        f"empty kind Blake {empty_ble} Savannah {empty_sav}"
+    )
     inv = (ROOT / "experiments/clean-beginning-turn/inventory.txt").read_text()
-    assert f"effective_votes {eff:.1f}" in inv
+    assert "pooled: clean beginnings 122" in inv
+    assert "pooled_without_empty_kind: clean beginnings 97" in inv
+    assert f"effective_votes {sens_eff:.1f}" in inv
     print("matches inventory.txt")
 
 

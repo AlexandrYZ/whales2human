@@ -7,4 +7,4 @@ python3 -I experiments/clean-beginning-turn/inventory.py
 python3 -I experiments/clean-beginning-turn/recount.py
 ```
 
-Expect pooled effective votes below the floor of 910 and `floor_met False`. Turn scoring is not run until a later step if the floor is ever met.
+Expect primary pooled effective votes 105.5 (floor not met) and sensitivity without empty `kind` 104.8 (still not met). Turn scoring is not run until a later step if the floor is ever met.

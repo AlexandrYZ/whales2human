@@ -29,6 +29,10 @@ def sha256(path):
     return h.hexdigest()
 
 
+def join_key(recorder, recording, begin):
+    return recorder, recording, "%.2f" % float(begin)
+
+
 def ident(recording, begin):
     return recording + "@" + ("%.2f" % float(begin))
 
@@ -58,15 +62,14 @@ def rows_gz(path):
     return list(csv.DictReader(gzip.open(path, "rt")))
 
 
-def load_ble_marks():
-    marks_sha = sha256(ROOT / "experiments/turn-to-starter/results/marks.csv")
-    if marks_sha != EXPECTED[ROOT / "experiments/turn-to-starter/results/marks.csv"]:
-        raise SystemExit(f"marks.csv sha mismatch: {marks_sha}")
-    out = []
-    for r in csv.DictReader(open(ROOT / "experiments/turn-to-starter/results/marks.csv")):
-        r["recorder"] = "BLE2018-384"
-        out.append(r)
-    return out
+def load_kind():
+    check_sha(ROOT / "experiments/turn-to-starter/begin.csv.gz")
+    kinds = {}
+    for r in rows_gz(ROOT / "experiments/turn-to-starter/begin.csv.gz"):
+        if r["recorder"] not in ("BLE2018-384", "SAV2019-679"):
+            continue
+        kinds[join_key(r["recorder"], r["recording"], r["begin"])] = r["kind"]
+    return kinds
 
 
 def check_sha(path):
@@ -75,8 +78,21 @@ def check_sha(path):
         raise SystemExit(f"{path} sha mismatch")
 
 
-def load_sav_marks():
-    check_sha(ROOT / "experiments/turn-to-starter/begin.csv.gz")
+def load_ble_marks(kinds):
+    marks_sha = sha256(ROOT / "experiments/turn-to-starter/results/marks.csv")
+    if marks_sha != EXPECTED[ROOT / "experiments/turn-to-starter/results/marks.csv"]:
+        raise SystemExit(f"marks.csv sha mismatch: {marks_sha}")
+    out = []
+    for r in csv.DictReader(open(ROOT / "experiments/turn-to-starter/results/marks.csv")):
+        rec = "BLE2018-384"
+        r = dict(r)
+        r["recorder"] = rec
+        r["kind"] = kinds[join_key(rec, r["recording"], r["begin"])]
+        out.append(r)
+    return out
+
+
+def load_sav_marks(kinds):
     check_sha(ROOT / "experiments/savannah-later/results/around-mean.csv")
     begin = {
         ident(r["recording"], r["begin"]): r
@@ -102,9 +118,10 @@ def load_sav_marks():
             b120 = int(k["before120"])
             c6020 = "" if b120 < 0 else str(b120 - int(k["before60"]))
             found = float(r["score"]) >= LIMIT and float(r["off"]) <= SPOT
+            rec = "SAV2019-679"
             out.append(
                 {
-                    "recorder": "SAV2019-679",
+                    "recorder": rec,
                     "recording": r["recording"],
                     "begin": k["begin"],
                     "loud": k["loud"],
@@ -113,6 +130,7 @@ def load_sav_marks():
                     "clicks_60_to_120": c6020,
                     "after_noise": "yes" if noise.get(i) else "no",
                     "faint_train_before": "yes" if found else "no",
+                    "kind": kinds[join_key(rec, r["recording"], k["begin"])],
                 }
             )
     if len(out) != 180:
@@ -132,27 +150,46 @@ def effective(clean):
     return raw, d, raw * (1 - d) ** 2
 
 
+def summarize(name, subset, lines):
+    beginnings = len(subset)
+    with_listener = sum(int(r["listeners"]) > 0 for r in subset)
+    raw, d, eff = effective(subset)
+    lines.append(
+        f"{name}: clean beginnings {beginnings}, with_listener {with_listener}, "
+        f"raw_listener_votes {raw}, d {d:.4f}, effective_votes {eff:.1f}"
+    )
+
+
 def main():
-    ble = load_ble_marks()
-    sav = load_sav_marks()
+    kinds = load_kind()
+    ble = load_ble_marks(kinds)
+    sav = load_sav_marks(kinds)
     ble_clean = [r for r in ble if clean_row(r)]
     sav_clean = [r for r in sav if clean_row(r)]
     pooled = ble_clean + sav_clean
-    lines = []
+
+    empty_ble = sum(r["kind"] == "" for r in ble_clean)
+    empty_sav = sum(r["kind"] == "" for r in sav_clean)
+    kind_ok = [r for r in pooled if r["kind"] != ""]
+
+    lines = ["primary inventory (all clean rows on both recorders)"]
     for name, subset in (
         ("BLE2018-384", ble_clean),
         ("SAV2019-679", sav_clean),
         ("pooled", pooled),
     ):
-        beginnings = len(subset)
-        with_listener = sum(int(r["listeners"]) > 0 for r in subset)
-        raw, d, eff = effective(subset)
-        lines.append(
-            f"{name}: clean beginnings {beginnings}, with_listener {with_listener}, "
-            f"raw_listener_votes {raw}, d {d:.4f}, effective_votes {eff:.1f}"
-        )
+        summarize(name, subset, lines)
     lines.append(f"frozen_floor effective_votes {FLOOR}")
-    lines.append(f"floor_met {effective(pooled)[2] >= FLOOR}")
+    lines.append(f"primary_floor_met {effective(pooled)[2] >= FLOOR}")
+
+    lines.append("")
+    lines.append(
+        "sensitivity: drop clean rows whose begin.csv.gz kind is empty "
+        f"(Blake {empty_ble}, Savannah {empty_sav} of {len(ble_clean)} and {len(sav_clean)} clean)"
+    )
+    summarize("pooled_without_empty_kind", kind_ok, lines)
+    lines.append(f"sensitivity_floor_met {effective(kind_ok)[2] >= FLOOR}")
+
     text = "\n".join(lines) + "\n"
     out = Path(__file__).parent / "inventory.txt"
     out.write_text(text)

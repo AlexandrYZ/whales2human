@@ -4,7 +4,7 @@ Written 31 December 2026, before any listener course around these beginnings is 
 
 ## Closest results, shared encounters, discriminating observation
 
-Closest results: [T-3944](../../theories/current/already-clicking.md) gate C (`N (1 − d)² = 447` vs `910` needed at Blake Escarpment alone; [tell.txt](../turn-to-starter/results/even/tell.txt)), [T-3112](../../theories/failed/silent-neighbour.md) turn score and shift null, [T-4575](../../theories/current/clean-beginning-pace.md) and [T-5073](../../theories/current/clean-beginning-depth.md) (inconclusive, no turn), [T-4566](../../theories/failed/resident-turn-newcomer.md) (listed appearance, not clean start).
+Closest results: [T-3944](../../theories/current/already-clicking.md) gate C (`N (1 − d)² = 447` vs `910` needed; [even tell.txt](../turn-to-starter/results/even/tell.txt) on the **31 other deployments**), [T-3112](../../theories/failed/silent-neighbour.md) turn score and shift null, [T-4575](../../theories/current/clean-beginning-pace.md) and [T-5073](../../theories/current/clean-beginning-depth.md) (inconclusive, no turn), [T-4566](../../theories/failed/resident-turn-newcomer.md) (listed appearance, not clean start).
 
 Shared recordings: `BLE2018-384`, November 2018 to November 2019; `SAV2019-679`, 12 November 2019 to 28 November 2020. One beginning calendar date overlaps Blake (`20191112`). Seven `SAV2019-679` beginning dates overlap `BLE2019-705` (other place, other recordings). No recording name is shared with `SAV2018-509`. See [SOURCES.md](../../SOURCES.md#which-recordings-overlap).
 
@@ -77,6 +77,10 @@ For **this** pooled clean-beginning inventory, freeze:
 
 Run [`inventory.py`](inventory.py) before reading any course. Independent [`recount.py`](recount.py).
 
+## Sensitivity (promised before scoring; no vote)
+
+Join `begin.csv.gz` on `recorder`, `recording` and `begin` (second rounded to 0.01). Among **primary** clean rows, count those with empty `kind`. Recompute pooled listener votes after **dropping** clean rows with empty `kind` (the plan already drops `kind` = `other` at scoring; this sensitivity matches “report without empty `kind`”). Expected: 14 Blake and 11 Savannah clean rows empty; **97** beginnings, **141** raw votes, **104.8** effective. The **910** floor failure is unchanged.
+
 ## Input pins
 
 | File | SHA-256 |
@@ -91,7 +95,7 @@ Run [`inventory.py`](inventory.py) before reading any course. Independent [`reco
 
 ## What could this study detect?
 
-T-3112's gate planted turns at 10% straight-to-target and asked for detection in ≥ 80 of 100 tries ([power.txt](../../experiments/silent-neighbour/results/power.txt)). The gate's 910 effective votes targets the same scale at 64 of 100 for a 10% turn habit ([gate.md](../turn-to-starter/gate.md)). Step 1 only checks that scale; it does not simulate turns.
+T-3112's gate planted turns at 10% straight-to-target and asked for detection in ≥ 80 of 100 tries ([power.txt](../../experiments/silent-neighbour/results/power.txt)). [gate.md](../turn-to-starter/gate.md) ties **910** effective votes to **60** of 100 tries at a 10% planted turn rate, and **1,000** votes to **64** of 100. Step 1 only checks the **910** floor; it does not simulate turns.
 
 ## What step 1 does not do
 
@@ -101,4 +105,12 @@ T-3112's gate planted turns at 10% straight-to-target and asked for detection in
 
 ## Amendment of 31 December 2026, after the step-1 inventory and before any turn is read
 
-An earlier draft of this plan said LOG.md, SOURCES.md and DISCOVERY_REVIEWS.md would wait for a scored listener result. That was **wrong for this repository:** [AGENTS.md](../../AGENTS.md) requires those records on every pull request. Pull request [#5327](https://github.com/DenisSergeevitch/whales2human/pull/5327) adds them with “No discovery changed” and no progress-bar move. **The frozen floor (910), residual rates, clean filters and inventory outputs are unchanged.**
+An earlier draft of this plan said LOG.md, SOURCES.md and DISCOVERY_REVIEWS.md would wait for a scored listener result. That was **wrong for this repository:** [AGENTS.md](../../AGENTS.md) requires those records on every pull request. Pull request [#5327](https://github.com/DenisSergeevitch/whales2human/pull/5327) adds them with “No discovery changed” and no progress-bar move. **The frozen floor (910), residual rates, clean filters and primary inventory outputs are unchanged.**
+
+## Amendment of 1 January 2027, after maintainer review of #5327 and before any turn is read
+
+**Line 7 versus the power gate (line 66).** The `447` beside `910` in line 7 is T-3944's forecast of effective votes on the **31 other deployments** ([even tell.txt](../turn-to-starter/results/even/tell.txt)), not Blake's listener count beside the published clean list. Line 66 states that distinction explicitly; line 7 is aligned here and is not changed numerically.
+
+**Detection wording (former line 94).** [gate.md](../turn-to-starter/gate.md) says `N (1 − d)² = 910` corresponds to **60 of 100** tries at a 10% straight turn, and **1,000** clean listeners to **64 of 100**. The earlier “64 at 910” shorthand in this plan is withdrawn in favour of gate.md's pairing.
+
+**Sensitivity.** Added the empty-`kind` join sensitivity above and in [`inventory.txt`](inventory.txt). Primary inventory rules are unchanged.
