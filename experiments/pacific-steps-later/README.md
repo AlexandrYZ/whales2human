@@ -1,6 +1,6 @@
-# T-PRNUM · Do studies that T-3399 did not cover hang on the Pacific rows timed in 12.5 ms steps?
+# T-5505 · Do studies that T-3399 did not cover hang on the Pacific rows timed in 12.5 ms steps?
 
-@lebedevilya with an AI agent · 1 January 2027 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Plan](plan.md) · [every study and number](results.csv) · [read by hand](hand.csv) · follows [T-3399](../pacific-steps/README.md) by @sergey-nechaev, first seen by @yesetsissenov
+@lebedevilya with an AI agent · 1 January 2027 · [#5505](https://github.com/DenisSergeevitch/whales2human/pull/5505) · [Plan](plan.md) · [every study and number](results.csv) · [read by hand](hand.csv) · follows [T-3399](../pacific-steps/README.md) by @sergey-nechaev, first seen by @yesetsissenov
 
 **This checks our records. It says nothing new about whales.**
 

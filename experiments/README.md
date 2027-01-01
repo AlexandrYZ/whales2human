@@ -74484,9 +74484,9 @@ Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT`, `N=244`, `beta_co
 
 [T-5356 · SB02 sample steps](sb02-jump/README.md) · [#5454](https://github.com/DenisSergeevitch/whales2human/pull/5454) · 0/112 real joins flagged versus 68/112 half-second omissions.
 
-## T-PRNUM Do studies that T-3399 did not cover hang on the 12.5 ms steps?
+## T-5505 Do studies that T-3399 did not cover hang on the 12.5 ms steps?
 
-[Result](pacific-steps-later/README.md) · [plan](pacific-steps-later/plan.md) · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM). `D` holds S02, S782M, S01 `DominicaCodas.csv`, S03 and S19A, `WORK` is a new folder outside the checkout. Needs numpy and scipy.
+[Result](pacific-steps-later/README.md) · [plan](pacific-steps-later/plan.md) · [#5505](https://github.com/DenisSergeevitch/whales2human/pull/5505). `D` holds S02, S782M, S01 `DominicaCodas.csv`, S03 and S19A, `WORK` is a new folder outside the checkout. Needs numpy and scipy.
 
 ```bash
 E=experiments/pacific-steps-later
