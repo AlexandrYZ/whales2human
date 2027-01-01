@@ -25,9 +25,10 @@ T-5203 reproduced our result and then made two repairs, alone and together:
 - clans named without using their codas;
 - recordings that are not in S02, under any name or annotation;
 - the spread measure of our plan, drawn as in the joint arm of [T-5203's plan](../../experiments/clan-packing-resolution-dates/plan.md): no coarse rows, ten days of 50 codas per clan;
-- at least five clans, since with four no ranking reaches `p <= 0.05`.
+- at least seven clans, each with ten such days. With five clans only a perfect ranking would reach `p <= 0.05`. Fewer clans or days give no verdict.
+- Coarse rows are found in the new recordings by the step test of T-3399, without its limit to 1992 and 1993.
 
-It passes if `rho(K, mean_Spread) >= +0.75` with exact two-sided `p <= 0.05`. Any other valid result retires the prediction and moves this page to `theories/failed/`. With so few clans, that would still not show there is no expansion.
+It passes if `rho(K, mean_Spread) >= +0.75` with exact two-sided `p <= 0.05`. Any other result with enough clans and days retires the prediction and moves this page to `theories/failed/`. With so few clans, that would still not show there is no expansion.
 
 ## Original result of 2026-12-28, as published
 
