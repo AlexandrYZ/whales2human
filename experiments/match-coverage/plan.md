@@ -178,3 +178,14 @@ checks cover equal predictions (gain always zero), a planted timing
 advantage, the affine endpoint identity, changed shared targets and
 wrong-role control. Publish aggregate output and original code only.
 No new discovery-table row or progress change is anticipated.
+
+### Implementation note before the first sensitivity score
+
+Candidate starts, recorded starts/ends, decision times and cue ends are
+rounded to integer nanoseconds (nearest, ties to even) for deduplication,
+overlap checks and insertion comparisons. Inherited predictions and
+observed log delays remain the original floating-point values. A changed
+delay is computed from the integer start minus cue end. Both the
+distinct-target subset and date deletions keep the full sample's
+out-of-date fits fixed; neither is a refit. The independent path reads
+decimal source times into nanoseconds directly.
