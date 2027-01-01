@@ -8739,6 +8739,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @SeiOkami with Codex · [#4753](https://github.com/DenisSergeevitch/whales2human/pull/4753) · No discovery changed. The [T-1171 audit](experiments/recheck-norway-pace-centering/README.md) shows that full-encounter centering uses future labels. The comparison on 4,774 reused pace rows still gives a negative row-weighted gain with a training-only intercept.
 
+2026-12-27 · @kviz781 · [#4150](https://github.com/DenisSergeevitch/whales2human/pull/4150) · No discovery changed and the progress bar is unchanged. [T-4150 · Within-date opening interval (ICI1) vs. primary spectral peak (mean_pk1) in S03](theories/failed/s03-pk1-vs-opening-ici1.md): `NOT_SUPPORTED` (`P1` `-0.0873`, `p = 0.0964`, `23` dates; `CHECK_PASS max_diff=4.163e-17`). Reused `S03`; Stage 2, zero listener claim.
 
 2026-12-29 · @SeiOkami with Codex · [#4965](https://github.com/DenisSergeevitch/whales2human/pull/4965) · No discovery changed. [T-2353 · One changed photo ID can reverse a pulse-based name cue](theories/current/photo-roster-singleton-stability.md). Three equal-size substitutions reversed one of four initially correct photo-gated labels. The reused gallery test provides no independent emitter or listener evidence.
 

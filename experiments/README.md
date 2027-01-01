@@ -74676,3 +74676,15 @@ python3 -I experiments/s03-pk2-minus-pk1-gap-vs-duration/check.py --data-dir "$D
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0342`, `p = 0.5759`), and `CHECK_PASS max_diff=2.082e-17`.
 
+### T-4150 · Within-date opening interval (ICI1) vs. primary spectral peak (mean_pk1) in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-pk1-vs-opening-ici1.md) · [plan](s03-pk1-vs-opening-ici1/plan.md) · [scorer](s03-pk1-vs-opening-ici1/score.py) · [stdlib verifier](s03-pk1-vs-opening-ici1/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-pk1-vs-opening-ici1/score.py --self-test
+python3 -I experiments/s03-pk1-vs-opening-ici1/score.py --data-dir "$D" --json-out "$D/t4150.json"
+python3 -I experiments/s03-pk1-vs-opening-ici1/check.py --data-dir "$D" --score-json "$D/t4150.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0873`, `p = 0.0964`), and `CHECK_PASS max_diff=4.163e-17`.
+
