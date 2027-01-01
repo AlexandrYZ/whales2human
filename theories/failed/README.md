@@ -2301,6 +2301,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 - [T-4122 · Within-whale bottom-phase depth vs. click-interval spread IQR(ln ICI) in S429C](s429c-bottom-phase-ici-iqr-vs-depth.md) · @kviz781 · [#4122](https://github.com/DenisSergeevitch/whales2human/pull/4122) (`P1 = 0.2107`, `p = 0.0007`, `NOT_SUPPORTED`, reused `S429C`).
 - [T-4123 · Within-whale bottom-phase duration vs. internal pause rate in S429C](s429c-pause-rate-vs-bottom-duration.md) · @kviz781 · [#4123](https://github.com/DenisSergeevitch/whales2human/pull/4123) (`P1 = -0.0845`, `p = 0.1001`, `NOT_SUPPORTED`, reused `S429C`).
 - [T-4148 · Within-date coda duration vs. first-peak click-to-click difference (meandiff_pk1) in S03](s03-pk1-drift-vs-duration.md) · @kviz781 · [#4148](https://github.com/DenisSergeevitch/whales2human/pull/4148) (`P1 = 0.0625`, `p = 0.1938`, `NOT_SUPPORTED`, reused `S03`).
+- [T-4149 · Within-date coda duration vs. spectral peak spacing (mean_pk2 - mean_pk1) in S03](s03-pk2-minus-pk1-gap-vs-duration.md) · @kviz781 · [#4149](https://github.com/DenisSergeevitch/whales2human/pull/4149) (`P1 = -0.0342`, `p = 0.5759`, `NOT_SUPPORTED`, reused `S03`).
 
 [T-3401 · Unresolved projected-turn ratings](../../experiments/visual-turn-outcome-bounds/README.md) · [#4631](https://github.com/DenisSergeevitch/whales2human/pull/4631). Mauritius loses at both minimum peak spacings across all completions. Dominica is sensitive to the ratings.
 [T-3401 · Turn ranking bounds](../../experiments/turn-rank-bounds/README.md) · The descriptive lead in #5161 fails in 24 of 128 assignments. The parent forecast remains retired.
@@ -2352,7 +2353,6 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 - [T-4568 · Coda-type novelty timing across oceans](coda-type-novelty-timing.md) · @lebedevilya · [#4568](https://github.com/DenisSergeevitch/whales2human/pull/4568) (`HETEROGENEOUS_OR_NULL`, exploratory reanalysis of `S19A` provisional focal labels and `S782M`; A1 tempo `-0.02467` `p=0.1664` vs `+0.00100` `p=0.8691`; A1 rhythm deviation contrast-specific `+0.00803` `p=0.0010` vs `+0.00206` `p=0.0855`, post-hoc full-stratum `+0.00879` vs `+0.00195`, S19A 51-pair drop-both `+0.00788`).
 [T-5232 · The boat timing fit could not predict enough marks in the gap](boat-clock.md) · [#5232](https://github.com/DenisSergeevitch/whales2human/pull/5232)
 [T-5317 · Exact WhAM overlaps cannot link the two 31 March marks in one stretch](joined-crops.md) · [#5317](https://github.com/DenisSergeevitch/whales2human/pull/5317)
-
 [T-5221 · Previous dive cycles beat the coda correction on 28 Norwegian onset minutes](cycle-residual.md) · [#5221](https://github.com/DenisSergeevitch/whales2human/pull/5221)
 
 [T-5318 · Separating matching histories from outcomes weakens evidence for an excess of incompatible echoes](separate-windows.md) · [#5318](https://github.com/DenisSergeevitch/whales2human/pull/5318)

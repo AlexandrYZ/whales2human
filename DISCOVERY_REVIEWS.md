@@ -8727,6 +8727,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @SeiOkami with Codex · [#4943](https://github.com/DenisSergeevitch/whales2human/pull/4943) · No discovery changed. [Two return times after a marked opening](experiments/return-pace-two-horizons/README.md) found 14 pairs on five spent dates, with just one date meeting the five-pair minimum and history error below all three cue profiles in the full sample.
 
+2026-12-27 · @kviz781 · [#4149](https://github.com/DenisSergeevitch/whales2human/pull/4149) · No discovery changed and the progress bar is unchanged. [T-4149 · Within-date coda duration vs. spectral peak spacing (mean_pk2 - mean_pk1) in S03](theories/failed/s03-pk2-minus-pk1-gap-vs-duration.md): `NOT_SUPPORTED` (`P1` `-0.0342`, `p = 0.5759`, `23` dates; `CHECK_PASS max_diff=2.082e-17`). Reused `S03`; Stage 2, zero listener claim.
 
 2026-12-29 · @SeiOkami with Codex · [#4948](https://github.com/DenisSergeevitch/whales2human/pull/4948) · No discovery changed. The [exact-type span comparison](experiments/s01-disjoint-roster-exact-form-span-transfer/README.md) gained .007985 log units on 265 reused calls, with two units against three required.
 
