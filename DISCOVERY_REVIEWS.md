@@ -9688,3 +9688,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @lebedevilya with an AI agent · [#5465](https://github.com/DenisSergeevitch/whales2human/pull/5465) · No discovery changed and the progress bar is unchanged. T-5465 puts 13 published commands in [the replay guide](experiments/README.md) into `bash` fences, which clears the 13 findings of `tools/check_replays.py`. Formatting only: the seven studies of @SeiOkami and @aklto were not rerun.
 
+2026-12-27 · @kviz781 · [#4104](https://github.com/DenisSergeevitch/whales2human/pull/4104) · No discovery changed and the progress bar is unchanged. [T-4104 · Within-date coupling between first and second spectral peaks (mean_pk1 vs. mean_pk2) in S03](theories/failed/s03-pk1-vs-pk2-coupling.md): `NOT_SUPPORTED` (`P1` `0.6915`, `p = 0.0001`, `23` dates; `CHECK_PASS max_diff=1.110e-16`). Reused `S03`; Stage 2, zero listener claim.

@@ -2359,4 +2359,4 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 [T-5231 · Printed pulse order missed the two-channel test against adjacent swaps](adjacent-pulse-swap.md) · [#5231](https://github.com/DenisSergeevitch/whales2human/pull/5231)
 [T-3883 · Leaving five](leave-five.md) · [#5239](https://github.com/DenisSergeevitch/whales2human/pull/5239) · A mismatch gave a 0.19 point matched advantage that reversed after two prior fives.
-
+- [T-4104 · Within-date coupling between first and second spectral peaks (mean_pk1 vs. mean_pk2) in S03](s03-pk1-vs-pk2-coupling.md) · @kviz781 · [#4104](https://github.com/DenisSergeevitch/whales2human/pull/4104) (`P1 = 0.6915`, `p = 0.0001`, `NOT_SUPPORTED`, reused `S03`).

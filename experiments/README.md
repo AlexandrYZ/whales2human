@@ -74604,3 +74604,15 @@ python3 -I experiments/shape-template/posthoc_rival_check.py <data-dir> --out ex
 
 No manual step. Rows used: DominicaCodas 2005–2009 (fit), 2010–2012 (H1, now spent for this question), 2014–2016 (secondary); all S02 dates; all S03 dates.
 
+### T-4104 · Within-date coupling between first and second spectral peaks (mean_pk1 vs. mean_pk2) in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-pk1-vs-pk2-coupling.md) · [plan](s03-pk1-vs-pk2-coupling/plan.md) · [scorer](s03-pk1-vs-pk2-coupling/score.py) · [stdlib verifier](s03-pk1-vs-pk2-coupling/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-pk1-vs-pk2-coupling/score.py --self-test
+python3 -I experiments/s03-pk1-vs-pk2-coupling/score.py --data-dir "$D" --json-out "$D/t4104.json"
+python3 -I experiments/s03-pk1-vs-pk2-coupling/check.py --data-dir "$D" --score-json "$D/t4104.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.6915`, `p = 0.0001`), and `CHECK_PASS max_diff=1.110e-16`.
+
