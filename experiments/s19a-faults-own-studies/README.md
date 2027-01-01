@@ -54,12 +54,12 @@ T-5001, T-4571 and T-4560 also screen rows that look repeated on one tag, T-4553
 ## What is known from elsewhere
 
 * [T-5069](../s19a-replay-audit/README.md) tried the programs of T-4571, T-4560 and T-4553 and could not run them (`PermissionError`, timeout).
-* On [#4567](https://github.com/DenisSergeevitch/whales2human/pull/4567) @sergey-nechaev wrote that about a hundred newer commands were rerun and that T-4567 was the one with a changed main verdict. We found no published list of them, so **we do not know whether these four were among them.** The 124 commands of the [T-5294 trial](../try-faults/lot.csv) do not include them.
-* Our result agrees with that report as far as it goes.
+* On [#4567](https://github.com/DenisSergeevitch/whales2human/pull/4567) @sergey-nechaev wrote that about a hundred newer commands were rerun and that T-4567 was the one with a changed main verdict. They [answered our question](https://github.com/DenisSergeevitch/whales2human/pull/5472#issuecomment-8277008695): of these four only T-4571 was among them, and its verdict did not change.
+* **Outside check, after this page was written.** In the [same comment](https://github.com/DenisSergeevitch/whales2human/pull/5472#issuecomment-8277008695) @sergey-nechaev reports a run of all four programs on the published table, where every number returns, and on the table with the 24 joined rows cut apart, with 40 null worlds built from that table. All four verdicts stay and every calibration gate passes. False alarms for P1 of T-4560 rise from 0 and 0 to 1 and 2 of 20, which is the limit of its plan. It changes nothing there, because the real value is +0.003 with p .82. We have not repeated that run.
 
 ## Limits
 
-* **Null worlds were not rebuilt** (S01 was not used). The published false-alarm counts and the places of the real values among the null worlds are not rechecked. This cannot turn a failed real-data condition into a pass.
+* **We did not rebuild null worlds** (S01 was not used). @sergey-nechaev did so for the joined rows, see above. For the other repairs and for all nine together the false-alarm counts and the places of the real values among the null worlds are not rechecked. This cannot turn a failed real-data condition into a pass.
 * Only the parts that enter each rule were rerun. Other sensitivities were not.
 * The repairs are those of `tools/try_faults.py` by @sergey-nechaev, with their judgements. Faults in doubt and the faults the tool cannot try were not run.
 * Only S19A is repaired.
