@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
+from statistics import fmean
 
 import numpy as np
 
@@ -96,10 +97,10 @@ def sample(season, days, other):
     rows = []
     for (start, site, name), tracks in sorted(read(season, days, other, count).items()):
         earlier = [z for t, z in history[site] if start-timedelta(hours=720) <= t < start]
-        history[site].extend((start, np.mean([v[0] for v in track.values()]))
+        history[site].extend((start, fmean(v[0] for v in track.values()))
                              for track in tracks.values())
         count["tracks"] += len(tracks)
-        usual = np.mean(earlier) if len(earlier) >= 5 else None
+        usual = fmean(earlier) if len(earlier) >= 5 else None
         batch = []
         for b, m, partners in forecasts(tracks, usual, count):
             ok = all(k in tracks[b] for k in (m+1, m+2))
@@ -115,7 +116,7 @@ def sample(season, days, other):
             count["files"] += 1
             rows.extend((k, d, x, first, y, w/size) for k, d, x, first, y, w in batch)
     assert len(rows) == COUNTS[season], (season, len(rows))
-    print(season, len(rows), "pairs", len({k[:3] for k, *_ in rows}),
+    print(season, len(rows), "rows, ordered pairs", len({k[:3] for k, *_ in rows}),
           "dates", len({r[1] for r in rows}), dict(sorted(count.items())))
     return rows
 
@@ -140,11 +141,15 @@ def predict(train, test):
         rotated[indices] = np.roll(rotated[indices], 1)
     for control in (np.array([r[3] for r in test]), rotated):
         print(MODELS[len(predictions)], "changed steps", np.count_nonzero(control != Z[:, -1]))
-        predictions.append(Z[:, :-1] @ beta[:-1] + control*beta[-1])
+        alternate = Z.copy()
+        alternate[:, -1] = control
+        predictions.append(alternate @ beta)
     return np.maximum(0, np.column_stack(predictions))
 
 
 def gains(totals):
+    if np.any(totals[..., 1] <= 0):
+        raise ValueError("Inconclusive: zero context loss")
     return 100*(totals[..., [1, 3, 4]] - totals[..., 2, None])/totals[..., 1, None]
 
 
@@ -161,15 +166,25 @@ def report(test, pred, errors):
         out.writerow(["file", "A", "B", "m", "weight", *MODELS])
         for row, e in zip(test, residual):
             out.writerow([*row[0], row[-1], *e])
+    print("evaluation by recorder", dict(sorted(Counter(
+        row[0][0].split(".")[0] for row in test).items())))
     loss = residual**2
     diff = loss[:, 1]-loss[:, 2]
     print("wins ties losses", *(np.count_nonzero(q) for q in (diff > 0, diff == 0, diff < 0)))
     for i in (diff.argmax(), diff.argmin()):
         print(*test[i][0], "observed and forecasts", fmt([y[i], *pred[i]]))
-    totals = np.column_stack([loss*w[:, None], w])
+    vs_first = w*(loss[:, 3]-loss[:, 2])
+    print("vs memory wins ties losses", *(np.count_nonzero(q) for q in
+                                          (vs_first > 0, vs_first == 0, vs_first < 0)))
+    for i in (vs_first.argmax(), vs_first.argmin()):
+        print(*test[i][0], "observed full memory", fmt([y[i], *pred[i, 2:4]]))
+    change = pred[:, 2] - pred[:, 3]
+    totals = np.column_stack([loss*w[:, None], -2*w*residual[:, 3]*change,
+                              w*change**2, w])
     print("RMSE", *MODELS, fmt(np.sqrt(totals.sum(0)[:5]/w.sum())))
     print("gain vs context, memory, rotation (points of context MSE)")
     print("pooled", fmt(gains(totals.sum(0))))
+    block_dates = []
     daily = defaultdict(list)
     for i, row in enumerate(test):
         daily[row[1]].append(i)
@@ -177,12 +192,15 @@ def report(test, pred, errors):
     previous = None
     for d, ids in sorted(daily.items()):
         if previous is None or d-previous > timedelta(days=1):
-            blocks.append(np.zeros(6))
+            blocks.append(np.zeros(totals.shape[1]))
+            block_dates.append(d)
         part = totals[ids].sum(0)
         blocks[-1] += part
         previous = d
         print(d, len(ids), "rows", round(part[-1]), "files", fmt(gains(part)))
     blocks = np.array(blocks)
+    if len(blocks) < 2:
+        raise ValueError("Inconclusive: fewer than two blocks")
     cut = COUNTS["2017-2018"]
     for group in (totals[:cut], totals[cut:]):
         print("season", len(group), fmt(gains(group.sum(0))))
@@ -193,6 +211,18 @@ def report(test, pred, errors):
         ("delete", np.percentile(gains(blocks.sum(0)-blocks), [0, 100], axis=0)),
     ]:
         print(label, fmt(values[0]), "to", fmt(values[1]))
+
+    print("After scoring: blend vs memory, linear and quadratic terms in m^2")
+    def blend(label, total):
+        a, b = total[5:7] / total[-1]
+        region = "none" if a >= 0 else ("all" if a + b < 0 else f"t < {-a/b:.5f}")
+        print(label, fmt([a, b]), "better fractions in (0,1]", region)
+
+    blend("all", totals.sum(0))
+    blend("2017-2018", totals[:cut].sum(0))
+    blend("2019-2020", totals[cut:].sum(0))
+    for d, part in zip(block_dates, blocks):
+        blend(f"omit {d}", blocks.sum(0)-part)
 
 
 if __name__ == "__main__":

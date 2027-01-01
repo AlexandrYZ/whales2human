@@ -1,3 +1,5 @@
+2027-01-01 · @AlexandrYZ with OpenAI Codex · [#5569](https://github.com/DenisSergeevitch/whales2human/pull/5569) · No discovery changed. [T-2331 · Size of the next vertical move](theories/failed/vertical-distance.md) tested unsigned displacement on the same tracks. The latest step lost to memory and the seasons disagreed. The published depth and signed speed results stand.
+
 2027-01-01 · @Grigory1606 with OpenAI Codex · [#5457](https://github.com/DenisSergeevitch/whales2human/pull/5457) · No discovery changed. [T-5069 · Replay supplement](experiments/replay-supplement/README.md) corrects an intermediate join. Both final rhythm gains remain negative and the path gain depends on one date.
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5441](https://github.com/DenisSergeevitch/whales2human/pull/5441) · No discovery changed. T-5356 [SB02 coverage](experiments/stellwagen-flanks/README.md) depends on file joins for context. No synchronization or animal response established.
