@@ -74892,3 +74892,17 @@ python3 -IB experiments/rise-clock/forecast.py "$D" | diff -u experiments/rise-c
 python3 -IB experiments/rise-clock/audit.py "$D" experiments/rise-clock/results.txt | diff -u experiments/rise-clock/audit.txt -
 ```
 
+## The opening gap at click two, over every coda
+
+[T-5076 · every coda at click two](opening-gap-all-starts/README.md) · [#5491](https://github.com/DenisSergeevitch/whales2human/pull/5491) · [Plan](opening-gap-all-starts/plan.md). `$D` holds `S01/`, `S02/`, `S03/`, `S782M/` and `S19A/` with the files of [inputs.sha256](opening-gap-all-starts/inputs.sha256). Standard library only.
+
+```bash
+python3 -I experiments/opening-gap-all-starts/score.py --self-test
+python3 -I experiments/opening-gap-all-starts/score.py --data-dir "$D"
+python3 -I experiments/opening-gap-all-starts/check.py --self-test
+python3 -I experiments/opening-gap-all-starts/check.py --data-dir "$D"
+python3 -I experiments/first-gap-duration-predictability/render_docs.py --check
+```
+
+Expect `SELF-TEST PASS`, `holds: pooled skill +0.1907` with `9/12 groups, median +0.0703, beats tempo: True`, `CHECK SELF-TEST PASS`, `CHECK PASS` and `RENDER_DOCS CHECK PASS`.
+
