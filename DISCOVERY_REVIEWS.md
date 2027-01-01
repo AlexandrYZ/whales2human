@@ -7485,6 +7485,8 @@ Reviewed 2026-12-25 in [#2944](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-29 · @raphaelorlev with OpenAI Codex · [#4710](https://github.com/DenisSergeevitch/whales2human/pull/4710) · No discovery changed. [Two timing witnesses](theories/failed/buoy-votes.md) missed the planned gain over one. Retrospective pulse timing cannot establish a listener or a response. No progress check changed.
 
+2027-01-01 · @ivanbaluta · [#5510](https://github.com/DenisSergeevitch/whales2human/pull/5510) · No discovery changed. [T-5510 · Shared dips by pulse position](theories/current/four-positions.md) found agreement about quiet pulses at all four positions in one reused recording. The fourth failed to beat the first on disjoint windows. No independent sequence boundary, source or response.
+
 2026-12-30 · @Serouce · [#5099](https://github.com/DenisSergeevitch/whales2human/pull/5099) · No discovery changed. [T-5099](theories/failed/tie-break.md) gained 21 simultaneous choices on 32 ties against cross-site rivals but failed the date check. No same-buoy comparison qualified and no verified pauses or listeners were assigned.
 
 2026-12-31 · @Serouce · [#5142](https://github.com/DenisSergeevitch/whales2human/pull/5142) · No discovery changed. [T-5142](theories/current/neither-day.md) found 391 wrong choices in 1,263 double rejections against 23 and 29 with shifted intervals. These selected near matches limit a timing rule. They establish no listener response or verified pause.
