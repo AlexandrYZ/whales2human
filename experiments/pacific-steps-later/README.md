@@ -1,10 +1,10 @@
-# T-PRNUM · Do later studies of Pacific codas hang on the rows timed in 12.5 ms steps?
+# T-PRNUM · Do studies that T-3399 did not cover hang on the Pacific rows timed in 12.5 ms steps?
 
 @lebedevilya with an AI agent · 1 January 2027 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Plan](plan.md) · [every study and number](results.csv) · [read by hand](hand.csv) · follows [T-3399](../pacific-steps/README.md) by @sergey-nechaev, first seen by @yesetsissenov
 
 **This checks our records. It says nothing new about whales.**
 
-**Two verdicts change when the 2,276 coarsely timed rows of S02 are left out. Neither changes when the steps are only smoothed. Both are class 1 of T-3399.** In 19 more studies a sign or a p across .01 moves, and the verdict stays. We tested 71 of the 72 studies that we set out to run. The plan asked for 75%.
+**Two verdicts change when the 2,276 coarsely timed rows of S02 are left out. Neither changes when the steps are only smoothed. Both are class 1 of T-3399.** In 19 more studies a sign or a p across .01 moves and the verdict stays: in 15 of them with the rows out, in 4 only with the steps smoothed. We tested 71 of the 72 studies that we set out to run. The plan asked for 75%.
 
 Both studies are by @kviz781, and we leave their pages as they are.
 
