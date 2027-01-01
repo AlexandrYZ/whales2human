@@ -136,3 +136,16 @@ python -I experiments/match-coverage/recorded_onsets_check.py ../sperm-whale-dia
 No manual scoring. Python 3.11+ standard library only. This plan is
 committed before the new programs are scored, while the original
 reported outcomes above have already been inspected.
+
+### Implementation clarification, before the reproduction run
+
+2027-01-01: compare decimal CSV times and raw intervals at integer
+nanosecond precision (nearest, ties to even), with the inclusive 2 ms
+limit equal to 2,000,000 ns. Numeric role equality uses decimal values.
+The anchor link is reciprocal under the same onset/first-two-gap/role
+rule among all original S01 rows on that tag, including excluded rows.
+For each scenario the same-bout subset checks A and P and, only when
+the target changes to a restored start, that restored target. Report
+unchanged targets separately; no subset refits or additional score
+are used to choose a preferred result. The primary metric continues
+to use all and only the original 598 scored forecasts.
