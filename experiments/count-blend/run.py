@@ -110,6 +110,7 @@ def evaluate(day, dates, detail, cases=False):
         print("Replay visible count completion five", fmt(replay))
         assert round(replay[0], 6) == -.017202
         assert np.array_equal(replay[1:].round(5), [.01348, .00941, .02930])
+    sections = defaultdict(float)
     daily = []
     if detail:
         print(detail, "date returns cues movable wins losses ties | rival rich rotated gain")
@@ -134,9 +135,15 @@ def evaluate(day, dates, detail, cases=False):
                   movable, wins, losses, len(Z)-wins-losses, fmt(daily[-1]))
             print("  rival", fmt(b), "rich", fmt(w))
             if cases:
-                for x, a, c in zip(trials, base, rich):
+                for x, a, c, r in zip(trials, base, rich, rotated):
+                    sections[x.q.tag, x.q.rec] += (c-r)/len(Z)
                     print("case", x.q.tag, x.previous, x.cue, x.q.line, x.k,
-                          parent.clip(x.q.n), parent.REASONS[x.flag], fmt([a, c, c-a]))
+                          parent.clip(x.q.n), parent.REASONS[x.flag], fmt([a, c, c-a, c-r]))
+    if sections:
+        for (tag, rec), value in sorted(sections.items()):
+            if abs(value)/len(daily) > 1e-10:
+                print("section", tag, rec, "contribution and remainder",
+                      fmt([value/len(daily), (sum(sections.values())-value)/len(daily)]))
     _, simple, _ = fit(X[:, :3], mass)
     w, rich, gap = fit(X, mass)
     if detail:
