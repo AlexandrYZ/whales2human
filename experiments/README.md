@@ -43,6 +43,8 @@
 
 [T-4994 · Slope quarter-delay bound](../theories/current/slope-quarter.md) · [Plan](slope-quarter/plan.md). Run `python3 -I experiments/slope-quarter/check.py` with standard Python 3.8 or newer.
 
+[T-5316 · HI03 pulse recovery](../theories/failed/hi03-noise.md#equal-alarm-rates-still-lost-pulses) · [#5455](https://github.com/DenisSergeevitch/whales2human/pull/5455) · At 1% background alarms, fixed pulse recovery fell from 546/600 to 26/600.
+
 [T-5316 · Two stations](../theories/failed/hi03-noise.md#hi01-did-not-share-the-rise) · [#5451](https://github.com/DenisSergeevitch/whales2human/pull/5451) · HI01 missed the 3 dB rise in all three bands.
 
 [T-5316 · January HI03 noise](../theories/failed/hi03-noise.md#replay) · [#5334](https://github.com/DenisSergeevitch/whales2human/pull/5334) · [Plan](hi03-noise/plan.md). Only the lowest band passed the 3 dB test.
