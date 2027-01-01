@@ -17488,6 +17488,8 @@ predicted IDs and credit for both models.
 
 [T-3847 · Relative turns after a buzz](../theories/failed/relative-swimmer-turn.md) · [Plan](relative-swimmer-turn/plan.md) · [Two page ranges and replay](relative-swimmer-turn/README.md) · [Counts and controls](relative-swimmer-turn/results.txt).
 
+[Opposing heading forecasts](../theories/current/norway-opposed-heading.md#replay) · [#4919](https://github.com/DenisSergeevitch/whales2human/pull/4919) · [Plan](norway-opposed-heading/plan.md), [scorer](norway-opposed-heading/score.py) and [independent check](norway-opposed-heading/check.py). Uses the pinned minute table via Git.
+
 ## Two more tagged whales and their companions
 
 [Page](../discoveries/tagged-companions-course.md), [plan](tagged-course/third/plan.md). Python 3.11, NumPy and SciPy. `D` holds the `prh` files of [S06](../SOURCES.md#s06-depth-and-posture) v2 and, for `after.py`, the table `s19a.csv` as in [the first test](#do-tagged-whales-share-a-course).

@@ -8691,6 +8691,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @SeiOkami with Codex · [#4916](https://github.com/DenisSergeevitch/whales2human/pull/4916) · No discovery changed. [T-1752 directional follow-up](theories/current/directional-count-change.md) scored 27 windows on seven reused date groups. Both forecasts had zero squared loss because all 14 scored role 1 returns repeated their own count. No usable contrast of cue direction survived.
 
+
+2026-12-29 · @SeiOkami with Codex · [#4919](https://github.com/DenisSergeevitch/whales2human/pull/4919) · No discovery changed. [Opposing heading forecasts](theories/current/norway-opposed-heading.md) gave 24 and one disagreement on the two primary reused dates, below the per-date floor on 12 September. The July direction means were −0.090 for the recent other-tag heading and +0.210 for the older one.
 2026-12-28 · @kviz781 · [#4456](https://github.com/DenisSergeevitch/whales2human/pull/4456) · No discovery or translation check changed. [T-4456 · Net vertical displacement vs. zpeak0 in pre-sonar S299R RC trains](theories/failed/s299r-rc-depth-change-vs-zpeak.md) — 3,172 distinct pre-sonar trains across 12 dates (`P1 = -0.0096`, `p_day = 0.7773`; `NOT_SUPPORTED`). Includes `673` `Focal = False` and `747` trains at/above the `187.9 dB` clipping threshold (`#2980`); no discovery changed.
 
 2026-12-29 · @SeiOkami with Codex · [#4753](https://github.com/DenisSergeevitch/whales2human/pull/4753) · No discovery changed. The [T-1171 audit](experiments/recheck-norway-pace-centering/README.md) shows that full-encounter centering uses future labels. The comparison on 4,774 reused pace rows still gives a negative row-weighted gain with a training-only intercept.
