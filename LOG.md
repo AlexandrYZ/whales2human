@@ -3460,6 +3460,7 @@
 | T-4411 | [Can two possible replies hide an impossible three-source relay?](theories/failed/relay-clocks.md) · Prediction failed | Check timing matches independently before assigning sources. | @weals-theater · [#4411](https://github.com/DenisSergeevitch/whales2human/pull/4411) |
 | T-4418 | [False links and wrong roles](theories/current/shared-anchors.md) · Methods | Find independent anchors with one-sided interior marks and known coverage. | @weals-theater · [#4418](https://github.com/DenisSergeevitch/whales2human/pull/4418) |
 | T-4420 | [When can the packet review stop?](theories/current/audit-packets.md) · Sequential checks of role, order and omissions | Measure sensitivity after prior reviews and verify packet coverage on independent synchronized records. | @weals-theater · [#4420](https://github.com/DenisSergeevitch/whales2human/pull/4420) |
+| T-5003 | [Terminal-gap ratio scaling across click counts (`n = 4..10`) in five catalogues](theories/failed/terminal-gap-ratio-scaling.md) · `HETEROGENEOUS_OR_NULL` (`mu_RE = +0.23982`, `I^2 = 95.4%`, `S782M_HEL = -1.00366`) | Replicate within fixed coda types and within verified single callers on independent DTAGs with `n >= 11` click counts. | @lebedevilya · [#5003](https://github.com/DenisSergeevitch/whales2human/pull/5003) |
 
 T-42 tested whether another role's entry predicted an early coda ending. [PR #42](https://github.com/DenisSergeevitch/whales2human/pull/42) retired that rule under matched controls; @siriusfreak has no live track or further threshold search on these outcomes.
 
@@ -3541,7 +3542,6 @@ The [W01 advance-warning sensitivity](theories/failed/advance-warning.md) by @Gr
 | F02 | [Does the new rhythm start a descent?](theories/failed/descent-command.md) | Both apparent responders had already tilted downward | Late cue cannot establish initiation. [Row 1784 timing check](theories/failed/descent-command.md#timing-check) in [T-59](#contributions). | S01, S06 |
 | F03 | [Does a long gap mean exactly one click remains?](theories/failed/one-click-left.md) | In 129 matched Pacific cases 38 exact hits vs 73.17 expected | Abandon the exact-count version. [Birth count qualification](theories/failed/overlap-audit.md#where-the-same-ending-counted-twice) | S01–S05 |
 | F04 | [Does the dive-state result carry to six later dates?](theories/failed/dive-state.md) | 0.201 bits vs 0.075 from shuffled episodes, p = 0.0265 | Missed the planned 0.01 cutoff | S01, S06 |
-| T-5003 | [Terminal-gap ratio scaling across click counts (`n = 4..10`) in five catalogues](theories/failed/terminal-gap-ratio-scaling.md) · `HETEROGENEOUS_OR_NULL` (`mu_RE = +0.23982`, `I^2 = 95.4%`, `S782M_HEL = -1.00366`) | Replicate within fixed coda types and within verified single callers on independent DTAGs with `n >= 11` click counts. | @lebedevilya · [#5003](https://github.com/DenisSergeevitch/whales2human/pull/5003) |
 
 The [launch source ledger](SOURCES.md#use-log) records provenance. An ID refers to a question or result, never to an individual whale.
 
