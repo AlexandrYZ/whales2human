@@ -91,17 +91,32 @@ def local_clock(a, b):
     return int(r.argmax()) - 2000
 
 
-def select(scores, count, gap, edge):
-    remaining = scores.copy()
-    remaining[:edge] = remaining[len(scores) - edge:] = -np.inf
+def best_center(scores, signal, radius):
+    i = scores.argmax()
+    if not np.isfinite(scores[i]) or scores[i] <= 0:
+        raise ValueError("cannot fill budget with positive energy")
+    # Summing 49 terms in different orders can break an exact tie. Only
+    # shortlist by roundoff here. Exact sums decide, then earliest index.
+    close = np.flatnonzero(scores >= scores[i] * (1 - 128 * np.finfo(float).eps))
+    if len(close) == 1:
+        return i
+
+    def energy(j):
+        return sum(Fraction(float(v)) ** 2 for v in signal[j - radius:j + radius + 1])
+
+    return max(close, key=energy)
+
+
+def select(signal, count, gap, edge, radius=24):
+    width = 2 * radius + 1
+    remaining = np.convolve(signal ** 2, np.ones(width) / width, mode="same")
+    remaining[:edge] = remaining[len(signal) - edge:] = -np.inf
     offsets = np.arange(1 - gap, gap)
     chosen = []
     for _ in range(count):
-        i = remaining.argmax()
-        if not np.isfinite(remaining[i]) or remaining[i] <= 0:
-            raise ValueError("cannot fill budget with positive energy")
+        i = best_center(remaining, signal, radius)
         chosen.append(i)
-        remaining[(i + offsets) % len(scores)] = -np.inf
+        remaining[(i + offsets) % len(signal)] = -np.inf
     return np.array(chosen)
 
 
@@ -111,8 +126,7 @@ def picks(block, offset_ms):
     result = []
     for y in (filtered(x, (6000, 12000)), x):
         segment = y[start:start + N]
-        energy = np.convolve(segment ** 2, np.ones(49) / 49, mode="same")
-        result.append(select(energy, K, 9600, 480))
+        result.append(select(segment, K, 9600, 480))
     return np.array(result)
 
 

@@ -14,10 +14,18 @@ import score
 class TestPeaks(unittest.TestCase):
     def test_tie_and_circular_gap(self):
         power = np.array([8., 4, 0, 0, 8, 0, 0, 7])
-        self.assertEqual(score.select(power, 2, 4, 0).tolist(), [0, 4])
-        self.assertEqual(score.select(power, 2, 3, 1).tolist(), [4, 1])
+        self.assertEqual(score.select(power, 2, 4, 0, radius=0).tolist(), [0, 4])
+        self.assertEqual(score.select(power, 2, 3, 1, radius=0).tolist(), [4, 1])
         with self.assertRaises(ValueError):
-            score.select(power, 3, 4, 0)
+            score.select(power, 3, 4, 0, radius=0)
+
+    def test_roundoff_cannot_move_a_tie_or_force_one(self):
+        x = np.ones(50)
+        scores = np.zeros(50)
+        scores[24:26] = [1, np.nextafter(1., 2.)]
+        self.assertEqual(score.best_center(scores, x, 24), 24)
+        x[-1] = np.nextafter(1., 2.)
+        self.assertEqual(score.best_center(scores, x, 24), 25)
 
     def test_known_tones(self):
         block = np.zeros(35 * score.F)
