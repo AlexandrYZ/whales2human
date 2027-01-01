@@ -41,6 +41,30 @@ Only the first line had a rule. @cheack [counted it again](https://github.com/De
 
 **Start by start** ([a row for each](../experiments/air-gun-starts/starts-each.csv)): at 165 of the 355 there is a loud whale on both sides, at 26 only before the shots, at 20 only with them, at 144 on neither side. Equal shares do not show that the same whales went on.
 
+### Week boundaries
+
+Could two parts of a single survey count in different weeks just because
+the week starts on Sunday? In [#5452](https://github.com/DenisSergeevitch/whales2human/pull/5452), @ignatnikitenko with OpenAI Codex
+moved the boundary through all seven days at all stations together.
+The original Sunday gave the **smallest** margin. Even there the corrected
+lower bound on the share with shots stood **1.36 percentage points above
+four fifths of the earlier share**. Monday gave 1.69 points.
+
+This exploratory check reused [S2184E](../SOURCES.md#s2184e-esrf-recordings-off-eastern-canada).
+All 355 starts on 190 UTC dates matched the published counts on both sides
+(97, 179 and 79 starts in 2015–17). The shallow control had 23 starts on
+22 dates (7, 16 and 0). No starts dropped. Deleting one week at a time
+gave 43–46 groups offshore and 11–14 at the control. The control mattered
+most on Friday. Holding its Sunday penalty fixed would give 1.76 points
+there, against 1.42 after regrouping it.
+
+[Plan](../experiments/air-gun-starts/week-plan.md) · [All seven margins](../experiments/air-gun-starts/weeks.txt).
+The last two columns bound rounding of the time correction. Each margin
+already deducts 2.24 jackknife standard errors. These are seven partitions
+of the same starts. They cannot tell whether dependence lasts several weeks.
+That needs survey dates and ship tracks. The original simulation gate and
+second finder were outside this check.
+
 ## How loud were the shots?
 
 **At half of the starts less than 112 dB re 1 µPa between 40 and 160 Hz reached the recorder. In the middle that is 13.7 dB more than in the two hours before.** It comes from JASCO's open [levels of each minute](https://doi.org/10.25921/hkvj-6k95): the middle minute of each recording, then the mean of the six with shots. A quarter of the 354 starts that have all levels had less than 107 dB and a quarter more than 117, up to 138 ([each start](../experiments/air-gun-starts/starts-each.csv)). A minute holds some six shots and the time between them, so the shots themselves were louder than this.

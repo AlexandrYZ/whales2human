@@ -9646,3 +9646,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5448](https://github.com/DenisSergeevitch/whales2human/pull/5448) · No discovery changed. [SB02](experiments/sb02-pcm/README.md) lacked exact repeats at the tested lengths. Continuity remains open.
 
+2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5452](https://github.com/DenisSergeevitch/whales2human/pull/5452) · No discovery changed. T-5446 stayed above the fifth-loss threshold under all seven [week boundaries](discoveries/air-gun-starts.md#week-boundaries) on the same starts.
+

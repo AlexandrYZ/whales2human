@@ -53240,6 +53240,8 @@ The two lines with `CROSS` leave out the nine recordings that could not be read 
 
 [Plan](air-gun-starts/plan.md) · [result](../discoveries/air-gun-starts.md) · [the count](air-gun-starts/told.txt) · [#5446](https://github.com/DenisSergeevitch/whales2human/pull/5446). Python 3.12, numpy 2.5.5, scipy 1.18.1, soundfile 0.14.0, matplotlib 3.11.2.
 
+[#5452](https://github.com/DenisSergeevitch/whales2human/pull/5452) · [Week boundaries](../discoveries/air-gun-starts.md#week-boundaries) · [plan](air-gun-starts/week-plan.md). Run `python3 -I experiments/air-gun-starts/weeks.py` offline (Python 3.13.5 standard library). Compare [output](air-gun-starts/weeks.txt) in percentage points. All seven corrected minima exceed zero. The script verifies five input hashes and checks group subtraction against direct deletions.
+
 **From this repository alone.** `stnNN.csv.gz` has a row for each recording, `minutes.csv.gz` one for each minute round the 355 starts, `laid.csv` the whales that we laid in.
 
 ```sh
