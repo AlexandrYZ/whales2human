@@ -8191,6 +8191,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2254 · Reviewing the weakest peak found more mismatches than recurring waveform shape](id-detectionreview.md)
 
+[T-5489 · Do earlier narrow peaks carry over to Norway?](../theories/failed/norway-offsets.md) · [Plan](norway-offsets/plan.md) · [Replay](../theories/failed/norway-offsets.md#replay) · [Results](norway-offsets/results.txt) · [#5489](https://github.com/DenisSergeevitch/whales2human/pull/5489)
+
 [T-2269 · File centering improved peak contrast transfer but lost to gap alone on Remote](id-filecontrast.md)
 
 [T-2287 · Relative height lost to absolute height at the same peak budget](id-quietbudget.md)
