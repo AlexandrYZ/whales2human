@@ -6307,6 +6307,8 @@ Reviewed 2026-12-26 in [#3305](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-29 · @ivanbaluta · [#4615](https://github.com/DenisSergeevitch/whales2human/pull/4615) · No discovery changed. [The source audit](experiments/caller-evidence/README.md) corrects a channel description in #1680. No independent producer label for the search-click trace was verified.
 
+2027-01-01 · @ivanbaluta · [#5475](https://github.com/DenisSergeevitch/whales2human/pull/5475) · No discovery changed. [T-5475 · Finding short Watkins excerpts](theories/current/watkins-band.md) found a small lead over broadband peaks on one tape that missed the planned timing check. The windows cannot identify callers or measure listener responses.
+
 2026-12-30 · @ivanbaluta · [#5143](https://github.com/DenisSergeevitch/whales2human/pull/5143) · No discovery changed. [What if background correlation changes after calibration?](theories/failed/noise-drift.md) tested fixed forecasts on synthetic records with changed noise. No source or listener evidence changed. No progress check passed.
 
 2026-12-26 · @Waland2 · [#3400](https://github.com/DenisSergeevitch/whales2human/pull/3400) · No discovery changed. The [Ionian plot audit](theories/current/ionian.md) finds shared energy traces and an ambiguous example hour. It cannot assign a timed click to one of the two tracks. No progress check passed or withdrawn.

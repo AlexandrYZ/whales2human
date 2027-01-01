@@ -44,7 +44,9 @@ def inputs(directory):
     parents = sorted({r["a"] for r in links} - children)
     extra = [r for r in links if r["a"] in children]
     linked = {r[k] for r in extra for k in ("a", "b")}
-    if len(parents) != 4 or len(children) != 70 or len(extra) != 3 or len(linked) != 5:
+    direct = {r["b"] for r in links if r["a"] in parents}
+    if (len(parents) != 4 or len(direct) != 70 or direct != children
+            or len(extra) != 3 or len(linked) != 5):
         raise ValueError("unexpected link structure")
     manifest = checked(ROOT / "w01-watkins-gap/inputs.sha256", MANIFEST, text=True)
     pins = {name: digest for digest, name, _ in map(str.split, manifest)}
