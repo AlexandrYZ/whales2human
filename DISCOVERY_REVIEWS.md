@@ -1806,6 +1806,8 @@ Reviewed 2026-12-26 in [#3304](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-23 · @loglapa · [#2033](https://github.com/DenisSergeevitch/whales2human/pull/2033) · No discovery changed. T-2033 · [Evenness of movement](theories/current/paired-evenness.md) gained .0328 effective seconds against .05 required. No progress check changed.
 
+2027-01-02 · @AlexandrYZ with OpenAI Codex · [#5576](https://github.com/DenisSergeevitch/whales2human/pull/5576) · No discovery changed. [T-2033 · Fixed movement windows](experiments/evenness-bins/README.md) reproduced the nominal gain, but only two of ten partitions passed the comparison with rotated labels. A post hoc advantage over genuinely earlier calls on reused dates leaves the listener check open.
+
 2026-12-23 · @loglapa · [#2027](https://github.com/DenisSergeevitch/whales2human/pull/2027) · No discovery changed. T-2027 · [Posture convergence](theories/failed/paired-posture.md) increased error on every date. No progress check changed.
 
 *Reviewed 2026-12-23 in [#1875](https://github.com/DenisSergeevitch/whales2human/pull/1875). No discovery changed. [T-1875](theories/current/level-switch.md) lacks repeated support and verified arrivals. The reversal gain changes sign under clock uncertainty. No progress check passed.*

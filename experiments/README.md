@@ -5496,6 +5496,8 @@ baseline and right slope of loss. Expect 1/2, 9/12 and 5/8 above/below.
 
 [T-2033 result](../theories/current/paired-evenness.md) · [Plan](paired-evenness-plan.md) · [CETI inventory](paired-evenness-archive.md)
 
+[Fixed movement windows](evenness-bins/README.md) · [#5576](https://github.com/DenisSergeevitch/whales2human/pull/5576) · [Replay](evenness-bins/README.md#reproduce) on the same seven files. Only two of ten partitions passed the rotation comparison.
+
 Use the [paired swing download](#paired-swing) into external D.
 Only the S19A CSV and six S06 v2 MAT files named
 `sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
