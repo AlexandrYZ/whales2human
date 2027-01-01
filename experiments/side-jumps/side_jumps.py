@@ -202,7 +202,8 @@ def report(events, labels, kept, marks):
             print(group, ("12", "23", "34")[k], len(uses), len(set(uses)), len(values),
                   median(values) if values else "-", max(values, default="-"),
                   sum(x >= 7 for x in values))
-    print("transition_uses distinct", len(rows) * 12, len(all_uses))
+    measured = sum(marks[b, x] is not None and marks[b, y] is not None for b, x, y in all_uses)
+    print("transition_uses distinct measured_distinct", len(rows) * 12, len(all_uses), measured)
     if len(blocks(rows)) != 5:
         raise ValueError("changed comparable blocks")
     verdict = compare("full", rows)
