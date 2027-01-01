@@ -27120,6 +27120,15 @@ python3 -I experiments/clean-beginning-depth/grouped.py
 python3 -I experiments/clean-beginning-depth/grouped_check.py
 ```
 
+## Clean-beginning turning test (step 1: power gate)
+
+[Plan](clean-beginning-turn/plan.md) · [Result](../theories/current/clean-beginning-turn.md) · [Replay](clean-beginning-turn/README.md). Standard library. Expect pooled effective votes 105.5, floor 910, `floor_met False`. No course read.
+
+```sh
+python3 -I experiments/clean-beginning-turn/inventory.py
+python3 -I experiments/clean-beginning-turn/recount.py
+```
+
 ## Does a sperm whale begin to click when it becomes audible
 
 [Page](../theories/current/already-clicking.md), [plan with two amendments](turn-to-starter/gate.md), [the method in words](turn-to-starter/method.md), [second program](turn-to-starter/second/notes.md). Python 3 with numpy, scipy, numba, pyarrow, soundfile and matplotlib. Run from the root of the repository.
