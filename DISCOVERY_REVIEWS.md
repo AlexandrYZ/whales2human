@@ -9569,3 +9569,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5442](https://github.com/DenisSergeevitch/whales2human/pull/5442) · No discovery changed. [T-2639 · Cross call clocks](experiments/cross-clock/README.md) confirms 23 published timestamps within 1 ms. It cannot verify dive direction or caller identity.
 
+2027-01-01 · @TeaOwl with Codex · [#5443](https://github.com/DenisSergeevitch/whales2human/pull/5443) · No discovery changed. [T-1774 Norwegian reversals](theories/current/norway-retrace.md) depended on a single comparison and remains sensitive to within-minute travel.
+
