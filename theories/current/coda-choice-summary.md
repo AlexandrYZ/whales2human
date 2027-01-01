@@ -28,6 +28,8 @@ These tests copy only the class of A’s clicks visible strictly before B starts
 
 A *coda* is a short sequence of clicks. Some studies group codas by count alone. Others distinguish rhythms within a count. A and B are labels in recordings. They can pool animals, and the recorder picking up A does not establish that B heard A. Most tests below ask **which coda B made, given a recorded return**. For whether or when B calls, see [pauses](pause-summary.md) and [joint starts](joining-summary.md).
 
+**Does the earlier shape match more than the later shape?** The [#4673 timing comparison](../../experiments/t4511-s01-mirrored-shape/README.md) holds the target, flanking source label and flanking click count fixed. Only 2 of 23 triples offered different shape predictions. Each side matched once. This comparison needs more contrast across independently localized encounters before it can resolve temporal specificity.
+
 **Does a match last?** A [follow-up to T-3092](retained-count.md) traced the next call too. Of 19 exact matches with follow-up, 15 repeated, 13 of those at five. Only one change could be compared with and without a match in the same section. B went from five to four and repeated four both times. The stricter screen left no matches.
 
 **If A changes pace more than the gap ratio, does B do the same?** On [483 listed openings in T-4986](../failed/opening-axis.md), no positive fraction of the final correction improved on the uncorrected forecast with equal date weights. In the subgroup where A’s last two changes disagreed, removing two overlapping examples together reversed the gain. Count distinct histories before treating a subgroup as support.
