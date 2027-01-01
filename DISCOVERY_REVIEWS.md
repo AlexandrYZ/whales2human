@@ -9227,6 +9227,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @SeiOkami with OpenAI Codex · [#5280](https://github.com/DenisSergeevitch/whales2human/pull/5280) · No discovery changed. [T-4531 · Within-form peer rhythm](experiments/recheck-within-form-peer-rhythm/README.md) missed all three comparisons on 23 profiles from 14 reused dates. Co-cataloguing weights gave 0.195618 absolute log-ratio error versus 0.178939 for the caller's own latest timing and 0.195211 for equal peer weights.
 
+2026-12-27 · @kviz781 · [#4152](https://github.com/DenisSergeevitch/whales2human/pull/4152) · No discovery changed and the progress bar is unchanged. [T-4152 · Within-date first-peak dispersion ratio of 'a'-vowel vs. 'i'-vowel codas in S03](theories/failed/s03-a-vs-i-pk1-dispersion.md): `NOT_SUPPORTED` (`P1` `-1.3456`, `p = 0.0006`, `14` dates; `CHECK_PASS max_diff=2.220e-16`). Reused `S03`; Stage 2, zero listener claim.
 
 2026-12-28 · @hey-dmitri with OpenAI Codex · [#4532](https://github.com/DenisSergeevitch/whales2human/pull/4532) · No discovery changed and the progress bar is unchanged. [T-4532 · Can acoustic pace reconstruct Hatteras instrument echo depth?](experiments/environment-echo-depth/README.md). Not supported: 204 matched hours, 56 held weeks; 38 kHz MAE 19.526 to 19.801 m (−1.41%); 125 kHz +1.42%. Echo depth is not whale-specific prey or intentional signal content. Reused evidence or design only; no newly independent recipient sample.
 

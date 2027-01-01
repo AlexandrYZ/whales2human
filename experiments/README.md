@@ -74700,3 +74700,15 @@ python3 -I experiments/s03-pk1-vs-closing-ici-last/check.py --data-dir "$D" --sc
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0250`, `p = 0.5539`), and `CHECK_PASS max_diff=6.939e-18`.
 
+### T-4152 · Within-date first-peak dispersion ratio of 'a'-vowel vs. 'i'-vowel codas in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-a-vs-i-pk1-dispersion.md) · [plan](s03-a-vs-i-pk1-dispersion/plan.md) · [scorer](s03-a-vs-i-pk1-dispersion/score.py) · [stdlib verifier](s03-a-vs-i-pk1-dispersion/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-a-vs-i-pk1-dispersion/score.py --self-test
+python3 -I experiments/s03-a-vs-i-pk1-dispersion/score.py --data-dir "$D" --json-out "$D/t4152.json"
+python3 -I experiments/s03-a-vs-i-pk1-dispersion/check.py --data-dir "$D" --score-json "$D/t4152.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-1.3456`, `p = 0.0006`), and `CHECK_PASS max_diff=2.220e-16`.
+
