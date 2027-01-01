@@ -74486,7 +74486,7 @@ Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT`, `N=244`, `beta_co
 
 ## The opening gap at click two, over every coda
 
-[T-5076 · every coda at click two](opening-gap-all-starts/README.md) · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Plan](opening-gap-all-starts/plan.md). `$D` holds `S01/`, `S02/`, `S03/`, `S782M/` and `S19A/` with the files of [inputs.sha256](opening-gap-all-starts/inputs.sha256). Standard library only.
+[T-5076 · every coda at click two](opening-gap-all-starts/README.md) · [#5491](https://github.com/DenisSergeevitch/whales2human/pull/5491) · [Plan](opening-gap-all-starts/plan.md). `$D` holds `S01/`, `S02/`, `S03/`, `S782M/` and `S19A/` with the files of [inputs.sha256](opening-gap-all-starts/inputs.sha256). Standard library only.
 
 ```bash
 python3 -I experiments/opening-gap-all-starts/score.py --self-test

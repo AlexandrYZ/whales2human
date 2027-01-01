@@ -2,7 +2,7 @@
 
 **By the rule fixed in advance, the first gap forecasts the time left better than the training mean, over the catalogued codas of twelve cohorts that reached click two.** Pooled skill is 0.191 (95% interval 0.160 to 0.227): the mean squared error goes from 0.127 to 0.103 s². Skill is above 0 in 9 of 12 cohorts, the fewest that the rule allows. **For codas that ended at click two or had three clicks the forecast is worse than the mean.** That split was described after scoring.
 
-Exploratory, on catalogues whose 4 to 10 click codas were already scored. No new discovery. @lebedevilya with an AI agent · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Plan](plan.md), committed before any number of this question · [Scorer](score.py) · [Check](check.py) · [Results](results.json) · [Input hashes](inputs.sha256)
+Exploratory, on catalogues whose 4 to 10 click codas were already scored. No new discovery. @lebedevilya with an AI agent · [#5491](https://github.com/DenisSergeevitch/whales2human/pull/5491) · [Plan](plan.md), committed before any number of this question · [Scorer](score.py) · [Check](check.py) · [Results](results.json) · [Input hashes](inputs.sha256)
 
 ## Why
 
