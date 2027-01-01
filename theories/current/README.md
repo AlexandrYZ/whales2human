@@ -54,6 +54,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Can the pace of clicks tell when a coda will end (W01)? | [The ending forecast](ending-guide.md) |
 | Does the next marked return avoid the latest outside form? | [Recent form audit](recent-form-veto.md) |
 | Does the other call help predict the next click count or type? | [Coda choice](coda-choice-summary.md) |
+| Does close click timing within an overlap predict a new repeat? | [Focal repetition](s01-overlap-click-repair.md) · 105 overlaps, only two dates with adequate support per proximity class. |
 | Do short click gaps predict extra projected closing? | [Projected pair motion](mauritius-relative-motion.md) · [#3924](https://github.com/DenisSergeevitch/whales2human/pull/3924) |
 | Which questions about calls between whales can the public recordings test at all? | [Twelve questions and their candidates](testable-questions.md) · [#5071](https://github.com/DenisSergeevitch/whales2human/pull/5071) |
 | Can local role labels change a next-coda count forecast? | [Paired role history](paired-role-history.md) · [#3928](https://github.com/DenisSergeevitch/whales2human/pull/3928) |
