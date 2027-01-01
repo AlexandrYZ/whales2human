@@ -34,6 +34,8 @@ A *coda* is a short sequence of clicks. Some studies group codas by count alone.
 
 **If A changes pace more than the gap ratio, does B do the same?** On [483 listed openings in T-4986](../failed/opening-axis.md), no positive fraction of the final correction improved on the uncorrected forecast with equal date weights. In the subgroup where A’s last two changes disagreed, removing two overlapping examples together reversed the gain. Count distinct histories before treating a subgroup as support.
 
+**Does the direction of A’s count change matter?** A [directional follow-up](directional-count-change.md) added A’s earlier count change to a rival using B’s own recent calls and A’s latest count. All 14 scored role 1 returns kept their count, and none of the 27 windows could exchange cue direction under the matched rotations. The reused sample leaves the question open.
+
 **What if B kept its count?** In a [follow-up to T-1887](../failed/rhythm-at-fixed-count.md), moving towards the latest opening raised date-balanced error for the relative length of the middle gap from .06019 to .06712 on 129 returns. The increase was 11.5% with equal weight per date and 2.6% with equal weight per return. A stricter sample reversed the result. Without its single 16 April example the gain over repeating B was 0.48%.
 
 **Which gap came first?** At A’s third click, A’s observed order raised error from .04396 to .04691 against B’s own earlier order with the same cue magnitude. This [T-1887 follow-up](../failed/uneven-opening-order.md) used 65 listed returns on seven reused dates, with no final count required. The earlier unsigned forecast is identical under either order.

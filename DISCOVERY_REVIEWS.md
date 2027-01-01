@@ -8688,6 +8688,9 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4964](https://github.com/DenisSergeevitch/whales2human/pull/4964) · No discovery changed. [Pacific edge coupling](experiments/pacific-edge-coupling/README.md) had paired donors for 1 of 525 eligible date cells, below the planned coverage floor. The other-area error of 0.127 versus local 0.495 and zero 0.429 applies to one reused date.
+
+2026-12-29 · @SeiOkami with Codex · [#4916](https://github.com/DenisSergeevitch/whales2human/pull/4916) · No discovery changed. [T-1752 directional follow-up](theories/current/directional-count-change.md) scored 27 windows on seven reused date groups. Both forecasts had zero squared loss because all 14 scored role 1 returns repeated their own count. No usable contrast of cue direction survived.
+
 2026-12-28 · @kviz781 · [#4456](https://github.com/DenisSergeevitch/whales2human/pull/4456) · No discovery or translation check changed. [T-4456 · Net vertical displacement vs. zpeak0 in pre-sonar S299R RC trains](theories/failed/s299r-rc-depth-change-vs-zpeak.md) — 3,172 distinct pre-sonar trains across 12 dates (`P1 = -0.0096`, `p_day = 0.7773`; `NOT_SUPPORTED`). Includes `673` `Focal = False` and `747` trains at/above the `187.9 dB` clipping threshold (`#2980`); no discovery changed.
 
 2026-12-29 · @SeiOkami with Codex · [#4753](https://github.com/DenisSergeevitch/whales2human/pull/4753) · No discovery changed. The [T-1171 audit](experiments/recheck-norway-pace-centering/README.md) shows that full-encounter centering uses future labels. The comparison on 4,774 reused pace rows still gives a negative row-weighted gain with a training-only intercept.

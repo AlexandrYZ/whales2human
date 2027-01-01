@@ -56391,6 +56391,17 @@ python3 -I experiments/joint_switch_size.py --dialogues "$D/S01/sperm-whale-dial
 
 The first two take seconds, the planted worlds a few minutes. `--world TEXT` runs only the worlds whose name contains TEXT. Expect 3,164 pairs, correlation −0.023 (p .75), and from the check +0.089 (p .003) without 2 March 2015. `--kinds count` and `--kinds fine` give the other definitions. `--dates` gives the seven dates with 20 pairs or more (715 pairs, +0.107) and the five with fewer (59, −0.12), and `--two-voices` also the seven alone (336, +0.247).
 
+## Directional click count change
+
+[Plan](s01-partner-count-change/plan.md) · [result](../theories/current/directional-count-change.md). Both programs verify the SHA-256 of the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV. Use Python 3.11+ and NumPy.
+
+```sh
+python -I experiments/s01-partner-count-change/score.py DIALOGUES.csv
+python -I experiments/s01-partner-count-change/check.py DIALOGUES.csv
+```
+
+Expect 27 scores on seven date groups, mean squared loss 0 with or without the cue, and zero cases with movable cue signs. The checker rebuilds the cases and fits a separate augmented least-squares system.
+
 ## Two next moves
 
 [T-1398](../theories/failed/stop-or-turn-back.md). Two counts that decided whether a test was possible. Needs numpy and scipy, about 1.3 GB of downloads and one minute of computing. [Recorded outputs](two-next-moves-checks.md).
