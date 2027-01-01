@@ -34,7 +34,17 @@ def tags(path):
                 pairs.setdefault(b, []).append(a)
     with path.open() as stream:
         items = dict(enumerate(csv.DictReader(stream), 2))
-    yield from tag_rows(items, pairs)
+    audit = Path(__file__).resolve().parents[2] / 'experiments/s19a-rows/rows.csv'
+    with audit.open() as stream:
+        faults = {int(r['line']): r for r in csv.DictReader(stream)}
+    for row in tag_rows(items, pairs):
+        fault = faults.get(int(row['id'].split('-')[-1]))
+        if fault:
+            problem = 'Repeated click' if int(fault['twice']) else 'Multiple codas'
+            row['row_warning'] = f'{problem} in source row (T-4592). Count and type unreliable.'
+            row['note'] += ' ' + row['row_warning']
+            row['rhythm'] = ''
+        yield row
 
 
 def tag_rows(items, pairs):
@@ -80,7 +90,7 @@ def read_rows(args):
     if args.example:
         verify(args.example, S07)
         yield dict(id='coda-f43a38e6bd', place='Dominica', recording='dswp_44',
-                   recorder='boat hydrophone, clip', sources='S07 clip 44',
+                   recorder='boat hydrophone, clip', sources='S07 clip 44 · S01 DominicaCodas.csv line 654', rhythm='2+3',
                    level='D', click_times_s='0.50000 0.54780 0.83110 1.00810 1.20480',
                    note='Illustrative local registration. Caller and absolute time unknown.',
                    terms='DSWP / WhAM, CC BY 4.0')

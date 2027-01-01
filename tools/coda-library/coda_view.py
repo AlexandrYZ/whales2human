@@ -101,7 +101,7 @@ def scene(uid, wide, detail=None, archive=False,channel=None):
     if uid in EXCERPTS:result['counterpart']=EXCERPTS[uid]
     if uid in LEADS:result['lead']=r['lead']
     result['research']={k:r.get(k,'') for k in (
-        'level','frame_status','annotated_role','annotated_name','caller_warning','caller_label','frame_signal','pair_evidence','partner_id',
+        'level','frame_status','annotated_role','annotated_name','caller_warning','row_warning','caller_label','frame_signal','pair_evidence','partner_id',
         'frame_audio','overlap_audit','whale','unit','tag_wearer','diving','finder',
         'finder_version','click_source','sources','score','score_what','possible_duplicate_of')}
     partner=ALL_ROWS.get(r.get('partner_id'))

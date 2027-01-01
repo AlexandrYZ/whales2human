@@ -50,6 +50,22 @@ class TagAnnotations(unittest.TestCase):
         for field in ('whale', 'caller_label', 'tag_wearer'):
             self.assertEqual(row[field], '')
 
+    def test_source_faults(self):
+        import csv
+        from unittest.mock import patch
+        entry = self.entry('sw078a', 'A', 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'tags.csv'
+            with path.open('w') as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(entry))
+                writer.writeheader()
+                writer.writerows([entry]*174)
+            with patch.object(serve, 'verify'):
+                rows = {r['id']: r for r in serve.tags(path)}
+        self.assertIn('Repeated click', rows['coda-s19a-106']['row_warning'])
+        self.assertIn('Multiple codas', rows['coda-s19a-175']['row_warning'])
+        self.assertNotIn('row_warning', rows['coda-s19a-2'])
+
     def test_sw106a_cutoff(self):
         rows = {3330: self.entry('sw106a', 'FRUIT', 31397.0402),
                 2: self.entry('sw106a', 'FRUIT', 30624.9, '0.0'),

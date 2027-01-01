@@ -16,7 +16,15 @@ curl -fLsS https://huggingface.co/datasets/orrp/DSWP/resolve/a2e5d6dd02fc60343e1
 python serve.py --example "$D/44.wav"
 ```
 
-Open [clip 44](http://127.0.0.1:7874/library#coda-f43a38e6bd). Five provisional marks start at 0.50 s in this 1.70 s excerpt. The example conservatively uses level D. It illustrates how to check a registration by ear and eye. The [S07 join audit](../../experiments/s07-join-audit/README.md) explains why clip order alone is unreliable. The program checks the original bytes before opening the clip. Credit to the Dominica Sperm Whale Project and Paradise et al., [WhAM S07](../../SOURCES.md#s07-wham-clips), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Timing overlays and normalized playback are local transformations. The original stays unchanged.
+Open [clip 44](http://127.0.0.1:7874/library#coda-f43a38e6bd). The four intervals match [S01](../../SOURCES.md#s01-dominica-dialogues), DominicaCodas.csv line 654, type 2+3, via the [clip join](../../experiments/s07-join-audit/clip-rows.csv). Five provisional marks start at 0.50 s in this 1.70 s excerpt. The example conservatively uses level D. It illustrates how to check a registration by ear and eye. The [S07 join audit](../../experiments/s07-join-audit/README.md) explains why clip order alone is unreliable. The program checks the original bytes before opening the clip. Credit to the Dominica Sperm Whale Project and Paradise et al., [WhAM S07](../../SOURCES.md#s07-wham-clips), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Timing overlays and normalized playback are local transformations. The original stays unchanged.
+
+To compare the exact spectrogram before browser overlays, run this in another terminal with the example server running.
+
+```sh
+curl -fsS 'http://127.0.0.1:7874/library/viewport.webp?id=coda-f43a38e6bd&offset=0&duration=1.6&ch=0&width=1200&height=500' | shasum -a 256
+```
+
+The WebP SHA-256 was `279183ccd3045bffff62c0b241779a9e9f153237b9e7b74a057a2dd9e3bcfb5c` on Python 3.11.18, NumPy 2.4.6, SciPy 1.17.1, Pillow 13.0.0, libwebp 1.6.0 and SoundFile 0.14.0. Encoding differences can change the digest. Compare the onset near each mark. The strongest peak can follow it.
 
 ## Browse the tag catalogue
 
@@ -27,9 +35,9 @@ curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relation
 python serve.py --tags "$D/tags.csv" --example "$D/44.wav" --labels "$D/notes.jsonl"
 ```
 
-Browse [the library](http://127.0.0.1:7874/library) or open [a paired annotation](http://127.0.0.1:7874/library#coda-s19a-1328). Assayag, Gero, Paradise and Diamant's [S19A](../../SOURCES.md#s19a-retagged-deployment) uses DSWP field recordings. Dataset terms are unclear. Obtain the original directly and follow its terms. Both source hashes are pinned in serve.py.
+Browse [the library](http://127.0.0.1:7874/library) or open [a paired annotation with all five clicks aligned on lines 1333 and 1474](http://127.0.0.1:7874/library#coda-s19a-1333). Assayag, Gero, Paradise and Diamant's [S19A](../../SOURCES.md#s19a-retagged-deployment) uses DSWP field recordings. Dataset terms are unclear. Obtain the original directly and follow its terms. Both source hashes are pinned in serve.py.
 
-Of 3,933 S19A rows, 3,918 have consistent counts and positive intervals with no extra positive intervals. Times accumulate from TsTo on each tag clock. The final ID component is the original CSV line including the header. Focal 1 and 0 are source annotations for the wearer and another caller. Missing roles stay unassigned. The viewer keeps the original role and tag name but withholds caller identity in two cases.
+Of 3,933 S19A rows, 3,918 have consistent counts and positive intervals with no extra positive intervals. Of those displayed, [T-4592](../../experiments/s19a-rows/README.md) flags 39 with repeated clicks and 23 containing multiple codas. The viewer warns on these rows, leaves their type blank and preserves the original marks for inspection. Times accumulate from TsTo on each tag clock. The final ID component is the original CSV line including the header. Focal 1 and 0 are source annotations for the wearer and another caller. Missing roles stay unassigned. The viewer keeps the original role and tag name but withholds caller identity in two cases.
 
 - On sw106a, any click at or beyond [30,625 seconds](../known-faults.csv) makes attachment uncertain. This affects 25 focal and 33 other annotations, including [line 3330](http://127.0.0.1:7874/library#coda-s19a-3330).
 - Both tags label a possible shared event focal in 51 pairs. Both views remain unresolved, including [2059](http://127.0.0.1:7874/library#coda-s19a-2059) and [2344](http://127.0.0.1:7874/library#coda-s19a-2344).

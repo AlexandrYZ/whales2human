@@ -651,7 +651,7 @@ function callerPanel(r,s){
  const f=s.research,actions=$('pairActions')
  actions.replaceChildren()
  write('callerTitle',f.caller_warning?'Caller unresolved':callerLabels[r.frame]||'Caller evidence unavailable')
- write('callerWhy',f.caller_warning||callerWhy[r.frame]||'')
+ write('callerWhy',[f.row_warning,f.caller_warning||callerWhy[r.frame]].filter(Boolean).join(' · '))
  const source=f.annotated_name?'Source annotation · '+(f.annotated_role||'no role')+' · tag name '+f.annotated_name:
   f.caller_label==='focal'?'Source annotation · focal':f.caller_label==='other'?'Source annotation · other':''
  const scan={held:'Audio on hold',unavailable:'No local audio',partial:'Short excerpt',altered_copy:'Altered copy excluded',outside_file:'Outside recording',scanned:'2 s audio checked'}

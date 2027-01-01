@@ -6,7 +6,13 @@
 
 **Does B switch to five after A reaches five?** [T-3883](../failed/visible-five.md) saw 10 switches in 24 returns after five and 10 in 29 after other visible counts. At the same prior count in the same section, all eight comparisons tied. Restoring section names left five ties.
 
+**Does B leave five after a mismatch?** The [reverse test](../failed/leave-five.md) saw 13 changes in 99 returns after other counts and 13 in 153 after five. Matching within sections left a 0.19 percentage point difference, which reversed after two prior fives.
+
 **How much can those 156 disagreements tell us?** [T-3092](../failed/count-roles.md) found that always guessing five got 104 right. When the same two counts traded places between A and B within recording sections, only 18 returns belonged to groups where the lead could change. In a stricter comparison just four did, all on one day. A common local count can favour whichever role usually offers it.
+
+**Which side matches?** [Including agreements](../failed/count-sides.md) and keeping one intervening call gave 42 matches to the following call and 43 to the previous one in 72 exchanges. All 18 focal calls shared by adjacent exchanges had the same count class on either side, so those comparisons could not distinguish direction.
+
+[Keeping each shared call at one count](shared-answers.md) still lets the strict repeat lead vary from 25 to 29 hits. Also hold fixed the answers to the excluded disagreements and the lead can only be 29. The one comparison that changes it depends on treating an excluded answer as free to change later. Keeping every focal call fixed and shifting only the other counts within the same section and previous class gave nine matches on average, exactly the observed nine.
 
 **Which count was available?** On the same dates [T-3378](../failed/count-at-entry.md) hid clicks from B’s first return click onward. The other role’s count class changed on 82 returns, appeared on 142 and disappeared on one. Giving the visible class 10% weight cost 0.0172 bits per return against B’s own recent calls.
 
@@ -22,9 +28,13 @@ These tests copy only the class of A’s clicks visible strictly before B starts
 
 A *coda* is a short sequence of clicks. Some studies group codas by count alone. Others distinguish rhythms within a count. A and B are labels in recordings. They can pool animals, and the recorder picking up A does not establish that B heard A. Most tests below ask **which coda B made, given a recorded return**. For whether or when B calls, see [pauses](pause-summary.md) and [joint starts](joining-summary.md).
 
+**Does the earlier shape match more than the later shape?** The [#4673 timing comparison](../../experiments/t4511-s01-mirrored-shape/README.md) holds the target, flanking source label and flanking click count fixed. Only 2 of 23 triples offered different shape predictions. Each side matched once. This comparison needs more contrast across independently localized encounters before it can resolve temporal specificity.
+
 **Does a match last?** A [follow-up to T-3092](retained-count.md) traced the next call too. Of 19 exact matches with follow-up, 15 repeated, 13 of those at five. Only one change could be compared with and without a match in the same section. B went from five to four and repeated four both times. The stricter screen left no matches.
 
 **If A changes pace more than the gap ratio, does B do the same?** On [483 listed openings in T-4986](../failed/opening-axis.md), no positive fraction of the final correction improved on the uncorrected forecast with equal date weights. In the subgroup where A’s last two changes disagreed, removing two overlapping examples together reversed the gain. Count distinct histories before treating a subgroup as support.
+
+**Does the direction of A’s count change matter?** A [directional follow-up](directional-count-change.md) added A’s earlier count change to a rival using B’s own recent calls and A’s latest count. All 14 scored role 1 returns kept their count, and none of the 27 windows could exchange cue direction under the matched rotations. The reused sample leaves the question open.
 
 **What if B kept its count?** In a [follow-up to T-1887](../failed/rhythm-at-fixed-count.md), moving towards the latest opening raised date-balanced error for the relative length of the middle gap from .06019 to .06712 on 129 returns. The increase was 11.5% with equal weight per date and 2.6% with equal weight per return. A stricter sample reversed the result. Without its single 16 April example the gain over repeating B was 0.48%.
 
