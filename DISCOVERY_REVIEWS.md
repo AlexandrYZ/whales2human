@@ -9652,3 +9652,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5452](https://github.com/DenisSergeevitch/whales2human/pull/5452) · No discovery changed. T-5446 stayed above the fifth-loss threshold under all seven [week boundaries](discoveries/air-gun-starts.md#week-boundaries) on the same starts.
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5451](https://github.com/DenisSergeevitch/whales2human/pull/5451) · No discovery changed. The [HI01 comparison](theories/failed/hi03-noise.md#hi01-did-not-share-the-rise) limits a noise warning to one observed station and episode. No behavioral test.
+2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5454](https://github.com/DenisSergeevitch/whales2human/pull/5454) · No discovery changed. T-5356 [SB02 steps](experiments/sb02-jump/README.md) missed 44/112 artificial omissions. Continuity remains open.
