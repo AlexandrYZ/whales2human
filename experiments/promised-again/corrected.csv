@@ -12,3 +12,35 @@ A49,outcomes.csv,passed,no,yes,@storozhukkk,"the test gives -0.0000335 (-0.00004
 A49,outcomes.csv,note,,"the page asks if the switch wins, which had not been seen. The number is for the difference seen in training, which favoured the constant",@storozhukkk,as above
 A49,outcomes.csv,against,,no,@storozhukkk,the switch did not win
 A89,all,whole row,,added,@storozhukkk,"fifth step of the plan with a verdict of its own, overlooked. Outcome known when the row was added"
+A11,outcomes.csv,passed,no,,second reading,"the plan gives question 2 no reading unless question 1 holds, and it did not"
+A11,outcomes.csv,note,,"not counted. The plan reads question 2 only if question 1 holds. By the numbers alone it would be ""cannot tell""",second reading,as above
+A11,outcomes.csv,against,out,no,second reading,the plan also says that the forecast fails unless question 2 holds
+A14,promises.csv,points,1.4=1,1.4=.66,second reading,"""held"" asks for both ranges below 0. The plan gives 66% for both, the 100% are for the first alone"
+A14,promises.csv,covers,limit,rule,second reading,as above
+A15,promises.csv,points,2=.83;3=.99,2=.35;3=.72,second reading,"the verdict asks for two conditions. The plan gives 72% for both, the 99% are for the first alone"
+A15,promises.csv,none,.05,.02,second reading,as above
+A15,promises.csv,covers,limit,rule,second reading,as above
+A15,promises.csv,quote,"The first condition alone: 99%, 83% and 5%.","both conditions are met in 72% of draws at 3%, 35% at 2% and 2% at 0.",second reading,as above
+A47,places.csv,tested,Northeast Channel; Virginia to Florida; inner Gulf of Maine,Virginia to Florida; inner Gulf of Maine,second reading,"Northeast Channel is read apart, see A93"
+A64,places.csv,seen,Northeast Channel; Virginia to Florida,Blake Escarpment; Northeast Channel,second reading,the two sizes come from these two places
+A73,promises.csv,doubt,,yes,second reading,"the 23.8% are the share missing after a visit, the score is after less before"
+A76,promises.csv,points,1=.23,1=.11,second reading,"""held"" asks for both chances. The plan gives 11% for both, the 23% are for the first alone"
+A76,promises.csv,covers,limit,rule,second reading,as above
+A79,promises.csv,points,.06=.115;.10=.415;.20=.98,.06=.115;.10=.415;.12=.67;.20=.98,second reading,"the plan itself says about two in three for the size seen, I had read .53 between two rows of its table"
+A79,promises.csv,quote,| A quarter water | +0.13 (0.07 to 0.21) | 41.5% |,"So we expect the first to hold, with a chance of about two in three",second reading,as above
+A90,all,whole row,,added,second reading,a test of its own that I had overlooked. Outcome known when the row was added
+A91,all,whole row,,added,second reading,a test of its own that I had overlooked. Outcome known when the row was added
+A92,all,whole row,,added,second reading,a test of its own that I had overlooked. Outcome known when the row was added
+A93,all,whole row,,added,second reading,a test of its own that I had overlooked. Outcome known when the row was added
+A94,all,whole row,,added,second reading,a test of its own that I had overlooked. Outcome known when the row was added
+A95,all,whole row,,added,second reading,"a test of its own that I had overlooked, without an outcome at the frame"
+A96,all,whole row,,added,second reading,"a test of its own that I had overlooked, without an outcome at the frame"
+A97,all,whole row,,added,second reading,"a test of its own that I had overlooked, without an outcome at the frame"
+X1,all,whole row,,added,second reading,"the search does not catch this file. Shown apart, not counted"
+X2,all,whole row,,added,second reading,"the search does not catch this file. Shown apart, not counted"
+X3,all,whole row,,added,second reading,"the search does not catch this file. Shown apart, not counted"
+X4,all,whole row,,added,second reading,"the search does not catch this file. Shown apart, not counted"
+X5,all,whole row,,added,second reading,"the search does not catch this file. Shown apart, not counted"
+X6,all,whole row,,added,second reading,"the search does not catch this file. Shown apart, not counted"
+X7,all,whole row,,added,second reading,"the search does not catch this file. Shown apart, not counted"
+X8,all,whole row,,added,second reading,"the search does not catch this file. Shown apart, not counted"

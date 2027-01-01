@@ -9,7 +9,7 @@ A07,yes,theories/current/buzz-ends-in-sound.md,"""like the buzzes"" fits 28 time
 A08,no,theories/current/tagged-buzz-ends.md,"less steady, but two of four possible mistakes of the click lists are not ruled out",experiments/buzz-ends-on-tags/read.txt,"Answer: LESS STEADY, not excluded: clicks lost in a row, extra clicks","less steady, but not ""probably the whales""",yes,
 A09,no,theories/failed/calf-step.md,"**No, by the rule we fixed before the score.**",experiments/calf-step/output.txt,NO THE VOTE,,,
 A10,no,theories/failed/caller-hunts.md,**cannot tell** |,experiments/caller-hunts/scored/score.txt,READING: cannot tell,,,
-A11,no,theories/failed/caller-hunts.md,"The forecast has no reading, because the first question does not hold.",experiments/caller-hunts/scored/score.txt,"READING: none, because question 1 does not hold (it would be: cannot tell)",,,out
+A11,,theories/failed/caller-hunts.md,"The forecast has no reading, because the first question does not hold.",experiments/caller-hunts/scored/score.txt,"READING: none, because question 1 does not hold (it would be: cannot tell)","not counted. The plan reads question 2 only if question 1 holds. By the numbers alone it would be ""cannot tell""",,no
 A12,no,theories/failed/click-by-click.md,**a share of .3 excluded**,experiments/click-by-click/results.txt,"A new recordings: 82 pairs, 202 gaps, 11 units; slope -0.007, excess -0.080 (-0.232 to +0.074) share of .3 excluded",,,
 A13,yes,experiments/click-pitch/README.md,All five parts of the plan's rule hold.,experiments/click-pitch/told.txt,"both ways together: r = +0.45, p = 0.00425",,,
 A14,yes,experiments/crowd-deep-gulf/README.md,**It held: -1.6% (-2.3 to -0.9) for each doubling of the whales around.**,experiments/crowd-deep-gulf/score.txt,-> HELD,"made-up whales gave a part of it later, and the page calls the question undecided",,no
@@ -88,3 +88,19 @@ A86,no,theories/failed/who-goes-down.md,"| **1. The caller,** after its own call
 A87,no,theories/failed/who-goes-down.md,"| **2. A whale whose tag recorded it,** after another's call: **no difference shown** |",experiments/who-turns/score.txt,VERDICT: no difference shown,,,
 A88,no,theories/current/whole-velocity.md,**Not shown. The planned test does not meet its rule.**,experiments/whole-velocity/test.txt,-> NOT SHOWN,"passed as first scored, by a program that broke the plan in two places",yes,
 A89,yes,discoveries/one-against-four.md,"| **All four cleaned** | same direction 95 of 100, still heard 90 | 19,980 of 20,081 = 99.5 and 20,081 of 20,528 = 97.8 | **held** |",experiments/one-against-four/count.txt,all four: yes,,,
+A90,no,theories/current/norway-coda-dives.md,"**The planned verdict is ""no difference shown"".**",experiments/norway-call-turns/score.txt,VERDICT: no difference shown,,,
+A91,no,theories/failed/azores-afternoon.md,"| Second table, one firm off São Miguel | 77 of 754 | 85 of 679 | 1.29 (0.84 to 2.00) | cannot tell |",experiments/azores-afternoon/output.txt,"MAIN odds of 4 or more, after 14:00 against before noon, same date and firm: 1.29 (0.84 to 2.00)",,,
+A92,no,theories/failed/pilot-whales-atlantic.md,| The rule of T-2752 as it stands | No change by a quarter |,experiments/pilot-whales-atlantic/results/score.txt,rule of T-2752: no.,,,
+A93,no,theories/current/next-way-elsewhere.md,"| Northeast Channel, apart because of its tide | +0.089 (−0.133 to +0.311) | too uncertain to tell |",experiments/next-way-elsewhere/results/score.txt,"Northeast Channel: 2234 forecasts, 1156 with an outcome in 594 recordings",,,
+A94,no,theories/current/virginia-warmth.md,**the level does not hold**,experiments/virginia-warmth/results/forecast-score.txt,THE LEVEL DOES NOT HOLD,"2.1% from the level foretold, 2% was allowed",,
+A95,,,,,,not counted. By its plan it is made only if the first count shows a slowing,,
+A96,,,,,,not counted. By its plan it is asked only with 100 whales that have a distance. Depth and pace would follow after it,,
+A97,,,,,,not counted. No score at the frame,,
+X1,no,theories/failed/adeon-updown-pace.md,| Above 600 m | −0.005 (−0.051 to +0.051) | 100 |,experiments/adeon-updown-pace/output.txt,above 600 m: REFUTED,,,
+X2,yes,theories/current/virginia-warmth.md,It holds at both recorders and also among callers of one place.,experiments/virginia-warmth/results/score.txt,ALSO AMONG CALLERS OF ONE PLACE,,,
+X3,no,discoveries/down-after-a-call.md,"**no, ""a whale""**",experiments/group-turns/recount.txt,"without the longest sinking line -0.032, p = 0.044. held, a whale.",,,
+X4,no,theories/failed/azores-coda-dives.md,**No difference shown.** That is the verdict of the test,experiments/who-turns-azores/score.txt,VERDICT: no difference shown,,,
+X5,yes,discoveries/newcomer-course.md,"| **The test, seven places** | **+0.33 (0.12 to 0.53)** | **.002, HOLDS** |",experiments/newcomer-course/test-elsewhere.txt,VERDICT: HOLDS,,,
+X6,no,theories/failed/after-a-call.md,**By the rule that we set before the test this does not hold.**,experiments/after-a-call/surface.txt,VERDICT on whales beyond the first after a call: not held,,,
+X7,yes,discoveries/pace-of-the-hour.md,"| A. Whales heard at once click at a similar pace | +0.40 (0.12 to 0.62) | **+0.52 (0.30 to 0.69)**, 1,598 pairs on 30 days | held |",experiments/gulf-pace/test-more.txt,"without the heaviest day: +0.55 (+0.33 to +0.72), 1391 pairs, 580 whales, 29 days HELD",,,
+X8,yes,discoveries/pace-of-the-hour.md,"| C. The others' pace foretells a whale's pace 15 minutes ahead, beside its own past | +0.20 (0.04 to 0.28) | **+0.30 (0.06 to 0.44)**, 149 whales on 19 days | held |",experiments/gulf-pace/test-more.txt,"C the others beside the own past, 15 minutes ahead: +0.30 (+0.06 to +0.44)",,,

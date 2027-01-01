@@ -45,7 +45,7 @@ A43,Dominica,Dominica
 A44,Blake Escarpment,Blake Escarpment; Savannah Deep; Wilmington
 A45,Blake Escarpment,Blake Escarpment; Savannah Deep; Wilmington
 A46,Gulf of Mexico,Gulf of Mexico; Gulf of California; Bahamas; Azores
-A47,Blake Escarpment,Northeast Channel; Virginia to Florida; inner Gulf of Maine
+A47,Blake Escarpment,Virginia to Florida; inner Gulf of Maine
 A48,made-up numbers,made-up numbers
 A49,made-up numbers,made-up numbers
 A50,made-up numbers,made-up numbers
@@ -62,7 +62,7 @@ A60,Gulf of Mexico,Dominica
 A61,Gulf of Mexico,eastern Canada
 A62,Atlantic recorders,eastern North Pacific
 A63,Dominica,Pacific islands
-A64,Northeast Channel; Virginia to Florida,Pacific islands
+A64,Blake Escarpment; Northeast Channel,Pacific islands
 A65,Bryde's whales off Hawaii,Bryde's whales off Panama
 A66,geese,African penguins
 A67,Gulf of Mexico,Atlantic recorders
@@ -88,3 +88,19 @@ A86,Gulf of Mexico,Dominica
 A87,Gulf of Mexico,Dominica
 A88,Blake Escarpment,Blake Escarpment; Savannah Deep; Wilmington
 A89,Blake Escarpment; Savannah Deep; Wilmington,Blake Escarpment; Savannah Deep; Wilmington
+A90,Gulf of Mexico,Norway
+A91,Dominica,Azores
+A92,Gulf of Mexico,Atlantic recorders
+A93,Blake Escarpment,Northeast Channel
+A94,Virginia Canyons,Virginia Canyons
+A95,Atlantic recorders,Gulf of Mexico
+A96,Atlantic recorders,eastern North Pacific
+A97,Atlantic recorders,eastern North Pacific
+X1,Dominica; Azores; Gulf of Mexico; Mediterranean; Norway,Blake Escarpment
+X2,fish,Virginia Canyons
+X3,Gulf of Mexico,Gulf of Mexico
+X4,Gulf of Mexico,Azores
+X5,Blake Escarpment,inner Gulf of Maine; Virginia to Florida
+X6,Gulf of Mexico,Gulf of Mexico
+X7,Gulf of Mexico,Gulf of Mexico
+X8,Gulf of Mexico,Gulf of Mexico

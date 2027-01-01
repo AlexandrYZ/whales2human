@@ -130,3 +130,24 @@ The power above was worked out for all 88 tests and stays as it was.
 - A row changes if the words of its plan or its page ask for it by the rules above, whichever way that moves the result. I name what I do not follow.
 - The three questions, their limits and the forecasts stay. Every change since the first score stands in [corrected.csv](corrected.csv).
 - Shown, deciding nothing: the owners who used the same recordings drawn as one ([links.csv](links.csv)), whole places drawn in place of owners, and the cut by place against the one cut of .368. The second review proposed the first and the last and has their results. I have seen all three with the corrections above.
+
+## Added on 1 January 2027, 06:00 UTC, after the three readers and with the score of their corrections seen
+
+**Calls.** The three readers agree with 82 of the 85 calls that the tables held after review. A49 they had under its old name. On **A11** they are right: its plan gives the second question no reading unless the first holds, so it is not counted. On **A23** I do not follow: 40 tracks in 12 weeks were asked for, 14 in 5 weeks came, as settled before the first score.
+
+**Changed, because the plans ask for it** (each row in [corrected.csv](corrected.csv)):
+
+- **A14, A15, A76:** the verdict needs two conditions, and I had taken the chance for the first alone. The plans give 66%, 72% and 11% for both.
+- **A79:** the plan itself says "about two in three" for the size seen. I had read .53 off its table.
+- **A47, A64:** wrong names of places. No group changes.
+- **A73:** marked doubtful, its size is not quite in the measure of the score.
+
+**Added, tests with a verdict and a chance of their own that I had overlooked:** A90 to A94. All five failed. A95 to A97 have no outcome at the frame and are not counted. I knew the outcomes of A90 to A94 when I added them.
+
+**Not followed:** the second condition of A19 and the forecast on dates left out of A66 have no verdict of their own. The second question of A08 was never answered. A12 and A48 stay and stay marked doubtful: the size of A12 is argued from a publication, and the plan of A48 only says which gain is found in 80%. A31 already covers the rows for 80 to 180 encounters.
+
+**Tests that the search cannot see.** The readers met eight more in files that no net catches, or in printed outputs: X1 to X8. The sample is what the nets catch, so they do not count. I show the result with them.
+
+**What it does to the answers.** The first two stay. **The third does not:** the cut by place is nearer than the flat rate in 91.9% of the draws, and 97.5% were asked.
+
+**Still to come:** the readers found overlooked tests only in plans that I had in my tables. So three more agents read all passages of the other 513 caught plans, by the same four rules. I write this before I see their answers, and will treat what they find in the same way.

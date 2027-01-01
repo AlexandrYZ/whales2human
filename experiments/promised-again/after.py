@@ -66,6 +66,22 @@ def both(t):
               f'nearer in {sum(x > 0 for x in v) / len(v):.1%} of the draws')
 
 
+def hangs(t):
+    """how often the cut by place is nearer than the flat rate without each test in turn"""
+    def share(x):
+        g = {}
+        for r, y in x:
+            a = g.setdefault(r['owner'], [0.])
+            a[0] += (Q.FORECASTS['flat .29'](r) - y) ** 2 - (Q.FORECASTS['cut by place'](r) - y) ** 2
+        return sum(sum(g[o][0] * j for o, j in c.items()) > 0 for c in Q.redraw(g)) / Q.DRAWS
+    print(f'  all {len(t)} tests: nearer in {share(t):.1%} of the draws')
+    print(f'  without the tests that have no size: {share([x for x in t if x[0]["scale"]]):.1%}')
+    v = sorted((share([x for x in t if x is not z]), z[0]['id'], z[0]['test']) for z in t)
+    for p, i, name in v[:2] + v[-4:]:
+        print(f'  without {i}, {name}: {p:.1%}')
+    print(f'  of {len(v)} single tests {sum(p >= .975 for p, _, _ in v)} bring it to 97.5% when left out')
+
+
 def joined(pairs):
     """name of the group that each member of the pairs falls into, if whatever touches is one group"""
     top = {}
@@ -87,9 +103,6 @@ def main():
         x = [r for r, _ in t if Q.group(r) == k]
         print(f'  {k:16}{sum(Q.at(r, Q.PLACE[k]) for r in x):5.1f} of {len(x)}, passed {sum(y for r, y in t if Q.group(r) == k)}')
     print(f'  all with .368   {sum(Q.at(r, Q.FROZEN) for r, _ in t):5.1f} of {len(t)}, passed {sum(y for _, y in t)}')
-    print('what a promise is worth: promise, elsewhere (.24 of the size), same place (.57)')
-    for w in .8, .9, .95, .99:
-        print(f'  {w:.0%}: {worth(w, .24):.0%}, {worth(w, .57):.0%}')
     print('what the tests ask, by place:', dict(sorted(Counter((ABOUT[r['id']], Q.group(r)) for r, _ in t).items())))
     for k in 'others', 'itself', 'no animal':
         Q.say(k, [x for x in t if ABOUT[x[0]['id']] == k])
@@ -109,6 +122,8 @@ def main():
     Q.third(late)
     print('\nDoes the place add to one cut for all? Whole owners drawn')
     both(t)
+    print('\nWhat does the third answer hang on?')
+    hangs(t)
     who = {r['id']: r['owner'] for r in S.rows('promises.csv')}
     link = joined((who[x['a']], who[x['b']]) for x in S.rows('links.csv'))
     blocks(t, 'Owners with tests on the same recordings drawn together (links.csv)', lambda r: link(r['owner']))
@@ -131,6 +146,10 @@ def main():
     Q.say('all', old + t)
     places('Together, by place', old + t)
     places('Together, by place, without the tests on no animal here', old + animals)
+    a, b = (Q.fit([x for x in old + t if Q.group(x[0]) == k], 1)[0] for k in KINDS[:2])
+    print(f'\nWhat a promise is worth with these parts: promise, elsewhere ({a:.2f} of the size), same place ({b:.2f})')
+    for w in .8, .9, .95, .99:
+        print(f'  {w:.0%}: {worth(w, a):.0%}, {worth(w, b):.0%}')
 
 
 if __name__ == '__main__':

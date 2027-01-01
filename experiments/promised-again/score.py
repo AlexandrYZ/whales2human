@@ -1,7 +1,7 @@
 """Do tests in plans merged since 24 December pass as often as promised? Repeats T-2563 on later plans.
 
 score.py table          the promise read from every row of promises.csv
-score.py power          what this comparison can see; uses the promises only
+score.py power          what this comparison can see; uses the promises as first read
 score.py check REPO     every quote stands in its plan, on its page and in the printed output at the commit of the frame
 score.py order REPO     which promises stood in the plan before its outcome was there
 score.py score [FILE]   the three questions of plan.md, and what is shown beside them
@@ -123,7 +123,8 @@ def table():
 def world(job, worlds=400, draws=400):
     """one line of the power table"""
     kept, f, spread = job
-    rs, rng, c, passes = S.rows('promises.csv'), random.Random(SEED), Counter(), 0
+    group.__defaults__[0].update({p['id']: p for p in rows('places.csv', True)})
+    rs, rng, c, passes = rows('promises.csv', True), random.Random(SEED), Counter(), 0
     for _ in range(worlds):
         part = {o: min(max(f + rng.uniform(-spread, spread), 0), 1) for o in sorted({r['owner'] for r in rs})}
         t = [(r, rng.random() < at(r, part[r['owner']])) for r in rs if rng.random() < kept]
@@ -136,7 +137,8 @@ def world(job, worlds=400, draws=400):
 
 def places(job, worlds=400, draws=400):
     a, b = job
-    rs, rng, hit = S.rows('promises.csv'), random.Random(SEED), 0
+    group.__defaults__[0].update({p['id']: p for p in rows('places.csv', True)})
+    rs, rng, hit = rows('promises.csv', True), random.Random(SEED), 0
     for _ in range(worlds):
         t = [(r, rng.random() < at(r, a if group(r) == 'elsewhere' else b)) for r in rs if group(r) != 'some new places']
         hit += middle(gap(t, draws, rng.random()))[0] > 0
@@ -144,7 +146,8 @@ def places(job, worlds=400, draws=400):
 
 
 def power():
-    rs = S.rows('promises.csv')
+    group.__defaults__[0].update({p['id']: p for p in rows('places.csv', True)})
+    rs = rows('promises.csv', True)
     print(f'{len(rs)} tests of {len({r["plan"] for r in rs})} plans and {len({r["owner"] for r in rs})} owners, '
           f'{sum(S.read(r)[0] for r in rs):.1f} passes promised if all are scored')
     print('places:', dict(Counter(map(group, rs))), '| known:', dict(Counter(r['known'] for r in rs)))
@@ -170,13 +173,13 @@ def gap(t, draws=DRAWS, seed=SEED):
     return out
 
 
-def scored(name='outcomes.csv', flip=None, first_score=False):
+def scored(name='outcomes.csv', flip=None, first_score=False, outside=False):
     out = {o['id']: o for o in rows(name, first_score)}
     t = []
     for r in rows('promises.csv', first_score):
         o = out.get(r['id'])
         v = o and ((flip and o.get(flip)) or o['passed'])
-        if v in ('yes', 'no') and not r['late'] and not r['open_then']:
+        if v in ('yes', 'no') and not r['late'] and not r['open_then'] and (r['sample'] == 'main' or outside):
             t.append((r, v == 'yes'))
     return t
 
@@ -209,7 +212,7 @@ def score(name='outcomes.csv', first_score=False):
     out = {o['id']: o for o in rows(name, first_score)}
     for r in rs:
         o = out.get(r['id'], {})
-        mark = 'late' if r['late'] else 'open then' if r['open_then'] else {'yes': 'passed', 'no': 'no pass'}.get(o.get('passed'), 'not counted')
+        mark = 'outside' if r['sample'] != 'main' else 'late' if r['late'] else 'open then' if r['open_then'] else {'yes': 'passed', 'no': 'no pass'}.get(o.get('passed'), 'not counted')
         print(f"{r['id']} #{r['pr']:<5}{S.read(r)[0]:.2f} {mark:12}{group(r):16}| {r['test']}")
     print('\nFIRST QUESTION')
     say('all counted tests', t)
@@ -243,6 +246,7 @@ def score(name='outcomes.csv', first_score=False):
     say('doubtful outcomes against a pass', scored(name, 'against', first_score))
     if not first_score:
         say('without plans begun before the cutoff', [x for x in t if not x[0]['early']])
+        say('with the tests that the search missed (X)', scored(name, outside=True))
         say('as first scored, see corrected.csv', scored(name, None, True))
     for o in sorted({r['owner'] for r, _ in t}):
         say(f'without {o}', [x for x in t if x[0]['owner'] != o])
