@@ -7011,6 +7011,8 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @ivanbaluta · [#5335](https://github.com/DenisSergeevitch/whales2human/pull/5335) · No discovery changed. [T-2648 · Three frozen rules at a shift of 0.45](theories/current/shift-transfer.md) tested synthetic noise calibration. The full gain was unresolved at 0.45. The simplified rule lowered RMSE by 0.0242% against the frozen constant. No clicks or listener outcomes were tested.
 
+2027-01-01 · @ivanbaluta · [#5460](https://github.com/DenisSergeevitch/whales2human/pull/5460) · No discovery changed. [T-2648 · Testing the midpoint at a shift of 0.50](theories/failed/half-transfer.md) tested synthetic calibration only. The midpoint retained 34.95% of the full gain at 0.50. Both rules beat the constant, but the midpoint missed the 90% target in all 30 exclusions. No click matches or listener outcomes were measured.
+
 2026-12-31 · @ivanbaluta · [#5290](https://github.com/DenisSergeevitch/whales2human/pull/5290) · No discovery changed. [T-2648 · Crossing the RMS threshold at 0.50](theories/current/rms-entry.md) found a larger reduction in calibration error from dropping older noise in the newly eligible group. No click or listener test.
 
 2026-12-31 · @ivanbaluta · [#5333](https://github.com/DenisSergeevitch/whales2human/pull/5333) · No discovery changed. [T-2648 · Changing only the upper weight](theories/current/upper-only.md) tested synthetic noise calibration. At a shift of 0.50 the upper-only change retained 103.7% of the estimated RMSE gain and cleared the 90% target. No clicks or listener outcomes were tested.
