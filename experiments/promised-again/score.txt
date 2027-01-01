@@ -177,7 +177,7 @@ SHOWN, DECIDING NOTHING
   doubtful outcomes against a pass            117 tests of 21 owners,  96.6 promised,  29 passed; f 0.32 (0.20 to 0.41)
   without plans begun before the cutoff       104 tests of 20 owners,  86.0 promised,  40 passed; f 0.43 (0.30 to 0.62)
   with the tests that the search missed (X)   120 tests of 21 owners, 100.3 promised,  48 passed; f 0.43 (0.32 to 0.61)
-  as first scored, see corrected.csv           79 tests of 16 owners,  66.3 promised,  31 passed; f 0.43 (0.29 to 0.61)
+  as first scored, see corrected.csv           79 tests of 16 owners,  66.3 promised,  31 passed; f 0.42 (0.28 to 0.58)
   without 1nkfox                              106 tests of 19 owners,  88.3 promised,  40 passed; f 0.42 (0.30 to 0.59)
   without NikitaZhidkov                        77 tests of 19 owners,  63.5 promised,  36 passed; f 0.51 (0.40 to 0.62)
   without Tenischev                            91 tests of 19 owners,  73.4 promised,  30 passed; f 0.41 (0.28 to 0.61)

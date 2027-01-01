@@ -125,6 +125,7 @@ Not done from the next step that T-2563 names: from how many looks each size was
 - @DenisSergeevitch [found](https://github.com/DenisSergeevitch/whales2human/pull/5392#pullrequestreview-6577575653) that A17, A46 and A77 were in requests open on 24 December ([#2273](https://github.com/DenisSergeevitch/whales2human/pull/2273), [#2551](https://github.com/DenisSergeevitch/whales2human/pull/2551), [#1681](https://github.com/DenisSergeevitch/whales2human/pull/1681)). They stay in the tables, marked `open_then`, and do not count. No other plan of the tables lay in any of the 532 requests open then.
 - @storozhukkk [found](https://github.com/DenisSergeevitch/whales2human/pull/5392#pullrequestreview-6578162659) that A49 was scored against the wrong side, A42 had failed a gate, A13 had a wrong place, A89 was missing and four files were not searched. That review also proposed drawing owners with the same recordings together, and setting the cut by place against the one cut. It is nearer than the one cut in 95.8% of the draws.
 - **So every row was read again** by three new agents: A11 is not counted, the chances of A14, A15, A76 and A79 are corrected, and A90 to A97 are added. Three more agents then read the 513 plans that I had passed over, which gave A98 to A126.
+- @DenisSergeevitch [found](https://github.com/DenisSergeevitch/whales2human/pull/5466#pullrequestreview-6584024301) one line of [score.txt](score.txt) that mixed two versions. The program kept the curve of a test under its id, so "as first scored" took the old outcomes with the corrected chances, and gave .43 (.29 to .61). It is .42 (.28 to .58), as in the first score. No other printed number changed. `score.py agree` now scores both versions in both orders and stops if they differ.
 
 The rules for these corrections were fixed in the [plan](plan.md) before the new answers were read. I knew the score when I settled which of the 62 tests count. [first-score.txt](first-score.txt) holds the whole first score.
 
@@ -137,6 +138,7 @@ python3 -I experiments/promised-again/score.py table        # table.txt
 python3 -I experiments/promised-again/score.py power        # power.txt
 python3 -I experiments/promised-again/score.py score        # score.txt
 python3 -I experiments/promised-again/score.py first        # first-score.txt, before all corrections
+python3 -I experiments/promised-again/score.py agree        # the same in both orders, and as in first-score.txt
 python3 -I experiments/promised-again/second.py             # second.txt, needs numpy
 python3 -I experiments/promised-again/after.py              # after.txt, not planned
 python3 -I experiments/promised-again/links.py REPO         # links.csv

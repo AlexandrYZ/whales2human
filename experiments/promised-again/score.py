@@ -6,6 +6,7 @@ score.py check REPO     every quote stands in its plan, on its page and in the p
 score.py order REPO     which promises stood in the plan before its outcome was there
 score.py score [FILE]   the three questions of plan.md, and what is shown beside them
 score.py first          the same as first scored, before the corrections in corrected.csv
+score.py agree          first and corrected rows score the same in either order, and the first as in first-score.txt
 
 FILE is outcomes.csv if not named. Reading of a promise and fit of the cut are those of
 ../promised-power/score.py, imported unchanged. Only the standard library.
@@ -35,14 +36,20 @@ def rows(name, first_score=False):
                 t = [r for r in t if r['id'] != c['id']]
             elif c['table'] == name:
                 next(r for r in t if r['id'] == c['id'])[c['column']] = c['was']
+    return placed(t, rows('places.csv', first_score)) if name == 'promises.csv' else t
+
+
+def placed(t, places):
+    """every promise carries its own place, so that two versions of a row cannot mix"""
+    where = {p['id']: [set(p[k].split('; ')) for k in ('seen', 'tested')] for p in places}
+    for r in t:
+        seen, tested = where[r['id']]
+        r['place'] = 'same place' if tested <= seen else 'some new places' if tested & seen else 'elsewhere'
     return t
 
 
-def group(r, places={}):
-    if not places:
-        places.update({p['id']: p for p in S.rows('places.csv')})
-    seen, tested = (set(places[r['id']][k].split('; ')) for k in ('seen', 'tested'))
-    return 'same place' if tested <= seen else 'some new places' if tested & seen else 'elsewhere'
+def group(r):
+    return r['place']
 
 
 def at(r, f):
@@ -56,9 +63,12 @@ FORECASTS = {'promise': lambda r: S.read(r)[0], 'cut .368': lambda r: at(r, FROZ
 
 
 def grid(r, kept={}):
-    if r['id'] not in kept:
-        kept[r['id']] = [at(r, i / GRID) for i in range(GRID + 1)]
-    return kept[r['id']]
+    """kept by the curve itself and not by the id, since a corrected row has the id of the old one"""
+    w, _, curve = S.read(r)
+    k = bool(r['scale']), w, tuple(curve)
+    if k not in kept:
+        kept[k] = [at(r, i / GRID) for i in range(GRID + 1)]
+    return kept[k]
 
 
 def owners(t):
@@ -115,7 +125,7 @@ def say(name, t, draws=DRAWS):
 
 
 def table():
-    for r in S.rows('promises.csv'):
+    for r in rows('promises.csv'):
         w, how, c = S.read(r)
         print(f"{r['id']} #{r['pr']:<5}{w:.3f} {how:9}{group(r):16}", ' '.join(f'{g:.2f}:{p:.2f}' for g, p in c), '|', r['test'])
 
@@ -123,7 +133,6 @@ def table():
 def world(job, worlds=400, draws=400):
     """one line of the power table"""
     kept, f, spread = job
-    group.__defaults__[0].update({p['id']: p for p in rows('places.csv', True)})
     rs, rng, c, passes = rows('promises.csv', True), random.Random(SEED), Counter(), 0
     for _ in range(worlds):
         part = {o: min(max(f + rng.uniform(-spread, spread), 0), 1) for o in sorted({r['owner'] for r in rs})}
@@ -137,7 +146,6 @@ def world(job, worlds=400, draws=400):
 
 def places(job, worlds=400, draws=400):
     a, b = job
-    group.__defaults__[0].update({p['id']: p for p in rows('places.csv', True)})
     rs, rng, hit = rows('promises.csv', True), random.Random(SEED), 0
     for _ in range(worlds):
         t = [(r, rng.random() < at(r, a if group(r) == 'elsewhere' else b)) for r in rs if group(r) != 'some new places']
@@ -146,7 +154,6 @@ def places(job, worlds=400, draws=400):
 
 
 def power():
-    group.__defaults__[0].update({p['id']: p for p in rows('places.csv', True)})
     rs = rows('promises.csv', True)
     print(f'{len(rs)} tests of {len({r["plan"] for r in rs})} plans and {len({r["owner"] for r in rs})} owners, '
           f'{sum(S.read(r)[0] for r in rs):.1f} passes promised if all are scored')
@@ -206,8 +213,6 @@ def third(t):
 
 
 def score(name='outcomes.csv', first_score=False):
-    if first_score:
-        group.__defaults__[0].update({p['id']: p for p in rows('places.csv', True)})
     t, rs = scored(name, None, first_score), rows('promises.csv', first_score)
     out = {o['id']: o for o in rows(name, first_score)}
     for r in rs:
@@ -252,6 +257,29 @@ def score(name='outcomes.csv', first_score=False):
         say(f'without {o}', [x for x in t if x[0]['owner'] != o])
 
 
+def agree():
+    """the first and the corrected rows in one run, in both orders, and the first rows against first-score.txt"""
+    def one(version):
+        t = scored(first_score=version)
+        return fit(t), middle(gap(t)), [(r['id'], y, group(r), S.read(r), grid(r)) for r, y in t]
+    got = []
+    for order in (True, False), (False, True):
+        grid.__defaults__[0].clear()
+        got.append({version: one(version) for version in order})
+    for version, name in (True, 'first rows'), (False, 'corrected rows'):
+        (f, (lo, hi)), d, t = got[0][version]
+        print(f'{name:15}{len(t):3} tests, f {f:.3f} ({lo:.3f} to {hi:.3f}), same place less elsewhere {d[0]:+.3f} to {d[1]:+.3f}')
+        if got[0][version] != got[1][version]:
+            raise SystemExit('DIFFERENT when the other version is scored first')
+    (f, (lo, hi)), d, _ = got[0][True]
+    with open(os.path.join(HERE, 'first-score.txt')) as x:
+        printed = x.read()
+    for line in f'f {f:.2f} ({lo:.2f} to {hi:.2f})\n  verdict', f'same place less elsewhere: 95% {d[0]:+.2f} to {d[1]:+.2f}:':
+        if line not in printed:
+            raise SystemExit(f'NOT in first-score.txt: {line}')
+    print('the same in both orders, and as in first-score.txt')
+
+
 def check(repo):
     todo = [(r['id'], f"experiments/{r['plan']}", r['quote']) for r in S.rows('promises.csv')]
     if os.path.exists(os.path.join(HERE, 'outcomes.csv')):
@@ -289,4 +317,5 @@ def order(repo):
 
 if __name__ == '__main__':
     a = sys.argv[1:] or ['']
-    {'table': table, 'power': power, 'check': check, 'order': order, 'score': score, 'first': lambda: score(first_score=True)}.get(a[0], lambda *_: print(__doc__))(*a[1:])
+    {'table': table, 'power': power, 'check': check, 'order': order, 'score': score, 'agree': agree,
+     'first': lambda: score(first_score=True)}.get(a[0], lambda *_: print(__doc__))(*a[1:])

@@ -28,10 +28,10 @@ def places(name, t):
 def parent():
     """the 48 tests of T-2563 with their places, as (promise, passed)"""
     here, S.HERE = S.HERE, os.path.join(HERE, '..', 'promised-power')
-    where = {p['id']: p for p in S.rows('places.csv')}
+    where = S.rows('places.csv')
     t = [(r, y) for s in ('main', 'open') for r, y, _ in S.scored(s) if S.decides(r)]
     S.HERE = here
-    Q.group.__defaults__[0].update(where)
+    Q.placed([r for r, _ in t], where)
     return t
 
 
