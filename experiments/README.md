@@ -8131,6 +8131,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2151 · Matching individual pulses across two recorders](id-hydroblind.md)
 
+[T-5478 · How much of the band to keep](../theories/failed/hydro-width.md) · [Plan](hydro-width/plan.md) · [Replay](../theories/failed/hydro-width.md#replay) · [Per-minute results](hydro-width/results.txt) · [#5478](https://github.com/DenisSergeevitch/whales2human/pull/5478)
+
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
 
 [T-2320 · Deleting gallery dates did not beat the score gap](id-galleryjack.md)
@@ -8368,6 +8370,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2260 · The gap at the seven-pick boundary beat both neighboring gaps](id-gapplacebo.md)
 
 [T-2323 · Timing-guided waveform agreement below the detector threshold](id-hydroweak.md)
+
+[T-5479 · Which peak links disappear?](../theories/current/hydro-turnover.md) · [Plan](hydro-turnover/plan.md) · [Offline replay](../theories/current/hydro-turnover.md#replay-without-audio) · [Counts](hydro-turnover/results.txt) · [#5479](https://github.com/DenisSergeevitch/whales2human/pull/5479)
 
 [T-2284 · The peak search missed 98 of 188 Focal 0 marks on one stereo tag](id-rolecoverage.md)
 
