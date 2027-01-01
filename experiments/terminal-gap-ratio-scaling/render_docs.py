@@ -221,6 +221,7 @@ def render_report(res: Dict[str, Any]) -> str:
         "",
         f"Note: `S19A` canonical ISO date count among `Focal == 1.0` rows is `{ds['S19A']['canonical_focal_iso_dates']}` "
         f"(with `sw106a >= 30,625 s` rows excluded per `tools/s06.py`: `{ds['S19A']['excluded'].get('sw106a_tag_off', 0)}`). "
+        f"The `{s19_once['n_codas']:,}` scored codas stand on `{s19_once['n_all_dates']}` of them: all seven focal rows of 24 April 2016 have three clicks, below the minimum of four. "
         f"`tools/coda-pairs.csv` SHA-256: `{res['checksums']['coda_pairs_csv'][:12]}...`.",
         "",
         "## 3. Per-Cohort Primary Results (`4 <= n <= 10`, `R_term` on `ln(n - 1)`)",
@@ -440,7 +441,7 @@ def render_theory(res: Dict[str, Any]) -> str:
         "## What to Preserve & Next Decisive Test",
         "",
         f"- **What to preserve:** Across all 12 non-overlapping cohorts (`{cnt['primary_12_unique_codas']:,}` unique codas) "
-        f"plus separate `S19A_FOCAL` (`{s19_once['n_codas']:,}` codas across {res['dataset_stats']['S19A']['canonical_focal_iso_dates']} canonical ISO dates with `sw106a < {int(res['constants']['sw106a_cutoff_s']):,} s` "
+        f"plus separate `S19A_FOCAL` (`{s19_once['n_codas']:,}` codas on {s19_once['n_all_dates']} dates, from {res['dataset_stats']['S19A']['canonical_focal_iso_dates']} source dates, with `sw106a < {int(res['constants']['sw106a_cutoff_s']):,} s` "
         f"and `tools/coda-pairs.csv` deduplication), scaling of $R_{{\\text{{term}}}}$ with click count is strongly "
         f"cohort- and repertoire-dependent (`I^2 = {fmt_pct(p_meta['i2_pct'])}`), not a uniform cross-ocean constant.",
         "- **Next decisive test:** Test within-type and within-individual click-count scaling of $R_{\\text{term}}$ "

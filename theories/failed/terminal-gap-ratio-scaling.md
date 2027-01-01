@@ -55,7 +55,7 @@ LOCO 12-cohort RE range: `[+0.18096, +0.34751]` (all 12 LOCO CIs strictly > 0: `
 
 ## What to Preserve & Next Decisive Test
 
-- **What to preserve:** Across all 12 non-overlapping cohorts (`31,381` unique codas) plus separate `S19A_FOCAL` (`1,270` codas across 14 canonical ISO dates with `sw106a < 30,625 s` and `tools/coda-pairs.csv` deduplication), scaling of $R_{\text{term}}$ with click count is strongly cohort- and repertoire-dependent (`I^2 = 95.4%`), not a uniform cross-ocean constant.
+- **What to preserve:** Across all 12 non-overlapping cohorts (`31,381` unique codas) plus separate `S19A_FOCAL` (`1,270` codas on 13 dates, from 14 source dates, with `sw106a < 30,625 s` and `tools/coda-pairs.csv` deduplication), scaling of $R_{\text{term}}$ with click count is strongly cohort- and repertoire-dependent (`I^2 = 95.4%`), not a uniform cross-ocean constant.
 - **Next decisive test:** Test within-type and within-individual click-count scaling of $R_{\text{term}}$ on independent multi-ocean DTAG recordings with verified single-caller attribution and `n >= 11` click counts.
 
 ## Verification

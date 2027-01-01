@@ -50,7 +50,7 @@ For every eligible coda with `4 <= n <= 10` clicks, we scored the scale-invarian
 | `S03` | `codasp.galapagos.20260423.csv` | `7836c5e6c051...` | 687 | `ici`: 6, `nclicks`: 150 | exact: 0 | 531 |
 | `S19A` | `dswp-2014-2016-retagged-maor-2025.csv` | `17b37605e56a...` | 3,933 | `ici`: 11, `nclicks`: 66, `non_focal`: 2,510, `sw106a_tag_off`: 25 | `coda-pairs` once: 51 (51 dual-focal pairs), exact: 0; drop-both: 1,219 | 1,270 |
 
-Note: `S19A` canonical ISO date count among `Focal == 1.0` rows is `14` (with `sw106a >= 30,625 s` rows excluded per `tools/s06.py`: `25`). `tools/coda-pairs.csv` SHA-256: `61ef598949fd...`.
+Note: `S19A` canonical ISO date count among `Focal == 1.0` rows is `14` (with `sw106a >= 30,625 s` rows excluded per `tools/s06.py`: `25`). The `1,270` scored codas stand on `13` of them: all seven focal rows of 24 April 2016 have three clicks, below the minimum of four. `tools/coda-pairs.csv` SHA-256: `61ef598949fd...`.
 
 ## 3. Per-Cohort Primary Results (`4 <= n <= 10`, `R_term` on `ln(n - 1)`)
 
