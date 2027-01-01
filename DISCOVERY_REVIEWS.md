@@ -6989,6 +6989,8 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-29 · @ivanbaluta · [#4639](https://github.com/DenisSergeevitch/whales2human/pull/4639) · No discovery changed. [A one-click shift after calibration](experiments/trained-shift/README.md) reproduced the trained result. Both starts met the parent order criteria on the matched subset. Individual choices depended on reversal and the five-point magnetic criterion failed at both starts. Same recordings, no progress change.
 
+2027-01-01 · @ivanbaluta · [#5486](https://github.com/DenisSergeevitch/whales2human/pull/5486) · No discovery changed. [T-5486 · Did the narrower band catch up on the same marks?](theories/current/may-timing.md) depends on one file on May 23. This scoring diagnostic leaves the 2 ms failure intact.
+
 2026-12-30 · @ivanbaluta · [#5151](https://github.com/DenisSergeevitch/whales2human/pull/5151) · No discovery changed. [T-2648 · Estimating the mean of four seconds of noise](theories/current/noise-mean.md) accounted for 80% of a synthetic calibration shortfall at 0.7. No test of a sensor forecast, caller or listener.
 
 2026-12-31 · @ivanbaluta · [#5211](https://github.com/DenisSergeevitch/whales2human/pull/5211) · No discovery changed. [T-2648 · Shifting only the oldest thirty seconds](theories/current/stale-mean.md) found a cost to stale history in simulated noise. No field, click or listener test.

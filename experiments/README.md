@@ -8343,6 +8343,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2323 · Timing-guided waveform agreement below the detector threshold](id-hydroweak.md)
 
+[T-5486 · Did the narrower band catch up on the same marks?](../theories/current/may-timing.md) · [Plan](may-timing/plan.md) · [Replay](../theories/current/may-timing.md#replay) · [Results](may-timing/results.txt) · [#5486](https://github.com/DenisSergeevitch/whales2human/pull/5486)
+
 [T-2284 · The peak search missed 98 of 188 Focal 0 marks on one stereo tag](id-rolecoverage.md)
 
 [T-2288 · Most missing Focal 0 marks still had a peak in the first 13](id-roleloss.md)
