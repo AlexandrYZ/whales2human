@@ -8866,6 +8866,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivanbaluta · [#4665](https://github.com/DenisSergeevitch/whales2human/pull/4665) · No discovery changed. [Putting each pulse on its nearest sample](experiments/nearest-pulse/README.md) preserved both features of #4653. The advantage grew but the opposite corners moved closer to half. This synthetic test cannot establish the timing precision of real clicks.
 
+2027-01-01 · @ivanbaluta · [#5494](https://github.com/DenisSergeevitch/whales2human/pull/5494) · No discovery changed. [T-5494 · Does the same arrival beat its predecessor?](theories/current/prior-arrival.md) remains unresolved on the same 99 histories. One block reverses the result and the reverse comparison ties.
+
 2026-12-30 · @ivanbaluta · [#5129](https://github.com/DenisSergeevitch/whales2human/pull/5129) · No discovery changed. [Repeating fixed forecasts with new observation noise](theories/current/observation-noise.md) reused the synthetic setups in #5126 with new observation noise. No source or listener evidence changed. No progress check passed.
 
 2026-12-28 · @ivanbaluta · [#4365](https://github.com/DenisSergeevitch/whales2human/pull/4365) · No discovery changed. [An early coda fit](theories/current/coda-clock-transfer.md) predicted later arrival differences on one reused date. The apparent rate can include path changes and gives no new source or listener assignment.
