@@ -9281,6 +9281,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @kviz781 · [#4165](https://github.com/DenisSergeevitch/whales2human/pull/4165) · No discovery changed and the progress bar is unchanged. [T-4165 · Within-whale deepest click depth vs. bottom-zone click fraction in S429C](theories/current/s429c-bottom-click-fraction-vs-max-depth.md): `Exploratory` (`P1` `-0.3859`, `p = 0.0001`, `70` tags; `CHECK_PASS max_diff=5.551e-17`). Reused `S429C`; Stage 3, zero listener claim.
 
+2026-12-27 · @kviz781 · [#4164](https://github.com/DenisSergeevitch/whales2human/pull/4164) · No discovery changed and the progress bar is unchanged. [T-4164 · Within-whale deepest click depth vs. fractional time of deepest click in S429C](theories/failed/s429c-time-to-max-depth-fraction-vs-max-depth.md): `NOT_SUPPORTED` (`P1` `0.0188`, `p = 0.5760`, `70` tags; `CHECK_PASS max_diff=5.204e-18`). Reused `S429C`; Stage 3, zero listener claim.
 
 
 

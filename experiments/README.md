@@ -74796,3 +74796,15 @@ python3 -I experiments/s429c-descent-rate-vs-max-depth/check.py --data-dir "$D" 
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.1880`, `p = 0.0001`), and `CHECK_PASS max_diff=0.000e+00`.
 
+### T-4164 · Within-whale deepest click depth vs. fractional time of deepest click in S429C (NOT_SUPPORTED)
+
+[Result](../theories/failed/s429c-time-to-max-depth-fraction-vs-max-depth.md) · [plan](s429c-time-to-max-depth-fraction-vs-max-depth/plan.md) · [scorer](s429c-time-to-max-depth-fraction-vs-max-depth/score.py) · [stdlib verifier](s429c-time-to-max-depth-fraction-vs-max-depth/check.py). Reuses pinned `S429C` (`clall.txt`, `ListOfTagsUsed.txt`, SHA-256 verified) outside the repository; no separate license identified; local analysis only.
+
+```bash
+python3 -I experiments/s429c-time-to-max-depth-fraction-vs-max-depth/score.py --self-test
+python3 -I experiments/s429c-time-to-max-depth-fraction-vs-max-depth/score.py --data-dir "$D" --json-out "$D/t4164.json"
+python3 -I experiments/s429c-time-to-max-depth-fraction-vs-max-depth/check.py --data-dir "$D" --score-json "$D/t4164.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0188`, `p = 0.5760`), and `CHECK_PASS max_diff=5.204e-18`.
+
