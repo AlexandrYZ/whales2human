@@ -85,8 +85,9 @@ the other fitted coefficients; its gain is not an effect restricted
 to matching rows. These witnesses therefore challenge sign robustness,
 not show quicker replies to copied rhythms. The largest positive
 witness raises dates with positive gain only from three to four,
-still below the parent's five-date requirement. The March witness
-changes no date sign. The failed prediction remains failed.
+still below the parent's five-date requirement. Each of the three
+positive witnesses gives four positive dates. The failed prediction
+remains failed.
 
 The negative extreme is also one start: at 1033.4230917 s in
 `sw119b001_1020`, role 2. It changes A rows 3512 and 3513, P 3511,
@@ -133,8 +134,10 @@ frozen reproduction guard. I removed the duplicate addition; the
 two original MSEs then agreed. This implementation error is not a
 scientific result, and the failed attempt remains in commit history.
 Later output additions list all three already-enumerated positive
-candidates and the verified input digest. The plan and candidate grid
-are unchanged.
+candidates, the verified input digest and positive-date counts. A
+text check corrected an initially misstated March witness date sign:
+it too gives four positive dates, not three. The plan and candidate
+grid are unchanged.
 
 Codex wrote and ran both paths in the same session, without a separate
 human or agent review. The independent path uses T-380's separate

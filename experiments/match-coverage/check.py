@@ -88,7 +88,7 @@ def evaluate(rows, tracks):
                     changed += 1
             dated[o['date']].append((o['base']-y)**2-(o['full']-y)**2)
         score = mean(mean(v) for v in dated.values())
-        results.append((score, rec, role, t, changed))
+        results.append((score, rec, role, t, changed, sum(mean(v) > 0 for v in dated.values())))
     return dict(gain=mean(gains.values()), lower=mean(lows), upper=mean(highs),
                 candidates=len(candidates), minimum=min(results), maximum=max(results),
                 positive=sum(r[0] > 0 for r in results))
@@ -115,10 +115,11 @@ def main():
     for name in ('candidates', 'positive'):
         assert result[name] == primary[name], name
     for name in ('minimum', 'maximum'):
-        value, rec, role, t, n = result[name]
+        value, rec, role, t, n, positive_dates = result[name]
         witness = primary[name]
         assert abs(value-witness['gain']) < 1e-8
         assert (rec, role, t, n) == (witness['rec'], witness['role'], witness['start_ns'], witness['changed'])
+        assert positive_dates == witness['positive_dates']
         print(name, rec, 'role', role, 'start_ns', t, 'changed', n, f'gain={value:+.10f}')
     # Also check distinct-target bounds without reusing the scorer's selection.
     first = {}

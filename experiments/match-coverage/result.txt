@@ -120,6 +120,7 @@ cleanup {'removed marks': 15, 'rows kept': 2391, 'clicks kept': 13393, 'after ta
     ],
     "changed": 1,
     "gain": 0.0013890586347707987,
+    "positive_dates": 4,
     "rec": "sw106a002_9999",
     "role": "1",
     "start_ns": 10028076874300
@@ -147,6 +148,7 @@ cleanup {'removed marks': 15, 'rows kept': 2391, 'clicks kept': 13393, 'after ta
     ],
     "changed": 2,
     "gain": -0.009845848243782228,
+    "positive_dates": 2,
     "rec": "sw119b001_1020",
     "role": "2",
     "start_ns": 1033423091700
@@ -168,6 +170,7 @@ cleanup {'removed marks': 15, 'rows kept': 2391, 'clicks kept': 13393, 'after ta
       ],
       "changed": 1,
       "gain": 2.2572250374489804e-05,
+      "positive_dates": 4,
       "rec": "sw090b005_31618",
       "role": "3",
       "start_ns": 31660625322900
@@ -186,6 +189,7 @@ cleanup {'removed marks': 15, 'rows kept': 2391, 'clicks kept': 13393, 'after ta
       ],
       "changed": 1,
       "gain": 0.0013890586347707987,
+      "positive_dates": 4,
       "rec": "sw106a002_9999",
       "role": "1",
       "start_ns": 10028076874300
@@ -204,6 +208,7 @@ cleanup {'removed marks': 15, 'rows kept': 2391, 'clicks kept': 13393, 'after ta
       ],
       "changed": 1,
       "gain": 0.0010963146643191589,
+      "positive_dates": 4,
       "rec": "sw106a002_9999",
       "role": "2",
       "start_ns": 10060059450000

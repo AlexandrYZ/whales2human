@@ -102,6 +102,8 @@ def candidates(rows, tracks):
 def insertion(rows, candidate, original):
     rec, role, start = candidate
     counts = Counter(o['date'] for o in rows)
+    dated_gain = {d: mean(loss_gain(o['base'], o['full'], o['y'])
+                          for o in rows if o['date'] == d) for d in counts}
     change, affected = 0.0, []
     for o in rows:
         if (o['rec'], o['role']) != (rec, role) or not o['decision'] <= start < o['target']:
@@ -110,11 +112,13 @@ def insertion(rows, candidate, original):
         before = loss_gain(o['base'], o['full'], o['y'])
         after = loss_gain(o['base'], o['full'], new_y)
         change += (after-before) / counts[o['date']] / len(counts)
+        dated_gain[o['date']] += (after-before) / counts[o['date']]
         affected.append(dict(a=o['a'], p=o['p'], x=o['x'], match=o['match'],
                              old_delay=math.exp(o['y']), new_delay=math.exp(new_y),
                              contribution=(after-before) / counts[o['date']] / len(counts)))
     return dict(rec=rec, role=role, start_ns=start, gain=original+change,
-                changed=len(affected), affected=affected)
+                changed=len(affected), affected=affected,
+                positive_dates=sum(g > 0 for g in dated_gain.values()))
 
 
 def analyze(rows, tracks):
