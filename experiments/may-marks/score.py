@@ -72,12 +72,13 @@ def marks(sheet):
                 or any(a >= b for a, b in zip(values, values[1:]))):
             raise ValueError(f"bad arrival times on row {i + 1}")
         points.extend(Decimal(str(v)) for v in values)
-    return sorted(set(points)), len(points)
+    # Preserve worksheet order for the final tie-break after rounding.
+    return list(dict.fromkeys(points)), len(points)
 
 
 def pooled(points):
     retained = []
-    for t in points:
+    for t in sorted(points):
         if not retained or t - retained[-1] >= Decimal("0.0005"):
             retained.append(t)
     return set(retained)

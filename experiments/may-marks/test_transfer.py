@@ -24,6 +24,27 @@ class Transfer(unittest.TestCase):
         sheet = Sheet([[2, "", "", "", 5.2, 5.4], [""] * 6, [1, "", "", "", 5.4, ""]])
         self.assertEqual(score.marks(sheet), ([Decimal("5.2"), Decimal("5.4")], 3))
 
+    def test_sheet_order_for_distinct_points_on_one_tick(self):
+        sheet = Sheet([[1, "", "", "", 6.000001], [1, "", "", "", 6.0]])
+        points, _ = score.marks(sheet)
+        self.assertEqual(points[0], Decimal("6.000001"))
+        self.assertEqual(score.pooled(points), {Decimal("6.0")})
+
+    def test_next_block_across_files(self):
+        class Picker:
+            @staticmethod
+            def hits(boxes, picks, margin):
+                return set()
+
+            @staticmethod
+            def compare(boxes, picks, ms):
+                return boxes[0][0], picks[0][0], ms
+
+        blocks = [score.Block(name, [(i, i, i)], [[i], [i]], set(), {i})
+                  for name, i in zip(["a", "b", "b"], [1, 2, 3])]
+        rotated = score.evaluate(Picker, blocks)["wrong"]
+        self.assertEqual(rotated, [(1, 2, 2), (2, 3, 2), (3, 1, 2)])
+
     def test_bad_arrivals(self):
         for count, times in [(2, [5.2]), (1, [5.2, 5.4]), (2, [5.2, 5.1]), (1, [float("nan")])]:
             with self.assertRaises(ValueError):
