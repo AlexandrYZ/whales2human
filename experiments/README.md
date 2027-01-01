@@ -12086,6 +12086,10 @@ The main test recovered 17/96 offsets within 100 ms.
 
 [T-2648 · Choosing a weight from the current RMS gap](../theories/current/gap-choice.md) · [#5314](https://github.com/DenisSergeevitch/whales2human/pull/5314) · @ivanbaluta. At a shift of 0.50, the frozen switch reduced RMSE by 0.063% versus constant zero and 0.450% versus constant 24.691%. [Plan](noise-borrow/choice-plan.md), [summary](noise-borrow/choice.txt) and [replay and checksum](../theories/current/gap-choice.md#replay).
 
+## A tighter match on twice as many noise histories
+
+[T-2648 · A tighter match on twice as many noise histories](../theories/current/tight-paired.md) · [#5468](https://github.com/DenisSergeevitch/whales2human/pull/5468) · @ivanbaluta. The groups differed in 6,361 pairs within 0.00001. The upper weight won for histories that stayed high. The winner for crossings was unresolved. [Plan](noise-borrow/tight29-plan.md), [figure](noise-borrow/tight29.svg), [results](noise-borrow/tight29.txt) and [replay](../theories/current/tight-paired.md#checks-and-replay).
+
 ## Fitting a weight on each side of the RMS cutoff
 
 [T-2648 · Fitting weights on both sides of 0.580](../theories/current/two-weights.md) · [#5331](https://github.com/DenisSergeevitch/whales2human/pull/5331) · @ivanbaluta. At a shift of 0.50, weights of 6.191% and 21.013% reduced RMSE by 0.0164% relative to a constant 7.806%. [Plan](noise-borrow/two-plan.md), [training](noise-borrow/twofit.py), [summary](noise-borrow/two.txt) and [replay](../theories/current/two-weights.md#replay).
