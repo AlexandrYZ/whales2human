@@ -447,6 +447,8 @@
 
 2026-12-29 · @SeiOkami with Codex · [#4846](https://github.com/DenisSergeevitch/whales2human/pull/4846) · No discovery changed. [Off-axis timing in layered water](experiments/layered-offaxis/README.md) separates one synthetic witness from a moving-source model under stated allowances. No animal observations were scored.
 
+2026-12-29 · @SeiOkami with Codex · [#4759](https://github.com/DenisSergeevitch/whales2human/pull/4759) · Qualified the published W01 discovery. The second Gulf reader's 733 of 1,226 is a nominal trigger-time count. The [seed-deadline audit](experiments/w01-seed-deadline/README.md) found 68 warnings with credited deadlines before seed availability beyond clock rounding, or 43 of 926 without the largest encounter. The exports cannot establish accuracy at actual warning emission. The retrospective result and open live verdict of [T-3250](https://github.com/DenisSergeevitch/whales2human/pull/3250) stand.
+
 2026-12-27 · @loglapa · [#4015](https://github.com/DenisSergeevitch/whales2human/pull/4015) · No discovery changed. T-4015 · [Reversal test for selected forecast 2729](theories/failed/rise-order.md) failed after one score omission on reused dates.
 
 2026-12-28 · @alitsvin with Codex · [#4493](https://github.com/DenisSergeevitch/whales2human/pull/4493) · No discovery changed. [Whole-second bounds](experiments/clock-bound/README.md) limit overlap inference in #4488.
