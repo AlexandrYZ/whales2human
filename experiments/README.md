@@ -74937,3 +74937,18 @@ python3 -I $E/check.py "$D/IDcallR_SpermWhaleCodas.csv"
 
 Expect two `self-test passed (invented rows only)` lines with one `match:` line before the second, the power table, no output from `diff`, and `match: 1542 codas, 14 dates, T-5076 PASS, T-5002 FAIL`.
 
+## Terminal-gap ratio scaling across click counts (`n = 4..10`)
+
+[Theory note](../theories/failed/terminal-gap-ratio-scaling.md) · [Plan](terminal-gap-ratio-scaling/plan.md) · [Report](terminal-gap-ratio-scaling/report.md) · [Results](terminal-gap-ratio-scaling/results.json) · [#5003](https://github.com/DenisSergeevitch/whales2human/pull/5003)
+
+Pre-registered exploratory reanalysis across 12 non-overlapping cohorts (`S02`, `S782M`, `S01`, `S03`; `31,381` unique codas) plus separate `S19A_FOCAL` validation (`1,270` codas on `13` of `14` source dates, `sw106a < 30,625 s`, `tools/coda-pairs.csv`).
+
+```sh
+python3 -I experiments/terminal-gap-ratio-scaling/score.py --self-test
+python3 -I experiments/terminal-gap-ratio-scaling/score.py --inputs-dir "$D"
+python3 -I experiments/terminal-gap-ratio-scaling/check.py --inputs-dir "$D"
+python3 -I experiments/terminal-gap-ratio-scaling/render_docs.py --check
+```
+
+Expect `VERDICT: HETEROGENEOUS_OR_NULL -> theories/failed/terminal-gap-ratio-scaling.md`, `RE_12: mu=+0.23977 [+0.03489, +0.44466], p=0.0218081, Q=241.55, I2=95.4%` (frozen run), `RE_12 corrected (T-3340 second copies left out): mu=+0.23982 [+0.03494, +0.44471]`, `S19A_FOCAL: D=13, beta=+0.86545 [+0.31533, +1.29773], p_perm=0.0005 (GROWS)`, `CHECK PASS` for both runs, and `RENDER CHECK PASS`.
+
