@@ -9283,6 +9283,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-27 · @kviz781 · [#4164](https://github.com/DenisSergeevitch/whales2human/pull/4164) · No discovery changed and the progress bar is unchanged. [T-4164 · Within-whale deepest click depth vs. fractional time of deepest click in S429C](theories/failed/s429c-time-to-max-depth-fraction-vs-max-depth.md): `NOT_SUPPORTED` (`P1` `0.0188`, `p = 0.5760`, `70` tags; `CHECK_PASS max_diff=5.204e-18`). Reused `S429C`; Stage 3, zero listener claim.
 
+2026-12-27 · @kviz781 · [#4166](https://github.com/DenisSergeevitch/whales2human/pull/4166) · No discovery changed and the progress bar is unchanged. [T-4166 · Within-whale bottom-phase depth vs. rapid-click interval share in S429C](theories/failed/s429c-bottom-rapid-click-share-vs-depth.md): `NOT_SUPPORTED` (`P1` `0.1776`, `p = 0.0002`, `66` tags; `CHECK_PASS max_diff=2.776e-17`). Reused `S429C`; Stage 3, zero listener claim.
 
 
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4633](https://github.com/DenisSergeevitch/whales2human/pull/4633) · No discovery changed. The [W03 mark audit](theories/current/w03-missed-and-double-mark.md) excludes a single surface double plus a lost click in the two reused March examples under the tested caps. With an unrelated surplus mark, the wider cap permits the order in 1917/1918. The original W03 claim remains conditional on the marked arrivals.
