@@ -6,8 +6,8 @@ T-PRNUM · @lebedevilya with an AI agent · [#PRNUM](https://github.com/DenisSer
 
 Some reasons printed on our pages do depend on the table:
 
-* **T-5001.** With the 24 rows that hold more than one coda cut apart, or with all nine repairs, the slope is +0.054 and +0.057, its interval lies above zero (+0.003 to +0.174, +0.002 to +0.185) and the leave-one-date-out gain turns positive (+0.012, +0.013; published −0.011). p stays at .125 and .128, above the plan's .025.
-* **T-4560.** The same 24 rows carry most of the small published values. Cut apart, P1 goes from +0.016 to +0.003, P2 from +0.004 to −0.016 and P3 from +0.010 to −0.006. No p falls below .088 in any run.
+* **T-5001.** With the 24 rows that hold more than one coda cut apart, or with all nine repairs, the slope is +0.054 and +0.057, its interval lies above zero (+0.003 to +0.174, +0.002 to +0.185) and the leave-one-date-out gain turns positive (+0.012, +0.013; published −0.011). Leaving the 24 rows out also turns the gain positive (+0.006). p stays at .125 and .128, above the plan's .025.
+* **T-4560.** The small published values depend on the same 24 rows. Left out, P1 is +0.009, P2 −0.006 and P3 +0.008. Cut apart, P1 goes from +0.016 to +0.003, P2 from +0.004 to −0.016 and P3 from +0.010 to −0.006. No p falls below .088 in any run.
 * **T-4553.** "The sign flips when a date is left out" does not hold with repeated clicks repaired, with codas after the tag came off removed, or with all nine repairs.
 * **T-4571.** Both slopes stay near zero and p stays above .55.
 
@@ -35,7 +35,7 @@ Each cell gives the class of the plan and the main estimates. `moves`: some reru
 
 `(2)` is the tool's second way of the same repair, for example leaving the rows out instead of cutting them. T-5001 `p` is one-sided.
 
-**The control.** All marks are on the 24 joined rows in T-4560. Leaving out exactly those rows (`(2)`) puts P2 outside the random range; cutting them apart puts all three outside. The second repair adds rows, so it is not the same kind of change as leaving rows out. Elsewhere the repaired estimates are inside what random loss of as many rows gives.
+**The control.** All marks are on the 24 joined rows in T-4560. Leaving out exactly those rows (`(2)`) puts P2 outside the random range; cutting them apart puts all three outside. Cutting them apart adds rows, so it is not the same kind of change as leaving rows out. Elsewhere the repaired estimates are inside what random loss of as many rows gives.
 
 *Note of 1 January 2027, added after the first run.* `coda-numbers-restart` renumbers about 2,500 rows and removes none. So for `all` in T-4560 and T-4553 the planned control drops about 2,700 of 3,933 rows and says little. `score.py` therefore also draws with only the 564 rows that `all` removes. Then T-4560 P2 (−0.016) lies just outside (−0.015 to +0.017) and the other estimates of all four studies lie inside.
 
@@ -49,7 +49,7 @@ Each cell gives the class of the plan and the main estimates. `moves`: some reru
 | Coda on two tags | one of two wearer copies dropped; both other ways are sensitivities | wearer copies dropped from events | copies do not start a transition | copies do not answer |
 | Codas after the tag came off | cut in the main run | post hoc sensitivity only | post hoc sensitivity only | no |
 
-All four also screen rows that look repeated on one tag. That is their own screen, not the repair of the click or joined-coda faults.
+T-5001, T-4571 and T-4560 also screen rows that look repeated on one tag, T-4553 only in a sensitivity. That is their own screen, not the repair of the click or joined-coda faults.
 
 ## What is known from elsewhere
 
@@ -75,4 +75,4 @@ python3 -I experiments/s19a-faults-own-studies/score.py --data "$S19A" --check
 python3 -I experiments/s19a-faults-own-studies/check.py --data "$S19A"
 ```
 
-The first command reproduces each study's `results.json` on the published table (549, 60, 111 and 51 numbers, none differs), then compares with [results.json](results.json) here: `CHECK PASS`. The second recomputes the main estimates with its own reader and statistics and its own permutation seed: `405 comparisons, 0 differ`. It uses the same repair functions, so it does not check the repairs themselves.
+The first command reproduces each study's `results.json` on the published table (549, 60, 111 and 51 numbers, none differs), then compares with [results.json](results.json) here: `CHECK PASS`. The second recomputes the main estimates with its own reader and statistics and its own permutation seed: `405 comparisons, 0 differ`. It uses the same repair functions, so it does not check the repairs themselves. *Note of 1 January 2027:* the plan says that `check.py` imports no `score.py`. It imports the one of this folder for the list of repairs, and no statistics.

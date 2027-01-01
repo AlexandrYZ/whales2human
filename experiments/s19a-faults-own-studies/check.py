@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Second route: its own reader and its own statistics for the numbers that decide, compared with results.json.
 
-The repaired tables are written by tools/try_faults.py (T-5294). No score.py is imported.
+The repaired tables are written by tools/try_faults.py (T-5294). No study program is imported. The
+score.py of this folder is, but only for its list of repairs.
 
     python3 -I experiments/s19a-faults-own-studies/check.py --data S19A.csv
 """
