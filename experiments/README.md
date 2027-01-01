@@ -12316,6 +12316,10 @@ release expect 17 among 31 and context, latest and older errors of
 
 [T-2648 · Matched current RMS gaps](../theories/current/matched-gap.md) · [#5293](https://github.com/DenisSergeevitch/whales2human/pull/5293) · @ivanbaluta. In 52,031 pairs with nearly identical gaps at 0.50, dropping older noise helped both groups. A larger benefit for entrants remains unresolved. [Plan](noise-borrow/near-plan.md), [summary](noise-borrow/near.txt) and [replay and checksum](../theories/current/matched-gap.md#replay).
 
+## Changing only the lower weight on paired histories
+
+[T-2648 · Changing only the lower weight on paired histories](../theories/current/lower-transfer.md) · [#5461](https://github.com/DenisSergeevitch/whales2human/pull/5461) · @ivanbaluta. Changing both weights won at 0.45. Changing only the lower weight won at 0.50. The reversal held on the same 1,397,312 histories. [Plan](noise-borrow/lower29-plan.md), [figure](noise-borrow/lower29.svg), [results](noise-borrow/lower29.txt) and [replay](../theories/current/lower-transfer.md#checks-and-replay).
+
 ## Thirty independent refits at a shift of 0.45
 
 [T-2648 · Thirty independent refits at a shift of 0.45](../theories/current/refit-runs.md) · [#5351](https://github.com/DenisSergeevitch/whales2human/pull/5351) · @ivanbaluta. At a shift of 0.45 the switch won 28 of 30 runs and lowered mean RMSE by 0.00473% relative to the fitted constant. [Plan](noise-borrow/refits-plan.md), [weights](noise-borrow/refits-fit.txt), [test results](noise-borrow/refits.txt) and [replay](../theories/current/refit-runs.md#replay).
