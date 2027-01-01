@@ -9653,3 +9653,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5451](https://github.com/DenisSergeevitch/whales2human/pull/5451) · No discovery changed. The [HI01 comparison](theories/failed/hi03-noise.md#hi01-did-not-share-the-rise) limits a noise warning to one observed station and episode. No behavioral test.
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5454](https://github.com/DenisSergeevitch/whales2human/pull/5454) · No discovery changed. T-5356 [SB02 steps](experiments/sb02-jump/README.md) missed 44/112 artificial omissions. Continuity remains open.
+
+- 2027-01-01 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) (T-PRNUM): No discovery changed. A post hoc rerun of T-5001, T-4571, T-4560 and T-4553 on S19A with its [known faults repaired](experiments/s19a-faults-own-studies/README.md) leaves all four verdicts null. Some printed reasons depend on 24 rows that hold more than one coda; each theory page now says so. Same recordings, no null world rebuilt. No progress-bar change.

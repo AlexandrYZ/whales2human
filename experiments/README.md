@@ -74483,3 +74483,14 @@ Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT`, `N=244`, `beta_co
 [T-5356 · SB02 audio edges](sb02-pcm/README.md) · [#5448](https://github.com/DenisSergeevitch/whales2human/pull/5448) · 0/56 exact overlaps versus 56/56 injected.
 
 [T-5356 · SB02 sample steps](sb02-jump/README.md) · [#5454](https://github.com/DenisSergeevitch/whales2human/pull/5454) · 0/112 real joins flagged versus 68/112 half-second omissions.
+
+### [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · Known faults of S19A and four of our merged studies
+
+[Result](s19a-faults-own-studies/README.md) · [Plan](s19a-faults-own-studies/plan.md) · [Rerun](s19a-faults-own-studies/score.py) · [Second route](s19a-faults-own-studies/check.py) · [Results](s19a-faults-own-studies/results.json). Post hoc, reused [S19A](../SOURCES.md#s19a-retagged-deployment). `$S19A` is the published table.
+
+```bash
+python3 -I experiments/s19a-faults-own-studies/score.py --data "$S19A" --check
+python3 -I experiments/s19a-faults-own-studies/check.py --data "$S19A"
+```
+
+Expected: the first ends with `CHECK PASS`, the second with `405 comparisons, 0 differ`.
