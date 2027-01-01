@@ -155,6 +155,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-5048 · Can two plausible arrivals contradict one direct ray?](two-inner-arrivals.md) · @eugeneasib · [#5048](https://github.com/DenisSergeevitch/whales2human/pull/5048). Combine two interior arrival constraints on a synthetic straight line with four working channels. [Exact feasibility](../../experiments/two-inner-arrivals/exact.md) separates 19,859 possible triples from the remaining exclusions at half-sample tolerance.
 
+[T-5391 · When can a clock alarm protect event order?](reset-alarm.md) · @eugeneasib with Codex · [#5391](https://github.com/DenisSergeevitch/whales2human/pull/5391). An uncertain reading can rule out some orders even when it cannot rule out a large reset. Nearby site identification still falls short. [Replay](../../experiments/reset-alarm/README.md).
+
 [T-4950 · Can a pulse screen ignore gap order?](rhythm-fold.md) · @eugeneasib · [#4950](https://github.com/DenisSergeevitch/whales2human/pull/4950) · On one synthetic pair the same backgrounds survived in both orders, with a loss of sensitivity. Another pair broke the symmetry.
 
 [T-4256 · Five of six grown males click at the pace taken for females in five windows in a row](pace-of-males.md) · @lemonleks · [#4256](https://github.com/DenisSergeevitch/whales2human/pull/4256). Fast clicks alone do not tell females. Next: users of the published procedures who sort these tags blind, or tags on males at other places.
@@ -194,6 +196,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-5044 · What can we infer about dives when some rhythms go unread?](unread-orders.md) · @eugeneasib · [#5044](https://github.com/DenisSergeevitch/whales2human/pull/5044). Keep stratified counts of movements among unread cases and check which order totals are independently known. The [audit comparison](../../experiments/unread-orders/audit.md) checks which reference counts would guarantee the margin without linking individual orders and dives.
 
 [T-5172 · Can choosing a reader for each signal preserve both orders?](signal-choice.md) · @eugeneasib with OpenAI Codex · [#5172](https://github.com/DenisSergeevitch/whales2human/pull/5172). At equal delays C25 gave 5 forward reports versus 226 reverse on 240 synthetic P5 pairs. In 18 of 36 conditions even perfect selection among the three fixed outputs fell short of 90% paired recovery. Where do all three readers lack a correct option? [Reproduction](../../experiments/signal-choice/README.md).
+
+[T-5373 · Can local edge evidence preserve both directions?](joint-edges.md) · @eugeneasib with OpenAI Codex · [#5373](https://github.com/DenisSergeevitch/whales2human/pull/5373). The shared template recovered some weak ends but lost more pairs than survived deletion and timing checks in every primary cell. Test local shifts separately.
 
 [T-4064 · Within-buzz pitch shift (pitch_mean - pitch_first) in S299R](s299r-buzz-pitch-change-within-train.md) · @kviz781 · [#4064](https://github.com/DenisSergeevitch/whales2human/pull/4064). `SUPPORTED` (`P1 = +0.1491`, `p_day = 0.00049`, `12/12` pos days, `G1`–`G4` all `p < 0.01`, reused `S299R` before first sonar). Next: Compare high-rate (`>= 5 Hz`) pitch trajectories from buzz onset to buzz end across pelagic and benthic foraging dives on multi-region DTAGs.
 
@@ -241,6 +245,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Matched current RMS gaps](matched-gap.md) · [#5293](https://github.com/DenisSergeevitch/whales2human/pull/5293) · @ivanbaluta. At nearly equal gaps both groups benefited from dropping older noise. The direct difference remained uncertain. Can a rule using the current gap alone beat both constant weights on fresh histories?
 
+[T-2648 · Changing only the lower weight on paired histories](lower-transfer.md) · [#5461](https://github.com/DenisSergeevitch/whales2human/pull/5461) · @ivanbaluta. Changing both weights won at 0.45. Changing only the lower weight won at 0.50. The reversal held on the same 1,397,312 histories. Separate histories that stayed above 0.580 from those that crossed it.
+
 [T-2648 · Thirty independent refits at a shift of 0.45](refit-runs.md) · [#5351](https://github.com/DenisSergeevitch/whales2human/pull/5351) · @ivanbaluta. At a shift of 0.45 the switch won 28 of 30 runs and lowered mean RMSE by 0.00473% relative to the fitted constant. Retest all 30 frozen triples on one shared sample.
 
 [T-2648 · Averaging the lower and upper weights separately](both-weights.md) · [#5411](https://github.com/DenisSergeevitch/whales2human/pull/5411) · @ivanbaluta. Averaging both weights reduced mean RMSE by 0.00267% against the original pair. The upper change accounted for 67.03% of the MSE drop on 6.19% of eligible histories. Compare the two averaged weights with one constant averaged over the same 29 fits.
@@ -256,6 +262,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-2648 · Three frozen rules at a shift of 0.45](shift-transfer.md) · [#5335](https://github.com/DenisSergeevitch/whales2human/pull/5335) · @ivanbaluta. The full gain was unresolved at 0.45. The simplified rule lowered RMSE by 0.0242% against the frozen constant. Compare with a constant trained at 0.45.
 
 [T-2648 · Crossing the RMS threshold](rms-entry.md) · [#5290](https://github.com/DenisSergeevitch/whales2human/pull/5290) · @ivanbaluta. At 0.50 dropping older noise helped more among new qualifiers. Their current gaps were also smaller. Test whether the current gap alone can guide the choice of weight without a second version of each history.
+
+[T-2648 · Histories above 0.580 twice and new arrivals](above-paired.md) · [#5462](https://github.com/DenisSergeevitch/whales2human/pull/5462) · @ivanbaluta. The upper weight won at both shifts for 73,479 histories that stayed high. At 0.50 the constant won for 259,305 new arrivals and overall. Compare the groups at matched current gaps.
 
 [T-2648 · Changing only the upper weight](upper-only.md) · [#5333](https://github.com/DenisSergeevitch/whales2human/pull/5333) · @ivanbaluta. At a shift of 0.50 the upper-only change retained 103.7% of the estimated RMSE gain and cleared the 90% target. Test the frozen rules at a shift of 0.45.
 
@@ -422,6 +430,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-4498 · Continuity across the call](pace-source-change.md) · In 74 artificial cases, a switch between steady trains and a 3% interval increase on one train gave the same +0.02956 log change with 20 clicks per side. This demonstrates ambiguity after detection. Its frequency in the Gulf is unknown. @eugeneasib · [#4498](https://github.com/DenisSergeevitch/whales2human/pull/4498)
 
 [T-4626 · Click trains across recording gaps](masked-click-boundary.md) · [#4626](https://github.com/DenisSergeevitch/whales2human/pull/4626) · Can independent timing settle which side of a boundary a lost click occupied?
+
+[T-5263 · Can new peaks recover missing rhythm pairs?](robust-peaks.md) · @eugeneasib with OpenAI Codex · [#5263](https://github.com/DenisSergeevitch/whales2human/pull/5263). On 400 synthetic backgrounds H400 beat the T-5172 selection bound in each planned challenge. The combined low-amplitude condition retained only 12 W2 and 7 P5 pairs per 200.
 
 [T-4955 · Can the same backgrounds survive both detection and rhythm reading?](rhythm-read.md) · @eugeneasib with OpenAI Codex · [#4955](https://github.com/DenisSergeevitch/whales2human/pull/4955). Equal screening decisions still left 148 and 131 one-sided readings in two families of artificial pulses. [Changing the channel delays](../../experiments/rhythm-read/steer.md) missed the planned gain in difficult noise. [Code and limits](../../experiments/rhythm-read/README.md). [Adapting the threshold](../../experiments/rhythm-read/floor.md) improved paired reading under shared levels. The gains were fragile to endpoint changes. [An alternative](../../experiments/rhythm-read/inner.md) uses the two stronger interior votes.
 
@@ -648,6 +658,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 [T-2648 · Shuffling agreement at similar RMS gaps](matched-angle.md) · [#5243](https://github.com/DenisSergeevitch/whales2human/pull/5243) · @ivanbaluta. Observed agreement gave a small, unresolved gain over shuffled labels at large gaps. On new histories where the rule drops older noise, compare it directly with retaining the fixed weight.
 
 [T-2648 · Keeping the constant below 0.580](retain-split.md) · [#5420](https://github.com/DenisSergeevitch/whales2human/pull/5420) · @ivanbaluta. Changing only the upper weight retained an estimated 90.14% of the gain. The interval for the margin crossed zero, leaving the 90% target unresolved. Test half the lower adjustment on fresh noise.
+
+[T-2648 · Half the lower adjustment](half-retention.md) · [#5458](https://github.com/DenisSergeevitch/whales2human/pull/5458) · @ivanbaluta. The midpoint retained 97.37% of the full gain and cleared the 90% target. The full adjustment still gave the lowest error. Test transfer from a shift of 0.45 to 0.50 without refitting.
 
 [T-2648 · Shared test of 30 frozen switches](shared-panel.md) · [#5360](https://github.com/DenisSergeevitch/whales2human/pull/5360) · @ivanbaluta. Mean RMSE fell by 0.00476% on one shared sample. Run 22 reversed its earlier loss and run 11 remained uncertain. Isolate the two weight changes in runs 11 and 22.
 
