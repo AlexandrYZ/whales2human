@@ -18,6 +18,8 @@
 
 These tests copy only the class of A’s clicks visible strictly before B starts. Later clicks change 220 of 339 recent classes. [Testing every fixed weight](../failed/copy-weight.md) puts the best gain at zero on those seven dates and below .000031 bits even without March 2. [Timing and repetition](../failed/copy-weight.md#does-context-rescue-the-forecast) cost .0156 bits per return. Recent agreement rose from 63/339 to 218/339 when later clicks were revealed.
 
+**What if the last call was the wrong one?** [Choosing among all visible rows](../../experiments/any-visible/README.md) with the answer in hand allowed 261 matches instead of 196 on 547 cued returns. Copying at the best common weight gained at most .000286 bits per return across the 991 returns. Favouring five on the same cues gained .065477 at its own best weight. Selective copying remains open.
+
 [Estimating the ending before B’s first click](../failed/unfinished-count.md) improved the estimate of A’s own count. For B’s count it gained .0094 bits per return over B’s recent history. Giving the same weight to five on those same cued returns gained .0293. Both scores average over all 991 returns by date.
 
 [A comparison with the same donors given the visible count alone](../../experiments/recheck-count-before-wait/README.md) isolated the elapsed wait. It further improved A’s ending estimate but cost 0.00275 bits per cued return for B across the seven reused dates. Both estimates lost to five.

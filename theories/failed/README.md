@@ -6,6 +6,8 @@
 
 [T-5316 · HI03 noise](hi03-noise.md) · [#5334](https://github.com/DenisSergeevitch/whales2human/pull/5334) · The January quality flag did not predict a 3 dB rise in all three bands.
 
+[T-4240 · Choosing another visible count](any-visible.md) · [#5570](https://github.com/DenisSergeevitch/whales2human/pull/5570) · The best visible row matched 261 times versus 454 for five on 547 cued returns.
+
 [T-5072 · Tempo at fixed count](still-tempo.md) · [#5292](https://github.com/DenisSergeevitch/whales2human/pull/5292) · Scaling prior motion by tempo lost on five dates combined.
 
 [T-5072 · First change of depth](still-exit.md) · [#5415](https://github.com/DenisSergeevitch/whales2human/pull/5415) · Tightening gaps lost to travel and mean rate for first sustained two-metre crossings.

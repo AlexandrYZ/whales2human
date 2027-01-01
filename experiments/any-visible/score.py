@@ -17,19 +17,21 @@ clip, dates, reasons = (source[k] for k in ("clip", "DATES", "REASONS"))
 def choices(streams, left, t):
     rows, prefixes = [], set()
     for line, times in streams:
+        last = None
         for k, at in enumerate(times, 1):
             if at >= t:
                 break
             if at > left:
                 prefixes.add(clip(k))
-                if rows and rows[-1][1] == line:
-                    rows.pop()
-                rows.append((at, line, clip(k)))
+                last = at, line, clip(k)
+        if last:
+            rows.append(last)
     return sorted(rows), prefixes
 
 
 @dataclass
 class Return:
+    line: int
     day: str
     cell: tuple
     y: int
@@ -65,7 +67,7 @@ def make_sample(folder, cases):
         guard = reasons[min([x.flag] + [flags[i] for _, i, _ in options])]
         hits = (clip(x.k) == y, y in offers, y == 5, y in broad) if offers else ()
         cell = (q.tag, q.rec, last)
-        sample.append(Return(q.day, cell, y, p, offers, len(options), hits, guard))
+        sample.append(Return(q.line, q.day, cell, y, p, offers, len(options), hits, guard))
         if cases:
             print("case", q.tag, x.previous, q.line, last, y, f"{p:.12f}", guard,
                   ",".join(f"{i}={c}" for _, i, c in options) or "-",
@@ -123,18 +125,48 @@ def summarize(label, sample):
           *(" ".join(f"{v:.8f}" for v in triplet) for triplet in scores))
 
 
+def skips(label, panel):
+    # Post hoc only. The denominator still includes every skipped return.
+    n = Counter(x.day for x in panel)
+    cued = [x for x in panel if x.offers]
+    misses = sorted((n[x.day], dates[x.day][0], x.line) for x in cued if not x.hits[1])
+
+    def best(column, skip=0):
+        removed = {line for _, _, line in misses[:skip]}
+        return optimize([(1 / (len(n) * n[x.day]), x.hits[column] / x.p - 1)
+                         for x in cued if x.line not in removed])[2]
+
+    for name, target in [("threshold", .02), ("five", best(2))]:
+        for k in range(len(misses) + 1):
+            value = best(1, k)
+            if value > target or (name == "threshold" and value == target):
+                counts = dict(Counter(d for _, d, _ in misses[:k]))
+                before = f"{best(1, k-1):.8f}" if k else "-"
+                print("skips", label, name, k, before, f"{value:.8f}", counts)
+                break
+        else:
+            print("skips", label, name, "unreachable", f"{value:.8f}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
     parser.add_argument("--cases", action="store_true")
+    parser.add_argument("--skips", action="store_true")
     args = parser.parse_args()
-    assert choices([(1, (1, 2, 3, 4)), (2, (5, 6, 7))], 0, 7)[0] == [(4, 1, 4), (6, 2, 3)]
+    example, _ = choices([(1, (1, 2, 3, 4)), (2, (5, 6, 7))], 0, 7)
+    assert [c for _, _, c in example] == [4, 3]
+    for target, expected in [(4, (False, True)), (3, (True, True)), (5, (False, False))]:
+        assert (example[-1][-1] == target, any(c == target for _, _, c in example)) == expected
     assert abs(optimize([(.5, 3), (.5, -1)])[1] - 1/3) < 1e-12
     sample = make_sample(args.folder, args.cases)
     print("all-offer guard", dict(Counter(x.guard for x in sample)))
     print("panel N cued multi distinct repeat latest any five relaxed movable shift10",
           "| gain10 weight gainBest for latest / any / five / relaxed")
     for label, panel in [("all", sample), ("guard", [x for x in sample if x.guard == "keep"])]:
+        if args.skips:
+            skips(label, panel)
+            continue
         summarize(label, panel)
         for day in dates:
             summarize(dates[day][0], [x for x in panel if x.day == day])
