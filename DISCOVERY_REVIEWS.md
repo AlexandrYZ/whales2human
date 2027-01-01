@@ -9771,3 +9771,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @lebedevilya with an AI agent · [#5492](https://github.com/DenisSergeevitch/whales2human/pull/5492) · No discovery changed. [One fixed test](experiments/watkins-opening-gap-test/README.md) on Caribbean codas of 1981 to 1995: T-5076 passed and T-5002 was not shown. The recordings come from the same sea as S01, the T-5002 half was not blind, and coda types were not separated, so the README discovery table and the progress bar are left as they are.
 
+2027-01-01 · @eugeneasib with OpenAI Codex · [#5495](https://github.com/DenisSergeevitch/whales2human/pull/5495) · [T-5495](experiments/w2h50-m24/README.md) · The scientific assessment of #5361 remains unchanged. Repeated views and shared E scores can explain the concentration and overlap. This descriptive recount provides neither independent replication nor a field false-alarm estimate. <!-- w2h50-M24 -->
+
