@@ -116,7 +116,7 @@ Not done from the next step that T-2563 names: from how many looks each size was
 | Passed, of promised | 31 of 79, 66.3 | 31 of 77, 64.9 | 33 of 81, 67.5 | **41 of 108, 89.7** |
 | Part that fits | .42 (.28 to .58) | .42 (.29 to .59) | .44 (.29 to .64) | **.42 (.31 to .59)** |
 | New places | 8 of 42 | 8 of 41 | 8 of 43 | **12 of 57** |
-| Same place | 19 of 30 | 19 of 29 | 22 of 32 | **26 of 45** |
+| Same place | 19 of 29 | 19 of 29 | 22 of 32 | **26 of 45** |
 | Same place less elsewhere | +.10 to +.53 | +.10 to +.53 | +.21 to +.69 | **+.15 to +.55** |
 | Cut by place nearer than the flat rate | 98.4% | 97.9% | 91.9% | **58.1%** |
 

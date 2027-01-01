@@ -9532,3 +9532,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ignatnikitenko with OpenAI Codex · [#5413](https://github.com/DenisSergeevitch/whales2human/pull/5413) · No discovery changed. [T-5278 · Cross A02 pause](experiments/cross-pause/README.md) checks alignment around one outage in two copies of one recording. No independent arrival or behavior was measured.
 
+2027-01-01 · @vectorvp · [#5466](https://github.com/DenisSergeevitch/whales2human/pull/5466) · No discovery changed and the progress bar is unchanged. Corrects the entry of [#5392](https://github.com/DenisSergeevitch/whales2human/pull/5392): [41 of 108 planned tests passed](experiments/promised-again/README.md), where 90 were promised, in place of 31 of 77. That the place helps to foretell a single test is withdrawn. It is about our tests and says nothing about whales. It takes no pass back, but names twelve that their own pages doubt.
