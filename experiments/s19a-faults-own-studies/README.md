@@ -1,6 +1,6 @@
 # S19A's known faults change no verdict of four of our studies, but 24 rows matter
 
-T-PRNUM · @lebedevilya with an AI agent · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · 1 January 2027 · [Plan](plan.md), committed before any run on a repaired table. Post hoc sensitivity on seen data. No new recordings and nothing new about whales.
+T-5472 · @lebedevilya with an AI agent · [#5472](https://github.com/DenisSergeevitch/whales2human/pull/5472) · 1 January 2027 · [Plan](plan.md), committed before any run on a repaired table. Post hoc sensitivity on seen data. No new recordings and nothing new about whales.
 
 **No verdict changes.** T-5001, T-4571, T-4560 and T-4553 stay `NULL_OR_NO_ANSWER_ARTIFACT` under each of 13 repair runs and under all nine repairs together. In every run at least one real-data condition of each rule still fails, so no null world is needed to say this.
 
