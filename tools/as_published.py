@@ -22,6 +22,7 @@ PUBLISHED = {
     "c3da4f79ec00c3c7a4d67dbc02cc7f1e74b727e817de44e3d68b1fb64b58d1b0": ("tools/known-faults.csv", "fe15d25c9f9f6905e2b02aa1968d9846478e0e27"),
     "ed537ed2999cc279830cafca421fe6d26ceda0210f13296c2ba57771d68d4049": ("tools/known-faults.csv", "d3f73385fc2e56e02d4aa0fe21149502b647b8a2"),
     "7dfe2926e01b40ab0552cba2aaf760402dd727e9675e2101cb70e132d12fd139": ("tools/s06.py", "38e501dc144dc17870d261506bb619ed9f178783"),
+    "8b8f1088ce7c7d3f60a476c839350a12c2680c49f4d7087fe890307aaebb742e": ("experiments/inputs.sha256", "2ca525a5127ac0554baa6b31da005111811aa941"),
 }
 
 
@@ -38,7 +39,8 @@ def as_published(path, sha256):
         return path
     name, blob = PUBLISHED[sha256]
     mine = hashlib.sha1(b"blob %d\0" % len(now) + now).hexdigest()
-    if mine.encode() not in git("log", "-m", "--format=", "--raw", "--no-abbrev", "HEAD", "--", name).stdout.split():
+    log = ("log", "-m", "--format=", "--raw", "--no-abbrev", "HEAD", "--", name)       # slow for a file with many versions
+    if mine.encode() != git("rev-parse", f"HEAD:{name}").stdout.strip() and mine.encode() not in git(*log).stdout.split():
         return path
     old = git("cat-file", "blob", blob)
     if old.returncode or hashlib.sha256(old.stdout).hexdigest() != sha256:
