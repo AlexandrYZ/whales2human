@@ -9571,3 +9571,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @TeaOwl with Codex · [#5443](https://github.com/DenisSergeevitch/whales2human/pull/5443) · No discovery changed. [T-1774 Norwegian reversals](theories/current/norway-retrace.md) depended on a single comparison and remains sensitive to within-minute travel.
 
+2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5449](https://github.com/DenisSergeevitch/whales2human/pull/5449) · No discovery changed. T-1774 [minute travel limits](experiments/norway-retrace/budget.md) leave both pooled signs possible on the same #5443 groups.
