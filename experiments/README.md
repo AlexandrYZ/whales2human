@@ -74676,6 +74676,8 @@ Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT`, `N=244`, `beta_co
 
 [T-5499 · Directional false inference exceeds 5% at absolute serial dependence of 0.15](w2h50-m28/README.md) · [#5499](https://github.com/DenisSergeevitch/whales2human/pull/5499). Across 21 synthetic grid points, directional risk rises from 0.656868% at zero to 3.164657% at absolute rho 0.10, 6.019259% at 0.15 and 68.752731% at 0.50. <!-- w2h50-M28 -->
 
+[T-5501 · Why removing tag 4405963 reversed the March companion forecast gain](w2h50-m44/README.md) · [#5501](https://github.com/DenisSergeevitch/whales2human/pull/5501). Mean gain rose from −2.746474 minutes across 26 overlaps to +1.337121 across 11. Removal contributed +3.251777 minutes, reassignment +0.831818 and additions zero. Two retained overlaps changed companions and none changed gap category. <!-- w2h50-M44 -->
+
 ## T03 · Head or tail: short calls of other whales
 
 [Result](../theories/current/head-tail.md) · [Plan](head-tail/plan.md) · [Main scorer](head_tail.py) · [Post hoc](head_tail_posthoc.py) · [Recount](head_tail_check.py) · [After the first review](head_tail_review.py) · [After the second review](head_tail_second.py). Inputs: the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV and the 27 launch [S04](../SOURCES.md#s04-may-recordings) May 2018 sheets, both checked by the main scorer. Put them in `$D/S19A` and `$D/S04` outside the checkout.
