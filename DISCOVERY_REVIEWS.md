@@ -8820,6 +8820,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivanbaluta · [#4627](https://github.com/DenisSergeevitch/whales2human/pull/4627) · No discovery changed. [The second train](experiments/second-run/README.md) also lost to reversal at start 1 and passed at start 2. This repeats a change within one descent using an untrained score. The multi-date result and progress stay unchanged.
 
+2027-01-01 · @ivanbaluta · [#5487](https://github.com/DenisSergeevitch/whales2human/pull/5487) · No discovery changed. [T-5487 · Do narrow peaks usually come later on shared May marks?](theories/failed/may-offsets.md) failed on both dates. This comparison measures peak placement on reused marks. No physical delay inferred.
+
 2026-12-30 · @ivanbaluta · [#5155](https://github.com/DenisSergeevitch/whales2human/pull/5155) · No discovery changed. [T-2648 · Borrowing a noise mean](theories/current/noise-borrow.md) improved correlation estimates in a stable synthetic setting at 0.7. No downstream sensor or animal response test.
 
 2026-12-31 · @ivanbaluta · [#5214](https://github.com/DenisSergeevitch/whales2human/pull/5214) · No discovery changed. [T-2648 · Retesting the fixed window rule](theories/current/window-retest.md) found a small reduction in simulated correlation error. No click detection or listener test.
