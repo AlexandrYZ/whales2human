@@ -74908,6 +74908,8 @@ python3 -IB experiments/rise-clock/forecast.py "$D" | diff -u experiments/rise-c
 python3 -IB experiments/rise-clock/audit.py "$D" experiments/rise-clock/results.txt | diff -u experiments/rise-clock/audit.txt -
 ```
 
+[T-5480 · Repeated codas](repeated-rise/README.md) · [#5568](https://github.com/DenisSergeevitch/whales2human/pull/5568) · [Plan](repeated-rise/plan.md) · Recount from S19A on the published forecasts. Expect 74 changes and no common reduction beating all rivals.
+
 ## The opening gap at click two, over every coda
 
 [T-5076 · every coda at click two](opening-gap-all-starts/README.md) · [#5491](https://github.com/DenisSergeevitch/whales2human/pull/5491) · [Plan](opening-gap-all-starts/plan.md). `$D` holds `S01/`, `S02/`, `S03/`, `S782M/` and `S19A/` with the files of [inputs.sha256](opening-gap-all-starts/inputs.sha256). Standard library only.

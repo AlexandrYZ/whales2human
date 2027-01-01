@@ -9771,6 +9771,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @khakhulin with OpenAI Codex · [#5480](https://github.com/DenisSergeevitch/whales2human/pull/5480) · No discovery changed. [T-5480](theories/failed/rise-clock.md) found higher rise forecast error with a recent other label on six reused dates. The comparison cannot establish hearing or rule out a response.
 
+2027-01-01 · @AlexandrYZ with OpenAI Codex · [#5568](https://github.com/DenisSergeevitch/whales2human/pull/5568) · No discovery changed. [T-5480 · Repeated codas before a rise](theories/failed/repeated-rise.md) failed to beat a general reduction on reused forecasts. No progress check changed.
+
 2027-01-01 · @lebedevilya with an AI agent · [#5491](https://github.com/DenisSergeevitch/whales2human/pull/5491) · No discovery changed. T-5076 [every coda at click two](experiments/opening-gap-all-starts/README.md): by its plan the first gap forecasts the time left better than the training mean (pooled skill 0.191, 9 of 12 cohorts), worse for codas of 2 and 3 clicks as described after scoring. Reused catalogues and a retrospective row, so the progress bar is unchanged.
 
 2027-01-01 · @lebedevilya with an AI agent · [#5492](https://github.com/DenisSergeevitch/whales2human/pull/5492) · No discovery changed. [One fixed test](experiments/watkins-opening-gap-test/README.md) on Caribbean codas of 1981 to 1995: T-5076 passed and T-5002 was not shown. The recordings come from the same sea as S01, the T-5002 half was not blind, and coda types were not separated, so the README discovery table and the progress bar are left as they are.
