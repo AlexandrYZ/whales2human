@@ -61,6 +61,8 @@ T-5122 · [PM05 schedule](../theories/failed/pm05-joins.md#missing-whole-cycles-
 
 [T-5122 · PM05 file boundaries](../theories/failed/pm05-joins.md#replay) · [Plan](pm05-joins/plan.md). Archive replay and independent recount, 12,126 gaps over one second.
 
+[T-5506 · Norway pressure in shared blocks](../theories/current/side-blocks.md) · [Plan](side-blocks/plan.md) · [Replay](../theories/current/side-blocks.md#replay) · [Results](side-blocks/results.txt) · [#5506](https://github.com/DenisSergeevitch/whales2human/pull/5506)
+
 [T-5035 · Pace or loudness across two minutes](../theories/failed/track-ranks.md#replay) · [Plan](track-ranks/plan.md) · Run `python3 -I experiments/track-ranks/score.py` for [150 and 12 matches attempted](track-ranks/score.txt). Add `--cases` for the decisions.
 
 [T-5072 · Still listener after another whale's coda](still-listener-coda/README.md) · [#5072](https://github.com/DenisSergeevitch/whales2human/pull/5072) · [Plan](still-listener-coda/plan.md). Run `python3 experiments/still-listener-coda/score.py "$D"` with the pinned S19A and S06 files. Expect `scored_cues 0` and `VERDICT inconclusive`.
@@ -96,6 +98,8 @@ python3 -I experiments/clan-repertoire-evenness/render_docs.py --check
 [T02 · Short overlapping codas and next listed role](incumbent-early-ending/README.md) · [#4638](https://github.com/DenisSergeevitch/whales2human/pull/4638) · [Frozen plan](incumbent-early-ending/plan.md) · [Independent replay](incumbent-early-ending/check.py). The pinned S01 replay gives 25 issued, 20 scored and no overlap shortfalls. Equal-date Brier 0.277688 → 0.240553 reverses without 2 March.
 
 [T-5354 · Quiet clicks](quiet-midpoint/README.md) · [Plan](quiet-midpoint/plan.md) · [Retired](../theories/failed/quiet-midpoint.md) · [#5354](https://github.com/DenisSergeevitch/whales2human/pull/5354)
+
+[T-5504 · Central pressure and background at weak marks](../theories/current/side-level.md) · [Plan](side-level/plan.md) · [Replay](../theories/current/side-level.md#replay) · [Results](side-level/results.txt) · [#5504](https://github.com/DenisSergeevitch/whales2human/pull/5504)
 
 [T-5034 · Bearing scatter](bearing-scatter/README.md) · [Plan](bearing-scatter/plan.md) · [Retired](../theories/failed/bearing-scatter.md). Run `python3 -I experiments/bearing-scatter/replay.py` with NumPy for the two date bootstraps.
 
@@ -7733,6 +7737,8 @@ Expected: 23,429 typed 3–10-click calls and 672 untyped 11–29-click calls, i
 
 
 [T-2215 · Optimal monotone abstention fell one hit short of 25% on the natural schedule](id-frontier.md)
+
+[T-5500 · Can opposite local directions flag timing conflicts?](../theories/failed/side-fronts.md) · [Plan](side-fronts/plan.md) · [Replay](../theories/failed/side-fronts.md#replay) · [Results](side-fronts/results.txt) · [#5500](https://github.com/DenisSergeevitch/whales2human/pull/5500)
 [T-1512 · When silence in a tag table means silence](covered/README.md)
 
 [T-3437 · Speed limits with free matching](clock-free-ray/README.md) · [Result](../theories/current/clock-free-ray.md). At ±0.5 ms the two speed floors are 5.362 and 20.591 m/s. At ±1 ms both admit 10 m/s even without omissions.
@@ -8446,6 +8452,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 [T-2231 · Close agreement screened three of eight large simulated spacing errors](id-plantedrisk.md)
 
 [T-2210 · Verification depended on same-name training pairs](id-positivehold.md)
+
+[T-5502 · Does the last pulse break one buoy's delay pattern?](../theories/current/side-jumps.md) · [Plan](side-jumps/plan.md) · [Replay](../theories/current/side-jumps.md#replay) · [Results](side-jumps/results.txt) · [#5502](https://github.com/DenisSergeevitch/whales2human/pull/5502)
 
 [T-2266 · The largest height gap beat source prevalence but missed most marked Remote seconds](id-gapempty.md)
 
@@ -11964,6 +11972,8 @@ for tag choice only. Neither task clears the two-point gain from training.
 
 [T-2648 · Two scores on the same windows](score-pairs/README.md) · [#4640](https://github.com/DenisSergeevitch/whales2human/pull/4640) · @ivanbaluta. A one-click shift changed 191 trained and 193 untrained decisions in 784 pairs. Only 53 changed under both scores. [Plan](score-pairs/plan.md) and [replay](score-pairs/README.md#replay).
 
+[T-5510 · Shared dips by pulse position](../theories/current/four-positions.md) · [Plan](four-positions/plan.md) · [Replay](../theories/current/four-positions.md#replay) · [Results](four-positions/results.txt) · [#5510](https://github.com/DenisSergeevitch/whales2human/pull/5510)
+
 [T-2648 follow-up](../discoveries/matched-search-rhythm.md) - [Plan](matched-search-rhythm/plan.md) - [#4268](https://github.com/DenisSergeevitch/whales2human/pull/4268)
 
 Use the [T-2648 inputs](click-imprint/README.md#inputs-and-commands)
@@ -11982,6 +11992,8 @@ give a 95% t interval of +7.0 to +14.6 points over nine dates and
 202, 438, 397 and 89 pairs in the four displacement groups.
 
 [T-2648 · Displaced training times](training-time/README.md) · [#4645](https://github.com/DenisSergeevitch/whales2human/pull/4645) · @ivanbaluta. Keep the same 784 later pairs while fitting 30 seconds early or late. Original training gained 12.78 points by date on acceleration and 19.13 on the magnetic channel. [Plan](training-time/plan.md) and [replay](training-time/README.md#replay).
+
+[T-5509 · Fourth-pulse falls across four buoys](../theories/current/four-buoys.md) · [Plan](four-buoys/plan.md) · [Replay](../theories/current/four-buoys.md#replay) · [Results](four-buoys/results.txt) · [#5509](https://github.com/DenisSergeevitch/whales2human/pull/5509)
 
 ## Testing the predicted gain on new synthetic records
 
@@ -12117,6 +12129,8 @@ The main test recovered 17/96 offsets within 100 ms.
 ## Artificial pulses at listed times
 
 [T-2648 · Synthetic alignment check](pulse-grid/README.md) · [#4653](https://github.com/DenisSergeevitch/whales2human/pull/4653) · @ivanbaluta. [Plan](pulse-grid/plan.md), [replay without field data](pulse-grid/README.md#replay) and [full output](pulse-grid/results.txt). A fixed pulse reproduced the matched recovery and low opposite corners in #4652. Both survived without second differences.
+
+[T-5507 · Pressure change at the fourth pulse](../theories/current/side-drop.md) · [Plan](side-drop/plan.md) · [Replay](../theories/current/side-drop.md#replay) · [Results](side-drop/results.txt) · [#5507](https://github.com/DenisSergeevitch/whales2human/pull/5507)
 
 ## Using ten preceding seconds to estimate a noise mean
 
@@ -60145,6 +60159,8 @@ Each takes seconds. Expect +0.710, p .0001, `too few to tell`. `pair.py` was wri
 
 ## One ahead
 
+[T-1931 · Time transfer after a tag change](position-error/README.md) · @Billibonk with OpenAI Codex · [#5508](https://github.com/DenisSergeevitch/whales2human/pull/5508) · [Plan](position-error/plan.md) · [Results](../theories/current/position-error.md). Two source reconstructions. The July fit saved 1.74% in August.
+
 [Result](../theories/current/one-ahead.md) · [Plan](one-ahead/plan.md) · [Expected output](one-ahead/output.txt).
 Needs the GPS table of the [Gulf of Mexico archive](https://doi.org/10.5441/001/1.44cb3946) as `$D/GOM/gps.csv`. `again.py` is the same file as in `shared-turn-again`. Python 3.12.16, numpy 2.2.6, pandas.
 
@@ -74301,13 +74317,16 @@ Expect `SELF_TEST_PASS`, `VERDICT=HETEROGENEOUS_OR_NULL` (`S19A` `Delta_step=-0.
 
 ### T-4567 · Within-`(Name, Date)` anatomical invariance of coda mean IPI in `S19A`
 
-[Result](../theories/failed/ipi-anatomical-invariance.md) · [plan](ipi-anatomical-invariance/plan.md) · [report](ipi-anatomical-invariance/report.md) · [scorer](ipi-anatomical-invariance/score.py) · [stdlib verifier](ipi-anatomical-invariance/check.py). Exploratory reanalysis of pinned `S19A` (`dswp-2014-2016-retagged-maor-2025.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, deduplicated via `tools/coda-pairs.csv` plus single-tag check, `65535.0` sentinels stripped, plus post-hoc `tools/s06.py:31` attachment-cutoff sensitivity excluding 25 post-detachment `FRUIT` codas on `sw106a` `TsTo >= 30,625 s`) outside the repository.
+[Corrected result](../theories/current/ipi-anatomical-invariance.md) · [first result](../theories/failed/ipi-anatomical-invariance.md) · [plan](ipi-anatomical-invariance/plan.md) · [report](ipi-anatomical-invariance/report.md) · [scorer](ipi-anatomical-invariance/score.py) · [stdlib verifier](ipi-anatomical-invariance/check.py). Exploratory reanalysis of pinned `S19A` (`dswp-2014-2016-retagged-maor-2025.csv`, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, deduplicated via `tools/coda-pairs.csv` plus single-tag check, `65535.0` sentinels stripped, plus post-hoc `tools/s06.py:31` attachment-cutoff sensitivity excluding 25 post-detachment `FRUIT` codas on `sw106a` `TsTo >= 30,625 s`) outside the repository.
 
 ```bash
 python3 -I experiments/ipi-anatomical-invariance/score.py --self-test
 python3 -I experiments/ipi-anatomical-invariance/score.py --data-dir "$D"
 python3 -I experiments/ipi-anatomical-invariance/check.py --data-dir "$D"
+python3 -I experiments/ipi-anatomical-invariance/repaired.py --data "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --check
 ```
+
+The last command repeats the correction of 1 January 2027. Expect `REPAIRED CHECK PASS`, with `all_repairs: n=1181`, `p=0.0480` and `MIXED_OR_OVERLAP_ARTIFACT`. Python 3.11 or later, about a minute.
 
 Expect `SELF_TEST_PASS`, `verdict: INVARIANT_WITHIN_WHALE -> theories/failed/ipi-anatomical-invariance.md` (original `n = 1,246`: `beta_nclicks = +0.003164`, `p = 0.1115`; `beta_lndur|n = -0.033995`, `p = 0.0145`; `R2_type = 0.138063`, `p = 0.2475`; post-hoc attachment-screened `n = 1,221`: `beta_nclicks = +0.003230`, `p = 0.0555`; `beta_lndur|n = -0.022209`, `p = 0.0290`; `R2_type = 0.143891`, `p = 0.1105`), and `CHECK_PASS verified_floats=753 max_diff=1.110e-14 verdict=INVARIANT_WITHIN_WHALE attachment_screen_verdict=INVARIANT_WITHIN_WHALE`.
 
@@ -74957,4 +74976,72 @@ python3 -I experiments/terminal-gap-ratio-scaling/render_docs.py --check
 ```
 
 Expect `VERDICT: HETEROGENEOUS_OR_NULL -> theories/failed/terminal-gap-ratio-scaling.md`, `RE_12: mu=+0.23977 [+0.03489, +0.44466], p=0.0218081, Q=241.55, I2=95.4%` (frozen run), `RE_12 corrected (T-3340 second copies left out): mu=+0.23982 [+0.03494, +0.44471]`, `S19A_FOCAL: D=13, beta=+0.86545 [+0.31533, +1.29773], p_perm=0.0005 (GROWS)`, `CHECK PASS` for both runs, and `RENDER CHECK PASS`.
+
+## Commands that stopped when three shared files grew
+
+[#5469](https://github.com/DenisSergeevitch/whales2human/pull/5469) · @lebedevilya with an AI agent · 1 January 2027 · [Helper](../tools/as_published.py) · [Test](../tools/test_as_published.py)
+
+**Published programs of 22 studies run again.** Each compares [known-faults.csv](../tools/known-faults.csv), [s06.py](../tools/s06.py) or [inputs.sha256](inputs.sha256) with the version it was published with. These files have grown since, so the programs stopped although nothing was wrong with them. Now [tools/as_published.py](../tools/as_published.py) reads the pinned version from the history of this repository. The program reads the same bytes as when it was published, and its own check still runs. A file that was edited and never committed still stops it. No rule, plan, expected output or verdict changes.
+
+| Study | Author and PR | Published commands | Before | After | How far tested |
+| --- | --- | --- | --- | --- | --- |
+| [Air-gun tail](air-gun-minority-tail/results.md) | @antonakulov, [#5207](https://github.com/DenisSergeevitch/whales2human/pull/5207) | `analyze.py`, `recount.py` | SHA-256 mismatch | Both pass their own checks | Whole run |
+| [Buzz pairs](buzz-pair-coordination/results.md) | @antonakulov, [#5206](https://github.com/DenisSergeevitch/whales2human/pull/5206) | `analyze.py`, `recount.py` | SHA-256 mismatch | Same output as `summary.txt`, recount passes | Whole run |
+| [Two echo delays](dual-echo-dive/results.md) | @antonakulov, [#5195](https://github.com/DenisSergeevitch/whales2human/pull/5195) | `analyze.py`, `recount.py` | Wrong digest or mismatch | Same output as `summary.txt` | Whole run |
+| [Track weights](softer-faster-track-weight/results.md) | @antonakulov, [#5202](https://github.com/DenisSergeevitch/whales2human/pull/5202) | `analyze.py`, `recount.py` | `INCONCLUSIVE: tools/known-faults.csv` | Same output as `summary.txt` | Whole run |
+| [Clan packing](clan-packing-resolution-dates/results.md) | @antonakulov, [#5203](https://github.com/DenisSergeevitch/whales2human/pull/5203) | `analyze.py`, `recount.py` | `INCONCLUSIVE known-faults.csv` | Published output | Whole run by @sergey-nechaev |
+| [Minimum gap](min-ici-tempo-norm/results.md) | @antonakulov, [#5199](https://github.com/DenisSergeevitch/whales2human/pull/5199) | `analyze.py`, `recount.py` | Wrong input or checksum | Published output | Whole run by @sergey-nechaev |
+| [Arrival order](delay-order/README.md) | @weals-theater, [#4283](https://github.com/DenisSergeevitch/whales2human/pull/4283) | `delay-order` | `Check version of known-faults.csv` | Published output | Whole run by @sergey-nechaev |
+| [Pooling callers](hidden-callers/README.md) | @weals-theater, [#4407](https://github.com/DenisSergeevitch/whales2human/pull/4407) | `hidden-callers`, `cut.py` | Same | Published output | Whole run by @sergey-nechaev |
+| [Outer edge](hidden-intervals/README.md) | @weals-theater, [#4286](https://github.com/DenisSergeevitch/whales2human/pull/4286) | `hidden-intervals` | Same | Published output | Whole run by @sergey-nechaev |
+| [Joint faults](joint-order/README.md) | @weals-theater, [#4398](https://github.com/DenisSergeevitch/whales2human/pull/4398) | `joint-order`, `moves.py`, `anchors.py`, `cut.py`, `pins.py` | Same | Published output | Whole run by @sergey-nechaev |
+| [Pause exchange](pause-exchange/README.md) | @weals-theater, [#4315](https://github.com/DenisSergeevitch/whales2human/pull/4315) | `pause-exchange`, `role_order.py`, `membership.py` | Same | Published output | Whole run by @sergey-nechaev |
+| [Occupied intervals](role-intervals/README.md) | @weals-theater, [#4275](https://github.com/DenisSergeevitch/whales2human/pull/4275) | `role-intervals` | Same | Published output | Whole run by @sergey-nechaev |
+| [Compulsory delays](click-holds/README.md) | @weals-theater, [#4478](https://github.com/DenisSergeevitch/whales2human/pull/4478) | `score.py`, `mixed.py`, `check.py` | Same | Published output | Whole run by @sergey-nechaev |
+| [Third recorder](third-witness/README.md) | @weals-theater, [#4440](https://github.com/DenisSergeevitch/whales2human/pull/4440) | `witness.py`, `check.py`, `clock.py`, `clicks.py`, `wider.py` | Same | Published output | Whole run by @sergey-nechaev |
+| [Pulse loss](pulse-loss/README.md) | @weals-theater, [#4516](https://github.com/DenisSergeevitch/whales2human/pull/4516) | `fit.py`, `paths.py`, `check.py`, `edges.py` | `Wrong input version` | Published output | Whole run by @sergey-nechaev |
+| [One distance](shared-distance/README.md) | @weals-theater, [#4509](https://github.com/DenisSergeevitch/whales2human/pull/4509) | `screen.py`, `check.py`, `motion.py`, `motion_check.py`, `separation.py`, `one.py` | `Wrong input version` | Published output | Whole run by @sergey-nechaev |
+| [Fixed stretches](fixed-stretches/README.md) | @weals-theater, [#4443](https://github.com/DenisSergeevitch/whales2human/pull/4443) | `gates.py`, `check.py`, `padding.py` | `AssertionError` | Published output | Whole run by @sergey-nechaev |
+| [End swap](../theories/current/end-swap.md) | @weals-theater, [#3372](https://github.com/DenisSergeevitch/whales2human/pull/3372) | `end_swap.py` | Hash mismatch on `s06.py` | Published output | Whole run by @sergey-nechaev, one zero with another sign |
+| [Surface lead](surface-lead/README.md) | @eugeneasib, [#3599](https://github.com/DenisSergeevitch/whales2human/pull/3599) | `check.py`, `pressure.py` | `ValueError: s06.py` | Published output | Whole run by @sergey-nechaev |
+| [Quiet controls](quiet-support/README.md) | @weals-theater, [#4241](https://github.com/DenisSergeevitch/whales2human/pull/4241) | `quiet.py`, `check.py`, `index_check.py` | `Different version of experiments/inputs.sha256` | Published output | Whole run by @sergey-nechaev |
+| [Depth target](depth-target/README.md) | @weals-theater, [#4419](https://github.com/DenisSergeevitch/whales2human/pull/4419) | `run.py`, `clocks.py`, `selection.py`, `segments.py`, `overlap.py`, `timecheck.py`, `confirm.py`, `design.py` | `AssertionError` | Published output | Whole run by @sergey-nechaev |
+| [Coda in progress](coda-in-progress/README.md), `timing` and `full` stages | @yes-i-like-pina-coladas, [#3324](https://github.com/DenisSergeevitch/whales2human/pull/3324) | `fetch.py`, and `run.py` through `context.py` | `s06.py` version or checksum failed | Stops at the first missing recording | Check, NumPy stood in |
+
+"Whole run" alone is ours. For 17 studies @sergey-nechaev had the source tables and [ran the published commands](https://github.com/DenisSergeevitch/whales2human/pull/5469#pullrequestreview-6582142820) with this change: all print the published text, except one zero in `end_swap.py` that prints without its minus sign. We checked these 17 only as far as their input check and have not repeated those runs. @sergey-nechaev also found the last two studies by @weals-theater that stop, and wrote their repair. In the last row "check" means that the function which reads the shared file was run, with a placeholder for NumPy. **No field score was computed there.** The method of falling back to git was already used by @weals-theater in [separate-windows](separate-windows/readers.py).
+
+These were left unchanged.
+
+| Programs | Why |
+| --- | --- |
+| [coverage-clock](coverage-clock/README.md), [slot-coverage](slot-coverage/README.md), [separate-windows](separate-windows/readers.py), [echo-opportunities](echo-opportunities/README.md) `replay.py`, [recheck-gulf-dual-echo-images](recheck-gulf-dual-echo-images/README.md) | Their commands already take the old file from git. The direct `audit.py` and `check.py` of echo-opportunities still stop, and its page gives `replay.py` |
+| [ascent-filters](ascent-filters/README.md), ascent-loss, call-influence, motion-donor, path-check and the studies built on them | Their commands run on a copy of the old files. On the files of commit `82903f2430` the five named programs find no changed pin |
+| [width-guard](width-guard/README.md) `replay.py`, and [end-capacity](end-capacity/README.md), [isolated-dip](isolated-dip/README.md), [three-endings](three-endings/README.md) that use its reader | They stop with today's `s06.py`. Their pages pass the old checkout as an argument. Three studies pin `cohort.py` by checksum, so editing it would stop them. The six files that `cohort.py` pins pass on commit `b3bc4525` |
+
+From the repository root, Python 3.11 or newer, no packages. The test uses a throwaway repository. The other commands need a clone with history.
+
+```sh
+python3 -I -B tools/test_as_published.py
+python3 -I -B experiments/dual-echo-dive/recount.py | cmp - experiments/dual-echo-dive/summary.txt
+python3 -I -B experiments/softer-faster-track-weight/recount.py | cmp - experiments/softer-faster-track-weight/summary.txt
+python3 -I -B experiments/buzz-pair-coordination/analyze.py --no-write | cmp - experiments/buzz-pair-coordination/summary.txt
+python3 -I -B experiments/air-gun-minority-tail/recount.py
+```
+
+Expect four passing tests, no difference from the three `cmp` commands and `RECOUNT PASS`. The helper never contacts a remote. In a shallow or partial clone a program that needs an old version stops and names the git command that fetches it. A new study that pins a shared file can add its version to the list in the helper once the file changes.
+
+## T-5505 Do studies that T-3399 did not cover hang on the 12.5 ms steps?
+
+[Result](pacific-steps-later/README.md) · [plan](pacific-steps-later/plan.md) · [#5505](https://github.com/DenisSergeevitch/whales2human/pull/5505). `D` holds S02, S782M, S01 `DominicaCodas.csv`, S03 and S19A, `WORK` is a new folder outside the checkout. Needs numpy and scipy.
+
+```bash
+E=experiments/pacific-steps-later
+python3 -I $E/run.py --self-test
+python3 -I $E/run.py run "$D" "$WORK" --jobs 4
+python3 -I $E/run.py table "$WORK" "$WORK/results.csv" $E/hand.csv
+python3 -I $E/check.py "$WORK" "$WORK/results.csv"
+python3 -I $E/units.py "$WORK"
+```
+
+Expect `SELF_TEST_PASS`, then `72 studies, 71 tested (99%): class 1: 2, class 2: 0, class 3: 69, class 4: 0, not tested: 1`, `CHECK PASS`, and from `units.py` for T-4466 G4 `p >= .01 in 338`.
 
