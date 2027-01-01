@@ -74640,3 +74640,15 @@ python3 -I experiments/s429c-bottom-phase-ici-iqr-vs-depth/check.py --data-dir "
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.2107`, `p = 0.0007`), and `CHECK_PASS max_diff=2.776e-17`.
 
+### T-4123 · Within-whale bottom-phase duration vs. internal pause rate in S429C (NOT_SUPPORTED)
+
+[Result](../theories/failed/s429c-pause-rate-vs-bottom-duration.md) · [plan](s429c-pause-rate-vs-bottom-duration/plan.md) · [scorer](s429c-pause-rate-vs-bottom-duration/score.py) · [stdlib verifier](s429c-pause-rate-vs-bottom-duration/check.py). Reuses pinned `S429C` (`clall.txt`, `ListOfTagsUsed.txt`, SHA-256 verified) outside the repository; no separate license identified; local analysis only.
+
+```bash
+python3 -I experiments/s429c-pause-rate-vs-bottom-duration/score.py --self-test
+python3 -I experiments/s429c-pause-rate-vs-bottom-duration/score.py --data-dir "$D" --json-out "$D/t4123.json"
+python3 -I experiments/s429c-pause-rate-vs-bottom-duration/check.py --data-dir "$D" --score-json "$D/t4123.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0845`, `p = 0.1001`), and `CHECK_PASS max_diff=1.388e-17`.
+

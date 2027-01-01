@@ -8713,6 +8713,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @SeiOkami with Codex · [#4944](https://github.com/DenisSergeevitch/whales2human/pull/4944) · No discovery changed. [T-2986 / #4944](experiments/adeon-neighbour-day/README.md) adds a one-day neighboring signal to a local-history forecast. Brier 0.04257722 to 0.04260693 on 1,322 reused station-days in 25 blocks. Inconclusive with 12 positive Charleston Bump days against the planned minimum of 20. The 2026-12-30 UTC day-close replay excluded 30 midnight-crossing files from track and noise inputs. The same 1,322 station-days gave Brier 0.04257906 base and 0.04260917 with the one-day neighboring signal.
 
+2026-12-27 · @kviz781 · [#4123](https://github.com/DenisSergeevitch/whales2human/pull/4123) · No discovery changed and the progress bar is unchanged. [T-4123 · Within-whale bottom-phase duration vs. internal pause rate in S429C](theories/failed/s429c-pause-rate-vs-bottom-duration.md): `NOT_SUPPORTED` (`P1` `-0.0845`, `p = 0.1001`, `70` tags; `CHECK_PASS max_diff=1.388e-17`). Reused `S429C`; Stage 3, zero listener claim.
 
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4964](https://github.com/DenisSergeevitch/whales2human/pull/4964) · No discovery changed. [Pacific edge coupling](experiments/pacific-edge-coupling/README.md) had paired donors for 1 of 525 eligible date cells, below the planned coverage floor. The other-area error of 0.127 versus local 0.495 and zero 0.429 applies to one reused date.
 
