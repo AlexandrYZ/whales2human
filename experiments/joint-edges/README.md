@@ -6,6 +6,14 @@ The unit is one background group across all conditions and counterfactuals.
 One complete four-channel window is available per decision. This is an
 offline test. The last sample in the window can affect the answer.
 
+## Scope of the local follow-up
+
+The [local endpoint experiment](local/plan.md) is **development only**.
+Its [development output](local/dev.txt) is separate from the 400-group
+J2 versus H400 test reported here. No held-out results for the local
+experiment are included in this PR. The commands below reproduce the
+parent experiment and do not require the `local/` directory.
+
 ## Replay
 
 Use a clean checkout with LF line endings, CPython 3.12.7, NumPy 2.3.5
