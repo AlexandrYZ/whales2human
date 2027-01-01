@@ -2,7 +2,7 @@
 
 ## Correction, 2027-01-01: `EXPANSION` is not robust
 
-@lebedevilya with an AI agent · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM). No new analysis. The numbers are those of @antonakulov's audit [T-5203](../../experiments/clan-packing-resolution-dates/results.md) ([#5203](https://github.com/DenisSergeevitch/whales2human/pull/5203), [plan](../../experiments/clan-packing-resolution-dates/plan.md), [output](../../experiments/clan-packing-resolution-dates/summary.txt)), on the same S02 recordings.
+@lebedevilya with an AI agent · [#5467](https://github.com/DenisSergeevitch/whales2human/pull/5467). No new analysis. The numbers are those of @antonakulov's audit [T-5203](../../experiments/clan-packing-resolution-dates/results.md) ([#5203](https://github.com/DenisSergeevitch/whales2human/pull/5203), [plan](../../experiments/clan-packing-resolution-dates/plan.md), [output](../../experiments/clan-packing-resolution-dates/summary.txt)), on the same S02 recordings.
 
 T-5203 reproduced our result and then made two repairs, alone and together:
 
