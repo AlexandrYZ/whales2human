@@ -9570,6 +9570,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2027-01-01 · @TeaOwl with Codex · [#5440](https://github.com/DenisSergeevitch/whales2human/pull/5440) · No discovery changed. [T-3401 Turn ranking bounds](experiments/turn-rank-bounds/README.md) finds no within-file prior contrast in Mauritius.
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5442](https://github.com/DenisSergeevitch/whales2human/pull/5442) · No discovery changed. [T-2639 · Cross call clocks](experiments/cross-clock/README.md) confirms 23 published timestamps within 1 ms. It cannot verify dive direction or caller identity.
+2026-12-31 · @lemonleks · [#5446](https://github.com/DenisSergeevitch/whales2human/pull/5446) · The finding on air guns has a second part. [Round 355 starts of the shooting](discoveries/air-gun-starts.md) off eastern Canada the share of minutes with loud sperm whale clicks does not fall by a fifth on average, by a rule that was public before. Without one of two stations, or without the season of 2016, that is undecided. How far away the ships were is not known. Two sentences on older papers in [the first part](discoveries/air-guns.md) are mended. The progress bar is unchanged.
 
 2027-01-01 · @TeaOwl with Codex · [#5443](https://github.com/DenisSergeevitch/whales2human/pull/5443) · No discovery changed. [T-1774 Norwegian reversals](theories/current/norway-retrace.md) depended on a single comparison and remains sensitive to within-minute travel.
 
