@@ -7087,6 +7087,8 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @ivanbaluta · [#5212](https://github.com/DenisSergeevitch/whales2human/pull/5212) · No discovery changed. [T-2648 · Choosing the noise window](theories/current/select-window.md) tests a calibration rule on simulated noise only. Its advantage over ten seconds at 0.5 remains unresolved.
 
+2027-01-01 · @ivanbaluta · [#5474](https://github.com/DenisSergeevitch/whales2human/pull/5474) · No discovery changed. [T-2648 · Fitting a residual scale cutoff with a fixed alternative](theories/failed/fit-scale.md) tested synthetic calibration only. The fitted rule beat the upper weight but missed the 0.01% RMSE target against the constant. The sign of that smaller difference remains unresolved. No click matches or listener outcomes were measured.
+
 2026-12-31 · @ivanbaluta · [#5222](https://github.com/DenisSergeevitch/whales2human/pull/5222) · No discovery changed. [T-2648 · Matching the RMS gap to the earlier false switch rate](theories/failed/rms-window.md) improved simulated calibration over the previous rule but lost to ten seconds. No field or listener test.
 
 2026-12-31 · @ivanbaluta · [#5238](https://github.com/DenisSergeevitch/whales2human/pull/5238) · No discovery changed. [T-2648 · Agreement between two directions](theories/current/split-direction.md) left the improvement over RMS alone unresolved on simulated noise. No click or listener test.
