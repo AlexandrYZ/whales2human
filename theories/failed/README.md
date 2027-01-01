@@ -48,6 +48,8 @@
 
 [T-2648 · Changing the direction of a noise shift](shift-direction.md) · [#5219](https://github.com/DenisSergeevitch/whales2human/pull/5219) · @ivanbaluta. At a fixed shift length, random directions raised RMSE 2.07% above ten seconds. Equal shifts on all axes still helped on the same records. The absolute mean of three signed differences can be small when the differences point in opposite directions.
 
+[T-2648 · Fitting a residual scale cutoff with a fixed alternative](fit-scale.md) · [#5474](https://github.com/DenisSergeevitch/whales2human/pull/5474) · @ivanbaluta. The fitted rule beat the upper weight but missed the 0.01% RMSE target against the constant. The sign of that smaller difference remains unresolved. Keep the constant for this test range and stop the cutoff search.
+
 [T-4240 · Every positive fixed copying weight lost on seven reused dates](copy-weight.md)
 
 [T-4240 · Estimating the first coda’s ending helped less than weighting five for the other role](unfinished-count.md)
