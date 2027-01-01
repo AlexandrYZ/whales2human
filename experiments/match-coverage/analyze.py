@@ -39,7 +39,8 @@ def reconstruct(path):
             lookup[c.row] = c
             tracks[rec, c.role].append((ticks(c.start), ticks(c.end) if math.isfinite(c.end) else math.inf))
     for o in scored:
-        o['features'] += audit.type_flags(o)
+        if len(o['features']) != 15:
+            raise ValueError('Expected 13 history features plus two existing shape flags')
         a, p = lookup[o['rows'][3]], lookup[o['rows'][1]]
         o.update(a=a.row, p=p.row, x=o['rows'][-1], role=p.role,
                  u=ticks(a.end), decision=ticks(o['t']), target=ticks(lookup[o['rows'][-1]].start))
@@ -135,6 +136,7 @@ def analyze(rows, tracks):
         for o in sorted(rows, key=lambda v: (v['a'], v['p'], v['x']))).encode()).hexdigest()
     return dict(primary=primary, distinct_target_fixed_fits=unique, proposed=len(grid)+sum(rejected.values()),
                 candidates=len(grid), rejected=rejected, minimum=lo, maximum=hi,
+                positive_candidates=[r for r in trials if r['gain'] > 0],
                 positive=sum(r['gain'] > 0 for r in trials),
                 negative=sum(r['gain'] < 0 for r in trials), wrong_role=wrong,
                 verdict='SIGN NOT ROBUST' if lo['gain'] < 0 < hi['gain'] else 'NO ONE-START REVERSAL FOUND',
@@ -163,6 +165,7 @@ def main():
     args = parser.parse_args()
     synthetic()
     ops, tracks, log = reconstruct(args.s01)
+    print('S01 SHA256', parent.sha256(args.s01))
     print(log, end='')
     result = analyze(forecasts(ops), tracks)
     print(json.dumps(result, indent=2, sort_keys=True))

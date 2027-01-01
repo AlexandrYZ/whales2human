@@ -1,5 +1,7 @@
 # Reproduce the findings
 
+[T-5436 · Fixed-score return coverage](match-coverage/README.md) · [Plan](match-coverage/plan.md) · [#5436](https://github.com/DenisSergeevitch/whales2human/pull/5436). With the pinned external S01 dialogue CSV, run `python -I experiments/match-coverage/analyze.py ../sperm-whale-dialogues.csv` and `python -I experiments/match-coverage/check.py ../sperm-whale-dialogues.csv`. Expect 598 scores, 593 admissible one-start inserts, three sign reversals and `CHECK OK`. Synthetic outcome sensitivity only; the T-380 failed prediction is preserved.
+
 [T-5072 · Count versus prior movement](still-rank/README.md) · [#5246](https://github.com/DenisSergeevitch/whales2human/pull/5246) · [Plan](still-rank/plan.md) · [Scores](still-rank/result.txt)
 
 [T-5203, T-4561 timing and date audit](clan-packing-resolution-dates/results.md), [plan](clan-packing-resolution-dates/plan.md), [output](clan-packing-resolution-dates/summary.txt). With S02 under WHALES_DATA_DIR run `python3 -I experiments/clan-packing-resolution-dates/analyze.py` and `python3 -I experiments/clan-packing-resolution-dates/recount.py`. Both reproduce EXPANSION and give joint FAIL (+0.6786, p = 0.1095).
