@@ -181,6 +181,13 @@ calls behind the gain shared readings.
 
 **Most of the Norwegian pairs were not shown to be together.** Of nine only one, 241, has good evidence of having been close. Four were some 5 to 54 km apart at times, and for four nobody knows ([T-401](../failed/norway-pair-separation.md)). A miss on the other eight says little about listening. No page shows that a listener heard the sound. At best its own tag shows that the sound arrived. On the two 2017 pairs, [nine of 218 warnings](../../experiments/buzz-receipt/README.md) came too soon for both seconds of the buzz cue under a 1 km error allowance per position. None of the 18 delayed search endings was ruled out at its own deadline.
 
+**Even pair 241 may be close at one time and far apart later.**
+At 100 m of position error per whale, the [mapped tracks](../../experiments/horizontal-gap/README.md)
+put them at most 591 m apart horizontally at the end of the first sonar
+session and at least 1,528 m at the end of the third. The actual accuracy
+is unknown. Dive positions alone allowed a constant gap at 3 m/s per
+whale. Check positions at the calls themselves (@ivanbaluta, [#4412](https://github.com/DenisSergeevitch/whales2human/pull/4412)).
+
 **Which tag starts a feeding buzz?** With restored marks the update
 beats shared context on three of four pairs. An [exploratory replay](../../experiments/buzz-side/training.md)
 finds the third win sensitive to both training minutes and the set of dives scored.
