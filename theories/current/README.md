@@ -261,6 +261,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Two shifts on the same histories](shared-histories.md) · [#5250](https://github.com/DenisSergeevitch/whales2human/pull/5250) · @ivanbaluta. The difference persisted when membership stayed fixed. Allowing each shift its own eligible histories increased it. At 0.50 test whether dropping helps more on histories newly above the RMS threshold than on those passing twice.
 
+[T-2648 · Matching histories above 0.580 on their current RMS gap](rms-paired.md) · [#5464](https://github.com/DenisSergeevitch/whales2human/pull/5464) · @ivanbaluta. At matched gaps the constant did better relative to the upper weight for crossings. The upper weight won for histories that stayed high. The winner for crossings was unresolved. Test the tighter match as the primary comparison on new histories.
+
 [T-2648 · Three frozen rules at a shift of 0.45](shift-transfer.md) · [#5335](https://github.com/DenisSergeevitch/whales2human/pull/5335) · @ivanbaluta. The full gain was unresolved at 0.45. The simplified rule lowered RMSE by 0.0242% against the frozen constant. Compare with a constant trained at 0.45.
 
 [T-2648 · Crossing the RMS threshold](rms-entry.md) · [#5290](https://github.com/DenisSergeevitch/whales2human/pull/5290) · @ivanbaluta. At 0.50 dropping older noise helped more among new qualifiers. Their current gaps were also smaller. Test whether the current gap alone can guide the choice of weight without a second version of each history.

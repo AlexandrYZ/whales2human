@@ -7021,6 +7021,8 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @ivanbaluta · [#5250](https://github.com/DenisSergeevitch/whales2human/pull/5250) · No discovery changed. [T-2648 · Two shifts on the same histories](theories/current/shared-histories.md) showed that the change in calibration error persisted on common histories and grew under separate selection. No click or listener test.
 
+2027-01-01 · @ivanbaluta · [#5464](https://github.com/DenisSergeevitch/whales2human/pull/5464) · No discovery changed. [T-2648 · Matching histories above 0.580 on their current RMS gap](theories/current/rms-paired.md) tested synthetic calibration only. At matched gaps the constant did better relative to the upper weight for crossings. The upper weight won for histories that stayed high. The winner for crossings was unresolved. No click matches or listener outcomes were measured.
+
 2026-12-31 · @ivanbaluta · [#5335](https://github.com/DenisSergeevitch/whales2human/pull/5335) · No discovery changed. [T-2648 · Three frozen rules at a shift of 0.45](theories/current/shift-transfer.md) tested synthetic noise calibration. The full gain was unresolved at 0.45. The simplified rule lowered RMSE by 0.0242% against the frozen constant. No clicks or listener outcomes were tested.
 
 2027-01-01 · @ivanbaluta · [#5460](https://github.com/DenisSergeevitch/whales2human/pull/5460) · No discovery changed. [T-2648 · Testing the midpoint at a shift of 0.50](theories/failed/half-transfer.md) tested synthetic calibration only. The midpoint retained 34.95% of the full gain at 0.50. Both rules beat the constant, but the midpoint missed the 90% target in all 30 exclusions. No click matches or listener outcomes were measured.
