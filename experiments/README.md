@@ -71505,6 +71505,19 @@ Expect `SELF_TEST_PASS`, `verdict: "EXPLORATORY_SIGNAL"` (`P1` `0.2436`, `p = 0.
 
 [Result](../theories/failed/wearer-5r1-shape.md) · [plan](recheck-wearer-5r1-shape/plan.md) · [scorer](recheck-wearer-5r1-shape/score.py) · [independent recount](recheck-wearer-5r1-shape/check.py). In reused S19A data, 93 adjacent wearer pairs were slightly farther apart in shape than the same pairs under a within-minute bout shuffle.
 
+### T-4815 · Elapsed time between qualifying deep segments vs. next-segment duration (S429C) (NOT_SUPPORTED)
+
+- [Theory note](../theories/failed/s429c-seg-elapsed-gap-vs-next-dur.md) · [Frozen plan](s429c-seg-elapsed-gap-vs-next-dur/plan.md) · [Score](s429c-seg-elapsed-gap-vs-next-dur/score.py) · [Independent check](s429c-seg-elapsed-gap-vs-next-dur/check.py) · [PR #4815](https://github.com/DenisSergeevitch/whales2human/pull/4815)
+
+```bash
+D=$(mktemp -d)
+python3 experiments/s429c-seg-elapsed-gap-vs-next-dur/score.py --self-test
+python3 experiments/s429c-seg-elapsed-gap-vs-next-dur/score.py --data-dir "$DATA_DIR" --json-out "$D/s429c-seg-elapsed-gap-vs-next-dur.json"
+python3 experiments/s429c-seg-elapsed-gap-vs-next-dur/check.py --data-dir "$DATA_DIR" --json-in "$D/s429c-seg-elapsed-gap-vs-next-dur.json"
+```
+
+Expect: `NOT_SUPPORTED`, `P1=0.0366` (`p=0.3725`, `86` units, `1024` items), `CHECK_PASS max_diff=2.776e-17`.
+
 ### T-4767 · Elapsed time between consecutive qualifying deep segments vs. next-segment median ICI (S429C) (NOT_SUPPORTED)
 
 - [Theory note](../theories/failed/s429c-seg-elapsed-gap-vs-next-ici-med.md) · [Frozen plan](s429c-seg-elapsed-gap-vs-next-ici-med/plan.md) · [Score](s429c-seg-elapsed-gap-vs-next-ici-med/score.py) · [Independent check](s429c-seg-elapsed-gap-vs-next-ici-med/check.py) · [PR #4767](https://github.com/DenisSergeevitch/whales2human/pull/4767)
