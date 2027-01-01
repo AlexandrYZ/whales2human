@@ -9777,3 +9777,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @eugeneasib with OpenAI Codex · [#5497](https://github.com/DenisSergeevitch/whales2human/pull/5497) · [T-5497](experiments/w2h50-m26/README.md) · Scientific assessment remains unchanged because the six encounters are reused, ascent counts are sparse, and descriptive proportion differences do not measure predictive log-loss gain or establish causality. <!-- w2h50-M26 -->
 
+2027-01-01 · @eugeneasib with OpenAI Codex · [#5499](https://github.com/DenisSergeevitch/whales2human/pull/5499) · [T-5499](experiments/w2h50-m28/README.md) · The sensitivity analysis sharpens the known synthetic selection failure without independent observations or empirical calibration of dependence. The field hypothesis remains unresolved. <!-- w2h50-M28 -->
+
