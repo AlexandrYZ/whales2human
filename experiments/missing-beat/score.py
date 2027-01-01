@@ -163,12 +163,31 @@ def summarize(site, daily):
                 )
 
 
+def held_starts(path, site):
+    with path.open() as f:
+        return {
+            Path(r["path"]).name.split(".")[1]
+            for r in csv.DictReader(f)
+            if r["split"] == "held" and (site == "NEC" or "/AMAR384." in r["path"])
+        }
+
+
 def main(out):
+    manifests = {
+        "adeon-coupling-files.csv": HERE.parent / "adeon-coupling-files.csv",
+        "aeon-coupling-files.csv": out / "aeon-coupling-files.csv",
+    }
     for line in (HERE / "inputs.sha256").read_text().splitlines():
         digest, name = line.split()
         path = (out if name.endswith(".parquet") else TABLES) / name
+        path = manifests.get(name, path)
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"wrong version of {name}")
+    held = {
+        "BLE": held_starts(manifests["adeon-coupling-files.csv"], "BLE"),
+        "NEC": held_starts(manifests["aeon-coupling-files.csv"], "NEC"),
+    }
+    excluded = {site: {t[:8] for t in starts} for site, starts in held.items()}
     with (out / "cases.csv").open("w") as cases, (out / "days.csv").open("w") as days:
         writer = csv.writer(cases, lineterminator="\n")
         writer.writerow(
@@ -195,16 +214,26 @@ def main(out):
             ("NEC", ["2022", "2023", "2024"]),
         ]:
             daily = defaultdict(lambda: np.zeros(4, dtype=int))
+            screened = set()
             for name in names:
                 counts = Counter()
                 keep = screen(name, counts)
+                screened.update(keep)
+                keep = {
+                    t: tracks
+                    for t, tracks in keep.items()
+                    if t[:8] not in excluded[site]
+                }
+                counts["retained_files"] = len(keep)
+                counts["retained_tracks"] = sum(map(len, keep.values()))
                 clicks = duckdb.execute(
                     """
                     SELECT recording, whale, second, bearing FROM read_parquet(?)
-                    WHERE whale >= 0 AND NOT echo AND bearing IS NOT NULL AND second IS NOT NULL
+                    WHERE recording IN (SELECT unnest(?))
+                      AND whale >= 0 AND NOT echo AND bearing IS NOT NULL AND second IS NOT NULL
                     ORDER BY recording, second
                 """,
-                    [str(out / (name + ".parquet"))],
+                    [str(out / (name + ".parquet")), sorted(keep)],
                 ).fetchall()
                 for rec, group in groupby(clicks, key=lambda x: x[0]):
                     if rec not in keep:
@@ -219,9 +248,43 @@ def main(out):
                         daily[name, rec[:8], deg, kind] += [1, *hits]
                 del clicks
                 print(name, dict(counts))
+            matched = screened & held[site]
+            print(
+                site,
+                "held matches",
+                len(matched),
+                "dates",
+                len({t[:8] for t in matched}),
+                "excluded files",
+                sum(t[:8] in excluded[site] for t in screened),
+            )
             for key in sorted(daily):
                 dates.writerow((site, *key, *daily[key]))
             summarize(site, daily)
+
+    # No gap spans two recordings. Removing whole dates must leave every
+    # other daily total unchanged, including misses and both angles.
+    with (HERE / "days.csv").open() as archive, (out / "days.csv").open() as replay:
+        original = list(csv.DictReader(archive))
+        expected = [r for r in original if r["day"] not in excluded[r["site"]]]
+        if list(csv.DictReader(replay)) != expected:
+            raise ValueError("retained counts differ from the exploratory daily table")
+    for site in held:
+        removed = [
+            r for r in original if r["site"] == site and r["day"] in excluded[site]
+        ]
+        doubles = sum(
+            int(r["n"])
+            for r in removed
+            if r["degrees"] == "20" and r["kind"] == "double"
+        )
+        print(
+            site,
+            "excluded scoring dates",
+            len({r["day"] for r in removed}),
+            "doubles",
+            doubles,
+        )
 
 
 if __name__ == "__main__":

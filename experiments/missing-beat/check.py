@@ -14,6 +14,22 @@ db.execute(
     "CREATE TABLE reported AS SELECT * FROM read_csv_auto(?)", [str(data / "cases.csv")]
 )
 
+# Rebuild site-specific exclusions from the two manifests in SQL.
+db.execute(
+    """
+    CREATE TEMP TABLE reserved AS
+    SELECT 'BLE' site, left(split_part(parse_filename(path), '.', 2), 8) AS day
+    FROM read_csv_auto(?) WHERE split='held' AND site='BLE' AND dep=3
+    UNION
+    SELECT 'NEC', left(split_part(parse_filename(path), '.', 2), 8)
+    FROM read_csv_auto(?) WHERE split='held'
+""",
+    [
+        str(tables.parent / "adeon-coupling-files.csv"),
+        str(data / "aeon-coupling-files.csv"),
+    ],
+)
+
 for name in ["BLE2018-384", "2022", "2023", "2024"]:
     for table in ["days", "recordings", "slow", "whales"]:
         path = (
@@ -34,10 +50,11 @@ for name in ["BLE2018-384", "2022", "2023", "2024"]:
           AND recording NOT IN (SELECT recording FROM slow)
           AND left(recording, 8) IN (
               SELECT day::varchar FROM days WHERE kind='sperm' AND recorder=?)
+          AND left(recording, 8) NOT IN (SELECT day FROM reserved WHERE site=?)
           AND fit >= 70 AND steady >= 60 AND uneven >= 0.5 AND uneven < 10
         QUALIFY count(DISTINCT whale) OVER (PARTITION BY recording) >= 2
     """,
-        [name],
+        [name, "BLE" if name == "BLE2018-384" else "NEC"],
     )
     # Use decimal sample units and a binned temporal join. A mark in the
     # two seconds on either side can be in this bin or a neighbouring bin.
@@ -122,6 +139,11 @@ print(
     WITH sequences AS (
         SELECT filename, recording, list(second ORDER BY second) times
         FROM all_marks WHERE whale>=0 AND NOT echo
+          AND NOT EXISTS (
+              SELECT 1 FROM reserved
+              WHERE day=left(recording,8)
+                AND site=if(filename LIKE '%BLE2018-384.parquet','BLE','NEC')
+          )
         GROUP BY 1,2 HAVING count(*)>=4
     )
     SELECT count(*), count(DISTINCT times) FROM sequences

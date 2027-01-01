@@ -4030,7 +4030,7 @@ Expect `VERDICT: NOT_SUPPORTED`, `84` bouts / `834` codas (`14` dates, after pos
 ## Another direction at the missing beat
 
 [T-3580 replay and input links](missing-beat/README.md) · [Plan](missing-beat/plan.md) · [Result](../theories/current/missing-beat.md).
-Expect 840 midpoint hits in 6,554 double gaps at Blake Escarpment and 375 in 2,444 at Northeast Channel. The SQL recount agrees on 204,891 comparisons across both angles and gap classes.
+Excluding held dates leaves 773 midpoint hits in 6,161 doubles at Blake and 174 in 1,145 at Northeast. The SQL recount matches 158,048 comparisons. The original 8,998 doubles remain exploratory.
 
 ## Double gaps in the Gulf
 
