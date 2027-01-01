@@ -99,3 +99,41 @@ This is a retrospective archive check on the same device as the
 concurrent recordings together. No whale assignment, silence inference
 or behavior test. Neither file times nor these levels establish which
 whales could hear a cue for [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062).
+
+## HI01 did not share the rise
+
+1 January 2027 · [#5451](https://github.com/DenisSergeevitch/whales2human/pull/5451) · @ignatnikitenko with OpenAI Codex · [Plan](../../experiments/hi03-noise/stations.md) at `7504e0372`
+
+On 31 January 2019, a detector using 8–20 kHz would face an estimated
+8.916 dB rise at HI03 and only 0.187 dB at HI01. **Check each recorder
+separately before adjusting thresholds.** The shared 3 dB prediction
+failed in all three bands at HI01. HI03 cleared it even on the least
+favorable pairing. These are changes in digital levels within each
+recorder. We have no detection trials here.
+
+| Band (kHz) | HI03 change (pair range), dB | HI01 change (pair range), dB | HI03 minus HI01 change | Median frame changes HI03 / HI01 |
+| --- | --- | --- | ---: | --- |
+| 0.1–1 | +16.189 (14.776 to 17.601) | −2.830 (−5.022 to −0.639) | 19.019 | +20.748 / −3.553 |
+| 1–8 | +9.737 (9.212 to 10.263) | −1.741 (−2.593 to −0.888) | 11.478 | +14.630 / −3.017 |
+| 8–20 | +8.916 (7.990 to 9.841) | +0.187 (0.004 to 0.370) | 8.728 | +13.842 / +0.220 |
+
+Each range spans the four ways to choose one early and one late
+window. For example, HI01 at 8–20 kHz went from −80.258 and −80.211
+to −80.207 and −79.888 dB relative to full scale. Even the largest
+increase is only 0.370 dB. All eight ten-second windows decoded.
+The four HI03 windows revisit the [review](../../experiments/hi03-noise/review.md)
+on the same episode. Our levels differ from its rounded readings by
+up to 0.32 dB using whole-second starts. The reason is unresolved.
+
+Both NOAA and US Navy [S5316H](../../SOURCES.md#s5316h-sanctsound-hawaii)
+stations use nominal file clocks. Unknown drift, local sound sources
+and different instrument responses limit this comparison. A regional
+event could affect sites unequally or at different times. To distinguish
+an HI03 equipment change from local noise, check a calibrated recorder
+beside HI03 and gain logs across the transition.
+
+Run `python3 -I experiments/hi03-noise/stations.py` with the replay
+dependencies above and network access. The [script](../../experiments/hi03-noise/stations.py)
+checks SHA-256 of the four concatenated little-endian float64 windows
+per station, recomputes power with both FFT signs and checks mean
+change against the four pair differences. No manual steps.

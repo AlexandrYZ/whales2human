@@ -9605,3 +9605,4 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5448](https://github.com/DenisSergeevitch/whales2human/pull/5448) · No discovery changed. [SB02](experiments/sb02-pcm/README.md) lacked exact repeats at the tested lengths. Continuity remains open.
 
+2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5451](https://github.com/DenisSergeevitch/whales2human/pull/5451) · No discovery changed. The [HI01 comparison](theories/failed/hi03-noise.md#hi01-did-not-share-the-rise) limits a noise warning to one observed station and episode. No behavioral test.
