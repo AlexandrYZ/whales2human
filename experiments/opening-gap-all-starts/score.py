@@ -5,6 +5,10 @@
   python3 -I score.py --data-dir DIR        writes results.json beside this file
 
 DIR holds S01/ S02/ S03/ S782M/ S19A/. Standard library only.
+
+Note of 1 January 2027, settled while coding and before any run on the data: plan.md says both that 0 means
+no gap and that a click under 1 ms after the one before is not a click. In S01 and S19A a 0 that stands before
+a further gap is therefore a click entered twice and is added up; only a 0 with nothing after it is unused.
 """
 import argparse, csv, datetime, hashlib, json, math, random, re, statistics, tempfile
 from collections import Counter, defaultdict
