@@ -17,7 +17,7 @@ Click-count test, 13 dates each time. Tests, seeds and limits are those of the p
 | Published, as planned | 1,246 | +0.0032 | −0.0013 to +0.0172 | .112 | .104 | .274 | invariant |
 | Without 25 codas after the tag of `sw106a` came off | 1,221 | +0.0032 | −0.0012 to +0.0178 | .056 | .051 | .084 | invariant |
 | The same, without the 51 codas that two tags both credit to their wearer | 1,170 | +0.0035 | +0.0007 to +0.0189 | .038 | .036 | .053 | borderline |
-| All nine repairs that [try_faults.py](../../tools/try-faults.md) can make | 1,181 | +0.0046 | +0.0009 to +0.0213 | .048 | .039 | .058 | borderline |
+| All nine repairs that [try_faults.py](../../tools/try-faults.md) can make | 1,181 | +0.0046 | +0.0009 to +0.0213 | .048 | .03846 | .058 | borderline |
 
 The tempo and coda-type tests are neither detected nor borderline in any row. The [faults](../../tools/known-faults.md) were found by the people named in that list.
 
