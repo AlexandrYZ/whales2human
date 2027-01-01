@@ -1,6 +1,7 @@
 """Checks rerun.py on a small made-up repository, and that it and our three audits leave folders alone that they did not make. Run from
 anywhere: python3 tools/test_rerun.py [--unfenced]"""
 import csv
+import functools
 import hashlib
 import json
 import os
@@ -37,6 +38,10 @@ PROGRAMS = {
     "pool.py": "import sys\nfrom multiprocessing import Pool\ndef last(f): return open(f).read().split()[-1]\n"
                "if __name__=='__main__':\n    with Pool(1) as p: print(p.map(last,[sys.argv[1]]))\n",
     "broken.py": "import sys\nprint(open(sys.argv[1]).read())\nraise ValueError('always')\n",
+    # give up without an error text of Python: at once, after they have printed something, and on the corrected file only. The last is a check that prints nothing
+    "quiet.py": "import sys\nopen(sys.argv[1]).read()\nsys.exit('missing input')\n",
+    "half.py": "import sys\nprint(len(open(sys.argv[1]).readlines()),'lines')\nsys.exit('missing input')\n",
+    "check.py": "import sys\nif '4.0' in open(sys.argv[1]).read(): sys.exit('another table')\n",
     # the same in every run, but in another order or under another name
     "sets.py": "import sys\nopen(sys.argv[1]).read()\nfor w in set('one two three four five six seven eight nine ten'.split()): print(w)\n",
     "temp.py": "import sys,tempfile\nopen(sys.argv[1]).read()\nd=tempfile.mkdtemp()\nopen(d+'/a.txt','w').write('the same')\n",
@@ -67,15 +72,19 @@ PROGRAMS = {
     # reads a file of an earlier commit with git and the list of files. git notes something for itself, and knows no remote and no branch of the reader
     "older.py": "import subprocess,sys\nopen(sys.argv[1]).read()\nask=lambda *a: subprocess.run(['git',*a],capture_output=True,text=True).stdout\n"
                 "print(ask('show','HEAD~1:older.txt'),len(ask('ls-files').split()),'files',ask('update-index','--refresh'),ask('remote','-v'),ask('for-each-ref'))\n",
-    # looks for the settings of the checkout beside the objects that its copy borrows
-    "settings.py": "import sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\nlent=Path('.git/objects/info/alternates').read_text().splitlines()[0]\n"
-                   "try: print(Path(lent).with_name('config').read_text())\nexcept OSError: print('closed')\n",
+    # looks for an object that only the git of the reader holds, by its name with git, in the folder where it lies, and in the list of that folder
+    "private.py": "import subprocess,sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\nname,lent=sys.argv[2:]\n"
+                  "print('git:',subprocess.run(['git','cat-file','blob',name],capture_output=True,text=True).stdout or 'none')\n"
+                  "for look in (lambda: Path(lent,name[:2],name[2:]).read_bytes(), lambda: list(Path(lent).iterdir())):\n"
+                  "    try: print('found',len(look()))\n    except OSError: print('closed')\n",
+    # and for the settings of the checkout
+    "settings.py": "import sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\ntry: print(Path(sys.argv[2]).read_text())\nexcept OSError: print('closed')\n",
     "leak.py": "import sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\ntry: Path(sys.argv[1]).write_text('spoiled'); print('wrote')\nexcept OSError: print('kept')\n",
 }
 PAGE = """# Page
 ```sh
 D=/path/to/inputs
-""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py", "folder.py", "handed.py", "alone.py", "own.py", "links.py", "over.py", "keys.py", "capital.py")) + """
+""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py", "folder.py", "handed.py", "alone.py", "own.py", "links.py", "over.py", "keys.py", "capital.py", "private.py", "settings.py")) + """
 python3 experiments/other.py "$D/b.txt"
 python3 experiments/folder.py S09
 python3 experiments/handed.py experiments/load9.py "$D/a.txt"
@@ -84,6 +93,8 @@ python3 experiments/make.py "$D/a.txt" /tmp/made.txt
 python3 experiments/use.py /tmp/made.txt
 python3 experiments/slow.py "$D/a.txt" | python3 experiments/after.py
 python3 experiments/keys.py "$D/a.txt" KEYCHAIN
+python3 experiments/private.py "$D/a.txt" PRIVATE LENT
+python3 experiments/settings.py "$D/a.txt" SETTINGS
 python3 experiments/links.py "$D/a.txt" SECRET
 python3 experiments/over.py "$D/a.txt" > /tmp/link.txt
 ```
@@ -95,7 +106,10 @@ python3 experiments/capital.py "$D/a.txt"
 EXPECT = {"mean.py": "differs", "pinned.py": "differs", "pinned2.py": "differs", "sized.py": "differs", "count.py": "same", "other.py": "not read", "chance.py": "same",
           "make.py": "differs", "use.py": "differs", "stops.py": "stops", "pool.py": "differs", "broken.py": "error", "leak.py": "same", "sets.py": "same", "temp.py": "same", "deep.py": "error", "folder.py": "differs",
           "pins.py": "differs", "load9.py": "differs", "bypath.py": "differs", "handed.py": "differs", "own.py": "differs",
-          "slow.py": "too slow", "after.py": "too slow", "links.py": "same", "over.py": "differs", "keys.py": "same", "older.py": "same", "settings.py": "same"}
+          "slow.py": "too slow", "after.py": "too slow", "links.py": "same", "over.py": "differs", "keys.py": "same", "older.py": "same", "private.py": "same", "settings.py": "same",
+          "quiet.py": "error", "half.py": "same", "check.py": "stops"}
+DRAFT = "a made-up plan\n"                                         # a file of a branch that was never published, and the name that git gives to it
+PRIVATE = hashlib.sha1(f"blob {len(DRAFT)}\0{DRAFT}".encode()).hexdigest()
 
 
 @contextmanager
@@ -132,7 +146,9 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
         (repo / "experiments" / n).write_text(s)
     (repo / "experiments/pins.sha256").write_text(f"{HASH}  S09/a.txt\n")
     (home / "secret.txt").write_text("a made-up secret\n")         # no program may see it
-    (repo / "page.md").write_text(PAGE.replace("SECRET", str(home / "secret.txt")).replace("KEYCHAIN", str(chain)))
+    lent = t / "lent"                                              # the checkout borrows its objects from a folder outside the home
+    words = {"SECRET": home / "secret.txt", "KEYCHAIN": chain, "PRIVATE": PRIVATE, "LENT": lent, "SETTINGS": repo / ".git/config"}
+    (repo / "page.md").write_text(functools.reduce(lambda text, k: text.replace(k, str(words[k])), words, PAGE))
     (inputs / "a.txt").write_text(GOOD)
     (inputs / "b.txt").write_text(OTHER)
     alike = (inputs / "A.TXT").exists()                            # are names that differ only in capitals one file here?
@@ -147,6 +163,13 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
         subprocess.run(git + c, cwd=repo, check=True)
     (repo / "older.txt").write_text("as it is")
     subprocess.run(git + ["commit", "-qam", "x"], cwd=repo, check=True)
+    (repo / "draft.txt").write_text(DRAFT)
+    for c in (["switch", "-qc", "draft"], ["add", "-A"], ["commit", "-qm", "x"], ["switch", "-q", "-"]):
+        subprocess.run(git + c, cwd=repo, check=True)
+    (repo / ".git/objects").rename(lent)
+    (repo / ".git/objects/info").mkdir(parents=True)
+    (repo / ".git/objects/info/alternates").write_text(f"{lent}\n")
+    assert subprocess.run(git + ["cat-file", "blob", PRIVATE], cwd=repo, capture_output=True, text=True).stdout == DRAFT and (lent / PRIVATE[:2] / PRIVATE[2:]).is_file()
     start = lambda *a: subprocess.run([sys.executable, *map(str, a)], cwd=repo, capture_output=True, text=True, env={**os.environ, "HOME": str(home)})
     run = lambda *a: start(TOOL, *a)
     for fix in (f"fixed={fixed}", f"nothing={nothing}"):           # the second is added to the runs of the first
@@ -159,7 +182,7 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
             (t / "work/nothing.hashes").write_text('{"')
         r = run("run", str(t / "work"), str(inputs), fix, "--jobs", "2", "--limit", "12", *sys.argv[1:])
     assert r.returncode == 0, r.stdout + r.stderr
-    run("table", str(t / "work"), "fixed", str(t / "f.csv"))
+    first = run("table", str(t / "work"), "fixed", str(t / "f.csv")).stdout.split("\n")[0]
     run("table", str(t / "work"), "nothing", str(t / "n.csv"))
     now = {Path(x["program"]).name: x for x in csv.DictReader(open(t / "f.csv"))}
     wrong = {n: (now.get(n, {}).get("result"), e) for n, e in EXPECT.items() if now.get(n, {}).get("result") != e}
@@ -172,15 +195,21 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
     assert (inputs / "a.txt").read_text() == GOOD and (fixed / "a.txt").read_text() == FIXED
     assert (home / "secret.txt").read_text() == "a made-up secret\n", "written through a link"
     printed = [f.read_text() for f in (t / "work/runs").iterdir()]
-    older = [r["out"] for x in map(json.loads, printed) for s, r in zip(x["steps"], x["passes"]["fixed"]) if s["program"] == "experiments/older.py"]
+    said = {s["program"]: r["out"] for x in map(json.loads, printed) for s, r in zip(x["steps"], x["passes"].get("fixed", ()))}
     count = len([f for f in (t / "work/repo").rglob("*") if f.is_file() and ".git" not in f.parts])
-    assert len(older) == 1 and older[0].split() == ["as", "it", "was", str(count), "files"], older
+    assert said["experiments/older.py"].split() == ["as", "it", "was", str(count), "files"], said["experiments/older.py"]
+    assert said["experiments/private.py"].startswith("git: none"), "git finds what was never published"
+    for d in ("repo", "w0/repo", "w1/repo"):                       # the copies borrow their objects from WORK, not from the reader
+        assert Path((t / "work" / d / ".git/objects/info/alternates").read_text().strip()).is_relative_to(t / "work/history"), d
     if "--unfenced" not in sys.argv:
+        assert said["experiments/private.py"].split("\n", 1)[1] == "closed\nclosed\n" and said["experiments/settings.py"] == "closed\n", said
         assert not [x for x in printed if "a made-up secret" in x], "read through a link"
         assert not [x for x in printed if "a made-up password" in x], "read from a keychain"
         assert not [x for x in printed if "made-up-token" in x], "read from the settings of the checkout"
     assert "+mean 2.3" in run("show", str(t / "work"), "fixed", "mean").stdout
     assert now["own.py"]["note"].startswith("partly tested: S09_NEW"), now["own.py"]
+    assert now["half.py"]["note"] == "partly tested: ends with 1 on the published files: missing input" and now["check.py"]["note"] == "another table", now
+    assert first.endswith(f"; {sum(x['note'].startswith('partly tested') for x in now.values())} only partly tested"), first
     def result(name, program):
         run("table", str(t / "work"), name, str(t / "l.csv"))
         return [x["result"] for x in csv.DictReader(open(t / "l.csv")) if x["program"].endswith(program)]
@@ -199,6 +228,12 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
     found, _, alone = run("list", "--reads", "S09").stdout.partition("no command in a page")
     names = {w for w in PROGRAMS if f"experiments/{w} " in found}
     assert names == {"pins.py", "load9.py", "bypath.py", "handed.py", "folder.py", "own.py"} and "experiments/alone.py" in alone, (names, alone)
+    if "--unfenced" not in sys.argv:                               # the git of a checkout that lies outside the home is closed too
+        r = subprocess.run([sys.executable, TOOL, "run", t / "outside", inputs, f"fixed={fixed}", "--only", "links", "--limit", "12"], cwd=repo,
+                           capture_output=True, text=True, env={**os.environ, "HOME": str(nothing)})
+        x = json.loads((t / "outside/runs/0000.json").read_text())
+        there = {s["program"]: r["out"] for s, r in zip(x["steps"], x["passes"]["fixed"])}
+        assert all(there[p] == said[p] for p in ("experiments/private.py", "experiments/settings.py")) and "a made-up secret" in there["experiments/links.py"], there
     bad = t / "bad"
     bad.mkdir()
     (bad / "typo.txt").write_text("")

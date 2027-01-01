@@ -5,8 +5,8 @@
   python3 experiments/s19a-rows/replay.py ORIGINALS WORK --lot 40 --seed 1                 40 commands by lot: do they still do what the list says?
 
 ORIGINALS holds the published input files under any names. names.csv knows them by SHA-256 and says which source they belong to.
-WORK is a new folder outside the checkout. It takes about 2 GB for two copies of the repository, links the inputs, is kept and can be
-used again. Options: --tables clicks,both,exact,without,linked   --most 20 (lines to print for each table)   --limit 60 (seconds for each
+WORK is a new folder outside the checkout. It takes about 4 GB for two copies of the repository and its history, links the inputs, is kept
+and can be used again. Options: --tables clicks,both,exact,without,linked   --most 20 (lines to print for each table)   --limit 60 (seconds for each
 run, or five times what the run took us if that is more, and 300 where we have no time)
 
 The tables come from mend.py: clicks = every click once. both = the joined codas cut apart too. exact = both, with every cut-off part
@@ -15,8 +15,10 @@ from one coda to others worked out again by links.py. commands.csv has no result
 reads a list by line, such as tools/coda-pairs.csv, finds other rows there.
 A star in commands.csv: the program stops because a count is no longer the published one, so its own checks are left out. Such a run
 counts only if the program then still prints the published output on the published table.
+A command is compared only if it ends with exit code 0 on the published table, for a star also without its own checks, and so does every
+earlier command that it needs. Else it is named as one that does not run here. Most often an input is missing.
 Commands run one after another through tools/rerun.py, with its fence on macOS. Python 3.11 or later with the packages of tools/rerun.md."""
-import argparse, ast, csv, functools, hashlib, importlib.machinery, importlib.util, multiprocessing, os, random, re, runpy, shutil, subprocess, sys
+import argparse, ast, csv, functools, hashlib, importlib.machinery, importlib.util, multiprocessing, os, random, re, runpy, shlex, shutil, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
@@ -92,7 +94,7 @@ def prepare(tool, originals, work):
         for to in copies:
             if (to / ".git").is_file():                            # until 1 January 2027 it led to the checkout, which the fence of tools/rerun.py had closed
                 (to / ".git").unlink()
-                tool.history(to, top)
+                tool.history(to, work, top)
         return
     if work.exists() and any(work.iterdir()):
         sys.exit("WORK is not empty and was not made by this program. Take a new folder.")
@@ -126,7 +128,7 @@ def prepare(tool, originals, work):
             subprocess.run(["tar", "-x", "-C", str(to)], stdin=head.stdout, check=True)
         if head.returncode:
             sys.exit("git archive failed")
-        tool.history(to, top)                                      # some programs read an older file with git show or git cat-file
+        tool.history(to, work, top)                                # some programs read an older file with git show or git cat-file
     (work / "w/home").mkdir()
     (work / "made-by-replay").write_text("\n".join(sorted(missing)))
     print(f"inputs under {len(rows('names.csv')) - len(missing)} names" + (f", {len(missing)} names lack their file, see {work / 'made-by-replay'}" if missing else ""))
@@ -169,26 +171,42 @@ def tables():
     return {"S19A": "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856", "S01's dialogues": "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"}
 
 
+INTENDED = {}                                                      # id: exit code, for a command that ends with another code than 0 on purpose. None of the list does
+
+
+def broken(tool, r, c, where="the published table"):
+    """Why r, a run on the published table, is nothing to compare command c with. "" if it is. The exit code decides and not the text: a program
+    that gives up with sys.exit("missing input") leaves no error text of Python. A run that is out of time has its own word in the list."""
+    if r["code"] == INTENDED.get(r["id"], 0) or r["code"] == "time" and r["id"] == c["id"]:
+        return ""
+    how = "is out of time" if r["code"] == "time" else f"ends with {r['code']}"
+    return f"{'it' if r['id'] == c['id'] else 'the earlier command ' + r['id']} {how} on {where}: {tool.last(r) or 'no message'}"
+
+
 def run(tool, work, commands, c, table, limit, past):
-    """What the command gives on a table, after the commands whose files or print it needs."""
+    """What the command gives on a table, after the commands whose files or print it needs. If one of these fails on the published table, its run
+    is given back in place of the other. If it fails on a repaired table only, the run of c holds why."""
     shutil.rmtree(work / "w/OUT", ignore_errors=True)
     (work / "w/OUT").mkdir()
     tool.put = lambda given, root, out, names: [re.sub(r"\{(\w{12}:.+?)\}", lambda m: str(earlier(m[1], work, text)), a).replace("$D", str(root)).replace("$O", str(out)).replace("{REPO}", str(work / "w/repo")) for a in given]
-    before, printed = [commands[i] for i in c["needs"].split() + c["reads"].split()], ""
-    limit = max(limit, 5 * int(c["seconds"] or 60))
+    before, printed, why = [commands[i] for i in c["needs"].split() + c["reads"].split()], "", ""
     for s in (*before, c):
         own = (HERE.parents[2] / s["program"]).read_bytes()
         text = b"\n".join([own] + [shown(m) for m in re.findall(r"\{(\w{12}:[^}]+\.py)\}", s["arguments"])])      # one older program may read what stands beside another
         tool.HERE = HERE if past or STARTS in own else Path(tool.__file__).resolve()
-        step = dict(program=s["program"], given=s["arguments"].split(), stdin="|" if s is c and c["reads"] else None, stdout=f"$O/{s['prints_to']}" if s["prints_to"] else None)
-        r, printed = tool.once(step, table, work / "w", work, {}, printed, limit)
-    return r
+        step = dict(program=s["program"], given=shlex.split(s["arguments"]), stdin="|" if s is c and c["reads"] else None, stdout=f"$O/{s['prints_to']}" if s["prints_to"] else None)
+        r, printed = tool.once(step, table, work / "w", work, {}, printed, max(limit, 5 * int(s["seconds"] or 60)))
+        r["id"] = s["id"]
+        if table == "plain" and broken(tool, r, c):
+            break
+        why = why or s is not c and broken(tool, r, c, "this table")
+    return r | {"earlier": why}
 
 
 def result(tool, a, b):
     if "time" in (a["code"], b["code"]):
         return "slow"
-    return "stops" if b["code"] != a["code"] and tool.crashed(b) else "other" if tool.moved(a, b, None) else "same"
+    return "stops" if b["code"] != a["code"] and tool.crashed(b) else "other" if b["code"] != a["code"] or tool.moved(a, b, None) else "same"
 
 
 def main():
@@ -198,32 +216,38 @@ def main():
     p.add_argument("--tables", default="clicks,both"); p.add_argument("--most", type=int, default=20); p.add_argument("--limit", type=int, default=60)
     a = p.parse_args()
     tool, work, all_rows = load(HERE.parents[2] / "tools/rerun.py"), a.work.resolve(), rows("commands.csv")
-    prepare(tool, a.originals.resolve(), work)
+    originals = a.originals.resolve()
+    os.chdir(HERE.parents[2])                                      # there the tool asks git which folders of the reader it has to close
+    prepare(tool, originals, work)
     commands, named = {c["id"]: c for c in all_rows}, a.tables.split(",")
     programs = {r["program"].split()[0] for r in rows("sentences.csv") if r["page"] == a.page} if a.page else {a.program}
     todo = random.Random(a.seed).sample([c for c in all_rows if any(c.get(t) for t in named)], a.lot) if a.lot else [c for c in all_rows if c["program"] in programs]
     if not todo:
         sys.exit("no such command in commands.csv")
-    wrong = idle = 0
+    wrong, idle = 0, set()
     for c in todo:
         plain, first = run(tool, work, commands, c, "plain", a.limit, False), None
         print(f"\n{c['id']}  {c['program']} {c['arguments']}", flush=True)
-        if plain["code"]:
-            print(f"  ends with {plain['code']} on the published table:", *plain["err"].strip().splitlines()[-1:], flush=True)
-        if tool.crashed(plain):                                    # most often an input is missing. Two runs that fail alike are not "same"
-            idle += 1
+        if why := broken(tool, plain, c):                          # two runs that fail alike are not "same"
+            print(f"  does not run here, {why}", flush=True)
+            idle.add(c["id"])
             continue
         for t in named:
             said = c.get(t, "")
             past = (said or c["both"]).endswith("*")
             if past and first is None:
                 first = run(tool, work, commands, c, "plain", a.limit, True)
-                if tool.lines(first["out"]) != tool.lines(plain["out"]):
+                if why := broken(tool, first, c):
+                    print(f"  does not run here without its checks, {why}", flush=True)
+                    idle.add(c["id"])
+                elif tool.lines(first["out"]) != tool.lines(plain["out"]):
                     print("  without its checks this program prints something else on the published table too")
+            if past and why:
+                continue
             b = run(tool, work, commands, c, t, a.limit, past)
             got = result(tool, first if past else plain, b) + "*" * past
             wrong += bool(said) and got != said
-            print(f"  {t}: {got}" + (f", the list says {said}" if said and got != said else ""), "" if a.lot else b["err"].strip().splitlines()[-1:] if b["code"] else "", flush=True)
+            print(f"  {t}: {got}" + (f", the list says {said}" if said and got != said else ""), b["earlier"] or ("" if a.lot else b["err"].strip().splitlines()[-1:] if b["code"] else ""), flush=True)
             if not a.lot:
                 x, y = tool.lines((first if past else plain)["out"]), tool.lines(b["out"])
                 pairs = [(p, q) for p, q in zip(x, y) if p != q] if len(x) == len(y) else [(l, "") for l in tool.difflib.unified_diff(x, y, n=0, lineterm="")][2:]
@@ -234,7 +258,7 @@ def main():
                 if len(pairs) > a.most:
                     print(f"    … {len(pairs) - a.most} more")
     if a.lot:
-        print(f"\n{len(todo)} commands, {wrong} results that are not those of commands.csv" + f", {idle} commands that do not run here" * bool(idle))
+        print(f"\n{len(todo)} commands, {wrong} results that are not those of commands.csv" + f", {len(idle)} commands that do not run here" * bool(idle))
 
 
 if __name__ == "__main__":

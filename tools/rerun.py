@@ -17,6 +17,7 @@ The reading of commands and the comparison come from experiments/fault-audit/aud
 """
 import csv
 import difflib
+import functools
 import hashlib
 import json
 import os
@@ -26,6 +27,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from collections import Counter, defaultdict
@@ -37,33 +39,55 @@ LISTS = (".sha256", ".json", ".txt", ".csv", ".tsv", ".toml")
 OWN = re.compile(r"(?<![\w$/.-])(?:\$(?![DO]\b)\w+|(?:\$[DO]/)?[A-Z][A-Z0-9]*_[A-Z0-9_]+)(?![\w.])")   # a name in a page that the reader must fill in
 FENCE = ('(version 1)(allow default)(deny network*)(deny file-write*)(allow file-write* (subpath "%s")(subpath "/dev"))(deny file-read* '
          + "".join(f'(subpath "{HOME}/{x}")' for x in (".ssh", ".aws", ".config", ".claude", "Library/Keychains", "Documents")) + ")")
-LENT = ".git/objects/info/alternates"                              # git's own list of the folders from which a repository borrows its objects
+
+
+def git(at, *words, given=None, **names):
+    """What git prints in the folder `at`. It follows no GIT_DIR of a hook and no replacement of an object that the reader has noted."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")} | names
+    little = ["-c", "core.packedGitLimit=256m", "-c", "core.packedGitWindowSize=16m"]           # of a pack in memory at a time
+    p = subprocess.run(["git", "--no-replace-objects", *little, "-C", str(at), *words], env=env, input=given, capture_output=True, text=True)
+    if p.returncode:
+        raise RuntimeError(f"git {words[0]}: {p.stderr.strip()}")
+    return p.stdout.strip()
+
+
+@functools.cache
+def stores(top="."):
+    """The folders of the reader's own git: .git of the checkout `top`, its objects, and those that it borrows from another repository."""
+    lent = re.findall("(?m)^alternate: (.+)", git(top, "count-objects", "-v"))
+    return [Path(top, x).resolve() for x in (git(top, "rev-parse", "--git-common-dir"), git(top, "rev-parse", "--git-path", "objects"), *lent)]
 
 
 def closed(work):
-    """Rules to add to FENCE: the keychain gives out no password, and in the reader's home nothing can be opened but WORK, this tool, the
-    folders of Python and the git objects that WORK/repo borrows, see `history`. A guard against accidents: what lies outside the home stays
-    open, and a program can still ask for the size of a file in the home whose name it knows."""
-    python = {Path(p).resolve() for p in (sys.prefix, sys.base_prefix, *sys.path) if p and Path(p).exists()}
-    lent = Path(work, "repo", LENT)                                # no program can write there
-    objects = [Path(x).resolve() for x in lent.read_text().splitlines()] if lent.is_file() else []
-    may = {str(p) for p in (Path(work).resolve(), *python, *objects) if not Path(HOME).resolve().is_relative_to(p)}
+    """Rules to add to FENCE: the keychain gives out no password, in the reader's home nothing can be opened but WORK, this tool and the folders
+    of Python, and the reader's own git stays closed wherever it lies. A guard against accidents: what else lies outside the home stays open,
+    and a program can still ask for the size of a file in the home whose name it knows."""
+    home, python = Path(HOME).resolve(), {Path(p).resolve() for p in (sys.prefix, sys.base_prefix, *sys.path) if p and Path(p).exists()}
+    under = lambda folders: "".join(f'(subpath "{p}")' for p in sorted(folders))
+    may = lambda folders: f'(allow file-read-data (literal "{HERE}"){under(p for p in folders if not home.is_relative_to(p))})'
     return ('(deny mach-lookup (global-name "com.apple.SecurityServer")(global-name "com.apple.securityd.xpc"))'
-            f'(deny file-read-data (subpath "{Path(HOME).resolve()}"))(allow file-read-data (literal "{HERE}")'
-            + "".join(f'(subpath "{p}")' for p in sorted(may)) + ")")
+            f"(deny file-read-data {under([home])}){may(python)}(deny file-read* {under(stores())}){may([Path(work).resolve()])}")      # the last rule that fits counts
 
 
-def history(repo, top="."):
+def history(repo, work, top="."):
     """Gives `repo`, a copy of the checkout `top` without its .git, a new .git, so that a program can read an older file with git. It knows the
-    commit of HEAD and the names of its files, but no branch, setting or remote of the reader. The objects stay where they are: it borrows them."""
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}       # in a hook GIT_DIR leads every call to the reader's own .git
-
-    def git(at, *words):
-        return subprocess.run(["git", "-C", str(at), *words], env=env, capture_output=True, text=True, check=True).stdout.strip()
-    lent = [git(top, "rev-parse", "--git-path", "objects"), *re.findall("(?m)^alternate: (.+)", git(top, "count-objects", "-v"))]
-    git(repo, "init", "-q", "--template=")
-    Path(repo, LENT).write_text("".join(f"{Path(top, x).resolve()}\n" for x in lent))
-    Path(repo, ".git/HEAD").write_text(git(top, "rev-parse", "HEAD") + "\n")
+    commit of HEAD and the names of its files, but no branch, setting or remote of the reader. Its objects lie in WORK/history: the commit of
+    HEAD with all that came before it, and nothing else that the reader's git holds, such as a branch that was never published."""
+    commit = git(top, "rev-parse", "HEAD")
+    store = Path(work, "history", commit).resolve()
+    if not store.exists():
+        with tempfile.TemporaryDirectory(prefix="part-", dir=work) as new:         # it gets its name only when it is whole
+            part = Path(new, "store").resolve()
+            (part / "pack").mkdir(parents=True)
+            git(top, "pack-objects", "--revs", "--missing=allow-any", "--threads=2", "-q", str(part / "pack/pack"), given=commit,
+                GIT_OBJECT_DIRECTORY=str(part), GIT_ALTERNATE_OBJECT_DIRECTORIES=str(stores(top)[1]))         # git writes here, and only reads there
+            store.parent.mkdir(exist_ok=True)
+            part.rename(store)
+    new = Path(repo, ".git")
+    for folder in ("objects/info", "refs"):
+        (new / folder).mkdir(parents=True)
+    (new / "objects/info/alternates").write_text(f"{store}\n")      # git's own list of folders with further objects
+    (new / "HEAD").write_text(commit + "\n")
     git(repo, "read-tree", "HEAD")
 
 
@@ -550,7 +574,7 @@ def run(work, inputs, fixes, reads, only, limit, jobs):
             subprocess.run(["tar", "-x", "-C", str(work / "part")], stdin=head.stdout, check=True)
         if head.returncode:
             sys.exit("git archive HEAD failed")
-        history(work / "part")
+        history(work / "part", work)
         (work / "part").rename(work / "repo")                      # a copy gets its name only when it is whole
     save(work / "inputs.json", files_in(place["plain"]))
     corrected, todo = {k: v for k, v in changed.items() if k != "plain"}, queue.Queue()
@@ -645,27 +669,36 @@ def difference(a, b):
     return found, " ".join(sorted(kind))
 
 
+def last(r):
+    """The last line that a run prints, its message if it has one."""
+    return (r["err"].strip().splitlines() or r["out"].strip().splitlines() or [""])[-1][:110]
+
+
 def crashed(r):
     """Did the program end with an error message of Python? The start of a long one is cut."""
     return r["code"] not in (0, "time", "stdin") and re.search(r'Traceback|^  File "', r["err"], re.M) is not None
+
+
+def broken(steps, k):
+    """The run of step k, or of a step whose output it reads, that did not end with 0."""
+    return steps[k] if steps[k]["code"] else next((r for j in steps[k]["first"] if (r := broken(steps, j))), None)
 
 
 def verdict(block, k, name, changed):
     """(result, note) of one step under one correction."""
     plain = block["passes"]["plain"]
     a, b = plain[k], block["passes"].get(name, plain)[k]
-    last = lambda r: (r["err"].strip().splitlines() or r["out"].strip().splitlines() or [""])[-1][:110]
     if a["code"] == "time":
         return "too slow", ""
-    if a["code"] == "stdin" or isinstance(a["code"], int) and (a["code"] < 0 or crashed(a) or a["code"] and not a["opened"]):
-        return "error", last(a)
+    if a["code"] == "stdin" or a["code"] < 0 or crashed(a) or a["code"] and not (a["opened"] and (a["out"].strip() or a["files"])):
+        return "error", last(a)                                    # sys.exit("missing input") leaves no error text of Python
     if not reached(plain, k, changed):
         return ("not known", "it starts another program") if a["other"] else ("not read", "")
     if b["code"] == "time" or late(block["passes"].get(name, plain), k):
         return "too slow", "on the corrected inputs only" if b["code"] == "time" else "an earlier step, on the corrected inputs only"
-    if b["code"] != a["code"] and crashed(b):
+    if b["code"] != a["code"] and (a["code"] == 0 or crashed(b)):
         return "stops", last(b)
-    if not moved(a, b, block["passes"].get("again", [None] * len(plain))[k]):
+    if b["code"] == a["code"] and not moved(a, b, block["passes"].get("again", [None] * len(plain))[k]):
         return "same", ""
     return "differs", difference(a, b)[1]
 
@@ -680,10 +713,12 @@ def results(work, name):
         for k, s in enumerate(block["steps"]):
             if s["id"] is None or name not in block["done"]:
                 continue
-            a = block["passes"]["plain"][k]
+            a, bad = block["passes"]["plain"][k], broken(block["passes"]["plain"], k)
             result, note = verdict(block, k, name, changed)
-            if result in (*rank, "not read") and (own := OWN.findall(a["args"])):
-                note = f"partly tested: {' '.join(own)} not filled in" + (f"; {note}" if note else "")
+            half = [f"{' '.join(own)} not filled in"] if (own := OWN.findall(a["args"])) else []
+            half += [f"{'' if bad is a else 'an earlier step '}ends with {bad['code']} on the published files: {last(bad)}"] if bad else []
+            if result in (*rank, "not read") and half:
+                note = "; ".join([f"partly tested: {', '.join(half)}", *[note] * bool(note)])
             row = dict(program=s["program"], arguments=a["args"], result=result, note=note, opened=" ".join(Path(x).name for x in a["opened"] if x in real),
                        page=block["page"], seconds=a["sec"], file=f.name, step=k)
             key = row["program"], row["arguments"]
@@ -694,7 +729,8 @@ def results(work, name):
 
 def table(work, name, out=None):
     rows = results(work, name)
-    print(f"{name}: {len(rows)} commands,", ", ".join(f"{n} {k}" for k, n in Counter(r["result"] for r in rows).most_common()))
+    half = sum(r["note"].startswith("partly tested") for r in rows)
+    print(f"{name}: {len(rows)} commands,", ", ".join(f"{n} {k}" for k, n in Counter(r["result"] for r in rows).most_common()) + f"; {half} only partly tested" * bool(half))
     for r in rows:
         if r["result"] in ("differs", "stops"):
             print(f'  {r["result"]:8}{r["program"]} {r["arguments"]}' + (f'  [{r["note"]}]' if r["note"] else ""))
