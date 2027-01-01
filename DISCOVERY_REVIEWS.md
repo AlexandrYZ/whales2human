@@ -8836,6 +8836,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-31 · @ivanbaluta · [#5293](https://github.com/DenisSergeevitch/whales2human/pull/5293) · No discovery changed. [T-2648 · Matched current RMS gaps](theories/current/matched-gap.md) found lower calibration error with zero weight in both groups. The difference between benefits remains unresolved. No clicks or listener outcomes tested.
 
+2027-01-01 · @ivanbaluta · [#5461](https://github.com/DenisSergeevitch/whales2human/pull/5461) · No discovery changed. [T-2648 · Changing only the lower weight on paired histories](theories/current/lower-transfer.md) tested synthetic calibration only. Changing both weights won at 0.45. Changing only the lower weight won at 0.50. The reversal held on the same 1,397,312 histories. No click matches or listener outcomes were measured.
+
 2026-12-31 · @ivanbaluta · [#5351](https://github.com/DenisSergeevitch/whales2human/pull/5351) · No discovery changed. [T-2648 · Thirty independent refits at a shift of 0.45](theories/current/refit-runs.md) tested only simulated background calibration. At a shift of 0.45 the switch won 28 of 30 runs and lowered mean RMSE by 0.00473% relative to the fitted constant. No click matches or listener responses entered the comparison.
 
 2026-12-31 · @ivanbaluta · [#5411](https://github.com/DenisSergeevitch/whales2human/pull/5411) · No discovery changed. [T-2648 · Averaging the lower and upper weights separately](theories/current/both-weights.md) tested synthetic noise calibration only. Averaging both weights reduced mean RMSE by 0.00267% against the original pair. The upper change accounted for 67.03% of the MSE drop on 6.19% of eligible histories. No click matches or listener outcomes were measured.

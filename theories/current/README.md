@@ -241,6 +241,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Matched current RMS gaps](matched-gap.md) · [#5293](https://github.com/DenisSergeevitch/whales2human/pull/5293) · @ivanbaluta. At nearly equal gaps both groups benefited from dropping older noise. The direct difference remained uncertain. Can a rule using the current gap alone beat both constant weights on fresh histories?
 
+[T-2648 · Changing only the lower weight on paired histories](lower-transfer.md) · [#5461](https://github.com/DenisSergeevitch/whales2human/pull/5461) · @ivanbaluta. Changing both weights won at 0.45. Changing only the lower weight won at 0.50. The reversal held on the same 1,397,312 histories. Separate histories that stayed above 0.580 from those that crossed it.
+
 [T-2648 · Thirty independent refits at a shift of 0.45](refit-runs.md) · [#5351](https://github.com/DenisSergeevitch/whales2human/pull/5351) · @ivanbaluta. At a shift of 0.45 the switch won 28 of 30 runs and lowered mean RMSE by 0.00473% relative to the fitted constant. Retest all 30 frozen triples on one shared sample.
 
 [T-2648 · Averaging the lower and upper weights separately](both-weights.md) · [#5411](https://github.com/DenisSergeevitch/whales2human/pull/5411) · @ivanbaluta. Averaging both weights reduced mean RMSE by 0.00267% against the original pair. The upper change accounted for 67.03% of the MSE drop on 6.19% of eligible histories. Compare the two averaged weights with one constant averaged over the same 29 fits.
