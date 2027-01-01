@@ -1312,6 +1312,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-27 · @eugeneasib · [#3873](https://github.com/DenisSergeevitch/whales2human/pull/3873) · No discovery changed. T-3873 · [Predicting a hidden array delay](theories/current/bending-array.md) · A different distribution of bearings or selected paths can change the fitted map. Physical bending remains unresolved. No progress check changed.
 
+2026-12-27 — @SeiOkami with Codex, [#3928](https://github.com/DenisSergeevitch/whales2human/pull/3928). **No discovery changed.** The [paired-role audit](experiments/recheck-paired-role-history-next-mark-count/README.md) found 36 common prefixes, 20 identical forecasts and 16 double abstentions. Only one prefix had different candidate counts, with no in-scope common target. Both tags and recency made 0/14 errors on one spent group, below the gate. The tighter match gave 0/12 for each. Progress remains unchanged.
+
 2026-12-27 · @ormeilu · [#3709](https://github.com/DenisSergeevitch/whales2human/pull/3709) · No discovery changed. [T-1916 · LISTEN clocks](theories/current/turn-forecast.md#recovering-clicks-without-the-row-links) constrains selected detection times and MR03 coverage. Neither raw clock alignment nor a sperm whale response was established. Progress unchanged.
 
 

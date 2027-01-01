@@ -56,6 +56,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Does the other call help predict the next click count or type? | [Coda choice](coda-choice-summary.md) |
 | Do short click gaps predict extra projected closing? | [Projected pair motion](mauritius-relative-motion.md) · [#3924](https://github.com/DenisSergeevitch/whales2human/pull/3924) |
 | Which questions about calls between whales can the public recordings test at all? | [Twelve questions and their candidates](testable-questions.md) · [#5071](https://github.com/DenisSergeevitch/whales2human/pull/5071) |
+| Can local role labels change a next-coda count forecast? | [Paired role history](paired-role-history.md) · [#3928](https://github.com/DenisSergeevitch/whales2human/pull/3928) |
 | Does another whale’s sound predict a change in movement or hunting? | [Movement and hunting](listener-summary.md), then the [listener forecasts and their limits](listener-map.md) and [alignment of predicted rises](rise-alignment.md) |
 | Do new sperm whale click detections off eastern Canada follow the moving sunrise? | [T-5286 · Canada click onsets and sunrise](canada-solar-onsets.md) · Inconclusive, 9 and 10 starts in the displacement strata. |
 | Does a search restart forecast the other whale's vertical movement? | [T01 · Search restart and vertical movement](paired-search-restart.md) · [#5368](https://github.com/DenisSergeevitch/whales2human/pull/5368) · Unresolved on 11 close-pair windows and no opposing forecasts. |

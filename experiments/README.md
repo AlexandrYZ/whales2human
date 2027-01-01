@@ -2072,6 +2072,9 @@ python3 -ISB experiments/two-parallaxes/run.py
 
 [T-3926 · Preceding voice and final-gap share](recheck-wearer-coda-preceding-voice/README.md) · [Result](../theories/current/wearer-coda-preceding-voice.md) · [Frozen plan](recheck-wearer-coda-preceding-voice/plan.md). Replay the coverage screen and independent reconstruction: 22 targets, zero distinct pairs.
 
+
+[T-3928 · Paired role history](../theories/current/paired-role-history.md) · [Analysis and replay](recheck-paired-role-history-next-mark-count/README.md) · [Frozen plan](recheck-paired-role-history-next-mark-count/plan.md). Recount 167 paired cues, 36 common prefixes and 14 joint targets on reused groups.
+
 [T-2256 · Search-click phase after a coda](../theories/current/coda-search-phase.md#replay) · [Frozen plan](recheck-coda-search-phase/plan.md). Rebuild the four spent Hawaiian click tables from pinned blobs. Expect 26 eligible opportunities, one matched shift and zero scorable interrupted pairs.
 
 [T-4324 · A candidate window for checking a companion’s next breath](../theories/current/breath-window.md) · [Plan](breath-window/plan.md) · [Replay](breath-window/README.md). Check timing against two drawings of the same encounter.
