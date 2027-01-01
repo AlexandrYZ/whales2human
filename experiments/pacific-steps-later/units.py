@@ -51,10 +51,16 @@ def main(work):
             out = set(rng.sample(others, len(gone)))
             p.append(module.unit_stats({k: v for k, v in every.items() if k not in out}, 0, seed)["p_val"])
         other = (sum(x >= .01 for x in p), "p >= .01") if published["p_val"] < .01 else (sum(x < .01 for x in p), "p < .01")
-        beyond = sum(x >= without["p_val"] for x in p) if without["p_val"] > published["p_val"] else sum(x <= without["p_val"] for x in p)
+        further = lambda q: sum(x >= q for x in p) if without["p_val"] > published["p_val"] else sum(x <= q for x in p)
+        # Added in review: the draws keep the published value of every unit that stays. Without the coarse rows some of these change too.
+        result = lambda values: module.unit_stats(values, 0, seed)["p_val"]
+        alone = result({k: every[k] for k in left})
+        changed = sum(abs(every[k] - left[k]) > 1e-12 for k in left)
         print(f"{name} {check}: units {published['units']} -> {without['units']}, p {published['p_val']:.4f} -> {without['p_val']:.4f}")
         print(f"  mean of the {len(gone)} units that go {mean(gone):+.3f}, of the other {len(others)} {mean(others):+.3f}")
-        print(f"  {len(gone)} other units out, {DRAWS} draws: {other[1]} in {other[0]}, p from {min(p):.4f} to {max(p):.4f}, as far as without the coarse rows in {beyond}")
+        print(f"  {len(gone)} other units out, {DRAWS} draws: {other[1]} in {other[0]}, p from {min(p):.4f} to {max(p):.4f}, as far as without the coarse rows in {further(without['p_val'])}")
+        print(f"  the same {len(gone)} units out, published values kept: p {alone:.4f}, as far in {further(alone)} draws. Of the {len(left)} that stay {changed} change value")
+        print("  coarse rows out, one unit put back: " + ", ".join(f"{k} {result({**left, k: every[k]}):.4f}" for k in gone))
 
 
 if __name__ == "__main__":

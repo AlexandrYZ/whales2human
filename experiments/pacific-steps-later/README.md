@@ -13,7 +13,7 @@ Both studies are by @kviz781, and we leave their pages as they are.
 
 Smoothing the steps keeps each row and changes only its gaps, and the stored duration with them. It keeps both verdicts. So these two hang on which rows are in the table, and we have not shown that the step size causes it.
 
-**Other days, as a control.** For each study where something moved we left out 20 other sets of whole days with about as many rows. The first verdict change appears in 1 of 20 sets, the second in none. These sets are too mild a control for the checks that decide the two verdicts. A [fairer one](#a-fairer-control-for-the-two-verdicts) was added later: without the ten coarse days the T-4466 check on the Short clan misses by more than without any ten others drawn in 2,000 tries.
+**Other days, as a control.** For each study where something moved we left out 20 other sets of whole days with about as many rows. The first verdict change appears in 1 of 20 sets, the second in none. These sets are too mild a control for the checks that decide the two verdicts. A [fairer one](#a-fairer-control-for-the-two-verdicts) was added later: with published values kept, the T-4466 check on the Short clan misses as far as without the ten coarse days in 2 of 2,000 draws of ten others.
 
 ## What moves in the 61 studies with JSON output
 
@@ -59,17 +59,21 @@ The table has 31 rows, 2 verdicts and 29 signs or p values, in 21 studies. 24 of
 
 *Added 1 January 2027, after the results and after a [comment by @sergey-nechaev](https://github.com/DenisSergeevitch/whales2human/pull/5505#issuecomment-8281990510), whose idea and first run this is. Exploratory.*
 
-The sets of other days take days of any clan and place. The checks that decide count days of one clan, or places, and the coarse rows take many more of those. So [units.py](units.py) leaves out as many **other units of the same check**, 2,000 times, and keeps the coarse ones. Our counts are the same as in the comment.
+The sets of other days take days of any clan and place. The checks that decide count days of one clan, or places, and the coarse rows take many more of those. So [units.py](units.py) leaves out as many **other units of the same check**, 2,000 times, and keeps all the units that lose every row. Our counts are the same as in the comment.
 
-| Check | Units, published and rows out | p, published and rows out | Random other units out |
-| --- | --- | --- | --- |
-| T-4466, days of the Short clan (G4) | 50, 40 | .0027, .0844 | misses p < .01 in 338 of 2,000; the highest p is .0625 |
-| T-4466, places (G2) | 19, 14 | .0013, .0205 | misses in 610; p is .0205 or higher in 121 |
-| T-4187, places (G2) | 22, 16 | .0258, .0076 | p is never below .01; the lowest is .0135 |
+**The draws keep the published value of every unit that stays.** Taking the coarse rows out does two things: it removes units, and it changes the value of some units that stay. So a draw is like the column "same units out, values kept" and not like "rows out". *(Column and this paragraph added in review, after @DenisSergeevitch pointed this out.)*
 
-- **T-4466, Short clan.** The mean correlation is −.48 on the ten days that go and −.13 on the other 40. The comment also laid 12.5 ms steps on the other 40 days, and their mean hardly changed (−.121 to −.124). So the steps are not shown to cause it. What else sets the ten days apart is open: the place, the whales or the measuring. We have not repeated that part.
-- **T-4466, places.** Losing any five places often costs this check its p < .01.
-- **T-4187, places.** The pass with the rows out needs these six places to go, not any six.
+| Check | Units, published and rows out | Units that stay but change value | p, published | p, rows out | p, same units out, values kept | Random other units out, values kept |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| T-4466, days of the Short clan (G4) | 50, 40 | 2 of 40 | .0027 | .0844 | .0572 | misses p < .01 in 338 of 2,000; p is .0572 or higher in 2, and never above .0625 |
+| T-4466, places (G2) | 19, 14 | 5 of 14 | .0013 | .0205 | .0088 | misses in 610; p is .0088 or higher in 707, .0205 or higher in 121 |
+| T-4187, places (G2) | 22, 16 | 4 of 16 | .0258 | .0076 | .0133 | p is never below .01; the lowest is .0135 |
+
+- **T-4466, Short clan.** The loss of the ten days alone makes this check miss. The mean correlation is −.48 on the ten days that go and −.13 on the other 40. The comment also laid 12.5 ms steps on the other 40 days, and their mean hardly changed (−.121 to −.124). So the steps are not shown to cause it. What else sets the ten days apart is open: the place, the whales or the measuring. We have not repeated that part.
+- **T-4466, places.** The loss of the five places alone does not make this check miss. It misses only when the values of the places that stay change too. Losing five other places often costs it its p < .01.
+- **T-4187, places.** The loss of the six places alone does not make this check pass (.0133). It passes only with the new values of the places that stay. Nor do all six have to go: with `PAN` alone put back p is .0039, and it stays below .01 with `BAK`, `CHL_S` or `EAS` alone put back. With `KIR` or `NZL_N` put back it does not pass (.0199, .0528). So "0 of 2,000" holds only for draws that retain all six places and the published values. It does not show that these six must go.
+
+The 20 sets of other days above do recompute every unit, but they seldom take the units that decide here. We have not run a control that does both.
 
 ## Studies that only print text
 
