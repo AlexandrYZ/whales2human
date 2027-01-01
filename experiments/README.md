@@ -74483,3 +74483,5 @@ Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT`, `N=244`, `beta_co
 [T-5356 · SB02 audio edges](sb02-pcm/README.md) · [#5448](https://github.com/DenisSergeevitch/whales2human/pull/5448) · 0/56 exact overlaps versus 56/56 injected.
 
 [T-5356 · SB02 sample steps](sb02-jump/README.md) · [#5454](https://github.com/DenisSergeevitch/whales2human/pull/5454) · 0/112 real joins flagged versus 68/112 half-second omissions.
+
+[T-5501 · Why removing tag 4405963 reversed the March companion forecast gain](w2h50-m44/README.md) · [#5501](https://github.com/DenisSergeevitch/whales2human/pull/5501). Mean gain rose from −2.746474 minutes across 26 overlaps to +1.337121 across 11. Removal contributed +3.251777 minutes, reassignment +0.831818 and additions zero. Two retained overlaps changed companions and none changed gap category. <!-- w2h50-M44 -->

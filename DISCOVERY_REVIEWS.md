@@ -9653,3 +9653,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5451](https://github.com/DenisSergeevitch/whales2human/pull/5451) · No discovery changed. The [HI01 comparison](theories/failed/hi03-noise.md#hi01-did-not-share-the-rise) limits a noise warning to one observed station and episode. No behavioral test.
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5454](https://github.com/DenisSergeevitch/whales2human/pull/5454) · No discovery changed. T-5356 [SB02 steps](experiments/sb02-jump/README.md) missed 44/112 artificial omissions. Continuity remains open.
+
+2027-01-01 · @eugeneasib with OpenAI Codex · [#5501](https://github.com/DenisSergeevitch/whales2human/pull/5501) · [T-5501](experiments/w2h50-m44/README.md) · The retrospective decomposition explains sensitivity within one reused cohort. It supplies no independent biological evidence, leaves the original forecast target unmet and preserves the unresolved assessment of T-2405. <!-- w2h50-M44 -->
