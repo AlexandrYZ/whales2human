@@ -48065,6 +48065,25 @@ Expected: 3 lines that end in "is the same".
 
 **From the sound,** with SciPy, soundfile, Numba and numcodecs, too: `sh run_real.sh SOUND`. SOUND is an empty folder outside the repository. About 2.5 GB pass through, about an hour and a half on four processor cores. `python3 run_real.py check` is the self-check on made-up sound.
 
+## Found again, the right count for T-4607 and T-4255
+
+[Page](../discoveries/version-4.md#correction-of-1-january-the-count-of-found) · [Every number](found-again/right_line.txt) · [Second program](found-again/recount_right.txt) · [Without the propellers](found-again/propeller.txt)
+
+**The counts need no sound,** only Python 3.12, NumPy and SciPy (about two minutes):
+
+```sh
+cd experiments/found-again; D=$(mktemp -d)
+python3 right_line.py > "$D/a.txt"; cmp "$D/a.txt" right_line.txt && echo "the count is the same"
+python3 recount_right.py > "$D/b.txt"; cmp "$D/b.txt" recount_right.txt && echo "the second program is the same"
+python3 propeller.py > "$D/c.txt"; cmp "$D/c.txt" propeller.txt && echo "without the propellers is the same"
+```
+
+Expected: 3 lines that end in "is the same". `right_line.py` also writes both rules' answer for every whale-minute (`minutes-version4.csv.gz`, `minutes-four.csv.gz`). The picture: `python3 figure_right.py found-again.png` (Matplotlib).
+
+**From the sound,** with soundfile, too: `python3 echo_times.py version4 OUT1; python3 echo_times.py four OUT2; python3 echo_times.py table version4 OUT1; python3 echo_times.py table four OUT2`. OUT1 and OUT2 are empty folders outside the repository. 208 recordings pass through and are not kept. Expected: "0 differ from the old table", twice.
+
+**Three of the 2,384 whale-minutes of T-4255 differ from its table under the old rule,** because the lines there are rounded. So the old rule gives 790 here and 789 on the page.
+
 ## Pulse rival
 
 [T-634](../theories/failed/pulse-rival.md) tests if the second reference
