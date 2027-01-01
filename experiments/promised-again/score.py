@@ -10,7 +10,7 @@ score.py first          the same as first scored, before the corrections in corr
 FILE is outcomes.csv if not named. Reading of a promise and fit of the cut are those of
 ../promised-power/score.py, imported unchanged. Only the standard library.
 """
-import importlib.util, os, random, sys
+import importlib.util, os, random, re, subprocess, sys
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
@@ -266,10 +266,19 @@ def check(repo):
     print(f'{len(todo) - len(bad)} quotes found, {len(bad)} not')
 
 
+def git(repo, *a):
+    """as in the parent, but stops if git fails for another reason than a file that was not there yet"""
+    r = subprocess.run(['git', '-C', repo, *a], capture_output=True, text=True, errors='replace')
+    if r.returncode and not re.search('does not exist in|exists on disk, but not in', r.stderr):
+        raise SystemExit(f"git {' '.join(a)}: {r.stderr.strip()}")
+    return r.stdout
+
+
 def order(repo):
     """the promise must stand in a version of the plan at which neither page nor printed output held the outcome"""
     out = {o['id']: o for o in S.rows('outcomes.csv') if o['passed'] in ('yes', 'no')}
     todo = [r for r in S.rows('promises.csv') if r['id'] in out]
+    S.git = git
     with ThreadPoolExecutor(8) as ex:
         got = list(ex.map(lambda r: S.place(repo, AT, r, out[r['id']]), todo))
     for r, (n, of, c, there) in zip(todo, got):

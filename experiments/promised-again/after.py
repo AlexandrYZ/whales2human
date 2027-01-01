@@ -120,6 +120,11 @@ def main():
     places('Without plans begun before the cutoff', late)
     print('  squared error, without plans begun before the cutoff')
     Q.third(late)
+    found = {r['id'] for r in S.rows('screened.csv')} - {'', 'A90'}
+    places('Only the tests that the last search for overlooked ones added', [x for x in t if x[0]['id'] in found])
+    Q.say('all', [x for x in t if x[0]['id'] in found])
+    places('Without them', [x for x in t if x[0]['id'] not in found])
+    Q.say('all', [x for x in t if x[0]['id'] not in found])
     print('\nDoes the place add to one cut for all? Whole owners drawn')
     both(t)
     print('\nWhat does the third answer hang on?')

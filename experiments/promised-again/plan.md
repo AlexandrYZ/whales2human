@@ -166,3 +166,20 @@ The note above was written at 05:56 UTC, before their answers, and is first comm
 **What I knew.** I know the outcome of nine of the 30: numbers 1, 2, 4, 6, 11, 13, 14, 15 and 62. The other agent met ten outcomes or hints by accident, most of them in the plans, and says that it did not use them. The score of the 81 tests was known to me when I settled the list. So was the direction in which a pass or a miss would move it.
 
 **What follows.** Each outcome is read twice, by me and by another new agent that has the promises without my calls. A test that was stopped by a gate of its plan is listed and not counted. All else stays as it is. The result with the 81 tests alone will be shown beside the new one.
+
+## Added on 1 January 2027, 06:40 UTC, after the new outcomes and the new score
+
+**Outcomes of the 29.** I and the other agent read them apart from each other and agree on all: eight passed, 19 did not, two are not counted ([outcomes.csv](outcomes.csv), [second_reader.csv](second_reader.csv)). The two are A106 and A107. Their plan reads no vote if its search finds trains where nothing was planted in more than 10% of the tries, and it found them in 21 of 150. Of the seven outside, X10, X14 and X15 passed, X13 did not, and three were stopped by a check of their plans.
+
+**Own readings in the new rows.**
+
+- **A121, A122:** the plan names two ways to read the spacing of the pulses in a click and ties the verdict to the first. By the first neither passes, by the second both would. That stands in column `for`.
+- **A121:** seen off Andøya, tested off northern Norway, about 200 km apart. I call it the same place. Both are "Norway" in every other row.
+- **A108, A111, A123, A100:** passed by the rule of the plan, and their own pages do not claim them. Column `against`.
+- **A116:** passed, but its page says that the day hardly tests it. The plan had two rival answers, each with a chance. Only the one that repeats the finding counts, and it is marked doubtful.
+
+**The score.** 108 tests in place of 81. The first two answers stay. The third stays at "not shown" and is now far from the limit: the cut by place is nearer than the flat rate in 58.1% of the draws.
+
+**Not done.** Whether the new tests share recordings with tests of other owners was not looked up. [links.csv](links.csv) still holds only the six links from the review.
+
+**A fault in my own check.** `order` took a failure of git for a promise that was not there yet. On a full disk it called three right promises late. It now stops instead. Run again, all 122 promises with an outcome stood in their plans before it.
