@@ -73,5 +73,55 @@ class CutTests(unittest.TestCase):
         self.assertTrue((np.diff(a[1][:, 0]) > 0).all())
 
 
+class HeldOutTests(unittest.TestCase):
+    def test_lock_and_stop(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/"fit.txt"
+            path.write_bytes(b"cutoff 0x1.0p+0\r\n")
+            sha = r.sha256(b"cutoff 0x1.0p+0\n").hexdigest()
+            self.assertEqual(r.locked(path, sha), 1.)
+            path.write_bytes(b"stop fixed L\n")
+            with self.assertRaisesRegex(ValueError, "does not match"):
+                r.locked(path, sha)
+            with self.assertRaisesRegex(ValueError, "no fitted switch"):
+                r.locked(path, r.sha256(path.read_bytes()).hexdigest())
+
+    def test_assignment_and_separation(self):
+        a = fixture()
+        a[:, 0] = r.FIRST+np.arange(5, dtype=np.int64)
+        with self.assertRaisesRegex(ValueError, "test IDs"):
+            r.totals(a, 1.)
+        a[:, 0] = r.TEST+r.BLOCK*np.arange(5, dtype=np.int64)
+        a[:, 2:] = np.random.default_rng(31).uniform(.004, .006, (5, 60))
+        n, sums = r.totals(a, 1.)
+        np.testing.assert_array_equal(n.sum(0), [2, 3])
+        rmse, diffs = r.paired(n, sums)[:2]
+        chosen = np.where(a[:, 1:2] < 1, a[:, 2:32], a[:, 32:])
+        check(rmse[2], np.sqrt(chosen.mean(0)))
+        check(diffs[:2], rmse[:2]-rmse[2])
+        check(diffs[2:], .9999*rmse[:2]-rmse[2])
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            r.paired(n[:1], sums[:1])
+
+    def test_same_omissions(self):
+        rng = np.random.default_rng(99)
+        n = rng.integers(1, 20, (r.BLOCKS, 2))
+        sums = rng.uniform(.004, .006, (r.BLOCKS, 2, 2, 30))*n[:, :, None, None]
+        _, gains, se, bounds, omit = r.paired(n, sums)
+        for j in (0, 471, 1279):
+            count = np.delete(n, j, 0).sum()
+            total = np.delete(sums, j, 0).sum(0)
+            check(omit[j], r.contrasts(count, total)[1].mean(1))
+        check(se, np.sqrt(1279)*omit.std(0))
+        check(bounds[1], gains.mean(1)+2.5012441662865204*se)
+
+    def test_verdict(self):
+        self.assertEqual(r.decision("positive", "positive"), "supported")
+        self.assertEqual(r.decision("unresolved", "negative"), "failed")
+        self.assertEqual(r.decision("positive", "unresolved"), "unresolved")
+        self.assertEqual(r.direction(0, 1, 1), "unresolved")
+
+
 if __name__ == "__main__":
     unittest.main()
