@@ -75018,3 +75018,18 @@ python3 -I -B experiments/air-gun-minority-tail/recount.py
 
 Expect four passing tests, no difference from the three `cmp` commands and `RECOUNT PASS`. The helper never contacts a remote. In a shallow or partial clone a program that needs an old version stops and names the git command that fetches it. A new study that pins a shared file can add its version to the list in the helper once the file changes.
 
+## T-5505 Do studies that T-3399 did not cover hang on the 12.5 ms steps?
+
+[Result](pacific-steps-later/README.md) · [plan](pacific-steps-later/plan.md) · [#5505](https://github.com/DenisSergeevitch/whales2human/pull/5505). `D` holds S02, S782M, S01 `DominicaCodas.csv`, S03 and S19A, `WORK` is a new folder outside the checkout. Needs numpy and scipy.
+
+```bash
+E=experiments/pacific-steps-later
+python3 -I $E/run.py --self-test
+python3 -I $E/run.py run "$D" "$WORK" --jobs 4
+python3 -I $E/run.py table "$WORK" "$WORK/results.csv" $E/hand.csv
+python3 -I $E/check.py "$WORK" "$WORK/results.csv"
+python3 -I $E/units.py "$WORK"
+```
+
+Expect `SELF_TEST_PASS`, then `72 studies, 71 tested (99%): class 1: 2, class 2: 0, class 3: 69, class 4: 0, not tested: 1`, `CHECK PASS`, and from `units.py` for T-4466 G4 `p >= .01 in 338`.
+

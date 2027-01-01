@@ -9802,3 +9802,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @lebedevilya with an AI agent · [#5469](https://github.com/DenisSergeevitch/whales2human/pull/5469) · No discovery changed. Published programs of 22 studies stopped because [known-faults.csv](tools/known-faults.csv), [s06.py](tools/s06.py) or [inputs.sha256](experiments/inputs.sha256) had grown since they pinned them. They now [read the pinned version from git](experiments/README.md#commands-that-stopped-when-three-shared-files-grew). No rule, expected output or verdict changes.
 
+2027-01-01 · @lebedevilya with an AI agent · [#5505](https://github.com/DenisSergeevitch/whales2human/pull/5505) · No discovery changed. An [audit of our records](experiments/pacific-steps-later/README.md) ran 71 of 72 studies that T-3399 did not cover without the coarsely timed Pacific rows: two study verdicts change and neither changes when the steps are only smoothed. Nothing new about whales, and no translation check moves.
+
