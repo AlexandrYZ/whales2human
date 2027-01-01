@@ -8856,6 +8856,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivanbaluta · [#4628](https://github.com/DenisSergeevitch/whales2human/pull/4628) · No discovery changed. [Moving the reversal](experiments/one-click-shift/README.md) changed more decisions on seven dates, including on the magnetometer. This exploratory check of an untrained score leaves the trained block comparison and progress unchanged.
 
+2027-01-01 · @ivanbaluta · [#5484](https://github.com/DenisSergeevitch/whales2human/pull/5484) · No discovery changed. [T-5484 · Does the Norway band advantage carry to May?](theories/failed/may-marks.md) found fewer matches with the narrow band on both dates at 2 ms. These previously used worksheets were detector assisted.
+
 2026-12-30 · @ivanbaluta · [#5135](https://github.com/DenisSergeevitch/whales2human/pull/5135) · No discovery changed. [Forecasting with correlated noise](theories/current/noise-covariance.md) compared two covariance assumptions on synthetic records. No source or listener evidence changed. No progress check passed.
 
 2026-12-28 · @weals-theater · [#4238](https://github.com/DenisSergeevitch/whales2human/pull/4238) · No discovery changed. [T-4238](experiments/rebuild-runs/README.md) tests sensitivity to recomputing episode breaks after missed starts and spurious reports. It does not establish a population transition law or a listener response.

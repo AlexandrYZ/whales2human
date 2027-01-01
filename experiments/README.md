@@ -8113,6 +8113,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2303 · Shorter peak exclusion did not reliably improve assignment](id-namespacing.md)
 
+[T-5484 · Does the Norway band advantage carry to May?](../theories/failed/may-marks.md) · [Plan](may-marks/plan.md) · [Replay](../theories/failed/may-marks.md#replay) · [Results](may-marks/results.txt) · [#5484](https://github.com/DenisSergeevitch/whales2human/pull/5484)
+
 [T-2286 · Local contrast did not consistently recover more quiet marks](id-slotreview.md)
 
 [T-2259 · One completeness model missed the prevalence benchmark on a stereo tag](id-eighthtag.md)
