@@ -1,12 +1,12 @@
 # At click two, how long does the coda still run?
 
-**By the rule fixed in advance, the first gap forecasts the time left better than the training mean, over the codas of twelve cohorts that reached click two.** Pooled skill is 0.191 (95% interval 0.160 to 0.227): the mean squared error goes from 0.127 to 0.103 s². Skill is above 0 in 9 of 12 cohorts, the fewest that the rule allows. **For codas that ended at click two or had three clicks the forecast is worse than the mean.** That split was described after scoring.
+**By the rule fixed in advance, the first gap forecasts the time left better than the training mean, over the catalogued codas of twelve cohorts that reached click two.** Pooled skill is 0.191 (95% interval 0.160 to 0.227): the mean squared error goes from 0.127 to 0.103 s². Skill is above 0 in 9 of 12 cohorts, the fewest that the rule allows. **For codas that ended at click two or had three clicks the forecast is worse than the mean.** That split was described after scoring.
 
 Exploratory, on catalogues whose 4 to 10 click codas were already scored. No new discovery. @lebedevilya with an AI agent · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Plan](plan.md), committed before any number of this question · [Scorer](score.py) · [Check](check.py) · [Results](results.json) · [Input hashes](inputs.sha256)
 
 ## Why
 
-[T-5076](../../theories/current/first-gap-duration-predictability.md) scored completed codas of 4 to 10 clicks, chosen by their final count. At click two that count is not known. [T-5078](../gap-score-audit.md) by @loglapa asked to test all eligible prefixes. Here every row of the same cohorts with a first gap of at least 15 ms that passes the record rules is in, whatever its final count. The target is the length of the coda minus the first gap, in seconds. It is 0 for a coda that ends at click two. The forecast is a straight line in the first gap, fitted on the other recording dates of the cohort.
+[T-5076](../../theories/current/first-gap-duration-predictability.md) scored completed codas of 4 to 10 clicks, chosen by their final count. At click two that count is not known. [T-5078](../gap-score-audit.md) by @loglapa asked to test all eligible prefixes. Here every catalogue row of the same cohorts with a first gap of at least 15 ms that passes the record rules is in, whatever its final count. The target is the length of the coda minus the first gap, in seconds. It is 0 for a coda that ends at click two. The forecast is a straight line in the first gap, fitted on the other recording dates of the cohort.
 
 ## Result
 
@@ -64,6 +64,7 @@ Of 38,934 rows of the four tables, 34,641 are in. Left out: 2,602 on the 21 Paci
 ## Limits
 
 - **Not a live forecast.** A row exists only because somebody marked a whole coda.
+- **Codas that stop at click two are mostly missing.** Eight of the twelve cohorts list none (FP, PALI, PO, REG, SI, both Mediterranean and Dominica EC2) and RI lists one. Whether that is the whales or the catalogue is not known here.
 - Squared error lets long codas and dates with long codas weigh most. Absolute error is beside it and has no part in the rule.
 - The gap may name the type of coda and not its tempo. Nothing here separates the two.
 - Second-tag copies of codas with one or two clicks can remain, and near repeats stay in.
@@ -73,4 +74,4 @@ Of 38,934 rows of the four tables, 34,641 are in. Left out: 2,602 on the 21 Paci
 
 ## How to repeat
 
-Put the five files of the plan in one folder with subfolders `S01/`, `S02/`, `S03/`, `S782M/`, `S19A/` and run from the root, with the commands in the [index](../README.md#the-opening-gap-at-click-two-over-every-coda). [check.py](check.py) has its own reader and fit and recomputes the skill of the twelve cohorts, the pooled skill and the skill against the tempo rule. It does not recompute intervals, S19A or the sensitivity runs. Data: Sharma and colleagues ([S01](../../SOURCES.md#s01-dominica-dialogues)), Hersh and colleagues ([S02](../../SOURCES.md#s02-pacific-codas), [S782M](../../SOURCES.md#s782m-mediterranean-dialects)), Beguš ([S03](../../SOURCES.md#s03-galapagos-codas)), Assayag and colleagues ([S19A](../../SOURCES.md#s19a-retagged-deployment)). No rows are copied here.
+Put the five files of the plan in one folder with subfolders `S01/`, `S02/`, `S03/`, `S782M/`, `S19A/` and run from the root, with the commands in the [index](../README.md#the-opening-gap-at-click-two-over-every-coda). [check.py](check.py) has its own reader and fit and recomputes the skill of the twelve cohorts, the pooled skill and the skill against the tempo rule. It does not recompute intervals, S19A or the sensitivity runs. Data: Sharma and colleagues ([S01](../../SOURCES.md#s01-dominica-dialogues)), Hersh and colleagues ([S02](../../SOURCES.md#s02-pacific-codas), [S782M](../../SOURCES.md#s782m-mediterranean-dialects)), Beguš ([S03](../../SOURCES.md#s03-galapagos-codas)), Assayag and colleagues ([S19A](../../SOURCES.md#s19a-retagged-deployment)). Known faults were found by the people named in the [plan](plan.md#known-faults-left-out-from-the-start). No rows are copied here.

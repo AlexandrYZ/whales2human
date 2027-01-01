@@ -406,7 +406,7 @@ def click_two_section() -> list[str]:
         "## Added 1 January 2027: every coda at click two",
         "",
         f"[T-5078]({REPO_URL}/pull/5078) by @loglapa pointed out that the scores above choose codas by their final count and asked to test all eligible prefixes. "
-        f"[We did](../../{folder}/README.md), for {rows:,} rows of the same twelve cohorts: every one that reached click two and passed the record rules of the new plan. "
+        f"[We did](../../{folder}/README.md), for {rows:,} rows of the same twelve cohorts: every catalogue row that reached click two and passed the record rules of the new plan. Most of these cohorts list no coda that stops at click two. "
         f"The target is the time left in seconds and the score is squared error. Exploratory. By the plan the forecast **{v['word']}**: "
         f"skill {p['skill']:.3f} over the training mean (95% interval {p['skill_95'][0]:.3f} to {p['skill_95'][1]:.3f}), "
         f"above 0 in {v['groups_above_zero']} of {v['groups']} cohorts, where the plan asked for at least 9. "
