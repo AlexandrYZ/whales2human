@@ -58,7 +58,7 @@ def commands(study):
             "recheck-pacific-identity-placement": [("score.py", "{P}"), ("check.py", "{P}")],
             "recheck-s02-local-tempo-scale": [("score.py", "{P} --private-cases {O}/cases.json"), ("check.py", "{P} --compare-private-cases {O}/cases.json"),
                                               ("review_checks.py", "{P} {O}/cases.json")],
-            "step-mixture": [("fit.py", "{P} {M} {O}/fit"), ("sign.py", "{P} {M}"), ("census.py", "S02 {P} {O}/census"), ("pairing.py", "{P} {M} {O}/pairing")],
+            "step-mixture": [("fit.py", "{P} {M} {O}/fit"), ("sign.py", "{P} {M}"), ("census.py", "S02 {P} {O}"), ("pairing.py", "{P} {M} {O}/fit")],
             "t2018-circularity": [("score.py", "{P}"), ("check.py", "{P}")],
         }[study]
     return [(p + program, words) for program, words in all_]
