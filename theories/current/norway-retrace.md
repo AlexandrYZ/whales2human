@@ -88,6 +88,12 @@ overall and -1.697 m before the flag. Both signs depend on the
 unknown path. A scale difference may contribute to the 199c depth
 disagreement. We kept all clocks fixed.
 
+[Limiting minute travel](../../experiments/norway-retrace/budget.md)
+to the smallest common allowance consistent with the summaries still
+permits both signs overall and before the flag. For 199c alone the
+first reversal requires 202.010 m in a minute against a minimum common
+allowance of 106.065 m in that comparison.
+
 ## Open test
 
 The [fault list](../../tools/known-faults.csv) matters here. Removing
