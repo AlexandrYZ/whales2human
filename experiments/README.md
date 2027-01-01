@@ -74286,3 +74286,5 @@ python3 -I experiments/partner-click-count-convergence/render_docs.py --check
 
 Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT`, `N=244`, `beta_conv=+0.065940`, `CI=[-0.019689, +0.187627]`, `p_perm_one=0.118881`, `FA_turned=2/20`, `FA_family=0/20`, `CHECK_PASS`, and `RENDER_CHECK_PASS`.
 
+
+[T-5356 · SB02 audio edges](sb02-pcm/README.md) · [#5448](https://github.com/DenisSergeevitch/whales2human/pull/5448) · 0/56 exact overlaps versus 56/56 injected.

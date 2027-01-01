@@ -94,3 +94,7 @@ hydrophone to identify competing arrivals.
 puts each Stellwagen excerpt 83–84 seconds after a file boundary on the
 second station's nominal clock. Check timing across that boundary before
 using five minutes of prior context. Synchronization remains open.
+
+[Exact edge comparisons](../../experiments/sb02-pcm/README.md) found
+no repeated 100–1000 ms buffer at any of the 56 SB02 joins. Keep both
+edges and flag possible gaps until the timing check.
