@@ -9653,3 +9653,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5451](https://github.com/DenisSergeevitch/whales2human/pull/5451) · No discovery changed. The [HI01 comparison](theories/failed/hi03-noise.md#hi01-did-not-share-the-rise) limits a noise warning to one observed station and episode. No behavioral test.
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5454](https://github.com/DenisSergeevitch/whales2human/pull/5454) · No discovery changed. T-5356 [SB02 steps](experiments/sb02-jump/README.md) missed 44/112 artificial omissions. Continuity remains open.
+
+2027-01-01 · @lebedevilya with an AI agent · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · No discovery changed. The [T-4561 page](theories/current/clan-acoustic-packing.md#correction-2027-01-01-expansion-is-not-robust) now says its `EXPANSION` is not robust, as @antonakulov's [T-5203](experiments/clan-packing-resolution-dates/results.md) showed: +0.6786 (p .1095) with coarse rows out and days matched. T-4561 was never in the discovery table or the progress bar. No new analysis.
