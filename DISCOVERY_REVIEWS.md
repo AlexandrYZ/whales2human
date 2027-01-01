@@ -887,6 +887,8 @@
 
 2026-12-31 · @eugeneasib with Codex · [#5359](https://github.com/DenisSergeevitch/whales2human/pull/5359) · No discovery changed. [T-5119](discoveries/clock-jump-order.md#why-the-last-66-beacon-refusals-depend-on-the-clock-model) explains the last 66 synthetic refusals from [#5119](https://github.com/DenisSergeevitch/whales2human/pull/5119) under individual rate bounds and exposes order errors with hidden faults. The original reset counterexample stands. No field claim or progress change.
 
+2027-01-01 · @eugeneasib with Codex · [#5391](https://github.com/DenisSergeevitch/whales2human/pull/5391) · No discovery changed. [T-5391](theories/current/reset-alarm.md) tests a synthetic clock alarm following [#5359](https://github.com/DenisSergeevitch/whales2human/pull/5359). Step uncertainty protects order on this grid, but nearby sites still fail the coverage test. No recordings, biological evidence or progress change.
+
 2026-12-28 · @weals-theater · [#4501](https://github.com/DenisSergeevitch/whales2human/pull/4501) · [T-4501](experiments/single-credit/README.md) · No discovery changed. The single-credit bounds concern overlapping windows on reused dates. They leave the previous comparisons intact and identify no listener response.
 
 2026-12-29 · @SeiOkami with Codex · [#4673](https://github.com/DenisSergeevitch/whales2human/pull/4673) · No discovery changed. The [T-4511 follow-up](experiments/t4511-s01-mirrored-shape/README.md) on reused S01 dates yielded 2 distinguishable triples across 2 groups, below the support rule. Each side matched once.
