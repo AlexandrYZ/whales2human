@@ -199,7 +199,24 @@ def weights(rows):
         print("slope omissions", fmt(min(vals)), fmt(max(vals)))
 
 
-def main(data):
+def report_details(primary):
+    print("scene B j A-rank target-rank spaced gain-vs-base")
+    for r in primary:
+        print(r.scene, r.name, r.j, r.i, r.h, int(r.take), fmt(gain(r)))
+    spaced = [r for r in primary if r.take]
+    groups = [[r for r in spaced if r.scene == scene] for scene in (3, 8)]
+    if not all(groups):
+        print("spaced equal scenes and omissions unavailable: empty scene")
+        return
+    scores = [errors(group) for group in groups]
+    print("spaced equal scenes", *[
+        "-" if None in col else fmt(mean(col)) for col in zip(*scores)])
+    for key in ("i", "h"):
+        print("spaced omissions", key)
+        omissions(spaced, key)
+
+
+def main(data, details=False):
     print("MAE", *NAMES)
     primary, scores = [], []
     for scene in PAIRS:
@@ -220,6 +237,8 @@ def main(data):
                     print("B j A-rank target-rank change base predicted actual gain",
                           r.name, r.j, r.i, r.h, *map(fmt, (r.change, r.base,
                           r.predictions[0], r.target, gain(r))))
+    if details:
+        report_details(primary)
     if any(None in e for n, e in scores):
         return "inconclusive"
     print("equal scenes", *[fmt(mean(col)) for col in zip(*(e for n, e in scores))])
@@ -230,4 +249,4 @@ def main(data):
 
 
 if __name__ == "__main__":
-    print("primary", main(read(Path(sys.argv[1]))))
+    print("primary", main(read(Path(sys.argv[1])), details="--details" in sys.argv[2:]))
