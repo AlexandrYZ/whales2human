@@ -41,3 +41,11 @@ with tempfile.TemporaryDirectory() as work:
         "28 checks passed. Rebuilt evidence SHA-256",
         hashlib.sha256((tmp / "portable/evidence.jsonl").read_bytes()).hexdigest(),
     )
+
+    for line in (here / "breakdowns.sha256").read_text().splitlines():
+        digest, name = line.split()
+        if hashlib.sha256((here / name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"{name} checksum mismatch")
+    print(run("breakdowns.py", tmp / "tables").decode().strip())
+    for name in ("models", "groups", "decomposition", "superseded"):
+        match(tmp / "tables" / (name + ".tsv"), here / (name + ".tsv"))

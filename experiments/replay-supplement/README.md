@@ -99,3 +99,21 @@ The [complete captured outputs](captures.jsonl) include the 44 pinned screen tex
 | 132 | B, E | Local-offset G +1.804239 → +1.805797, unavailable local clocks 29 → 30. Support and materiality both false. |
 | 134 | C | First Rates row, initial/delete/delete guarded/insert 59/13/13/7 → 66/13/14/8. |
 | 135 | C | First whole microsecond with score changing 1 → 0, in output order (176, 176, 65, 82, 111, 872, 97) → (190, 190, 75, 108, 87, 950, 89). |
+
+### Rhythm breakdowns behind the totals
+
+These tables cover the 38 distinct archived prediction files from the #4576 and #5114 audit. Multiple versions use the same whales and dates. They are sensitivity checks, with no new independent test. A is the last eligible non-focal series. Its label does not identify a unique interlocutor.
+
+* [Model means](models.tsv) give bits per observed B onset. Each column averages log2 of the probability ratio for the observed count class. M1 adds recent A activity to B history, M2 adds ordered interval fractions to M1, and metro substitutes uniform fractions with the same padding. In S01mask motion (586 onsets), M1 vs M0 is −0.099512, M2 vs M1 −0.007828 and M2 vs metro −0.017292. The strict and output mask comparisons also lose to metro. The saved S01mask retrospective cases duplicate strict byte for byte.
+* [Date and pause rows](groups.tsv) give 507 date rows and 152 pause rows. These are two views of the same observations. N counts B onsets, A counts distinct source indices within the group, days counts dates and replace counts cases with at least one candidate donor. The suffixes 10 and 21 denote M1 vs M0 and M2 vs M1. Pauses in seconds use left-closed bins with five included. Limits use 10,000 resamples of represented dates with replacement, pooling sums over resampled counts, seed 4241, linear percentiles 2.5 and 97.5. Single-date limits collapse to the estimate and convey no precision across dates. The 13-date runs omit 2016-04-12.
+* [Contributions](decomposition.tsv) split S01 minus S19 mean M2 vs M1 gain into disjoint terms. Join on tag and exact B onset. For shared B onsets, same_A requires A starts within 1 ms. Each side uses its own full denominator. Left-only is S19, right-only S01. In output the 562 matched starts contribute +0.043054 bits, nine changed starts +0.031846 and 16 S01-only starts −0.009369. These are contributions to a difference of means, not estimates of a causal boundary effect.
+* [Superseded calculation](superseded.tsv) preserves four terms from the incomplete 399-row S01 join solely to track the error in entry 28. Use the 602-row S01 retrospective comparison in the final table.
+* [Diagnostic excerpts](diagnostics.jsonl) preserve 174 screen lines, 21 earlier conditional/context lines and 66 logged estimates. Each entry gives collection, logical path, source SHA-256, one-based line and extract. These overlap earlier results and include partial checks. They are log evidence only.
+
+Use CPython 3.12. The offline check above compares all four regenerated tables byte for byte. To keep them run
+
+```sh
+python3 -I -S experiments/replay-supplement/breakdowns.py new-tables
+```
+
+[Score cells](cells.json) contain each source digest, distinct A counts and date-by-pause rows (date, band, N, replace, summed gains 10, 21 and 2 vs metro), followed by join cells (membership, same_A, N, S19 and S01 gain sums). The standard-library sampler uses the initial PCG64 state for the original NumPy seed. The public route recomputes means, bootstrap limits and contributions from these summaries. It cannot refit the parent forecasts. For archive holders, append `--cases ROOT --logs LOGROOT` to re-extract from the paths in the cells plus compare/retrospective.csv and verify log hashes and lines. The archive comparison to the historical tables used exact counts and absolute tolerance 1e-12 bits.
