@@ -64,6 +64,12 @@ PROGRAMS = {
     # asks for the input in capitals, and for its published size: a Mac opens a.txt for that
     "capitals.py": "import os,sys\nf=sys.argv[1].replace('a.txt','A.TXT')\nassert os.path.getsize(f)==6\nprint(open(f).read())\n",
     "capital.py": "import sys\nprint(open(sys.argv[1].replace('a.txt','A.TXT')).read())\n",
+    # reads a file of an earlier commit with git and the list of files. git notes something for itself, and knows no remote and no branch of the reader
+    "older.py": "import subprocess,sys\nopen(sys.argv[1]).read()\nask=lambda *a: subprocess.run(['git',*a],capture_output=True,text=True).stdout\n"
+                "print(ask('show','HEAD~1:older.txt'),len(ask('ls-files').split()),'files',ask('update-index','--refresh'),ask('remote','-v'),ask('for-each-ref'))\n",
+    # looks for the settings of the checkout beside the objects that its copy borrows
+    "settings.py": "import sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\nlent=Path('.git/objects/info/alternates').read_text().splitlines()[0]\n"
+                   "try: print(Path(lent).with_name('config').read_text())\nexcept OSError: print('closed')\n",
     "leak.py": "import sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\ntry: Path(sys.argv[1]).write_text('spoiled'); print('wrote')\nexcept OSError: print('kept')\n",
 }
 PAGE = """# Page
@@ -89,7 +95,7 @@ python3 experiments/capital.py "$D/a.txt"
 EXPECT = {"mean.py": "differs", "pinned.py": "differs", "pinned2.py": "differs", "sized.py": "differs", "count.py": "same", "other.py": "not read", "chance.py": "same",
           "make.py": "differs", "use.py": "differs", "stops.py": "stops", "pool.py": "differs", "broken.py": "error", "leak.py": "same", "sets.py": "same", "temp.py": "same", "deep.py": "error", "folder.py": "differs",
           "pins.py": "differs", "load9.py": "differs", "bypath.py": "differs", "handed.py": "differs", "own.py": "differs",
-          "slow.py": "too slow", "after.py": "too slow", "links.py": "same", "over.py": "differs", "keys.py": "same"}
+          "slow.py": "too slow", "after.py": "too slow", "links.py": "same", "over.py": "differs", "keys.py": "same", "older.py": "same", "settings.py": "same"}
 
 
 @contextmanager
@@ -119,7 +125,7 @@ def keychain(t):
 
 with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, chain):
     t = Path(t).resolve()
-    repo, inputs, fixed, nothing = (t / n for n in ("repo", "inputs", "fixed", "nothing"))
+    repo, inputs, fixed, nothing = home / "repo", *(t / n for n in ("inputs", "fixed", "nothing"))       # the checkout lies in the home of the reader, as most do
     for p in (repo / "experiments", *(p / "S09" for p in (inputs, fixed, nothing))):
         p.mkdir(parents=True)
     for n, s in PROGRAMS.items():
@@ -136,8 +142,11 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
     for p, text in ((inputs, GOOD), (fixed, FIXED), (nothing, GOOD)):
         (p / "S09/c.txt").write_text(text)
     git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false"]
-    for c in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "x"]):
+    (repo / "older.txt").write_text("as it was")
+    for c in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "x"], ["remote", "add", "origin", "https://made-up-token@example.invalid/x"]):
         subprocess.run(git + c, cwd=repo, check=True)
+    (repo / "older.txt").write_text("as it is")
+    subprocess.run(git + ["commit", "-qam", "x"], cwd=repo, check=True)
     start = lambda *a: subprocess.run([sys.executable, *map(str, a)], cwd=repo, capture_output=True, text=True, env={**os.environ, "HOME": str(home)})
     run = lambda *a: start(TOOL, *a)
     for fix in (f"fixed={fixed}", f"nothing={nothing}"):           # the second is added to the runs of the first
@@ -162,10 +171,14 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
     assert null == {"same", "not read", "error"} and not [*(t / "work").glob("**/part")], null
     assert (inputs / "a.txt").read_text() == GOOD and (fixed / "a.txt").read_text() == FIXED
     assert (home / "secret.txt").read_text() == "a made-up secret\n", "written through a link"
+    printed = [f.read_text() for f in (t / "work/runs").iterdir()]
+    older = [r["out"] for x in map(json.loads, printed) for s, r in zip(x["steps"], x["passes"]["fixed"]) if s["program"] == "experiments/older.py"]
+    count = len([f for f in (t / "work/repo").rglob("*") if f.is_file() and ".git" not in f.parts])
+    assert len(older) == 1 and older[0].split() == ["as", "it", "was", str(count), "files"], older
     if "--unfenced" not in sys.argv:
-        printed = [f.read_text() for f in (t / "work/runs").iterdir()]
         assert not [x for x in printed if "a made-up secret" in x], "read through a link"
         assert not [x for x in printed if "a made-up password" in x], "read from a keychain"
+        assert not [x for x in printed if "made-up-token" in x], "read from the settings of the checkout"
     assert "+mean 2.3" in run("show", str(t / "work"), "fixed", "mean").stdout
     assert now["own.py"]["note"].startswith("partly tested: S09_NEW"), now["own.py"]
     def result(name, program):
@@ -192,7 +205,7 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
     assert "not in INPUTS" in run("run", str(t / "work2"), str(inputs), f"bad={bad}", *sys.argv[1:]).stderr
 
     # Folders of the reader with the names that the programs use: each program refuses them and changes nothing in them
-    held = lambda d: {str(f.relative_to(d)): f.read_text() if f.is_file() else "" for f in d.rglob("*")}
+    held = lambda d: {str(f.relative_to(d)): f.read_text(errors="replace") if f.is_file() else "" for f in d.rglob("*")}
     texts = lambda d: {k: x for k, x in held(d).items() if x}
     fix, mark = [f"fixed={fixed}", *sys.argv[1:]], "made-by.txt"
     calls = {"runner": lambda d: run("run", d, inputs, *fix), "fault audit": lambda d: start(FAULT, "run", inputs, d),

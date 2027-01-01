@@ -37,17 +37,34 @@ LISTS = (".sha256", ".json", ".txt", ".csv", ".tsv", ".toml")
 OWN = re.compile(r"(?<![\w$/.-])(?:\$(?![DO]\b)\w+|(?:\$[DO]/)?[A-Z][A-Z0-9]*_[A-Z0-9_]+)(?![\w.])")   # a name in a page that the reader must fill in
 FENCE = ('(version 1)(allow default)(deny network*)(deny file-write*)(allow file-write* (subpath "%s")(subpath "/dev"))(deny file-read* '
          + "".join(f'(subpath "{HOME}/{x}")' for x in (".ssh", ".aws", ".config", ".claude", "Library/Keychains", "Documents")) + ")")
+LENT = ".git/objects/info/alternates"                              # git's own list of the folders from which a repository borrows its objects
 
 
 def closed(work):
-    """Rules to add to FENCE: the keychain gives out no password, and in the reader's home nothing can be opened but WORK, this tool and the
-    folders of Python. A guard against accidents: what lies outside the home stays open, and a program can still ask for the size of
-    a file in the home whose name it knows."""
+    """Rules to add to FENCE: the keychain gives out no password, and in the reader's home nothing can be opened but WORK, this tool, the
+    folders of Python and the git objects that WORK/repo borrows, see `history`. A guard against accidents: what lies outside the home stays
+    open, and a program can still ask for the size of a file in the home whose name it knows."""
     python = {Path(p).resolve() for p in (sys.prefix, sys.base_prefix, *sys.path) if p and Path(p).exists()}
-    may = {str(p) for p in (Path(work).resolve(), *python) if not Path(HOME).resolve().is_relative_to(p)}
+    lent = Path(work, "repo", LENT)                                # no program can write there
+    objects = [Path(x).resolve() for x in lent.read_text().splitlines()] if lent.is_file() else []
+    may = {str(p) for p in (Path(work).resolve(), *python, *objects) if not Path(HOME).resolve().is_relative_to(p)}
     return ('(deny mach-lookup (global-name "com.apple.SecurityServer")(global-name "com.apple.securityd.xpc"))'
             f'(deny file-read-data (subpath "{Path(HOME).resolve()}"))(allow file-read-data (literal "{HERE}")'
             + "".join(f'(subpath "{p}")' for p in sorted(may)) + ")")
+
+
+def history(repo, top="."):
+    """Gives `repo`, a copy of the checkout `top` without its .git, a new .git, so that a program can read an older file with git. It knows the
+    commit of HEAD and the names of its files, but no branch, setting or remote of the reader. The objects stay where they are: it borrows them."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}       # in a hook GIT_DIR leads every call to the reader's own .git
+
+    def git(at, *words):
+        return subprocess.run(["git", "-C", str(at), *words], env=env, capture_output=True, text=True, check=True).stdout.strip()
+    lent = [git(top, "rev-parse", "--git-path", "objects"), *re.findall("(?m)^alternate: (.+)", git(top, "count-objects", "-v"))]
+    git(repo, "init", "-q", "--template=")
+    Path(repo, LENT).write_text("".join(f"{Path(top, x).resolve()}\n" for x in lent))
+    Path(repo, ".git/HEAD").write_text(git(top, "rev-parse", "HEAD") + "\n")
+    git(repo, "read-tree", "HEAD")
 
 
 # ---- inside the process of a program
@@ -382,8 +399,9 @@ def once(s, name, home, work, names, printed, limit):
             for f in map(Path(d).joinpath, fs):
                 if f.lstat().st_ctime <= begun:                    # older, or put back after the command before
                     continue
-                if f.is_file() and not f.is_symlink() and f.stat().st_size < 5e6:   # a link can lead to any file of the reader
-                    files[str(f.relative_to(base))] = f.read_text(errors="replace")
+                name = f.relative_to(base)                         # what git notes for itself is not a result
+                if name.parts[0] != ".git" and f.is_file() and not f.is_symlink() and f.stat().st_size < 5e6:       # a link can lead to any file of the reader
+                    files[str(name)] = f.read_text(errors="replace")
                 if base == repo:                                   # the next command sees the published file again
                     f.unlink()
                     first = work / "repo" / f.relative_to(repo)
@@ -532,6 +550,7 @@ def run(work, inputs, fixes, reads, only, limit, jobs):
             subprocess.run(["tar", "-x", "-C", str(work / "part")], stdin=head.stdout, check=True)
         if head.returncode:
             sys.exit("git archive HEAD failed")
+        history(work / "part")
         (work / "part").rename(work / "repo")                      # a copy gets its name only when it is whole
     save(work / "inputs.json", files_in(place["plain"]))
     corrected, todo = {k: v for k, v in changed.items() if k != "plain"}, queue.Queue()

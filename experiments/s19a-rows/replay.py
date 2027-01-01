@@ -87,7 +87,12 @@ def rows(name):
 
 def prepare(tool, originals, work):
     """The inputs under all names that the pages use, once with each table, and two copies of the repository."""
+    top, copies = HERE.parents[2], (work / "repo", work / "w/repo")
     if (work / "made-by-replay").exists():
+        for to in copies:
+            if (to / ".git").is_file():                            # until 1 January 2027 it led to the checkout, which the fence of tools/rerun.py had closed
+                (to / ".git").unlink()
+                tool.history(to, top)
         return
     if work.exists() and any(work.iterdir()):
         sys.exit("WORK is not empty and was not made by this program. Take a new folder.")
@@ -115,14 +120,13 @@ def prepare(tool, originals, work):
     (work / "fix/without/S19A.csv").write_text("".join(a for a, b in zip(old, new) if a == b), encoding="utf-8")
     (work / "names/S19A.csv").exists() or (work / "names/S19A.csv").symlink_to(s19a)
     tool.trees(work / "names", {n: work / "fix" / n for n in ("clicks", "both", "exact", "without", "linked")}, work)
-    git = subprocess.run(["git", "rev-parse", "--absolute-git-dir"], cwd=HERE.parents[2], capture_output=True, check=True, text=True).stdout.strip()
-    for to in (work / "repo", work / "w/repo"):
+    for to in copies:
         to.mkdir(parents=True)
-        (to / ".git").write_text(f"gitdir: {git}\n")        # some programs read an older file with git show or git cat-file
-        with subprocess.Popen(["git", "archive", "HEAD"], cwd=HERE.parents[2], stdout=subprocess.PIPE) as head:        # 0.9 GB, straight on to tar
+        with subprocess.Popen(["git", "archive", "HEAD"], cwd=top, stdout=subprocess.PIPE) as head:        # 0.9 GB, straight on to tar
             subprocess.run(["tar", "-x", "-C", str(to)], stdin=head.stdout, check=True)
         if head.returncode:
             sys.exit("git archive failed")
+        tool.history(to, top)                                      # some programs read an older file with git show or git cat-file
     (work / "w/home").mkdir()
     (work / "made-by-replay").write_text("\n".join(sorted(missing)))
     print(f"inputs under {len(rows('names.csv')) - len(missing)} names" + (f", {len(missing)} names lack their file, see {work / 'made-by-replay'}" if missing else ""))
@@ -200,10 +204,15 @@ def main():
     todo = random.Random(a.seed).sample([c for c in all_rows if any(c.get(t) for t in named)], a.lot) if a.lot else [c for c in all_rows if c["program"] in programs]
     if not todo:
         sys.exit("no such command in commands.csv")
-    wrong = 0
+    wrong = idle = 0
     for c in todo:
         plain, first = run(tool, work, commands, c, "plain", a.limit, False), None
         print(f"\n{c['id']}  {c['program']} {c['arguments']}", flush=True)
+        if plain["code"]:
+            print(f"  ends with {plain['code']} on the published table:", *plain["err"].strip().splitlines()[-1:], flush=True)
+        if tool.crashed(plain):                                    # most often an input is missing. Two runs that fail alike are not "same"
+            idle += 1
+            continue
         for t in named:
             said = c.get(t, "")
             past = (said or c["both"]).endswith("*")
@@ -225,7 +234,7 @@ def main():
                 if len(pairs) > a.most:
                     print(f"    … {len(pairs) - a.most} more")
     if a.lot:
-        print(f"\n{len(todo)} commands, {wrong} results that are not those of commands.csv")
+        print(f"\n{len(todo)} commands, {wrong} results that are not those of commands.csv" + f", {idle} commands that do not run here" * bool(idle))
 
 
 if __name__ == "__main__":

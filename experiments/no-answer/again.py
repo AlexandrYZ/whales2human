@@ -335,8 +335,7 @@ def unpack(to):
         subprocess.run(["tar", "-x", "-C", str(to)], stdin=head.stdout, check=True)
     if head.returncode:
         sys.exit("git archive HEAD failed")
-    git = subprocess.run(["git", "rev-parse", "--absolute-git-dir"], capture_output=True, text=True, check=True).stdout
-    (to / ".git").write_text("gitdir: " + git)                     # some programs read an older revision with git. The fence lets them write nothing there
+    rerun.history(to)                                              # some programs read an older revision with git
 
 
 def run(work, inputs, tables, jobs, limit, stage, only):
