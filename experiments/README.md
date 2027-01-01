@@ -74486,7 +74486,7 @@ Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT`, `N=244`, `beta_co
 
 ## Commands that stopped when two shared files grew
 
-[#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · @lebedevilya with an AI agent · 1 January 2027 · [Helper](../tools/as_published.py) · [Test](../tools/test_as_published.py)
+[#5469](https://github.com/DenisSergeevitch/whales2human/pull/5469) · @lebedevilya with an AI agent · 1 January 2027 · [Helper](../tools/as_published.py) · [Test](../tools/test_as_published.py)
 
 **Published programs of 20 studies get past their input check again.** Each compares [known-faults.csv](../tools/known-faults.csv) or [s06.py](../tools/s06.py) with the SHA-256 it was published with. Both files have grown since, so the programs stopped although nothing was wrong with them. Now [tools/as_published.py](../tools/as_published.py) reads the pinned version from the history of this repository. The program reads the same bytes as when it was published, and its own check still runs. A file that was edited and never committed still stops it. No rule, plan, expected output or verdict changes.
 
