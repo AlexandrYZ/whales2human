@@ -74652,3 +74652,15 @@ python3 -I experiments/s429c-pause-rate-vs-bottom-duration/check.py --data-dir "
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.0845`, `p = 0.1001`), and `CHECK_PASS max_diff=1.388e-17`.
 
+### T-4148 · Within-date coda duration vs. first-peak click-to-click difference (meandiff_pk1) in S03 (NOT_SUPPORTED)
+
+[Result](../theories/failed/s03-pk1-drift-vs-duration.md) · [plan](s03-pk1-drift-vs-duration/plan.md) · [scorer](s03-pk1-drift-vs-duration/score.py) · [stdlib verifier](s03-pk1-drift-vs-duration/check.py). Reuses pinned `S03` (`s03_galapagos_2023.csv`, SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`) outside the repository; no separate dataset license was apparent in the project metadata; local analysis only.
+
+```bash
+python3 -I experiments/s03-pk1-drift-vs-duration/score.py --self-test
+python3 -I experiments/s03-pk1-drift-vs-duration/score.py --data-dir "$D" --json-out "$D/t4148.json"
+python3 -I experiments/s03-pk1-drift-vs-duration/check.py --data-dir "$D" --score-json "$D/t4148.json"
+```
+
+Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `0.0625`, `p = 0.1938`), and `CHECK_PASS max_diff=1.388e-17`.
+

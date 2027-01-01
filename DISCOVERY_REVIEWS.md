@@ -8719,6 +8719,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @SeiOkami with Codex · [#4916](https://github.com/DenisSergeevitch/whales2human/pull/4916) · No discovery changed. [T-1752 directional follow-up](theories/current/directional-count-change.md) scored 27 windows on seven reused date groups. Both forecasts had zero squared loss because all 14 scored role 1 returns repeated their own count. No usable contrast of cue direction survived.
 
+2026-12-27 · @kviz781 · [#4148](https://github.com/DenisSergeevitch/whales2human/pull/4148) · No discovery changed and the progress bar is unchanged. [T-4148 · Within-date coda duration vs. first-peak click-to-click difference (meandiff_pk1) in S03](theories/failed/s03-pk1-drift-vs-duration.md): `NOT_SUPPORTED` (`P1` `0.0625`, `p = 0.1938`, `23` dates; `CHECK_PASS max_diff=1.388e-17`). Reused `S03`; Stage 2, zero listener claim.
 
 2026-12-29 · @SeiOkami with Codex · [#4919](https://github.com/DenisSergeevitch/whales2human/pull/4919) · No discovery changed. [Opposing heading forecasts](theories/current/norway-opposed-heading.md) gave 24 and one disagreement on the two primary reused dates, below the per-date floor on 12 September. The July direction means were −0.090 for the recent other-tag heading and +0.210 for the older one.
 
