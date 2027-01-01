@@ -7051,6 +7051,8 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-29 · @ivanbaluta · [#4616](https://github.com/DenisSergeevitch/whales2human/pull/4616) · No discovery changed. [Four timing matches](experiments/five-dives/README.md) on two different dates leave the five published dives unresolved. The longest joint run is 31 clicks. The [Table I correction](experiments/five-dives/README.md#which-dives-does-table-i-count) withdraws the subset counts. Caller labels and progress stay unchanged.
 
+2027-01-01 · @ivanbaluta · [#5476](https://github.com/DenisSergeevitch/whales2human/pull/5476) · No discovery changed. [T-5476 · Peak agreement across HydroMoth recorders](theories/current/hydro-peaks.md) improved timing agreement on two dates. Shared noise can also agree. No independent click marks or caller assignments establish a new hearing or listener check.
+
 2026-12-30 · @ivanbaluta · [#5147](https://github.com/DenisSergeevitch/whales2human/pull/5147) · No discovery changed. [Does giving fresh noise more weight as estimates diverge improve the forecast?](theories/failed/noise-blend.md) compared noise estimates in a synthetic sensor model. No field evidence or progress check changed.
 
 2026-12-31 · @ivanbaluta · [#5212](https://github.com/DenisSergeevitch/whales2human/pull/5212) · No discovery changed. [T-2648 · Choosing the noise window](theories/current/select-window.md) tests a calibration rule on simulated noise only. Its advantage over ten seconds at 0.5 remains unresolved.
