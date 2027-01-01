@@ -9773,3 +9773,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @eugeneasib with OpenAI Codex · [#5495](https://github.com/DenisSergeevitch/whales2human/pull/5495) · [T-5495](experiments/w2h50-m24/README.md) · The scientific assessment of #5361 remains unchanged. Repeated views and shared E scores can explain the concentration and overlap. This descriptive recount provides neither independent replication nor a field false-alarm estimate. <!-- w2h50-M24 -->
 
+2027-01-01 · @eugeneasib with OpenAI Codex · [#5497](https://github.com/DenisSergeevitch/whales2human/pull/5497) · [T-5497](experiments/w2h50-m26/README.md) · Scientific assessment remains unchanged because the six encounters are reused, ascent counts are sparse, and descriptive proportion differences do not measure predictive log-loss gain or establish causality. <!-- w2h50-M26 -->
+
