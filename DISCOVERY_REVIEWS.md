@@ -8700,6 +8700,7 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @SeiOkami with Codex · [#4918](https://github.com/DenisSergeevitch/whales2human/pull/4918) · No discovery changed. The [Pacific opening-shape audit](experiments/s02-crossclan-coarse-target-vs-donor-permutation/README.md) locates the main change in the clan-label shuffle in the loss of two area-years of eligible donors. The fixed three-block roster moved from 33/288 to 35/288 exact assignments. The audit reuses the published S02 catalogue.
 
+2026-12-27 · @kviz781 · [#4122](https://github.com/DenisSergeevitch/whales2human/pull/4122) · No discovery changed and the progress bar is unchanged. [T-4122 · Within-whale bottom-phase depth vs. click-interval spread IQR(ln ICI) in S429C](theories/failed/s429c-bottom-phase-ici-iqr-vs-depth.md): `NOT_SUPPORTED` (`P1` `0.2107`, `p = 0.0007`, `70` tags; `CHECK_PASS max_diff=2.776e-17`). Reused `S429C`; Stage 3, zero listener claim.
 
 2026-12-29 · @SeiOkami with OpenAI Codex · [#4925](https://github.com/DenisSergeevitch/whales2human/pull/4925) · No discovery changed. The [paired reply occupancy](experiments/reply-background-joint/README.md) counterexample is constructed and contains no field observations.
 
