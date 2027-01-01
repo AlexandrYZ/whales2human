@@ -9653,3 +9653,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5451](https://github.com/DenisSergeevitch/whales2human/pull/5451) · No discovery changed. The [HI01 comparison](theories/failed/hi03-noise.md#hi01-did-not-share-the-rise) limits a noise warning to one observed station and episode. No behavioral test.
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5454](https://github.com/DenisSergeevitch/whales2human/pull/5454) · No discovery changed. T-5356 [SB02 steps](experiments/sb02-jump/README.md) missed 44/112 artificial omissions. Continuity remains open.
+
+2027-01-01 · @lebedevilya with an AI agent · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · No discovery changed. Published programs of 20 studies stopped because [known-faults.csv](tools/known-faults.csv) or [s06.py](tools/s06.py) had grown since they pinned them. They now [read the pinned version from git](experiments/README.md#commands-that-stopped-when-two-shared-files-grew). No rule, expected output or verdict changes.
