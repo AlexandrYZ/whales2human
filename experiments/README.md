@@ -74567,3 +74567,18 @@ Expect `SELF_TEST_PASS`, `VERDICT=NULL_OR_NO_ANSWER_ARTIFACT`, `N=244`, `beta_co
 [T-5356 · SB02 audio edges](sb02-pcm/README.md) · [#5448](https://github.com/DenisSergeevitch/whales2human/pull/5448) · 0/56 exact overlaps versus 56/56 injected.
 
 [T-5356 · SB02 sample steps](sb02-jump/README.md) · [#5454](https://github.com/DenisSergeevitch/whales2human/pull/5454) · 0/112 real joins flagged versus 68/112 half-second omissions.
+
+## T03 · Head or tail: short calls of other whales
+
+[Result](../theories/current/head-tail.md) · [Plan](head-tail/plan.md) · [Main scorer](head_tail.py) · [Post hoc](head_tail_posthoc.py) · [Recount](head_tail_check.py) · [After the first review](head_tail_review.py) · [After the second review](head_tail_second.py). Inputs: the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV and the 27 launch [S04](../SOURCES.md#s04-may-recordings) May 2018 sheets, both checked by the main scorer. Put them in `$D/S19A` and `$D/S04` outside the checkout.
+
+```sh
+python3 -I experiments/head_tail.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --may-dir "$D/S04" --out experiments/head-tail/results.txt
+python3 -I experiments/head_tail_posthoc.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --may-dir "$D/S04" --out experiments/head-tail/posthoc.txt
+python3 -I experiments/head_tail_check.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --may-dir "$D/S04" --main experiments/head-tail/results.txt --posthoc experiments/head-tail/posthoc.txt --out experiments/head-tail/check.txt
+python3 -I experiments/head_tail_review.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --out experiments/head-tail/review.txt
+python3 -I experiments/head_tail_second.py --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --out experiments/head-tail/second.txt
+```
+
+All but the first and third line are post hoc. The fourth expects `plants still 'ruled out' 50/50`. The fifth expects `181/200` for the perfect rule with 61 added calls and `with a second view: 4`. From the others expect `tau ... = 0.5310`, `VERDICT (plan): INCONCLUSIVE` with `plants still meeting 'ruled out' ...: 200/200`, post hoc `observed non-wearer H = 2` against `about 35.4`, and `ALL MATCH`. The 35.4 uses the recall over all dates and is withdrawn on the [result page](../theories/current/head-tail.md#corrected-on-26-december-2026). Seeds are fixed. All five take under a minute. No manual step. Dates used: all 14 S19A dates (sw133b has no `Focal` and serves only as a second view) and 20 and 23 May 2018; none is new.
+
