@@ -4,7 +4,7 @@
 
 **This checks our records. It says nothing new about whales.**
 
-**Two verdicts change when the 2,276 coarsely timed rows of S02 are left out. Neither changes when the steps are only smoothed. Both are class 1 of T-3399.** In 19 more studies a sign or a p across .01 moves and the verdict stays: in 15 of them with the rows out, in 4 only with the steps smoothed. We tested 71 of the 72 studies that we set out to run. The plan asked for 75%.
+**Two verdicts change when the 2,276 coarsely timed rows of S02 are left out. Neither changes when the steps are only smoothed. Both are class 1 of T-3399, a changed verdict.** In 19 more of the 61 studies that save their numbers as JSON, a sign or a p across .01 moves and the verdict stays: in 15 of them with the rows out, in 4 only with the steps smoothed. The 10 tested studies that only print text keep their verdicts; signs that move in them are [not counted](#studies-that-only-print-text). We tested 71 of the 72 studies that we set out to run. The plan asked for 75%.
 
 Both studies are by @kviz781, and we leave their pages as they are.
 
@@ -15,7 +15,7 @@ Smoothing the steps keeps each row and changes only its gaps, and the stored dur
 
 **Other days, as a control.** For each study where something moved we left out 20 other sets of whole days with about as many rows. The first verdict change appears in 1 of 20 sets, the second in none.
 
-## Every verdict, sign and limit that moves
+## What moves in the 61 studies with JSON output
 
 "Rows out" and "steps smoothed" are the two planned changes. The last column counts the sets of other days, of 20, that move the same number the same way. A sign is moved if the value is above zero on one table and below on the other. A mean near zero can change sign and mean nothing.
 
@@ -55,6 +55,10 @@ Smoothing the steps keeps each row and changes only its gaps, and the stored dur
 
 The table has 31 rows, 2 verdicts and 29 signs or p values, in 21 studies. 24 of the 31 moves appear with the rows out, 9 with the steps smoothed. Other days make 7 of them in 10 or more of 20 sets, and 14 in 2 or fewer. It leaves out the seven-clan recount that T-4466 also prints: its check on the Short clan is the same number as G4 here. P1 is the main test of a study, G1 to G4 are its checks.
 
+## Studies that only print text
+
+Eleven of the 72 studies print text, and `t2018-circularity` among them was not testable. In six of the other ten a line with a verdict word, a sign or a p was flagged, and we read these against the rule of the page ([hand.csv](hand.csv)). No verdict changes with the rows out or the steps smoothed. Single signs do move, and the table above leaves them out. In `step-mixture` the S02 random mean goes from -.0028 to +.0174 with the rows out (-.0087 smoothed), and it is above zero in 14 of the 20 sets of other days. `recheck-s02-local-tempo-scale` has many values near zero that change sign, and `gap-factorization` has one such row.
+
 ## What this does not count
 
 **These studies are not independent.** Many measure nearly the same thing, a ratio or spread of gaps against duration, on the same rows. [T-5052](../coda-shape-table/README.md) by @egbred puts 173 such studies in one table. So 21 moved studies are not 21 findings.
@@ -92,7 +96,7 @@ All dated 1 January 2027.
 2. **After the first run:** `census.py` of `step-mixture` needed a folder that exists, and `pairing.py` the folder of `fit.py`. We had seen the exit codes, the error messages, the printout of `t2018-circularity` and which studies went on to the 20 sets, but no number of `step-mixture`.
 3. **After seeing the first table of results, including both verdict changes:** `pairing.py` also needs the census of S01, which the plan did not name. We added it. `pairing.py` still stops, for want of `census.tsv`, which another program of that study writes. It is the part of that study that was added after its results and has no rule of success. Not run.
 4. **After the results:** `check.py` stopped on a field that holds a file name. It now skips fields that are not numbers.
-5. **Read by hand:** six studies print text, and [hand.csv](hand.csv) holds 24 readings of them. The plan said that every line read is listed. We read the output lines that decide each page's rule, not the per-row ledgers, and list the decision instead. `run.py lines` prints every flagged line.
+5. **Read by hand:** [hand.csv](hand.csv) holds 24 readings of the six text studies with flagged lines. The plan said that every line read is listed. We read the output lines that decide each page's rule, not the per-row ledgers, and list the decision instead. `run.py lines` prints every flagged line.
 6. **Rows out and `times.csv`:** `clock-bound` and `pacific-overlap-lock` leave out a whole day if a gap of it is doubled in S20. With the coarse rows gone, finer rows of such days can come back in. In `clock-bound` the days with pairs go from 64 to 65.
 7. **Only the Pacific part** of `pacific-overlap-lock` was run, as the plan says.
 
@@ -106,7 +110,7 @@ All dated 1 January 2027.
 
 ## Check and repeat
 
-`check.py` finds the coarse rows again with its own code, checks every copy and `times.csv`, and reads every value of the JSON studies again from the saved outputs. The `check.py`, `verify.py` or `recount.py` of each study ran too, and passed on the published, rows-out and smoothed tables, except that of `t2018-circularity`.
+`check.py` finds the coarse rows again with its own code, checks every copy and `times.csv`, and reads every value of the JSON studies again from the saved outputs. It does not recheck the moved limits, the classes or the counts of other days. The `check.py`, `verify.py` or `recount.py` of each study ran too, and passed on the published, rows-out and smoothed tables, except that of `t2018-circularity`.
 
 `D` holds S02, S782M, S01 `DominicaCodas.csv`, S03 and S19A under any names. `WORK` is a new folder outside the checkout. The programs of the studies need numpy and scipy (we used Python 3.13.3, numpy 2.6.0, scipy 1.18.1). On macOS they run in the sandbox of `tools/rerun.py`; elsewhere they are not fenced. The first run took 57 minutes with four studies at once on 8 cores.
 
