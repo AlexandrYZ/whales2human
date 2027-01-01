@@ -7019,6 +7019,8 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @ivanbaluta · [#5234](https://github.com/DenisSergeevitch/whales2human/pull/5234) · No discovery changed. [T-2648 · Dropping older noise under large shifts](theories/current/large-shifts.md) replicated the reversal in simulated noise with large imposed shifts. No clicks or listener behavior tested.
 
+2027-01-01 · @ivanbaluta · [#5473](https://github.com/DenisSergeevitch/whales2human/pull/5473) · No discovery changed. [T-2648 · Choosing a weight from observed noise scale](theories/current/scale-choice.md) tested synthetic calibration only. The scale rule beat the upper weight on 115,808 histories. Its advantage over the constant was unresolved. No click matches or listener outcomes were measured.
+
 2026-12-31 · @ivanbaluta · [#5250](https://github.com/DenisSergeevitch/whales2human/pull/5250) · No discovery changed. [T-2648 · Two shifts on the same histories](theories/current/shared-histories.md) showed that the change in calibration error persisted on common histories and grew under separate selection. No click or listener test.
 
 2027-01-01 · @ivanbaluta · [#5464](https://github.com/DenisSergeevitch/whales2human/pull/5464) · No discovery changed. [T-2648 · Matching histories above 0.580 on their current RMS gap](theories/current/rms-paired.md) tested synthetic calibration only. At matched gaps the constant did better relative to the upper weight for crossings. The upper weight won for histories that stayed high. The winner for crossings was unresolved. No click matches or listener outcomes were measured.
