@@ -81,3 +81,40 @@ comparisons. The independent program computes all targets and Cholesky
 predictions before importing the primary program for comparison. No
 manual scoring, audio, new encounters or full-history refit is involved.
 Use Python 3.11+ standard library only.
+
+## Full-history replay
+
+[Preserved plan](history-replay-plan.md) ·
+[All derived output](history-replay-result.json) ·
+[Independent check](history-replay-check.txt) ·
+[Argument and nine-policy table](../../theories/failed/match-coverage.md#full-history-reconstruction)
+
+This new exploratory cycle independently checks the nine full-history
+readings reported by @abarsegov. Only the same external, checksum-pinned
+S01 CSV is an input. S19A and audio are not acquired or scored anew.
+Published project evidence supplies the rounded alternative marks.
+The plan records the prior known results, exact policies, source credit,
+overlap, limits and complete comparison rules before the new score.
+
+~~~sh
+python -I experiments/match-coverage/history_replay.py ../sperm-whale-dialogues.csv
+python -I experiments/match-coverage/history_replay_check.py ../sperm-whale-dialogues.csv
+~~~
+
+Expect REPRODUCED and CHECK OK: nine all-score gains range from
+-0.00304608 to -0.00159491, all first-target gains are also negative,
+and 596 scored keys are shared. Restricting both training and scoring
+to those common keys gives +0.00314701 with April omitted versus
+-0.00304608 with April retained. Omitting April from training and
+grading makes every common-key result -0.00474465. This selected subset
+does not replace the failed original prediction.
+
+Each policy rebuilds eligibility, features, outcomes and date-held-out
+fits. The JSON includes per-date MSEs and counts for all/first/common
+comparisons, fresh largest-date and common-date deletion fits, source
+and cutoff counts, original-to-policy changes and every changed locator.
+The independent program reconstructs decimal-to-integer mark times and
+fits all comparisons before importing the primary implementation.
+Expect 47,976 compared prediction pairs, maximum prediction difference
+below 1e-7 (observed 1.05e-11). No manual scoring, new encounters or
+claim that missing annotations are silence. Python 3.11+ standard library.

@@ -16,6 +16,13 @@ by cleanup. Restoring that start makes the fixed forecast comparison
 more negative, **-0.00375730**. The synthetic sign reversals and the
 original failed forecast remain on record.
 
+**Full-history check:** a subsequent planned reproduction rebuilds
+eligibility, histories and date-held-out fits under nine documented
+readings of those disputed calls. **Every all-score and first-target
+comparison stays negative.** A selected common-key subset can reverse
+sign because one observation represents a whole date; see
+[the full-history reconstruction](#full-history-reconstruction).
+
 ## What was tested
 
 A coda is a short group of clicks. [T-380](match-latency.md) asked
@@ -244,10 +251,127 @@ human or agent review.
 [Commands, sources and expected output](../../experiments/match-coverage/README.md#recorded-onset-reproduction)
 include the complete derived breakdown and all anchor failures. This
 corrects the description of one measurement problem: an unreliable
-complete call need not imply an unsupported start. We did not reproduce
-the commenter's nine full-history refits and claim none of their results
-as independently checked here. The original forecasts still fail; no
+complete call need not imply an unsupported start. That fixed-fit stage
+did not reproduce the commenter's nine full-history refits. The subsequent
+cycle below checks those separately. The original forecasts still fail; no
 new discovery-table row or translation-progress check follows.
+
+## Full-history reconstruction
+
+2027-01-01 · **Exploratory independent reproduction of FL297.** The
+previous stage held forecasts and eligibility fixed. This new cycle
+asks whether the failed prediction survives when the whole procedure
+is rebuilt. Credit @abarsegov for the [nine policies, earlier results
+and question](https://github.com/abarsegov/whales2human/blob/b87d46d2b2bd3bed4a4a6b87c7c3b3ad5bb74c8a/experiments/marked-returns/README.md).
+We had read all reported results before committing
+[our plan](../../experiments/match-coverage/history-replay-plan.md) in
+08ae4ab62f; this is a computation check on the same seven dates.
+No collaborator code was acquired or run. It is not a new listener test.
+
+The March readings omit rows 52/129, retain them as listed, or add the
+previously reported marks (split the gap closest to 205 ms at 93 ms on
+52, append 172 ms on 129). The April readings omit 3514, keep its six
+listed clicks, or keep its first five. These are documented sensitivity
+readings, not nine equally plausible true recordings. The added marks
+come from [T-2698](../current/ending-sound.md), not a new sound search;
+the [April discrepancy](../current/gap-deadline.md#two-clocks-one-changing-mark)
+was already known. Every variant preserves original starts and groups.
+
+For each policy we rebuild all starts, completions, decisions, earlier
+history, outcomes and seven date-held-out training fits. Baseline versus
+match is unchanged in definition. The primary comparison retains every
+scored forecast; the second takes the earliest forecast of each return
+and restricts both training and grading to those cases. Each fit uses
+only the other dates. Positive gain means lower error with match.
+
+| March / April reading | Issued | Scored | Unresolved | Targets / first-only n | All-score gain | First-only gain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| omit / omit | 1,256 | 598 | 658 | 397 | -0.00159491 | -0.00098432 |
+| omit / six | 1,254 | 596 | 658 | 397 | -0.00304608 | -0.00172946 |
+| omit / five | 1,256 | 598 | 658 | 399 | -0.00225029 | -0.00184562 |
+| listed / omit | 1,250 | 599 | 651 | 398 | -0.00160209 | -0.00105304 |
+| listed / six | 1,248 | 597 | 651 | 398 | -0.00302167 | -0.00165940 |
+| listed / five | 1,250 | 599 | 651 | 400 | -0.00224575 | -0.00183144 |
+| add / omit | 1,250 | 599 | 651 | 398 | -0.00160209 | -0.00105304 |
+| add / six | 1,248 | 597 | 651 | 398 | -0.00302167 | -0.00165940 |
+| add / five | 1,250 | 599 | 651 | 400 | -0.00224575 | -0.00183144 |
+
+For listed/five, history MSE is **0.52483492** versus **0.52708067**
+with match, with 599 scores. For first-only it is 400 distinct targets
+and gain -0.00183144. In all nine variants only **three of seven** dates
+favor match, so none passes the original criterion. Removing the largest
+date (2 March 2015) from both fitting and grading gives gains from
+**-0.01252736 to -0.01083549**, still negative. Counts, both losses and
+gains for every date and variant are in the full output. Ranges across
+policies and date omissions are sensitivity measures, not confidence
+intervals for whales or probabilities that a reading is correct.
+
+Retaining the March rows removes six originally unresolved issues and
+scores one formerly unresolved return; it does not establish silence
+in other windows. Keeping five April clicks creates one new issue,
+removes one old issue and changes eight retained input vectors. Keeping
+six removes two old issues and changes seven retained input vectors.
+These April effects and the earlier target replacement show why the
+fixed-target repair alone cannot substitute for a full reconstruction.
+All new/lost issues, targets, score transitions and changed input cases
+are reported with source locators, including their combinations.
+
+### The common-key comparison can give a different sign
+
+The intersection of scored keys across all nine variants leaves **596
+forecasts**, including only **one on 29 April 2014**. It is selected
+using future eligibility. Restricting both training and grading to it
+gives **+0.00314701** if the April row is omitted, and **-0.00304608**
+under the six- or five-click April readings. The only retained scored
+target that changes is A/P 3512/3511, from 3516 to 3514. That one April
+case carries one seventh of the equal-date score. This confirms the
+reported sensitivity of the selected subset, without replacing the
+original all-forecast or first-target comparisons.
+
+Removing 29 April from both training and grading of the common subset
+leaves 595 forecasts and **-0.00474465 under every reading**. All seven
+common-subset date omissions were refitted. With April omitted from the
+source, those gains range from -0.01166864 to +0.00676366; retaining the
+April row gives -0.01601538 to -0.00241588. The common-subset positive
+result is therefore neither a stable new forecast nor evidence of a
+listener response.
+
+### Independent check and failed attempt
+
+The primary path reuses the parent's reviewed eligibility/history
+functions, redoes cleanup and reissues every opportunity. The second
+constructs mark times directly from decimal CSV values in nanoseconds,
+applies the nine edits independently, searches role timelines and uses
+the separate Cholesky solver. It finishes all fits before importing the
+primary program to compare results. They agree on **every opportunity,
+role, target and history**, all/first/common comparisons, largest-date
+deletions and all seven common-date refits. Across **47,976 compared
+out-of-date prediction pairs**, maximum feature difference is 4.67e-11
+and prediction difference 1.05e-11. Every date loss and all nine reported
+count/gain rows agree within 1e-8. This is the same author/session, not
+a separate human or agent review.
+
+All policies check 2,290 or 2,291 cue cutoffs. They retain 2,391 to 2,394
+source rows, 13,393 to 13,442 clicks and 97 REC groups, preserving the
+original 106a cutoff and duplicate-mark rule. Synthetic checks include
+an unchanged original, sub-ms duplicate removal, a restored start that
+changes a target and a later history, irrelevant-role targets, the
+parent's planted effect, endpoint cases and future-masking/insertion.
+
+The first primary run stopped in its synthetic fixture: the restored
+toy start had been appended after a later start, contrary to the sorted
+timeline contract. We sorted that fixture in 2476411443; the failed
+version remains in 1cf9585bc8. No primary policy scores were produced
+by that attempt, and no scientific threshold or policy changed. The
+original score guard is checked before interpreting variant scores.
+
+Verdict **REPRODUCED**. The negative comparisons survive these nine
+documented readings; that does not establish biological absence. Role
+restarts, uncertain sources and hearing, supplied endings, incomplete
+coverage, repeated whales and the absence of movement controls remain.
+No new dates, raw sound or independent biological evidence were added.
+[Plan, commands and complete derived outputs](../../experiments/match-coverage/README.md#full-history-replay)
+preserve the earlier fixed-fit results as a different calculation.
 
 ## Claim limit and next decisive evidence
 

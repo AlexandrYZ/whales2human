@@ -9,6 +9,12 @@ One originally unresolved window gains a listed return but stays outside
 that metric. The original result below is preserved; this is a fixed-fit
 measurement repair on the same recordings, not a full-history refit.
 
+A later [nine-policy full-history reconstruction](match-coverage.md#full-history-reconstruction)
+reissues decisions and refits both models: every all-score and
+first-target gain stays negative. Its common-key subset can reverse
+sign; it retains only one forecast on 29 April and is selected using
+future eligibility. The earlier scores below are preserved.
+
 **The match failed to improve the forecast.** In the Dominica annotations,
 we picked a role B before checking for its next marked coda. When role A had
 matched B's last rhythm, the median gap to B's next marked series was
