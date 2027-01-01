@@ -93,3 +93,7 @@ supplied scenes.py, estimate.py, d3.py, independent.py and peak_audit.py
 unchanged, plus the H400 front end and scoring conventions. Inputs use
 fresh PCG64 streams. No recordings, individual observations or field
 outcomes. One simulated source, no separate echo or second-source test.
+
+## Whole-pair upper bounds (post hoc)
+
+Even perfect selection of one complete answer from five readers misses 360/400 in all ten distorted conditions. The best reaches 342. The J2 versus L counts tighten the retrospective bounds. Test recovery of pairs missed by all five on fresh backgrounds. [Calculation, exact inputs and replay](pair-ceiling.md). The original protocol and scores stand. <!-- w2h50-M03 -->

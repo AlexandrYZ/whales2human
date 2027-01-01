@@ -149,3 +149,7 @@ local rule if the lower 95% limit on the minimum pair gain fails to exceed
 zero or any omission slot, swap, background or ends-only count increases.
 Keep the one-sided limit of 20/400. Independent clocks, source labels and
 a new external check would still be required for interpretation in the field.
+
+## Whole-pair upper bounds (post hoc)
+
+Even perfect selection of one complete answer from five readers misses 360/400 in all ten distorted conditions. The best reaches 342. The J2 versus L counts tighten the retrospective bounds. Test recovery of pairs missed by all five on fresh backgrounds. [Calculation, exact inputs and replay](../../experiments/joint-edges/pair-ceiling.md). The original protocol and scores stand. <!-- w2h50-M03 -->
