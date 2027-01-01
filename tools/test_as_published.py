@@ -58,6 +58,17 @@ class AsPublished(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "git fetch --unshallow"):
             helper(clone)(clone / "list.csv", PIN)
 
+    def test_a_partial_clone_does_not_fetch(self):
+        clone = self.top / "partial"
+        git(self.repo, "config", "uploadpack.allowFilter", "true")
+        git(self.repo, "config", "uploadpack.allowAnySHA1InWant", "true")
+        git(self.top, "clone", "-q", "--filter=blob:none", self.repo.as_uri(), str(clone))
+        blob = hashlib.sha1(b"blob %d\0" % len(OLD) + OLD).hexdigest()
+        with self.assertRaisesRegex(SystemExit, f"git cat-file -e {blob}"):
+            helper(clone)(clone / "list.csv", PIN)
+        git(clone, "cat-file", "-e", blob)                                # the advice fetches it
+        self.assertEqual(helper(clone)(clone / "list.csv", PIN).read_bytes(), OLD)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -10,6 +10,7 @@ Line ends are read as LF.
 """
 import atexit
 import hashlib
+import os
 import shutil
 import subprocess
 import tempfile
@@ -27,7 +28,8 @@ PUBLISHED = {
 
 
 def git(*args):
-    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True)
+    """Git on this clone alone: a missing object is an error, and a partial clone does not fetch it."""
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, env={**os.environ, "GIT_NO_LAZY_FETCH": "1"})
 
 
 def as_published(path, sha256):
@@ -44,7 +46,8 @@ def as_published(path, sha256):
         return path
     old = git("cat-file", "blob", blob)
     if old.returncode or hashlib.sha256(old.stdout).hexdigest() != sha256:
-        raise SystemExit(f"{name} as published (git blob {blob}) is not in this clone. Run: git fetch --unshallow")
+        raise SystemExit(f"{name} as published (git blob {blob}) is not in this clone. "
+                         f"In a shallow clone run: git fetch --unshallow. In a partial clone run: git cat-file -e {blob}")
     folder = Path(tempfile.mkdtemp())
     atexit.register(shutil.rmtree, folder, True)
     (folder / path.name).write_bytes(old.stdout)

@@ -74535,4 +74535,4 @@ python3 -I -B experiments/buzz-pair-coordination/analyze.py --no-write | cmp - e
 python3 -I -B experiments/air-gun-minority-tail/recount.py
 ```
 
-Expect three passing tests, no difference from the three `cmp` commands and `RECOUNT PASS`. In a shallow clone a program that needs an old version says to run `git fetch --unshallow`. A new study that pins a shared file can add its version to the list in the helper once the file changes.
+Expect four passing tests, no difference from the three `cmp` commands and `RECOUNT PASS`. The helper never contacts a remote. In a shallow or partial clone a program that needs an old version stops and names the git command that fetches it. A new study that pins a shared file can add its version to the list in the helper once the file changes.
