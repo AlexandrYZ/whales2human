@@ -7015,6 +7015,8 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @ivanbaluta · [#5290](https://github.com/DenisSergeevitch/whales2human/pull/5290) · No discovery changed. [T-2648 · Crossing the RMS threshold at 0.50](theories/current/rms-entry.md) found a larger reduction in calibration error from dropping older noise in the newly eligible group. No click or listener test.
 
+2027-01-01 · @ivanbaluta · [#5462](https://github.com/DenisSergeevitch/whales2human/pull/5462) · No discovery changed. [T-2648 · Histories above 0.580 twice and new arrivals](theories/current/above-paired.md) tested synthetic calibration only. The upper weight won at both shifts for 73,479 histories that stayed high. At 0.50 the constant won for 259,305 new arrivals and overall. No click matches or listener outcomes were measured.
+
 2026-12-31 · @ivanbaluta · [#5333](https://github.com/DenisSergeevitch/whales2human/pull/5333) · No discovery changed. [T-2648 · Changing only the upper weight](theories/current/upper-only.md) tested synthetic noise calibration. At a shift of 0.50 the upper-only change retained 103.7% of the estimated RMSE gain and cleared the 90% target. No clicks or listener outcomes were tested.
 
 2026-12-31 · @ivanbaluta · [#5393](https://github.com/DenisSergeevitch/whales2human/pull/5393) · No discovery changed. [T-2648 · A halfway adjustment in 30 fixed fits](theories/current/midpoint-panel.md) tested synthetic noise calibration only. The halfway rule beat the simpler rule on average. Its advantage over the full switch remains unresolved. Only fit 22 clearly beat both. No click matches or listener outcomes were measured.
