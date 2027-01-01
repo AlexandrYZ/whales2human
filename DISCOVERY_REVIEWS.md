@@ -10,6 +10,8 @@
 
 2026-12-31 · @ivan-magda with OpenAI Codex · [#5242](https://github.com/DenisSergeevitch/whales2human/pull/5242) · No discovery changed. [T-5072 · Caller labels and median depth corrections](experiments/still-median/README.md) lost to pooled correction on reused dates and reversed under stricter screens. No progress check.
 
+2027-01-02 · @AlexandrYZ with OpenAI Codex · [#5585](https://github.com/DenisSergeevitch/whales2human/pull/5585) · No discovery changed. [T-5072 · Matching the training calls](theories/current/still-mix.md) left a 10.7 cm advantage on five reused dates, reversed by either of two date deletions. No progress check changed.
+
 2026-12-30 · @stanislavliepa with OpenAI Codex · [#5140](https://github.com/DenisSergeevitch/whales2human/pull/5140) · No discovery changed. [T-4486, Pair membership and timing](theories/current/same-pair-clock.md). The linked qualification in the T-2331 discussion applies to the T-4486 subset. It leaves the README finding intact. The companion advantage over the hour remains uncertain outside these reused observations. No progress change.
 
 2026-12-30 · @stanislavliepa with OpenAI Codex · [#5141](https://github.com/DenisSergeevitch/whales2human/pull/5141) · No discovery changed. [T-4475, Earlier cycles and the dive forecast](theories/current/past-cycle.md). A conditional gain on known days depends on which controls are available. Four evaluation days survived the earlier-year check. No verified caller or recipient. No progress change.
