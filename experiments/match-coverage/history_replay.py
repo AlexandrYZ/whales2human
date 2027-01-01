@@ -157,6 +157,9 @@ def calculate(path):
     panels = {p: panel(source, p) for p in POLICIES}
     original = panels['omit', 'omit'][0]
     assert panels['omit', 'omit'][2] == 'ff448825d7f8a1becfbc53b8f15a1e0e86cfb145fd70f72e6dc5366585770bbb'
+    original_score, _ = fit_score([o for o in original.values() if o['x']])
+    assert (len(original), original_score['n'], original_score['targets']) == (1256, 598, 397)
+    assert abs(original_score['base']-.53126503) < 1e-8 and abs(original_score['full']-.53285994) < 1e-8
     common = set.intersection(*({k for k, o in v[0].items() if o['x']} for v in panels.values()))
     results, calculated = {}, {}
     for policy, (ops, counts, digest) in panels.items():
@@ -199,7 +202,7 @@ def synthetic():
     toy = m.Coda(1, 'B', 0, [.2, .0002, .1998])
     assert collapse(toy).gaps == [.2, .2]
     old = [m.Coda(i, r, s, [.1, .1]) for i, r, s in ((1, 'B', 0), (2, 'A', 1), (3, 'A', 2), (4, 'B', 4))]
-    new = old+[m.Coda(5, 'B', 3, [.1, .1])]
+    new = sorted(old+[m.Coda(5, 'B', 3, [.1, .1])], key=lambda c: (c.start, c.row))
     assert audit.next_mark(old, 'B', 2.2).row == 4 and audit.next_mark(new, 'B', 2.2).row == 5
     cue = m.Coda(6, 'A', 5, [.1, .1])
     before = audit.issue(old+[cue], cue, 5.7, Counter())['B']
