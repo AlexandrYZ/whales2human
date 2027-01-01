@@ -2,7 +2,7 @@
 
 **One claim held and the other was not shown.** On Caribbean recordings of 1981 to 1995, the first gap of a coda went with the rest of its duration (T-5076: passed). The claim that whole-coda duration grows less than in proportion to the number of intervals was not shown by the fixed rule (T-5002: failed). The T-5002 half was not blind, and neither half is an independent population.
 
-T-PRNUM · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · `@lebedevilya` with an AI agent · 2027-01-01 · [plan written before scoring](plan.md) (commit `e4da76ee16`) · [results](results.json)
+T-5492 · [#5492](https://github.com/DenisSergeevitch/whales2human/pull/5492) · `@lebedevilya` with an AI agent · 2027-01-01 · [plan written before scoring](plan.md) (commit `e4da76ee16`) · [results](results.json)
 
 ## What was tested
 
