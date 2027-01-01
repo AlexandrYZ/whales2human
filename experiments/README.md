@@ -74855,3 +74855,18 @@ python3 -I experiments/s429c-bottom-ici-skewness-vs-depth/check.py --data-dir "$
 
 Expect `SELF_TEST_PASS`, `verdict: "NOT_SUPPORTED"` (`P1` `-0.1410`, `p = 0.0071`), and `CHECK_PASS max_diff=1.388e-17`.
 
+## A two-metre rise on a fixed clock
+
+[T-5480](../theories/failed/rise-clock.md) · [#5480](https://github.com/DenisSergeevitch/whales2human/pull/5480) · @khakhulin with OpenAI Codex.
+[Inputs and instructions](rise-clock/README.md) for the [#5417 follow-up](rise-prefix/README.md).
+Set `D` to the external directory containing S06/ and S19A/. Expect five tests,
+194 ticks, Brier error 0.304658 without the recent mark and 0.317519 with it,
+and empty diffs.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -IB experiments/rise-clock/test.py
+python3 -IB experiments/rise-clock/forecast.py "$D" | diff -u experiments/rise-clock/results.txt -
+python3 -IB experiments/rise-clock/audit.py "$D" experiments/rise-clock/results.txt | diff -u experiments/rise-clock/audit.txt -
+```
+
