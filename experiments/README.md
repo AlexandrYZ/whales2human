@@ -7785,6 +7785,8 @@ python3 -I -B experiments/rest-clock-april/audit.py INPUT_DIR PATH_TO_CLALL_TXT
 
 [T-1762 follow-up · A five-click rhythm trough within recording groups](session-rhythm-trough/README.md)
 
+[T-1762 follow-up · Early span and closing stretch in Watkins codas](idcall-prefix-suffix/README.md)
+
 [T-2436 · Does the ending rule need a listener?](ending-without-listener/README.md)
 
 [W01 · Which Dominica calls count twice?](second-view/README.md)

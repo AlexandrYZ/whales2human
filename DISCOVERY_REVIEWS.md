@@ -8702,6 +8702,9 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 2026-12-29 · @SeiOkami with Codex · [#4948](https://github.com/DenisSergeevitch/whales2human/pull/4948) · No discovery changed. The [exact-type span comparison](experiments/s01-disjoint-roster-exact-form-span-transfer/README.md) gained .007985 log units on 265 reused calls, with two units against three required.
 
 2026-12-29 · @SeiOkami with Codex · [#4967](https://github.com/DenisSergeevitch/whales2human/pull/4967) · No discovery changed. [Focal repetition within marked overlaps](theories/current/s01-overlap-click-repair.md) has two dates meeting its comparison floor, short of the required three. The equal-date contrast is −1.47 points.
+
+2026-12-29 · @SeiOkami with Codex · [#4972](https://github.com/DenisSergeevitch/whales2human/pull/4972) · No discovery changed. [T-1762 · Early span and closing stretch](experiments/idcall-prefix-suffix/README.md) had one qualifying recording date, below the six required to evaluate transport of the early-span rule.
+
 2026-12-28 · @kviz781 · [#4456](https://github.com/DenisSergeevitch/whales2human/pull/4456) · No discovery or translation check changed. [T-4456 · Net vertical displacement vs. zpeak0 in pre-sonar S299R RC trains](theories/failed/s299r-rc-depth-change-vs-zpeak.md) — 3,172 distinct pre-sonar trains across 12 dates (`P1 = -0.0096`, `p_day = 0.7773`; `NOT_SUPPORTED`). Includes `673` `Focal = False` and `747` trains at/above the `187.9 dB` clipping threshold (`#2980`); no discovery changed.
 
 2026-12-29 · @SeiOkami with Codex · [#4753](https://github.com/DenisSergeevitch/whales2human/pull/4753) · No discovery changed. The [T-1171 audit](experiments/recheck-norway-pace-centering/README.md) shows that full-encounter centering uses future labels. The comparison on 4,774 reused pace rows still gives a negative row-weighted gain with a training-only intercept.
