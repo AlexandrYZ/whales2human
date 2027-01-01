@@ -437,6 +437,8 @@ Expect identical output, 834 matched transitions and an extra 5.962° shift spli
 
 [T-4219 · Tempo correction](paired-bend/README.md) · [#5419](https://github.com/DenisSergeevitch/whales2human/pull/5419) · Only one of 57 forecasts differs from always correcting toward the caller. It loses for any positive step.
 
+[T-4219 · Graded tempo correction](graded-tempo/README.md) · [#5564](https://github.com/DenisSergeevitch/whales2human/pull/5564) · All eight changes increased error. A hindsight bound still favored recent motion on the full sample.
+
 [T-4219 · Depth forecasts before coda onset](pre-coda-closure/README.md) · [#5245](https://github.com/DenisSergeevitch/whales2human/pull/5245) · [Plan](pre-coda-closure/plan.md) · [Clock sweep](pre-coda-closure/clocks.txt) · [Independent replay](pre-coda-closure/audit.txt). At nominal timing, continuing both paths from 30 s before onset classified 41 closures and 16 negatives on the three reused dates.
 
 [T-3794 · Motion and apparent pulse spacing](moving-bottom/README.md) · [First plan](moving-bottom/plan.md) · [Result](../theories/failed/moving-bottom.md). Test if motion could let a bottom reflection imitate stable pulse spacing and check the estimator with synthetic controls.
