@@ -7059,6 +7059,8 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @ivanbaluta · [#5238](https://github.com/DenisSergeevitch/whales2human/pull/5238) · No discovery changed. [T-2648 · Agreement between two directions](theories/current/split-direction.md) left the improvement over RMS alone unresolved on simulated noise. No click or listener test.
 
+2027-01-01 · @ivanbaluta · [#5471](https://github.com/DenisSergeevitch/whales2human/pull/5471) · No discovery changed. [T-2648 · Noise scale at matched RMS gaps](theories/current/scale-paired.md) tested synthetic calibration only. In 6,451 pairs, balancing noise scales increased the difference in gains by 7.01%. The upper weight won for histories that stayed high. Crossings had no clear winner. No click matches or listener outcomes were measured.
+
 2026-12-31 · @ivanbaluta · [#5314](https://github.com/DenisSergeevitch/whales2human/pull/5314) · No discovery changed. [T-2648 · Choosing a weight from the current RMS gap](theories/current/gap-choice.md) reduced synthetic calibration error relative to both constants. No clicks, callers or listener outcomes were tested.
 
 2026-12-31 · @ivanbaluta · [#5331](https://github.com/DenisSergeevitch/whales2human/pull/5331) · No discovery changed. [T-2648 · Fitting weights on both sides of 0.580](theories/current/two-weights.md) tested synthetic calibration only. At a shift of 0.50, weights of 6.191% and 21.013% reduced RMSE by 0.0164% relative to a constant 7.806%. No clicks or listener outcomes were tested.
