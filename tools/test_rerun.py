@@ -63,6 +63,34 @@ PROGRAMS = {
     # other in every run: all that is printed, or the last words only
     "luck.py": "import sys,random\nopen(sys.argv[1]).read()\nprint(random.random())\n",
     "moody.py": "import sys,random\nprint(len(open(sys.argv[1]).readlines()),'lines')\nsys.exit(f'no file {random.random()}')\n",
+    # a word of verdict and a running time in one line, and one that gets longer in the second plain run
+    "timely.py": "import sys,random\nt=open(sys.argv[1]).read()\nprint('the same')\nprint('failed' if '4.0' in t else 'held','after',random.random(),'s')\n",
+    "grows.py": "import sys\nfrom pathlib import Path\nt=open(sys.argv[1]).read()\nmark=Path.home()/'grows'\nprint('the same')\n"
+                "print('failed' if '4.0' in t else 'held','after','1 min 1 s' if mark.exists() else '59 s')\nmark.touch()\n",
+    "hedges.py": "import sys\nfrom pathlib import Path\nt=open(sys.argv[1]).read()\nmark=Path.home()/'hedges'\nprint('the same')\n"
+                 "print('held after','1 min 1 s' if mark.exists() else '59 s',*['or not']*('4.0' in t))\nmark.touch()\n",
+    # keeps what it has read in the first run, and a program that reads the same through a file of an earlier step
+    "keeps.py": "import sys\nfrom pathlib import Path\nkept=Path.home()/'kept'\nif not kept.exists(): kept.write_text(open(sys.argv[1]).read())\nprint(kept.read_text())\n",
+    "passes.py": "import sys\nopen(sys.argv[2],'w').write(open(sys.argv[1]).read()[:1])\n",
+    "reads.py": "import sys\nprint(open(sys.argv[1]).read())\n",
+    # a number by chance that is none on the corrected file
+    "empties.py": "import sys,random\nt=open(sys.argv[1]).read()\nprint('the same')\nprint('spread','nan' if '4.0' in t else random.random())\n",
+    # two lines that stand the other way round in the second plain run, and a line that only the first run prints
+    "turns.py": "import sys\nfrom pathlib import Path\nt=open(sys.argv[1]).read().split()\nmark=Path.home()/'turns'\nprint('the same')\nfound=['rows '+str(len(t)*9),'last '+t[-1]]\n"
+                "if '/plain/' in sys.argv[1]:\n    if mark.exists(): found.reverse()\n    mark.touch()\nprint(*found,sep='\\n')\n",
+    "swaps.py": "import sys\nfrom pathlib import Path\nfound=['rows '+str(len(open(sys.argv[1]).read().split())),'one']\nmark=Path.home()/'swaps'\n"
+                "if mark.exists(): found.reverse()\nmark.touch()\nprint(*found,sep='\\n')\n",
+    "builds.py": "import sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\nmark=Path.home()/'builds'\nprint('the same')\nif not mark.exists(): print('built')\nmark.touch()\n",
+    "sheds.py": "import sys,random\nfrom pathlib import Path\nopen(sys.argv[1]).read()\nmark=Path.home()/'sheds'\nprint('the same')\nif not mark.exists(): print('built')\nmark.touch()\n"
+                "print(random.random())\n",
+    # breaks off in every run but the first
+    "worn.py": "import sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\nmark=Path.home()/'worn'\nprint('the same')\nif mark.exists(): sys.exit('a second time')\nmark.touch()\n",
+    # break off in the second plain run only: after a random number, and after the same print as in every run, with a file for the next program, which adds a random number
+    "unsteady.py": "import sys,random\nfrom pathlib import Path\nopen(sys.argv[1]).read()\nmark=Path.home()/'unsteady'\nprint('the same')\nprint(random.random())\n"
+                   "if '/plain/' in sys.argv[1]:\n    if mark.exists(): sys.exit('a second time')\n    mark.touch()\n",
+    "falters.py": "import sys\nfrom pathlib import Path\nopen(sys.argv[1]).read()\nmark=Path.home()/'falters'\nprint('the same')\nopen(sys.argv[2],'w').write('made')\n"
+                  "if '/plain/' in sys.argv[1]:\n    if mark.exists(): sys.exit('a second time')\n    mark.touch()\n",
+    "shaken.py": "import sys,random\nprint(open(sys.argv[1]).read())\nprint(random.random())\n",
     # write a file of 6 MB, and one with a byte that is no text
     "large.py": "import sys\nopen(sys.argv[2],'w').write(open(sys.argv[1]).read()*10**6)\n",
     "bytes.py": "import sys\nopen(sys.argv[2],'wb').write(bytes([255-('4.0' in open(sys.argv[1]).read())]))\n",
@@ -112,7 +140,7 @@ PROGRAMS = {
 PAGE = """# Page
 ```sh
 D=/path/to/inputs
-""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py", "folder.py", "handed.py", "alone.py", "own.py", "links.py", "over.py", "keys.py", "capital.py", "private.py", "settings.py", "redirect.py", "blank.py", "reader.py", "leaves.py", "takes.py", "gone.py", "seeks.py", "adds.py", "finds.py", "moody.py", "large.py", "bytes.py", "theirs.py", "spawns.py", "sees.py")) + """
+""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py", "folder.py", "handed.py", "alone.py", "own.py", "links.py", "over.py", "keys.py", "capital.py", "private.py", "settings.py", "redirect.py", "blank.py", "reader.py", "leaves.py", "takes.py", "gone.py", "seeks.py", "adds.py", "finds.py", "moody.py", "large.py", "bytes.py", "theirs.py", "spawns.py", "sees.py", "falters.py", "shaken.py", "passes.py", "reads.py")) + """
 python3 experiments/other.py "$D/b.txt"
 python3 experiments/folder.py S09
 python3 experiments/handed.py experiments/load9.py "$D/a.txt"
@@ -135,6 +163,10 @@ python3 experiments/gone.py "$D/a.txt" /tmp/gone.txt
 python3 experiments/seeks.py /tmp/gone.txt
 python3 experiments/adds.py "$D/a.txt" /tmp/added.txt
 python3 experiments/finds.py /tmp/added.txt
+python3 experiments/falters.py "$D/a.txt" /tmp/falters.txt
+python3 experiments/shaken.py /tmp/falters.txt
+python3 experiments/passes.py "$D/a.txt" /tmp/passed.txt
+python3 experiments/reads.py /tmp/passed.txt
 python3 experiments/large.py "$D/a.txt" /tmp/large.txt
 python3 experiments/bytes.py "$D/a.txt" /tmp/bytes.bin
 python3 experiments/spawns.py "$D/a.txt" /tmp/copy.txt
@@ -154,7 +186,8 @@ EXPECT = {"mean.py": "differs", "pinned.py": "differs", "pinned2.py": "differs",
           "slow.py": "too slow", "after.py": "too slow", "links.py": "same", "over.py": "differs", "keys.py": "same", "older.py": "same", "private.py": "same", "settings.py": "same",
           "quiet.py": "error", "half.py": "same", "check.py": "stops", "redirect.py": "error", "blank.py": "error", "reader.py": "error", "ends.py": "differs", "breaks.py": "stops",
           "leaves.py": "stops", "takes.py": "stops", "gone.py": "stops", "seeks.py": "stops", "adds.py": "stops", "finds.py": "stops", "silent.py": "same", "aloud.py": "differs", "luck.py": "not known", "moody.py": "same", "large.py": "differs", "bytes.py": "differs",
-          "theirs.py": "differs", "spawns.py": "not known", "sees.py": "not known"}
+          "theirs.py": "differs", "spawns.py": "not known", "sees.py": "not known", "timely.py": "differs", "grows.py": "differs", "hedges.py": "differs", "empties.py": "differs", "turns.py": "differs", "swaps.py": "same", "builds.py": "same", "sheds.py": "not known", "worn.py": "not known", "keeps.py": "not known", "passes.py": "same", "reads.py": "same",
+          "unsteady.py": "not known", "falters.py": "same", "shaken.py": "not known"}
 DRAFT = "a made-up plan\n"                                         # a file of a branch that was never published, and the name that git gives to it
 PRIVATE = hashlib.sha1(f"blob {len(DRAFT)}\0{DRAFT}".encode()).hexdigest()
 
@@ -260,7 +293,11 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
             "seeks.py": "an earlier step: AssertionError: another table", "finds.py": "an earlier step: another table", "sees.py": "an earlier step: it starts another program", "after.py": "an earlier step: on the corrected inputs only",
             "silent.py": "partly tested: it gives no text, only its exit code and last words are compared: missing input", "aloud.py": "", "mean.py": "", "count.py": "",
             "chance.py": "partly tested: what changes between two plain runs is not compared", "luck.py": "no line is the same in two plain runs",
-            "theirs.py": "partly tested: an earlier step S09_NEW not filled in"}
+            "theirs.py": "partly tested: an earlier step S09_NEW not filled in", "timely.py": "word", "grows.py": "word", "hedges.py": "", "empties.py": "", "turns.py": "", "falters.py": "",
+            **dict.fromkeys(("swaps.py", "builds.py"), "partly tested: what changes between two plain runs is not compared"), "sheds.py": "two plain runs do not have as many lines",
+            "keeps.py": "it opened no corrected file in the corrected run", "reads.py": "",
+            "worn.py": "a second plain run ends with 1: a second time",
+            "unsteady.py": "a second plain run ends with 1: a second time", "shaken.py": "a second plain run of an earlier step ends with 1: a second time"}
     assert {n: now[n]["note"] for n in note} == note, [(n, now[n]["note"]) for n in note if now[n]["note"] != note[n]]
     assert now["moody.py"]["note"].endswith(", what changes between two plain runs is not compared"), now["moody.py"]
     shows = run("show", str(t / "work"), "fixed", "ends").stdout

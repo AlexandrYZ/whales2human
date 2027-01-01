@@ -467,9 +467,9 @@ def chain(steps, k):
     return sorted(found, reverse=True)
 
 
-def reached(plain, k, changed):
+def reached(steps, k, changed):
     """Has step k opened a changed file, or a step whose output it reads?"""
-    return any(changed & set(plain[j]["opened"]) for j in chain(plain, k))
+    return any(changed & set(steps[j]["opened"]) for j in chain(steps, k))
 
 
 def due(name, passes, changed):
@@ -598,9 +598,9 @@ def run(work, inputs, fixes, reads, only, limit, jobs):
     corrected, todo = {k: v for k, v in changed.items() if k != "plain"}, queue.Queue()
     for f, (_, _, all_steps), before in zip(file, all_blocks, earlier):
         passes = before["passes"]
-        opened = [sorted({listed(place["plain"], x) for x in r["opened"]}) for r in passes.get("plain", [])]
-        if opened != [r["opened"] for r in passes.get("plain", [])]:         # until #4618 a name stood there as the program had asked for it
-            passes["plain"] = [r | dict(opened=x) for r, x in zip(passes["plain"], opened)]
+        opened = {n: [r | dict(opened=sorted({listed(place["plain"], x) for x in r["opened"]})) for r in p] for n, p in passes.items()}
+        if opened != passes:                                       # until #4618 a name stood there as the program had asked for it
+            passes.update(opened)
             before["done"] = [k for k in before["done"] if k in passes or not due(k, passes, known)]     # the others were passed over for that
         if set(corrected) - set(before["done"]):                   # a correction can be added later
             todo.put((f, all_steps, before))
@@ -639,6 +639,7 @@ def run(work, inputs, fixes, reads, only, limit, jobs):
 TEMP = re.compile(r"\btmp[a-z0-9_]{8}\b")
 LONG = re.compile(r"-?\d+\.\d{8,}(?:[eE][-+]?\d+)?|-?\d(?:\.\d+)?[eE]-\d+")
 NUMBER = re.compile(r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?")
+PIECE = re.compile(NUMBER.pattern + r"(?![^\W_]*\d)|[^\W_]+|\S")           # a number, a word such as held or sw061b, or a sign
 P = re.compile(r"(?i)\bp(?:[ _=:<≤]|\s(?:shift|value)\s?)+\s*(0?\.\d+|1\.0+|[\d.]+e-\d+)")
 WORD = re.compile(r"(?i)\b(not shown|shown|pass(?:es|ed)?|fail(?:s|ed)?|held|holds|supported|retired?|inconclusive|undecided|unclear|open|true|false|yes|no|"
                   r"confirmed|refuted|transferred|repeated|advances?|rejected|not met|met)\b")
@@ -662,18 +663,35 @@ def spoken(a, b):
     return bool(a["code"] and b["code"]) or not (gave(a) or gave(b))
 
 
+def agree(p, q, r):
+    """Does line q of a corrected run say what the lines p and r of two plain runs say? If these two are equal it has to be the same line. If not, as with
+    a running time, q has to keep every number, word and sign that both have, and where both have another number it has to have a number too. If one of
+    them has more of these, as with 59 s and 1 min 1 s, what both have can stand anywhere, and q may bring in no word or sign that neither has."""
+    if p == r:
+        return p == q
+    p, q, r = (PIECE.findall(TEMP.sub("tmp", line)) for line in (p, q, r))
+    if len(p) == len(r):
+        return len(p) == len(q) and all(u == v if u == w else numeric(v) or not (numeric(u) and numeric(w)) for u, v, w in zip(p, q, r))
+    p, q, r = map(Counter, (p, q, r))
+    return not (p & r) - q and all(map(numeric, q - (p | r)))
+
+
+def numeric(piece):
+    return NUMBER.fullmatch(piece) is not None
+
+
 def moved(a, b, c):
-    """Does the corrected run b change a line that the two plain runs a and c share?"""
-    words = spoken(a, b)
+    """Does the corrected run b change what the two plain runs a and c share? A line that both have has to be there, wherever it stands. If both have as
+    many lines, each line of b also has to agree with theirs in the same place. If not, and b has a line that neither has, nobody can say: None."""
+    words, unclear = spoken(a, b), False
     a, b, c = (texts(r, words) for r in (a, b, c or a))
     for name in set(a) | set(b):
         x, y, z = (lines(t.get(name, "")) for t in (a, b, c))
-        if len(x) == len(y) == len(z):
-            if any(p != q for p, q, r in zip(x, y, z) if p == r):
-                return True
-        elif x != y:
+        every, mine, other = map(Counter, (x, y, z))
+        if (every & other) - mine or len(x) == len(z) and (len(x) != len(y) or not all(map(agree, x, y, z))):
             return True
-    return False
+        unclear = unclear or len(x) != len(z) and bool(mine - (every | other))
+    return None if unclear else False
 
 
 def difference(a, b):
@@ -718,7 +736,16 @@ def failed(r):
 def share(a, c):
     """Have two plain runs a line of text in common?"""
     a, c = texts(a), texts(c)
-    return any(p == q and p.strip() for name in a for p, q in zip(lines(a[name]), lines(c.get(name, ""))))
+    return any(line.strip() for name in a for line in {*lines(a[name])} & {*lines(c.get(name, ""))})
+
+
+def unlike(plain, again, k):
+    """Why the second plain run of step k cannot say what changes by itself: it or a step whose output it reads ended otherwise than in the first. "" if it can."""
+    for j in sorted({*chain(plain, k), *chain(again, k)}, reverse=True):
+        a, c = plain[j], again[j]
+        if failed(c) or c["code"] != a["code"]:
+            return f"a second plain run{' of an earlier step' * (j != k)} " + ("is too slow" if c["code"] == "time" else f"ends with {c['code']}: {last(c)}")
+    return ""
 
 
 def partly(steps, k):
@@ -752,12 +779,20 @@ def verdict(block, k, name, changed):
             return ("not known", "it starts another program") if a["other"] else ("not read", "")
         if b["code"] == "time":
             return "too slow", "on the corrected inputs only"
+        why = unlike(plain, again, k) if again else ""
+        if why and (b["code"] != a["code"] or moved(a, b, None)):  # what differs can change by itself, and the second plain run does not tell
+            return "not known", why
         if failed(b) or a["code"] == 0 != b["code"]:
             return "stops", last(b)
-        if b["code"] != a["code"] or moved(a, b, again and again[k]):
+        change = moved(a, b, again and again[k])
+        if b["code"] != a["code"] or change:
             return "differs", difference(a, b)[1]
-        if again and gave(a) and not share(a, again[k]):
+        if change is None:
+            return "not known", "two plain runs do not have as many lines"
+        if again and not why and gave(a) and not share(a, again[k]):
             return "not known", "no line is the same in two plain runs"
+        if not reached(new, k, changed):                           # it may have kept what it read in the plain run
+            return "not known", "it opened no corrected file in the corrected run"
         return "same", ""
     return one(k)
 
