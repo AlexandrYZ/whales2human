@@ -18,6 +18,8 @@
 
 [T-5278 · PIPAN sample timing](pipan-align/README.md) · [#5278](https://github.com/DenisSergeevitch/whales2human/pull/5278) · [Plan](pipan-align/plan.md) · [Scores](pipan-align/scores.csv)
 
+[T-5436 · Fixed-score return coverage](match-coverage/README.md) · [Plan](match-coverage/plan.md) · [#5436](https://github.com/DenisSergeevitch/whales2human/pull/5436). With the pinned external S01 dialogue CSV, run the two original programs for 598 scores, 593 admissible synthetic inserts, three sign reversals and CHECK OK. The [recorded-onset reproduction](match-coverage/README.md#recorded-onset-reproduction) also uses pinned S19A: one scored and one unresolved target change; fixed gain -.00375730. Both implementations agree. The failed prediction and earlier outputs remain. The [full-history reproduction](match-coverage/README.md#full-history-replay) reuses only S01: run history_replay.py and history_replay_check.py for nine negative all-score/first-target comparisons, 596 common keys and CHECK OK. Common-key selection can change the mean sign.
+
 [T-5072 · Count versus prior movement](still-rank/README.md) · [#5246](https://github.com/DenisSergeevitch/whales2human/pull/5246) · [Plan](still-rank/plan.md) · [Scores](still-rank/result.txt)
 
 [T-5203, T-4561 timing and date audit](clan-packing-resolution-dates/results.md), [plan](clan-packing-resolution-dates/plan.md), [output](clan-packing-resolution-dates/summary.txt). With S02 under WHALES_DATA_DIR run `python3 -I experiments/clan-packing-resolution-dates/analyze.py` and `python3 -I experiments/clan-packing-resolution-dates/recount.py`. Both reproduce EXPANSION and give joint FAIL (+0.6786, p = 0.1095).
