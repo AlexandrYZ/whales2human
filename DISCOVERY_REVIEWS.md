@@ -9653,3 +9653,5 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5451](https://github.com/DenisSergeevitch/whales2human/pull/5451) · No discovery changed. The [HI01 comparison](theories/failed/hi03-noise.md#hi01-did-not-share-the-rise) limits a noise warning to one observed station and episode. No behavioral test.
 2027-01-01 · @ignatnikitenko with OpenAI Codex · [#5454](https://github.com/DenisSergeevitch/whales2human/pull/5454) · No discovery changed. T-5356 [SB02 steps](experiments/sb02-jump/README.md) missed 44/112 artificial omissions. Continuity remains open.
+
+2027-01-01 · @lebedevilya with an AI agent · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · No discovery changed. An [audit of our records](experiments/pacific-steps-later/README.md) ran 71 of 72 later studies without the coarsely timed Pacific rows: two study verdicts change and neither changes when the steps are only smoothed. Nothing new about whales, and no translation check moves.
