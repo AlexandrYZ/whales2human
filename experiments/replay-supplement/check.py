@@ -49,3 +49,4 @@ with tempfile.TemporaryDirectory() as work:
     print(run("breakdowns.py", tmp / "tables").decode().strip())
     for name in ("models", "groups", "decomposition", "superseded"):
         match(tmp / "tables" / (name + ".tsv"), here / (name + ".tsv"))
+    print(run("review.py").decode().strip())
