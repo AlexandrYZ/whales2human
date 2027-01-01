@@ -452,6 +452,8 @@
 
 2026-12-29 · @SeiOkami with Codex · [#4671](https://github.com/DenisSergeevitch/whales2human/pull/4671) · No discovery changed. The [synthetic replay](experiments/s08-reader2-channel-support/README.md) isolates ambiguity in the T-4515 follower. Equal beam sums gave equal outputs with support on three phones or on one.
 
+2026-12-29 · @SeiOkami with Codex · [#4760](https://github.com/DenisSergeevitch/whales2human/pull/4760) · No discovery changed. [T-2802 twilight season comparison](theories/current/gulf-twilight-season.md) reused five deployments and fell short of the predeclared comparable-noise coverage in both winters.
+
 2026-12-28 · [@weals-theater · #4506](https://github.com/DenisSergeevitch/whales2human/pull/4506) · [T-4506](experiments/planted-gaps/README.md) · No discovery changed. Identification under a transport assumption does not establish switching in field data.
 
 2026-12-27 · @loglapa · [#4024](https://github.com/DenisSergeevitch/whales2human/pull/4024) · No discovery changed. T-4024 · [Order within a pair of gaps](theories/failed/gap-halves.md) used three previously examined dates.
