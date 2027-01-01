@@ -424,8 +424,8 @@ def once(s, name, home, work, names, printed, limit):
                 if f.lstat().st_ctime <= begun:                    # older, or put back after the command before
                     continue
                 name = f.relative_to(base)                         # what git notes for itself is not a result
-                if name.parts[0] != ".git" and f.is_file() and not f.is_symlink() and f.stat().st_size < 5e6:       # a link can lead to any file of the reader
-                    files[str(name)] = f.read_text(errors="replace")
+                if name.parts[0] != ".git" and f.is_file() and not f.is_symlink():       # a link can lead to any file of the reader
+                    files[str(name)] = content(f)
                 if base == repo:                                   # the next command sees the published file again
                     f.unlink()
                     first = work / "repo" / f.relative_to(repo)
@@ -438,26 +438,44 @@ def once(s, name, home, work, names, printed, limit):
                 files={k: clean(v) for k, v in files.items()}, opened=opened, other="[another program]" in paths, args=clean(" ".join(args))), printed
 
 
+def content(f):
+    """The text of a file. One that is not only text also gets its size and digest, because other bytes can give the same text. One of 5 MB or more
+    has nothing else."""
+    small = f.stat().st_size < 5e6
+    try:
+        return f.read_text(encoding="utf-8") if small else digest(f)
+    except UnicodeDecodeError:
+        return f.read_text(encoding="utf-8", errors="replace") + "\n" + digest(f)
+
+
+def digest(f):
+    with open(f, "rb") as b:
+        return f"{f.stat().st_size} bytes, SHA-256 {hashlib.file_digest(b, 'sha256').hexdigest()}\n"
+
+
 def tail(s):
     """Names of the files that a step mentions: those with an ending and those in a temporary folder, such as "$(mktemp -d)/dev"."""
     words = [re.sub(r"^--[\w-]+=", "", a) for a in [*s["given"], s["stdin"] or "", s["stdout"] or ""]]
     return {Path(a).name for a in words if Path(a).suffix or "mktemp/" in a}
 
 
+def chain(steps, k):
+    """Step k and every step whose output it reads, directly or through another."""
+    found = {k}
+    while more := {j for i in found for j in steps[i]["first"]} - found:
+        found |= more
+    return sorted(found, reverse=True)
+
+
 def reached(plain, k, changed):
-    """Did step k open a corrected file, itself or through a step whose output it reads?"""
-    return bool(changed & set(plain[k]["opened"])) or any(reached(plain, j, changed) for j in plain[k]["first"])
-
-
-def late(steps, k):
-    """Did a step whose output step k reads run out of time?"""
-    return any(steps[j]["code"] == "time" or late(steps, j) for j in steps[k]["first"])
+    """Has step k opened a changed file, or a step whose output it reads?"""
+    return any(changed & set(plain[j]["opened"]) for j in chain(plain, k))
 
 
 def due(name, passes, changed):
     """Does a block need this pass? The plain one always, that of a correction if a step has opened one of its files, and `again`, a second plain
     one, if another pass shows something else."""
-    plain, shown = passes.get("plain", []), lambda p: [(r["out"], r["files"]) for r in p]
+    plain, shown = passes.get("plain", []), lambda p: [(r["out"], r["files"], last(r) if r["code"] or not gave(r) else "") for r in p]
     if name in ("plain", "again"):
         return name == "plain" or any(shown(p) != shown(plain) for p in passes.values())
     return any(reached(plain, k, set(changed[name])) for k in range(len(plain)))
@@ -631,17 +649,23 @@ def lines(text):
     return LONG.sub(lambda m: f"{float(m[0]):.9g}", text).splitlines()
 
 
-def texts(r):
-    """What a run printed and wrote, by file. The random part of the name of a temporary file is cut."""
-    found = {"": [r["out"]]}
+def texts(r, words=False):
+    """What a run printed and wrote, by file, and if asked its last words. The random part of the name of a temporary file is cut."""
+    found = {"": [r["out"]]} | ({"its last words": [last(r)]} if words else {})
     for name, text in r["files"].items():
         found.setdefault(TEMP.sub("tmp", name), []).append(text)
     return {name: "\n".join(sorted(t)) for name, t in found.items()}
 
 
+def spoken(a, b):
+    """Do the last words of two runs count? If both give up, or if neither gives any text."""
+    return bool(a["code"] and b["code"]) or not (gave(a) or gave(b))
+
+
 def moved(a, b, c):
     """Does the corrected run b change a line that the two plain runs a and c share?"""
-    a, b, c = texts(a), texts(b), texts(c or a)
+    words = spoken(a, b)
+    a, b, c = (texts(r, words) for r in (a, b, c or a))
     for name in set(a) | set(b):
         x, y, z = (lines(t.get(name, "")) for t in (a, b, c))
         if len(x) == len(y) == len(z):
@@ -654,7 +678,8 @@ def moved(a, b, c):
 
 def difference(a, b):
     """The lines that differ, and what to look at first: a word of verdict, a p across .05, .025 or .01, a sign."""
-    found, kind, a, b = [], set(), texts(a), texts(b)
+    words = spoken(a, b)
+    found, kind, a, b = [], set(), texts(a, words), texts(b, words)
     for name in sorted({*a, *b}):
         x, y = (lines(t.get(name, "")) for t in (a, b))
         d = [l for l in difflib.unified_diff(x, y, n=0, lineterm="") if not l.startswith(("---", "+++", "@@"))]
@@ -679,28 +704,62 @@ def crashed(r):
     return r["code"] not in (0, "time", "stdin") and re.search(r'Traceback|^  File "', r["err"], re.M) is not None
 
 
-def broken(steps, k):
-    """The run of step k, or of a step whose output it reads, that did not end with 0."""
-    return steps[k] if steps[k]["code"] else next((r for j in steps[k]["first"] if (r := broken(steps, j))), None)
+def gave(r):
+    """Has a run given any text? An empty file is none: for a command that prints into a file the tool makes one itself."""
+    return any(t.strip() for t in (r["out"], *r["files"].values()))
+
+
+def failed(r):
+    """Is a run no result? It broke off with an error message of Python or by a signal, or the file of an earlier step was missing. Or it ended with
+    another code than 0 and had read no input or given no text: sys.exit("missing input") leaves no error message of Python."""
+    return r["code"] == "stdin" or r["code"] not in (0, "time") and (r["code"] < 0 or crashed(r) or not (r["opened"] and gave(r)))
+
+
+def share(a, c):
+    """Have two plain runs a line of text in common?"""
+    a, c = texts(a), texts(c)
+    return any(p == q and p.strip() for name in a for p, q in zip(lines(a[name]), lines(c.get(name, ""))))
+
+
+def partly(steps, k):
+    """Why the published run of step k holds only in part, or a step whose output it reads."""
+    found = []
+    for j in chain(steps, k):
+        r, which = steps[j], "an earlier step " * (j != k)
+        found += [f"{which}{' '.join(own)} not filled in"] if (own := OWN.findall(r["args"])) else []
+        found += [f"{which}ends with {r['code']} on the published files: {last(r)}"] if r["code"] else []
+    return found
 
 
 def verdict(block, k, name, changed):
-    """(result, note) of one step under one correction."""
-    plain = block["passes"]["plain"]
-    a, b = plain[k], block["passes"].get(name, plain)[k]
-    if a["code"] == "time":
-        return "too slow", ""
-    if a["code"] == "stdin" or a["code"] < 0 or crashed(a) or a["code"] and not (a["opened"] and (a["out"].strip() or a["files"])):
-        return "error", last(a)                                    # sys.exit("missing input") leaves no error text of Python
-    if not reached(plain, k, changed):
-        return ("not known", "it starts another program") if a["other"] else ("not read", "")
-    if b["code"] == "time" or late(block["passes"].get(name, plain), k):
-        return "too slow", "on the corrected inputs only" if b["code"] == "time" else "an earlier step, on the corrected inputs only"
-    if b["code"] != a["code"] and (a["code"] == 0 or crashed(b)):
-        return "stops", last(b)
-    if b["code"] == a["code"] and not moved(a, b, block["passes"].get("again", [None] * len(plain))[k]):
+    """(result, note) of one step under one correction. What reads the output of an earlier step is worth no more than that step."""
+    plain, again = block["passes"]["plain"], block["passes"].get("again")
+    new = block["passes"].get(name, plain)
+
+    @functools.cache
+    def one(k):
+        a, b = plain[k], new[k]
+        if a["code"] == "time":
+            return "too slow", ""
+        if failed(a):
+            return "error", last(a)
+        first = [one(j) for j in sorted({*a["first"], *b["first"]})]      # a step that breaks off on one of the two may leave no file there
+        for word in ("error", "too slow", "stops", "not known"):
+            for result, note in first:
+                if result == word and (word != "not known" or not changed & set(a["opened"])):
+                    return word, note if note.startswith("an earlier step") else "an earlier step" + f": {note}" * bool(note)
+        if not reached(plain, k, changed):
+            return ("not known", "it starts another program") if a["other"] else ("not read", "")
+        if b["code"] == "time":
+            return "too slow", "on the corrected inputs only"
+        if failed(b) or a["code"] == 0 != b["code"]:
+            return "stops", last(b)
+        if b["code"] != a["code"] or moved(a, b, again and again[k]):
+            return "differs", difference(a, b)[1]
+        if again and gave(a) and not share(a, again[k]):
+            return "not known", "no line is the same in two plain runs"
         return "same", ""
-    return "differs", difference(a, b)[1]
+    return one(k)
 
 
 def results(work, name):
@@ -713,10 +772,12 @@ def results(work, name):
         for k, s in enumerate(block["steps"]):
             if s["id"] is None or name not in block["done"]:
                 continue
-            a, bad = block["passes"]["plain"][k], broken(block["passes"]["plain"], k)
+            plain = block["passes"]["plain"]
+            a, half = plain[k], partly(plain, k)
             result, note = verdict(block, k, name, changed)
-            half = [f"{' '.join(own)} not filled in"] if (own := OWN.findall(a["args"])) else []
-            half += [f"{'' if bad is a else 'an earlier step '}ends with {bad['code']} on the published files: {last(bad)}"] if bad else []
+            if result == "same":
+                half += ["what changes between two plain runs is not compared"] * moved(a, block["passes"].get(name, plain)[k], None)
+                half += [f"it gives no text, only its exit code and last words are compared: {last(a)}".removesuffix(": ")] * (not gave(a))
             if result in (*rank, "not read") and half:
                 note = "; ".join([f"partly tested: {', '.join(half)}", *[note] * bool(note)])
             row = dict(program=s["program"], arguments=a["args"], result=result, note=note, opened=" ".join(Path(x).name for x in a["opened"] if x in real),

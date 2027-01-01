@@ -42,6 +42,33 @@ PROGRAMS = {
     "quiet.py": "import sys\nopen(sys.argv[1]).read()\nsys.exit('missing input')\n",
     "half.py": "import sys\nprint(len(open(sys.argv[1]).readlines()),'lines')\nsys.exit('missing input')\n",
     "check.py": "import sys\nif '4.0' in open(sys.argv[1]).read(): sys.exit('another table')\n",
+    # give up and leave a file without text: an empty one that the tool makes for what is printed, or their own. Then one that reads the empty file
+    "redirect.py": "import sys\nopen(sys.argv[1]).read()\nsys.exit('missing input')\n",
+    "blank.py": "import sys\nopen(sys.argv[1]).read()\nopen(sys.argv[2],'w').write('\\n')\nsys.exit('missing input')\n",
+    "reader.py": "import sys\nprint(*[len(open(f).readlines()) for f in sys.argv[1:]],'lines')\n",
+    # give up on both tables after the same print: in other words, or with an error text of Python on the corrected one only
+    "ends.py": "import sys\nt=open(sys.argv[1]).read()\nprint('a')\nsys.exit('2 gates fail' if '4.0' in t else '1 gate fails')\n",
+    "breaks.py": "import sys\nt=open(sys.argv[1]).read()\nprint('a')\nif '4.0' in t: raise ValueError('another table')\nsys.exit('a gate fails')\n",
+    # give up on the corrected table only, after they have left the same file or before they leave any. Then the ones that read these files
+    "leaves.py": "import sys\nopen(sys.argv[2],'w').write('the same')\nif '4.0' in open(sys.argv[1]).read(): sys.exit('another table')\n",
+    "takes.py": "import sys\nprint(open(sys.argv[1]).read())\n",
+    "gone.py": "import sys\nassert '4.0' not in open(sys.argv[1]).read(),'another table'\nopen(sys.argv[2],'w').write('made')\n",
+    "seeks.py": "import os,sys\nprint(open(sys.argv[1]).read() if os.path.exists(sys.argv[1]) else 'none')\n",
+    # leaves a file on the corrected table only and gives up, and one that looks for it
+    "adds.py": "import sys\nif '4.0' in open(sys.argv[1]).read():\n    open(sys.argv[2],'w').write('made')\n    sys.exit('another table')\n",
+    "finds.py": "import os,sys\nprint(open(sys.argv[1]).read() if os.path.exists(sys.argv[1]) else 'none')\n",
+    # end well and give no text, or give it on the error stream only
+    "silent.py": "import sys\nopen(sys.argv[1]).read()\nprint('missing input',file=sys.stderr)\n",
+    "aloud.py": "import sys\nprint(open(sys.argv[1]).read().split(),file=sys.stderr)\n",
+    # other in every run: all that is printed, or the last words only
+    "luck.py": "import sys,random\nopen(sys.argv[1]).read()\nprint(random.random())\n",
+    "moody.py": "import sys,random\nprint(len(open(sys.argv[1]).readlines()),'lines')\nsys.exit(f'no file {random.random()}')\n",
+    # write a file of 6 MB, and one with a byte that is no text
+    "large.py": "import sys\nopen(sys.argv[2],'w').write(open(sys.argv[1]).read()*10**6)\n",
+    "bytes.py": "import sys\nopen(sys.argv[2],'wb').write(bytes([255-('4.0' in open(sys.argv[1]).read())]))\n",
+    # lets another program read the input, and one that reads what this one left
+    "spawns.py": "import subprocess,sys\nsubprocess.run(['/bin/cp',*sys.argv[1:]],check=True)\n",
+    "sees.py": "import sys\nprint(open(sys.argv[1]).read())\n",
     # the same in every run, but in another order or under another name
     "sets.py": "import sys\nopen(sys.argv[1]).read()\nfor w in set('one two three four five six seven eight nine ten'.split()): print(w)\n",
     "temp.py": "import sys,tempfile\nopen(sys.argv[1]).read()\nd=tempfile.mkdtemp()\nopen(d+'/a.txt','w').write('the same')\n",
@@ -57,8 +84,9 @@ PROGRAMS = {
     "bypath.py": "import sys\nfrom pathlib import Path\nfrom runpy import run_path\nprint(run_path(str(Path(__file__).with_name('load9.py')))['load'](sys.argv[1]))\n",
     "handed.py": "import sys\nfrom runpy import run_path\nprint(run_path(sys.argv[1])['load'](sys.argv[2]))\n",
     "alone.py": "import sys\nprint(open(sys.argv[1]+'/S09/c.txt').read())\n",
-    # one folder is the author's own and cannot be filled in
+    # one folder is the author's own and cannot be filled in. Then one that reads what this one printed
     "own.py": "import os,sys\nprint(open(sys.argv[1]).read(),os.path.exists(sys.argv[2]))\n",
+    "theirs.py": "import sys\nprint(open(sys.argv[1]).read())\n",
     # leaves links to a file of the reader: as an output, in the place of a file it could print to, and tries to open it
     "links.py": "import os,sys\nopen(sys.argv[1]).read()\nos.symlink(sys.argv[2],os.environ['TMPDIR']+'/link.txt')\n"
                 "try: print(open(sys.argv[2]).read())\nexcept OSError: print('closed')\n",
@@ -84,11 +112,12 @@ PROGRAMS = {
 PAGE = """# Page
 ```sh
 D=/path/to/inputs
-""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py", "folder.py", "handed.py", "alone.py", "own.py", "links.py", "over.py", "keys.py", "capital.py", "private.py", "settings.py")) + """
+""" + "\n".join(f'python3 experiments/{p} "$D/a.txt"' for p in PROGRAMS if p not in ("other.py", "make.py", "use.py", "slow.py", "after.py", "folder.py", "handed.py", "alone.py", "own.py", "links.py", "over.py", "keys.py", "capital.py", "private.py", "settings.py", "redirect.py", "blank.py", "reader.py", "leaves.py", "takes.py", "gone.py", "seeks.py", "adds.py", "finds.py", "moody.py", "large.py", "bytes.py", "theirs.py", "spawns.py", "sees.py")) + """
 python3 experiments/other.py "$D/b.txt"
 python3 experiments/folder.py S09
 python3 experiments/handed.py experiments/load9.py "$D/a.txt"
-python3 experiments/own.py "$D/a.txt" S09_NEW
+python3 experiments/own.py "$D/a.txt" S09_NEW > /tmp/own.txt
+python3 experiments/theirs.py /tmp/own.txt
 python3 experiments/make.py "$D/a.txt" /tmp/made.txt
 python3 experiments/use.py /tmp/made.txt
 python3 experiments/slow.py "$D/a.txt" | python3 experiments/after.py
@@ -97,17 +126,35 @@ python3 experiments/private.py "$D/a.txt" PRIVATE LENT
 python3 experiments/settings.py "$D/a.txt" SETTINGS
 python3 experiments/links.py "$D/a.txt" SECRET
 python3 experiments/over.py "$D/a.txt" > /tmp/link.txt
+python3 experiments/redirect.py "$D/a.txt" > /tmp/empty.txt
+python3 experiments/reader.py "$D/a.txt" /tmp/empty.txt
+python3 experiments/blank.py "$D/a.txt" /tmp/blank.txt
+python3 experiments/leaves.py "$D/a.txt" /tmp/left.txt
+python3 experiments/takes.py /tmp/left.txt
+python3 experiments/gone.py "$D/a.txt" /tmp/gone.txt
+python3 experiments/seeks.py /tmp/gone.txt
+python3 experiments/adds.py "$D/a.txt" /tmp/added.txt
+python3 experiments/finds.py /tmp/added.txt
+python3 experiments/large.py "$D/a.txt" /tmp/large.txt
+python3 experiments/bytes.py "$D/a.txt" /tmp/bytes.bin
+python3 experiments/spawns.py "$D/a.txt" /tmp/copy.txt
+python3 experiments/sees.py /tmp/copy.txt
 ```
-Alone in its block:
+Alone in their blocks:
 ```sh
 python3 experiments/capital.py "$D/a.txt"
+```
+```sh
+python3 experiments/moody.py "$D/a.txt"
 ```
 """
 EXPECT = {"mean.py": "differs", "pinned.py": "differs", "pinned2.py": "differs", "sized.py": "differs", "count.py": "same", "other.py": "not read", "chance.py": "same",
           "make.py": "differs", "use.py": "differs", "stops.py": "stops", "pool.py": "differs", "broken.py": "error", "leak.py": "same", "sets.py": "same", "temp.py": "same", "deep.py": "error", "folder.py": "differs",
           "pins.py": "differs", "load9.py": "differs", "bypath.py": "differs", "handed.py": "differs", "own.py": "differs",
           "slow.py": "too slow", "after.py": "too slow", "links.py": "same", "over.py": "differs", "keys.py": "same", "older.py": "same", "private.py": "same", "settings.py": "same",
-          "quiet.py": "error", "half.py": "same", "check.py": "stops"}
+          "quiet.py": "error", "half.py": "same", "check.py": "stops", "redirect.py": "error", "blank.py": "error", "reader.py": "error", "ends.py": "differs", "breaks.py": "stops",
+          "leaves.py": "stops", "takes.py": "stops", "gone.py": "stops", "seeks.py": "stops", "adds.py": "stops", "finds.py": "stops", "silent.py": "same", "aloud.py": "differs", "luck.py": "not known", "moody.py": "same", "large.py": "differs", "bytes.py": "differs",
+          "theirs.py": "differs", "spawns.py": "not known", "sees.py": "not known"}
 DRAFT = "a made-up plan\n"                                         # a file of a branch that was never published, and the name that git gives to it
 PRIVATE = hashlib.sha1(f"blob {len(DRAFT)}\0{DRAFT}".encode()).hexdigest()
 
@@ -191,7 +238,7 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
     assert now["mean.py"]["opened"] == "a.txt" and now["use.py"]["opened"] == ""
     assert now["capitals.py"]["opened"] == ("a.txt" if alike else ""), now["capitals.py"]
     null = {x["result"] for x in csv.DictReader(open(t / "n.csv"))}
-    assert null == {"same", "not read", "error"} and not [*(t / "work").glob("**/part")], null
+    assert null == {"same", "not read", "not known", "error"} and not [*(t / "work").glob("**/part")], null
     assert (inputs / "a.txt").read_text() == GOOD and (fixed / "a.txt").read_text() == FIXED
     assert (home / "secret.txt").read_text() == "a made-up secret\n", "written through a link"
     printed = [f.read_text() for f in (t / "work/runs").iterdir()]
@@ -208,7 +255,16 @@ with tempfile.TemporaryDirectory() as t, keychain(Path(t).resolve()) as (home, c
         assert not [x for x in printed if "made-up-token" in x], "read from the settings of the checkout"
     assert "+mean 2.3" in run("show", str(t / "work"), "fixed", "mean").stdout
     assert now["own.py"]["note"].startswith("partly tested: S09_NEW"), now["own.py"]
-    assert now["half.py"]["note"] == "partly tested: ends with 1 on the published files: missing input" and now["check.py"]["note"] == "another table", now
+    note = {"half.py": "partly tested: ends with 1 on the published files: missing input", "check.py": "another table", "redirect.py": "missing input",
+            "reader.py": "an earlier step: missing input", "breaks.py": "partly tested: ends with 1 on the published files: a gate fails; ValueError: another table", "takes.py": "an earlier step: another table",
+            "seeks.py": "an earlier step: AssertionError: another table", "finds.py": "an earlier step: another table", "sees.py": "an earlier step: it starts another program", "after.py": "an earlier step: on the corrected inputs only",
+            "silent.py": "partly tested: it gives no text, only its exit code and last words are compared: missing input", "aloud.py": "", "mean.py": "", "count.py": "",
+            "chance.py": "partly tested: what changes between two plain runs is not compared", "luck.py": "no line is the same in two plain runs",
+            "theirs.py": "partly tested: an earlier step S09_NEW not filled in"}
+    assert {n: now[n]["note"] for n in note} == note, [(n, now[n]["note"]) for n in note if now[n]["note"] != note[n]]
+    assert now["moody.py"]["note"].endswith(", what changes between two plain runs is not compared"), now["moody.py"]
+    shows = run("show", str(t / "work"), "fixed", "ends").stdout
+    assert "[its last words]\n-1 gate fails\n+2 gates fail" in shows, shows
     assert first.endswith(f"; {sum(x['note'].startswith('partly tested') for x in now.values())} only partly tested"), first
     def result(name, program):
         run("table", str(t / "work"), name, str(t / "l.csv"))
