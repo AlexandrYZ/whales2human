@@ -62153,6 +62153,17 @@ python3 -I experiments/angular_jump_pressure_sensitivity.py DATA --check
 
 Expect 2,702 matched call starts on 19 tags and 11 dates; date-balanced call-minus-control joint-outlier difference `+0.010742` (25/2,702 call windows; 5/10,808 control windows), positive on seven dates, negative on none and empty in both arms on four. This misses the frozen two-thirds gate. The scorer also reports a post-review angular timing check at offsets from −3 through +4 seconds. This leaves the primary score unchanged. The check program independently reconstructs the same event/control samples and all date scores. In the [post-review sensitivity](../theories/failed/angular-jump-pressure.md#pressure-faults-and-estimated-tag-release), pressure repair removes all 55 joint outliers within five seconds of the original record boundary. Cutting at estimated release alone gives 2,648 calls and a +0.007461 contrast. Applying both leaves 22/2,648 joint-positive calls versus 4/10,592 controls, contrast +0.006484. Both sensitivity commands should agree on counts and date contrasts. The `release end` angular counts are 449/2,040 at the edges and 106,118/5,608,618 in the far interior. Add `--wear-start` to either sensitivity command to test both estimated wear bounds after pressure repair. Expect 2,615 calls with 22 joint-positive call windows, 4 among 10,460 controls, and the same +0.006484 contrast.
 
+## T-1765 · Short-call ICI heaping
+
+[Plan](gulf-interval-heaping-plan.md) · [Result](gulf-interval-heaping.md) · [#2046](https://github.com/DenisSergeevitch/whales2human/pull/2046). Reuses the published Gulf S6 derived coda and judge-card tables; no audio. Python standard library only.
+
+```sh
+python -I experiments/gulf_interval_heaping.py
+python -I experiments/gulf_interval_heaping_check.py
+```
+
+Expect 181 eligible calls (52 judged positive, 129 rejected) and seven matched pairs. Four dates meet the three-date minimum. Seven pairs from four hours fall short of 15 pairs and five hours. The paired difference is +0.0357 (encounter-bootstrap 95% 0.0000–0.0577), below the +0.10 effect gate. One 79.0 ms gap produces the entire difference. The independent check agrees. The [report](gulf-interval-heaping.md#review-checks-and-export-precision) gives the breakdown and the 9.7% whole-millisecond baseline across exported four- and five-click codas. Verdict: under-supported.
+
 ## T-2048 · Dominica type richness and catalogue effort
 
 [Result](../theories/failed/rareform-effort.md) · [frozen plan](rareform-effort-plan.md). Use the pinned S01 `DominicaCodas.csv` outside the checkout. Python 3.11+ standard library only; both programs verify the input SHA-256.
