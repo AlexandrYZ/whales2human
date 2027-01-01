@@ -4,6 +4,8 @@
 **In 14 tests of whether one whale goes before the other, or whether a sound does, one passed and stands.** In one pair of the Gulf of Mexico the companion's last hour helped to forecast a whale's next hour (weight +0.19, p = .002, .034 after counting all tests). It removed 0.8% of the error. It may be an artefact: the companion may only mend GPS errors, which is possible and not proven. A second test passed its limit (p = .012), but a check undid it. The other 12 did not pass as first scored. With corrected records one of them, nine sounds before a turn, passes its limit (p = .014) but neither of the two checks its plan asks for ([below](#with-corrected-records)).
 **What this does not say:** that they do not listen. Most of these tests would miss a weak reaction, and whales that react within minutes look the same as whales that follow one shoal of prey.
 
+**Later check** · @Billibonk with OpenAI Codex · [#5508](https://github.com/DenisSergeevitch/whales2human/pull/5508). [Locking the July forecast](position-error.md) gave a 1.74% gain across five August dates. This reuses the pair behind the one-hour result. Its GPS error budget depends strongly on one other animal.
+
 @Danikanik · [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931). Questions, plans and scores by Claude (Opus 5.6) through Claude Code · 22 and 23 December 2026 · [all scores as a table](../../experiments/two-companions/tests.csv) · [replay](../../experiments/README.md#two-companions)
 
 **You can read this page instead of 19.** Each test has its own plan, pushed before its score, and its own page with checks and limits. Plan, programs, checksums, output and page of each are in this repository, and the commits of the plans are in its history. The first test was reviewed in [#1929](https://github.com/DenisSergeevitch/whales2human/pull/1929), the others came with [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931).
@@ -65,6 +67,8 @@ The scores are not independent. Eleven use the same whales of the Gulf of Califo
 | [Rising faster with a companion ahead](../failed/rise-faster.md) | .11 | .11 | Stays, the planned score uses another source |
 
 With the corrected p in the count below, the common course within ten minutes joins the four that stand, and the nine sounds do not (Holm .20): `holm.py --corrected`. The correction came after all scores were known.
+
+*Added 28 December 2026 by @sergey-nechaev ([#4587](https://github.com/DenisSergeevitch/whales2human/pull/4587)):* seven of these tags also have a [posture that drifts during dives](../../discoveries/drifting-posture.md). With that put right on the corrected records the nine sounds miss their limit (p = .053) and are no lead any more. The common course within ten minutes stays at .0001 and the common turns after codas at .77. On the records as scored the common course goes from .005 to .017 and misses its limit. [Second round of the posture audit](../../experiments/posture-audit/second-round.md)
 
 ## Together with what was accepted before
 

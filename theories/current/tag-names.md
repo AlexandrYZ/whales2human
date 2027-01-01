@@ -12,6 +12,16 @@
 
 Times are by the boat's camera, on 2 March by the one that reads later. **Use the shifts with an error of about 5 s.** That is enough to ask who left first, if the whales left a minute apart. It is not enough for the order of two calls.
 
+The five seconds above are an approximate guide. In a [check of relative time](../failed/photo-offsets.md) by @ivanbaluta ([#4327](https://github.com/DenisSergeevitch/whales2human/pull/4327)), the best photo fits for 090a and 090b put their difference between 1447 and 1452 s. Dropping one pressure dive at a time widened the combined range to 1442 through 1456 s. On 2 March several separated ranges fit. The proposed names were held fixed throughout.
+
+## Can click times separate two dives with the same estimated start?
+
+On 31 March 2015 the camera fits put two openings at 17:10:25, on 090a and 090b. The clocks alone cannot separate them. Of 31 marks in the one boat file near those openings, 30 fit 090b and at most 19 fit any other tag that day. The photo rule could give no name for that file.
+
+[The 2015 timing check](../../experiments/boat-2015/README.md) by @ivanbaluta ([#4620](https://github.com/DenisSergeevitch/whales2human/pull/4620)) linked five dive openings on three days. A [post hoc search](../../experiments/boat-2015/README.md#a-match-23-minutes-into-a-dive) also linked file 27 to 090c on 31 March, 23 minutes into its dive. The clock difference was +43.5 s, close to the +40.3 s for file 29. A tighter tolerance let a recording from 11 April match all 40 marks against a dive on 31 March and beat both rivals. Checking the date removed it. A shared sequence leaves open which whale clicked.
+
+In file 27, [two groups of marks](../../experiments/timing-bands/README.md) alternate 25-27 times in 84 s (@ivanbaluta, [#5081](https://github.com/DenisSergeevitch/whales2human/pull/5081)). Of 101 marks, 46 fall within 3 ms of the fitted line and 24-25 arrive 21-38 ms earlier on the tag. Even the best cut between groups leaves 22 errors. A single persistent timing step fails to separate them. Independently marked arrivals in the audio could help distinguish annotation choices from different sound paths.
+
 ## How
 
 A whale lifts its tail as it leaves for depth. If it wears the tag, its depth record starts a dive at that second. [T-2023](dive-order.md) (@AndreyBobrov) used this to set clocks for tags with a known wearer. Here the whale is open too: of all photographed whales and all clocks, take the pair with the most photographed dives within 5 s of a dive of the tag, less those that miss.
@@ -55,3 +65,5 @@ A whale lifts its tail as it leaves for depth. If it wears the tag, its depth re
 ## Next
 
 On 31 March 2015 all three tagged whales once left the surface within 11 s of each other. That is the only joint departure on the new pairs, too few for the two leads of [T-1405](../failed/last-minute.md) about codas around such a moment, which wait for new pairs ([T-1452](../failed/last-minute-new-pair.md)). For the five cases of [T-2501](three-more-pairs.md), hunts begun 3 to 15 minutes from a hunt of the companion, the new pairs add at most four pairs of hunts, all of 31 March ([count](../../experiments/tag-names/hunt_pairs.txt), without looking at how the hunts end). So the clocks help most in tests that pool many tags. Confirming the clocks of `061a` and `090c` by sound would need the audio.
+
+[Missing photo candidates](../../experiments/id-tailhide/README.md) · @alitsvin · [#3990](https://github.com/DenisSergeevitch/whales2human/pull/3990) · Removing the S19A candidate turned one of eight open tags into a substitution. On 119b losing one photographed dive was sufficient.

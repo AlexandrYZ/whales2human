@@ -1,6 +1,6 @@
 # T-1443 · Does the coda type a tagged whale just heard predict its own next type?
 
-**Retire this cue, with a power limit.** Holding out whole groups of connected wearers and dates, adding the heard coda's type to the wearer's own last type made the forecast of the wearer's next type slightly **worse**: **−0.0286 bits** per opportunity pooled (−0.0522 averaged over groups), against a shuffle that matched or beat it in **62%** of 2,000 tries (p = 0.619). The frozen verdict is `FAIL`. With only 155 opportunities and the full frozen rule, the test finds a planted 20% copy rate 49% of the time and a 10% one 7% of the time. Only post hoc rates of 30% and 40% are found 88% and 98% of the time. The later [limit on copying](#when-the-decision-lasts) depends on how long the decision lasts.
+**Retire this cue, with a power limit.** Holding out groups of wearers and dates [linked after tag exclusions](#a-tag-with-one-call), adding the heard coda's type to the wearer's own last type made the forecast of the wearer's next type slightly **worse**: **−0.0286 bits** per opportunity pooled (−0.0522 averaged over groups), against a shuffle that matched or beat it in **62%** of 2,000 tries (p = 0.619). The frozen verdict is `FAIL`. With only 155 opportunities and the full frozen rule, the test finds a planted 20% copy rate 49% of the time and a 10% one 7% of the time. Only post hoc rates of 30% and 40% are found 88% and 98% of the time. The later [limit on copying](#when-the-decision-lasts) depends on how long the decision lasts.
 
 **Checked again on 24 December 2026:** with faulty input removed the verdict is still `FAIL`, at −0.002 bits. The 30% above came from a power figure. A [direct limit](#corrected-input-and-a-limit-on-copying) supports it for independent decisions at each call, with a limit of about 22%, or about 30% if the wearer’s own habit is left in.
 
@@ -10,7 +10,7 @@
 
 If a wearer follows what it hears, the type of the last other-voice coda should help forecast the wearer's next type. **Rival:** the wearer continues its own repertoire, and both whales share one bout state. The wearer's own last type already matches its next type in **123 of 155** opportunities. The heard type matches it in 81 of 155. That raw 52% is no evidence by itself, because heard and wearer types are both drawn from the same bout.
 
-Earlier forecasts of this kind ([T-257](matched-repeats.md), [T-135](type-switch.md)) split by date. [SOURCES](../../SOURCES.md#which-recordings-overlap) says several wearers were tagged on more than one date, so a date split leaves the same whale on both sides. This test unites tags that share a wearer `IDN` or a date and leaves one such group out at a time.
+Earlier forecasts of this kind ([T-257](matched-repeats.md), [T-135](type-switch.md)) split by date. [SOURCES](../../SOURCES.md#which-recordings-overlap) says several wearers were tagged on more than one date, so a date split leaves the same whale on both sides. After excluding sw114a and sw133b, this test unites the remaining tags that share a wearer `IDN` or a date and leaves one such group out at a time.
 
 ## What was scored
 
@@ -74,6 +74,14 @@ Two things were wrong or weak on this page. Faults of the table became known aft
 
 A second program that shares no code gives the same 145 cases, 79 matches and excess (+4.30 against +4.29, by random shuffles instead of the exact mean).
 
+## A tag with one call
+
+28 December 2026 · @ormeilu with OpenAI Codex · [#4381](https://github.com/DenisSergeevitch/whales2human/pull/4381) · [Split audit and replay](../../experiments/wearer-bridge/README.md)
+
+On the 145 corrected returns, holding out one date leaves the same named wearer in training on 37 returns. The split in #2709 already reduces that count to zero. But sw114a, excluded for having one call, links two dates through SOPH on sw100b. Keeping its identity in the inventory joins two groups with 13 returns. Ten forecasts change.
+
+The gain is +.002535 bits per return by date, −.002071 in the eight published groups and −.001852 in the seven groups linked before exclusions (shuffle p = .2914). The later cue still does better on 133 common returns. Placing the unknown wearer of sw103a in each known group in turn gives gains from −.004446 to +.008981. The forecast still fails. This audit leaves the separate copying limits above untested.
+
 ## When the decision lasts
 
 [#2875](https://github.com/DenisSergeevitch/whales2human/pull/2875) · @weals-theater · 25 December 2026 · [Plan](../../experiments/copy-in-groups/plan.md) · [Proof, replay and checks](../../experiments/copy-in-groups/README.md) · same [S19A](../../SOURCES.md#s19a-retagged-deployment) cases as #2709
@@ -120,3 +128,68 @@ A wearer can match the intervening form, return to a form it used in at least tw
 [#3192](https://github.com/DenisSergeevitch/whales2human/pull/3192) · @SeiOkami with OpenAI Codex · [Plan, results and replay](../../experiments/recheck-wearer-predecessor-form/README.md)
 
 A wearer's earlier succession of forms and the unordered repertoire predict different destinations from each other on ten opportunities that also meet the cue disagreement rule. The transition rule and last-form repetition each hit 7/10, the unordered repertoire 1/10, and the intervening form 0/10. There is no case where the transition rule names a different form from the wearer's last one. This coverage limit leaves the original inference unchanged.
+
+## Holding both click counts fixed
+
+[PR #3390](https://github.com/DenisSergeevitch/whales2human/pull/3390) ·
+@ormeilu with OpenAI Codex · 26 December 2026 ·
+[Frozen plan](../../experiments/type-at-length/plan.md) ·
+[Replay](../../experiments/type-at-length/README.md) ·
+[Coda choice guide](../current/coda-choice-summary.md)
+
+**Every permitted shuffle gives 79 matches once both lengths are fixed.**
+The [corrected study](#corrected-input-and-a-limit-on-copying) asked about
+whole types. Its comparison lets the intervening call H change length.
+Can its 4.29 extra matches tell us whether the returning whale followed a
+particular rhythm among calls of the same length?
+
+Take the same 145 returns X in the [S19A](../../SOURCES.md#s19a-retagged-deployment)
+annotations. At the first marked click of X, guess the type of the preceding
+other call H or repeat the wearer's last type P. H matched 79 times and P
+matched 114 times. Hold each return in place and change which H type goes
+with it. The length of X enters only when we analyse the errors.
+
+| Keep together when moving H labels | Expected matches | Observed minus expected |
+| --- | ---: | ---: |
+| Tag and P type, as in #2709 | 74.7085 | +4.2915 |
+| Also H click count | 79.3889 | −0.3889 |
+| Also X click count | 79 | 0 |
+
+The prediction that half the excess would remain fails arithmetically.
+**The number of matching type labels cannot change here.** Of 65 groups
+with the same tag, P type and both lengths, 57 had just one type on each
+side. H varied in five groups and X in three. In none did both vary. For
+example, on sw085a after 5R2, four five-click returns were all 5R2. The
+intervening five was 5R1 twice and 5R2 twice. Any rearrangement gives two
+matches. The same constraint holds on every date, including without the
+largest group (54 matches on 89 returns), and within bouts (78 on 143).
+
+For **75 triples of named fives** (1+1+3, 5R1 or 5R2) this also avoids
+calling two different forms a match just because both are labelled
+“other”. Guessing H got 65 right and repeating P got 74. On the ten
+disagreements, nine repeated P and one did neither. On 2 March 2015,
+after 5R1 and an intervening 5R2, the wearer returned with 1+1+3.
+No rearrangement under the same constraints changes the total of 65.
+
+This qualifies what the match count can measure. The original prediction
+loss and [copying limits](#when-the-decision-lasts) concern a different
+question and stand. Counts may themselves be part of a response. Sorting
+on the eventual length can hide such a response. These catalogue labels
+may encode tempo too. There is no estimate here of how often whales copy
+rhythm.
+
+**What can vary within a type?** [@crimeacs](https://github.com/DenisSergeevitch/whales2human/pull/3390#pullrequestreview-6514644921)
+pointed out that individual gaps can still vary. In a check after review,
+keep groups where H and X have the same click count and there are at
+least two returns. This gives 75 returns in 14 groups across ten tags
+and eight dates. These are different from the 75 named fives above.
+For each call divide each gap by the sum of its gaps. Sum the absolute
+differences of those shares between X and H. Averaging over returns
+gives 0.10069 for the preceding H against 0.10140 when each X is
+compared with every H in its group, including its own, then averaged
+first within X. The distances can change even though the label total
+cannot. Shared tempo and drift within an exchange remain possible.
+
+To test copying of type labels, seek localized exchanges where the same
+wearer after the same call has several possible return types of one length
+and encounters several intervening types of one length in comparable bouts.
