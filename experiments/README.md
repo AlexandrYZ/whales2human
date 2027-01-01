@@ -74227,6 +74227,8 @@ python3 -I experiments/clan-acoustic-packing/check.py --data-path "$D/pacific_co
 
 Expect `SELF_TEST_PASS`, `verdict=EXPANSION` (`rho_NND=-0.2857`, `p2=0.5560`; `rho_Spread=0.7857`, `p2=0.0480`), and `CHECK_PASS verdict=EXPANSION max_diff=0.000e+00`.
 
+These commands repeat the result as published. It is [not robust](../theories/current/clan-acoustic-packing.md#correction-2027-01-01-expansion-is-not-robust): see the [T-5203 audit](clan-packing-resolution-dates/results.md).
+
 ### T-4562 · Click-count jump locality and up-vs-down asymmetry across oceans (`S19A`, `S782M`, `S02`)
 
 [Result](../theories/failed/coda-click-count-transitions.md) · [report](coda-click-count-transitions/report.md) · [plan](coda-click-count-transitions/plan.md) · [scorer](coda-click-count-transitions/score.py) · [stdlib verifier](coda-click-count-transitions/check.py) · [results JSON](coda-click-count-transitions/results.json). Reuses pinned `S19A` (`17b37605...`), `S782M` (`67148f6e...`), and `S02` (`96bbf264...`) outside the repository.
