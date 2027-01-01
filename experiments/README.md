@@ -8267,6 +8267,8 @@ python -I experiments/id-clip-index-check.py experiments/id-pooledlag-features.c
 
 [T-2250 · A forced search proposed splits in 162 of 388 unmarked Remote intervals](id-emptysearch.md)
 
+[T-5483 · Which band recovers more human marks in Norway?](../theories/failed/norway-marks.md) · [Plan](norway-marks/plan.md) · [Replay](../theories/failed/norway-marks.md#replay) · [Results](norway-marks/results.txt) · [#5483](https://github.com/DenisSergeevitch/whales2human/pull/5483)
+
 [T-2200 · Removing the query rhythm from the catalogue](id-typehold.md)
 
 [T-2241 · Close pulse spacings were common across distant median bearings](id-angularcollision.md)

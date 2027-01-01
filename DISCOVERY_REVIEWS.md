@@ -9183,6 +9183,8 @@ Corrected after two reviews: earlier revisions of this branch called the forecas
 
 2026-12-29 · @ivanbaluta · [#4914](https://github.com/DenisSergeevitch/whales2human/pull/4914) · No discovery changed. [Isolated late pulse reads](theories/failed/pulse-neighbors.md) failed to preserve the positive per-mark contrast at 10 Hz after second differences. The effect of neighbors changed sign at 12.5 Hz. No field inference.
 
+2027-01-01 · @ivanbaluta · [#5483](https://github.com/DenisSergeevitch/whales2human/pull/5483) · No discovery changed. [T-5483 · Which band recovers more human marks in Norway?](theories/failed/norway-marks.md) found 35 fewer matches for the wider band at equal budget on a single reused clip. No independent listener outcome.
+
 2026-12-30 · @ivanbaluta · [#5101](https://github.com/DenisSergeevitch/whales2human/pull/5101) · No discovery changed. [Two short gaps](theories/current/short-triplets.md) guaranteed both artificial neighbors reached the original window. The closer pulse prediction remained unresolved. No field evidence or progress check changed.
 
 2026-12-28 · @kviz781 · [#4450](https://github.com/DenisSergeevitch/whales2human/pull/4450) · No discovery or translation check changed. [T-4450 · Body acceleration vs. ICI_med in pre-sonar S299R RC trains](theories/current/s299r-rc-odba-vs-ici-med.md) — 3,172 distinct pre-sonar trains across 15 tags / 12 dates (`P1 = -0.4216`, `p_day = 0.0005`, all four guards negative on every date; `SUPPORTED`). Stage 3 individual biosonar/kinematics; no listener or translation check changed.
