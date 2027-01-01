@@ -283,6 +283,8 @@ These pages cover selected studies. Follow the links to the original comparisons
 
 [T-2648 · Choosing a weight from the current RMS gap](gap-choice.md) · [#5314](https://github.com/DenisSergeevitch/whales2human/pull/5314) · @ivanbaluta. The switch at 0.580 beat the two specified constants at a shift of 0.50. Can it also beat a single weight chosen on development data?
 
+[T-2648 · A tighter match on twice as many noise histories](tight-paired.md) · [#5468](https://github.com/DenisSergeevitch/whales2human/pull/5468) · @ivanbaluta. The groups differed in 6,361 pairs within 0.00001. The upper weight won for histories that stayed high. The winner for crossings was unresolved. Compare residual noise scales within pairs.
+
 [T-2648 · Fitting weights on both sides of 0.580](two-weights.md) · [#5331](https://github.com/DenisSergeevitch/whales2human/pull/5331) · @ivanbaluta. At a shift of 0.50, weights of 6.191% and 21.013% reduced RMSE by 0.0164% relative to a constant 7.806%. Test whether changing only the upper weight captures the benefit.
 
 [T-3901 · Which hunting clicks must be heard?](collision-coverage.md) With delays varying each minute, a mask of all close marks takes at most 1,449/8,603 in any direction. A post-click-only mask at 0.5 s leaves 8,983 of 18,053 potential triggers. Measure arrivals and availability inside the 15 ms windows.

@@ -7091,6 +7091,8 @@ Reviewed 2026-12-25 in [#2940](https://github.com/DenisSergeevitch/whales2human/
 
 2026-12-31 · @ivanbaluta · [#5314](https://github.com/DenisSergeevitch/whales2human/pull/5314) · No discovery changed. [T-2648 · Choosing a weight from the current RMS gap](theories/current/gap-choice.md) reduced synthetic calibration error relative to both constants. No clicks, callers or listener outcomes were tested.
 
+2027-01-01 · @ivanbaluta · [#5468](https://github.com/DenisSergeevitch/whales2human/pull/5468) · No discovery changed. [T-2648 · A tighter match on twice as many noise histories](theories/current/tight-paired.md) tested synthetic calibration only. The groups differed in 6,361 pairs within 0.00001. The upper weight won for histories that stayed high. The winner for crossings was unresolved. No click matches or listener outcomes were measured.
+
 2026-12-31 · @ivanbaluta · [#5331](https://github.com/DenisSergeevitch/whales2human/pull/5331) · No discovery changed. [T-2648 · Fitting weights on both sides of 0.580](theories/current/two-weights.md) tested synthetic calibration only. At a shift of 0.50, weights of 6.191% and 21.013% reduced RMSE by 0.0164% relative to a constant 7.806%. No clicks or listener outcomes were tested.
 
 Reviewed 2026-12-25 in [#2946](https://github.com/DenisSergeevitch/whales2human/pull/2946) by @eugeneasib. No discovery changed. [T-2946 · Can tag rotation pick the wearer’s coda in a held-out recording block?](theories/failed/wearer-rotation-match.md) No gain over level. Training and test blocks share a wearer, tag and date. The target is the annotation. HEAR stays at 3/4.
