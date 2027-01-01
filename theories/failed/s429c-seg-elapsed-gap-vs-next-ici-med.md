@@ -23,6 +23,18 @@ Across consecutive qualifying deep segments (`z >= 200 m` per click, `>= 30` cli
 - Reused `S429C` click tables contain single-tag click times and depths without synchronous neighbor tracks, so foraging-segment correlations cannot test inter-whale communication.
 - Next decisive test: measure whether deep-segment click patterns predict an independently tagged neighbor's foraging or dive change after controlling for the neighbor's prior trajectory.
 
+
+## Frozen Segment-Count Cutoff Comparison (`>= 6` segments in `P1`/`G2`–`G4`, `>= 10` in `G1`)
+While the primary table above reflects `score.py`'s implemented pair-count cutoff (`>= 6` gap pairs/tag, i.e., `>= 7` segments in `P1`/`G2`–`G4`; `>= 10` gap pairs/tag, i.e., `>= 11` segments in `G1`), applying the frozen `plan.md` segment-count cutoff yields the following results (all keeping the `NOT_SUPPORTED` verdict):
+
+| Spec | Tags | Gap pairs | Mean stat | 95% CI | Two-sided sign-flip `p` | Positive tags |
+| --- | ---: | ---: | ---: | --- | ---: | ---: |
+| `P1` | 86 | 1024 | -0.0581 | [-0.1539, 0.0406] | 0.2434 | 40/86 |
+| `G1` | 53 | 791 | -0.0268 | [-0.1374, 0.0824] | 0.6498 | 26/53 |
+| `G2` | 78 | 841 | -0.0377 | [-0.1263, 0.0532] | 0.4273 | 32/78 |
+| `G3` | 23 | 278 | -0.0151 | [-0.1915, 0.1592] | 0.8706 | 12/23 |
+| `G4` | 36 | 341 | -0.1066 | [-0.2745, 0.0654] | 0.2167 | 15/36 |
+
 ## Reproduction
 - `score.py` uses NumPy; `check.py` is pure Python standard library (`CHECK_PASS max_diff=2.082e-17).
 ```bash
