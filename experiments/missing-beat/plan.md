@@ -86,3 +86,38 @@ Run from root with external DIR. Recount independently from the tables.
 
     python3 -I experiments/missing-beat/score.py DIR
     python3 -I experiments/missing-beat/check.py DIR
+
+## 2 January 2027 · Correction after review, before the restricted replay
+
+The [original plan](https://github.com/AlexandrYZ/whales2human/blob/574fa34e08fee2b3245dc2296f148907deee2e9e/experiments/missing-beat/plan.md)
+missed two **public** reservations by @yesetsissenov. The original
+[8,998 doubles](score.txt) are exploratory. The overlap was identified
+[in discussion](https://github.com/DenisSergeevitch/whales2human/pull/3580#issuecomment-8103413432)
+and checked against filenames and the published daily totals here.
+The Blake recount in that comment was already visible. This correction
+cannot restore blindness or provide independent replication.
+
+Use every row with split `held` in [T-1545](../adeon-coupling-files.csv)
+for AMAR384 and [#1863](https://github.com/yesetsissenov/whales2human/blob/4f9901a7d06b8ab3c4fff234c4c811eb5809803c/experiments/aeon-coupling-files.csv)
+for Northeast. Compare the UTC recording start between the dots in each
+basename with the screened file names within site. Exclude **all files**
+on every listed start date, even when the exact file failed our screens.
+Do this before building gaps for either angle or class.
+
+| Site | Exact matches after screen | Matched file dates | Removed files | Removed scoring dates (either class) | Removed 20° doubles |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Blake | 25/500 | 3 | 39 | 1/30 | 393 |
+| Northeast | 437/932 | 105 | 458 | 83/178 | 1,299 |
+
+Repeat rules 2–6 unchanged, rebuilding the week list after exclusions.
+Report insufficient coverage if either site misses any minimum. Compare
+all retained daily counts with the archived table and reconstruct cases
+independently in SQL. The reserved question concerns a roughly 2 ms shift
+of one whale's next click relative to another. Here we count detections
+near a gap midpoint at the recorder. We never test that timing shift.
+
+The original metadata pin was
+`fcee32a0aad62fc88d7bd7cd75db8f8ff3fb4c261dc82912148551de8bac3b82`.
+The new [pin](inputs.sha256) replaces it after comparing the multiset of
+all 1,364 (recorder, day, kind) triples against the original revision
+7dec1686ce. The fields used by rule 1 agree exactly.
